@@ -13,7 +13,12 @@ function plotLinks() {
   const g = S.game, words = { home: teamWords('home'), away: teamWords('away') }, seen = new Set(), out = [];
   const coaches = (g.people || []).filter(p => p.role === 'coach' && p.name).map(p => ({ p, last: p.name.trim().split(/\s+/).slice(-1)[0] }));
   const tie = ev => { for (const side of ['home', 'away']) for (const tag of EVENT_TIES[ev].tags) if (new RegExp(`\\b${reEsc(tag)}\\b`, 'i').test(words[side])) return { side, tag, note: EVENT_TIES[ev].notes?.[tag] || '' }; return null; };
-  for (const k of R.ranked) for (const m of R.outcomes[k].matches || []) for (const h of m.sc.hits || []) {
+  // Plot runs its own check with every tagged event switched on, so the event settings can't hide a story.
+  // It's display only: the main decode (R) is left as it is.
+  const names = new Set(), evs = [];
+  for (const e of [...(S.set.events || []), ...EVENTS_DEFAULT]) if (EVENT_TIES[e.name] && !names.has(e.name) && tie(e.name)) { names.add(e.name); evs.push({ ...e, on: true }); }
+  let P = R; try { P = GE.analyze(clone(g), { ...engineSettings(), useEvents: true, evGroups: {}, events: evs }); } catch (e) {}
+  for (const k of R.ranked) for (const m of P.outcomes[k]?.matches || []) for (const h of m.sc.hits || []) {
     if (h.hop) continue; // only exact links
     let kind = '', why = '';
     if (/^ev_/.test(h.cat)) {
