@@ -18,7 +18,8 @@ function renderSettings() {
     <div class="checks" style="margin-top:12px">${[['scoresOn', 'Decode the score'], ['tune', 'Tune rule weights and percentages from my track record (off: the decode alone, untuned)'], ['affinity', 'A team\'s own names count more toward its own result']].map(([k, l]) => flag(k, l)).join('')}</div>`)}
   ${group('What counts for the result', 'Sources that feed the match result. Players always count for goalscorers.', `<div class="checks">${[['teamUsesCoaches', 'Coaches\' names and dates'], ['teamUsesPlayers', 'Players\' names and dates'], ['useLib', 'The phrase library'], ['useEvents', 'The event library']].map(([k, l]) => flag(k, l)).join('')}</div>
     <details style="margin-top:8px"><summary>Rule types</summary><div class="checks" style="margin-top:4px">${Object.entries(GE.CATS).map(([k, l]) => `<label><input type="checkbox" data-cat="${k}"${st.cats[k] !== false ? ' checked' : ''}>${l}${st.tune === true && LW[k] ? ` <span class="muted small num">×${LW[k].toFixed(2)}</span>` : ''}</label>`).join('')}</div></details>`)}
-  ${group('Data', 'Appearance, backups and resetting.', `<div class="grid"><label>Theme<select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label></div>
+  ${group('Data', 'Appearance, backups and resetting.', `<div class="grid"><label>Theme<select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label>
+      <label>Decorations<select data-sact="decor">${[['on', 'On (snow from 1 Dec to 6 Jan)'], ['still', 'Still (no motion)'], ['off', 'Off']].map(([v, l]) => `<option value="${v}"${decorMode() === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button data-sact="backup">Download a backup</button><button data-sact="reset">${resetArmed ? 'Press again to reset settings' : 'Reset settings to defaults'}</button></div>
     <p class="small muted" style="margin-top:8px">The backup holds your picks, settings and loaded matches. Resetting keeps your picks, matches and seasons.</p>`)}</div>`;
 }
@@ -37,7 +38,8 @@ $('setBody').addEventListener('click', e => {
     S.set = { ...clone(DEF_SET), ...keep }; persist(); run(); renderSettings(); toast('Settings reset');
   }
 });
-$('setBody').addEventListener('change', e => { const t = e.target; if (t.dataset.sact === 'theme') setTheme(t.value); });
+$('setBody').addEventListener('change', e => { const t = e.target; if (t.dataset.sact === 'theme') setTheme(t.value);
+  if (t.dataset.sact === 'decor') { try { localStorage.setItem(DECOR_KEY, t.value); } catch (er) {} applyTheme(true); } });
 $('setBody').addEventListener('input', e => {
   const t = e.target, st = S.set;
   if (t.dataset.cip) st.ciphers[t.dataset.cip] = t.checked; else if (t.dataset.flag) st[t.dataset.flag] = t.checked; else if (t.dataset.cat) st.cats[t.dataset.cat] = t.checked; else if (t.dataset.set) st[t.dataset.set] = +t.value; else return;
