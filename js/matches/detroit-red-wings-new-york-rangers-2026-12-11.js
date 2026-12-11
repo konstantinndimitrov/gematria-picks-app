@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "detroit-red-wings-new-york-rangers-2026-12-11",
  "title": "Detroit Red Wings vs New York Rangers · Fri 11 Dec 2026",
- "notes": "NHL, Fri 11 Dec 2026 7pm ET at Little Caesars Arena. Detroit 10-17-3 (23 pts, 8th Atlantic, 16th East), lost 3 straight; Rangers 15-14-2 (32 pts, 5th Metropolitan, 10th East), lost 3 straight. Only meeting this season: Rangers won 2-0 at Detroit on 2 Oct 2026 (Garand shutout). Goalies (Daily Faceoff): Tarasov confirmed for Detroit (4-7-2, .909); Korpisalo expected for the Rangers (4-3-1, .894), unconfirmed. Rangers out: Shesterkin, Veleno, Tolvanen, Perreault, Smits, Bjorkstrand, Dorofeyev; they traded Braden Schneider to Buffalo for Ryan McLeod on 11 Dec. Detroit out: Montembeault, Appleton, Rasmussen. Records, results and positions from ESPN; season goals and last-goal dates from StatMuse. Birth dates from memory (the research pages did not give them) and 2 more Detroit scorers left out because their names came back garbled. Career goals and games vs the opponent not found.",
+ "notes": "NHL, Fri 11 Dec 2026 7pm ET at Little Caesars Arena. Detroit 10-17-3 (23 pts, 8th Atlantic, 16th East), lost 3 straight; Rangers 15-14-2 (32 pts, 5th Metropolitan, 10th East), lost 3 straight. Only meeting this season: Rangers won 2-0 at Detroit on 2 Oct 2026 (Garand shutout). Goalies (Daily Faceoff): Tarasov confirmed for Detroit (4-7-2, .909); Korpisalo expected for the Rangers (4-3-1, .894), unconfirmed. Rangers out: Shesterkin, Veleno, Tolvanen, Perreault, Smits, Bjorkstrand, Dorofeyev; they traded Braden Schneider to Buffalo for Ryan McLeod on 11 Dec. Detroit out: Montembeault, Appleton, Rasmussen. Records, results and positions from ESPN; season goals and last-goal dates from StatMuse. Birth dates from memory (the research pages did not give them) and 2 more Detroit scorers left out because their names came back garbled. Career goals and games vs the opponent not found. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-11",
@@ -71,7 +71,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cw": 675
    },
    {
     "name": "Mike Sullivan",
@@ -98,7 +99,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cw": 528
    },
    {
     "name": "Daniil Tarasov",
@@ -108,7 +110,7 @@ PRESETS.push({
     "jersey": 80,
     "born": "1999-03-27",
     "gs": 0,
-    "ga": 0,
+    "ga": "",
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -125,7 +127,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "gw": 36
    },
    {
     "name": "Lucas Raymond",
@@ -135,7 +138,7 @@ PRESETS.push({
     "jersey": 23,
     "born": "2002-03-28",
     "gs": 11,
-    "ga": "",
+    "ga": 134,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -162,7 +165,7 @@ PRESETS.push({
     "jersey": 93,
     "born": "1997-12-18",
     "gs": 9,
-    "ga": "",
+    "ga": 303,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -189,7 +192,7 @@ PRESETS.push({
     "jersey": 71,
     "born": "1996-07-30",
     "gs": 2,
-    "ga": "",
+    "ga": 280,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -216,7 +219,7 @@ PRESETS.push({
     "jersey": 70,
     "born": "1994-04-28",
     "gs": 0,
-    "ga": 0,
+    "ga": "",
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -233,7 +236,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "gw": 144
    },
    {
     "name": "Alexis Lafrenière",
@@ -243,7 +247,7 @@ PRESETS.push({
     "jersey": 13,
     "born": "2001-10-11",
     "gs": 11,
-    "ga": "",
+    "ga": 127,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -270,7 +274,7 @@ PRESETS.push({
     "jersey": 50,
     "born": "2002-02-05",
     "gs": 10,
-    "ga": "",
+    "ga": 63,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -297,7 +301,7 @@ PRESETS.push({
     "jersey": 10,
     "born": "1993-03-14",
     "gs": 9,
-    "ga": "",
+    "ga": 286,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -324,7 +328,7 @@ PRESETS.push({
     "jersey": 93,
     "born": "1993-04-18",
     "gs": 9,
-    "ga": "",
+    "ga": 357,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -351,7 +355,7 @@ PRESETS.push({
     "jersey": 24,
     "born": "2001-05-31",
     "gs": 9,
-    "ga": "",
+    "ga": 34,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",

@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "san-jose-sharks-los-angeles-kings-2026-12-11",
  "title": "San Jose Sharks vs Los Angeles Kings · Fri 11 Dec 2026",
- "notes": "NHL, Fri 11 Dec 2026 10pm ET (7pm local) at SAP Center. Sharks 14-18-3 (31 pts, 5th Pacific, 12th West); Kings 13-13-2 (28 pts, 7th Pacific, 14th West). Third meeting this season: Sharks won 5-4 OT at San Jose on 3 Oct; Kings won 7-2 on 4 Nov and 6-3 on 9 Dec, both in Los Angeles. Goalies unconfirmed (Daily Faceoff): Nedeljkovic for San Jose (6-6-1, .873; Askarov started 9 Dec); Kuemper for LA (11-6-1, .889). Records and season goals from ESPN; Celebrini and Panarin career and vs-opponent goals from StatMuse. Celebrini's last goal date (4 Dec at the Islanders) is StatMuse's latest mention, not fully confirmed. LA's first listed game (30 Sep at Colorado) may be preseason. Injuries not checked; other career numbers not found.",
+ "notes": "NHL, Fri 11 Dec 2026 10pm ET (7pm local) at SAP Center. Sharks 14-18-3 (31 pts, 5th Pacific, 12th West); Kings 13-13-2 (28 pts, 7th Pacific, 14th West). Third meeting this season: Sharks won 5-4 OT at San Jose on 3 Oct; Kings won 7-2 on 4 Nov and 6-3 on 9 Dec, both in Los Angeles. Goalies unconfirmed (Daily Faceoff): Nedeljkovic for San Jose (6-6-1, .873; Askarov started 9 Dec); Kuemper for LA (11-6-1, .889). Records and season goals from ESPN; Celebrini and Panarin career and vs-opponent goals from StatMuse. Celebrini's last goal date (4 Dec at the Islanders) is StatMuse's latest mention, not fully confirmed. LA's first listed game (30 Sep at Colorado) may be preseason. Injuries not checked; other career numbers not found. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-11",
@@ -71,7 +71,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cw": 73
    },
    {
     "name": "Peter Laviolette",
@@ -98,7 +99,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cw": 859
    },
    {
     "name": "Alex Nedeljkovic",
@@ -108,7 +110,7 @@ PRESETS.push({
     "jersey": 33,
     "born": "1996-01-07",
     "gs": 0,
-    "ga": 0,
+    "ga": "",
     "gsVs": 0,
     "gaVs": 0,
     "gsVenue": "",
@@ -125,7 +127,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "gw": 98
    },
    {
     "name": "Macklin Celebrini",
@@ -189,7 +192,7 @@ PRESETS.push({
     "jersey": 2,
     "born": "2005-03-17",
     "gs": 11,
-    "ga": "",
+    "ga": 53,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -216,7 +219,7 @@ PRESETS.push({
     "jersey": 73,
     "born": "1992-04-24",
     "gs": 9,
-    "ga": "",
+    "ga": 318,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -243,7 +246,7 @@ PRESETS.push({
     "jersey": 27,
     "born": "1995-06-18",
     "gs": 9,
-    "ga": "",
+    "ga": 104,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -270,7 +273,7 @@ PRESETS.push({
     "jersey": 35,
     "born": "1990-05-05",
     "gs": 0,
-    "ga": 0,
+    "ga": "",
     "gsVs": 0,
     "gaVs": 0,
     "gsVenue": "",
@@ -287,7 +290,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "gw": 239
    },
    {
     "name": "Artemi Panarin",
@@ -324,7 +328,7 @@ PRESETS.push({
     "jersey": 14,
     "born": "2001-10-28",
     "gs": 9,
-    "ga": "",
+    "ga": 61,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -351,7 +355,7 @@ PRESETS.push({
     "jersey": 55,
     "born": "2002-08-19",
     "gs": 9,
-    "ga": "",
+    "ga": 84,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -378,7 +382,7 @@ PRESETS.push({
     "jersey": 9,
     "born": "1996-09-13",
     "gs": 8,
-    "ga": "",
+    "ga": 238,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -405,7 +409,7 @@ PRESETS.push({
     "jersey": 12,
     "born": "1995-03-31",
     "gs": 7,
-    "ga": "",
+    "ga": 114,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
