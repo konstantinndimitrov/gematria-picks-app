@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "boston-bruins-new-jersey-devils-2026-12-12",
  "title": "Boston Bruins vs New Jersey Devils · Sat 12 Dec 2026",
- "notes": "NHL, Sat 12 Dec 2026 1pm ET at TD Garden. Bruins 18-11-1 (37 pts, 4th Atlantic, 6th East), beat Tampa Bay 5-1 on 10 Dec; Devils 24-8-0 (48 pts, 2nd Metropolitan, 2nd East), beat Detroit 7-1 on 9 Dec. First meeting this season. Bruins are 3-0-2 in the last 5 meetings; Boston's last win was 14 Apr 2026 in Boston, New Jersey's was 16 Mar 2026 in Newark. Goalies unconfirmed (Daily Faceoff): Swayman for Boston (12-9-1, .894; games = W+L+OTL), Hellebuyck for New Jersey (14-1-0, .914). Out: BOS Lindholm, Pastrnak (Jeannot, Borgen day-to-day); NJ Kovacevic, Mantha, Bratt, Lombardi, Pesce, Glass (Rodrigues day-to-day). Records and season goals from ESPN; career goals vs the opponent from StatMuse. Career totals and last-goal dates not found. Friday results may change records before puck drop. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
+ "notes": "NHL, Sat 12 Dec 2026 1pm ET at TD Garden. Bruins 18-11-1 (37 pts, 4th Atlantic, 6th East), beat Tampa Bay 5-1 on 10 Dec; Devils 24-8-0 (48 pts, 2nd Metropolitan, 2nd East), beat Detroit 7-1 on 9 Dec. First meeting this season. Bruins are 3-0-2 in the last 5 meetings; Boston's last win was 14 Apr 2026 in Boston, New Jersey's was 16 Mar 2026 in Newark. Goalies unconfirmed (Daily Faceoff): Swayman for Boston (12-9-1, .894; games = W+L+OTL), Hellebuyck for New Jersey (14-1-0, .914). Out: BOS Lindholm, Pastrnak (Jeannot, Borgen day-to-day); NJ Kovacevic, Mantha, Bratt, Lombardi, Pesce, Glass (Rodrigues day-to-day). Records and season goals from ESPN; career goals vs the opponent from StatMuse. Career totals and last-goal dates not found. Friday results may change records before puck drop. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026. Career games, games vs the opponent and home/road games (counted before this game) from the NHL API game logs, 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-12",
@@ -72,7 +72,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 63
+    "cw": 63,
+    "cg": 112
    },
    {
     "name": "Sheldon Keefe",
@@ -100,7 +101,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 320
+    "cw": 320,
+    "cg": 545
    },
    {
     "name": "Jeremy Swayman",
@@ -128,7 +130,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 144
+    "gw": 144,
+    "cg": 267,
+    "cgVs": 8,
+    "cgVenue": 134
    },
    {
     "name": "Fraser Minten",
@@ -155,7 +160,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 137,
+    "cgVs": 6,
+    "cgVenue": 74
    },
    {
     "name": "Casey Mittelstadt",
@@ -182,7 +190,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 539,
+    "cgVs": 22,
+    "cgVenue": 272
    },
    {
     "name": "Morgan Geekie",
@@ -209,7 +220,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 444,
+    "cgVs": 13,
+    "cgVenue": 226
    },
    {
     "name": "JJ Peterka",
@@ -236,7 +250,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 350,
+    "cgVs": 12,
+    "cgVenue": 178
    },
    {
     "name": "Pavel Zacha",
@@ -263,7 +280,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 735,
+    "cgVs": 11,
+    "cgVenue": 380
    },
    {
     "name": "Connor Hellebuyck",
@@ -291,7 +311,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 359
+    "gw": 359,
+    "cg": 641,
+    "cgVs": 15,
+    "cgVenue": 297
    },
    {
     "name": "Nico Hischier",
@@ -318,7 +341,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 641,
+    "cgVs": 24,
+    "cgVenue": 319
    },
    {
     "name": "Jack Hughes",
@@ -345,7 +371,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 461,
+    "cgVs": 21,
+    "cgVenue": 228
    },
    {
     "name": "Arseny Gritsyuk",
@@ -372,7 +401,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 98,
+    "cgVs": 2,
+    "cgVenue": 48
    },
    {
     "name": "Connor Brown",
@@ -399,7 +431,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 700,
+    "cgVs": 27,
+    "cgVenue": 347
    },
    {
     "name": "Timo Meier",
@@ -426,7 +461,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 730,
+    "cgVs": 19,
+    "cgVenue": 369
    }
   ],
   "records": [

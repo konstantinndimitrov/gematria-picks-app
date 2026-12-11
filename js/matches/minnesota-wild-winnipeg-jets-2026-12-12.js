@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "minnesota-wild-winnipeg-jets-2026-12-12",
  "title": "Minnesota Wild vs Winnipeg Jets · Sat 12 Dec 2026",
- "notes": "NHL, Sat 12 Dec 2026 3:30pm ET (2:30pm local) at Grand Casino Arena. Wild 21-7-6 (48 pts, 1st Central, 2nd West), lost 2 straight (7-4 at Columbus on 10 Dec); Jets 16-13-5 (37 pts, 7th Central, 9th West, tied on points with St. Louis and Utah), won 2 straight. Winnipeg are 8-1-1 in the last 10 meetings and won the only one this season, 5-2 at home on 13 Oct 2026. Goalies unconfirmed (Daily Faceoff): Wallstedt for Minnesota (18-5-5, .910), Daws for Winnipeg (ESPN 6-3-0, .915). Minnesota out: Brodin, Maatta, Trenin, Yurov (may return). Winnipeg: Iafallo, Ferraro day-to-day; DeMelo, Bjugstad out. Records, season goals, numbers and birth dates from ESPN; career goals vs the opponent from StatMuse. Minnesota's last home win over Winnipeg is older than the last 10 meetings and was not found. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
+ "notes": "NHL, Sat 12 Dec 2026 3:30pm ET (2:30pm local) at Grand Casino Arena. Wild 21-7-6 (48 pts, 1st Central, 2nd West), lost 2 straight (7-4 at Columbus on 10 Dec); Jets 16-13-5 (37 pts, 7th Central, 9th West, tied on points with St. Louis and Utah), won 2 straight. Winnipeg are 8-1-1 in the last 10 meetings and won the only one this season, 5-2 at home on 13 Oct 2026. Goalies unconfirmed (Daily Faceoff): Wallstedt for Minnesota (18-5-5, .910), Daws for Winnipeg (ESPN 6-3-0, .915). Minnesota out: Brodin, Maatta, Trenin, Yurov (may return). Winnipeg: Iafallo, Ferraro day-to-day; DeMelo, Bjugstad out. Records, season goals, numbers and birth dates from ESPN; career goals vs the opponent from StatMuse. Minnesota's last home win over Winnipeg is older than the last 10 meetings and was not found. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026. Career games, games vs the opponent and home/road games (counted before this game) from the NHL API game logs, 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-12",
@@ -72,7 +72,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 430
+    "cw": 430,
+    "cg": 863
    },
    {
     "name": "Scott Arniel",
@@ -100,7 +101,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 152
+    "cw": 152,
+    "cg": 321
    },
    {
     "name": "Jesper Wallstedt",
@@ -128,7 +130,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 38
+    "gw": 38,
+    "cg": 68,
+    "cgVs": 4,
+    "cgVenue": 27
    },
    {
     "name": "Kirill Kaprizov",
@@ -155,7 +160,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 431,
+    "cgVs": 19,
+    "cgVenue": 211
    },
    {
     "name": "Matt Boldy",
@@ -182,7 +190,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 395,
+    "cgVs": 18,
+    "cgVenue": 198
    },
    {
     "name": "Blake Coleman",
@@ -209,7 +220,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 727,
+    "cgVs": 23,
+    "cgVenue": 360
    },
    {
     "name": "Joel Eriksson Ek",
@@ -236,7 +250,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 648,
+    "cgVs": 25,
+    "cgVenue": 314
    },
    {
     "name": "Maxim Shabanov",
@@ -263,7 +280,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 77,
+    "cgVs": 3,
+    "cgVenue": 36
    },
    {
     "name": "Nico Daws",
@@ -291,7 +311,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 32
+    "gw": 32,
+    "cg": 69,
+    "cgVs": 1,
+    "cgVenue": 36
    },
    {
     "name": "Kyle Connor",
@@ -318,7 +341,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 729,
+    "cgVs": 31,
+    "cgVenue": 362
    },
    {
     "name": "Mark Scheifele",
@@ -345,7 +371,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 995,
+    "cgVs": 49,
+    "cgVenue": 497
    },
    {
     "name": "Cole Perfetti",
@@ -372,7 +401,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 324,
+    "cgVs": 14,
+    "cgVenue": 165
    },
    {
     "name": "Morgan Barron",
@@ -399,7 +431,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 355,
+    "cgVs": 14,
+    "cgVenue": 177
    },
    {
     "name": "Gabriel Vilardi",
@@ -426,7 +461,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 386,
+    "cgVs": 26,
+    "cgVenue": 185
    }
   ],
   "records": [

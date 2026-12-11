@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "columbus-blue-jackets-montreal-canadiens-2026-12-12",
  "title": "Columbus Blue Jackets vs Montreal Canadiens · Sat 12 Dec 2026",
- "notes": "NHL, Sat 12 Dec 2026 1pm ET at Nationwide Arena. Blue Jackets 14-14-1 (29 pts, 6th Metropolitan, 12th East), won 5 straight (7-4 over Minnesota on 10 Dec); Canadiens 15-12-6 (36 pts, 5th Atlantic, 7th East), lost 3 straight and 1-7-2 in their last 10. First meeting this season; Columbus 3-1-1 in the last 5. Goalies unconfirmed (Daily Faceoff): Greaves for Columbus (5-9-0, .892), Fowler for Montreal (11-6-4, .907). Montreal out: Bolduc, Kreider; Reinbacher, Demidov, Guhle day-to-day. No Columbus injury data on ESPN. Records, season goals, numbers and birth dates from ESPN; vs-opponent goals from StatMuse. Most career totals and last-goal dates not found. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
+ "notes": "NHL, Sat 12 Dec 2026 1pm ET at Nationwide Arena. Blue Jackets 14-14-1 (29 pts, 6th Metropolitan, 12th East), won 5 straight (7-4 over Minnesota on 10 Dec); Canadiens 15-12-6 (36 pts, 5th Atlantic, 7th East), lost 3 straight and 1-7-2 in their last 10. First meeting this season; Columbus 3-1-1 in the last 5. Goalies unconfirmed (Daily Faceoff): Greaves for Columbus (5-9-0, .892), Fowler for Montreal (11-6-4, .907). Montreal out: Bolduc, Kreider; Reinbacher, Demidov, Guhle day-to-day. No Columbus injury data on ESPN. Records, season goals, numbers and birth dates from ESPN; vs-opponent goals from StatMuse. Most career totals and last-goal dates not found. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026. Career games, games vs the opponent and home/road games (counted before this game) from the NHL API game logs, 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-12",
@@ -72,7 +72,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 345
+    "cw": 345,
+    "cg": 869
    },
    {
     "name": "Martin St. Louis",
@@ -100,7 +101,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 178
+    "cw": 178,
+    "cg": 398
    },
    {
     "name": "Jet Greaves",
@@ -128,7 +130,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 41
+    "gw": 41,
+    "cg": 91,
+    "cgVs": 4,
+    "cgVenue": 54
    },
    {
     "name": "Kent Johnson",
@@ -155,7 +160,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 303,
+    "cgVs": 8,
+    "cgVenue": 154
    },
    {
     "name": "Charlie Coyle",
@@ -182,7 +190,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 1061,
+    "cgVs": 31,
+    "cgVenue": 529
    },
    {
     "name": "Adam Fantilli",
@@ -209,7 +220,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 242,
+    "cgVs": 8,
+    "cgVenue": 123
    },
    {
     "name": "Zach Werenski",
@@ -236,7 +250,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 671,
+    "cgVs": 24,
+    "cgVenue": 337
    },
    {
     "name": "Matthew Knies",
@@ -263,7 +280,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 269,
+    "cgVs": 10,
+    "cgVenue": 133
    },
    {
     "name": "Jacob Fowler",
@@ -291,7 +311,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 20
+    "gw": 20,
+    "cg": 38,
+    "cgVs": 0,
+    "cgVenue": 19
    },
    {
     "name": "Cole Caufield",
@@ -318,7 +341,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 401,
+    "cgVs": 13,
+    "cgVenue": 199
    },
    {
     "name": "Nick Suzuki",
@@ -345,7 +371,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 564,
+    "cgVs": 18,
+    "cgVenue": 278
    },
    {
     "name": "Josh Anderson",
@@ -372,7 +401,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 712,
+    "cgVs": 14,
+    "cgVenue": 354
    },
    {
     "name": "Alex Newhook",
@@ -399,7 +431,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 371,
+    "cgVs": 10,
+    "cgVenue": 184
    },
    {
     "name": "Juraj Slafkovsky",
@@ -426,7 +461,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 315,
+    "cgVs": 11,
+    "cgVenue": 160
    }
   ],
   "records": [

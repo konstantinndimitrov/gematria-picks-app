@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "san-jose-sharks-los-angeles-kings-2026-12-11",
  "title": "San Jose Sharks vs Los Angeles Kings · Fri 11 Dec 2026",
- "notes": "NHL, Fri 11 Dec 2026 10pm ET (7pm local) at SAP Center. Sharks 14-18-3 (31 pts, 5th Pacific, 12th West); Kings 13-13-2 (28 pts, 7th Pacific, 14th West). Third meeting this season: Sharks won 5-4 OT at San Jose on 3 Oct; Kings won 7-2 on 4 Nov and 6-3 on 9 Dec, both in Los Angeles. Goalies unconfirmed (Daily Faceoff): Nedeljkovic for San Jose (6-6-1, .873; Askarov started 9 Dec); Kuemper for LA (11-6-1, .889). Records and season goals from ESPN; Celebrini and Panarin career and vs-opponent goals from StatMuse. Celebrini's last goal date (4 Dec at the Islanders) is StatMuse's latest mention, not fully confirmed. LA's first listed game (30 Sep at Colorado) may be preseason. Injuries not checked; other career numbers not found. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
+ "notes": "NHL, Fri 11 Dec 2026 10pm ET (7pm local) at SAP Center. Sharks 14-18-3 (31 pts, 5th Pacific, 12th West); Kings 13-13-2 (28 pts, 7th Pacific, 14th West). Third meeting this season: Sharks won 5-4 OT at San Jose on 3 Oct; Kings won 7-2 on 4 Nov and 6-3 on 9 Dec, both in Los Angeles. Goalies unconfirmed (Daily Faceoff): Nedeljkovic for San Jose (6-6-1, .873; Askarov started 9 Dec); Kuemper for LA (11-6-1, .889). Records and season goals from ESPN; Celebrini and Panarin career and vs-opponent goals from StatMuse. Celebrini's last goal date (4 Dec at the Islanders) is StatMuse's latest mention, not fully confirmed. LA's first listed game (30 Sep at Colorado) may be preseason. Injuries not checked; other career numbers not found. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026. Career games, games vs the opponent and home/road games (counted before this game) from the NHL API game logs, 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-11",
@@ -72,7 +72,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 73
+    "cw": 73,
+    "cg": 199
    },
    {
     "name": "Peter Laviolette",
@@ -100,7 +101,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 859
+    "cw": 859,
+    "cg": 1622
    },
    {
     "name": "Alex Nedeljkovic",
@@ -128,7 +130,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 98
+    "gw": 98,
+    "cg": 232,
+    "cgVs": 5,
+    "cgVenue": 109
    },
    {
     "name": "Macklin Celebrini",
@@ -155,7 +160,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 185,
+    "cgVs": 8,
+    "cgVenue": 93
    },
    {
     "name": "William Stenberg",
@@ -209,7 +217,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 178,
+    "cgVs": 8,
+    "cgVenue": 90
    },
    {
     "name": "Tyler Toffoli",
@@ -236,7 +247,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 1004,
+    "cgVs": 20,
+    "cgVenue": 503
    },
    {
     "name": "Mason Marchment",
@@ -263,7 +277,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 403,
+    "cgVs": 16,
+    "cgVenue": 204
    },
    {
     "name": "Darcy Kuemper",
@@ -291,7 +308,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 239
+    "gw": 239,
+    "cg": 507,
+    "cgVs": 24,
+    "cgVenue": 261
    },
    {
     "name": "Artemi Panarin",
@@ -318,7 +338,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 854,
+    "cgVs": 24,
+    "cgVenue": 426
    },
    {
     "name": "Alex Laferriere",
@@ -345,7 +368,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 268,
+    "cgVs": 13,
+    "cgVenue": 134
    },
    {
     "name": "Quinton Byfield",
@@ -372,7 +398,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 365,
+    "cgVs": 18,
+    "cgVenue": 184
    },
    {
     "name": "Adrian Kempe",
@@ -399,7 +428,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 738,
+    "cgVs": 39,
+    "cgVenue": 367
    },
    {
     "name": "Trevor Moore",
@@ -426,7 +458,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 511,
+    "cgVs": 28,
+    "cgVenue": 247
    }
   ],
   "records": [
