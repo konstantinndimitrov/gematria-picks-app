@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "boston-bruins-new-jersey-devils-2026-12-12",
  "title": "Boston Bruins vs New Jersey Devils · Sat 12 Dec 2026",
- "notes": "NHL, Sat 12 Dec 2026 1pm ET at TD Garden. Bruins 18-11-1 (37 pts, 4th Atlantic, 6th East), beat Tampa Bay 5-1 on 10 Dec; Devils 24-8-0 (48 pts, 2nd Metropolitan, 2nd East), beat Detroit 7-1 on 9 Dec. First meeting this season. Bruins are 3-0-2 in the last 5 meetings; Boston's last win was 14 Apr 2026 in Boston, New Jersey's was 16 Mar 2026 in Newark. Goalies unconfirmed (Daily Faceoff): Swayman for Boston (12-9-1, .894; games = W+L+OTL), Hellebuyck for New Jersey (14-1-0, .914). Out: BOS Lindholm, Pastrnak (Jeannot, Borgen day-to-day); NJ Kovacevic, Mantha, Bratt, Lombardi, Pesce, Glass (Rodrigues day-to-day). Records and season goals from ESPN; career goals vs the opponent from StatMuse. Career totals and last-goal dates not found. Friday results may change records before puck drop.",
+ "notes": "NHL, Sat 12 Dec 2026 1pm ET at TD Garden. Bruins 18-11-1 (37 pts, 4th Atlantic, 6th East), beat Tampa Bay 5-1 on 10 Dec; Devils 24-8-0 (48 pts, 2nd Metropolitan, 2nd East), beat Detroit 7-1 on 9 Dec. First meeting this season. Bruins are 3-0-2 in the last 5 meetings; Boston's last win was 14 Apr 2026 in Boston, New Jersey's was 16 Mar 2026 in Newark. Goalies unconfirmed (Daily Faceoff): Swayman for Boston (12-9-1, .894; games = W+L+OTL), Hellebuyck for New Jersey (14-1-0, .914). Out: BOS Lindholm, Pastrnak (Jeannot, Borgen day-to-day); NJ Kovacevic, Mantha, Bratt, Lombardi, Pesce, Glass (Rodrigues day-to-day). Records and season goals from ESPN; career goals vs the opponent from StatMuse. Career totals and last-goal dates not found. Friday results may change records before puck drop. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-12",
@@ -71,7 +71,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cw": 63
    },
    {
     "name": "Sheldon Keefe",
@@ -98,7 +99,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cw": 320
    },
    {
     "name": "Jeremy Swayman",
@@ -108,7 +110,7 @@ PRESETS.push({
     "jersey": 1,
     "born": "1998-11-24",
     "gs": 0,
-    "ga": 0,
+    "ga": "",
     "gsVs": 0,
     "gaVs": 0,
     "gsVenue": "",
@@ -125,7 +127,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "gw": 144
    },
    {
     "name": "Fraser Minten",
@@ -135,7 +138,7 @@ PRESETS.push({
     "jersey": 93,
     "born": "2004-07-05",
     "gs": 11,
-    "ga": "",
+    "ga": 31,
     "gsVs": 0,
     "gaVs": 2,
     "gsVenue": "",
@@ -162,7 +165,7 @@ PRESETS.push({
     "jersey": 11,
     "born": "1998-11-22",
     "gs": 11,
-    "ga": "",
+    "ga": 107,
     "gsVs": 0,
     "gaVs": 6,
     "gsVenue": "",
@@ -189,7 +192,7 @@ PRESETS.push({
     "jersey": 39,
     "born": "1998-07-20",
     "gs": 10,
-    "ga": "",
+    "ga": 121,
     "gsVs": 0,
     "gaVs": 6,
     "gsVenue": "",
@@ -209,14 +212,14 @@ PRESETS.push({
     "gsClub": ""
    },
    {
-    "name": "Michael Peterka",
+    "name": "JJ Peterka",
     "role": "player",
-    "aliases": "",
+    "aliases": "John-Jason Peterka",
     "side": "home",
     "jersey": 10,
     "born": "2002-01-14",
     "gs": 9,
-    "ga": "",
+    "ga": 101,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -243,7 +246,7 @@ PRESETS.push({
     "jersey": 18,
     "born": "1997-04-06",
     "gs": 7,
-    "ga": "",
+    "ga": 162,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -270,7 +273,7 @@ PRESETS.push({
     "jersey": 37,
     "born": "1993-05-19",
     "gs": 0,
-    "ga": 0,
+    "ga": "",
     "gsVs": 0,
     "gaVs": 0,
     "gsVenue": "",
@@ -287,7 +290,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "gw": 359
    },
    {
     "name": "Nico Hischier",
@@ -297,7 +301,7 @@ PRESETS.push({
     "jersey": 13,
     "born": "1999-01-04",
     "gs": 17,
-    "ga": "",
+    "ga": 216,
     "gsVs": 0,
     "gaVs": 4,
     "gsVenue": "",
@@ -324,7 +328,7 @@ PRESETS.push({
     "jersey": 86,
     "born": "2001-05-14",
     "gs": 15,
-    "ga": "",
+    "ga": 183,
     "gsVs": 0,
     "gaVs": 3,
     "gsVenue": "",
@@ -351,7 +355,7 @@ PRESETS.push({
     "jersey": 81,
     "born": "2001-03-15",
     "gs": 13,
-    "ga": "",
+    "ga": 26,
     "gsVs": 0,
     "gaVs": 0,
     "gsVenue": "",
@@ -378,7 +382,7 @@ PRESETS.push({
     "jersey": 16,
     "born": "1994-01-14",
     "gs": 13,
-    "ga": "",
+    "ga": 138,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -405,7 +409,7 @@ PRESETS.push({
     "jersey": 28,
     "born": "1996-10-08",
     "gs": 12,
-    "ga": "",
+    "ga": 253,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",

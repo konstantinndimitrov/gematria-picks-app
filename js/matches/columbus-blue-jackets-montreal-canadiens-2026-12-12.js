@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "columbus-blue-jackets-montreal-canadiens-2026-12-12",
  "title": "Columbus Blue Jackets vs Montreal Canadiens · Sat 12 Dec 2026",
- "notes": "NHL, Sat 12 Dec 2026 1pm ET at Nationwide Arena. Blue Jackets 14-14-1 (29 pts, 6th Metropolitan, 12th East), won 5 straight (7-4 over Minnesota on 10 Dec); Canadiens 15-12-6 (36 pts, 5th Atlantic, 7th East), lost 3 straight and 1-7-2 in their last 10. First meeting this season; Columbus 3-1-1 in the last 5. Goalies unconfirmed (Daily Faceoff): Greaves for Columbus (5-9-0, .892), Fowler for Montreal (11-6-4, .907). Montreal out: Bolduc, Kreider; Reinbacher, Demidov, Guhle day-to-day. No Columbus injury data on ESPN. Records, season goals, numbers and birth dates from ESPN; vs-opponent goals from StatMuse. Most career totals and last-goal dates not found.",
+ "notes": "NHL, Sat 12 Dec 2026 1pm ET at Nationwide Arena. Blue Jackets 14-14-1 (29 pts, 6th Metropolitan, 12th East), won 5 straight (7-4 over Minnesota on 10 Dec); Canadiens 15-12-6 (36 pts, 5th Atlantic, 7th East), lost 3 straight and 1-7-2 in their last 10. First meeting this season; Columbus 3-1-1 in the last 5. Goalies unconfirmed (Daily Faceoff): Greaves for Columbus (5-9-0, .892), Fowler for Montreal (11-6-4, .907). Montreal out: Bolduc, Kreider; Reinbacher, Demidov, Guhle day-to-day. No Columbus injury data on ESPN. Records, season goals, numbers and birth dates from ESPN; vs-opponent goals from StatMuse. Most career totals and last-goal dates not found. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-12",
@@ -71,7 +71,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cw": 345
    },
    {
     "name": "Martin St. Louis",
@@ -98,7 +99,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cw": 178
    },
    {
     "name": "Jet Greaves",
@@ -108,7 +110,7 @@ PRESETS.push({
     "jersey": 73,
     "born": "2001-03-30",
     "gs": 0,
-    "ga": 0,
+    "ga": "",
     "gsVs": 0,
     "gaVs": 0,
     "gsVenue": "",
@@ -125,7 +127,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "gw": 41
    },
    {
     "name": "Kent Johnson",
@@ -162,7 +165,7 @@ PRESETS.push({
     "jersey": 3,
     "born": "1992-03-02",
     "gs": 9,
-    "ga": "",
+    "ga": 218,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -189,7 +192,7 @@ PRESETS.push({
     "jersey": 19,
     "born": "2004-10-12",
     "gs": 9,
-    "ga": "",
+    "ga": 76,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -216,7 +219,7 @@ PRESETS.push({
     "jersey": 8,
     "born": "1997-07-19",
     "gs": 8,
-    "ga": "",
+    "ga": 143,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -243,7 +246,7 @@ PRESETS.push({
     "jersey": 89,
     "born": "2002-10-17",
     "gs": 8,
-    "ga": "",
+    "ga": 75,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -270,7 +273,7 @@ PRESETS.push({
     "jersey": 32,
     "born": "2004-11-24",
     "gs": 0,
-    "ga": 0,
+    "ga": "",
     "gsVs": 0,
     "gaVs": 0,
     "gsVenue": "",
@@ -287,7 +290,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "gw": 20
    },
    {
     "name": "Cole Caufield",
@@ -297,7 +301,7 @@ PRESETS.push({
     "jersey": 13,
     "born": "2001-01-02",
     "gs": 12,
-    "ga": "",
+    "ga": 181,
     "gsVs": 0,
     "gaVs": 5,
     "gsVenue": "",
@@ -324,7 +328,7 @@ PRESETS.push({
     "jersey": 14,
     "born": "1999-08-10",
     "gs": 12,
-    "ga": "",
+    "ga": 179,
     "gsVs": 0,
     "gaVs": 6,
     "gsVenue": "",
@@ -351,7 +355,7 @@ PRESETS.push({
     "jersey": 17,
     "born": "1994-05-07",
     "gs": 8,
-    "ga": "",
+    "ga": 168,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -378,7 +382,7 @@ PRESETS.push({
     "jersey": 15,
     "born": "2001-01-28",
     "gs": 7,
-    "ga": "",
+    "ga": 77,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
@@ -405,7 +409,7 @@ PRESETS.push({
     "jersey": 20,
     "born": "2004-03-30",
     "gs": 5,
-    "ga": "",
+    "ga": 77,
     "gsVs": 0,
     "gaVs": "",
     "gsVenue": "",
