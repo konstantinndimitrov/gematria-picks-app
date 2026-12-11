@@ -30,13 +30,21 @@ async function askFill(i, btn) {
   } catch (e) { toast(askErr(e)); } finally { btn.disabled = false; btn.textContent = old; }
 }
 // links by level: gold = rare and about this match, silver = fairly rare or one prime/composite step, bronze = common
+// each link is one row: his phrase | the number | what it matches
+const lvSplit = t => { const m = /^"(.+)" = (\d+) \((.+)\)$/.exec(t || ''); return m ? { main: m[1], n: +m[2], sub: m[3] } : null; };
+function lvSide(t) {
+  const q = lvSplit(t); if (q) return `<span class="lvq">${esc(q.main)}</span><span class="lvsub">${esc(q.sub)}</span>`;
+  const d = /^(.*?) \(([^()]*→[^()]*)\)$/.exec(t || '');
+  return d ? `<span class="lvt">${esc(d[1])}</span><span class="lvsub">${esc(d[2])}</span>` : `<span class="lvt">${esc(t)}</span>`;
+}
 function levelsHTML(p) {
   const L = p.levels; if (!L || !L.list.length) return '';
-  const item = x => `<li><span class="tag lv-${x.level[0]}">${x.level}</span>${esc(x.mine)} <span class="muted">=</span> ${esc(x.src)}${x.via ? ` <span class="muted">(${esc(x.via)})</span>` : ''}</li>`;
+  const row = x => { const m = lvSplit(x.mine);
+    return `<li class="lvrow lv-${x.level[0]}"><div class="lvl">${m ? lvSide(x.mine) : `<span class="lvt">${esc(x.mine)}</span>`}</div><div class="lvn">${m ? m.n : x.n}</div><div class="lvr">${lvSide(x.src)}${x.via ? `<span class="lvsub lvvia">${esc(x.via)}</span>` : ''}</div></li>`; };
   const pick = l => { const seen = new Set(); return L.list.filter(x => x.level === l && !seen.has(x.n + x.mine) && seen.add(x.n + x.mine)); };
   const g = pick('gold').slice(0, 8), s = pick('silver').slice(0, 6), b = pick('bronze');
-  return `<div class="jbox"><span class="jnum">${L.gold}</span><div><b>Strongest links</b><div class="muted small">${L.gold} gold, ${L.silver} silver, ${L.bronze} bronze. Gold = rare and about this match. Gold + 0.3 × silver is one third of strength. Alone it barely beat random over 4 seasons; mixed with records and goals it helped.</div>
-    <ul class="small lvlist">${g.map(item).join('')}${s.map(item).join('')}</ul>${b.length ? `<details><summary>${L.bronze} bronze links</summary><ul class="small lvlist">${b.slice(0, 30).map(item).join('')}</ul></details>` : ''}</div></div>`;
+  return `<section class="lvbox"><header class="lvhead"><b>Strongest links</b><span class="lvcounts"><span class="lvc lv-g">${L.gold} gold</span><span class="lvc lv-s">${L.silver} silver</span><span class="lvc lv-b">${L.bronze} bronze</span></span></header>
+    <ul class="lvrows">${g.map(row).join('')}${s.map(row).join('')}</ul>${b.length ? `<details class="lvmore"><summary>${L.bronze} bronze links</summary><ul class="lvrows">${b.slice(0, 30).map(row).join('')}</ul></details>` : ''}</section>`;
 }
 function renderPlayerDetail() {
   const p = R.scorers.find(x => x.name === selPlayer), el = $('pDetail'); if (!p || !el) return;
