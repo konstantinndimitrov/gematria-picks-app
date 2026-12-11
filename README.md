@@ -1,0 +1,28 @@
+# Gematria Picks
+
+A gematria decoder for football matches (Premier League first, other sports supported).
+
+Live: https://konstantinndimitrov.github.io/gematria-picks-app/
+
+There is no build step. The browser loads each file directly, so a change only touches the file it is in.
+
+## Where things are
+
+| Folder | What it holds |
+|---|---|
+| `index.html` | Page markup and the list of scripts, in load order |
+| `css/` | `app.css` (styles), `fonts.css` (embedded fonts) |
+| `js/engine/` | The decode, with no page code: `ciphers.js`, `numbers.js` (primes, composites, number links), `dates.js` (spans, date numerology), `sky.js` (Sun, Moon), `names.js` (name forms, goalscorer phrases), `analyze.js` (match decode), `players.js` (each player's decode and strength), `index.js` (the `GE` API) |
+| `js/app/` | The page: setup, prediction, chain, connection map, players, tracker, settings, views and so on. `main.js` starts the app and loads last |
+| `js/research/` | The Research tab: past seasons, statistics, rule tester |
+| `js/data/` | Fixed data: phrase library, events, famous people, club history, name themes, season starts, finished results for the Track record |
+| `js/matches/` | One file per prepared match |
+
+## Adding a match
+
+1. Add `js/matches/<id>.js` containing `PRESETS.push({...});`.
+2. Add its `<script>` line at the top of the prepared-matches list in `index.html` (newest first).
+
+## Rules for scripts
+
+All scripts share one global scope (classic `<script>` tags, not modules). Code that runs straight away while a file loads may only use files loaded before it. Start-up work that needs everything loaded goes into `BOOT` (in `js/app/util.js`), and `main.js` runs it.

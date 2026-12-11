@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&display=swap">
+<title>Gematria Picks</title>
+<script>try{var t=localStorage.getItem('gp-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+ <a class="brand" href="#match" aria-label="Gematria Picks, go to the current match">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6.5 17.5 17.5 6.5"/></svg>
+  Gematria Picks
+ </a>
+ <nav class="nav" aria-label="Sections">
+  <a href="#match" data-group="match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Match</span></a>
+  <a href="#research" data-group="research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-5 3 3 5-7"/></svg><span>Research</span></a>
+  <a href="#record" data-group="record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></svg><span>Track record</span></a>
+  <a href="#library" data-group="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15 5 3.6-.9 2.4 15.5-3.6.9z"/></svg><span>Library</span></a>
+  <a href="#settings" data-group="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Settings</span></a>
+ </nav>
+ <div class="end"><button class="iconbtn" id="themeBtn" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div>
+</div></header>
+
+<div class="subbar" id="subbar"><div class="wrap in">
+ <div class="ctx" id="ctx"></div>
+ <nav class="seg" aria-label="Match pages">
+  <a href="#setup" data-sub="setup">Setup</a>
+  <a href="#decode" data-sub="prediction">Decode</a>
+  <a href="#players" data-sub="players">Players</a>
+ </nav>
+</div></div>
+
+<div class="strip" id="strip"><div class="wrap in" id="stripIn"></div></div>
+
+<main class="wrap">
+ <section class="view" id="v-setup">
+  <div id="setupBody"></div>
+  <div class="bigbtn"><a href="#decode" style="text-decoration:none" tabindex="-1"><button class="pri">See the decode</button></a></div>
+ </section>
+
+ <section class="view" id="v-prediction" hidden>
+  <div id="predBody"></div>
+ </section>
+
+ <section class="view" id="v-players" hidden><div id="playersBody"></div></section>
+
+ <section class="view" id="v-research" hidden><header class="pagehead"><h1>Research</h1></header><div id="resBody"></div></section>
+
+ <section class="view" id="v-tracker" hidden><header class="pagehead"><h1>Track record</h1></header>
+  <div class="card"><div class="hd"><div><h2>Track record</h2><div class="sub" id="storeNote">Save a pick before kickoff, then mark the result afterwards.</div></div></div>
+   <div class="kpis" id="kpis"></div></div>
+  <div class="card"><h2 class="sec-title">Your picks</h2><div class="scroll"><table><thead><tr><th>Date</th><th>Match</th><th>Pick</th><th>Scorer pick</th><th>Score pick</th><th>Result</th><th>Scored?</th><th></th></tr></thead><tbody id="hist"></tbody></table></div></div>
+  <div class="card"><h2 class="sec-title">Which rules work</h2><p class="muted small">How often the result each rule type favoured actually happened. The dashed line is guessing.</p><div class="bars" id="bars"></div></div>
+ </section>
+
+ <section class="view" id="v-tools" hidden><header class="pagehead"><h1>Library</h1></header>
+  <div class="pills" role="tablist" id="toolTabs" aria-label="Library sections"></div>
+  <div id="tool-library" class="card" hidden>
+   <h2>Phrases</h2>
+   <p class="muted small">These phrases are checked in every match.</p>
+   <div class="checks"><label><input type="checkbox" id="libUse">Use the phrase library in decodes</label></div>
+   <div class="grid" style="margin:12px 0"><input id="libNew" placeholder="Add a phrase" aria-label="New phrase"><div style="display:flex;gap:8px"><button id="libAdd" class="pri">Add phrase</button><button id="libReset">Reset list</button></div></div>
+   <input id="libFind" type="number" inputmode="numeric" placeholder="Show only phrases equal to…" aria-label="Filter by number" style="max-width:320px">
+   <div class="scroll" style="margin-top:12px"><table id="libTable"></table></div>
+  </div>
+  <div id="tool-events" class="card" hidden>
+   <h2>Events</h2>
+   <p class="muted small">World events whose dates are counted against every match: spans, anniversaries, the date as a number and Moon counts. Switch whole groups or single dates on and off.</p>
+   <div id="evBody"></div>
+  </div>
+  <div id="tool-clubs" class="card" hidden>
+   <h2>Clubs</h2>
+   <p class="muted small">Club history that feeds the match result: when the club was founded, its stadium and when it opened, and dates like the last trophy. Spans, anniversaries and ages are counted to every match.</p>
+   <div id="clubBody"></div>
+  </div>
+  <div id="tool-themes" class="card" hidden>
+   <h2>Name themes</h2>
+   <p class="muted small">When a player's name holds one of a theme's names (like Jesus), the theme's words and dates are checked against the match, like "Darkness" = 91 and 91 days since a lunar eclipse.</p>
+   <div id="themeBody"></div>
+  </div>
+  <div id="tool-famous" class="card" hidden>
+   <h2>Famous people</h2>
+   <p class="muted small">Birthdays used for birthday twins: when a player's name equals a famous person's name and the match is that many days from the famous person's birthday.</p>
+   <div id="famBody"></div>
+  </div>
+  <div id="tool-seasons" class="card" hidden>
+   <h2>Seasons</h2>
+   <p class="muted small">The opening day of each league season. Days, weeks and months since the latest one before the match feed the match result. Each team's own first game is set in Setup, step 3.</p>
+   <div id="seaBody"></div>
+  </div>
+  <div id="tool-lookup" class="card" hidden>
+   <h2>Ciphers and number lookup</h2>
+   <p class="muted small">Type a word to see its value in every cipher, or a number to see its properties.</p>
+   <input id="look" placeholder="Skull and Bones, or 331" aria-label="Word or number">
+   <div id="lookOut" style="margin-top:12px"></div>
+  </div>
+  <div id="tool-dates" class="card" hidden>
+   <h2>Date calculator</h2>
+   <div class="dc" style="margin-top:12px"><div class="dcard" id="dcA"></div><div class="dres" id="dRes"></div><div class="dcard" id="dcB"></div></div>
+   <div class="dtabs" id="dTabs"></div>
+  </div>
+ </section>
+
+ <section class="view" id="v-settings" hidden><header class="pagehead"><h1>Settings</h1></header><div id="setBody"></div></section>
+</main>
+
+<aside class="drawer" id="drawer" hidden role="dialog" aria-label="Number properties">
+ <div class="hd"><input id="drawNum" type="number" inputmode="numeric" placeholder="Enter a number" aria-label="Number" style="max-width:200px"><button id="drawClose">Close</button></div>
+ <div id="drawBody" class="props"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<datalist id="teamList"></datalist>
+<input type="file" id="fileIn" accept=".json,application/json,text/plain" hidden>
+
+<script src="js/engine/ciphers.js"></script>
+<script src="js/engine/numbers.js"></script>
+<script src="js/engine/dates.js"></script>
+<script src="js/engine/sky.js"></script>
+<script src="js/engine/categories.js"></script>
+<script src="js/engine/names.js"></script>
+<script src="js/engine/helpers.js"></script>
+<script src="js/engine/analyze.js"></script>
+<script src="js/engine/players.js"></script>
+<script src="js/engine/text.js"></script>
+<script src="js/engine/index.js"></script>
+<script src="js/app/util.js"></script>
+<script src="js/app/sports.js"></script>
+<script src="js/data/library.js"></script>
+<script src="js/data/events.js"></script>
+<script src="js/data/famous.js"></script>
+<script src="js/data/clubs.js"></script>
+<script src="js/data/symbols.js"></script>
+<script src="js/data/season-starts.js"></script>
+<script src="js/app/state.js"></script>
+<!-- prepared matches, newest first: add a new match file at the top of this list -->
+<script src="js/matches/fulham-brentford-2026-12-12.js"></script>
+<script src="js/matches/ipswich-newcastle-2026-12-12.js"></script>
+<script src="js/matches/liverpool-leeds-2026-12-12.js"></script>
+<script src="js/matches/man-city-chelsea-2026-12-12.js"></script>
+<script src="js/matches/bournemouth-hull-2026-12-05.js"></script>
+<script src="js/matches/leeds-ipswich-2026-12-05.js"></script>
+<script src="js/matches/aston-villa-crystal-palace-2026-12-05.js"></script>
+<script src="js/matches/chelsea-crystal-palace-2026-12-02.js"></script>
+<script src="js/matches/hull-nottingham-forest-2026-12-02.js"></script>
+<script src="js/matches/liverpool-sunderland-2026-12-02.js"></script>
+<script src="js/matches/man-city-leeds-2026-12-02.js"></script>
+<script src="js/matches/bournemouth-brighton-2026-12-02.js"></script>
+<script src="js/matches/aston-villa-everton-2026-12-02.js"></script>
+<script src="js/matches/brentford-arsenal-2026-12-02.js"></script>
+<script src="js/matches/newcastle-man-utd-2026-12-02.js"></script>
+<script src="js/matches/coventry-ipswich-2026-12-01.js"></script>
+<script src="js/matches/everton-liverpool-2026-11-29.js"></script>
+<script src="js/matches/ipswich-aston-villa-2026-11-28.js"></script>
+<script src="js/matches/leeds-coventry-2026-11-28.js"></script>
+<script src="js/matches/man-utd-brentford-2026-11-28.js"></script>
+<script src="js/matches/forest-chelsea-2026-11-27.js"></script>
+<!-- end of prepared matches -->
+<script src="js/app/storage.js"></script>
+<script src="js/data/track-results.js"></script>
+<script src="js/app/track-seed.js"></script>
+<script src="js/app/helpers.js"></script>
+<script src="js/app/learning.js"></script>
+<script src="js/app/run.js"></script>
+<script src="js/app/strip.js"></script>
+<script src="js/app/setup.js"></script>
+<script src="js/app/prediction.js"></script>
+<script src="js/app/chain.js"></script>
+<script src="js/app/connection-map.js"></script>
+<script src="js/app/players.js"></script>
+<script src="js/app/after-match.js"></script>
+<script src="js/app/ask-claude.js"></script>
+<script src="js/app/save-pick.js"></script>
+<script src="js/app/tracker.js"></script>
+<script src="js/app/number-props.js"></script>
+<script src="js/app/import.js"></script>
+<script src="js/research/intro.js"></script>
+<script src="js/research/storage.js"></script>
+<script src="js/research/load.js"></script>
+<script src="js/research/run.js"></script>
+<script src="js/research/stats.js"></script>
+<script src="js/research/tune.js"></script>
+<script src="js/research/rules.js"></script>
+<script src="js/research/view.js"></script>
+<script src="js/research/events.js"></script>
+<script src="js/app/tools.js"></script>
+<script src="js/app/clubs.js"></script>
+<script src="js/app/themes.js"></script>
+<script src="js/app/famous.js"></script>
+<script src="js/app/season-starts.js"></script>
+<script src="js/app/event-library.js"></script>
+<script src="js/app/settings.js"></script>
+<script src="js/app/views.js"></script>
+<script src="js/app/main.js"></script>
+</body>
+</html>
