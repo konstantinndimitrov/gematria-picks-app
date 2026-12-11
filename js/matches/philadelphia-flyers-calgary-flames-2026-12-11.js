@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "philadelphia-flyers-calgary-flames-2026-12-11",
  "title": "Philadelphia Flyers vs Calgary Flames · Fri 11 Dec 2026",
- "notes": "NHL, Fri 11 Dec 2026 7pm ET at Xfinity Mobile Arena. Flyers 10-17-6 (26 pts, 8th Metropolitan, 15th East), lost 5 straight; Flames 14-17-2 (30 pts, 6th Pacific, 13th West), won 2 straight (3-2 over the Islanders on 10 Dec). Goalies (Daily Faceoff): Joseph Woll confirmed for Philadelphia (5-11-2, .885); Devin Cooley likely for Calgary (7-8-0, .899) after Wolf started on 10 Dec. Calgary have won the last 5 meetings; last one 4-3 OT at Calgary on 8 Nov 2026; Philadelphia's last win over Calgary was 6 Jan 2024. Out: PHI Vladar, Grebenkin; CGY Bahl, Huberdeau (Othmann, Pachal day-to-day). Records and season goals from ESPN, head-to-head from StatMuse, rosters and birth dates from ESPN. Career goals, goals vs the opponent and last-goal dates not found. Daily Faceoff has Philadelphia as -195 favourites.",
+ "notes": "NHL, Fri 11 Dec 2026 7pm ET at Xfinity Mobile Arena. Flyers 10-17-6 (26 pts, 8th Metropolitan, 15th East), lost 5 straight; Flames 14-17-2 (30 pts, 6th Pacific, 13th West), won 2 straight (3-2 over the Islanders on 10 Dec). Goalies (Daily Faceoff): Joseph Woll confirmed for Philadelphia (5-11-2, .885); Devin Cooley likely for Calgary (7-8-0, .899) after Wolf started on 10 Dec. Calgary have won the last 5 meetings; last one 4-3 OT at Calgary on 8 Nov 2026; Philadelphia's last win over Calgary was 6 Jan 2024. Out: PHI Vladar, Grebenkin; CGY Bahl, Huberdeau (Othmann, Pachal day-to-day). Records and season goals from ESPN, head-to-head from StatMuse, rosters and birth dates from ESPN. Career goals, goals vs the opponent and last-goal dates not found. Daily Faceoff has Philadelphia as -195 favourites. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-11",
@@ -71,7 +71,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cw": 339
    },
    {
     "name": "Ryan Huska",
@@ -98,7 +99,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cw": 127
    },
    {
     "name": "Joseph Woll",
@@ -108,7 +110,7 @@ PRESETS.push({
     "jersey": 53,
     "born": "1998-07-12",
     "gs": 0,
-    "ga": 0,
+    "ga": "",
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -125,7 +127,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "gw": 68
    },
    {
     "name": "Matvei Michkov",
@@ -135,7 +138,7 @@ PRESETS.push({
     "jersey": 39,
     "born": "2004-12-09",
     "gs": 14,
-    "ga": "",
+    "ga": 60,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -162,7 +165,7 @@ PRESETS.push({
     "jersey": 11,
     "born": "1997-03-11",
     "gs": 7,
-    "ga": "",
+    "ga": 232,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -189,7 +192,7 @@ PRESETS.push({
     "jersey": 71,
     "born": "2002-01-18",
     "gs": 6,
-    "ga": "",
+    "ga": 67,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -216,7 +219,7 @@ PRESETS.push({
     "jersey": 54,
     "born": "2004-07-01",
     "gs": 6,
-    "ga": "",
+    "ga": 6,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -243,7 +246,7 @@ PRESETS.push({
     "jersey": 22,
     "born": "1996-02-02",
     "gs": 5,
-    "ga": "",
+    "ga": 128,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -270,7 +273,7 @@ PRESETS.push({
     "jersey": 1,
     "born": "1997-05-25",
     "gs": 0,
-    "ga": 0,
+    "ga": "",
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -287,7 +290,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "gw": 19
    },
    {
     "name": "Joel Farabee",
@@ -297,7 +301,7 @@ PRESETS.push({
     "jersey": 86,
     "born": "2000-02-25",
     "gs": 11,
-    "ga": "",
+    "ga": 124,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -324,7 +328,7 @@ PRESETS.push({
     "jersey": 27,
     "born": "2002-11-14",
     "gs": 8,
-    "ga": "",
+    "ga": 53,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -351,7 +355,7 @@ PRESETS.push({
     "jersey": 17,
     "born": "1998-06-06",
     "gs": 7,
-    "ga": "",
+    "ga": 123,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -378,7 +382,7 @@ PRESETS.push({
     "jersey": 92,
     "born": "2006-03-01",
     "gs": 6,
-    "ga": "",
+    "ga": 12,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -405,7 +409,7 @@ PRESETS.push({
     "jersey": 16,
     "born": "1999-05-14",
     "gs": 6,
-    "ga": "",
+    "ga": 81,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",

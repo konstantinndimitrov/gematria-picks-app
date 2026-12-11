@@ -41,10 +41,71 @@ function plotHTML() {
   const by = R.ranked.map(o => ({ o, rows: L.filter(x => x.o === o).sort((a, b) => order[a.kind] - order[b.kind]) })).filter(x => x.rows.length);
   const counts = Object.keys(K).map(k => [k, L.filter(x => x.kind === k).length]).filter(([, n]) => n);
   return `<details class="plot" id="plotBox"${plotOpen ? ' open' : ''}>
-    <summary><span class="pl-t">Plot</span><span class="pl-s">Story links tied to these teams: events from their city or state, the coaches, the team names</span>
+    <summary><span class="pl-t">Plot</span><span class="pl-s">Player milestones tied to story themes, and links tied to these teams</span>
       <span class="pl-c">${counts.map(([k, n]) => `<i class="pk-${k}">${n} ${K[k].toLowerCase()}${n > 1 ? 's' : ''}</i>`).join('') || '<i>none found</i>'}</span></summary>
-    <div class="pl-body"><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
+    <div class="pl-body">${storiesHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
     ${by.map(({ o, rows }) => `<h3 style="--c:${OC[o]}">If ${esc(R.outcomes[o].label)}</h3><ul class="pl-list">${rows.map(x => `<li class="pk-${x.kind}">
       <span class="pl-k">${K[x.kind]}</span><div><b>${esc(x.rec)}</b><span class="pl-l">${esc(x.link)}</span><small>${esc(x.why)}</small></div></li>`).join('')}</ul>`).join('') || '<p class="muted">No story links for this match yet.</p>'}</div></details>`;
 }
 document.addEventListener('toggle', e => { if (e.target.id === 'plotBox') plotOpen = e.target.open; }, true);
+
+/* ---------- Player stories: a player's or coach's next milestone checked against the story themes ---------- */
+const ST_DAY = 864e5, stD = s => new Date(s + 'T12:00:00Z');
+function storyCiphers() { const on = Object.keys(CIPHERS).filter(k => (S.set.ciphers || {})[k]); return on.length ? on : ['ord', 'red', 'rev', 'rred']; }
+// every value of a phrase in the chosen ciphers: [{n, k}]
+const vals = (p, ks) => ks.map(k => ({ n: gem(p, k), k })).filter(x => x.n > 0);
+const cn = k => CIPHERS[k]?.short || k;
+// the numbers a person brings to the game: next milestone, current total, next season number, age, jersey
+function personNumbers(p, sport) {
+  const N = [], add = (n, what, main, rec) => { n = +n; if (Number.isInteger(n) && n > 0) N.push({ n, what, main: !!main, rec: !!rec, unit }); };
+  const unit = p.role === 'coach' ? 'win' : p.gw != null && p.gw !== '' ? 'win' : sport === 'mlb' ? 'home run' : 'goal';
+  const total = p.role === 'coach' ? p.cw : p.gw != null && p.gw !== '' ? p.gw : p.ga;
+  if (total !== '' && total != null && +total >= 0 && !(p.role === 'player' && +p.ga === 0 && (p.gw == null || p.gw === ''))) {
+    add(+total + 1, `next career ${unit} is his ${ord(+total + 1)}`, true, true); add(+total, `on ${total} career ${unit}s`, false, true);
+  }
+  if (p.role === 'player' && +p.gs >= 0 && p.gs !== '' && p.gs != null && !(p.gw != null && p.gw !== '')) add(+p.gs + 1, `next goal is his ${ord(+p.gs + 1)} of the season`, false, true);
+  if (p.born) { const b = stD(p.born), g = stD(S.game.date); let a = g.getUTCFullYear() - b.getUTCFullYear(); if (g < new Date(Date.UTC(g.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate(), 12))) a--; add(a, `${a} years old`); }
+  if (p.jersey) add(p.jersey, `wears ${p.jersey}`);
+  return N;
+}
+function playerStories() {
+  const g = S.game, ks = storyCiphers(), gd = stD(g.date), out = [];
+  for (const p of (g.people || []).filter(p => p.name && (p.role === 'coach' || p.role === 'player'))) {
+    const nums = personNumbers(p, g.sport); if (!nums.some(x => x.main)) continue;
+    const forms = [...new Set([p.name, p.name.split(/\s+/).slice(-1)[0], ...String(p.aliases || '').split(',').map(s => s.trim())].filter(s => s && s.length > 2))];
+    const nameVals = forms.flatMap(f => vals(f, ks).map(v => ({ ...v, f })));
+    for (const T of STORY_THEMES) {
+      const links = [], seen = new Set(), push = (t, w, r) => { if (!seen.has(t)) { seen.add(t); links.push({ t, w, r: !!r }); } };
+      const phr = T.phrases.flatMap(ph => vals(ph, ks).map(v => ({ ...v, ph })));
+      for (const x of nums) {
+        for (const [n, lab] of T.keys) if (n === x.n) push(`${x.what} = ${n} (${lab})`, x.main ? 3 : 2, x.rec);
+        for (const v of phr) if (v.n === x.n && v.n >= 10) push(`${x.what} ↔ "${v.ph}" = ${v.n} (${cn(v.k)})`, x.main ? 2 : 1, x.rec);
+      }
+      for (const a of nameVals) for (const b of phr) if (a.n === b.n && a.n >= 20) push(`"${a.f}" = ${a.n} (${cn(a.k)}) = "${b.ph}" (${cn(b.k)})`, 1);
+      for (const a of nameVals) for (const [n, lab] of T.keys) if (a.n === n && n >= 10) push(`"${a.f}" = ${n} (${cn(a.k)}) (${lab})`, 1);
+      for (const [dn, ds] of T.dates) {
+        const d = stD(ds), md = ds.slice(4), yr = gd.getUTCFullYear();
+        let last = stD(yr + md); if (last > gd) last = stD((yr - 1) + md); const next = stD(stD(yr + md) > gd ? yr + md : (yr + 1) + md);
+        const yrs = last.getUTCFullYear() - d.getUTCFullYear(), after = Math.round((gd - last) / ST_DAY), before = Math.round((next - gd) / ST_DAY);
+        for (const x of nums) {
+          if (yrs === x.n && yrs >= 10) push(`${x.what}, in the ${ord(yrs)} year since ${dn}`, x.main ? 2 : 1, x.rec);
+          if (after === x.n && after > 0) push(`${x.what}, ${after} days after the anniversary of ${dn}`, x.main ? 2 : 1, x.rec);
+          if (before === x.n && before > 0) push(`${x.what}, ${before} days before the anniversary of ${dn}`, x.main ? 2 : 1, x.rec);
+        }
+        for (const a of nameVals) if (yrs === a.n && yrs >= 10) push(`"${a.f}" = ${yrs} (${cn(a.k)}), ${yrs} years since ${dn}`, 1);
+      }
+      const score = links.reduce((s, l) => s + l.w, 0);
+      if (links.some(l => l.r) && links.length >= 3 && score >= 5) { // a story must touch the record itself
+        const m = nums.find(x => x.main), key = T.keys.find(([n]) => n === m.n);
+        out.push({ p, T, links: links.sort((a, b) => b.r - a.r || b.w - a.w), score, head: `${p.name} can ${m.unit === 'win' ? 'earn' : m.unit === 'home run' ? 'hit' : 'score'} career ${m.unit} ${m.n}${key ? ` (${key[1]})` : ''}` });
+      }
+    }
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+function storiesHTML() {
+  let L = []; try { L = playerStories(); } catch (e) {}
+  if (!L.length) return '<h3 class="pl-h">Player stories</h3><p class="muted small">No player or coach milestone ties to a story theme here yet. Stories need career totals (goals, wins) in the match file.</p>';
+  return `<h3 class="pl-h">Player stories</h3><ul class="pl-list">${L.slice(0, 8).map(s => `<li class="pk-story"><span class="pl-k">${esc(s.T.name.split(' /')[0])}</span><div>
+    <b>${esc(s.head)}</b><small>${esc(nm(s.p.side))} · ${s.links.length} links</small><ul class="pl-sub">${s.links.map(l => `<li>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
+}

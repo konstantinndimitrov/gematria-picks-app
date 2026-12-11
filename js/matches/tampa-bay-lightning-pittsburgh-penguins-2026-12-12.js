@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "tampa-bay-lightning-pittsburgh-penguins-2026-12-12",
  "title": "Tampa Bay Lightning vs Pittsburgh Penguins · Sat 12 Dec 2026",
- "notes": "NHL, Sat 12 Dec 2026 3:30pm ET at Benchmark International Arena. Lightning 17-10-3 (37 pts, 3rd Atlantic, 5th East), lost 5-1 to Boston on 10 Dec; Penguins 12-18-2 (26 pts, 7th Metropolitan, 14th East), lost at Florida on 10 Dec. First meeting this season; last meetings: Pittsburgh won 4-3 at Tampa on 4 Dec 2025, Tampa won 6-3 at home on 2 Apr 2026. Goalies unconfirmed (Daily Faceoff): Vasilevskiy for Tampa (13-8-2, .897), Murashov for Pittsburgh (5-7-1, .889). Kucherov and Cirelli are day-to-day; Tampa also without Hagel, Holmberg, O'Reilly, Lilleberg, Geekie. Pittsburgh out: Soderblom, Chinakhov, Graves. Records and season goals from ESPN; career goals and goals vs the opponent from StatMuse (Guentzel's 0 vs Pittsburgh not rechecked). Home/road splits not double-checked.",
+ "notes": "NHL, Sat 12 Dec 2026 3:30pm ET at Benchmark International Arena. Lightning 17-10-3 (37 pts, 3rd Atlantic, 5th East), lost 5-1 to Boston on 10 Dec; Penguins 12-18-2 (26 pts, 7th Metropolitan, 14th East), lost at Florida on 10 Dec. First meeting this season; last meetings: Pittsburgh won 4-3 at Tampa on 4 Dec 2025, Tampa won 6-3 at home on 2 Apr 2026. Goalies unconfirmed (Daily Faceoff): Vasilevskiy for Tampa (13-8-2, .897), Murashov for Pittsburgh (5-7-1, .889). Kucherov and Cirelli are day-to-day; Tampa also without Hagel, Holmberg, O'Reilly, Lilleberg, Geekie. Pittsburgh out: Soderblom, Chinakhov, Graves. Records and season goals from ESPN; career goals and goals vs the opponent from StatMuse (Guentzel's 0 vs Pittsburgh not rechecked). Home/road splits not double-checked. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-12",
@@ -71,7 +71,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cw": 639
    },
    {
     "name": "Dan Muse",
@@ -98,7 +99,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cw": 53
    },
    {
     "name": "Andrei Vasilevskiy",
@@ -108,7 +110,7 @@ PRESETS.push({
     "jersey": 88,
     "born": "1994-07-25",
     "gs": 0,
-    "ga": 0,
+    "ga": "",
     "gsVs": 0,
     "gaVs": 0,
     "gsVenue": "",
@@ -125,7 +127,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "gw": 383
    },
    {
     "name": "Jake Guentzel",
@@ -270,7 +273,7 @@ PRESETS.push({
     "jersey": 1,
     "born": "2004-04-01",
     "gs": 0,
-    "ga": 0,
+    "ga": "",
     "gsVs": 0,
     "gaVs": 0,
     "gsVenue": "",
@@ -287,7 +290,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "gw": 6
    },
    {
     "name": "Evgeni Malkin",
