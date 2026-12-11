@@ -43,7 +43,8 @@ function drawWeb() {
   ms.forEach((m, i) => { const y = yN(i); nodes += `<g class="nnode node" data-focus="num:${i}" tabindex="0" role="button" aria-label="${m.e.n}: ${esc(m.e.t)}. Show how it connects" style="--d:${(0.25 + i * 0.05).toFixed(2)}s"><circle class="halo" cx="${xn}" cy="${y}" r="28" fill="var(--accent)" opacity="0"/><circle cx="${xn}" cy="${y}" r="21" fill="var(--node)" stroke="var(--accent-line)" stroke-width="1.5"/><text x="${xn}" y="${y + 5}" text-anchor="middle" font-size="${narrow ? 13 : 15}" font-weight="700" fill="var(--node-ink)" style="stroke:none;font-family:var(--font-num)">${m.e.n}</text>${narrow ? '' : `<text class="rlab" x="${xr + 6}" y="${y + 5.5}" font-size="${fs}" fill="currentColor">${esc(fit(m.e.t, Wd - xr - 4))}</text>`}</g>`; });
   svg.innerHTML = `<rect class="bg" x="-5000" y="-5000" width="10000" height="10000" fill="transparent"/><g class="edges">${edges}</g><g class="nodes">${nodes}</g>`;
   svg.setAttribute('height', H); fig.style.height = H + 'px';
-  if (fresh || !webVB) setVB(svg, [0, 0, Wd, H]);
+  // always start from the whole map at its new size; a selected number re-zooms below (applyFocus)
+  cancelAnimationFrame(webAnim); setVB(svg, [0, 0, Wd, H]);
   svg.classList.toggle('fresh', fresh);
   if (fresh && !reduceMotion()) setTimeout(() => { svg.classList.remove('fresh'); svg.querySelectorAll('.edge.draw').forEach(p => { p.classList.remove('draw'); settleEdge(p); }); }, 1400);
   else svg.querySelectorAll('.edge').forEach(p => { p.classList.remove('draw'); settleEdge(p); });
@@ -159,7 +160,8 @@ document.addEventListener('click', e => {
   if (mf || msd) { if (mf) webExact = mf.dataset.mf === 'exact'; if (msd) webSide = msd.dataset.ms;
     wrap.querySelectorAll('[data-mf]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.mf === 'exact') === webExact));
     wrap.querySelectorAll('[data-ms]').forEach(x => x.setAttribute('aria-pressed', x.dataset.ms === webSide));
-    webFocus = null; hideTip(); applyFocus(false); webDrawn = ''; drawWeb(); return; }
+    webFocus = null; hideTip(); cancelAnimationFrame(webAnim); wrap.classList.remove('focused'); const pn = wrap.querySelector('.focus'); if (pn) { pn.classList.remove('on'); pn.hidden = true; }
+    webVB = null; webDrawn = ''; drawWeb(); return; }
   if (e.target.closest('[data-full]')) setFull(wrap, !wrap.classList.contains('full'));
 }, true);
 const webRO = new ResizeObserver(() => drawWeb()); webRO.observe($('predBody')); webRO.observe($('playersBody'));
