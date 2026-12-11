@@ -43,7 +43,7 @@ function plotHTML() {
   return `<details class="plot" id="plotBox"${plotOpen ? ' open' : ''}>
     <summary><span class="pl-t">Plot</span><span class="pl-s">Player milestones tied to story themes, and links tied to these teams</span>
       <span class="pl-c">${counts.map(([k, n]) => `<i class="pk-${k}">${n} ${K[k].toLowerCase()}${n > 1 ? 's' : ''}</i>`).join('') || '<i>none found</i>'}</span></summary>
-    <div class="pl-body">${storiesHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
+    <div class="pl-body">${storiesHTML()}${firstHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
     ${by.map(({ o, rows }) => `<h3 style="--c:${OC[o]}">If ${esc(R.outcomes[o].label)}</h3><ul class="pl-list">${rows.map(x => `<li class="pk-${x.kind}">
       <span class="pl-k">${K[x.kind]}</span><div><b>${esc(x.rec)}</b><span class="pl-l">${esc(x.link)}</span><small>${esc(x.why)}</small></div></li>`).join('')}</ul>`).join('') || '<p class="muted">No story links for this match yet.</p>'}</div></details>`;
 }
@@ -123,4 +123,41 @@ function storiesHTML() {
   if (!L.length) return '<h3 class="pl-h">Player stories</h3><p class="muted small">No player or coach milestone ties to a story theme here yet. Stories need career totals (goals, wins) in the match file.</p>';
   return `<h3 class="pl-h">Player stories</h3><ul class="pl-list">${L.slice(0, 8).map(s => `<li class="pk-story"><span class="pl-k">${esc(s.T.name.split(' /')[0])}</span><div>
     <b>${esc(s.head)}</b>${s.game ? `<span class="pl-l">Span: ${esc(s.game.t.split(':')[0])} – ${esc(s.game.t.split(': ').slice(1).join(': '))}</span>` : ''}<small>${esc(nm(s.p.side))} · ${s.links.length} links</small><ul class="pl-sub">${s.links.map(l => `<li>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
+}
+
+/* ---------- First goalscorer: first-goal phrases checked against each player (display only) ---------- */
+const big = k => !/red/i.test(k) && !/red/i.test(CIPHERS[k]?.name || '');
+function firstScorerStories() {
+  const g = S.game, ks = storyCiphers(), out = [];
+  const fp = FIRST_PHRASES.map(ph => ({ ph, v: Object.fromEntries(ks.map(k => [k, gem(ph, k)])) }));
+  const themeVals = STORY_THEMES.flatMap(T => [...T.phrases.flatMap(ph => ks.map(k => ({ n: gem(ph, k), k, ph, T }))), ...T.keys.map(([n, lab]) => ({ n, k: null, ph: lab, T }))]);
+  for (const p of (g.people || []).filter(p => p.role === 'player' && p.name && (p.gw == null || p.gw === ''))) {
+    if (+p.ga === 0 && p.ga !== '' && p.ga != null && !(+p.gs > 0)) continue; // goalies kept as ga 0 in older files
+    const forms = [...new Set([p.name, p.name.split(/\s+/).slice(-1)[0], ...String(p.aliases || '').split(',').map(s => s.trim())].filter(s => s && s.length > 2))];
+    const nums = personNumbers(p, g.sport).filter(x => x.n >= 10);
+    const nameBig = forms.flatMap(f => ks.filter(big).map(k => ({ n: gem(f, k), k, f }))).filter(v => v.n >= 60);
+    const links = [], seen = new Set(), push = (t, w) => { if (!seen.has(t)) { seen.add(t); links.push({ t, w }); } };
+    for (const f of fp) {
+      for (const nf of forms) {
+        const same = ks.filter(k => f.v[k] >= 20 && f.v[k] === gem(nf, k));
+        if (same.length >= 2) push(`"${f.ph}" = "${nf}" in ${same.length} ciphers (${same.map(k => `${cn(k)} ${f.v[k]}`).join(', ')})`, 4);
+        // single matches only count in the big-number ciphers (reductions collide too often)
+        else for (const k of ks.filter(big)) for (const k2 of ks.filter(big)) if (f.v[k] >= 60 && f.v[k] === gem(nf, k2)) push(`"${f.ph}" = ${f.v[k]} (${cn(k)}) = "${nf}" (${cn(k2)})`, 2);
+        // the same two numbers in swapped ciphers
+        for (const [a, b] of [['red', 'rred'], ['ord', 'rev']]) if (ks.includes(a) && ks.includes(b) && f.v[a] >= 20 && f.v[a] === gem(nf, b) && f.v[b] === gem(nf, a)) push(`"${f.ph}" and "${nf}" swap the same pair: ${f.v[a]} / ${f.v[b]} (${cn(a)} ↔ ${cn(b)})`, 3);
+      }
+      for (const x of nums) for (const k of ks) if (f.v[k] === x.n && (big(k) || x.n === +p.jersey)) push(`"${f.ph}" = ${x.n} (${cn(k)}) ↔ ${x.what}`, x.game ? 2 : 1);
+      // a theme only joins in when the phrase, the theme and the player's own name all share the number
+      for (const t of themeVals) for (const k of ks.filter(big)) { const own = nameBig.find(v => v.n === t.n); if (own && f.v[k] === t.n && (!t.k || big(t.k))) push(`"${f.ph}" = ${t.n} (${cn(k)}) = ${t.k ? `"${t.ph}" (${cn(t.k)})` : t.ph} = "${own.f}" (${cn(own.k)}) · ${t.T.name}`, 1); }
+    }
+    const score = links.reduce((s, l) => s + l.w, 0), strong = links.filter(l => l.w >= 3).length, name = links.filter(l => l.w >= 2).length;
+    if (strong >= 1 && name >= 3) out.push({ p, links: links.sort((a, b) => b.w - a.w), score });
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+function firstHTML() {
+  let L = []; try { L = firstScorerStories(); } catch (e) {}
+  if (!L.length) return '';
+  return `<h3 class="pl-h">First goalscorer</h3><ul class="pl-list">${L.slice(0, 4).map(s => `<li class="pk-first"><span class="pl-k">First goal</span><div>
+    <b>${esc(s.p.name)} to score first</b><small>${esc(nm(s.p.side))} · ${s.links.length} links</small><ul class="pl-sub">${s.links.slice(0, 10).map(l => `<li>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
 }
