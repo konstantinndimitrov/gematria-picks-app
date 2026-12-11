@@ -2,8 +2,8 @@
    its city, state, country, nickname or arena shares one of these words. The note says why it's tied. */
 const EVENT_TIES = {
   '9/11 attacks': { tags: ['New York', 'New Jersey', 'Pennsylvania', 'Pittsburgh', 'Philadelphia', 'Washington', 'Virginia', 'Boston', 'Massachusetts', 'Newark'], notes: { Boston: 'two of the hijacked planes left Boston', Massachusetts: 'two of the hijacked planes left Boston', Pennsylvania: 'Flight 93 came down in Pennsylvania', Pittsburgh: 'Flight 93 came down in Pennsylvania', Philadelphia: 'Flight 93 came down in Pennsylvania', Newark: 'Flight 93 took off from Newark', 'New Jersey': 'Flight 93 took off from Newark', Washington: 'the Pentagon was hit', Virginia: 'the Pentagon was hit' } },
-  'World Trade Center opened': { tags: ['New York'] },
-  'One World Trade Center opened': { tags: ['New York'] },
+  'World Trade Center opened': { tags: ['New York', 'New Jersey', 'Pennsylvania', 'Pittsburgh', 'Philadelphia', 'Washington', 'Boston', 'Massachusetts', 'Newark'], notes: { Boston: 'the towers that two Boston planes hit on 9/11', Massachusetts: 'the towers that two Boston planes hit on 9/11', 'New Jersey': 'the towers hit on 9/11 (Flight 93 left Newark)', Newark: 'the towers hit on 9/11 (Flight 93 left Newark)', Pennsylvania: 'the towers hit on 9/11 (Flight 93 came down in Pennsylvania)', Pittsburgh: 'the towers hit on 9/11 (Flight 93 came down in Pennsylvania)', Philadelphia: 'the towers hit on 9/11 (Flight 93 came down in Pennsylvania)', Washington: 'the towers hit on 9/11, the same day as the Pentagon' } },
+  'One World Trade Center opened': { tags: ['New York', 'New Jersey', 'Pennsylvania', 'Pittsburgh', 'Philadelphia', 'Washington', 'Boston', 'Massachusetts', 'Newark'], notes: { Boston: 'built after 9/11; two of the planes left Boston', Massachusetts: 'built after 9/11; two of the planes left Boston', 'New Jersey': 'built after 9/11; Flight 93 left Newark', Newark: 'built after 9/11; Flight 93 left Newark', Pennsylvania: 'built after 9/11; Flight 93 came down in Pennsylvania', Pittsburgh: 'built after 9/11; Flight 93 came down in Pennsylvania', Philadelphia: 'built after 9/11; Flight 93 came down in Pennsylvania', Washington: 'built after 9/11; the Pentagon was hit' } },
   '1993 WTC bombing': { tags: ['New York', 'New Jersey'], notes: { 'New Jersey': 'the bombers were based in Jersey City' } },
   'Oklahoma City bombing': { tags: ['Oklahoma'] },
   'Timothy McVeigh executed': { tags: ['Oklahoma', 'Indiana'], notes: { Indiana: 'executed in Terre Haute, Indiana' } },
@@ -25,7 +25,7 @@ const EVENT_TIES = {
   'NFL founded': { tags: ['NFL', 'Canton', 'Ohio'], notes: { Ohio: 'the NFL was founded in Canton, Ohio' } },
   'NHL founded': { tags: ['NHL', 'Montreal', 'Toronto', 'Ottawa'], notes: { Montreal: 'the NHL was founded in Montreal' } },
   'NBA founded': { tags: ['NBA', 'New York'] },
-  'Super Bowl LI in Houston': { tags: ['Houston', 'Texas', 'Atlanta', 'Boston', 'Massachusetts', 'Patriots', 'Falcons'] },
+  'Super Bowl LI in Houston': { tags: ['Houston', 'Texas', 'Atlanta', 'Boston', 'Massachusetts', 'Patriots', 'Falcons'], notes: { Boston: 'the Patriots (Boston area) won it', Massachusetts: 'the Patriots won it', Atlanta: 'the Falcons lost it' } },
   'Yale founded': { tags: ['Connecticut', 'New Haven'] },
   'Skull and Bones founded': { tags: ['Connecticut', 'New Haven'] },
   'Jesuits approved by the Pope': { tags: ['Rome', 'Italy', 'Spain'] },
