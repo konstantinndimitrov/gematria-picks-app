@@ -138,7 +138,7 @@ PRESETS.push({
    {
     "name": "Jake Guentzel",
     "role": "player",
-    "aliases": "",
+    "aliases": "Jacob Guentzel",
     "side": "home",
     "jersey": 59,
     "born": "1994-10-06",
