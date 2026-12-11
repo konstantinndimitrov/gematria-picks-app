@@ -92,7 +92,7 @@ function renderPrediction() {
   body.innerHTML = `<section class="hero2">
     <div class="h-top"><div><div class="h-date">${esc(R.dateLabel)}${g.time ? ` · ${esc(g.time)}` : ''}${SPORTS[g.sport] ? ` · ${esc(SPORTS[g.sport].label)}` : ''}</div>
       <h1>${esc(nm('home'))} <span class="vs">vs</span> ${esc(nm('away'))}</h1>
-      <div class="h-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(esc).join('<i>·</i>')}</div></div>
+      <div class="h-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('<i>·</i>')}</div></div>
       ${hasRec ? '<div class="acts"><button class="pri" id="saveBtn">Save pick</button><button id="copyBtn">Copy write-up</button></div>' : ''}</div>
     ${hasRec ? `<div class="h-stats">
         <div class="h-stat"><span>Pick</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${lead ? '' : `<small>No clear lean${R.outcomes.draw && R.outcomes.draw.proj > top.proj ? `. A draw needs a ${S.set.drawGap ?? 10}-point lead` : ''}</small>`}</div>
