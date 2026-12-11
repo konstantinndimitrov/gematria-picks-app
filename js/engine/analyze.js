@@ -1,0 +1,454 @@
+/* ===== Gematria engine · The match decode: sources, records, outcomes, scores and players ===== */
+/* --- main analysis ---
+   1. decode every word, date and number around the match (signals), then link them by prime/composite position
+   2. list the record numbers each possible result would create
+   3. cross-reference: score each record number by the signals that hit it, with convergence, web, team affinity and span-chain bonuses
+   4. refill the records with random nearby numbers to get the chance level, then project each result
+   5. do the same for scorelines and for goalscorers */
+// a person is a coach or a player; files can say so, otherwise anyone with no playing stats is a coach
+const PLAYER_KEYS = ['debut', 'signed', 'firstGoal', 'gpClub', 'gsClub', 'jersey', 'gs', 'ga', 'gsVs', 'gaVs', 'gsVenue', 'gaVenue', 'lastGoal', 'lastVs', 'lastHome', 'lastAway', 'lastOther', 'tallies', 'gpVs'];
+const roleOf = p => p.role === 'coach' || p.role === 'player' ? p.role : PLAYER_KEYS.some(k => p[k] !== '' && p[k] != null) ? 'player' : 'coach';
+function analyze(g, s) {
+  const cips = Object.keys(CIPHERS).filter(k => s.ciphers[k]);
+  const gt = pd(g.date);
+  if (isNaN(gt)) return { error: 'Set a match date.' };
+  const stat = s.stat || '', W1 = word(stat), w1 = W1.toLowerCase();
+  const base = [], fams = new Map();
+  let famId = 0;
+  let curPerson = null, curRole = null;
+  const add = (n, t, cat, owner = null, key = t, fam = null, form = null, meta = null) => {
+    if (!Number.isInteger(n) || n < 1 || s.cats[cat] === false) return; // exact whole numbers only, nothing rounded
+    const x = { n, t, cat, owner, key, fam, form, person: curPerson, role: curPerson ? curRole : null, ...(meta || {}) };
+    base.push(x); if (fam != null) fams.get(fam).members.push(x);
+  };
+  const satOK = (k, v) => (k !== 'sat' && k !== 'rsat') || v >= (s.satMin ?? 300);
+  const variants = p => { const out = [p]; if (/ and /i.test(p)) out.push(p.replace(/ and /gi, ' & ')); if (/&/.test(p)) out.push(p.replace(/\s*&\s*/g, ' and ')); return out; };
+  const phrase = (p, cat, owner = null) => { p = String(p || '').trim(); if (!p) return; for (const v of variants(p)) for (const k of cips) if (satOK(k, gem(v, k))) add(gem(v, k), `"${v}" = ${gem(v, k)} (${CIPHERS[k].short})`, cat, owner, `"${v}"`, null, null, { ph: v, ck: k }); };
+  // a span family: every form of one span (days, weeks+days, months+days...) so chains can be found
+  const spanFam = (a, b, label, cat, owner, ext, meta = {}) => {
+    const id = famId++; fams.set(id, { id, label, from: a, to: b, members: [], ...meta });
+    const seenN = new Set(); for (const x of (ext ? spansX : spans)(a, b, s.inclusive)) { if (seenN.has(x.n)) continue; seenN.add(x.n); add(x.n, `${x.t} ${label}`, cat, owner, `${x.t} ${label}`, id, x.form, { span: { from: a, to: b, read: x.t } }); }
+  };
+  const dateAsNum = (t, label, cat, owner) => { const [M, D] = md2(t); add(+`${M}${D}`, `${label} ${M}/${D} → ${M}${D}`, cat, owner); if (M !== D) add(+`${D}${M}`, `${label} ${D}/${M} → ${D}${M}`, cat, owner); };
+  const teams = { home: g.home || {}, away: g.away || {} };
+  const nameOf = side => teams[side].name || (side === 'home' ? 'Home' : 'Away');
+  for (const side of ['home', 'away']) { const t = teams[side]; phrase(t.name, 'team', side); for (const a of String(t.aliases || '').split(',')) phrase(a, 'team', side); phrase(t.city, 'team', side); }
+  if (s.useLib) for (const p of s.library || []) phrase(p, 'lib');
+
+  // the date itself
+  const d = new Date(gt), wd = WD[d.getUTCDay()], mo = MONTHS[d.getUTCMonth()], dn = d.getUTCDate(), M = d.getUTCMonth() + 1;
+  phrase(wd, 'datec'); phrase(`${mo} ${ord(dn)}`, 'datec'); phrase(`${mo} ${dn}`, 'datec');
+  const ruler = RULER[wd]; phrase(ruler, 'datec'); for (const k of cips) if (satOK(k, gem(ruler, k))) add(gem(ruler, k), `${wd} is ruled by ${ruler}: "${ruler}" = ${gem(ruler, k)} (${CIPHERS[k].short})`, 'datec', null, `"${ruler}"`);
+  dateAsNum(gt, 'match date', 'datec');
+  let ms = gt; const tm = /^(\d{1,2}):(\d{2})$/.exec(g.time || '');
+  if (tm) ms += (+tm[1] * 60 + +tm[2]) * 6e4 - (+g.tz || 0) * 36e5;
+  const sk = sky(ms), moonSign = g.moonOverride || sk.moon;
+  phrase(moonSign, 'sky'); phrase(sk.sun, 'sky'); phrase(sk.phase, 'sky');
+  const mRuler = SIGN_RULER[moonSign]; if (mRuler) for (const k of cips) if (satOK(k, gem(mRuler, k))) add(gem(mRuler, k), `the Moon is in ${moonSign}, ruled by ${mRuler}: "${mRuler}" = ${gem(mRuler, k)} (${CIPHERS[k].short})`, 'sky', null, `"${mRuler}"`, null, null, { ph: mRuler, ck: k });
+  // the Moon's % lit is shown with the sky info but never connected
+  // the Moon's age is a fraction of days cut to a whole number, so like % lit it is shown but never connected
+  add(bln(ms), `Brown Lunation #${bln(ms)}`, 'sky');
+  for (const p of g.phrases || []) phrase(p, 'phrase');
+  const facts = new Map();
+  const fact = (n, label) => { if (n >= 1 && !facts.has(n)) facts.set(n, label); };
+  // date calculator rows: the five numerologies and the day of year (above "Days left in year") weigh DCALC_TOP, the rest 1
+  dateNums(gt).forEach((x, i) => { if (x.kind !== 'doy') add(x.n, `${x.n} date numerology: ${x.t}`, 'num', null, undefined, null, null, { dw: i < 5 ? DCALC_TOP : 1 }); if (!x.kind && i < 5) fact(x.n, `date numerology ${x.n}`); });
+  const dy = doy(gt), left = diy(gt) - dy;
+  add(dy, `${ord(dy)} day of the year`, 'doy', null, undefined, null, null, { dw: DCALC_TOP }); add(left, `${left} days left in the year`, 'doy', null, undefined, null, null, { dw: 1 }); add(dn, `the ${ord(dn)} of the month`, 'doy', null, undefined, null, null, { dw: 1 });
+  fact(dn, `the ${ord(dn)} of the month`); fact(dy, `day ${dy} of the year`); fact(left, `${left} days left in the year`);
+  // the match-day numbers spelled out and decoded ("one hundred sixteen")
+  for (const [n, l] of [...facts]) if (n >= 10 && n < 10000) { const w = numWords(n); for (const k of cips) { const v = gem(w, k); if (satOK(k, v)) add(v, `${l} in words: "${w}" = ${v} (${CIPHERS[k].short})`, 'num', null, `"${w}"`, null, null, { ph: w, ck: k, nw: true }); } }
+
+  // people
+  for (const p of g.people || []) {
+    if (!p.name) continue;
+    curPerson = p.name; curRole = roleOf(p);
+    const ow = p.side === 'home' || p.side === 'away' ? p.side : null, opp = nameOf(p.side === 'home' ? 'away' : 'home');
+    const forms = s.nameForms !== false ? nameForms(p.name) : [{ t: p.name, form: 'full' }];
+    for (const f of forms) phrase(f.t, 'name', ow);
+    for (const a of String(p.aliases || '').split(',')) phrase(a, 'name', ow);
+    if (W1 && (has(p.gs) || has(p.ga) || p.tallies)) { phrase(`${p.name} ${W1}`, 'name', ow); const sur = forms.find(f => f.form === 'surname'); if (sur) phrase(`${sur.t} ${W1}`, 'name', ow); }
+    if (W1 === 'Goal' && s.goalPhrases !== false && curRole === 'player') for (const t of goalPhrases(p, forms)) if (!new RegExp(` ${W1}$`).test(t) || !(has(p.gs) || has(p.ga) || p.tallies)) phrase(t, 'name', ow);
+    if (has(p.jersey)) add(+p.jersey, `${p.name} wears #${p.jersey}`, 'jersey', ow);
+    if (has(p.gp)) add(+p.gp + 1, `${p.name}'s ${ord(+p.gp + 1)} career game`, 'count', ow);
+    if (has(p.gpVs)) add(+p.gpVs + 1, `${p.name}'s ${ord(+p.gpVs + 1)} game vs ${opp}`, 'count', ow);
+    if (has(p.gpClub)) add(+p.gpClub + 1, `${p.name}'s ${ord(+p.gpClub + 1)} game for ${nameOf(p.side === 'away' ? 'away' : 'home')}`, 'count', ow);
+    // signing dates (p.signed) are kept in the data but never connected
+    for (const [k, lab] of [['debut', 'club debut'], ['firstGoal', `first ${w1 || 'goal'} for the club`]]) {
+      const t = pd(p[k]); if (isNaN(t) || t >= gt) continue;
+      const lbl = `${p.name}'s ${lab}`;
+      spanFam(t, gt, `since ${lbl} (${fmt(t)} → ${fmt(gt)})`, 'pmile', ow, true);
+      const an = anniv(t, gt);
+      if (an.last === gt) add(an.yearsLast, `match is on the ${ord(an.yearsLast)} anniversary of ${p.name}'s ${lab}`, 'pmile', ow);
+      else if (an.last !== t) spanFam(an.last, gt, `after the anniversary of ${p.name}'s ${lab} (${fmt(an.last)} → ${fmt(gt)})`, 'pmile', ow, false);
+      spanFam(gt, an.next, `before the anniversary of ${p.name}'s ${lab} (${fmt(gt)} → ${fmt(an.next)})`, 'pmile', ow, false);
+    }
+    const bt = pd(p.born);
+    if (!isNaN(bt) && bt < gt) {
+      const an = anniv(bt, gt);
+      add(an.yearsLast, `${p.name} is ${an.yearsLast} years old`, 'age', ow);
+      if (an.last === gt) add(an.yearsLast, `match is on ${p.name}'s ${ord(an.yearsLast)} birthday`, 'bday', ow);
+      else spanFam(an.last, gt, `after ${p.name}'s birthday (${fmt(an.last)} → ${fmt(gt)})`, 'bday', ow, false);
+      spanFam(gt, an.next, `before ${p.name}'s birthday (${fmt(gt)} → ${fmt(an.next)})`, 'bday', ow, false);
+      dateAsNum(bt, `${p.name} born`, 'bday', ow);
+      spanFam(bt, gt, `since ${p.name} was born (${fmt(bt)} → ${fmt(gt)})`, 'bday', ow, true);
+      { const by = new Date(bt).getUTCFullYear(), bd = doy(bt); add(by, `${p.name} was born in ${by}`, 'bday', ow); add(bd, `${p.name} was born on day ${bd} of the year`, 'bday', ow); add(diy(bt) - bd, `${p.name} was born with ${diy(bt) - bd} days left in the year`, 'bday', ow); }
+    }
+    const goalDates = [];
+    if (p.lastGoal) goalDates.push([p.lastGoal, `${p.name}'s last ${w1 || 'goal'}`]);
+    if (p.lastVs) goalDates.push([p.lastVs, `${p.name}'s last ${w1 || 'goal'} vs ${opp}`]);
+    if (p.lastHome) goalDates.push([p.lastHome, `${p.name}'s last ${w1 || 'goal'} at home`]);
+    if (p.lastAway) goalDates.push([p.lastAway, `${p.name}'s last ${w1 || 'goal'} away`]);
+    for (const part of String(p.lastOther || '').split(',')) { const m = /^(.*?)\s*(\d{4}-\d{2}-\d{2})\s*$/.exec(part.trim()); if (m) goalDates.push([m[2], `${p.name}'s last ${w1 || 'goal'} ${m[1] || ''}`.trim()]); }
+    for (const [ds, lab] of goalDates) { const t = pd(ds); if (!isNaN(t) && t < gt) spanFam(t, gt, `since ${lab} (${fmt(t)} → ${fmt(gt)})`, 'drought', ow, true); }
+    curPerson = null; curRole = null;
+  }
+  // team result dates
+  const TD = [['lastWin', 'last win'], ['lastLoss', 'last loss'], ['lastDraw', 'last draw'], ['lastWinVenue', 'last win {ven}'], ['lastLossVenue', 'last loss {ven}'], ['lastDrawVenue', 'last draw {ven}'],
+    ['lastWinVs', 'last win vs {opp}'], ['lastLossVs', 'last loss vs {opp}'], ['lastDrawVs', 'last draw vs {opp}'], ['lastWinVsVenue', 'last win vs {opp} {ven}'], ['lastLossVsVenue', 'last loss vs {opp} {ven}']];
+  for (const side of ['home', 'away']) for (const [k, lab] of TD) {
+    const t = pd(teams[side][k]); if (isNaN(t) || t >= gt) continue;
+    const l = lab.replace('{opp}', nameOf(side === 'home' ? 'away' : 'home')).replace('{ven}', side === 'home' ? 'at home' : 'on the road');
+    dateAsNum(t, `${nameOf(side)}'s ${l}`, 'teamdate', side);
+    spanFam(t, gt, `since ${nameOf(side)}'s ${l} (${fmt(t)} → ${fmt(gt)})`, 'teamdate', side, true);
+  }
+  // key dates and the event library
+  const dated = [...(g.keyDates || []).filter(k => k.label).map(k => ({ name: k.label, date: k.date, cat: 'ann' })), ...(s.events || []).map(e => ({ name: e.name, date: e.date, cat: 'ev_' + (e.group || 'mine'), annual: e.annual }))];
+  for (const e of dated) {
+    const et = pd(e.date); if (isNaN(et)) continue;
+    if (!e.annual) {
+      if (et < gt) spanFam(et, gt, `since ${e.name} (${fmt(et)} → ${fmt(gt)})`, e.cat, null, true);
+      else if (et > gt) spanFam(gt, et, `before ${e.name} (${fmt(gt)} → ${fmt(et)})`, e.cat, null, true);
+      if (et >= Date.UTC(1923, 0, 17)) add(bln(et), `${e.name} fell in Brown Lunation #${bln(et)}`, e.cat);
+    }
+    if (et < gt || e.annual) {
+      const an = anniv(et, gt);
+      if (an.last === gt) add(e.annual ? dn : an.yearsLast, e.annual ? `match is on ${e.name}` : `match is on the ${ord(an.yearsLast)} anniversary of ${e.name}`, e.cat);
+      else if (e.annual || an.last !== et) spanFam(an.last, gt, `after ${e.annual ? '' : 'the anniversary of '}${e.name} (${fmt(an.last)} → ${fmt(gt)})`, e.cat, null, false);
+      spanFam(gt, an.next, `before ${e.annual ? '' : `the ${ord(an.yearsNext)} anniversary of `}${e.name} (${fmt(gt)} → ${fmt(an.next)})`, e.cat, null, false);
+    }
+    const eDoy = doy(et), eLeft = diy(et) - eDoy;
+    add(eDoy, `${e.name} fell on day ${eDoy} of the year`, e.cat); add(eLeft, `${e.name} fell with ${eLeft} days left in the year`, e.cat);
+    dateAsNum(et, e.name, e.cat);
+    if (!e.annual) add(new Date(et).getUTCFullYear(), `${e.name} in ${new Date(et).getUTCFullYear()}`, e.cat);
+  }
+  // club history: founded, stadium, trophies and other club dates (from the Clubs library)
+  const clubDate = (label, ds, cat, owner, person) => {
+    const v = String(ds || '').trim(); if (!v) return;
+    if (/^\d{4}$/.test(v)) { const age = d.getUTCFullYear() - +v; if (age >= 1) add(age, `${label} ${v}: ${age} years`, cat, owner); return; }
+    const et = pd(v); if (isNaN(et) || et >= gt) return;
+    spanFam(et, gt, `since ${label} (${fmt(et)} → ${fmt(gt)})`, cat, owner, true);
+    const an = anniv(et, gt);
+    if (an.last === gt) add(an.yearsLast, `match is on the ${ord(an.yearsLast)} anniversary of ${label}`, cat, owner);
+    else if (an.last !== et) spanFam(an.last, gt, `after the anniversary of ${label} (${fmt(an.last)} → ${fmt(gt)})`, cat, owner, false);
+    spanFam(gt, an.next, `before the ${ord(an.yearsNext)} anniversary of ${label} (${fmt(gt)} → ${fmt(an.next)})`, cat, owner, false);
+    if (an.yearsLast >= 1) add(an.yearsLast, `${an.yearsLast} years since ${label}`, cat, owner);
+    dateAsNum(et, label, cat, owner);
+  };
+  if (s.clubsOn !== false) for (const side of ['home', 'away']) {
+    const c = (s.clubs || {})[teams[side].name]; if (!c) continue; const nm0 = nameOf(side);
+    if (c.stadium) phrase(c.stadium, 'club', side);
+    clubDate(`${nm0} founded`, c.founded, 'club', side);
+    { const fy = +String(c.founded || '').slice(0, 4); if (fy > 1000) add(fy, `${nm0} founded in ${fy}`, 'club', side); }
+    if (c.stadium) clubDate(`${c.stadium} opened`, c.opened, 'club', side);
+    for (const x of c.dates || []) if (x.label) clubDate(x.label, x.date, 'club', side);
+  }
+  // season start for this league, and each team's first game of the season
+  const ssT = (s.seasonStarts || []).map(pd).filter(t => !isNaN(t) && t <= gt && gt - t < 330 * DAY).sort((a, b) => b - a)[0];
+  if (ssT != null) { if (ssT === gt) add(1, 'match is on the opening day of the season', 'season'); else spanFam(ssT, gt, `since the season started (${fmt(ssT)} → ${fmt(gt)})`, 'season', null, true); }
+  for (const side of ['home', 'away']) { const t = pd(teams[side].firstGame); if (!isNaN(t) && t < gt && gt - t < 330 * DAY) spanFam(t, gt, `since ${nameOf(side)}'s first game of the season (${fmt(t)} → ${fmt(gt)})`, 'season', side, true); }
+  // next match (look-ahead): today's new records are checked against the next game's date and opponent, like any other source
+  for (const side of ['home', 'away']) {
+    const nx = teams[side].next || {}, nt = pd(nx.date); if (isNaN(nt) || nt <= gt) continue;
+    const lab = `${nameOf(side)}'s next match${nx.opp ? ` vs ${nx.opp}` : ''} (${fmt(nt)})`, opp = String(nx.opp || '').trim();
+    if (opp) for (const k of cips) { const v = gem(opp, k); if (satOK(k, v)) add(v, `next opponent "${opp}" = ${v} (${CIPHERS[k].short})`, 'ahead', side, `"${opp}"`, null, null, { ph: opp, ck: k }); }
+    dateNums(nt).forEach(x => add(x.n, `${lab}: ${x.kind === 'doy' ? lc1(x.t) : `date numerology ${x.t}`}`, 'ahead', side));
+    dateAsNum(nt, lab, 'ahead', side);
+    spanFam(gt, nt, `until ${lab}`, 'ahead', side, false);
+  }
+  for (const c of g.numbers || []) if (c.label && has(c.value)) add(+c.value, `${c.label} = ${c.value}`, 'custom');
+
+  // which span forms are forced by the calendar (e.g. days since the last day of last month = today's date)
+  const forced = (f, x) => {
+    if (x.form !== 'd' || f.to !== gt) return false;
+    const fd = new Date(f.from), lastOfPrev = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 0);
+    return (f.from === lastOfPrev && x.n === dn) || (fd.getUTCMonth() === 11 && fd.getUTCDate() === 31 && fd.getUTCFullYear() === d.getUTCFullYear() - 1 && x.n === dy);
+  };
+  const PRIMARY = new Set(['d', 'md', 'wd', 'w', 'm', 'yd', 'ymd']);
+  // chain partner: another form of the same span that lands on a date fact
+  const chainOf = h => {
+    if (h.fam == null || s.chains === false || s.cats.chain === false) return null;
+    const f = fams.get(h.fam);
+    for (const x of f.members) if (x !== h && x.n !== h.n && PRIMARY.has(x.form) && facts.has(x.n) && !forced(f, x)) return { x, fact: facts.get(x.n) };
+    return null;
+  };
+
+  // link expansion
+  const sig = base.map(b => ({ ...b, hop: 0, chain: [] }));
+  let frontier = sig.slice();
+  for (let h = 1; h <= s.hops; h++) {
+    const next = [];
+    for (const x of frontier) for (const l of links(x.n, s)) next.push({ ...x, n: l.n, hop: h, chain: [...x.chain, l.t] });
+    sig.push(...next); frontier = next;
+  }
+  // prime chains: 127 is the 31st prime, 31 is the 11th prime, 11 is the 5th prime... every step is checked like any other number
+  const pcRaw = [];
+  if (s.primeChain !== false && s.hops >= 1) {
+    const seenPC = new Set();
+    for (const b of base) {
+      if (b.n <= 10 || !isPrime(b.n) || seenPC.has(b.key + '|' + b.n)) continue; seenPC.add(b.key + '|' + b.n);
+      const steps = []; let n = b.n, chain = [];
+      while (isPrime(n) && steps.length < 6) {
+        const k = pIdx[n]; if (k < (s.minNum ?? 8)) break; const t = `${n} is the ${ord(k)} prime`; chain = [...chain, t]; steps.push({ n: k, t });
+        if (steps.length >= 2 && !(s.hops >= 2 && steps.length === 2)) sig.push({ ...b, n: k, hop: 2, chain, pchain: true });
+        n = k;
+      }
+      pcRaw.push({ src: b, steps });
+    }
+  }
+  const byNum = new Map();
+  for (const x of sig) { if (!byNum.has(x.n)) byNum.set(x.n, []); byNum.get(x.n).push(x); }
+
+  const LK = Math.min(1, Math.max(0.25, s.linkWeight ?? 0.75)), W = [3, 3 * LK, 3 * LK * LK], lw = s.learned || {};
+  // sources strong enough that a one-link connection from them is shown as a key decode
+  const STRONG = new Set(['team', 'datec', 'num', 'doy', 'teamdate', 'season', 'club', 'phrase', 'ann']);
+  const lwOf = c => s.learn ? (lw[c] ?? 1) : 1;
+  // date calculator rows (num/doy with dw) share one learned factor, so the top rows always outweigh "Days left in year" and below
+  const lwDate = (lwOf('num') + lwOf('doy')) / 2, srcW = h => h.dw ? h.dw * lwDate : lwOf(h.cat);
+  const makeScore = (filter) => { const cache = new Map(); return function scoreNum(n) {
+    if (cache.has(n)) return cache.get(n);
+    const hits = (byNum.get(n) || []).filter(h => !filter || filter(h)), direct = new Set(hits.filter(h => h.hop === 0).map(h => h.t)), seen = new Set();
+    const out = { pts: 0, raw: {}, hits: [] };
+    for (const h of hits.slice().sort((a, b) => a.hop - b.hop)) {
+      if (h.hop > 0 && direct.has(h.t)) continue;
+      const key = h.t + '|' + h.hop; if (seen.has(key)) continue; seen.add(key);
+      const wt = W[h.hop] * srcW(h), ch = chainOf(h);
+      out.pts += wt; out.raw[h.cat] = (out.raw[h.cat] || 0) + W[h.hop];
+      if (ch) { const cw = 1.5 * lwOf('chain'); out.pts += cw; out.raw.chain = (out.raw.chain || 0) + 1.5; }
+      out.hits.push({ ...h, wt, chainWith: ch });
+    }
+    cache.set(n, out); return out;
+  }; };
+  const teamSource = h => !h.nw && (!h.person || (h.role === 'coach' ? s.teamUsesCoaches !== false : s.teamUsesPlayers === true));
+  const scoreNum = makeScore(teamSource);
+  const chance = n => { let t = 0, c = 0; for (let k = Math.max(1, n - 15); k <= n + 15; k++) { if (k === n) continue; c++; t += scoreNum(k).pts; } return c ? t / c : 0; };
+
+  // jersey numbers checked against the match date (directly or one prime/composite step) and the player's own record
+  const dayWords = new Map();
+  for (const w of [wd, ruler, moonSign, sk.sun, SIGN_RULER[moonSign]].filter(Boolean)) for (const k of cips) { const v = gem(w, k); if (satOK(k, v) && !dayWords.has(v)) dayWords.set(v, `"${w}" = ${v} (${CIPHERS[k].short})`); }
+  const dayFact = n => facts.get(n) || dayWords.get(n) || null;
+  const jerseys = [];
+  for (const p of g.people || []) {
+    if (!p.name || !has(p.jersey) || s.cats.jersey === false) continue;
+    const j = +p.jersey, found = [];
+    for (const b of base) if (b.person === p.name && b.fam != null && b.n === j && PRIMARY.has(b.form) && !found.some(x => x.includes(b.t))) found.push(`#${j} = ${b.t}`);
+    { const os = p.side === 'away' ? 'home' : 'away', ot = teams[os] || {}; for (const w of [ot.name, ...String(ot.aliases || '').split(',')].map(x => String(x || '').trim()).filter(Boolean)) for (const k of cips) if (gem(w, k) === j) found.push(`#${j} = opponent "${w}" = ${j} (${CIPHERS[k].short})`); }
+    if (dayFact(j)) found.push(`#${j} matches ${dayFact(j)}`);
+    for (const l of links(j, { composites: s.composites })) if (dayFact(l.n)) found.push(`${l.t}, which matches ${dayFact(l.n)}`);
+    for (const r of g.records || []) if (r.who && r.who.trim().toLowerCase() === p.name.trim().toLowerCase() && has(r.w) && has(r.l) && +`${r.w}${r.l}` === j) found.push(`#${j} matches his ${r.split || ''} record ${r.w}-${r.l}`.replace('  ', ' '));
+    if (found.length) jerseys.push({ name: p.name, side: p.side, jersey: j, why: found.slice(0, 3) });
+  }
+
+  // outcomes
+  const outs = s.draws ? ['home', 'draw', 'away'] : ['home', 'away'];
+  const label = o => o === 'draw' ? 'Draw' : `${nameOf(o)} win`;
+  const ents = {};
+  for (const o of outs) {
+    const L = [];
+    (g.records || []).forEach((r, i) => {
+      if (r.side !== 'home' && r.side !== 'away') return;
+      const who = `${r.who || nameOf(r.side)}${r.split ? ` (${r.split})` : ''}`;
+      const res = o === r.side ? 'W' : o === 'draw' ? 'D' : 'L';
+      const w = +r.w, dd = +r.d, l = +r.l, ot = +r.o, ti = +r.t;
+      const push = (f, n, t, alt = 1) => L.push({ key: `${i}|${f}|${n}`, n, t: `${who} ${t}`, alt });
+      const useO = s.otl && has(r.o);
+      if (has(r.w)) res === 'W' ? push('w', w + 1, `can improve to ${w + 1} wins`) : push('w', w, `can stay on ${w} wins`);
+      if (s.draws && has(r.d)) res === 'D' ? push('d', dd + 1, `can reach ${dd + 1} draws`) : push('d', dd, `can stay on ${dd} draws`);
+      if (has(r.l)) res === 'L' ? push('l', l + 1, `can drop to ${l + 1} losses`) : push('l', l, `can stay on ${l} losses`);
+      if (useO) res === 'L' ? push('o', ot + 1, `can reach ${ot + 1} OT losses (if it goes to overtime)`, 0.5) : push('o', ot, `can stay on ${ot} OT losses`);
+      const h2h = /\bvs\b|all-time|h2h|head/i.test(r.split || '');
+      const pts0 = has(r.pts) ? +r.pts : (!h2h && s.ptsWin && has(r.w) && (!s.draws || has(r.d)) ? s.ptsWin * w + (s.draws ? s.ptsDraw * dd : 0) + (useO ? (s.ptsOtl || 0) * ot : 0) + (has(r.t) ? (s.ptsTie || 0) * ti : 0) : null);
+      if (pts0 != null && (s.ptsWin || has(r.pts))) {
+        const pw = s.ptsWin || 2, pdw = s.ptsDraw || 1;
+        const p = pts0 + (res === 'W' ? pw : res === 'D' ? pdw : 0);
+        push('p', p, res === 'L' ? `can stay on ${p} points` : `can move to ${p} points`);
+        if (res === 'L' && s.otl && s.ptsOtl) push('p', pts0 + s.ptsOtl, `can move to ${pts0 + s.ptsOtl} points with an OT loss`, 0.5);
+      }
+      if (s.concat && has(r.w) && has(r.l)) {
+        const nw = res === 'W' ? w + 1 : w, nd = res === 'D' ? dd + 1 : dd, nl = res === 'L' ? l + 1 : l;
+        const verb = res === 'W' ? 'improve' : res === 'D' ? 'go' : 'drop';
+        if (s.draws && has(r.d)) push('c', +`${nw}${nd}${nl}`, `can ${verb} to ${nw}-${nd}-${nl}`);
+        if (useO) push('c', +`${nw}${nl}${ot}`, `can ${verb} to ${nw}-${nl}-${ot}`);
+        push('c2', +`${nw}${nl}`, `can ${verb} to ${nw}-${nl}${s.draws || useO ? ' (wins-losses)' : ''}`);
+      }
+    });
+    ents[o] = L.filter(e => e.n >= s.minNum);
+  }
+  const cnt = new Map();
+  for (const o of outs) for (const e of ents[o]) cnt.set(e.key, (cnt.get(e.key) || 0) + 1);
+
+  /* cross-reference strength of a set of numbers for one result:
+     best hit per rule type in full, more of the same type at 35%; ×1.25 per extra rule type meeting on a number;
+     +0.75 for each extra number one source reaches (web); team affinity ×1.25 / ×0.9; span chains add 1.5 */
+  // per-number contribution is fixed for a given result, so it is worked out once and reused by every random trial
+  const infoCache = new Map();
+  function numInfo(n, win, sfn) {
+    let m = infoCache.get(sfn); if (!m) infoCache.set(sfn, m = new Map());
+    const ck = win + '|' + n; if (m.has(ck)) return m.get(ck);
+    const sc = sfn(n); let r = null;
+    if (sc.hits.length) {
+      const byCat = {}; let chainB = 0; const keys = new Set();
+      for (const h of sc.hits) {
+        const al = s.affinity && h.owner && win && win !== 'draw' ? (h.owner === win ? 1.25 : 0.9) : 1;
+        (byCat[h.cat] = byCat[h.cat] || []).push(h.wt * al);
+        if (h.chainWith) chainB += 1.5 * lwOf('chain');
+        keys.add(h.key);
+      }
+      let sum = 0, k = 0;
+      for (const c in byCat) { const ws = byCat[c].sort((x, y) => y - x); sum += ws[0] + 0.35 * ws.slice(1).reduce((x, y) => x + y, 0); k++; }
+      const conv = 1 + 0.25 * Math.min(k - 1, 4);
+      r = { base: sum * conv + chainB, k, conv, nh: sc.hits.length, chains: sc.hits.filter(h => h.chainWith).length, keys: [...keys] };
+    }
+    m.set(ck, r); return r;
+  }
+  function strength(list, win, nums, sfn = scoreNum, fast = false) {
+    let C = 0, links = 0; const src = new Map(), per = [];
+    for (let i = 0; i < list.length; i++) {
+      const e = list[i], n = nums ? nums[i] : e.n, inf = numInfo(n, win, sfn);
+      if (!inf) { if (!fast) per.push(null); continue; }
+      const v = (e.share ?? 1) * inf.base;
+      C += v; links += inf.nh;
+      for (const key of inf.keys) src.set(key, (src.get(key) || 0) + 1);
+      if (!fast) per.push({ v, k: inf.k, conv: inf.conv, chains: inf.chains });
+    }
+    let web = 0; const webSrc = [];
+    for (const [key, cnt] of src) if (cnt > 1) { web += 0.75 * (cnt - 1); if (!fast) webSrc.push({ key, count: cnt }); }
+    if (!fast) webSrc.sort((x, y) => y.count - x.count);
+    return { C: C + web, web, links, per, webSrc };
+  }
+  let seed = 0; for (const ch of `${g.date}|${nameOf('home')}|${nameOf('away')}`) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  function baseline(list, win, C, trials = s.trials || 300, sfn = scoreNum) {
+    if (!list.length) return { mu: 0, sd: 0, z: 0, pct: 0.5 };
+    const vals = [];
+    for (let t = 0; t < trials; t++) {
+      const nums = list.map(e => { let k; do { k = e.n - 15 + Math.floor(rnd() * 31); } while (k === e.n || k < 1); return k; });
+      vals.push(strength(list, win, nums, sfn, true).C);
+    }
+    const mu = vals.reduce((a, b) => a + b, 0) / vals.length, sd = Math.sqrt(vals.reduce((a, b) => a + (b - mu) ** 2, 0) / vals.length);
+    const below = vals.filter(v => v < C).length, ties = vals.filter(v => v === C).length;
+    return { mu, sd, z: sd > 0 ? (C - mu) / sd : 0, pct: (below + ties / 2) / vals.length };
+  }
+
+  const outcomes = {};
+  for (const o of outs) {
+    const list = ents[o]; let score = 0, exp = 0; const raw = {}, matches = [];
+    for (const e of list) {
+      e.share = e.alt / cnt.get(e.key);
+      const sc = scoreNum(e.n); exp += chance(e.n) * e.share;
+      if (sc.pts) { score += sc.pts * e.share; for (const c in sc.raw) raw[c] = (raw[c] || 0) + sc.raw[c] * e.share; }
+    }
+    const st = strength(list, o), bl = baseline(list, o, st.C);
+    list.forEach((e, i) => { const sc = scoreNum(e.n); if (sc.pts) matches.push({ e, sc, str: st.per[i] }); });
+    const byN = new Map(); for (const e of list) { if (!byN.has(e.n)) byN.set(e.n, []); byN.get(e.n).push(e); }
+    const echoes = [];
+    if (s.cats.echo !== false) for (const [n, es] of byN) if (new Set(es.map(x => x.key.split('|')[0])).size > 1) { echoes.push({ n, es }); raw.echo = (raw.echo || 0) + 1; }
+    matches.sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0));
+    outcomes[o] = { label: label(o), entries: list, matches, echoes, score, expected: exp, edge: score - exp, raw, C: st.C, web: st.web, webSrc: st.webSrc, links: st.links, ...bl,
+      matched: new Set(matches.map(m => m.e.n)).size, total: new Set(list.map(e => e.n)).size };
+  }
+  const T = s.temp || 2.5;
+  const ex = outs.map(o => Math.exp((outcomes[o].entries.length ? outcomes[o].z : 0) / T)), tot = ex.reduce((a, b) => a + b, 0);
+  outs.forEach((o, i) => { outcomes[o].proj = ex[i] / tot; });
+  const ranked = outs.slice().sort((a, b) => outcomes[b].proj - outcomes[a].proj);
+  // a draw is the pick only with a clear lead: the 4-season backtest showed the decode picks too many draws (docs/MISS-PATTERNS.md)
+  if (ranked[0] === 'draw' && ranked.length > 1 && (outcomes.draw.proj - outcomes[ranked[1]].proj) * 100 < (s.drawGap ?? 10)) ranked.splice(0, 2, ranked[1], 'draw');
+  const gap = ranked.length > 1 ? (outcomes[ranked[0]].proj - outcomes[ranked[1]].proj) * 100 : 0;
+  const topO = outcomes[ranked[0]];
+  const lean = topO?.entries.length && topO.z >= (s.minZ ?? 1) && gap >= (s.leanGap ?? 10) ? ranked[0] : null;
+
+  // scorelines: each score read as a number (winner first, and home first), judged like the results
+  let scores = [], scorePick = null;
+  const sc0 = s.scoreCfg;
+  if (sc0 && s.scoresOn !== false) {
+    const vals = sc0.list || Array.from({ length: (sc0.max ?? 5) + 1 }, (_, i) => i);
+    const trials = vals.length > 14 ? 60 : 120;
+    for (const h of vals) for (const a of vals) {
+      const o = h > a ? 'home' : h < a ? 'away' : 'draw';
+      if (!outs.includes(o) || (sc0.maxTotal && !sc0.list && h + a > sc0.maxTotal)) continue;
+      const hi = Math.max(h, a), lo = Math.min(h, a), L = [];
+      const n1 = +`${hi}${lo}`, n2 = +`${h}${a}`;
+      if (n1 >= 1) L.push({ n: n1, t: `${hi}-${lo} read as ${n1}`, share: 1 });
+      if (n2 !== n1 && n2 >= 1) L.push({ n: n2, t: `${h}-${a} (home first) read as ${n2}`, share: 1 });
+      if (!L.length) { scores.push({ h, a, o, label: `${h}-${a}`, C: 0, z: 0, pct: 0.5, matches: [] }); continue; }
+      const st = strength(L, o), bl = baseline(L, o, st.C, trials);
+      const matches = []; L.forEach((e, i) => { const q = scoreNum(e.n); if (q.pts) matches.push({ e, sc: q, str: st.per[i] }); });
+      scores.push({ h, a, o, label: `${h}-${a}`, C: st.C, ...bl, matches });
+    }
+    scores.sort((x, y) => y.z - x.z || y.C - x.C);
+    scorePick = scores.find(x => x.o === (lean || ranked[0])) || null;
+  }
+
+  // name values of a person in every form and cipher: value -> list of readings
+  const nameVals = (forms) => { const m = new Map(); for (const f of forms) for (const k of cips) { const v = gem(f.t, k); if (v < 1 || !satOK(k, v)) continue; if (!m.has(v)) m.set(v, []); m.get(v).push({ ...f, ck: k, v }); } return m; };
+  const rd = r => `"${r.t}" = ${r.v} (${CIPHERS[r.ck].short})`;
+  // famous people: the game is N days from their birthday, and N is also one of their name values
+  const famous = [];
+  if (s.twins !== false) for (const f of s.famous || []) {
+    const bt = pd(f.born); if (!f.name || isNaN(bt) || bt >= gt) continue;
+    const an = anniv(bt, gt), after = diff(an.last, gt), before = diff(gt, an.next);
+    famous.push({ name: f.name, born: f.born, after, before, vals: nameVals(nameForms(f.name).filter(x => x.form === 'full' || x.form === 'surname')) });
+  }
+  // goalscorers: decoded in js/engine/players.js
+  const { scorers, scorerPick } = decodePlayers({ PRIMARY, W1, base, baseline, d, dayWords, ents, facts, famous, g, gt, jerseys, label, left, lwOf, makeScore, nameOf, nameVals, outs, phrase, ranked, rd, s, stat, strength, w1 });
+
+  // key findings, written as sentences: chains first, then the strongest exact matches
+  const findings = [];
+  for (const o of outs) for (const m of outcomes[o].matches) for (const h of m.sc.hits) {
+    const via = h.chain.length ? ` (${h.chain.join(' → ')})` : '';
+    if (h.chainWith) findings.push({ o, n: m.e.n, w: 100 + h.wt, chain: true, text: `${cap1(h.t)}: the same span also gives ${h.chainWith.x.n}, ${h.chainWith.fact}. ${m.e.t}${via ? ' ' + via : ''}.` });
+    else if (h.hop === 0) findings.push({ o, n: m.e.n, w: h.wt * (m.str?.conv || 1) * m.e.share, text: `${cap1(h.t)} → ${m.e.t}` });
+    else if (h.hop === 1 && STRONG.has(h.cat)) findings.push({ o, n: m.e.n, link: true, w: h.wt * (m.str?.conv || 1) * m.e.share * (h.owner && h.owner === o ? 1.25 : 1) * (h.cat === 'team' ? 1.5 : 1), text: `${cap1(h.t)}, and ${h.chain[0]} → ${m.e.t}` });
+  }
+  const seenF = new Set();
+  const fs0 = findings.sort((a, b) => b.w - a.w).filter(f => { const k = f.text; if (seenF.has(k)) return false; seenF.add(k); return true; });
+  const fch = fs0.filter(f => f.chain), fj = fs0.filter(f => f.jersey), fl = fs0.filter(f => f.link), fx = fs0.filter(f => !f.chain && !f.jersey && !f.link);
+  const findingsTop = [...fch.slice(0, 4), ...fj.slice(0, 3), ...fl.slice(0, 4), ...fch.slice(4), ...fx, ...fl.slice(4)].slice(0, 12);
+
+  // every one-link connection from a team's own names (Chelsea = 37, the 12th prime, Forest to 12 points)
+  const teamLinks = [], seenTL = new Set();
+  for (const o of outs) for (const m of outcomes[o].matches) for (const h of m.sc.hits) if (h.hop === 1 && h.cat === 'team') {
+    const text = `${cap1(h.t)}, and ${h.chain[0]} → ${m.e.t}`; if (seenTL.has(text)) continue; seenTL.add(text);
+    teamLinks.push({ o, n: m.e.n, own: h.owner === o, text });
+  }
+  teamLinks.sort((a, b) => b.own - a.own || a.n - b.n);
+  const themes = [], baseBy = new Map();
+  for (const b of base) { if (!baseBy.has(b.n)) baseBy.set(b.n, []); baseBy.get(b.n).push(b); }
+  const xref = [];
+  {
+    const meet = new Map();
+    for (const x of sig) { if (x.n < s.minNum || !teamSource(x)) continue; if (!meet.has(x.n)) meet.set(x.n, new Map()); const m = meet.get(x.n); if (!m.has(x.key)) m.set(x.key, x); else if (x.hop < m.get(x.key).hop) m.set(x.key, x); }
+    for (const [n, m] of meet) {
+      const srcs = [...m.values()], cats = new Set(srcs.map(x => x.cat));
+      if (srcs.length < 2 || cats.size < 2) continue;
+      const feeds = outs.flatMap(o => outcomes[o].entries.filter(e => e.n === n).map(e => ({ o, label: outcomes[o].label, t: e.t })));
+      xref.push({ n, srcs: srcs.sort((a, b) => a.hop - b.hop), cats: cats.size, feeds, w: srcs.reduce((a, x) => a + W[x.hop], 0) * (1 + 0.25 * Math.min(cats.size - 1, 4)) });
+    }
+    xref.sort((a, b) => (b.feeds.length > 0) - (a.feeds.length > 0) || b.w - a.w);
+  }
+  const primeChains = [];
+  for (const c of pcRaw) {
+    if (!teamSource(c.src)) continue;
+    let hits = 0, fed = 0;
+    const steps = c.steps.map(st => {
+      if (st.n < s.minNum) return { ...st, srcs: [], feeds: [] };
+      const srcs = [...new Set((baseBy.get(st.n) || []).filter(x => x.key !== c.src.key && teamSource(x)).map(x => x.t))].slice(0, 4);
+      const feeds = outs.flatMap(o => outcomes[o].entries.filter(e => e.n === st.n).map(e => ({ o, label: outcomes[o].label, t: e.t })));
+      hits += srcs.length + feeds.length; fed += feeds.length; return { ...st, srcs, feeds };
+    });
+    if (hits) primeChains.push({ src: c.src, steps, hits, fed });
+  }
+  primeChains.sort((a, b) => (b.fed > 0) - (a.fed > 0) || b.hits - a.hits || b.steps.length - a.steps.length);
+  return { base, outs, outcomes, ranked, lean, gap, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
+    sky: sk, moonSign, ruler, weekday: wd, dateLabel: fmt(gt), doy: dy, left, bln: bln(ms) };
+}
