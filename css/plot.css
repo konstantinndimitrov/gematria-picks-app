@@ -1,0 +1,27 @@
+/* Plot: a drop-down card under the result, separate from the decode tabs (js/app/plot.js) */
+.plot{margin:var(--s5) 0;border:1px solid var(--line);border-radius:16px;background:var(--bg-1);overflow:hidden}
+.plot>summary{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 48px 14px 18px;cursor:pointer;list-style:none}
+.plot>summary::marker{content:""}
+.plot>summary::-webkit-details-marker{display:none}
+.plot>summary::after{content:"";position:absolute;right:20px;top:22px;width:9px;height:9px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);transition:transform .2s}
+.plot[open]>summary::after{transform:rotate(-135deg);top:26px}
+.plot[open]>summary{border-bottom:1px solid var(--line)}
+.pl-t{flex:none;font-weight:750;font-size:var(--t-16);letter-spacing:-.01em;padding:3px 10px;border-radius:8px;background:var(--accent-soft);color:var(--accent)}
+.pl-s{flex:1 1 220px;color:var(--ink-2);font-size:13px}
+.pl-c{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}
+.pl-c i{font-style:normal;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.pl-body{padding:12px 18px 18px}
+.pl-body h3{margin:14px 0 8px;font-size:var(--t-14);color:var(--c)}
+.pl-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pl-list li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-0)}
+.pl-k{align-self:start;text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 0;border-radius:6px}
+.pk-event .pl-k,.pl-c .pk-event{color:#ff8a8a;background:rgba(255,90,90,.12);border-color:rgba(255,90,90,.3)}
+.pk-coach .pl-k,.pl-c .pk-coach{color:#7cc8f8;background:rgba(124,200,248,.12);border-color:rgba(124,200,248,.3)}
+.pk-name .pl-k,.pl-c .pk-name{color:#c7b2ff;background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.3)}
+:root[data-theme=light] .pk-event .pl-k,:root[data-theme=light] .pl-c .pk-event{color:#b3261e}
+:root[data-theme=light] .pk-coach .pl-k,:root[data-theme=light] .pl-c .pk-coach{color:#0a5f99}
+:root[data-theme=light] .pk-name .pl-k,:root[data-theme=light] .pl-c .pk-name{color:#5b3fd0}
+.pl-list b{display:block;font-weight:650}
+.pl-l{display:block;margin-top:2px;color:var(--ink-2);font-size:14px}
+.pl-list small{display:block;margin-top:4px;color:var(--ink-3);font-size:12px}
+@media (max-width:560px){.plot>summary{padding:12px 14px}.pl-list li{grid-template-columns:1fr;gap:6px}.pl-k{justify-self:start;padding:2px 8px}}
