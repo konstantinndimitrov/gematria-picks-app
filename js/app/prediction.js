@@ -1,6 +1,6 @@
 /* ---------- prediction ---------- */
 const reason = h => `<li>${h.hop === 0 ? '<span class="tag">exact</span>' : `<span class="tag ${h.hop === 1 ? 'l' : 'l2'}">via ${h.hop === 1 ? 'link' : '2 links'}</span>`}${h.chainWith ? '<span class="tag ch">chain</span>' : ''}<b>${esc(h.t)}</b>${h.chain.length ? ' → ' + esc(h.chain.join(' → ')) : ''}${h.chainWith ? ` <span class="muted">(the same span also gives ${h.chainWith.x.n}, ${esc(h.chainWith.fact)})</span>` : ''}</li>`;
-const connItem = m => `<div class="conn"><div class="num">${nb(m.e.n)}</div><div><b>${esc(m.e.t)}</b>${m.e.share < 1 ? ` <span class="muted small">(also part of another result, counts ${m.e.share === 0.5 ? 'half' : pc(m.e.share)})</span>` : ''}
+const connItem = m => `<div class="conn"><div class="num">${nb(m.e.n)}</div><div><b>${esc(m.e.t)}</b>
   <div class="muted small">${m.sc.hits.length} connection${m.sc.hits.length > 1 ? 's' : ''}${m.str && m.str.k > 1 ? ` from ${m.str.k} different kinds of source` : ''}</div>
   <ul>${m.sc.hits.slice(0, 3).map(reason).join('')}</ul>${m.sc.hits.length > 3 ? `<details><summary>${m.sc.hits.length - 3} more</summary><ul>${m.sc.hits.slice(3).map(reason).join('')}</ul></details>` : ''}</div></div>`;
 function emptyMatch(title, text) { return `<div class="card"><div class="empty-state"><h2>${title}</h2><p class="muted">${text}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" data-act="upload">Load a match file</button><a href="#setup" tabindex="-1"><button>Open Setup</button></a></div></div></div>`; }
