@@ -66,7 +66,28 @@ function personNumbers(p, sport) {
   if (p.role === 'player' && +p.gs >= 0 && p.gs !== '' && p.gs != null && !(p.gw != null && p.gw !== '')) add(+p.gs + 1, `next goal is his ${ord(+p.gs + 1)} of the season`, false, true);
   if (p.born) { const b = stD(p.born), g = stD(S.game.date); let a = g.getUTCFullYear() - b.getUTCFullYear(); if (g < new Date(Date.UTC(g.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate(), 12))) a--; add(a, `${a} years old`); }
   if (p.jersey) add(p.jersey, `wears ${p.jersey}`);
+  // which game this is for him: career, against this opponent, at home / on the road (counts are games before this one)
+  const opp = nm(p.side === 'home' ? 'away' : 'home'), venue = p.side === 'home' ? 'home' : 'road', gm = (v, what) => { if (v !== '' && v != null && +v >= 0) { add(+v + 1, what(+v + 1), false, true); N[N.length - 1] && (N[N.length - 1].game = true); } };
+  gm(p.cg, n => `${ord(n)} career game${p.role === 'coach' ? ' as head coach' : ''}`);
+  gm(p.cgVs, n => `${ord(n)} game vs ${opp}`);
+  gm(p.cgVenue, n => `${ord(n)} ${venue} game`);
   return N;
+}
+// the ways the game date sits from a theme date: years since, days/weeks/months to or from its anniversary
+function spansTo(ds, gd) {
+  const d = stD(ds), md = ds.slice(4), yr = gd.getUTCFullYear(), out = [];
+  let last = stD(yr + md); if (last > gd) last = stD((yr - 1) + md); const next = stD(stD(yr + md) > gd ? yr + md : (yr + 1) + md);
+  const yrs = last.getUTCFullYear() - d.getUTCFullYear(), after = Math.round((gd - last) / ST_DAY), before = Math.round((next - gd) / ST_DAY);
+  if (yrs > 0) out.push({ n: yrs, kind: 'yrs', t: after ? `${yrs} years, ${after} days after` : `exactly ${yrs} years after` });
+  if (after > 0) out.push({ n: after, kind: 'd', t: `${after} days after the anniversary of` });
+  if (before > 0) out.push({ n: before, kind: 'd', t: `${before} days before the anniversary of` });
+  if (after > 0 && after % 7 === 0) out.push({ n: after / 7, kind: 'w', t: `exactly ${after / 7} weeks after the anniversary of` });
+  if (before > 0 && before % 7 === 0) out.push({ n: before / 7, kind: 'w', t: `exactly ${before / 7} weeks before the anniversary of` });
+  if (d.getUTCDate() === gd.getUTCDate()) { // same day of the month: whole months
+    const ma = (gd.getUTCFullYear() - last.getUTCFullYear()) * 12 + gd.getUTCMonth() - last.getUTCMonth(), mb = 12 - ma;
+    if (ma > 0 && ma < 12) { out.push({ n: ma, kind: 'm', t: `exactly ${ma} months after the anniversary of` }); out.push({ n: mb, kind: 'm', t: `exactly ${mb} months before the anniversary of` }); }
+  }
+  return out;
 }
 function playerStories() {
   const g = S.game, ks = storyCiphers(), gd = stD(g.date), out = [];
@@ -83,21 +104,15 @@ function playerStories() {
       }
       for (const a of nameVals) for (const b of phr) if (a.n === b.n && a.n >= 20) push(`"${a.f}" = ${a.n} (${cn(a.k)}) = "${b.ph}" (${cn(b.k)})`, 1);
       for (const a of nameVals) for (const [n, lab] of T.keys) if (a.n === n && n >= 10) push(`"${a.f}" = ${n} (${cn(a.k)}) (${lab})`, 1);
-      for (const [dn, ds] of T.dates) {
-        const d = stD(ds), md = ds.slice(4), yr = gd.getUTCFullYear();
-        let last = stD(yr + md); if (last > gd) last = stD((yr - 1) + md); const next = stD(stD(yr + md) > gd ? yr + md : (yr + 1) + md);
-        const yrs = last.getUTCFullYear() - d.getUTCFullYear(), after = Math.round((gd - last) / ST_DAY), before = Math.round((next - gd) / ST_DAY);
-        for (const x of nums) {
-          if (yrs === x.n && yrs >= 10) push(`${x.what}, in the ${ord(yrs)} year since ${dn}`, x.main ? 2 : 1, x.rec);
-          if (after === x.n && after > 0) push(`${x.what}, ${after} days after the anniversary of ${dn}`, x.main ? 2 : 1, x.rec);
-          if (before === x.n && before > 0) push(`${x.what}, ${before} days before the anniversary of ${dn}`, x.main ? 2 : 1, x.rec);
-        }
-        for (const a of nameVals) if (yrs === a.n && yrs >= 10) push(`"${a.f}" = ${yrs} (${cn(a.k)}), ${yrs} years since ${dn}`, 1);
+      for (const [dn, ds] of T.dates) for (const sp of spansTo(ds, gd)) {
+        for (const x of nums) if (sp.n === x.n && (x.game ? sp.n >= 2 : sp.kind === 'yrs' ? sp.n >= 10 : sp.n > 0)) push(`${x.what}: ${sp.t} ${dn}`, x.game ? (sp.kind === 'yrs' ? 2 : 3) : x.main ? 2 : 1, x.rec);
+        for (const a of nameVals) if (sp.kind === 'yrs' && sp.n === a.n && sp.n >= 10) push(`"${a.f}" = ${sp.n} (${cn(a.k)}): ${sp.t} ${dn}`, 1);
+        for (const v of phr) if (sp.n === v.n && sp.n >= 10 && sp.kind !== 'yrs') push(`${sp.t} ${dn} ↔ "${v.ph}" = ${v.n} (${cn(v.k)})`, 1);
       }
       const score = links.reduce((s, l) => s + l.w, 0);
       if (links.some(l => l.r) && links.length >= 3 && score >= 5) { // a story must touch the record itself
         const m = nums.find(x => x.main), key = T.keys.find(([n]) => n === m.n);
-        out.push({ p, T, links: links.sort((a, b) => b.r - a.r || b.w - a.w), score, head: `${p.name} can ${m.unit === 'win' ? 'earn' : m.unit === 'home run' ? 'hit' : 'score'} career ${m.unit} ${m.n}${key ? ` (${key[1]})` : ''}` });
+        out.push({ p, T, links: links.sort((a, b) => b.r - a.r || b.w - a.w), score, game: links.filter(l => l.r && /\d(st|nd|rd|th) (career |home |road )?game.*: /.test(l.t) && !/↔/.test(l.t)).sort((a, b) => b.w - a.w)[0], head: `${p.name} can ${m.unit === 'win' ? 'earn' : m.unit === 'home run' ? 'hit' : 'score'} career ${m.unit} ${m.n}${key ? ` (${key[1]})` : ''}` });
       }
     }
   }
@@ -107,5 +122,5 @@ function storiesHTML() {
   let L = []; try { L = playerStories(); } catch (e) {}
   if (!L.length) return '<h3 class="pl-h">Player stories</h3><p class="muted small">No player or coach milestone ties to a story theme here yet. Stories need career totals (goals, wins) in the match file.</p>';
   return `<h3 class="pl-h">Player stories</h3><ul class="pl-list">${L.slice(0, 8).map(s => `<li class="pk-story"><span class="pl-k">${esc(s.T.name.split(' /')[0])}</span><div>
-    <b>${esc(s.head)}</b><small>${esc(nm(s.p.side))} · ${s.links.length} links</small><ul class="pl-sub">${s.links.map(l => `<li>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
+    <b>${esc(s.head)}</b>${s.game ? `<span class="pl-l">Span: ${esc(s.game.t.split(':')[0])} – ${esc(s.game.t.split(': ').slice(1).join(': '))}</span>` : ''}<small>${esc(nm(s.p.side))} · ${s.links.length} links</small><ul class="pl-sub">${s.links.map(l => `<li>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
 }

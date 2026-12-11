@@ -4,7 +4,7 @@ const STORY_THEMES = [
   { id: 'bones', name: 'Skull and Bones / Yale',
     keys: [[322, 'Skull and Bones number']],
     phrases: ['Skull and Bones', 'The Order', 'Brotherhood of Death', 'The Brotherhood of Death', 'Order of Death', 'The Tomb', 'Bonesmen', 'Russell Trust Association', 'Yale', 'Yale University', 'New Haven', 'William Huntington Russell', 'Alphonso Taft'],
-    dates: [['Skull and Bones founded (1 Dec date as used in the library)', '1832-12-01'], ['William Huntington Russell born', '1810-08-12'], ['William Huntington Russell died', '1885-05-19'], ['Alphonso Taft born', '1810-11-05'], ['Alphonso Taft died', '1891-05-21'], ['Yale founded', '1701-10-09']] },
+    dates: [['Skull and Bones founded (1 Dec date as used in the library)', '1832-12-01'], ['William Huntington Russell born', '1810-08-12'], ['William Huntington Russell died', '1885-05-19'], ['Alphonso Taft born', '1810-11-05'], ['Alphonso Taft died', '1891-05-21'], ['Yale founded', '1701-10-09'], ['George H. W. Bush (Bonesman) born', '1924-06-12'], ['George H. W. Bush (Bonesman) died', '2018-11-30'], ['George W. Bush (Bonesman) born', '1946-07-06'], ['John Kerry (Bonesman) born', '1943-12-11'], ['William Howard Taft (Bonesman) born', '1857-09-15'], ['William Howard Taft (Bonesman) died', '1930-03-08'], ['Prescott Bush (Bonesman) born', '1895-05-15'], ['Prescott Bush (Bonesman) died', '1972-10-08']] },
   { id: 'jesuit', name: 'Jesuits',
     keys: [[1540, 'year the Jesuits were approved']],
     phrases: ['Jesuit', 'Jesuits', 'The Jesuit Order', 'Society of Jesus', 'Ignatius of Loyola', 'Loyola', 'Ignatius', 'Black Pope'],

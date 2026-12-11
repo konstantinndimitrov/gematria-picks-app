@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "tampa-bay-lightning-pittsburgh-penguins-2026-12-12",
  "title": "Tampa Bay Lightning vs Pittsburgh Penguins · Sat 12 Dec 2026",
- "notes": "NHL, Sat 12 Dec 2026 3:30pm ET at Benchmark International Arena. Lightning 17-10-3 (37 pts, 3rd Atlantic, 5th East), lost 5-1 to Boston on 10 Dec; Penguins 12-18-2 (26 pts, 7th Metropolitan, 14th East), lost at Florida on 10 Dec. First meeting this season; last meetings: Pittsburgh won 4-3 at Tampa on 4 Dec 2025, Tampa won 6-3 at home on 2 Apr 2026. Goalies unconfirmed (Daily Faceoff): Vasilevskiy for Tampa (13-8-2, .897), Murashov for Pittsburgh (5-7-1, .889). Kucherov and Cirelli are day-to-day; Tampa also without Hagel, Holmberg, O'Reilly, Lilleberg, Geekie. Pittsburgh out: Soderblom, Chinakhov, Graves. Records and season goals from ESPN; career goals and goals vs the opponent from StatMuse (Guentzel's 0 vs Pittsburgh not rechecked). Home/road splits not double-checked. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
+ "notes": "NHL, Sat 12 Dec 2026 3:30pm ET at Benchmark International Arena. Lightning 17-10-3 (37 pts, 3rd Atlantic, 5th East), lost 5-1 to Boston on 10 Dec; Penguins 12-18-2 (26 pts, 7th Metropolitan, 14th East), lost at Florida on 10 Dec. First meeting this season; last meetings: Pittsburgh won 4-3 at Tampa on 4 Dec 2025, Tampa won 6-3 at home on 2 Apr 2026. Goalies unconfirmed (Daily Faceoff): Vasilevskiy for Tampa (13-8-2, .897), Murashov for Pittsburgh (5-7-1, .889). Kucherov and Cirelli are day-to-day; Tampa also without Hagel, Holmberg, O'Reilly, Lilleberg, Geekie. Pittsburgh out: Soderblom, Chinakhov, Graves. Records and season goals from ESPN; career goals and goals vs the opponent from StatMuse (Guentzel's 0 vs Pittsburgh not rechecked). Home/road splits not double-checked. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026. Career games, games vs the opponent and home/road games (counted before this game) from the NHL API game logs, 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-12",
@@ -72,7 +72,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 639
+    "cw": 639,
+    "cg": 1073
    },
    {
     "name": "Dan Muse",
@@ -100,7 +101,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 53
+    "cw": 53,
+    "cg": 114
    },
    {
     "name": "Andrei Vasilevskiy",
@@ -128,7 +130,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 383
+    "gw": 383,
+    "cg": 621,
+    "cgVs": 22,
+    "cgVenue": 332
    },
    {
     "name": "Jake Guentzel",
@@ -155,7 +160,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 711,
+    "cgVs": 7,
+    "cgVenue": 357
    },
    {
     "name": "Nikita Kucherov",
@@ -182,7 +190,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 905,
+    "cgVs": 33,
+    "cgVenue": 451
    },
    {
     "name": "Anthony Cirelli",
@@ -209,7 +220,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 606,
+    "cgVs": 19,
+    "cgVenue": 306
    },
    {
     "name": "John Carlson",
@@ -236,7 +250,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 1189,
+    "cgVs": 57,
+    "cgVenue": 595
    },
    {
     "name": "Ilya Mikheyev",
@@ -263,7 +280,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 457,
+    "cgVs": 9,
+    "cgVenue": 228
    },
    {
     "name": "Sergei Murashov",
@@ -291,7 +311,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 6
+    "gw": 6,
+    "cg": 18,
+    "cgVs": 0,
+    "cgVenue": 8
    },
    {
     "name": "Evgeni Malkin",
@@ -318,7 +341,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 1297,
+    "cgVs": 51,
+    "cgVenue": 645
    },
    {
     "name": "Tommy Novak",
@@ -345,7 +371,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 317,
+    "cgVs": 7,
+    "cgVenue": 160
    },
    {
     "name": "Rickard Rakell",
@@ -372,7 +401,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 893,
+    "cgVs": 22,
+    "cgVenue": 443
    },
    {
     "name": "Sidney Crosby",
@@ -399,7 +431,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 1452,
+    "cgVs": 55,
+    "cgVenue": 727
    },
    {
     "name": "Nick Robertson",
@@ -426,7 +461,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 255,
+    "cgVs": 10,
+    "cgVenue": 123
    }
   ],
   "records": [
