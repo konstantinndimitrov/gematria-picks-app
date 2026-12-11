@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/league.css">
 </head>
 <body>
 <header class="top"><div class="wrap bar">
@@ -18,12 +19,13 @@
  </a>
  <nav class="nav" aria-label="Sections">
   <a href="#match" data-group="match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Match</span></a>
-  <a href="#research" data-group="research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-5 3 3 5-7"/></svg><span>Research</span></a>
+  <a href="#teams" data-group="league"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="M9 12h6M12 9v6"/></svg><span>Teams</span></a>
+ <a href="#research" data-group="research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-5 3 3 5-7"/></svg><span>Research</span></a>
   <a href="#record" data-group="record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></svg><span>Track record</span></a>
   <a href="#library" data-group="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15 5 3.6-.9 2.4 15.5-3.6.9z"/></svg><span>Library</span></a>
   <a href="#settings" data-group="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Settings</span></a>
  </nav>
- <div class="end"><button class="iconbtn" id="themeBtn" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div>
+ <div class="end"><div class="sportsw" id="sportSw" role="group" aria-label="Sport"></div><button class="iconbtn" id="themeBtn" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div>
 </div></header>
 
 <div class="subbar" id="subbar"><div class="wrap in">
@@ -49,6 +51,7 @@
 
  <section class="view" id="v-players" hidden><div id="playersBody"></div></section>
 
+ <section class="view" id="v-league" hidden><div id="leagueBody"></div></section>
  <section class="view" id="v-research" hidden><header class="pagehead"><h1>Research</h1></header><div id="resBody"></div></section>
 
  <section class="view" id="v-tracker" hidden><header class="pagehead"><h1>Track record</h1></header>
@@ -136,6 +139,7 @@
 <script src="js/data/clubs.js"></script>
 <script src="js/data/symbols.js"></script>
 <script src="js/data/season-starts.js"></script>
+<script src="js/data/leagues.js"></script>
 <script src="js/app/state.js"></script>
 <!-- prepared matches, newest first: add a new match file at the top of this list -->
 <script src="js/matches/fulham-brentford-2026-12-12.js"></script>
@@ -196,6 +200,8 @@
 <script src="js/app/settings.js"></script>
 <script src="js/app/views.js"></script>
 <script src="js/app/theme.js"></script>
+<script src="js/app/decor-us.js"></script>
+<script src="js/app/league.js"></script>
 <script src="js/app/main.js"></script>
 </body>
 </html>
