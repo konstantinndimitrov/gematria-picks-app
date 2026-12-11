@@ -1,0 +1,32 @@
+/* Sport themes: decorations behind the page (js/app/theme.js). They sit under the cards and never take clicks. */
+:root{--decor-line:rgba(255,255,255,.9);--pitch-ink:#ffffff;--decor-a:.5}
+:root[data-theme=light]{--decor-line:rgba(40,60,80,.75);--pitch-ink:#1d6b3a;--decor-a:.42}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--decor-line:rgba(40,60,80,.75);--pitch-ink:#1d6b3a;--decor-a:.42}}
+
+#decor{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+#decor svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* football: a faint pitch laid flat at the bottom, a green glow, then the goal, flag, ball and holly in the margins */
+.d-glow{position:absolute;inset:auto -10% -30% -10%;height:70%;background:radial-gradient(ellipse at 50% 100%,rgba(46,160,90,.16),transparent 65%)}
+:root[data-theme=light] .d-glow{background:radial-gradient(ellipse at 50% 100%,rgba(46,160,90,.12),transparent 65%)}
+.d-pitch{position:absolute;left:50%;bottom:-24vh;width:min(150vw,2100px);color:var(--pitch-ink);opacity:.07;transform:translateX(-50%) perspective(1100px) rotateX(62deg);transform-origin:50% 100%}
+.d-item{position:absolute;opacity:var(--decor-a);filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+.d-goal{left:calc(var(--side-w, 0px) + 1.5vw);bottom:6vh;width:clamp(260px,22vw,400px);transform:rotate(-7deg)}
+.d-flag{right:2.5vw;top:calc(var(--appbar-h) + 8vh);width:clamp(70px,5.5vw,105px);transform:rotate(9deg)}
+.d-ball{right:1.5vw;bottom:5vh;width:clamp(150px,12vw,230px);transform:rotate(14deg)}
+.d-holly{left:calc(var(--side-w, 0px) + 2vw);top:calc(var(--appbar-h) + 4vh);width:clamp(110px,9vw,170px);transform:rotate(-14deg);opacity:calc(var(--decor-a) * .9)}
+.d-snow{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+
+/* gentle motion: the flag waves, the lights twinkle, the ball rocks */
+.d-flag .flag{transform-origin:28px 70px;animation:flagWave 3.6s ease-in-out infinite}
+@keyframes flagWave{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-4deg) scaleX(.94)}}
+.d-goal .bulb .glow{opacity:.55;animation:twinkle 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * -.37s)}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:.9}}
+.d-ball{animation:ballRock 7s ease-in-out infinite}
+@keyframes ballRock{0%,100%{transform:rotate(14deg) translateY(0)}50%{transform:rotate(8deg) translateY(-6px)}}
+#decor.still *,#decor.still{animation:none!important}
+@media (prefers-reduced-motion:reduce){#decor *{animation:none!important}}
+
+/* narrow screens have no margins: keep only small, faint pieces */
+@media (max-width:1100px){.d-holly{display:none}.d-flag{top:auto;bottom:24vh;right:1vw;width:60px}.d-goal{width:240px;left:-40px;bottom:3vh}.d-item{opacity:calc(var(--decor-a) * .6)}}
+@media (max-width:700px){.d-goal,.d-flag{display:none}.d-ball{width:110px;right:-18px;bottom:calc(var(--bottom-h) + 12px)}.d-pitch{opacity:.05}}
