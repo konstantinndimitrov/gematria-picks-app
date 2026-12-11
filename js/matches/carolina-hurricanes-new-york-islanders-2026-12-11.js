@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "carolina-hurricanes-new-york-islanders-2026-12-11",
  "title": "Carolina Hurricanes vs New York Islanders · Fri 11 Dec 2026",
- "notes": "NHL, Fri 11 Dec 2026 7pm ET at Lenovo Center. Carolina 23-4-3 (49 pts, 1st Metropolitan and 1st East), beat the Rangers 6-0 on 8 Dec; Islanders 14-11-6 (34 pts, 3rd Metropolitan, 8th East), lost 3 straight and have scored 3 or fewer in 11 straight. Goalies (Daily Faceoff): Varlamov confirmed for the Islanders (2-4-3, .895); Bussi likely for Carolina (8-2-2, .901). One meeting this season: Carolina won 5-3 at UBS Arena on 5 Nov 2026. Records and season goals from ESPN; career goals from StatMuse (Aho's career total not found). Injuries and line-ups were not checked. Daily Faceoff has Carolina -375. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
+ "notes": "NHL, Fri 11 Dec 2026 7pm ET at Lenovo Center. Carolina 23-4-3 (49 pts, 1st Metropolitan and 1st East), beat the Rangers 6-0 on 8 Dec; Islanders 14-11-6 (34 pts, 3rd Metropolitan, 8th East), lost 3 straight and have scored 3 or fewer in 11 straight. Goalies (Daily Faceoff): Varlamov confirmed for the Islanders (2-4-3, .895); Bussi likely for Carolina (8-2-2, .901). One meeting this season: Carolina won 5-3 at UBS Arena on 5 Nov 2026. Records and season goals from ESPN; career goals from StatMuse (Aho's career total not found). Injuries and line-ups were not checked. Daily Faceoff has Carolina -375. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026. Career games, games vs the opponent and home/road games (counted before this game) from the NHL API game logs, 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-11",
@@ -72,7 +72,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 401
+    "cw": 401,
+    "cg": 646
    },
    {
     "name": "Peter DeBoer",
@@ -100,7 +101,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 677
+    "cw": 677,
+    "cg": 1296
    },
    {
     "name": "Brandon Bussi",
@@ -128,7 +130,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 39
+    "gw": 39,
+    "cg": 51,
+    "cgVs": 4,
+    "cgVenue": 24
    },
    {
     "name": "Sebastian Aho",
@@ -155,7 +160,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 786,
+    "cgVs": 33,
+    "cgVenue": 396
    },
    {
     "name": "Andrei Svechnikov",
@@ -182,7 +190,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 585,
+    "cgVs": 24,
+    "cgVenue": 294
    },
    {
     "name": "Jackson Blake",
@@ -209,7 +220,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 192,
+    "cgVs": 8,
+    "cgVenue": 97
    },
    {
     "name": "Logan Stankoven",
@@ -236,7 +250,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 212,
+    "cgVs": 7,
+    "cgVenue": 108
    },
    {
     "name": "Mark Jankowski",
@@ -263,7 +280,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 508,
+    "cgVs": 19,
+    "cgVenue": 248
    },
    {
     "name": "Semyon Varlamov",
@@ -291,7 +311,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 291
+    "gw": 291,
+    "cg": 631,
+    "cgVs": 15,
+    "cgVenue": 306
    },
    {
     "name": "Simon Holmstrom",
@@ -318,7 +341,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 310,
+    "cgVs": 14,
+    "cgVenue": 147
    },
    {
     "name": "Bo Horvat",
@@ -345,7 +371,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 912,
+    "cgVs": 28,
+    "cgVenue": 453
    },
    {
     "name": "Victor Eklund",
@@ -372,7 +401,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 32,
+    "cgVs": 2,
+    "cgVenue": 14
    },
    {
     "name": "Matthew Schaefer",
@@ -399,7 +431,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 113,
+    "cgVs": 4,
+    "cgVenue": 55
    },
    {
     "name": "Brayden Schenn",
@@ -426,7 +461,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 1133,
+    "cgVs": 35,
+    "cgVenue": 560
    }
   ],
   "records": [
