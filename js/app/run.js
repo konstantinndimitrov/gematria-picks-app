@@ -5,7 +5,7 @@ function addNewDefaults(st) {
   st.events = st.events || []; for (const e of EVENTS_DEFAULT) if (/^ig\d$/.test(e.id) && !st.events.some(x => x.id === e.id)) st.events.push({ ...e });
   st.library = st.library || []; for (const w of ['Ignatius of Loyola', 'Loyola']) if (!st.library.some(x => x.toLowerCase() === w.toLowerCase())) st.library.push(w);
 }
-const engineSettings = () => { const c = cfg(), st = S.set; addNewDefaults(st); return { ...st, draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.tune === true ? LW : {}, temp: st.tune === true ? CAL.T : 2.5, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: (st.seasonStarts || {})[S.game.sport] || [],
+const engineSettings = () => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.tune === true ? LW : {}, temp: st.tune === true ? CAL.T : 2.5, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: (st.seasonStarts || {})[S.game.sport] || [],
   events: st.useEvents ? (st.events || []).filter(e => e.on !== false && (st.evGroups || {})[e.group] !== false) : [] }; };
 const ready = () => S.game.home.name && S.game.away.name;
 function run() {
