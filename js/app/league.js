@@ -52,7 +52,7 @@ function teamCard(sp, [n, alias, city]) {
   const coach = t.coach ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b>${esc(t.coach)}</b><small>${t.born ? `Born ${nice(t.born)}${age != null ? ` · ${age}` : ''}` : ''}${t.hired ? `<br>Since ${nice(t.hired)}${days != null ? ` · ${days.toLocaleString()} days` : ''}` : ''}</small></span></div>`
     : L ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b class="muted">Vacant</b></span></div>` : '';
   return `<article class="tcard${on ? ' on' : ''}" style="--h:${hueOf(n)}">
-    <header><span class="tc-mono" aria-hidden="true">${esc(mono)}</span><div><h3>${esc(n)}</h3><p>${esc(city || '')}</p></div>${on ? `<span class="tc-tag">${on === 'home' ? 'Home' : 'Away'}</span>` : ''}</header>
+    <header><span class="tc-mono${teamLogo(sp, n) ? ' has-logo' : ''}" aria-hidden="true">${teamLogo(sp, n) ? `<img src="${teamLogo(sp, n)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-logo');this.remove()">` : ''}<i>${esc(mono)}</i></span><div><h3>${esc(n)}</h3><p>${esc(city || '')}</p></div>${on ? `<span class="tc-tag">${on === 'home' ? 'Home' : 'Away'}</span>` : ''}</header>
     ${coach}
     ${t.venue ? `<div class="tc-row"><span class="tc-k">${L ? L.venueWord : 'Stadium'}</span><span class="tc-v"><b>${esc(t.venue)}</b><small>${t.opened ? `Opened ${nice(t.opened)}` : ''}</small></span></div>` : ''}
     ${t.founded ? `<div class="tc-row"><span class="tc-k">Founded</span><span class="tc-v"><b class="num">${esc(nice(t.founded))}</b></span></div>` : ''}
