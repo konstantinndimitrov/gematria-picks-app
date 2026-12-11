@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "detroit-red-wings-new-york-rangers-2026-12-11",
  "title": "Detroit Red Wings vs New York Rangers · Fri 11 Dec 2026",
- "notes": "NHL, Fri 11 Dec 2026 7pm ET at Little Caesars Arena. Detroit 10-17-3 (23 pts, 8th Atlantic, 16th East), lost 3 straight; Rangers 15-14-2 (32 pts, 5th Metropolitan, 10th East), lost 3 straight. Only meeting this season: Rangers won 2-0 at Detroit on 2 Oct 2026 (Garand shutout). Goalies (Daily Faceoff): Tarasov confirmed for Detroit (4-7-2, .909); Korpisalo expected for the Rangers (4-3-1, .894), unconfirmed. Rangers out: Shesterkin, Veleno, Tolvanen, Perreault, Smits, Bjorkstrand, Dorofeyev; they traded Braden Schneider to Buffalo for Ryan McLeod on 11 Dec. Detroit out: Montembeault, Appleton, Rasmussen. Records, results and positions from ESPN; season goals and last-goal dates from StatMuse. Birth dates from memory (the research pages did not give them) and 2 more Detroit scorers left out because their names came back garbled. Career goals and games vs the opponent not found. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
+ "notes": "NHL, Fri 11 Dec 2026 7pm ET at Little Caesars Arena. Detroit 10-17-3 (23 pts, 8th Atlantic, 16th East), lost 3 straight; Rangers 15-14-2 (32 pts, 5th Metropolitan, 10th East), lost 3 straight. Only meeting this season: Rangers won 2-0 at Detroit on 2 Oct 2026 (Garand shutout). Goalies (Daily Faceoff): Tarasov confirmed for Detroit (4-7-2, .909); Korpisalo expected for the Rangers (4-3-1, .894), unconfirmed. Rangers out: Shesterkin, Veleno, Tolvanen, Perreault, Smits, Bjorkstrand, Dorofeyev; they traded Braden Schneider to Buffalo for Ryan McLeod on 11 Dec. Detroit out: Montembeault, Appleton, Rasmussen. Records, results and positions from ESPN; season goals and last-goal dates from StatMuse. Birth dates from memory (the research pages did not give them) and 2 more Detroit scorers left out because their names came back garbled. Career goals and games vs the opponent not found. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026. Career games, games vs the opponent and home/road games (counted before this game) from the NHL API game logs, 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-11",
@@ -72,7 +72,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 675
+    "cw": 675,
+    "cg": 1304
    },
    {
     "name": "Mike Sullivan",
@@ -100,7 +101,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 528
+    "cw": 528,
+    "cg": 1030
    },
    {
     "name": "Daniil Tarasov",
@@ -128,7 +130,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 36
+    "gw": 36,
+    "cg": 113,
+    "cgVs": 5,
+    "cgVenue": 47
    },
    {
     "name": "Lucas Raymond",
@@ -155,7 +160,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 430,
+    "cgVs": 15,
+    "cgVenue": 216
    },
    {
     "name": "Alex DeBrincat",
@@ -182,7 +190,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 726,
+    "cgVs": 20,
+    "cgVenue": 363
    },
    {
     "name": "Dylan Larkin",
@@ -209,7 +220,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 827,
+    "cgVs": 28,
+    "cgVenue": 428
    },
    {
     "name": "Joonas Korpisalo",
@@ -237,7 +251,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 144
+    "gw": 144,
+    "cg": 342,
+    "cgVs": 16,
+    "cgVenue": 171
    },
    {
     "name": "Alexis Lafrenière",
@@ -264,7 +281,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 493,
+    "cgVs": 16,
+    "cgVenue": 243
    },
    {
     "name": "Will Cuylle",
@@ -291,7 +311,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 280,
+    "cgVs": 10,
+    "cgVenue": 138
    },
    {
     "name": "J.T. Miller",
@@ -318,7 +341,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 970,
+    "cgVs": 28,
+    "cgVenue": 475
    },
    {
     "name": "Mika Zibanejad",
@@ -345,7 +371,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 1041,
+    "cgVs": 41,
+    "cgVenue": 515
    },
    {
     "name": "Tye Kartye",
@@ -372,7 +401,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 235,
+    "cgVs": 7,
+    "cgVenue": 111
    }
   ],
   "records": [

@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "philadelphia-flyers-calgary-flames-2026-12-11",
  "title": "Philadelphia Flyers vs Calgary Flames · Fri 11 Dec 2026",
- "notes": "NHL, Fri 11 Dec 2026 7pm ET at Xfinity Mobile Arena. Flyers 10-17-6 (26 pts, 8th Metropolitan, 15th East), lost 5 straight; Flames 14-17-2 (30 pts, 6th Pacific, 13th West), won 2 straight (3-2 over the Islanders on 10 Dec). Goalies (Daily Faceoff): Joseph Woll confirmed for Philadelphia (5-11-2, .885); Devin Cooley likely for Calgary (7-8-0, .899) after Wolf started on 10 Dec. Calgary have won the last 5 meetings; last one 4-3 OT at Calgary on 8 Nov 2026; Philadelphia's last win over Calgary was 6 Jan 2024. Out: PHI Vladar, Grebenkin; CGY Bahl, Huberdeau (Othmann, Pachal day-to-day). Records and season goals from ESPN, head-to-head from StatMuse, rosters and birth dates from ESPN. Career goals, goals vs the opponent and last-goal dates not found. Daily Faceoff has Philadelphia as -195 favourites. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
+ "notes": "NHL, Fri 11 Dec 2026 7pm ET at Xfinity Mobile Arena. Flyers 10-17-6 (26 pts, 8th Metropolitan, 15th East), lost 5 straight; Flames 14-17-2 (30 pts, 6th Pacific, 13th West), won 2 straight (3-2 over the Islanders on 10 Dec). Goalies (Daily Faceoff): Joseph Woll confirmed for Philadelphia (5-11-2, .885); Devin Cooley likely for Calgary (7-8-0, .899) after Wolf started on 10 Dec. Calgary have won the last 5 meetings; last one 4-3 OT at Calgary on 8 Nov 2026; Philadelphia's last win over Calgary was 6 Jan 2024. Out: PHI Vladar, Grebenkin; CGY Bahl, Huberdeau (Othmann, Pachal day-to-day). Records and season goals from ESPN, head-to-head from StatMuse, rosters and birth dates from ESPN. Career goals, goals vs the opponent and last-goal dates not found. Daily Faceoff has Philadelphia as -195 favourites. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026. Career games, games vs the opponent and home/road games (counted before this game) from the NHL API game logs, 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-11",
@@ -72,7 +72,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 339
+    "cw": 339,
+    "cg": 753
    },
    {
     "name": "Ryan Huska",
@@ -100,7 +101,8 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "cw": 127
+    "cw": 127,
+    "cg": 281
    },
    {
     "name": "Joseph Woll",
@@ -128,7 +130,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 68
+    "gw": 68,
+    "cg": 135,
+    "cgVs": 5,
+    "cgVenue": 62
    },
    {
     "name": "Matvei Michkov",
@@ -155,7 +160,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 192,
+    "cgVs": 5,
+    "cgVenue": 94
    },
    {
     "name": "Travis Konecny",
@@ -182,7 +190,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 746,
+    "cgVs": 17,
+    "cgVenue": 367
    },
    {
     "name": "Tyson Foerster",
@@ -209,7 +220,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 227,
+    "cgVs": 5,
+    "cgVenue": 116
    },
    {
     "name": "Cole Knuble",
@@ -236,7 +250,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 18,
+    "cgVs": 1,
+    "cgVenue": 9
    },
    {
     "name": "Christian Dvorak",
@@ -263,7 +280,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 647,
+    "cgVs": 21,
+    "cgVenue": 320
    },
    {
     "name": "Devin Cooley",
@@ -291,7 +311,10 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "gw": 19
+    "gw": 19,
+    "cg": 52,
+    "cgVs": 1,
+    "cgVenue": 30
    },
    {
     "name": "Joel Farabee",
@@ -318,7 +341,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 530,
+    "cgVs": 4,
+    "cgVenue": 269
    },
    {
     "name": "Matt Coronato",
@@ -345,7 +371,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 225,
+    "cgVs": 4,
+    "cgVenue": 112
    },
    {
     "name": "Yegor Sharangovich",
@@ -372,7 +401,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 471,
+    "cgVs": 21,
+    "cgVenue": 239
    },
    {
     "name": "Matvei Gridin",
@@ -399,7 +431,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 70,
+    "cgVs": 1,
+    "cgVenue": 34
    },
    {
     "name": "Morgan Frost",
@@ -426,7 +461,10 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cg": 424,
+    "cgVs": 4,
+    "cgVenue": 219
    }
   ],
   "records": [
