@@ -11,7 +11,7 @@ const ready = () => S.game.home.name && S.game.away.name;
 function run() {
   learn(); calibrate();
   R = GE.analyze(S.game, engineSettings());
-  renderStrip(); renderCtx();
+  applyTheme(); renderStrip(); renderCtx();
   if (view === 'prediction') renderPrediction();
   if (view === 'players') renderPlayers();
   updateSteps();
