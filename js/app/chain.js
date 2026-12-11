@@ -89,13 +89,19 @@ function renderPrediction() {
   const tabs = [['why', 'Why'], ['map', 'Connection map'], ['scores', 'Score map'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext));
   if (!tabs.some(([k]) => k === dTab)) dTab = tabs[0][0];
   const pane = (k, inner) => `<div class="pane" data-pane="${k}" role="tabpanel"${dTab === k ? '' : ' hidden'}>${inner}</div>`;
-  body.innerHTML = `<section class="hero">
-    <div class="hero-main"><div class="eyebrow">${esc(R.dateLabel)}${g.time ? ` · ${esc(g.time)}` : ''}${SPORTS[g.sport] ? ` · ${esc(SPORTS[g.sport].label)}` : ''}</div>
-      <h1>${esc(nm('home'))}<span class="vs">versus</span>${esc(nm('away'))}</h1><div class="chips">${chips}</div>${hasRec ? dotPlot() : ''}
-      ${hasRec ? `<div class="tiles"><div class="tile lead" style="--c:${lead ? OC[R.lean] : 'var(--ink)'}"><span class="tl">${lead ? 'Lean' : 'Top pick'}</span><b class="tv">${esc((lead || top).label)}</b>${!lead && R.outcomes.draw && R.outcomes.draw.proj > top.proj ? `<span class="small muted">No clear lean. The draw has a bigger share, but a draw needs a ${S.set.drawGap ?? 10}-point lead.</span>` : !lead ? '<span class="small muted">No clear lean</span>' : ''}</div>
-        <div class="tile"><span class="tl">Score</span><b class="tv num">${R.scorePick ? esc(R.scorePick.label) : '–'}</b></div>
-        ${c.stat ? `<div class="tile"><span class="tl">Scorer</span><b class="tv">${sp ? `<a href="#players">${esc(sp.name)}</a>` : '–'}</b></div>` : ''}</div>` : ''}</div>
-    <div class="hero-side">${hasRec ? `${orbit()}${bars.replace(/<dl class="sumrow">[\s\S]*<\/dl>/, '')}<div class="acts"><button class="pri" id="saveBtn">Save pick</button><button id="copyBtn">Copy write-up</button></div>${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}<p class="honest">For fun. Strength is not a win chance.</p>` : readout}</div></section>
+  body.innerHTML = `<section class="hero2">
+    <div class="h-top"><div><div class="h-date">${esc(R.dateLabel)}${g.time ? ` · ${esc(g.time)}` : ''}${SPORTS[g.sport] ? ` · ${esc(SPORTS[g.sport].label)}` : ''}</div>
+      <h1>${esc(nm('home'))} <span class="vs">vs</span> ${esc(nm('away'))}</h1>
+      <div class="h-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(esc).join('<i>·</i>')}</div></div>
+      ${hasRec ? '<div class="acts"><button class="pri" id="saveBtn">Save pick</button><button id="copyBtn">Copy write-up</button></div>' : ''}</div>
+    ${hasRec ? `<div class="h-stats">
+        <div class="h-stat"><span>Pick</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${lead ? '' : `<small>No clear lean${R.outcomes.draw && R.outcomes.draw.proj > top.proj ? `. A draw needs a ${S.set.drawGap ?? 10}-point lead` : ''}</small>`}</div>
+        <div class="h-stat"><span>Score</span><b>${R.scorePick ? esc(R.scorePick.label) : '–'}</b></div>
+        ${c.stat ? `<div class="h-stat"><span>Scorer</span><b>${sp ? `<a href="#players">${esc(sp.name)}</a>` : '–'}</b></div>` : ''}</div>
+      <div class="h-res" role="group" aria-label="Results">${R.outs.map(o => { const x = R.outcomes[o]; return `<button class="rrow${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]}" data-why="${o}" aria-pressed="${whyTab === o}"><span class="rn-l">${esc(x.label)}</span><span class="rn-bar"><span data-w="${(x.proj * 100).toFixed(1)}" data-wk="oc-${o}"></span></span><b class="rn-p" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b><span class="rn-b">beats ${pc(x.pct)} of random</span></button>`; }).join('')}</div>
+      ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}
+      <p class="honest">The bar is each result's share of the decode. "Beats random" is how often its numbers link better than random numbers (50% = chance). Tap a result to see its map. For fun, not a win chance.</p>` : readout}
+  </section>
     <section class="dash"><div class="dtabs" role="tablist" aria-label="Decode">${tabs.map(([k, l]) => `<button role="tab" data-dtab="${k}" aria-selected="${dTab === k}">${l}</button>`).join('')}<span class="mark" aria-hidden="true"></span></div>
     ${hasRec ? pane('why', why.length ? why.slice(0, 8).map(fRow).join('') + (why.length > 8 ? more('More decodes', why.length - 8, why.slice(8).map(fRow).join('')) : '') : '<p class="muted">No decodes yet.</p>') : ''}
     ${hasRec ? pane('map', '<div id="whyCard"></div>') : ''}
@@ -155,9 +161,9 @@ $('predBody').addEventListener('click', e => {
   const dt = e.target.closest('[data-dtab]'); if (dt) { setDTab(dt.dataset.dtab); return; }
   if (e.target.closest('[data-more]')) { webMore = !webMore; webFocus = null; renderWhy(); return; }
   const w = e.target.closest('[data-why]');
-  if (w) { whyTab = w.dataset.why; document.querySelectorAll('.oc,.rbar').forEach(b => b.setAttribute('aria-pressed', b.dataset.why === whyTab)); document.querySelectorAll('.orbit .arc').forEach(a => a.classList.toggle('on', a.dataset.why === whyTab)); arcPicked = true; document.querySelector('.orbit')?.classList.add('picked'); if (!w.closest('#whyCard')) setDTab('map'); renderWhy(); if (w.classList.contains('oc') || w.classList.contains('rbar') || w.classList.contains('link')) $('whyCard')?.scrollIntoView?.({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
+  if (w) { whyTab = w.dataset.why; document.querySelectorAll('.oc,.rbar,.rrow').forEach(b => b.setAttribute('aria-pressed', b.dataset.why === whyTab)); document.querySelectorAll('.orbit .arc').forEach(a => a.classList.toggle('on', a.dataset.why === whyTab)); arcPicked = true; document.querySelector('.orbit')?.classList.add('picked'); if (!w.closest('#whyCard')) setDTab('map'); renderWhy(); if (w.classList.contains('oc') || w.classList.contains('rbar') || w.classList.contains('rrow') || w.classList.contains('link')) $('whyCard')?.scrollIntoView?.({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
   if (e.target.id === 'saveBtn') savePick();
   if (e.target.id === 'copyBtn') copyWriteup();
 });
 
-const mapHTML = label => `<div class="webwrap"><div class="fig"><svg role="img" aria-label="Connection map for ${esc(label)}"></svg></div><div class="focus" hidden></div></div>`;
+const mapHTML = label => `<div class="webwrap">${mapBar()}<div class="wtip" hidden></div><div class="fig"><svg role="img" aria-label="Connection map for ${esc(label)}"></svg></div><div class="focus" hidden></div></div>`;
