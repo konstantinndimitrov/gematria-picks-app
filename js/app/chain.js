@@ -102,6 +102,7 @@ function renderPrediction() {
       ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}
       <p class="honest">The bar is each result's share of the decode. "Beats random" is how often its numbers link better than random numbers (50% = chance). Tap a result to see its map. For fun, not a win chance.</p>` : readout}
   </section>
+    ${hasRec ? plotHTML() : ''}
     <section class="dash"><div class="dtabs" role="tablist" aria-label="Decode">${tabs.map(([k, l]) => `<button role="tab" data-dtab="${k}" aria-selected="${dTab === k}">${l}</button>`).join('')}<span class="mark" aria-hidden="true"></span></div>
     ${hasRec ? pane('why', why.length ? why.slice(0, 8).map(fRow).join('') + (why.length > 8 ? more('More decodes', why.length - 8, why.slice(8).map(fRow).join('')) : '') : '<p class="muted">No decodes yet.</p>') : ''}
     ${hasRec ? pane('map', '<div id="whyCard"></div>') : ''}
