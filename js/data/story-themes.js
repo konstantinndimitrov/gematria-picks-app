@@ -22,3 +22,6 @@ const STORY_THEMES = [
     phrases: ['Freemason', 'Freemasons', 'Freemasonry', 'Mason', 'Masonic', 'Scottish Rite', 'Thirty-third degree', 'Grand Lodge', 'Square and Compass', 'Hiram Abiff', "Solomon's Temple"],
     dates: [['United Grand Lodge of England founded', '1717-06-24'], ['Scottish Rite Supreme Council founded', '1801-05-31']] }
 ];
+
+// Phrases for scoring the first goal of the game: checked against each player's name, numbers and the story themes
+const FIRST_PHRASES = ['First goal', 'First goal of the game', 'First Goal Scorer', 'Score first', 'Scores first', 'First to score', 'Opening goal', 'Opener', 'Goal number one', 'First tally', 'Opening tally', 'Breaks the ice', 'Icebreaker', 'Strike first', 'First blood'];
