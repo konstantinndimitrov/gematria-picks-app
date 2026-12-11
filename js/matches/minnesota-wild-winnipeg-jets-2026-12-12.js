@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "minnesota-wild-winnipeg-jets-2026-12-12",
  "title": "Minnesota Wild vs Winnipeg Jets · Sat 12 Dec 2026",
- "notes": "NHL, Sat 12 Dec 2026 3:30pm ET (2:30pm local) at Grand Casino Arena. Wild 21-7-6 (48 pts, 1st Central, 2nd West), lost 2 straight (7-4 at Columbus on 10 Dec); Jets 16-13-5 (37 pts, 7th Central, 9th West, tied on points with St. Louis and Utah), won 2 straight. Winnipeg are 8-1-1 in the last 10 meetings and won the only one this season, 5-2 at home on 13 Oct 2026. Goalies unconfirmed (Daily Faceoff): Wallstedt for Minnesota (18-5-5, .910), Daws for Winnipeg (ESPN 6-3-0, .915). Minnesota out: Brodin, Maatta, Trenin, Yurov (may return). Winnipeg: Iafallo, Ferraro day-to-day; DeMelo, Bjugstad out. Records, season goals, numbers and birth dates from ESPN; career goals vs the opponent from StatMuse. Minnesota's last home win over Winnipeg is older than the last 10 meetings and was not found.",
+ "notes": "NHL, Sat 12 Dec 2026 3:30pm ET (2:30pm local) at Grand Casino Arena. Wild 21-7-6 (48 pts, 1st Central, 2nd West), lost 2 straight (7-4 at Columbus on 10 Dec); Jets 16-13-5 (37 pts, 7th Central, 9th West, tied on points with St. Louis and Utah), won 2 straight. Winnipeg are 8-1-1 in the last 10 meetings and won the only one this season, 5-2 at home on 13 Oct 2026. Goalies unconfirmed (Daily Faceoff): Wallstedt for Minnesota (18-5-5, .910), Daws for Winnipeg (ESPN 6-3-0, .915). Minnesota out: Brodin, Maatta, Trenin, Yurov (may return). Winnipeg: Iafallo, Ferraro day-to-day; DeMelo, Bjugstad out. Records, season goals, numbers and birth dates from ESPN; career goals vs the opponent from StatMuse. Minnesota's last home win over Winnipeg is older than the last 10 meetings and was not found. Career totals for the Plot stories (coach wins, goalie wins, skater goals, regular season) from hockey-reference/StatMuse on 11 Dec 2026.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-12",
@@ -71,7 +71,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cw": 430
    },
    {
     "name": "Scott Arniel",
@@ -98,7 +99,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "cw": 152
    },
    {
     "name": "Jesper Wallstedt",
@@ -108,7 +110,7 @@ PRESETS.push({
     "jersey": 30,
     "born": "2002-11-14",
     "gs": 0,
-    "ga": 0,
+    "ga": "",
     "gsVs": 0,
     "gaVs": 0,
     "gsVenue": "",
@@ -125,7 +127,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "gw": 38
    },
    {
     "name": "Kirill Kaprizov",
@@ -135,7 +138,7 @@ PRESETS.push({
     "jersey": 97,
     "born": "1997-04-26",
     "gs": 21,
-    "ga": "",
+    "ga": 251,
     "gsVs": "",
     "gaVs": 11,
     "gsVenue": "",
@@ -162,7 +165,7 @@ PRESETS.push({
     "jersey": 12,
     "born": "2001-04-05",
     "gs": 16,
-    "ga": "",
+    "ga": 160,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -189,7 +192,7 @@ PRESETS.push({
     "jersey": 20,
     "born": "1991-11-28",
     "gs": 13,
-    "ga": "",
+    "ga": 183,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -216,7 +219,7 @@ PRESETS.push({
     "jersey": 14,
     "born": "1997-01-29",
     "gs": 12,
-    "ga": "",
+    "ga": 167,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -243,7 +246,7 @@ PRESETS.push({
     "jersey": 49,
     "born": "2000-10-07",
     "gs": 11,
-    "ga": "",
+    "ga": 16,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -270,7 +273,7 @@ PRESETS.push({
     "jersey": 50,
     "born": "2000-12-22",
     "gs": 0,
-    "ga": 0,
+    "ga": "",
     "gsVs": 0,
     "gaVs": 0,
     "gsVenue": "",
@@ -287,7 +290,8 @@ PRESETS.push({
     "debut": "",
     "firstGoal": "",
     "gpClub": "",
-    "gsClub": ""
+    "gsClub": "",
+    "gw": 32
    },
    {
     "name": "Kyle Connor",
@@ -297,7 +301,7 @@ PRESETS.push({
     "jersey": 81,
     "born": "1996-12-09",
     "gs": 25,
-    "ga": "",
+    "ga": 348,
     "gsVs": "",
     "gaVs": 13,
     "gsVenue": "",
@@ -324,7 +328,7 @@ PRESETS.push({
     "jersey": 55,
     "born": "1993-03-15",
     "gs": 12,
-    "ga": "",
+    "ga": 384,
     "gsVs": "",
     "gaVs": 17,
     "gsVenue": "",
@@ -351,7 +355,7 @@ PRESETS.push({
     "jersey": 91,
     "born": "2002-01-01",
     "gs": 11,
-    "ga": "",
+    "ga": 70,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -378,7 +382,7 @@ PRESETS.push({
     "jersey": 36,
     "born": "1998-12-02",
     "gs": 9,
-    "ga": "",
+    "ga": 50,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
@@ -405,7 +409,7 @@ PRESETS.push({
     "jersey": 13,
     "born": "1999-08-16",
     "gs": 7,
-    "ga": "",
+    "ga": 127,
     "gsVs": "",
     "gaVs": "",
     "gsVenue": "",
