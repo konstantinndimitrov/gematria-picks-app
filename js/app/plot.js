@@ -184,11 +184,11 @@ function peakLinks(RR = R) {
     const key = a.k + '|' + a.m.e.key; if (seen.has(key)) continue; seen.add(key);
     out.push({ o: a.k, m: a.m, h: a.h, why: lastWinner === 'draw' ? 'That meeting was a draw, and this points to another draw' : `${lastWinner} won that meeting and win again here` });
   }
-  out.keys = new Set(keys);
+  out.pkKeys = new Set(keys);
   return out;
 }
 let pkCache = { R: null, v: [] };
-const isPeak = (o, h) => { if (pkCache.R !== R) pkCache = { R, v: peakLinks() }; return !!pkCache.v.keys?.has(o + '|' + h.key); };
+const isPeak = (o, h) => { if (pkCache.R !== R) pkCache = { R, v: peakLinks() }; return !!(pkCache.v.pkKeys && pkCache.v.pkKeys.has(o + '|' + h.key)); };
 function peakHTML() {
   let L = []; try { L = peakLinks(); } catch (e) {}
   if (!L.length) return '';
