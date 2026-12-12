@@ -163,7 +163,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 1170,
     "cgVs": 41,
-    "cgVenue": 583
+    "cgVenue": 583,
+    "gaHR": 196
    },
    {
     "name": "Matty Beniers",
@@ -193,7 +194,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 361,
     "cgVs": 12,
-    "cgVenue": 182
+    "cgVenue": 182,
+    "gaHR": 45
    },
    {
     "name": "Brandon Montour",
@@ -223,7 +225,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 694,
     "cgVs": 22,
-    "cgVenue": 355
+    "cgVenue": 355,
+    "gaHR": 55
    },
    {
     "name": "Berkly Catton",
@@ -253,7 +256,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 90,
     "cgVs": 3,
-    "cgVenue": 48
+    "cgVenue": 48,
+    "gaHR": 12
    },
    {
     "name": "Frederick Gaudreau",
@@ -283,7 +287,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 508,
     "cgVs": 17,
-    "cgVenue": 255
+    "cgVenue": 255,
+    "gaHR": 36
    },
    {
     "name": "Juuse Saros",
@@ -344,7 +349,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 1278,
     "cgVs": 11,
-    "cgVenue": 634
+    "cgVenue": 634,
+    "gaHR": 305
    },
    {
     "name": "Filip Forsberg",
@@ -374,7 +380,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 894,
     "cgVs": 13,
-    "cgVenue": 445
+    "cgVenue": 445,
+    "gaHR": 170
    },
    {
     "name": "Ryan O'Reilly",
@@ -404,7 +411,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 1265,
     "cgVs": 15,
-    "cgVenue": 641
+    "cgVenue": 641,
+    "gaHR": 156
    },
    {
     "name": "Jonathan Marchessault",
@@ -434,7 +442,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 803,
     "cgVs": 17,
-    "cgVenue": 395
+    "cgVenue": 395,
+    "gaHR": 123
    },
    {
     "name": "Ross Colton",
@@ -464,7 +473,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 436,
     "cgVs": 11,
-    "cgVenue": 215
+    "cgVenue": 215,
+    "gaHR": 40
    }
   ],
   "records": [

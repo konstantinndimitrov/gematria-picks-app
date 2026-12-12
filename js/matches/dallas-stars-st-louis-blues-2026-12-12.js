@@ -163,7 +163,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 486,
     "cgVs": 20,
-    "cgVenue": 246
+    "cgVenue": 246,
+    "gaHR": 121
    },
    {
     "name": "Mikko Rantanen",
@@ -193,7 +194,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 746,
     "cgVs": 37,
-    "cgVenue": 376
+    "cgVenue": 376,
+    "gaHR": 178
    },
    {
     "name": "Wyatt Johnston",
@@ -223,7 +225,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 356,
     "cgVs": 16,
-    "cgVenue": 180
+    "cgVenue": 180,
+    "gaHR": 75
    },
    {
     "name": "Roope Hintz",
@@ -253,7 +256,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 551,
     "cgVs": 27,
-    "cgVenue": 276
+    "cgVenue": 276,
+    "gaHR": 100
    },
    {
     "name": "Miro Heiskanen",
@@ -283,7 +287,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 577,
     "cgVs": 27,
-    "cgVenue": 295
+    "cgVenue": 295,
+    "gaHR": 39
    },
    {
     "name": "Joel Hofer",
@@ -344,7 +349,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 106,
     "cgVs": 5,
-    "cgVenue": 51
+    "cgVenue": 51,
+    "gaHR": 14
    },
    {
     "name": "Dylan Holloway",
@@ -374,7 +380,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 257,
     "cgVs": 9,
-    "cgVenue": 126
+    "cgVenue": 126,
+    "gaHR": 32
    },
    {
     "name": "Mason McTavish",
@@ -404,7 +411,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 336,
     "cgVs": 13,
-    "cgVenue": 162
+    "cgVenue": 162,
+    "gaHR": 36
    },
    {
     "name": "Philip Broberg",
@@ -434,7 +442,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 262,
     "cgVs": 12,
-    "cgVenue": 128
+    "cgVenue": 128,
+    "gaHR": 9
    },
    {
     "name": "Jake Neighbours",
@@ -464,7 +473,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 312,
     "cgVs": 15,
-    "cgVenue": 157
+    "cgVenue": 157,
+    "gaHR": 40
    }
   ],
   "records": [

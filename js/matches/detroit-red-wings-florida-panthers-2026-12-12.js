@@ -163,7 +163,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 431,
     "cgVs": 19,
-    "cgVenue": 217
+    "cgVenue": 217,
+    "gaHR": 78
    },
    {
     "name": "Emmitt Finnie",
@@ -193,7 +194,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 113,
     "cgVs": 6,
-    "cgVenue": 58
+    "cgVenue": 58,
+    "gaHR": 17
    },
    {
     "name": "Alex DeBrincat",
@@ -223,7 +225,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 727,
     "cgVs": 32,
-    "cgVenue": 364
+    "cgVenue": 364,
+    "gaHR": 166
    },
    {
     "name": "Viktor Arvidsson",
@@ -253,7 +256,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 713,
     "cgVs": 25,
-    "cgVenue": 363
+    "cgVenue": 363,
+    "gaHR": 127
    },
    {
     "name": "Andrew Copp",
@@ -283,7 +287,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 810,
     "cgVs": 24,
-    "cgVenue": 414
+    "cgVenue": 414,
+    "gaHR": 65
    },
    {
     "name": "Jacob Markstrom",
@@ -344,7 +349,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 604,
     "cgVs": 29,
-    "cgVenue": 308
+    "cgVenue": 308,
+    "gaHR": 108
    },
    {
     "name": "Sam Reinhart",
@@ -374,7 +380,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 871,
     "cgVs": 37,
-    "cgVenue": 436
+    "cgVenue": 436,
+    "gaHR": 171
    },
    {
     "name": "Carter Verhaeghe",
@@ -404,7 +411,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 520,
     "cgVs": 26,
-    "cgVenue": 271
+    "cgVenue": 271,
+    "gaHR": 91
    },
    {
     "name": "Sam Bennett",
@@ -434,7 +442,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 799,
     "cgVs": 26,
-    "cgVenue": 405
+    "cgVenue": 405,
+    "gaHR": 92
    },
    {
     "name": "Anton Lundell",
@@ -464,7 +473,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 390,
     "cgVs": 17,
-    "cgVenue": 193
+    "cgVenue": 193,
+    "gaHR": 42
    }
   ],
   "records": [
