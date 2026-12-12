@@ -163,7 +163,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 137,
     "cgVs": 6,
-    "cgVenue": 74
+    "cgVenue": 74,
+    "gaHR": 19
    },
    {
     "name": "Casey Mittelstadt",
@@ -193,7 +194,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 539,
     "cgVs": 22,
-    "cgVenue": 272
+    "cgVenue": 272,
+    "gaHR": 61
    },
    {
     "name": "Morgan Geekie",
@@ -223,7 +225,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 444,
     "cgVs": 13,
-    "cgVenue": 226
+    "cgVenue": 226,
+    "gaHR": 61
    },
    {
     "name": "JJ Peterka",
@@ -253,7 +256,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 350,
     "cgVs": 12,
-    "cgVenue": 178
+    "cgVenue": 178,
+    "gaHR": 53
    },
    {
     "name": "Pavel Zacha",
@@ -283,7 +287,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 735,
     "cgVs": 11,
-    "cgVenue": 380
+    "cgVenue": 380,
+    "gaHR": 86
    },
    {
     "name": "Connor Hellebuyck",
@@ -344,7 +349,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 641,
     "cgVs": 24,
-    "cgVenue": 319
+    "cgVenue": 319,
+    "gaHR": 118
    },
    {
     "name": "Jack Hughes",
@@ -374,7 +380,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 461,
     "cgVs": 21,
-    "cgVenue": 228
+    "cgVenue": 228,
+    "gaHR": 89
    },
    {
     "name": "Arseny Gritsyuk",
@@ -404,7 +411,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 98,
     "cgVs": 2,
-    "cgVenue": 48
+    "cgVenue": 48,
+    "gaHR": 12
    },
    {
     "name": "Connor Brown",
@@ -434,7 +442,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 700,
     "cgVs": 27,
-    "cgVenue": 347
+    "cgVenue": 347,
+    "gaHR": 76
    },
    {
     "name": "Timo Meier",
@@ -464,7 +473,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 730,
     "cgVs": 19,
-    "cgVenue": 369
+    "cgVenue": 369,
+    "gaHR": 116
    }
   ],
   "records": [

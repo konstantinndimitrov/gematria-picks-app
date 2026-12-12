@@ -163,7 +163,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 711,
     "cgVs": 7,
-    "cgVenue": 357
+    "cgVenue": 357,
+    "gaHR": 165
    },
    {
     "name": "Nikita Kucherov",
@@ -193,7 +194,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 905,
     "cgVs": 33,
-    "cgVenue": 451
+    "cgVenue": 451,
+    "gaHR": 210
    },
    {
     "name": "Anthony Cirelli",
@@ -223,7 +225,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 606,
     "cgVs": 19,
-    "cgVenue": 306
+    "cgVenue": 306,
+    "gaHR": 85
    },
    {
     "name": "John Carlson",
@@ -253,7 +256,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 1189,
     "cgVs": 57,
-    "cgVenue": 595
+    "cgVenue": 595,
+    "gaHR": 104
    },
    {
     "name": "Ilya Mikheyev",
@@ -283,7 +287,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 457,
     "cgVs": 9,
-    "cgVenue": 228
+    "cgVenue": 228,
+    "gaHR": 54
    },
    {
     "name": "Sergei Murashov",
@@ -344,7 +349,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 1297,
     "cgVs": 51,
-    "cgVenue": 645
+    "cgVenue": 645,
+    "gaHR": 246
    },
    {
     "name": "Tommy Novak",
@@ -374,7 +380,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 317,
     "cgVs": 7,
-    "cgVenue": 160
+    "cgVenue": 160,
+    "gaHR": 34
    },
    {
     "name": "Rickard Rakell",
@@ -404,7 +411,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 893,
     "cgVs": 22,
-    "cgVenue": 443
+    "cgVenue": 443,
+    "gaHR": 124
    },
    {
     "name": "Sidney Crosby",
@@ -434,7 +442,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 1452,
     "cgVs": 55,
-    "cgVenue": 727
+    "cgVenue": 727,
+    "gaHR": 309
    },
    {
     "name": "Nick Robertson",
@@ -464,7 +473,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 255,
     "cgVs": 10,
-    "cgVenue": 123
+    "cgVenue": 123,
+    "gaHR": 29
    }
   ],
   "records": [
