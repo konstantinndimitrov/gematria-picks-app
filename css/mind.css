@@ -1,0 +1,7 @@
+/* Mind map tab */
+.mm-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 10px}
+.mm-fig{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--bg-1)}
+.mm-fig svg{display:block;width:100%;min-width:1100px;height:auto}
+.mm-fig .mm-leaf,.mm-fig .mm-rec,.mm-fig .mm-oc{cursor:default;transition:opacity .15s}
+.mm-fig svg:hover .mm-leaf{opacity:.55}
+.mm-fig svg .mm-leaf:hover{opacity:1}
