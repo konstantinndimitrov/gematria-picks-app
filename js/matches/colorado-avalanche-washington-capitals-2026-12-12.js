@@ -163,7 +163,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 691,
     "cgVs": 21,
-    "cgVenue": 346
+    "cgVenue": 346,
+    "gaHR": 97
    },
    {
     "name": "Martin Necas",
@@ -193,7 +194,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 546,
     "cgVs": 18,
-    "cgVenue": 267
+    "cgVenue": 267,
+    "gaHR": 93
    },
    {
     "name": "Brock Nelson",
@@ -223,7 +225,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 1032,
     "cgVs": 50,
-    "cgVenue": 512
+    "cgVenue": 512,
+    "gaHR": 181
    },
    {
     "name": "Nathan MacKinnon",
@@ -253,7 +256,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 970,
     "cgVs": 23,
-    "cgVenue": 480
+    "cgVenue": 480,
+    "gaHR": 244
    },
    {
     "name": "Devon Toews",
@@ -283,7 +287,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 572,
     "cgVs": 14,
-    "cgVenue": 287
+    "cgVenue": 287,
+    "gaHR": 45
    },
    {
     "name": "Logan Thompson",
@@ -344,7 +349,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 644,
     "cgVs": 25,
-    "cgVenue": 323
+    "cgVenue": 323,
+    "gaHR": 114
    },
    {
     "name": "Boone Jenner",
@@ -374,7 +380,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 837,
     "cgVs": 20,
-    "cgVenue": 414
+    "cgVenue": 414,
+    "gaHR": 107
    },
    {
     "name": "Cole Hutson",
@@ -404,7 +411,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 43,
     "cgVs": 1,
-    "cgVenue": 21
+    "cgVenue": 21,
+    "gaHR": 10
    },
    {
     "name": "Ryan Leonard",
@@ -434,7 +442,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 113,
     "cgVs": 2,
-    "cgVenue": 57
+    "cgVenue": 57,
+    "gaHR": 13
    },
    {
     "name": "Pierre-Luc Dubois",
@@ -464,7 +473,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 651,
     "cgVs": 19,
-    "cgVenue": 327
+    "cgVenue": 327,
+    "gaHR": 90
    }
   ],
   "records": [

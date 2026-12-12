@@ -163,7 +163,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 33,
     "cgVs": 1,
-    "cgVenue": 16
+    "cgVenue": 16,
+    "gaHR": 6
    },
    {
     "name": "Frank Nazar",
@@ -193,7 +194,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 153,
     "cgVs": 8,
-    "cgVenue": 73
+    "cgVenue": 73,
+    "gaHR": 24
    },
    {
     "name": "Connor Bedard",
@@ -223,7 +225,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 234,
     "cgVs": 8,
-    "cgVenue": 117
+    "cgVenue": 117,
+    "gaHR": 44
    },
    {
     "name": "Anton Frondell",
@@ -253,7 +256,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 44,
     "cgVs": 1,
-    "cgVenue": 21
+    "cgVenue": 21,
+    "gaHR": 6
    },
    {
     "name": "Tyler Bertuzzi",
@@ -283,7 +287,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 596,
     "cgVs": 9,
-    "cgVenue": 299
+    "cgVenue": 299,
+    "gaHR": 84
    },
    {
     "name": "Karel Vejmelka",
@@ -344,7 +349,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 240,
     "cgVs": 12,
-    "cgVenue": 125
+    "cgVenue": 125,
+    "gaHR": 51
    },
    {
     "name": "Nick Schmaltz",
@@ -374,7 +380,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 690,
     "cgVs": 22,
-    "cgVenue": 350
+    "cgVenue": 350,
+    "gaHR": 85
    },
    {
     "name": "Vincent Trocheck",
@@ -404,7 +411,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 901,
     "cgVs": 28,
-    "cgVenue": 447
+    "cgVenue": 447,
+    "gaHR": 119
    },
    {
     "name": "Clayton Keller",
@@ -434,7 +442,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 715,
     "cgVs": 27,
-    "cgVenue": 361
+    "cgVenue": 361,
+    "gaHR": 115
    },
    {
     "name": "Dylan Guenther",
@@ -464,7 +473,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 254,
     "cgVs": 11,
-    "cgVenue": 139
+    "cgVenue": 139,
+    "gaHR": 47
    }
   ],
   "records": [

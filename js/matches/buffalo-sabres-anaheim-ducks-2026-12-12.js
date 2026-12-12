@@ -163,7 +163,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 560,
     "cgVs": 12,
-    "cgVenue": 285
+    "cgVenue": 285,
+    "gaHR": 127
    },
    {
     "name": "Jack Quinn",
@@ -193,7 +194,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 291,
     "cgVs": 8,
-    "cgVenue": 146
+    "cgVenue": 146,
+    "gaHR": 42
    },
    {
     "name": "Zach Benson",
@@ -223,7 +225,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 240,
     "cgVs": 7,
-    "cgVenue": 117
+    "cgVenue": 117,
+    "gaHR": 16
    },
    {
     "name": "Josh Norris",
@@ -253,7 +256,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 313,
     "cgVs": 7,
-    "cgVenue": 153
+    "cgVenue": 153,
+    "gaHR": 65
    },
    {
     "name": "Rasmus Dahlin",
@@ -283,7 +287,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 614,
     "cgVs": 15,
-    "cgVenue": 308
+    "cgVenue": 308,
+    "gaHR": 47
    },
    {
     "name": "Lukas Dostal",
@@ -344,7 +349,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 191,
     "cgVs": 5,
-    "cgVenue": 99
+    "cgVenue": 99,
+    "gaHR": 38
    },
    {
     "name": "Beckett Sennecke",
@@ -374,7 +380,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 111,
     "cgVs": 3,
-    "cgVenue": 55
+    "cgVenue": 55,
+    "gaHR": 16
    },
    {
     "name": "Mikael Granlund",
@@ -404,7 +411,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 992,
     "cgVs": 22,
-    "cgVenue": 503
+    "cgVenue": 503,
+    "gaHR": 114
    },
    {
     "name": "Leo Carlsson",
@@ -434,7 +442,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 229,
     "cgVs": 7,
-    "cgVenue": 118
+    "cgVenue": 118,
+    "gaHR": 30
    },
    {
     "name": "Alex Killorn",
@@ -464,7 +473,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 1065,
     "cgVs": 45,
-    "cgVenue": 532
+    "cgVenue": 532,
+    "gaHR": 117
    }
   ],
   "records": [

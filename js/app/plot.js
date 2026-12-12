@@ -61,7 +61,7 @@ function personNumbers(p, sport) {
   const unit = p.role === 'coach' ? 'win' : p.gw != null && p.gw !== '' ? 'win' : sport === 'mlb' ? 'home run' : 'goal';
   const total = p.role === 'coach' ? p.cw : p.gw != null && p.gw !== '' ? p.gw : p.ga;
   if (total !== '' && total != null && +total >= 0 && !(p.role === 'player' && +p.ga === 0 && (p.gw == null || p.gw === ''))) {
-    add(+total + 1, `next career ${unit} is his ${ord(+total + 1)}`, true, true); add(+total, `on ${total} career ${unit}s`, false, true);
+    add(+total + 1, `next career ${unit} is his ${ord(+total + 1)}`, true, true); N[N.length - 1].goalNo = true; add(+total, `on ${total} career ${unit}s`, false, true);
   }
   if (p.role === 'player' && +p.gs >= 0 && p.gs !== '' && p.gs != null && !(p.gw != null && p.gw !== '')) add(+p.gs + 1, `next goal is his ${ord(+p.gs + 1)} of the season`, false, true);
   if (p.born) { const b = stD(p.born), g = stD(S.game.date); let a = g.getUTCFullYear() - b.getUTCFullYear(); if (g < new Date(Date.UTC(g.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate(), 12))) a--; add(a, `${a} years old`); }
@@ -71,6 +71,8 @@ function personNumbers(p, sport) {
   gm(p.cg, n => `${ord(n)} career game${p.role === 'coach' ? ' as head coach' : ''}`);
   gm(p.cgVs, n => `${ord(n)} game vs ${opp}`);
   gm(p.cgVenue, n => `${ord(n)} ${venue} game`);
+  // career goals at home / on the road (Plot-only field gaHR, so the scorer decode is unchanged)
+  if (p.role === 'player' && p.gaHR !== '' && p.gaHR != null && +p.gaHR >= 0) { const n = +p.gaHR + 1; add(n, `next ${venue} goal is his ${ord(n)} career ${venue} goal`, false, true); N[N.length - 1].goalNo = true; }
   return N;
 }
 // the ways the game date sits from a theme date: years since, days/weeks/months to or from its anniversary
@@ -83,6 +85,10 @@ function spansTo(ds, gd) {
   if (before > 0) out.push({ n: before, kind: 'd', t: `${before} days before the anniversary of` });
   if (after > 0 && after % 7 === 0) out.push({ n: after / 7, kind: 'w', t: `exactly ${after / 7} weeks after the anniversary of` });
   if (before > 0 && before % 7 === 0) out.push({ n: before / 7, kind: 'w', t: `exactly ${before / 7} weeks before the anniversary of` });
+  // the whole span since the date itself (not its anniversary): days, exact weeks, exact months
+  const tot = Math.round((gd - d) / ST_DAY);
+  if (tot > 0) { out.push({ n: tot, kind: 'tot', t: `${tot} days since` }); if (tot % 7 === 0) out.push({ n: tot / 7, kind: 'tot', t: `exactly ${tot / 7} weeks since` }); }
+  if (tot > 0 && d.getUTCDate() === gd.getUTCDate()) { const tm = (gd.getUTCFullYear() - d.getUTCFullYear()) * 12 + gd.getUTCMonth() - d.getUTCMonth(); if (tm > 0) out.push({ n: tm, kind: 'tot', t: `exactly ${tm} months since` }); }
   if (d.getUTCDate() === gd.getUTCDate()) { // same day of the month: whole months
     const ma = (gd.getUTCFullYear() - last.getUTCFullYear()) * 12 + gd.getUTCMonth() - last.getUTCMonth(), mb = 12 - ma;
     if (ma > 0 && ma < 12) { out.push({ n: ma, kind: 'm', t: `exactly ${ma} months after the anniversary of` }); out.push({ n: mb, kind: 'm', t: `exactly ${mb} months before the anniversary of` }); }
@@ -96,23 +102,22 @@ function playerStories() {
     const forms = [...new Set([p.name, p.name.split(/\s+/).slice(-1)[0], ...String(p.aliases || '').split(',').map(s => s.trim())].filter(s => s && s.length > 2))];
     const nameVals = forms.flatMap(f => vals(f, ks).map(v => ({ ...v, f })));
     for (const T of STORY_THEMES) {
-      const links = [], seen = new Set(), push = (t, w, r) => { if (!seen.has(t)) { seen.add(t); links.push({ t, w, r: !!r }); } };
+      const links = [], seen = new Set(), push = (t, w, r, gn) => { if (!seen.has(t)) { seen.add(t); links.push({ t, w, r: !!r, gn: !!gn }); } };
       const phr = T.phrases.flatMap(ph => vals(ph, ks).map(v => ({ ...v, ph })));
       for (const x of nums) {
-        for (const [n, lab] of T.keys) if (n === x.n) push(`${x.what} = ${n} (${lab})`, x.main ? 3 : 2, x.rec);
-        for (const v of phr) if (v.n === x.n && v.n >= 10) push(`${x.what} ↔ "${v.ph}" = ${v.n} (${cn(v.k)})`, x.main ? 2 : 1, x.rec);
+        for (const [n, lab] of T.keys) if (n === x.n) push(`${x.what} = ${n} (${lab})`, x.main ? 3 : 2, x.rec, x.goalNo);
+        for (const v of phr) if (v.n === x.n && v.n >= 10) push(`${x.what} ↔ "${v.ph}" = ${v.n} (${cn(v.k)})`, x.main ? 2 : 1, x.rec, x.goalNo);
       }
       for (const a of nameVals) for (const b of phr) if (a.n === b.n && a.n >= 20) push(`"${a.f}" = ${a.n} (${cn(a.k)}) = "${b.ph}" (${cn(b.k)})`, 1);
       for (const a of nameVals) for (const [n, lab] of T.keys) if (a.n === n && n >= 10) push(`"${a.f}" = ${n} (${cn(a.k)}) (${lab})`, 1);
       for (const [dn, ds] of T.dates) for (const sp of spansTo(ds, gd)) {
-        for (const x of nums) if (sp.n === x.n && (x.game ? sp.n >= 2 : sp.kind === 'yrs' ? sp.n >= 10 : sp.n > 0)) push(`${x.what}: ${sp.t} ${dn}`, x.game ? (sp.kind === 'yrs' ? 2 : 3) : x.main ? 2 : 1, x.rec);
-        for (const a of nameVals) if (sp.kind === 'yrs' && sp.n === a.n && sp.n >= 10) push(`"${a.f}" = ${sp.n} (${cn(a.k)}): ${sp.t} ${dn}`, 1);
-        for (const v of phr) if (sp.n === v.n && sp.n >= 10 && sp.kind !== 'yrs') push(`${sp.t} ${dn} ↔ "${v.ph}" = ${v.n} (${cn(v.k)})`, 1);
+        for (const x of nums) if (sp.n === x.n && (sp.kind === 'tot' ? x.rec && sp.n >= 10 : x.game ? sp.n >= 2 : sp.kind === 'yrs' ? sp.n >= 10 : sp.n > 0)) push(`${x.what}: ${sp.t} ${dn}`, x.game ? (sp.kind === 'yrs' ? 2 : 3) : x.main || x.goalNo ? 3 : 1, x.rec, x.goalNo);
+        for (const a of nameVals) if ((sp.kind === 'yrs' || sp.kind === 'tot') && sp.n === a.n && sp.n >= 10) push(`"${a.f}" = ${sp.n} (${cn(a.k)}): ${sp.t} ${dn}`, 1);
       }
       const score = links.reduce((s, l) => s + l.w, 0);
       if (links.some(l => l.r) && links.length >= 3 && score >= 5) { // a story must touch the record itself
         const m = nums.find(x => x.main), key = T.keys.find(([n]) => n === m.n);
-        out.push({ p, T, links: links.sort((a, b) => b.r - a.r || b.w - a.w), score, game: links.filter(l => l.r && /\d(st|nd|rd|th) (career |home |road )?game.*: /.test(l.t) && !/↔/.test(l.t)).sort((a, b) => b.w - a.w)[0], head: `${p.name} can ${m.unit === 'win' ? 'earn' : m.unit === 'home run' ? 'hit' : 'score'} career ${m.unit} ${m.n}${key ? ` (${key[1]})` : ''}` });
+        out.push({ p, T, links: links.sort((a, b) => b.gn - a.gn || b.r - a.r || b.w - a.w), score, goal: links.filter(l => l.gn), game: links.filter(l => l.r && /\d(st|nd|rd|th) (career |home |road )?game.*: /.test(l.t) && !/↔/.test(l.t)).sort((a, b) => b.w - a.w)[0], head: `${p.name} can ${m.unit === 'win' ? 'earn' : m.unit === 'home run' ? 'hit' : 'score'} career ${m.unit} ${m.n}${key ? ` (${key[1]})` : ''}` });
       }
     }
   }
@@ -122,7 +127,7 @@ function storiesHTML() {
   let L = []; try { L = playerStories(); } catch (e) {}
   if (!L.length) return '<h3 class="pl-h">Player stories</h3><p class="muted small">No player or coach milestone ties to a story theme here yet. Stories need career totals (goals, wins) in the match file.</p>';
   return `<h3 class="pl-h">Player stories</h3><ul class="pl-list">${L.slice(0, 8).map(s => `<li class="pk-story"><span class="pl-k">${esc(s.T.name.split(' /')[0])}</span><div>
-    <b>${esc(s.head)}</b>${s.game ? `<span class="pl-l">Span: ${esc(s.game.t.split(':')[0])} – ${esc(s.game.t.split(': ').slice(1).join(': '))}</span>` : ''}<small>${esc(nm(s.p.side))} · ${s.links.length} links</small><ul class="pl-sub">${s.links.map(l => `<li>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
+    <b>${esc(s.head)}</b>${s.game ? `<span class="pl-l">Span: ${esc(s.game.t.split(':')[0])} – ${esc(s.game.t.split(': ').slice(1).join(': '))}</span>` : ''}<span class="pl-l pl-goal">${s.goal.length ? `Goal # ties: ${s.goal.length}` : 'No tie to the goal number found'}</span><small>${esc(nm(s.p.side))} · ${s.links.length} links</small><ul class="pl-sub">${s.links.map(l => `<li${l.gn ? ' class="gn"' : ''}>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
 }
 
 /* ---------- First goalscorer: first-goal phrases checked against each player (display only) ---------- */

@@ -163,7 +163,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 721,
     "cgVs": 15,
-    "cgVenue": 356
+    "cgVenue": 356,
+    "gaHR": 245
    },
    {
     "name": "William Nylander",
@@ -193,7 +194,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 782,
     "cgVs": 15,
-    "cgVenue": 393
+    "cgVenue": 393,
+    "gaHR": 168
    },
    {
     "name": "Jack Roslovic",
@@ -223,7 +225,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 624,
     "cgVs": 18,
-    "cgVenue": 314
+    "cgVenue": 314,
+    "gaHR": 64
    },
    {
     "name": "Easton Cowan",
@@ -253,7 +256,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 98,
     "cgVs": 3,
-    "cgVenue": 51
+    "cgVenue": 51,
+    "gaHR": 5
    },
    {
     "name": "Gavin McKenna",
@@ -283,7 +287,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 30,
     "cgVs": 1,
-    "cgVenue": 18
+    "cgVenue": 18,
+    "gaHR": 4
    },
    {
     "name": "Carter Hart",
@@ -344,7 +349,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 723,
     "cgVs": 24,
-    "cgVenue": 367
+    "cgVenue": 367,
+    "gaHR": 121
    },
    {
     "name": "Mark Stone",
@@ -374,7 +380,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 795,
     "cgVs": 30,
-    "cgVenue": 385
+    "cgVenue": 385,
+    "gaHR": 114
    },
    {
     "name": "Tomas Hertl",
@@ -404,7 +411,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 906,
     "cgVs": 21,
-    "cgVenue": 460
+    "cgVenue": 460,
+    "gaHR": 139
    },
    {
     "name": "William Karlsson",
@@ -434,7 +442,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 785,
     "cgVs": 19,
-    "cgVenue": 385
+    "cgVenue": 385,
+    "gaHR": 84
    },
    {
     "name": "Victor Olofsson",
@@ -464,7 +473,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 468,
     "cgVs": 16,
-    "cgVenue": 234
+    "cgVenue": 234,
+    "gaHR": 56
    }
   ],
   "records": [
