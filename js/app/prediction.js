@@ -30,5 +30,5 @@ function setDTab(k) {
   dTab = k; const body = $('predBody');
   body.querySelectorAll('[data-dtab]').forEach(b => b.setAttribute('aria-selected', b.dataset.dtab === k));
   body.querySelectorAll('.pane').forEach(p => { const on = p.dataset.pane === k; p.hidden = !on; if (on && !motionOff()) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); } });
-  moveMark(); if (k === 'map') { webVB = null; drawWeb(); } if (k === 'why') stagger(body, '.pane[data-pane=why] .find');
+  moveMark(); if (k === 'map') { webVB = null; drawWeb(); } if (k === 'mind') drawMind(); if (k === 'why') stagger(body, '.pane[data-pane=why] .find');
 }
