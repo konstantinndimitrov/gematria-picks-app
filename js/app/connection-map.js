@@ -22,11 +22,12 @@ function drawWeb() {
   const fig = mapRoot()?.querySelector('.fig'); if (!fig || !webData) return;
   const svg = fig.querySelector('svg'), Wd = fig.clientWidth; if (!Wd) return;
   const wrap = mapRoot(), big = !!wrap?.classList.contains('full');
-  const ms = webData.matches.filter(m => m.sc.hits.some(webKeep)).slice(0, webMore ? 16 : 8), srcMap = new Map();
+  const pkS = sr => webData.ctx === 'result' && typeof isPeak === 'function' && (sr.edges || sr.sc.hits.map(h => ({ hit: h }))).some(e => R.outs.some(o => R.outcomes[o].label === webData.label && isPeak(o, e.hit)));
+  const ms = webData.matches.filter(m => m.sc.hits.some(webKeep)).sort((a, b) => pkS(b) - pkS(a)).slice(0, webMore ? 16 : 8), srcMap = new Map();
   if (!ms.length) { svg.innerHTML = ''; svg.setAttribute('height', 90); fig.style.height = '90px'; fig.dataset.empty = 'No links match these filters'; webGeo = null; return; }
   delete fig.dataset.empty;
   ms.forEach((m, i) => { const seen = new Set(); for (const h of m.sc.hits) { if (!webKeep(h) || seen.has(h.key)) continue; seen.add(h.key); if (!srcMap.has(h.key)) srcMap.set(h.key, { key: h.key, owner: h.owner, edges: [], w: 0, hit: h }); const so = srcMap.get(h.key); so.edges.push({ i, hop: h.hop, hit: h }); so.w += h.wt; } });
-  const srcs = [...srcMap.values()].sort((a, b) => b.edges.length - a.edges.length || b.w - a.w).slice(0, webMore ? 28 : 14);
+  const srcs = [...srcMap.values()].sort((a, b) => pkS(b) - pkS(a) || b.edges.length - a.edges.length || b.w - a.w).slice(0, webMore ? 28 : 14);
   const narrow = Wd < 560, rowH = narrow ? 40 : big ? 54 : 46, rows = Math.max(srcs.length, ms.length), H = rows * rowH + 24;
   const xs = narrow ? Wd * 0.6 : Wd * 0.4, xn = narrow ? Wd * 0.84 : Wd * 0.53, xr = xn + 26;
   const yS = i => 12 + (i + 0.5) * (rows * rowH / Math.max(srcs.length, 1)), yN = i => 12 + (i + 0.5) * (rows * rowH / ms.length);
@@ -39,7 +40,7 @@ function drawWeb() {
   let d = 0;
   srcs.forEach((sr, si) => { for (const e of sr.edges) { const y1 = yS(si), y2 = yN(e.i), mx = (xs + xn) / 2;
     edges += `<path class="edge${fresh ? ' draw' : ''}" data-s="${si}" data-n="${e.i}" data-hop="${e.hop}" d="M${xs + 7},${y1} C${mx},${y1} ${mx},${y2} ${xn - 22},${y2}" fill="none" stroke="${col(sr.owner)}" stroke-width="${e.hop ? 1.8 : 3}" pathLength="100" style="--d:${(d++ * 0.03).toFixed(2)}s"/>`; } });
-  srcs.forEach((sr, si) => { const y = yS(si); nodes += `<g class="snode node" data-focus="src:${si}" tabindex="0" role="button" aria-label="${esc(short(sr.key))}: show how it connects" style="--d:${(si * 0.04).toFixed(2)}s"><rect x="0" y="${y - 18}" width="${xs + 12}" height="36" rx="6" class="hit" fill="transparent"/><circle cx="${xs}" cy="${y}" r="7" fill="${col(sr.owner)}"/><text x="${xs - 14}" y="${y + 5.5}" text-anchor="end" font-size="${fs}" fill="currentColor">${esc(fit(short(sr.key), xs - 14))}</text></g>`; });
+  srcs.forEach((sr, si) => { const y = yS(si); nodes += `<g class="snode node" data-focus="src:${si}" tabindex="0" role="button" aria-label="${esc(short(sr.key))}: show how it connects" style="--d:${(si * 0.04).toFixed(2)}s"><rect x="0" y="${y - 18}" width="${xs + 12}" height="36" rx="6" class="hit" fill="transparent"/><circle cx="${xs}" cy="${y}" r="7" fill="${col(sr.owner)}"/>${pkS(sr) ? `<circle cx="${xs}" cy="${y}" r="11" fill="none" stroke="#f5c76b" stroke-width="2.5"/>` : ''}<text x="${xs - 14}" y="${y + 5.5}" text-anchor="end" font-size="${fs}" fill="currentColor">${pkS(sr) ? '<tspan fill="#f5c76b" font-weight="700">PEAK · </tspan>' : ''}${esc(fit(short(sr.key), xs - 14 - (pkS(sr) ? 70 : 0)))}</text></g>`; });
   ms.forEach((m, i) => { const y = yN(i); nodes += `<g class="nnode node" data-focus="num:${i}" tabindex="0" role="button" aria-label="${m.e.n}: ${esc(m.e.t)}. Show how it connects" style="--d:${(0.25 + i * 0.05).toFixed(2)}s"><circle class="halo" cx="${xn}" cy="${y}" r="28" fill="var(--accent)" opacity="0"/><circle cx="${xn}" cy="${y}" r="21" fill="var(--node)" stroke="var(--accent-line)" stroke-width="1.5"/><text x="${xn}" y="${y + 5}" text-anchor="middle" font-size="${narrow ? 13 : 15}" font-weight="700" fill="var(--node-ink)" style="stroke:none;font-family:var(--font-num)">${m.e.n}</text>${narrow ? '' : `<text class="rlab" x="${xr + 6}" y="${y + 5.5}" font-size="${fs}" fill="currentColor">${esc(fit(m.e.t, Wd - xr - 4))}</text>`}</g>`; });
   svg.innerHTML = `<rect class="bg" x="-5000" y="-5000" width="10000" height="10000" fill="transparent"/><g class="edges">${edges}</g><g class="nodes">${nodes}</g>`;
   svg.setAttribute('height', H); fig.style.height = H + 'px';

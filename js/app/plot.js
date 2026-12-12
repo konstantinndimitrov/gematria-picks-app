@@ -39,11 +39,11 @@ let plotOpen = false;
 function plotHTML() {
   const L = plotLinks(), K = { event: 'Event', coach: 'Coach', name: 'Name' }, order = { event: 0, coach: 1, name: 2 };
   const by = R.ranked.map(o => ({ o, rows: L.filter(x => x.o === o).sort((a, b) => order[a.kind] - order[b.kind]) })).filter(x => x.rows.length);
-  const counts = Object.keys(K).map(k => [k, L.filter(x => x.kind === k).length]).filter(([, n]) => n);
+  const counts = Object.keys(K).map(k => [k, L.filter(x => x.kind === k).length]).filter(([, n]) => n), pk = (() => { try { return peakLinks().length; } catch (e) { return 0; } })();
   return `<details class="plot" id="plotBox"${plotOpen ? ' open' : ''}>
     <summary><span class="pl-t">Plot</span><span class="pl-s">Player milestones tied to story themes, and links tied to these teams</span>
-      <span class="pl-c">${counts.map(([k, n]) => `<i class="pk-${k}">${n} ${K[k].toLowerCase()}${n > 1 ? 's' : ''}</i>`).join('') || '<i>none found</i>'}</span></summary>
-    <div class="pl-body">${storiesHTML()}${firstHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
+      <span class="pl-c">${pk ? `<i class="pk-peak">${pk} peak</i>` : ''}${counts.map(([k, n]) => `<i class="pk-${k}">${n} ${K[k].toLowerCase()}${n > 1 ? 's' : ''}</i>`).join('') || (pk ? '' : '<i>none found</i>')}</span></summary>
+    <div class="pl-body">${peakHTML()}${storiesHTML()}${firstHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
     ${by.map(({ o, rows }) => `<h3 style="--c:${OC[o]}">If ${esc(R.outcomes[o].label)}</h3><ul class="pl-list">${rows.map(x => `<li class="pk-${x.kind}">
       <span class="pl-k">${K[x.kind]}</span><div><b>${esc(x.rec)}</b><span class="pl-l">${esc(x.link)}</span><small>${esc(x.why)}</small></div></li>`).join('')}</ul>`).join('') || '<p class="muted">No story links for this match yet.</p>'}</div></details>`;
 }
@@ -160,4 +160,38 @@ function firstHTML() {
   if (!L.length) return '';
   return `<h3 class="pl-h">First goalscorer</h3><ul class="pl-list">${L.slice(0, 4).map(s => `<li class="pk-first"><span class="pl-k">First goal</span><div>
     <b>${esc(s.p.name)} to score first</b><small>${esc(nm(s.p.side))} · ${s.links.length} links</small><ul class="pl-sub">${s.links.slice(0, 10).map(l => `<li>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
+}
+
+/* ---------- Peak links (rule from the 11 Dec results; marked only, never weighted) ----------
+   A team's SEASON record lands on the time since a past meeting of the two teams,
+   and the result points the same way as that meeting (its winner wins again). */
+const H2H_RE = /since (.+?)'s last (win|loss|draw) vs (.+?)(?: at home| on the road)? \(/;
+function peakLinks(RR = R) {
+  if (!RR || !RR.outcomes) return [];
+  const g = S.game, all = [];
+  for (const k of RR.outs) for (const m of RR.outcomes[k].matches || []) for (const h of m.sc.hits || []) {
+    if (h.hop || h.cat !== 'teamdate' || !h.span) continue;
+    const x = h.t.match(H2H_RE); if (x) all.push({ k, m, h, x });
+  }
+  if (!all.length) return [];
+  const out = [], seen = new Set(), keys = [];
+  for (const a of all) {
+    if (!/\(season\)/.test(a.m.e.t)) continue;
+    const [, X, res, Y] = a.x, lastWinner = res === 'draw' ? 'draw' : res === 'win' ? X : Y;
+    const winner = a.k === 'draw' ? 'draw' : g[a.k]?.name;
+    if (winner !== lastWinner) continue;
+    keys.push(a.k + '|' + a.h.key);
+    const key = a.k + '|' + a.m.e.key; if (seen.has(key)) continue; seen.add(key);
+    out.push({ o: a.k, m: a.m, h: a.h, why: lastWinner === 'draw' ? 'That meeting was a draw, and this points to another draw' : `${lastWinner} won that meeting and win again here` });
+  }
+  out.keys = new Set(keys);
+  return out;
+}
+let pkCache = { R: null, v: [] };
+const isPeak = (o, h) => { if (pkCache.R !== R) pkCache = { R, v: peakLinks() }; return !!pkCache.v.keys?.has(o + '|' + h.key); };
+function peakHTML() {
+  let L = []; try { L = peakLinks(); } catch (e) {}
+  if (!L.length) return '';
+  return `<h3 class="pl-h">Peak links</h3><p class="muted small">A team's season record equals the time since a past meeting of the two teams, pointing to the same winner as that meeting. On 11 Dec it appeared in 3 of 4 games and pointed to the winner each time. Marked only: it doesn't change the pick or the shares.</p>
+  <ul class="pl-list">${L.map(p => `<li class="pk-peak"><span class="pl-k">Peak</span><div><b>${esc(p.m.e.t)}</b><span class="pl-l">${esc(p.h.t)}</span><small>Points to: ${esc(R.outcomes[p.o].label)} · ${esc(p.why)}</small></div></li>`).join('')}</ul>`;
 }
