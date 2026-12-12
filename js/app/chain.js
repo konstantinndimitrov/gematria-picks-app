@@ -86,7 +86,7 @@ function renderPrediction() {
     <dl class="sumrow">${R.scorePick ? `<div><dt>Score</dt><dd class="num">${esc(R.scorePick.label)}</dd></div>` : ''}${c.stat ? `<div><dt>Scorer</dt><dd>${sp ? `<a href="#players">${esc(sp.name)}</a>` : '<span class="muted">none clear</span>'}</dd></div>` : ''}</dl>` : '';
   const lead = R.lean ? R.outcomes[R.lean] : null;
   const hasNext = ['home', 'away'].some(sd => g[sd]?.next?.date && g[sd].next.opp);
-  const tabs = [['why', 'Why'], ['map', 'Connection map'], ['scores', 'Score map'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext));
+  const tabs = [['why', 'Why'], ['map', 'Connection map'], ['mind', 'Mind map'], ['scores', 'Score map'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext));
   if (!tabs.some(([k]) => k === dTab)) dTab = tabs[0][0];
   const pane = (k, inner) => `<div class="pane" data-pane="${k}" role="tabpanel"${dTab === k ? '' : ' hidden'}>${inner}</div>`;
   body.innerHTML = `<section class="hero2">
@@ -106,6 +106,7 @@ function renderPrediction() {
     <section class="dash"><div class="dtabs" role="tablist" aria-label="Decode">${tabs.map(([k, l]) => `<button role="tab" data-dtab="${k}" aria-selected="${dTab === k}">${l}</button>`).join('')}<span class="mark" aria-hidden="true"></span></div>
     ${hasRec ? pane('why', why.length ? why.slice(0, 8).map(fRow).join('') + (why.length > 8 ? more('More decodes', why.length - 8, why.slice(8).map(fRow).join('')) : '') : '<p class="muted">No decodes yet.</p>') : ''}
     ${hasRec ? pane('map', '<div id="whyCard"></div>') : ''}
+    ${hasRec ? pane('mind', '<div id="mindBox"></div>') : ''}
     ${hasRec && hasNext ? pane('chain', '<div id="chainBox"></div>') : ''}
     ${hasRec ? pane('scores', R.scoresAll?.length ? scoreMap() : '<p class="muted">No scores decoded.</p>') : ''}
     ${pane('more', `
@@ -125,7 +126,7 @@ function renderPrediction() {
       <li>Shares compare the results. They are not win chances.</li></ol>`)}`)}</section>`;
   moveMark(false);
   if (hasRec && hasNext) { renderChain(); setTimeout(chainCompute, 60); }
-  renderWhy(); renderXref();
+  renderWhy(); renderXref(); if (dTab === 'mind' && typeof drawMind === 'function') drawMind();
   animateIn(body); stagger(body, '.find');
 }
 // every decoded score as a heat grid: rows = home goals, columns = away goals, shade = how strongly it beats random
