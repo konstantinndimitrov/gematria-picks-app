@@ -163,7 +163,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 431,
     "cgVs": 19,
-    "cgVenue": 211
+    "cgVenue": 211,
+    "gaHR": 136
    },
    {
     "name": "Matt Boldy",
@@ -193,7 +194,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 395,
     "cgVs": 18,
-    "cgVenue": 198
+    "cgVenue": 198,
+    "gaHR": 79
    },
    {
     "name": "Blake Coleman",
@@ -223,7 +225,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 727,
     "cgVs": 23,
-    "cgVenue": 360
+    "cgVenue": 360,
+    "gaHR": 95
    },
    {
     "name": "Joel Eriksson Ek",
@@ -253,7 +256,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 648,
     "cgVs": 25,
-    "cgVenue": 314
+    "cgVenue": 314,
+    "gaHR": 86
    },
    {
     "name": "Maxim Shabanov",
@@ -283,7 +287,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 77,
     "cgVs": 3,
-    "cgVenue": 36
+    "cgVenue": 36,
+    "gaHR": 6
    },
    {
     "name": "Nico Daws",
@@ -344,7 +349,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 729,
     "cgVs": 31,
-    "cgVenue": 362
+    "cgVenue": 362,
+    "gaHR": 157
    },
    {
     "name": "Mark Scheifele",
@@ -374,7 +380,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 995,
     "cgVs": 49,
-    "cgVenue": 497
+    "cgVenue": 497,
+    "gaHR": 171
    },
    {
     "name": "Cole Perfetti",
@@ -404,7 +411,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 324,
     "cgVs": 14,
-    "cgVenue": 165
+    "cgVenue": 165,
+    "gaHR": 36
    },
    {
     "name": "Morgan Barron",
@@ -434,7 +442,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 355,
     "cgVs": 14,
-    "cgVenue": 177
+    "cgVenue": 177,
+    "gaHR": 20
    },
    {
     "name": "Gabriel Vilardi",
@@ -464,7 +473,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 386,
     "cgVs": 26,
-    "cgVenue": 185
+    "cgVenue": 185,
+    "gaHR": 56
    }
   ],
   "records": [

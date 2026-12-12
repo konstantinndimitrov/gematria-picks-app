@@ -163,7 +163,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 855,
     "cgVs": 25,
-    "cgVenue": 428
+    "cgVenue": 428,
+    "gaHR": 164
    },
    {
     "name": "Alex Laferriere",
@@ -193,7 +194,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 269,
     "cgVs": 10,
-    "cgVenue": 134
+    "cgVenue": 134,
+    "gaHR": 34
    },
    {
     "name": "Quinton Byfield",
@@ -223,7 +225,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 365,
     "cgVs": 15,
-    "cgVenue": 181
+    "cgVenue": 181,
+    "gaHR": 49
    },
    {
     "name": "Adrian Kempe",
@@ -253,7 +256,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 739,
     "cgVs": 29,
-    "cgVenue": 371
+    "cgVenue": 371,
+    "gaHR": 119
    },
    {
     "name": "Trevor Moore",
@@ -283,7 +287,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 512,
     "cgVs": 19,
-    "cgVenue": 264
+    "cgVenue": 264,
+    "gaHR": 62
    },
    {
     "name": "Leevi Meriläinen",
@@ -344,7 +349,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 71,
     "cgVs": 2,
-    "cgVenue": 34
+    "cgVenue": 34,
+    "gaHR": 5
    },
    {
     "name": "Jake DeBrusk",
@@ -374,7 +380,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 657,
     "cgVs": 16,
-    "cgVenue": 328
+    "cgVenue": 328,
+    "gaHR": 102
    },
    {
     "name": "Liam Ohgren",
@@ -404,7 +411,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 130,
     "cgVs": 5,
-    "cgVenue": 73
+    "cgVenue": 73,
+    "gaHR": 14
    },
    {
     "name": "Brock Boeser",
@@ -434,7 +442,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 663,
     "cgVs": 27,
-    "cgVenue": 332
+    "cgVenue": 332,
+    "gaHR": 105
    },
    {
     "name": "Marco Rossi",
@@ -464,7 +473,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 267,
     "cgVs": 12,
-    "cgVenue": 135
+    "cgVenue": 135,
+    "gaHR": 30
    }
   ],
   "records": [

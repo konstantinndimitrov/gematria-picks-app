@@ -163,7 +163,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 481,
     "cgVs": 19,
-    "cgVenue": 243
+    "cgVenue": 243,
+    "gaHR": 86
    },
    {
     "name": "Shane Pinto",
@@ -193,7 +194,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 316,
     "cgVs": 7,
-    "cgVenue": 156
+    "cgVenue": 156,
+    "gaHR": 44
    },
    {
     "name": "Drake Batherson",
@@ -223,7 +225,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 504,
     "cgVs": 19,
-    "cgVenue": 257
+    "cgVenue": 257,
+    "gaHR": 99
    },
    {
     "name": "Michael Amadio",
@@ -253,7 +256,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 556,
     "cgVs": 21,
-    "cgVenue": 272
+    "cgVenue": 272,
+    "gaHR": 38
    },
    {
     "name": "Dylan Cozens",
@@ -283,7 +287,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 478,
     "cgVs": 9,
-    "cgVenue": 241
+    "cgVenue": 241,
+    "gaHR": 60
    },
    {
     "name": "Devon Levi",
@@ -344,7 +349,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 889,
     "cgVs": 28,
-    "cgVenue": 448
+    "cgVenue": 448,
+    "gaHR": 238
    },
    {
     "name": "Connor McDavid",
@@ -374,7 +380,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 828,
     "cgVs": 28,
-    "cgVenue": 417
+    "cgVenue": 417,
+    "gaHR": 199
    },
    {
     "name": "Vasily Podkolzin",
@@ -404,7 +411,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 335,
     "cgVs": 8,
-    "cgVenue": 167
+    "cgVenue": 167,
+    "gaHR": 35
    },
    {
     "name": "Evan Bouchard",
@@ -434,7 +442,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 463,
     "cgVs": 13,
-    "cgVenue": 232
+    "cgVenue": 232,
+    "gaHR": 47
    },
    {
     "name": "Kasperi Kapanen",
@@ -464,7 +473,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 602,
     "cgVs": 16,
-    "cgVenue": 297
+    "cgVenue": 297,
+    "gaHR": 56
    }
   ],
   "records": [

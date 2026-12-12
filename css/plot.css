@@ -36,3 +36,5 @@
 .pk-peak .pl-k,.pl-c .pk-peak{color:#f5c76b;background:rgba(245,199,107,.15);border-color:rgba(245,199,107,.45)}
 .pk-peak{border-color:rgba(245,199,107,.45)!important}
 :root[data-theme=light] .pk-peak .pl-k,:root[data-theme=light] .pl-c .pk-peak{color:#8a5a00}
+.pl-goal{color:var(--ink-2)}
+.pl-sub li.gn{color:#f5c76b}

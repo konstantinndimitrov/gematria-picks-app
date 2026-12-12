@@ -163,7 +163,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 303,
     "cgVs": 8,
-    "cgVenue": 154
+    "cgVenue": 154,
+    "gaHR": 29
    },
    {
     "name": "Charlie Coyle",
@@ -193,7 +194,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 1061,
     "cgVs": 31,
-    "cgVenue": 529
+    "cgVenue": 529,
+    "gaHR": 115
    },
    {
     "name": "Adam Fantilli",
@@ -223,7 +225,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 242,
     "cgVs": 8,
-    "cgVenue": 123
+    "cgVenue": 123,
+    "gaHR": 38
    },
    {
     "name": "Zach Werenski",
@@ -253,7 +256,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 671,
     "cgVs": 24,
-    "cgVenue": 337
+    "cgVenue": 337,
+    "gaHR": 87
    },
    {
     "name": "Matthew Knies",
@@ -283,7 +287,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 269,
     "cgVs": 10,
-    "cgVenue": 133
+    "cgVenue": 133,
+    "gaHR": 36
    },
    {
     "name": "Jacob Fowler",
@@ -344,7 +349,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 401,
     "cgVs": 13,
-    "cgVenue": 199
+    "cgVenue": 199,
+    "gaHR": 90
    },
    {
     "name": "Nick Suzuki",
@@ -374,7 +380,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 564,
     "cgVs": 18,
-    "cgVenue": 278
+    "cgVenue": 278,
+    "gaHR": 81
    },
    {
     "name": "Josh Anderson",
@@ -404,7 +411,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 712,
     "cgVs": 14,
-    "cgVenue": 354
+    "cgVenue": 354,
+    "gaHR": 87
    },
    {
     "name": "Alex Newhook",
@@ -434,7 +442,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 371,
     "cgVs": 10,
-    "cgVenue": 184
+    "cgVenue": 184,
+    "gaHR": 45
    },
    {
     "name": "Juraj Slafkovsky",
@@ -464,7 +473,8 @@ PRESETS.push({
     "gsClub": "",
     "cg": 315,
     "cgVs": 11,
-    "cgVenue": 160
+    "cgVenue": 160,
+    "gaHR": 38
    }
   ],
   "records": [
