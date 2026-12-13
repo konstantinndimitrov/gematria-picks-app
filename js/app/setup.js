@@ -10,13 +10,34 @@ const BLANKS = {
   keyDates: () => ({ label: '', date: '' }), numbers: () => ({ label: '', value: '' }), phrases: () => ''
 };
 function stepHead(n, title, sub, ok) { return `<div class="hd"><span class="step${ok ? ' ok' : ''}" data-step="${n}">${ok ? '✓' : n}</span><div><h2>${title}</h2><div class="sub">${sub}</div></div></div>`; }
+/* prepared matches grouped by day: today and later are shown, earlier days sit behind "Show earlier matches" */
+let presetShowOld = false;
+const presetToday = p => { const tz = +(p.game?.tz ?? 0); return new Date(Date.now() + tz * 3600e3).toISOString().slice(0, 10); };
+const presetDay = d => { const x = new Date(d + 'T12:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); };
+function presetOptions(pl) {
+  const by = new Map();
+  for (const p of pl) { const d = p.game?.date || ''; if (!by.has(d)) by.set(d, []); by.get(d).push(p); }
+  const days = [...by.keys()].sort(), cur = days.filter(d => pl.some(p => p.game?.date === d && d >= presetToday(p)));
+  const shown = cur.length ? cur : days.slice(-1), old = days.filter(d => !shown.includes(d)).reverse();
+  const today = pl.length ? presetToday(pl[0]) : '';
+  // kickoff in the viewer's own time (the file keeps the local time of the game and its UTC offset)
+  const local = p => { const g = p.game || {}, m = /^(\d{1,2}):(\d{2})$/.exec(g.time || ''); if (!m || !g.date) return '';
+    const t = new Date(Date.UTC(+g.date.slice(0, 4), +g.date.slice(5, 7) - 1, +g.date.slice(8, 10), +m[1] - (+g.tz || 0), +m[2]));
+    const hm = t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), same = t.toDateString() === new Date(g.date + 'T12:00:00').toDateString();
+    return same ? hm : `${hm} (${t.toLocaleDateString('en-GB', { weekday: 'short' })})`; };
+  const opt = p => `<option value="${esc(p.id)}">${esc(p.title.replace(/ · [^·]+$/, ''))}${local(p) ? ` · ${esc(local(p))}` : ''}</option>`;
+  const group = (d, lab) => `<optgroup label="${esc(lab)}">${by.get(d).slice().sort((a, b) => String(a.game?.time).localeCompare(String(b.game?.time))).map(opt).join('')}</optgroup>`;
+  const nOld = old.reduce((n, d) => n + by.get(d).length, 0);
+  return `<option value="">Choose…</option>${shown.map(d => group(d, `${d === today ? 'Today' : d > today ? 'Upcoming' : 'Latest'} · ${presetDay(d)} (${by.get(d).length})`)).join('')}`
+    + (nOld ? (presetShowOld ? old.map(d => group(d, `Earlier · ${presetDay(d)} (${by.get(d).length})`)).join('') + '<option value="__hideOld">▲ Hide earlier matches</option>' : `<option value="__showOld">▼ Show earlier matches (${nOld})</option>`) : '');
+}
 function renderSetup() {
   const g = S.game, c = cfg(), st = c.stat;
   $('teamList').innerHTML = (SPORTS[g.sport]?.teams || []).map(([n]) => `<option value="${esc(n)}">`).join('');
   const pl = allPresets().filter(p => !SECTIONS[g.sport] || (p.game?.sport || 'epl') === g.sport);
   const presets = `<div class="card"><div class="hd" style="margin-bottom:8px"><div><h2>Load a match</h2><div class="sub">Upload a match file I prepared, or pick one you loaded before.</div></div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><button class="pri" data-act="upload">Upload match file</button>
-    ${pl.length ? `<label style="flex:1 1 240px">Prepared matches<select id="presetSel"><option value="">Choose…</option>${pl.map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')}</select></label>` : ''}
+    ${pl.length ? `<label style="flex:1 1 240px">Prepared matches<select id="presetSel">${presetOptions(pl)}</select></label>` : ''}
     <button data-act="new">Start a blank match</button></div>
     <details style="margin-top:10px"><summary>Or paste the match data</summary><textarea id="pasteIn" rows="5" style="width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:9px;padding:9px;font:14px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink)" placeholder='{"format": "gematria-picks-match", ...}' aria-label="Paste match data"></textarea><button data-act="paste" style="margin-top:6px">Load pasted data</button></details>
     ${(() => { const cur = pl.find(p => p.notes && p.game?.home?.name === g.home.name && p.game?.away?.name === g.away.name && p.game?.date === g.date); return cur ? `<p class="muted small" style="margin-top:8px">${esc(cur.notes)}</p>` : ''; })()}</div>`;
@@ -87,6 +108,7 @@ $('setupBody').addEventListener('input', e => {
 });
 $('setupBody').addEventListener('change', e => {
   const t = e.target, p = t.dataset.path;
+  if (t.id === 'presetSel' && (t.value === '__showOld' || t.value === '__hideOld')) { presetShowOld = t.value === '__showOld'; renderSetup(); const sel = $('presetSel'); if (sel) { sel.focus(); try { sel.showPicker(); } catch (er) {} } return; }
   if (t.id === 'presetSel' && t.value) { const pr = allPresets().find(x => x.id === t.value); if (pr) { S.game = loadGame(clone(pr.game)); whyTab = null; renderSetup(); touch(); applyTheme(); renderSportSw(); toast(`Loaded ${pr.title}`); } return; }
   if (p === 'sport' && SECTIONS[t.value] && SECTIONS[S.game.sport]) { switchSport(t.value); return; }
   if (p === 'sport') { S.game.sport = t.value; const sp = SPORTS[t.value]; if (sp.tz != null) { S.game.tz = sp.tz; S.game.time = sp.time; } renderSetup(); touch(); }
