@@ -69,7 +69,7 @@ function updateSteps() {
   document.querySelectorAll('[data-step]').forEach(el => { const n = el.dataset.step, ok = !!oks[n]; el.classList.toggle('ok', ok); el.textContent = ok ? '✓' : n; });
 }
 let runT = null;
-const touch = () => { dirty = true; clearTimeout(runT); runT = setTimeout(() => { run(); persist(); }, 150); };
+const touch = () => { dirty = true; clearTimeout(runT); runT = setTimeout(() => { persist(); run(); persist(); }, 150); };
 const num = t => t.value === '' ? '' : +t.value;
 $('setupBody').addEventListener('input', e => {
   const t = e.target, g = S.game;
