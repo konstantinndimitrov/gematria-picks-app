@@ -38,3 +38,6 @@
 :root[data-theme=light] .pk-peak .pl-k,:root[data-theme=light] .pl-c .pk-peak{color:#8a5a00}
 .pl-goal{color:var(--ink-2)}
 .pl-sub li.gn{color:#f5c76b}
+
+.pk-ot .pl-k,.pl-c .pk-ot{color:#8fc7ff;background:rgba(143,199,255,.14);font-size:10px}
+:root[data-theme=light] .pk-ot .pl-k,:root[data-theme=light] .pl-c .pk-ot{color:#1f5f99}
