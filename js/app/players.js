@@ -14,11 +14,12 @@ function renderPlayers() {
     return `<div class="pc${open ? ' open' : ''}${sp === p ? ' pick' : ''}" style="--c:${OC[p.side] || 'var(--draw)'}">
       <button class="pc-head" data-player="${esc(p.name)}" aria-expanded="${open}" aria-controls="pDetail">
         <span class="pc-sh num">${j !== '' && j != null ? esc(j) : '–'}</span>
-        <span class="pc-main"><span class="pc-nm">${esc(p.name)}${sp === p ? '<em>Pick</em>' : ''}</span><span class="pc-top">${esc(pTeaser(p.findings[0]?.text) || 'No connection yet')}</span></span>
+        <span class="pc-main"><span class="pc-nm">${esc(p.name)}${sp === p ? '<em>Pick</em>' : p.solid ? '<em class="solid">Solid</em>' : ''}</span><span class="pc-top">${esc(pTeaser(p.findings[0]?.text) || 'No connection yet')}</span></span>
         ${ring(p)}<span class="pc-chev" aria-hidden="true"></span></button>
       ${open ? '<div class="pdrop" id="pDetail"></div>' : ''}</div>`; };
   const team = sd => { const tp = ps.filter(p => p.side === sd); return tp.length ? `<section class="pteam" style="--c:${OC[sd]}"><header><b>${esc(nm(sd))}</b><span>${tp.length} player${tp.length === 1 ? '' : 's'}</span></header>${tp.sort((a, b) => b.pct - a.pct).map(card).join('')}</section>` : ''; };
   body.innerHTML = `${sp ? `<button class="pbanner" data-player="${esc(sp.name)}" style="--c:${OC[sp.side] || 'var(--draw)'}"><span class="pb-sh num">#${esc(shirt(sp) ?? '–')}</span><span class="pb-main"><span class="eyebrow">Scorer pick</span><span class="pb-nm">${esc(sp.name)}</span><span class="pb-top">${esc(pTeaser(sp.findings[0]?.text) || '')}</span></span>${ring(sp, true)}</button>` : `<div class="pbanner none"><span class="pb-main"><span class="eyebrow">Scorer pick</span><span class="pb-nm">No clear pick</span></span></div>`}
+    ${(() => { const so = ps.filter(p => p.solid); return so.length ? `<div class="psolid"><span class="eyebrow">Solid players</span><div class="psolid-row">${so.map(p => `<button data-player="${esc(p.name)}" style="--c:${OC[p.side] || 'var(--draw)'}"><b>${esc(p.name)}</b><span>${esc(nm(p.side))} · ${Math.round(p.pct * 100)}</span></button>`).join('')}</div><p class="psub">Solid = stands clearly above this match's other players (1.5 or more standard deviations above the average strength), at most 3. The scorer pick is the top one.</p></div>` : `<div class="psolid none"><span class="eyebrow">Solid players</span><p class="psub">No player stands clearly above the rest in this match.</p></div>`; })()}
     <div class="pcols">${team('home')}${team('away')}</div>
     <div class="card" id="afterBox"></div>`;
   renderAfter(); renderPlayerDetail(); animateIn(body); stagger(body, '.pc');
