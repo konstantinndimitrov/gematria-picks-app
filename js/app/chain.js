@@ -1,6 +1,17 @@
 /* ---------- the chain: what each result today sets up for each team's next match (shown only, never scored) ---------- */
 let CHAIN = { key: '', data: null, busy: false };
 const H2H = /\bvs\b|all-time|h2h|head/i;
+/* "No clear read": display only, never changes the pick. Shown when the raw strength favours a
+   different result than the decode's share does, or when even the strongest result is weak (z under 1). */
+function noClearRead(RR = R) {
+  if (!RR || RR.error || !RR.outs || !RR.ranked?.length) return null;
+  const O = RR.outcomes, top = RR.ranked[0], byC = [...RR.outs].sort((a, b) => O[b].C - O[a].C);
+  if (!O[top].entries?.length) return null;
+  const why = [];
+  if (byC[0] !== top && O[byC[0]].C > O[byC[1]].C) why.push(`raw strength favours ${O[byC[0]].label}`);
+  if (O[top].z < 1) why.push('even the strongest result is weak');
+  return why.length ? why.join('; ') : null;
+}
 function bumpRec(r, res, c) { // res: W, D or L for this record's team
   const x = { ...r }, num = v => v !== '' && v != null && Number.isFinite(+v);
   if (res === 'W' && num(x.w)) x.w = +x.w + 1; if (res === 'D' && num(x.d)) x.d = +x.d + 1; if (res === 'L' && num(x.l)) x.l = +x.l + 1;
@@ -95,7 +106,7 @@ function renderPrediction() {
       <div class="h-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('<i>·</i>')}</div></div>
       ${hasRec ? '<div class="acts"><button class="pri" id="saveBtn">Save pick</button><button id="copyBtn">Copy write-up</button></div>' : ''}</div>
     ${hasRec ? `<div class="h-stats">
-        <div class="h-stat"><span>Pick</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${lead ? '' : `<small>No clear lean${R.outcomes.draw && R.outcomes.draw.proj > top.proj ? `. A draw needs a ${S.set.drawGap ?? 10}-point lead` : ''}</small>`}</div>
+        <div class="h-stat"><span>Pick</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${lead ? '' : `<small>No clear lean${R.outcomes.draw && R.outcomes.draw.proj > top.proj ? `. A draw needs a ${S.set.drawGap ?? 10}-point lead` : ''}</small>`}${noClearRead() ? `<small class="ncr" title="Display only: the pick itself is unchanged">⚠ No clear read: ${esc(noClearRead())}</small>` : ''}</div>
         <div class="h-stat"><span>Score</span><b>${R.scorePick ? esc(R.scorePick.label) : '–'}</b></div>
         ${c.stat ? `<div class="h-stat"><span>Scorer</span><b>${sp ? `<a href="#players">${esc(sp.name)}</a>` : '–'}</b></div>` : ''}</div>
       <div class="h-res" role="group" aria-label="Results">${R.outs.map(o => { const x = R.outcomes[o]; return `<button class="rrow${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]}" data-why="${o}" aria-pressed="${whyTab === o}"><span class="rn-l">${esc(x.label)}</span><span class="rn-bar"><span data-w="${(x.proj * 100).toFixed(1)}" data-wk="oc-${o}"></span></span><b class="rn-p" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b><span class="rn-b">beats ${pc(x.pct)} of random</span></button>`; }).join('')}</div>

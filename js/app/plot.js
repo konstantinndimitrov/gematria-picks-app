@@ -80,7 +80,7 @@ function spansTo(ds, gd) {
   const d = stD(ds), md = ds.slice(4), yr = gd.getUTCFullYear(), out = [];
   let last = stD(yr + md); if (last > gd) last = stD((yr - 1) + md); const next = stD(stD(yr + md) > gd ? yr + md : (yr + 1) + md);
   const yrs = last.getUTCFullYear() - d.getUTCFullYear(), after = Math.round((gd - last) / ST_DAY), before = Math.round((next - gd) / ST_DAY);
-  if (yrs > 0) out.push({ n: yrs, kind: 'yrs', t: after ? `${yrs} years, ${after} days after` : `exactly ${yrs} years after` });
+  if (yrs > 0) out.push({ n: yrs, kind: 'yrs', rest: after, t: after ? `${yrs} years, ${after} days after` : `exactly ${yrs} years after` });
   if (after > 0) out.push({ n: after, kind: 'd', t: `${after} days after the anniversary of` });
   if (before > 0) out.push({ n: before, kind: 'd', t: `${before} days before the anniversary of` });
   if (after > 0 && after % 7 === 0) out.push({ n: after / 7, kind: 'w', t: `exactly ${after / 7} weeks after the anniversary of` });
@@ -110,7 +110,11 @@ function playerStories() {
       }
       for (const a of nameVals) for (const b of phr) if (a.n === b.n && a.n >= 20) push(`"${a.f}" = ${a.n} (${cn(a.k)}) = "${b.ph}" (${cn(b.k)})`, 1);
       for (const a of nameVals) for (const [n, lab] of T.keys) if (a.n === n && n >= 10) push(`"${a.f}" = ${n} (${cn(a.k)}) (${lab})`, 1);
-      for (const [dn, ds] of T.dates) for (const sp of spansTo(ds, gd)) {
+      // "N years, D days": the leftover days must tie to the player too, or the link does not count
+      const restTie = d => nums.find(x => x.n === d) || nameVals.find(a => a.n === d && d >= 10);
+      for (const [dn, ds] of T.dates) for (const sp0 of spansTo(ds, gd)) {
+        let sp = sp0;
+        if (sp.kind === 'yrs' && sp.rest) { const r = restTie(sp.rest); if (!r) continue; sp = { ...sp, t: `${sp.t.replace(/ after$/, '')} (${sp.rest} = ${r.what || `"${r.f}" (${cn(r.k)})`}) after` }; }
         for (const x of nums) if (sp.n === x.n && (sp.kind === 'tot' ? x.rec && sp.n >= 10 : x.game ? sp.n >= 2 : sp.kind === 'yrs' ? sp.n >= 10 : sp.n > 0)) push(`${x.what}: ${sp.t} ${dn}`, x.game ? (sp.kind === 'yrs' ? 2 : 3) : x.main || x.goalNo ? 3 : 1, x.rec, x.goalNo);
         for (const a of nameVals) if ((sp.kind === 'yrs' || sp.kind === 'tot') && sp.n === a.n && sp.n >= 10) push(`"${a.f}" = ${sp.n} (${cn(a.k)}): ${sp.t} ${dn}`, 1);
       }
