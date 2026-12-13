@@ -4,6 +4,7 @@ function renderSettings() {
   const theme = document.documentElement.dataset.theme;
   const group = (title, text, inner) => `<section class="setgroup"><header><h3>${title}</h3><p>${text}</p></header><div>${inner}</div></section>`;
   $('setBody').innerHTML = `<div class="card"><div class="hd"><div><h2>Settings</h2><div class="sub">The defaults work. Change these only to tune the method.</div></div></div>
+  ${group('Display', 'Which parts of the match page are shown.', `<div class="checks">${flag('mindMap', 'Show the Mind map tab')}</div>`)}
   ${group('Ciphers', 'Which ciphers turn names and phrases into numbers.', `<div class="checks">${Object.entries(GE.CIPHERS).map(([k, x]) => `<label><input type="checkbox" data-cip="${k}"${st.ciphers[k] ? ' checked' : ''}>${x.name}</label>`).join('')}</div>
     <div class="grid" style="margin-top:12px"><label>Satanic and Reverse Satanic count only from<input type="number" step="1" min="0" data-set="satMin" value="${st.satMin ?? 300}"></label></div>`)}
   ${group('Players', 'Extra ways a player\'s name is read. These only affect goalscorers.', `<div class="checks">${[['nameForms', 'Read names in several forms (surname alone, Alex or Alexander, name + goal)'], ['strengthMix', 'Player strength mixes record numbers, gold/silver name links and season goals (one third each). Untick for record numbers only'], ['goalPhrases', 'Goalscorer phrases (name + Goalscorer, First Goalscorer, To Score; also without zeros, 430 is 43)'], ['nameDay', 'Boost a player whose name equals a match-day number or his own span'], ['twins', 'Birthday twins with the famous-people list (Library, Famous people)'], ['clubsOn', 'Club history: founded, stadium, trophies (Library, Clubs). This feeds the match result'], ['stories', 'Name stories: a symbol in the name (like Jesus) checks its words and dates (Messiah, Easter, eclipses)']].map(([k, l]) => flag(k, l)).join('')}</div>`)}
@@ -20,8 +21,8 @@ function renderSettings() {
     <details style="margin-top:8px"><summary>Rule types</summary><div class="checks" style="margin-top:4px">${Object.entries(GE.CATS).map(([k, l]) => `<label><input type="checkbox" data-cat="${k}"${st.cats[k] !== false ? ' checked' : ''}>${l}${st.tune === true && LW[k] ? ` <span class="muted small num">×${LW[k].toFixed(2)}</span>` : ''}</label>`).join('')}</div></details>`)}
   ${group('Data', 'Appearance, backups and resetting.', `<div class="grid"><label>Theme<select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label>
       <label>Decorations<select data-sact="decor">${[['on', 'On (snow from 1 Dec to 6 Jan)'], ['still', 'Still (no motion)'], ['off', 'Off']].map(([v, l]) => `<option value="${v}"${decorMode() === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button data-sact="backup">Download a backup</button><button data-sact="reset">${resetArmed ? 'Press again to reset settings' : 'Reset settings to defaults'}</button></div>
-    <p class="small muted" style="margin-top:8px">The backup holds your picks, settings and loaded matches. Resetting keeps your picks, matches and seasons.</p>`)}</div>`;
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button data-sact="backup">Download a backup</button><button data-sact="restore">Load a backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden><button data-sact="reset">${resetArmed ? 'Press again to reset settings' : 'Reset settings to defaults'}</button></div>
+    <p class="small muted" style="margin-top:8px">Your settings and library are saved in this browser after every change and stay through site updates. Each browser and device keeps its own copy: use a backup to move them. The backup holds your picks, settings and loaded matches. Resetting keeps your picks, matches and seasons.</p>`)}</div>`;
 }
 let resetArmed = false, resetT = null;
 $('setBody').addEventListener('click', e => {
@@ -32,6 +33,7 @@ $('setBody').addEventListener('click', e => {
     const fallback = () => { const u = URL.createObjectURL(new Blob([text], { type: 'application/json' })), aEl = document.createElement('a'); aEl.href = u; aEl.download = filename; document.body.appendChild(aEl); aEl.click(); aEl.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('Backup saved'); };
     const dl = window.claude?.use ? window.claude.use('downloads') : Promise.resolve(null);
     Promise.resolve(dl).then(d => d ? d.save({ filename, data: text }).then(() => toast('Backup saved'), () => toast('Backup not saved')) : fallback()).catch(fallback);
+  } else if (b.dataset.sact === 'restore') { $('restoreFile').click();
   } else if (b.dataset.sact === 'reset') {
     if (!resetArmed) { resetArmed = true; renderSettings(); clearTimeout(resetT); resetT = setTimeout(() => { resetArmed = false; if (view === 'settings') renderSettings(); }, 4000); return; }
     resetArmed = false; const keep = { library: S.set.library, events: S.set.events, famous: S.set.famous, clubs: S.set.clubs, myThemes: S.set.myThemes, seasonStarts: S.set.seasonStarts, rules: S.set.rules, bt: S.set.bt, useBt: S.set.useBt };
@@ -39,6 +41,16 @@ $('setBody').addEventListener('click', e => {
   }
 });
 $('setBody').addEventListener('change', e => { const t = e.target; if (t.dataset.sact === 'theme') setTheme(t.value);
+  if (t.id === 'restoreFile' && t.files[0]) {
+    t.files[0].text().then(txt => {
+      const o = JSON.parse(txt); if (o.format !== 'gematria-picks-backup' || !o.set) throw new Error('not a backup');
+      S.set = { ...clone(DEF_SET), ...o.set };
+      if (Array.isArray(o.picks)) { const ids = new Set(S.picks.map(p => p.id)); S.picks = S.picks.concat(o.picks.map(migrate).filter(p => !ids.has(p.id))); }
+      if (Array.isArray(o.imported)) { S.imported = [...(S.imported || []), ...o.imported.filter(r => !(S.imported || []).some(x => x.id === r.id))]; if (typeof persistImports === 'function') persistImports(); }
+      persist(true); run(); renderAllViews(); toast('Backup loaded');
+    }).catch(() => toast('That file is not a Gematria Picks backup'));
+    t.value = ''; return;
+  }
   if (t.dataset.sact === 'decor') { try { localStorage.setItem(DECOR_KEY, t.value); } catch (er) {} applyTheme(true); } });
 $('setBody').addEventListener('input', e => {
   const t = e.target, st = S.set;
