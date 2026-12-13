@@ -804,3 +804,8 @@ button.lvc.on{border-color:var(--accent-line);color:var(--accent);background:var
 .psec-b{padding:0 var(--s4) var(--s4)}.psec-b>.jbox:first-child{margin-top:0}
 .pdrop>.pglance{order:0}.pdrop>.pd-name,.pdrop>.pd-team{order:-1}.pdrop>.psec{order:3}
 @media (max-width:560px){.pglance{padding:var(--s3)}.psec>summary{padding:var(--s3)}.psec-b{padding:0 var(--s3) var(--s3)}.pbar-row{grid-template-columns:7.5em 1fr 3em}}
+.pc-nm em.solid{background:transparent;border:1px solid var(--accent-line);color:var(--accent)}
+.psolid{margin:var(--s3) 0;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r2);background:var(--bg-0)}
+.psolid-row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.psolid-row button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border:1px solid var(--line-2);border-left:3px solid var(--c);border-radius:var(--r1);background:var(--bg-1);cursor:pointer;text-align:left}
+.psolid-row button span{font-size:var(--t-12);color:var(--ink-3)}

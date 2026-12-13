@@ -112,7 +112,7 @@ function playerStories() {
       for (const a of nameVals) for (const [n, lab] of T.keys) if (a.n === n && n >= 10) push(`"${a.f}" = ${n} (${cn(a.k)}) (${lab})`, 1);
       // "N years, D days": the leftover days must tie to the player too, or the link does not count
       const restTie = d => nums.find(x => x.n === d) || nameVals.find(a => a.n === d && d >= 10);
-      for (const [dn, ds] of T.dates) for (const sp0 of spansTo(ds, gd)) {
+      for (const [dn, ds] of T.dates.filter(([dn]) => /skull and bones|bonesm[ae]n|yale founded|huntington russell|alphonso taft|9\/11|world trade center|\bwtc\b|bin laden/i.test(dn))) for (const sp0 of spansTo(ds, gd)) {
         let sp = sp0;
         if (sp.kind === 'yrs' && sp.rest) { const r = restTie(sp.rest); if (!r) continue; sp = { ...sp, t: `${sp.t.replace(/ after$/, '')} (${sp.rest} = ${r.what || `"${r.f}" (${cn(r.k)})`}) after` }; }
         for (const x of nums) if (sp.n === x.n && (sp.kind === 'tot' ? x.rec && sp.n >= 10 : x.game ? sp.n >= 2 : sp.kind === 'yrs' ? sp.n >= 10 : sp.n > 0)) push(`${x.what}: ${sp.t} ${dn}`, x.game ? (sp.kind === 'yrs' ? 2 : 3) : x.main || x.goalNo ? 3 : 1, x.rec, x.goalNo);
