@@ -8,7 +8,7 @@ function renderStrip() {
   el.innerHTML = `<span class="who">${esc(nm('home'))} vs ${esc(nm('away'))}</span>
     <div class="pbar" aria-hidden="true">${R.outs.map(o => `<span data-w="${(R.outcomes[o].proj * 100).toFixed(1)}" data-wk="strip-${o}" style="background:${OC[o]}"></span>`).join('')}</div>
     <div class="legend">${R.outs.map(o => `<span><i class="dot" style="background:${OC[o]}"></i>${esc(shortLbl(o))} <b data-count="${R.outcomes[o].proj.toFixed(4)}" data-ck="strip-${o}">${pc(R.outcomes[o].proj)}</b></span>`).join('')}</div>
-    <span><b>${R.lean ? `Leans: ${esc(top.label)}` : 'No clear lean'}</b></span>
+    <span><b>${R.lean ? `Leans: ${esc(top.label)}` : 'No clear lean'}</b>${typeof noClearRead === 'function' && noClearRead() ? ' <span class="ncr" title="' + esc(noClearRead()) + '">⚠ No clear read</span>' : ''}</span>
     <a href="#decode" tabindex="-1"><button>Open decode</button></a>`;
   animateIn(el);
 }
