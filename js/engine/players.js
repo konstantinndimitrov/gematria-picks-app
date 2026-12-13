@@ -6,6 +6,11 @@ function decodePlayers(ctx) {
   // events reach players only from Skull and Bones (and its Bonesmen, Yale, Russell, Taft) and 9/11 (WTC, bin Laden); every other event stays with the teams
   const PLAYER_EV = /skull and bones|bonesm[ae]n|yale founded|huntington russell|alphonso taft|9\/11|world trade center|\bwtc\b|bin laden/i;
   const evOK = b => !String(b.cat || '').startsWith('ev_') || PLAYER_EV.test(b.t || '');
+  // a player's decode uses only his own sources (birthday, age, goals, games, jersey, milestones, his spans) and the match day itself
+  // (weekday, date numerology, day of year, Moon and Sun, the phrase library, Skull and Bones / 9/11 events). Nothing about the teams:
+  // no team names, venue, team results, club history, season start, key dates, coaches or team records.
+  const DAY_CATS = new Set(['datec', 'doy', 'num', 'sky', 'lib']);
+  const ownOf = name => b => b.person ? b.person === name : DAY_CATS.has(b.cat) || (String(b.cat || '').startsWith('ev_') && PLAYER_EV.test(b.t || ''));
   const scorers = [];
   // link levels: numbers by source, to measure how rare a kind of match is around a number
   const baseByN = new Map(); for (const b of base) { if (!baseByN.has(b.n)) baseByN.set(b.n, []); baseByN.get(b.n).push(b); }
@@ -38,7 +43,8 @@ function decodePlayers(ctx) {
     if (!list.length) continue;
     const ow = p.side === 'home' || p.side === 'away' ? p.side : null;
     // personal decode: only this player's own sources, plus match-day, library, event and team-name sources
-    const mine = h => !h.nw && evOK(h) && (h.person ? h.person === p.name : !NOT_PERSONAL.has(h.cat));
+    const own = ownOf(p.name);
+    const mine = h => !h.nw && own(h);
     const sfn = makeScore(mine);
     const st = strength(list, ow, null, sfn), bl = baseline(list, ow, st.C, s.trials || 300, sfn);
     const matches = []; list.forEach((e, i) => { const q = sfn(e.n); if (q.pts) matches.push({ e, sc: q, str: st.per[i] }); });
@@ -54,14 +60,14 @@ function decodePlayers(ctx) {
       const dayNums = new Map(); let rank = 0; const put = (n, l) => { if (n >= 1 && !dayNums.has(n)) dayNums.set(n, { l, r: rank }); };
       // his own spans first (birthday, last goals), then the season, then the date itself
       for (const b of base) if (b.fam != null && b.person === p.name && PRIMARY.has(b.form)) put(b.n, b.t);
-      rank = 1; for (const b of base) if (b.fam != null && b.cat === 'season' && (!b.owner || b.owner === ow) && PRIMARY.has(b.form)) put(b.n, b.t);
+      rank = 1;
       // the date calculator rows above "Days left in year" first, then "Days left", the day of the month and the rest
       const dnLab = x => x.kind === 'doy' ? lc1(x.t) : `date numerology ${x.n} (${x.t})`;
       rank = 2; dateNums(gt).forEach((x, i) => { if (i <= 5) put(x.n, dnLab(x)); });
       rank = 2.5; for (const [n, l] of facts) put(n, l); dateNums(gt).forEach((x, i) => { if (i > 5) put(x.n, dnLab(x)); });
       rank = 3; for (const [n, l] of dayWords) put(n, `the match day: ${l}`);
       const evNums = new Map();
-      if (s.goalPhrases !== false) for (const b of base) if (b.fam != null && !b.person && (b.cat === 'ann' || String(b.cat).startsWith('ev_')) && evOK(b) && PRIMARY.has(b.form) && b.n >= 10 && !evNums.has(b.n)) evNums.set(b.n, b.t);
+      if (s.goalPhrases !== false) for (const b of base) if (b.fam != null && !b.person && String(b.cat).startsWith('ev_') && own(b) && PRIMARY.has(b.form) && b.n >= 10 && !evNums.has(b.n)) evNums.set(b.n, b.t);
       const seenDN = new Set();
       for (const [n, rs0] of pv) {
         const cands = [[n, '']];
@@ -131,12 +137,10 @@ function decodePlayers(ctx) {
     story.sort((a, b) => b.strong - a.strong || a.n - b.n);
     const all = [], seenA = new Set();
     for (const b of base) {
-      if (!pv.has(b.n) || b.n < 10 || !evOK(b)) continue;
-      if (b.person && (b.person !== p.name ? b.role !== 'coach' || coachBday(b) : b.cat === 'name')) continue;
+      if (!pv.has(b.n) || b.n < 10 || !own(b) || (b.person === p.name && b.cat === 'name')) continue;
       const k = b.n + '|' + b.t; if (seenA.has(k)) continue; seenA.add(k);
       all.push({ n: b.n, read: pv.get(b.n)[0], src: b.t, cat: b.cat });
     }
-    for (const o of outs) for (const e of ents[o]) if (pv.has(e.n)) { const k = e.n + '|' + e.t; if (seenA.has(k)) continue; seenA.add(k); all.push({ n: e.n, read: pv.get(e.n)[0], src: `if ${label(o)}: ${e.t}`, cat: 'record' }); }
     for (const [v, rs0] of pv) for (const l of links(v, s)) {
       const tg = list.filter(e => e.n === l.n).map(e => e.t);
       if (facts.has(l.n)) tg.push(facts.get(l.n));
@@ -145,7 +149,7 @@ function decodePlayers(ctx) {
     const prio = c => c === 'record' ? 0 : ['pmile', 'bday', 'drought', 'datec', 'doy', 'num', 'season', 'teamdate', 'club', 'team', 'ann'].includes(c) ? 1 : 2;
     all.sort((a, b) => prio(a.cat) - prio(b.cat) || a.n - b.n);
     // every link of his name or goal numbers, ranked by how rare that kind of match is (a prime/composite step counts as 3x as common)
-    const ok = b => evOK(b) && !(b.person && (b.person !== p.name ? b.role !== 'coach' || coachBday(b) : b.cat === 'name')), lv = [], seenL = new Set();
+    const ok = b => own(b) && !(b.person === p.name && b.cat === 'name'), lv = [], seenL = new Set();
     const addL = (n, mine, b, hop, via) => { const k = n + '|' + mine + '|' + b.t; if (n < 10 || seenL.has(k)) return; seenL.add(k);
       const r = Math.min(1, rarity(n, b.cat, ok) * (hop ? 3 : 1)); lv.push({ n, mine, src: b.t, via, cat: b.cat, r: +r.toFixed(3), level: LEVEL(r, b.cat, hop) }); };
     const myNums = [...[...pv].map(([v, rs0]) => [v, rd(rs0[0])]), ...list.map(e => [e.n, e.t])];
