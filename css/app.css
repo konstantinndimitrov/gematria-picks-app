@@ -716,6 +716,7 @@ td{transition:background-color var(--d2) var(--ease-out)}
 .h-stat b{font-size:var(--t-24);font-weight:700;line-height:1.2;letter-spacing:-.01em}
 .h-stat b a{color:inherit;text-decoration:none;border-bottom:2px solid var(--accent-line)}
 .h-stat small{font-size:var(--t-13);color:var(--ink-3)}
+.ncr{color:#e0a83c;font-weight:600}.h-stat small.ncr{display:block;margin-top:2px}
 .h-res{display:grid;gap:6px}
 .rrow{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) 56px minmax(0,150px);align-items:center;gap:var(--s4);width:100%;min-height:52px;padding:10px var(--s4);border:1px solid transparent;border-radius:var(--r2);background:var(--bg-0);color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:background var(--d2) var(--ease-out),border-color var(--d2) var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.rrow:hover{background:var(--bg-2)}}
