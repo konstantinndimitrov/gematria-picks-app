@@ -15,4 +15,5 @@ function run() {
   if (view === 'prediction') renderPrediction();
   if (view === 'players') renderPlayers();
   updateSteps();
+  if (fxWant && R && ready()) { fxWant = false; playAnalyzing(); }
 }
