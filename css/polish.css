@@ -1,0 +1,28 @@
+/* Polish pass (design checklist): loaded last, overrides only */
+
+/* 17 hanging quote marks (browsers that support it) */
+html{hanging-punctuation:first last}
+
+/* 5 buttons stay on one line: the copy button drops "write-up" on narrow screens */
+.acts button{white-space:nowrap}
+@media (max-width:480px){#copyBtn .wide{display:none}}
+
+/* 9 the selected Setup / Decode / Players tab stands out */
+.seg>[aria-current=page],.seg>[aria-selected=true],.seg>[aria-selected=true]:hover,.seg>[aria-current=page]:hover{background:var(--accent-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent-line)}
+
+/* 13 no text below 11px */
+.pchip small{font-size:11px}
+.pk-story .pl-k,.pk-first .pl-k,.pk-ot .pl-k,.pl-c .pk-ot{font-size:11px}
+
+/* 15 full-height panels use the small viewport height (mobile browser bars) */
+.plist{max-height:calc(100svh - var(--appbar-h) - 96px)}
+
+/* 16 shadows tinted with the page hue instead of plain black */
+.wtip{box-shadow:0 8px 24px hsl(230 45% 4% / .45)}
+.webwrap.full{box-shadow:0 20px 60px hsl(230 50% 3% / .6)}
+
+/* 6 eased gradients: the pitch / rink glow fades without a visible edge */
+.d-glow{background:radial-gradient(ellipse at 50% 100%,rgba(46,160,90,0.16) 0%,rgba(46,160,90,0.1181) 12.3%,rgba(46,160,90,0.0866) 22.1%,rgba(46,160,90,0.0611) 30.5%,rgba(46,160,90,0.0445) 36.7%,rgba(46,160,90,0.031) 42.2%,rgba(46,160,90,0.0202) 47.4%,rgba(46,160,90,0.012) 52.1%,rgba(46,160,90,0.0067) 56.0%,rgba(46,160,90,0.0034) 59.1%,rgba(46,160,90,0.0013) 61.9%,rgba(46,160,90,0.0003) 63.8%,rgba(46,160,90,0.0) 65%)}
+:root[data-theme=light] .d-glow{background:radial-gradient(ellipse at 50% 100%,rgba(46,160,90,0.12) 0%,rgba(46,160,90,0.0886) 12.3%,rgba(46,160,90,0.0649) 22.1%,rgba(46,160,90,0.0458) 30.5%,rgba(46,160,90,0.0334) 36.7%,rgba(46,160,90,0.0233) 42.2%,rgba(46,160,90,0.0151) 47.4%,rgba(46,160,90,0.009) 52.1%,rgba(46,160,90,0.005) 56.0%,rgba(46,160,90,0.0025) 59.1%,rgba(46,160,90,0.001) 61.9%,rgba(46,160,90,0.0002) 63.8%,rgba(46,160,90,0.0) 65%)}
+:root[data-sport=nhl] .d-glow{background:radial-gradient(ellipse at 50% 100%,rgba(124,200,248,0.16) 0%,rgba(124,200,248,0.1181) 12.3%,rgba(124,200,248,0.0866) 22.1%,rgba(124,200,248,0.0611) 30.5%,rgba(124,200,248,0.0445) 36.7%,rgba(124,200,248,0.031) 42.2%,rgba(124,200,248,0.0202) 47.4%,rgba(124,200,248,0.012) 52.1%,rgba(124,200,248,0.0067) 56.0%,rgba(124,200,248,0.0034) 59.1%,rgba(124,200,248,0.0013) 61.9%,rgba(124,200,248,0.0003) 63.8%,rgba(124,200,248,0.0) 65%)}
+:root[data-sport=mlb] .d-glow{background:radial-gradient(ellipse at 50% 100%,rgba(242,166,90,0.15) 0%,rgba(242,166,90,0.1107) 11.8%,rgba(242,166,90,0.0811) 21.1%,rgba(242,166,90,0.0573) 29.1%,rgba(242,166,90,0.0417) 35.0%,rgba(242,166,90,0.0291) 40.3%,rgba(242,166,90,0.0189) 45.3%,rgba(242,166,90,0.0112) 49.7%,rgba(242,166,90,0.0063) 53.4%,rgba(242,166,90,0.0032) 56.4%,rgba(242,166,90,0.0012) 59.0%,rgba(242,166,90,0.0003) 60.9%,rgba(242,166,90,0.0) 62%),radial-gradient(ellipse at 50% 120%,rgba(46,160,90,0.12) 0%,rgba(46,160,90,0.0886) 13.3%,rgba(46,160,90,0.0649) 23.8%,rgba(46,160,90,0.0458) 32.9%,rgba(46,160,90,0.0334) 39.5%,rgba(46,160,90,0.0233) 45.5%,rgba(46,160,90,0.0151) 51.1%,rgba(46,160,90,0.009) 56.1%,rgba(46,160,90,0.005) 60.3%,rgba(46,160,90,0.0025) 63.7%,rgba(46,160,90,0.001) 66.6%,rgba(46,160,90,0.0002) 68.7%,rgba(46,160,90,0.0) 70%)}
