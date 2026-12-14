@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>check</title>
+<!-- Decodes match files in the real app and prints the picks as JSON.
+     tools/check.html?ids=a,b,c   or   tools/check.html?date=2026-12-14
+     Title becomes "CHECK OK" or "CHECK FAIL". Used by tools/check.py. -->
+<script>sessionStorage.setItem('gpFxSeen', '1');</script>
+<pre id="out">running</pre>
+<iframe id="app" src="../index.html" style="width:1200px;height:800px;border:0"></iframe>
+<script>
+const q = new URLSearchParams(location.search);
+const CHECK = `(ids, date) => {
+  const res = {}; let ok = true;
+  const list = PRESETS.filter(p => ids.includes(p.id) || (date && p.game.date === date));
+  for (const id of ids) if (!list.some(p => p.id === id)) { ok = false; res[id] = 'ERROR not loaded by index.html'; }
+  if (!list.length) return { ok: false, res: { _: 'ERROR no match files found' } };
+  for (const p of list) {
+    try {
+      S.game = loadGame(clone(p.game));
+      const r = GE.analyze(S.game, engineSettings());
+      if (!r.outs?.length) throw new Error('no results');
+      const pct = o => Math.round(r.outcomes[o].proj * 100);
+      const top = r.outs.reduce((a, b) => r.outcomes[b].proj > r.outcomes[a].proj ? b : a);
+      res[p.id] = { title: p.title, shares: r.outs.map(o => r.outcomes[o].label + ' ' + pct(o) + '%').join(' / '),
+        pick: r.lean ? r.outcomes[r.lean]?.label || r.lean : 'no lean (' + r.outcomes[top].label + ' top)',
+        flag: noClearRead(r) || '', score: r.scorePick?.label || '', scorer: r.scorerPick?.name || '',
+        solid: r.scorers.filter(s => s.solid && s !== r.scorerPick).map(s => s.name).join(', '), players: r.scorers.length };
+    } catch (e) { ok = false; res[p.id] = 'ERROR ' + e.message; }
+  }
+  return { ok, res };
+}`;
+const done = o => { document.title = o.ok ? 'CHECK OK' : 'CHECK FAIL'; document.getElementById('out').textContent = JSON.stringify(o, null, 1); };
+document.getElementById('app').addEventListener('load', () => setTimeout(() => {
+  try {
+    const w = frames[0];
+    // top-level let/const in the app's scripts are only reachable from code run inside the app
+    const run = w.eval(CHECK);
+    done(run((q.get('ids') || '').split(',').filter(Boolean), q.get('date') || ''));
+  } catch (e) { done({ ok: false, res: { _: 'ERROR ' + e.message } }); }
+}, 300));
+</script>

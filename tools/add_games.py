@@ -1,0 +1,466 @@
+#!/usr/bin/env python3
+"""Add one day's NHL and Premier League games to the site as match files.
+
+    python tools/add_games.py                      # today (UTC), both leagues
+    python tools/add_games.py --date 2026-12-14 --leagues epl
+
+- Skips a game that already has a match file.
+- Rebuilds a Premier League file that was made from last-match squads once the
+  confirmed line-ups are out (run it again about an hour before kick-off).
+- Adds the new files to index.html and bumps the ?v= cache number.
+- Prints the ids it wrote; with --github also hands them to the workflow.
+
+Data: NHL from api-web.nhle.com, Premier League from ESPN. Coaches, nicknames and
+cities come from the newest match file for each team, then js/data/leagues.js
+(NHL) and tools/teams.json. Finished games and past seasons are cached in .cache/.
+"""
+import argparse, concurrent.futures as cf, datetime as dt, glob, hashlib, json, os, re, subprocess, sys, unicodedata
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CACHE = os.path.join(ROOT, '.cache', 'api')
+fold = lambda s: unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode()
+key = lambda s: re.sub(r'[^a-z]', '', fold(s).lower())
+ordn = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def get(u, keep=False):
+    """JSON from a URL via curl. keep=True stores it in .cache for good (finished games, past seasons)."""
+    f = os.path.join(CACHE, hashlib.sha1(u.encode()).hexdigest() + '.json')
+    if keep and os.path.exists(f):
+        return json.load(open(f, encoding='utf8'))
+    err = None
+    for _ in range(3):
+        try:
+            d = json.loads(subprocess.run(['curl', '-sL', '--max-time', '40', u], capture_output=True, check=True).stdout.decode('utf8'))
+            break
+        except Exception as e:
+            err = e
+    else:
+        raise RuntimeError(f'{u}: {err}')
+    if keep:
+        os.makedirs(CACHE, exist_ok=True)
+        json.dump(d, open(f, 'w', encoding='utf8'))
+    return d
+
+
+def pmap(fn, items, n=10):
+    with cf.ThreadPoolExecutor(n) as ex:
+        return list(ex.map(fn, items))
+
+
+# ---------- time zones (no tzdata needed) ----------
+def sunday(y, m, n):  # n-th Sunday of the month, n=-1 for the last
+    if n > 0:
+        d = dt.date(y, m, 1)
+        return d + dt.timedelta((6 - d.weekday()) % 7 + 7 * (n - 1))
+    d = dt.date(y, m + 1, 1) - dt.timedelta(1)
+    return d - dt.timedelta((d.weekday() + 1) % 7)
+
+
+def local(utc, zone):
+    """UTC datetime -> (local datetime, offset) for 'et' (US Eastern) or 'uk'."""
+    y = utc.year
+    if zone == 'et':
+        on = dt.datetime.combine(sunday(y, 3, 2), dt.time(7)) <= utc < dt.datetime.combine(sunday(y, 11, 1), dt.time(6))
+        off = -4 if on else -5
+    else:
+        on = dt.datetime.combine(sunday(y, 3, -1), dt.time(1)) <= utc < dt.datetime.combine(sunday(y, 10, -1), dt.time(1))
+        off = 1 if on else 0
+    return utc + dt.timedelta(hours=off), off
+
+
+def utc_of(s):
+    return dt.datetime.strptime(s.replace('Z', '')[:16], '%Y-%m-%dT%H:%M')
+
+
+def clock(hhmm):  # '19:30' -> '7:30pm', '20:00' -> '8pm'
+    h, m = map(int, hhmm.split(':'))
+    return f"{h % 12 or 12}{'' if m == 0 else f':{m:02d}'}{'am' if h < 12 else 'pm'}"
+
+
+def dayname(d):
+    x = dt.date.fromisoformat(d)
+    return f"{x.strftime('%a')} {x.day} {x.strftime('%b %Y')}"
+
+
+# ---------- the repo ----------
+def load_presets():
+    out = []
+    for f in glob.glob(os.path.join(ROOT, 'js', 'matches', '*.js')):
+        s = open(f, encoding='utf8').read()
+        try:
+            j = json.loads(s[s.index('{'):s.rindex('}') + 1])
+        except Exception:
+            continue
+        out.append(j)
+    return sorted(out, key=lambda j: (j['game'].get('date', ''), j['game'].get('time', '')))
+
+
+PRESETS = load_presets()
+TEAMS = json.load(open(os.path.join(ROOT, 'tools', 'teams.json'), encoding='utf8'))
+
+
+def team_info(sport, name):
+    """Nicknames and city: newest match file first, then tools/teams.json."""
+    info = dict(TEAMS.get(sport, {}).get(name, {'aliases': '', 'city': ''}))
+    for p in PRESETS:
+        g = p['game']
+        for sd in ('home', 'away'):
+            if g.get('sport') == sport and g[sd]['name'] == name:
+                info.update({k: g[sd][k] for k in ('aliases', 'city') if g[sd].get(k)})
+    return info
+
+
+def last_coach(sport, name):
+    """(coach person, match date) from the newest match file with this team."""
+    for p in reversed(PRESETS):
+        g = p['game']
+        for sd in ('home', 'away'):
+            if g.get('sport') == sport and g[sd]['name'] == name:
+                c = next((x for x in g['people'] if x['role'] == 'coach' and x['side'] == sd and x.get('name')), None)
+                if c:
+                    return c, g['date']
+    return None, None
+
+
+def existing(sport, date, home, away):
+    return next((p for p in PRESETS if p['game'].get('sport') == sport and p['game'].get('date') == date
+                 and key(p['game']['home']['name']) == key(home) and key(p['game']['away']['name']) == key(away)), None)
+
+
+def write(pid, title, notes, game):
+    with open(os.path.join(ROOT, 'js', 'matches', pid + '.js'), 'w', encoding='utf8', newline='\n') as f:
+        f.write('PRESETS.push(' + json.dumps({'id': pid, 'title': title, 'notes': notes, 'game': game}, ensure_ascii=False, indent=1) + ');\n')
+
+
+def update_index(new_ids):
+    p = os.path.join(ROOT, 'index.html')
+    ih = open(p, encoding='utf8').read()
+    v = int(re.search(r'\?v=(\d+)"', ih).group(1)) + 1
+    ih = re.sub(r'\?v=\d+"', f'?v={v}"', ih)
+    anchor = re.search(r'<script src="js/matches/[^"]+"></script>', ih).group(0)
+    add = ''.join(f'<script src="js/matches/{i}.js?v={v}"></script>\n' for i in new_ids if f'js/matches/{i}.js' not in ih)
+    ih = ih.replace(anchor, add + anchor, 1)
+    open(p, 'w', encoding='utf8', newline='\n').write(ih)
+    return v
+
+
+# ---------- NHL ----------
+NHL = 'https://api-web.nhle.com/v1'
+
+
+def nhl_day(DATE, force):
+    games = [g for g in get(f'{NHL}/score/{DATE}').get('games', []) if g.get('gameType') in (2, 3) and g.get('gameDate') == DATE]
+    if not games:
+        return []
+    y = int(DATE[:4]); y = y if int(DATE[5:7]) >= 9 else y - 1
+    SEASON = f'{y}{y + 1}'
+    lg = open(os.path.join(ROOT, 'js', 'data', 'leagues.js'), encoding='utf8').read()
+    LG = json.loads(lg[lg.index('{'):lg.index(';\n')])['nhl']['teams']
+    stand = {x['teamAbbrev']['default']: x for x in get(f'{NHL}/standings/now')['standings']}
+    AB = {a: fold(s['teamName']['default']) for a, s in stand.items()}
+    todo = []
+    for g in games:
+        h, a = g['homeTeam']['abbrev'], g['awayTeam']['abbrev']
+        if existing('nhl', DATE, AB[h], AB[a]) and not force:
+            continue
+        todo.append(g)
+    if not todo:
+        return []
+    teams = sorted({g[s]['abbrev'] for g in todo for s in ('homeTeam', 'awayTeam')})
+    seasons = [f'{y - i}{y - i + 1}' for i in range(5)]
+
+    def sched(t):
+        out = []
+        for se in seasons:
+            try:
+                out += get(f'{NHL}/club-schedule-season/{t}/{se}', keep=se != SEASON)['games']
+            except Exception:
+                pass
+        return t, out
+    SCH = dict(pmap(sched, teams, 8))
+    STATS = dict(pmap(lambda t: (t, get(f'{NHL}/club-stats/{t}/{SEASON}/2')), teams, 8))
+    pick = []
+    for t in teams:
+        gs = sorted(STATS[t]['goalies'], key=lambda g: (-g.get('gamesStarted', 0), -g['gamesPlayed']))[0]
+        last = sorted([g for g in SCH[t] if str(g['season']) == SEASON and g['gameType'] == 2 and g['gameState'] in ('OFF', 'FINAL') and g['gameDate'] < DATE], key=lambda g: g['gameDate'])[-1]
+        bx = get(f"{NHL}/gamecenter/{last['id']}/boxscore", keep=True)['playerByGameStats']
+        side = 'homeTeam' if last['homeTeam']['abbrev'] == t else 'awayTeam'
+        ids = [p['playerId'] for p in bx[side]['forwards'] + bx[side]['defense']]
+        rows = {p['playerId']: p for p in STATS[t]['skaters']}
+        sk = sorted([rows[i] for i in ids if i in rows], key=lambda p: (-p['goals'], -p['points']))
+        pick += [(t, gs['playerId'], 'G')] + [(t, p['playerId'], 'S') for p in sk]
+
+    def plog(item):
+        t, pid, kind = item
+        L = get(f'{NHL}/player/{pid}/landing')
+        ss = sorted({str(x['season']) for x in L.get('seasonTotals', []) if x.get('leagueAbbrev') == 'NHL' and x.get('gameTypeId') == 2})
+        logs = []
+        for se in ss:
+            try:
+                logs += get(f'{NHL}/player/{pid}/game-log/{se}/2', keep=se != SEASON).get('gameLog', [])
+            except Exception:
+                pass
+        return pid, (L, [x for x in logs if x['gameDate'] < DATE])
+    P = dict(pmap(plog, pick))
+
+    def played(t):
+        out = {}
+        for g in SCH[t]:
+            if g['gameType'] in (2, 3) and g['gameState'] in ('OFF', 'FINAL') and g['gameDate'] < DATE:
+                out[g['id']] = g
+        return sorted(out.values(), key=lambda g: g['gameDate'])
+
+    def res(g, t):
+        me, op = (g['homeTeam'], g['awayTeam']) if g['homeTeam']['abbrev'] == t else (g['awayTeam'], g['homeTeam'])
+        return 'W' if me['score'] > op['score'] else 'L', op['abbrev'], g['homeTeam']['abbrev']
+
+    def lastd(gl, t, want, opp=None, venue=None):
+        d = ''
+        for g in gl:
+            r, o, hh = res(g, t)
+            if r == want and (opp is None or o == opp) and (venue is None or hh == venue):
+                d = g['gameDate']
+        return d
+
+    def coach(t, side):
+        n = AB[t]; li = LG[n]
+        c = {'name': li['coach'], 'role': 'coach', 'side': side, 'born': li.get('born', ''), 'signed': li.get('hired', '')}
+        old, d0 = last_coach('nhl', n)
+        if old and key(old['name']) == key(li['coach']) and old.get('cg') not in (None, ''):
+            gl = [g for g in played(t) if g['gameType'] == 2 and d0 <= g['gameDate'] < DATE]
+            c.update(cg=old['cg'] + len(gl), cw=old['cw'] + sum(res(g, t)[0] == 'W' for g in gl))
+        return c
+
+    PK = ['name', 'role', 'aliases', 'side', 'jersey', 'born', 'gs', 'ga', 'gsVs', 'gaVs', 'gsVenue', 'gaVenue', 'gp', 'gpVs', 'tallies', 'lastGoal', 'lastVs', 'lastHome', 'lastAway', 'lastOther', 'signed', 'debut', 'firstGoal', 'gpClub', 'gsClub']
+    made = []
+    for g in todo:
+        h, a = g['homeTeam']['abbrev'], g['awayTeam']['abbrev']; hn, an = AB[h], AB[a]
+        lt, tz = local(utc_of(g['startTimeUTC']), 'et'); tm = lt.strftime('%H:%M')
+        people, goalie, coaches_ok = [coach(h, 'home'), coach(a, 'away')], {}, True
+        coaches_ok = all(c.get('cg') not in (None, '') for c in people)
+        for side, t, o in (('home', h, a), ('away', a, h)):
+            ven = 'H' if side == 'home' else 'R'
+            for tt, pid, kind in pick:
+                if tt != t:
+                    continue
+                Ld, logs = P[pid]
+                row = next(x for x in STATS[t]['goalies' if kind == 'G' else 'skaters'] if x['playerId'] == pid)
+                name = f"{Ld['firstName']['default']} {Ld['lastName']['default']}"
+                cs = [x for x in logs if str(x['gameId']).startswith(SEASON[:4])]
+                vs = [x for x in logs if x['opponentAbbrev'] == o]
+                p = {x: '' for x in PK}
+                p.update(name=name, role='player', side=side, jersey=Ld.get('sweaterNumber') or '', born=Ld.get('birthDate', ''), gp=row['gamesPlayed'],
+                         cg=len(logs), cgVs=len(vs), cgVenue=sum(x['homeRoadFlag'] == ven for x in logs))
+                if kind == 'G':
+                    p.update(gs=0, gsVs=0, gaVs=0, gw=sum(x.get('decision') == 'W' for x in logs))
+                    goalie[side] = (name, row)
+                else:
+                    gl = [x['gameDate'] for x in logs if x['goals'] > 0]; glv = [x['gameDate'] for x in vs if x['goals'] > 0]
+                    p.update(gs=row['goals'], ga=sum(x['goals'] for x in logs), gsVs=sum(x['goals'] for x in cs if x['opponentAbbrev'] == o),
+                             gaVs=sum(x['goals'] for x in vs), gaHR=sum(x['goals'] for x in logs if x['homeRoadFlag'] == ven),
+                             lastGoal=max(gl) if gl else '', lastVs=max(glv) if glv else '')
+                people.append(p)
+        hs, as_ = stand[h], stand[a]
+        gh, ga = played(h), played(a)
+
+        def team(t, gl, o):
+            n = AB[t]; cur = [x for x in gl if str(x['season']) == SEASON and x['gameType'] == 2]; ti = team_info('nhl', n)
+            return {'name': n, 'aliases': ti['aliases'], 'city': ti['city'], 'firstGame': cur[0]['gameDate'] if cur else '', 'lastWin': lastd(gl, t, 'W'), 'lastLoss': lastd(gl, t, 'L'), 'lastDraw': '',
+                    'lastWinVs': lastd(gl, t, 'W', o), 'lastLossVs': lastd(gl, t, 'L', o), 'lastDrawVs': '', 'lastWinVsVenue': lastd(gl, t, 'W', o, h), 'lastLossVsVenue': lastd(gl, t, 'L', o, h)}
+        rec = lambda sd, who, sp, w, l, o, pts: {'side': sd, 'who': who, 'split': sp, 'w': w, 'd': '', 'l': l, 'o': o, 't': '', 'pts': pts}
+        recs = [rec('home', hn, 'season', hs['wins'], hs['losses'], hs['otLosses'], hs['points']), rec('away', an, 'season', as_['wins'], as_['losses'], as_['otLosses'], as_['points']),
+                rec('home', hn, 'at home', hs['homeWins'], hs['homeLosses'], hs['homeOtLosses'], ''), rec('away', an, 'on the road', as_['roadWins'], as_['roadLosses'], as_['roadOtLosses'], '')]
+        nums = [{'label': f'{hn} division position', 'value': hs['divisionSequence']}, {'label': f'{an} division position', 'value': as_['divisionSequence']},
+                {'label': f'{hn} conference position', 'value': hs['conferenceSequence']}, {'label': f'{an} conference position', 'value': as_['conferenceSequence']}]
+        h2h = [x for x in gh if res(x, h)[1] == a]; lm = h2h[-1] if h2h else None
+        if lm:
+            lp = lm.get('gameOutcome', {}).get('lastPeriodType')
+            lmt = f" Last meeting: {AB.get(lm['homeTeam']['abbrev'], lm['homeTeam']['abbrev'])} {lm['homeTeam']['score']}-{lm['awayTeam']['score']} {AB.get(lm['awayTeam']['abbrev'], lm['awayTeam']['abbrev'])} on {dayname(lm['gameDate'])[4:]}{' (OT)' if lp == 'OT' else ' (shootout)' if lp == 'SO' else ''}."
+        else:
+            lmt = f" No meeting found since {seasons[-1][:4]}-{seasons[-1][6:]}."
+
+        def tw(s):
+            sc, n = s['streakCode'], s['streakCount']
+            streak = f"{'won' if sc == 'W' else 'lost'} {n} straight" if sc in ('W', 'L') else f"{n} overtime/shootout loss{'es' if n > 1 else ''} in a row"
+            return f"{s['wins']}-{s['losses']}-{s['otLosses']} ({s['points']} pts, {ordn(s['divisionSequence'])} {s['divisionName']}), {s['l10Wins']}-{s['l10Losses']}-{s['l10OtLosses']} in the last 10, {streak}"
+        gs_ = lambda sd: (lambda nm, r: f"{nm} ({r['wins']}-{r['losses']}-{r['overtimeLosses']}, {('%.3f' % r['savePercentage']).lstrip('0')} save %)")(*goalie[sd])
+        venue = fold(g.get('venue', {}).get('default')) or LG[hn]['venue']
+        notes = (f"NHL, {dayname(DATE)} {clock(tm)} ET at {venue}. {hn} {tw(hs)}; {an} {tw(as_)}.{lmt} "
+                 f"Goalies not confirmed: listed the goalie with the most starts this season, {gs_('home')} for {hn} and {gs_('away')} for {an}. "
+                 f"Skaters are the full lineup each team dressed in its last game (forwards and defence); lineup changes for this game were not checked. "
+                 f"Records, standings, schedules, rosters, birth dates and every player number (season and career goals and games, vs the opponent, at home/on the road, last goal dates) are counted from the official NHL API game logs before this game; "
+                 f"head-to-head dates cover {seasons[-1][:4]}-{seasons[-1][6:]} onward. "
+                 + ("Coach career games and wins carried over from the previous match file, brought up to date with this season's NHL results." if coaches_ok else "Coach career numbers not filled for a coach with no earlier match file.")
+                 + " Added automatically by the daily job.")
+        pid = re.sub(r'[^a-z0-9]+', '-', f'{hn} {an}'.lower()).strip('-') + '-' + DATE
+        old = existing('nhl', DATE, hn, an); pid = old['id'] if old else pid
+        game = {'sport': 'nhl', 'date': DATE, 'time': tm, 'tz': tz, 'moonOverride': '', 'custom': {'draws': False, 'ptsWin': 2, 'ptsDraw': 0, 'stat': 'goals'},
+                'home': team(h, gh, a), 'away': team(a, ga, h), 'phrases': [venue], 'people': people, 'records': recs, 'keyDates': [], 'numbers': nums}
+        write(pid, f'{hn} vs {an} · {dayname(DATE)}', notes, game)
+        made.append(pid)
+    return made
+
+
+# ---------- Premier League ----------
+ESPN = 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1'
+PENDING = 'Line-ups not announced yet'
+SHORT = {'Brighton & Hove Albion': 'brighton', 'AFC Bournemouth': 'bournemouth', 'Wolverhampton Wanderers': 'wolves', 'West Ham United': 'west-ham'}
+
+
+def short(n):
+    if n in SHORT:
+        return SHORT[n]
+    if not n.startswith('Manchester'):
+        n = re.sub(r' (City|Hotspur|Town|United)$', '', n)
+    return re.sub(r'[^a-z0-9]+', '-', fold(n).lower()).strip('-')
+
+
+def epl_day(DATE, force):
+    evs = [e for e in get(f"{ESPN}/scoreboard?dates={DATE.replace('-', '')}").get('events', []) if e['date'][:10] == DATE]
+    made = []
+    for e in evs:
+        comp = {c['homeAway']: c['team'] for c in e['competitions'][0]['competitors']}
+        hn, an = fold(comp['home']['displayName']), fold(comp['away']['displayName'])
+        old = existing('epl', DATE, hn, an)
+        S = get(f"{ESPN}/summary?event={e['id']}")
+        confirmed = any(r.get('roster') for r in S.get('rosters', []))
+        if old and not force and not (confirmed and PENDING in old.get('notes', '')):
+            continue
+        made.append(epl_game(DATE, e, S, comp, confirmed, old))
+    return made
+
+
+def epl_game(DATE, e, S, comp, confirmed, old):
+    TID = {comp['home']['id']: 'home', comp['away']['id']: 'away'}
+    NAME = {comp['home']['id']: fold(comp['home']['displayName']), comp['away']['id']: fold(comp['away']['displayName'])}
+    hid, aid = comp['home']['id'], comp['away']['id']
+    teams = {}
+    for tid in (hid, aid):
+        evs = []
+        for x in get(f'{ESPN}/teams/{tid}/schedule')['events']:
+            c = x['competitions'][0]
+            if c['status']['type']['completed'] and x['date'][:10] < DATE:
+                sc = lambda y: y.get('score', {}).get('value') if isinstance(y.get('score'), dict) else y.get('score')
+                evs.append({'id': x['id'], 'date': x['date'], 'comp': [(y['team']['id'], y['team']['displayName'], y['homeAway'], sc(y)) for y in c['competitors']]})
+        teams[tid] = sorted(evs, key=lambda x: x['date'])
+    ids = sorted({x['id'] for v in teams.values() for x in v})
+
+    def ev(i):
+        d = get(f'{ESPN}/summary?event={i}', keep=True)
+        g = [(p['athlete']['id'], k.get('team', {}).get('id')) for k in d.get('keyEvents', [])
+             if k.get('scoringPlay') and 'own goal' not in k.get('type', {}).get('text', '').lower() for p in k.get('participants', [])[:1]]
+        ro = {r['team']['id']: [{'id': p['athlete']['id'], 'name': p['athlete']['displayName'], 'jersey': p.get('jersey')} for p in r.get('roster', [])] for r in d.get('rosters', [])}
+        return i, {'goals': g, 'rosters': ro}
+    EV = dict(pmap(ev, ids))
+    if confirmed:
+        squads = {r['team']['id']: [{'id': p['athlete']['id'], 'name': p['athlete']['displayName'], 'jersey': p.get('jersey')} for p in r['roster']] for r in S['rosters']}
+        src = {}
+    else:
+        squads, src = {}, {}
+        for tid in (hid, aid):
+            last = teams[tid][-1]; squads[tid] = EV[last['id']]['rosters'].get(tid, []); src[tid] = last['date'][:10]
+    ATH = dict(pmap(lambda i: (i, (lambda a: {k: a.get(k) for k in ('fullName', 'dateOfBirth')})(get(f'https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/athletes/{i}'))), [p['id'] for v in squads.values() for p in v]))
+    res = {}
+    for tid, L in teams.items():
+        out = []
+        for x in L:
+            me = [c for c in x['comp'] if c[0] == tid][0]; op = [c for c in x['comp'] if c[0] != tid][0]
+            a, b = float(me[3]), float(op[3])
+            out.append({'id': x['id'], 'date': x['date'][:10], 'r': 'W' if a > b else 'D' if a == b else 'L', 'ha': me[2], 'opp': fold(op[1]), 'score': f'{int(a)}-{int(b)}'})
+        res[tid] = out
+    goals = {}
+    for tid, L in res.items():
+        for x in L:
+            for ath, t in EV[x['id']]['goals']:
+                if t == tid:
+                    goals.setdefault(ath, []).append((x['date'], x['ha']))
+    oldp = {}
+    for p in PRESETS:
+        if p['game'].get('sport') == 'epl':
+            for q in p['game']['people']:
+                oldp[key(q['name'])] = q
+    people, cnote = [], []
+    for tid in (hid, aid):
+        c, _ = last_coach('epl', NAME[tid])
+        if c:
+            people.append({'name': c['name'], 'role': 'coach', 'side': TID[tid], 'born': c.get('born', ''), 'signed': c.get('signed', '')})
+        else:
+            cnote.append(NAME[tid])
+    for tid in (hid, aid):
+        for p in squads[tid]:
+            A = ATH.get(p['id'], {}); nm = fold(p['name']); o = oldp.get(key(nm)) or {}
+            nm = o.get('name') or nm
+            g = sorted(goals.get(p['id'], [])); full = fold(A.get('fullName') or '')
+            people.append({'name': nm, 'role': 'player', 'side': TID[tid], 'jersey': int(p['jersey']) if p.get('jersey') else '', 'born': (A.get('dateOfBirth') or '')[:10], 'gs': len(g),
+                           'lastGoal': g[-1][0] if g else '', 'lastHome': ([d for d, h in g if h == 'home'] or [''])[-1], 'lastAway': ([d for d, h in g if h == 'away'] or [''])[-1],
+                           'aliases': o.get('aliases') or (full if full and key(full) != key(nm) else ''), 'signed': o.get('signed', '')})
+    st = {}
+    for grp in S.get('standings', {}).get('groups', []):
+        for x in grp['standings']['entries']:
+            st[fold(x['team'])] = {s['name']: s.get('displayValue') for s in x['stats']}
+    pos = lambda n: int(st[n]['rank']); pts = lambda n: int(st[n]['points'])
+    rec = lambda L: (sum(x['r'] == 'W' for x in L), sum(x['r'] == 'D' for x in L), sum(x['r'] == 'L' for x in L))
+    lastr = lambda L, r: ([x['date'] for x in L if x['r'] == r] or [''])[-1]
+    H, A = res[hid], res[aid]; hn, an = NAME[hid], NAME[aid]
+    hw, hd, hl = rec(H); aw, ad, al = rec(A)
+    recs = [{'side': 'home', 'who': hn, 'split': 'season', 'w': hw, 'd': hd, 'l': hl, 'o': '', 'pts': ''}, {'side': 'away', 'who': an, 'split': 'season', 'w': aw, 'd': ad, 'l': al, 'o': '', 'pts': ''},
+            dict(zip(('side', 'who', 'split', 'w', 'd', 'l', 'o', 'pts'), ('home', hn, 'at home', *rec([x for x in H if x['ha'] == 'home']), '', ''))),
+            dict(zip(('side', 'who', 'split', 'w', 'd', 'l', 'o', 'pts'), ('away', an, 'on the road', *rec([x for x in A if x['ha'] == 'away']), '', '')))]
+    nums = [{'label': f'{hn} league position', 'value': pos(hn)}, {'label': f'{an} league position', 'value': pos(an)}, {'label': f'{hn} points', 'value': pts(hn)}, {'label': f'{an} points', 'value': pts(an)}]
+
+    def team(n, L):
+        ti = team_info('epl', n)
+        return {'name': n, 'aliases': ti['aliases'], 'city': ti['city'], 'firstGame': L[0]['date'] if L else '', 'lastWin': lastr(L, 'W'), 'lastLoss': lastr(L, 'L'), 'lastDraw': lastr(L, 'D'),
+                'lastWinVs': '', 'lastLossVs': '', 'lastDrawVs': '', 'lastWinVsVenue': '', 'lastLossVsVenue': ''}
+    form = lambda L: ', '.join(f"{x['r']} {x['score']} {'vs' if x['ha'] == 'home' else 'at'} {x['opp']} ({x['date'][8:]}/{x['date'][5:7]})" for x in L[-3:])
+    lt, tz = local(utc_of(e['date']), 'uk'); tm = lt.strftime('%H:%M')
+    venue = re.sub(r'^The ', '', fold(S.get('gameInfo', {}).get('venue', {}).get('fullName') or ''))
+    sq = ('Players are both confirmed match-day squads (starting XI and substitutes, ESPN). ' if confirmed else
+          f"{PENDING}: players are each team's match-day squad (starting XI and substitutes, ESPN) from its last league match, {hn} on {dayname(src[hid])[4:-5]} and {an} on {dayname(src[aid])[4:-5]}; the file is rebuilt once the line-ups are out. ")
+    notes = (f"Premier League, {dayname(DATE)} {clock(tm)}{' (UK)' if tz else ''} at the {venue}. {hn} {ordn(pos(hn))} ({pts(hn)} pts, {hw}-{hd}-{hl}); last three: {form(H)}. "
+             f"{an} {ordn(pos(an))} ({pts(an)} pts, {aw}-{ad}-{al}); last three: {form(A)}. " + sq +
+             "Records, positions, last win/draw/loss dates and every player's season league goals and last goal dates are counted from ESPN's results and match events this season (own goals not counted). "
+             "Birth dates from ESPN; join dates and aliases carried over from earlier match files where the player appeared. Head-to-head dates not filled. "
+             + (f"Coach not filled for {', '.join(cnote)} (no earlier match file). " if cnote else "Coaches carried over from each team's previous match file. ")
+             + "Added automatically by the daily job.")
+    game = {'sport': 'epl', 'date': DATE, 'time': tm, 'tz': tz, 'moonOverride': '', 'custom': {'draws': True, 'ptsWin': 3, 'ptsDraw': 1, 'stat': 'goals'},
+            'home': team(hn, H), 'away': team(an, A), 'phrases': [venue] if venue else [], 'people': people, 'records': recs,
+            'keyDates': [{'label': f"{c['name']} appointed at {NAME[hid] if c['side'] == 'home' else NAME[aid]}", 'date': c['signed']} for c in people if c['role'] == 'coach' and c.get('signed')],
+            'numbers': nums}
+    pid = old['id'] if old else f'{short(hn)}-{short(an)}-{DATE}'
+    write(pid, f'{hn} vs {an} · {dayname(DATE)}', notes, game)
+    return pid
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--date', default='', help='YYYY-MM-DD, default today (UTC)')
+    ap.add_argument('--leagues', default='nhl,epl')
+    ap.add_argument('--force', action='store_true', help='rebuild games that already have a file')
+    ap.add_argument('--github', action='store_true', help='write the ids to $GITHUB_OUTPUT')
+    a = ap.parse_args()
+    DATE = a.date or dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d')
+    made, failed = [], []
+    for lg in a.leagues.split(','):
+        try:
+            made += {'nhl': nhl_day, 'epl': epl_day}[lg](DATE, a.force)
+        except Exception as e:  # one league failing must not block the other
+            failed.append(lg)
+            print(f'::warning::{lg} failed: {e!r}', file=sys.stderr)
+    if made:
+        v = update_index(made)
+        print(f'{DATE}: wrote {len(made)} match file(s), cache v={v}')
+    else:
+        print(f'{DATE}: nothing new')
+    for m in made:
+        print(' ', m)
+    if a.github and os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+            f.write(f"date={DATE}\nadded={','.join(made)}\n")
+    if failed and not made:
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()
