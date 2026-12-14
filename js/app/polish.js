@@ -21,17 +21,3 @@ function watchHeadline() {
   headIO.observe(h);
 }
 
-// Background layers drift a little with the cursor, nearer layers more, for a sense of depth. Mouse only.
-(() => {
-  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  let raf = 0, x = 0, y = 0;
-  addEventListener('pointermove', e => {
-    x = e.clientX / innerWidth - 0.5; y = e.clientY / innerHeight - 0.5;
-    if (raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0; const d = $('decor');
-      if (!d || motionOff() || d.classList.contains('still')) return;
-      d.style.setProperty('--px', x.toFixed(3)); d.style.setProperty('--py', y.toFixed(3));
-    });
-  }, { passive: true });
-})();
