@@ -33,7 +33,7 @@ const allPresets = () => [...(S.imported || []).filter(m => !PRESETS.some(p => p
 function importText(text) {
   let ms; try { ms = parseMatchFile(text); } catch (e) { toast(e.message); return; }
   S.imported = [...ms, ...(S.imported || []).filter(x => !ms.some(m => m.title === x.title))].slice(0, 30);
-  S.game = loadGame(clone(ms[0].game)); whyTab = null; persistImports(); touch();
+  S.game = loadGame(clone(ms[0].game)); whyTab = null; fxWant = true; persistImports(); touch();
   toast(ms.length > 1 ? `${ms.length} matches imported. Loaded ${ms[0].title}` : `Loaded ${ms[0].title}`);
   location.hash = '#prediction'; showView();
 }
