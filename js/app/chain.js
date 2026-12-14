@@ -88,7 +88,7 @@ function renderPrediction() {
     : `<div class="lbl">Strongest connection</div><h2>${R.lean ? `<em>${esc(top.label)}</em>` : 'No clear lean'}</h2>
 
        ${honest}
-       <div class="acts"><button class="pri" id="saveBtn">Save pick</button><button id="copyBtn">Copy write-up</button></div>`;
+       <div class="acts"><button class="pri" id="saveBtn">Save pick</button><button id="copyBtn" aria-label="Copy write-up">Copy<span class="wide"> write-up</span></button></div>`;
   const fRow = f => `<div class="find"><span class="num">${nb(f.n)}</span><div><div class="o" style="color:${OC[f.o]}">${f.chain ? '<span class="tag ch">chain</span>' : ''}${f.link ? '<span class="tag jt">link</span>' : ''}${f.jersey ? '<span class="tag jt">jersey</span>' : ''}${f.own ? '<span class="tag jt">own team</span>' : ''}${esc(R.outcomes[f.o].label)}</div><div class="t">${esc(f.text)}</div></div></div>`;
   const ahead = [], seenA = new Set(); for (const o of R.outs) for (const m of R.outcomes[o].matches) for (const h of m.sc.hits) if (h.cat === 'ahead' && h.hop === 0) { const t = `${cap(h.t)} → ${m.e.t}`; if (!seenA.has(t)) { seenA.add(t); ahead.push({ o, n: m.e.n, text: t }); } }
   const why = R.findings.filter((f, i, a) => a.findIndex(x => x.n === f.n && x.o === f.o) === i);
@@ -104,7 +104,7 @@ function renderPrediction() {
     <div class="h-top"><div><div class="h-date">${esc(R.dateLabel)}${g.time ? ` · ${esc(g.time)}` : ''}${SPORTS[g.sport] ? ` · ${esc(SPORTS[g.sport].label)}` : ''}</div>
       <h1>${esc(nm('home'))} <span class="vs">vs</span> ${esc(nm('away'))}</h1>
       <div class="h-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('<i>·</i>')}</div></div>
-      ${hasRec ? '<div class="acts"><button class="pri" id="saveBtn">Save pick</button><button id="copyBtn">Copy write-up</button><button id="fxBtn" title="Replay the analysis" aria-label="Replay the analysis">▶ Replay</button></div>' : ''}</div>
+      ${hasRec ? '<div class="acts"><button class="pri" id="saveBtn">Save pick</button><button id="copyBtn" aria-label="Copy write-up">Copy<span class="wide"> write-up</span></button><button id="fxBtn" title="Replay the analysis" aria-label="Replay the analysis">▶ Replay</button></div>' : ''}</div>
     ${hasRec ? `<div class="h-stats">
         <div class="h-stat"><span>Pick</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${lead ? '' : `<small>No clear lean${R.outcomes.draw && R.outcomes.draw.proj > top.proj ? `. A draw needs a ${S.set.drawGap ?? 10}-point lead` : ''}</small>`}${noClearRead() ? `<small class="ncr" title="Display only: the pick itself is unchanged">⚠ No clear read: ${esc(noClearRead())}</small>` : ''}</div>
         <div class="h-stat"><span>Score</span><b>${R.scorePick ? esc(R.scorePick.label) : '–'}</b></div>
@@ -177,7 +177,7 @@ $('predBody').addEventListener('click', e => {
   if (w) { whyTab = w.dataset.why; document.querySelectorAll('.oc,.rbar,.rrow').forEach(b => b.setAttribute('aria-pressed', b.dataset.why === whyTab)); document.querySelectorAll('.orbit .arc').forEach(a => a.classList.toggle('on', a.dataset.why === whyTab)); arcPicked = true; document.querySelector('.orbit')?.classList.add('picked'); if (!w.closest('#whyCard')) setDTab('map'); renderWhy(); if (w.classList.contains('oc') || w.classList.contains('rbar') || w.classList.contains('rrow') || w.classList.contains('link')) $('whyCard')?.scrollIntoView?.({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
   if (e.target.closest?.('#fxBtn')) { playAnalyzing(); return; }
   if (e.target.id === 'saveBtn') savePick();
-  if (e.target.id === 'copyBtn') copyWriteup();
+  if (e.target.closest?.('#copyBtn')) copyWriteup();
 });
 
 const mapHTML = label => `<div class="webwrap">${mapBar()}<div class="wtip" hidden></div><div class="fig"><svg role="img" aria-label="Connection map for ${esc(label)}"></svg></div><div class="focus" hidden></div></div>`;
