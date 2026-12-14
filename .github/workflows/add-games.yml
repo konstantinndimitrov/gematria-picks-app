@@ -1,5 +1,8 @@
 # Adds the day's NHL and Premier League games to the site and publishes them.
-# 06:00 UTC (08:00 in Bulgaria): builds every game of the day that has no file yet.
+# 05:40 Bulgarian time: builds every game of the day that has no file yet. Cron runs in UTC,
+# so it fires at 02:40 and 03:40 UTC and only the run that lands at 05:xx or later in Sofia
+# (summer or winter time) goes ahead. NHL games whose teams are still playing the night
+# before are left for the later runs.
 # The later runs, about an hour before the usual Premier League kick-offs, swap in
 # the confirmed line-ups for games that were built from last-match squads.
 # Run it by hand from the Actions tab ("Run workflow"), optionally for another date.
@@ -7,7 +10,7 @@ name: Add today's games
 
 on:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '40 2,3 * * *'
     - cron: '45 11 * * *'
     - cron: '15 14 * * *'
     - cron: '45 16 * * *'
@@ -48,7 +51,11 @@ jobs:
 
       - name: Build match files
         id: build
-        run: python3 tools/add_games.py --github --date "${{ inputs.date }}" --leagues "${{ inputs.leagues || 'nhl,epl' }}" ${{ inputs.force && '--force' || '' }}
+        run: |
+          if [ "${{ github.event.schedule }}" = '40 2,3 * * *' ] && [ "$(TZ=Europe/Sofia date +%-H)" -lt 5 ]; then
+            echo "$(TZ=Europe/Sofia date +%H:%M) in Sofia, before 05:40: the other morning run does it"; exit 0
+          fi
+          python3 tools/add_games.py --github --date "${{ inputs.date }}" --leagues "${{ inputs.leagues || 'nhl,epl' }}" ${{ inputs.force && '--force' || '' }}
 
       - name: Decode them (nothing is published if one fails)
         if: steps.build.outputs.added != ''
