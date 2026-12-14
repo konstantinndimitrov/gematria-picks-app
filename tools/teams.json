@@ -1,0 +1,234 @@
+{
+ "nhl": {
+  "Anaheim Ducks": {
+   "aliases": "Ducks",
+   "city": "Anaheim, California"
+  },
+  "Boston Bruins": {
+   "aliases": "Bruins, Bs",
+   "city": "Boston, Massachusetts"
+  },
+  "Buffalo Sabres": {
+   "aliases": "Sabres",
+   "city": "Buffalo, New York"
+  },
+  "Calgary Flames": {
+   "aliases": "Flames",
+   "city": "Calgary, Alberta"
+  },
+  "Carolina Hurricanes": {
+   "aliases": "Hurricanes, Canes",
+   "city": "Raleigh, North Carolina"
+  },
+  "Chicago Blackhawks": {
+   "aliases": "Blackhawks, Hawks",
+   "city": "Chicago, Illinois"
+  },
+  "Colorado Avalanche": {
+   "aliases": "Avalanche, Avs",
+   "city": "Denver, Colorado"
+  },
+  "Columbus Blue Jackets": {
+   "aliases": "Blue Jackets, Jackets",
+   "city": "Columbus, Ohio"
+  },
+  "Dallas Stars": {
+   "aliases": "Stars",
+   "city": "Dallas, Texas"
+  },
+  "Detroit Red Wings": {
+   "aliases": "Red Wings, Wings",
+   "city": "Detroit, Michigan"
+  },
+  "Edmonton Oilers": {
+   "aliases": "Oilers",
+   "city": "Edmonton, Alberta"
+  },
+  "Florida Panthers": {
+   "aliases": "Panthers, Cats",
+   "city": "Sunrise, Florida"
+  },
+  "Los Angeles Kings": {
+   "aliases": "Kings",
+   "city": "Los Angeles, California"
+  },
+  "Minnesota Wild": {
+   "aliases": "Wild",
+   "city": "Saint Paul, Minnesota"
+  },
+  "Montreal Canadiens": {
+   "aliases": "Canadiens, Habs",
+   "city": "Montreal, Quebec"
+  },
+  "Nashville Predators": {
+   "aliases": "Predators, Preds",
+   "city": "Nashville, Tennessee"
+  },
+  "New Jersey Devils": {
+   "aliases": "Devils",
+   "city": "Newark, New Jersey"
+  },
+  "New York Islanders": {
+   "aliases": "Islanders, Isles",
+   "city": "New York, New York"
+  },
+  "New York Rangers": {
+   "aliases": "Rangers, Blueshirts",
+   "city": "New York, New York"
+  },
+  "Ottawa Senators": {
+   "aliases": "Senators, Sens",
+   "city": "Ottawa, Ontario"
+  },
+  "Philadelphia Flyers": {
+   "aliases": "Flyers",
+   "city": "Philadelphia, Pennsylvania"
+  },
+  "Pittsburgh Penguins": {
+   "aliases": "Penguins, Pens",
+   "city": "Pittsburgh, Pennsylvania"
+  },
+  "San Jose Sharks": {
+   "aliases": "Sharks",
+   "city": "San Jose, California"
+  },
+  "Seattle Kraken": {
+   "aliases": "Kraken",
+   "city": "Seattle, Washington"
+  },
+  "St. Louis Blues": {
+   "aliases": "Blues",
+   "city": "St. Louis, Missouri"
+  },
+  "Tampa Bay Lightning": {
+   "aliases": "Lightning, Bolts",
+   "city": "Tampa, Florida"
+  },
+  "Toronto Maple Leafs": {
+   "aliases": "Maple Leafs, Leafs",
+   "city": "Toronto, Ontario"
+  },
+  "Utah Mammoth": {
+   "aliases": "Mammoth",
+   "city": "Salt Lake City, Utah"
+  },
+  "Vancouver Canucks": {
+   "aliases": "Canucks",
+   "city": "Vancouver, British Columbia"
+  },
+  "Vegas Golden Knights": {
+   "aliases": "Golden Knights, Knights",
+   "city": "Paradise, Nevada"
+  },
+  "Washington Capitals": {
+   "aliases": "Capitals, Caps",
+   "city": "Washington, D.C."
+  },
+  "Winnipeg Jets": {
+   "aliases": "Jets",
+   "city": "Winnipeg, Manitoba"
+  }
+ },
+ "epl": {
+  "Arsenal": {
+   "aliases": "Gunners",
+   "city": "London, England"
+  },
+  "Aston Villa": {
+   "aliases": "Villa, Villans",
+   "city": "Birmingham, England"
+  },
+  "AFC Bournemouth": {
+   "aliases": "Bournemouth, Cherries",
+   "city": "Bournemouth, England"
+  },
+  "Bournemouth": {
+   "aliases": "Bournemouth, Cherries",
+   "city": "Bournemouth, England"
+  },
+  "Brentford": {
+   "aliases": "Bees",
+   "city": "London, England"
+  },
+  "Brighton & Hove Albion": {
+   "aliases": "Brighton, Seagulls",
+   "city": "Brighton, England"
+  },
+  "Burnley": {
+   "aliases": "Clarets",
+   "city": "Burnley, England"
+  },
+  "Chelsea": {
+   "aliases": "Blues",
+   "city": "London, England"
+  },
+  "Coventry City": {
+   "aliases": "Coventry, Sky Blues",
+   "city": "Coventry, England"
+  },
+  "Crystal Palace": {
+   "aliases": "Palace, Eagles",
+   "city": "London, England"
+  },
+  "Everton": {
+   "aliases": "Toffees",
+   "city": "Liverpool, England"
+  },
+  "Fulham": {
+   "aliases": "Cottagers",
+   "city": "London, England"
+  },
+  "Hull City": {
+   "aliases": "Hull, Tigers",
+   "city": "Hull, England"
+  },
+  "Ipswich Town": {
+   "aliases": "Ipswich, Tractor Boys",
+   "city": "Ipswich, England"
+  },
+  "Leeds United": {
+   "aliases": "Leeds, Whites",
+   "city": "Leeds, England"
+  },
+  "Leicester City": {
+   "aliases": "Leicester, Foxes",
+   "city": "Leicester, England"
+  },
+  "Liverpool": {
+   "aliases": "Reds",
+   "city": "Liverpool, England"
+  },
+  "Manchester City": {
+   "aliases": "Man City, City, Citizens",
+   "city": "Manchester, England"
+  },
+  "Manchester United": {
+   "aliases": "Man Utd, Man United, Red Devils",
+   "city": "Manchester, England"
+  },
+  "Newcastle United": {
+   "aliases": "Newcastle, Magpies, Toon",
+   "city": "Newcastle upon Tyne, England"
+  },
+  "Nottingham Forest": {
+   "aliases": "Forest, Nottm Forest",
+   "city": "Nottingham, England"
+  },
+  "Sunderland": {
+   "aliases": "Black Cats",
+   "city": "Sunderland, England"
+  },
+  "Tottenham Hotspur": {
+   "aliases": "Tottenham, Spurs",
+   "city": "London, England"
+  },
+  "West Ham United": {
+   "aliases": "West Ham, Hammers",
+   "city": "London, England"
+  },
+  "Wolverhampton Wanderers": {
+   "aliases": "Wolves",
+   "city": "Wolverhampton, England"
+  }
+ }
+}
