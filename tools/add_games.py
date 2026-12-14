@@ -159,10 +159,15 @@ def nhl_day(DATE, force):
     LG = json.loads(lg[lg.index('{'):lg.index(';\n')])['nhl']['teams']
     stand = {x['teamAbbrev']['default']: x for x in get(f'{NHL}/standings/now')['standings']}
     AB = {a: fold(s['teamName']['default']) for a, s in stand.items()}
+    prev = (dt.date.fromisoformat(DATE) - dt.timedelta(1)).isoformat()
+    busy = {x[s]['abbrev'] for x in get(f'{NHL}/score/{prev}').get('games', []) if x.get('gameState') not in ('OFF', 'FINAL') for s in ('homeTeam', 'awayTeam')}
     todo = []
     for g in games:
         h, a = g['homeTeam']['abbrev'], g['awayTeam']['abbrev']
         if existing('nhl', DATE, AB[h], AB[a]) and not force:
+            continue
+        if busy & {h, a}:  # last night's game not final yet: its result and lineup would be missing
+            print(f'{AB[a]} at {AB[h]}: waiting, {", ".join(sorted(busy & {h, a}))} still playing {prev}')
             continue
         todo.append(g)
     if not todo:
