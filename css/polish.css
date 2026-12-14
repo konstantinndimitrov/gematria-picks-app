@@ -26,3 +26,23 @@ html{hanging-punctuation:first last}
 :root[data-theme=light] .d-glow{background:radial-gradient(ellipse at 50% 100%,rgba(46,160,90,0.12) 0%,rgba(46,160,90,0.0886) 12.3%,rgba(46,160,90,0.0649) 22.1%,rgba(46,160,90,0.0458) 30.5%,rgba(46,160,90,0.0334) 36.7%,rgba(46,160,90,0.0233) 42.2%,rgba(46,160,90,0.0151) 47.4%,rgba(46,160,90,0.009) 52.1%,rgba(46,160,90,0.005) 56.0%,rgba(46,160,90,0.0025) 59.1%,rgba(46,160,90,0.001) 61.9%,rgba(46,160,90,0.0002) 63.8%,rgba(46,160,90,0.0) 65%)}
 :root[data-sport=nhl] .d-glow{background:radial-gradient(ellipse at 50% 100%,rgba(124,200,248,0.16) 0%,rgba(124,200,248,0.1181) 12.3%,rgba(124,200,248,0.0866) 22.1%,rgba(124,200,248,0.0611) 30.5%,rgba(124,200,248,0.0445) 36.7%,rgba(124,200,248,0.031) 42.2%,rgba(124,200,248,0.0202) 47.4%,rgba(124,200,248,0.012) 52.1%,rgba(124,200,248,0.0067) 56.0%,rgba(124,200,248,0.0034) 59.1%,rgba(124,200,248,0.0013) 61.9%,rgba(124,200,248,0.0003) 63.8%,rgba(124,200,248,0.0) 65%)}
 :root[data-sport=mlb] .d-glow{background:radial-gradient(ellipse at 50% 100%,rgba(242,166,90,0.15) 0%,rgba(242,166,90,0.1107) 11.8%,rgba(242,166,90,0.0811) 21.1%,rgba(242,166,90,0.0573) 29.1%,rgba(242,166,90,0.0417) 35.0%,rgba(242,166,90,0.0291) 40.3%,rgba(242,166,90,0.0189) 45.3%,rgba(242,166,90,0.0112) 49.7%,rgba(242,166,90,0.0063) 53.4%,rgba(242,166,90,0.0032) 56.4%,rgba(242,166,90,0.0012) 59.0%,rgba(242,166,90,0.0003) 60.9%,rgba(242,166,90,0.0) 62%),radial-gradient(ellipse at 50% 120%,rgba(46,160,90,0.12) 0%,rgba(46,160,90,0.0886) 13.3%,rgba(46,160,90,0.0649) 23.8%,rgba(46,160,90,0.0458) 32.9%,rgba(46,160,90,0.0334) 39.5%,rgba(46,160,90,0.0233) 45.5%,rgba(46,160,90,0.0151) 51.1%,rgba(46,160,90,0.009) 56.1%,rgba(46,160,90,0.005) 60.3%,rgba(46,160,90,0.0025) 63.7%,rgba(46,160,90,0.001) 66.6%,rgba(46,160,90,0.0002) 68.7%,rgba(46,160,90,0.0) 70%)}
+
+/* ---- second pass: "10 tips to unslop your website" ---- */
+/* 1 the bar under the header repeats the match title; it fades out while the hero headline is on screen */
+.ctx{transition:opacity var(--d2) var(--ease-out)}
+.ctx.dup{opacity:0}
+/* 2 fewer boxes: the pick / score / scorer strip is a soft panel like the result rows, not a hairline box */
+.h-stats{border-color:transparent;background:var(--bg-0)}
+/* 3 + 6 no glowing status dot in the analysis steps */
+.fx-steps span.on::before{box-shadow:none}
+/* 5 room to breathe: longer small text gets more leading */
+.hero2 .honest,.h-stat small,.psub,.pg-say,.pl-sub li,.lh-facts small,.wtip,.lvt{line-height:1.55}
+/* 7 a fine grain over the background gradients so they don't look flat */
+#decor::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root[data-theme=light] #decor::after{opacity:.05;mix-blend-mode:multiply}
+/* 9 the hero comes in piece by piece, pausing after the headline (js/app/polish.js) */
+.hin{animation:riseIn 520ms var(--ease-out) both;animation-delay:var(--hd,0ms)}
+/* 10 background layers drift with the cursor, nearer layers more (js/app/polish.js) */
+#decor>*{translate:calc(var(--px,0) * var(--z,0) * -1px) calc(var(--py,0) * var(--z,0) * -1px);transition:translate .9s cubic-bezier(.23,1,.32,1)}
+#decor .d-glow{--z:8}#decor .d-pitch{--z:16}#decor .d-item{--z:30}#decor .d-ball{--z:44}#decor .d-snow{--z:0}
+@media (prefers-reduced-motion:reduce){#decor>*{translate:none;transition:none}.hin{animation:none}}

@@ -138,7 +138,7 @@ function renderPrediction() {
   moveMark(false);
   if (hasRec && hasNext) { renderChain(); setTimeout(chainCompute, 60); }
   renderWhy(); renderXref(); if (dTab === 'mind' && typeof drawMind === 'function') drawMind();
-  animateIn(body); stagger(body, '.find');
+  animateIn(body); stagger(body, '.find'); heroIn(body); watchHeadline();
 }
 // every decoded score as a heat grid: rows = home goals, columns = away goals, shade = how strongly it beats random
 function scoreMap() {
