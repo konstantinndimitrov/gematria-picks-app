@@ -46,3 +46,11 @@ html{hanging-punctuation:first last}
 #decor>*{translate:calc(var(--px,0) * var(--z,0) * -1px) calc(var(--py,0) * var(--z,0) * -1px);transition:translate .9s cubic-bezier(.23,1,.32,1)}
 #decor .d-glow{--z:8}#decor .d-pitch{--z:16}#decor .d-item{--z:30}#decor .d-ball{--z:44}#decor .d-snow{--z:0}
 @media (prefers-reduced-motion:reduce){#decor>*{translate:none;transition:none}.hin{animation:none}}
+
+/* third pass (Hallmark gate 67 + Unslop "Type"): small labels in sentence case, untracked; no 800 weights */
+.eyebrow,.hero h1 .vs,.tile .tl,.kpi span,th,.cv-l,.pteam header span,.pc-nm em,.lvlab,.fx-top,.fx-steps,
+.lh-kick,.lh-facts dt,.tc-k,.mm-detail .mm-kind,.pl-k,.pl-h{text-transform:none;letter-spacing:0}
+th{font-size:12px;font-weight:600}
+.pc-nm em,.lh-kick,.pl-h{font-weight:600}
+.hero h1 .vs{font-size:.42em}
+.mm-fbar .mm-ft,.mm-n{font-weight:650}
