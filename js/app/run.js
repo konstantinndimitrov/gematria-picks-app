@@ -15,5 +15,5 @@ function run() {
   if (view === 'prediction') renderPrediction();
   if (view === 'players') renderPlayers();
   updateSteps();
-  if (fxWant && R && ready()) { fxWant = false; playAnalyzing(); }
+  if (fxWant) { fxWant = false; if (R && ready()) playAnalyzing(); } // no match on screen: skip it, so a later sport switch never starts it
 }
