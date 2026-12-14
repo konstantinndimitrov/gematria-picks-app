@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "hull-tottenham-2026-12-14",
  "title": "Hull City vs Tottenham Hotspur · Mon 14 Dec 2026",
- "notes": "Premier League, Mon 14 Dec 2026 8pm at the MKM Stadium. Hull 11th (21 pts, 5-6-3); last three: W 3-2 at Crystal Palace (29/11), D 1-1 vs Nottingham Forest (02/12), W 2-0 at AFC Bournemouth (05/12). Tottenham 12th (20 pts, 5-5-4); last three: W 2-0 at Sunderland (29/11), D 1-1 vs Fulham (03/12), D 1-1 vs Arsenal (06/12). Line-ups not announced yet: players are each team's match-day squad (starting XI and substitutes, ESPN) from its last league match, Hull on 5 Dec and Tottenham on 6 Dec; changes for this game were not checked. Records, positions, last win/draw/loss dates and every player's season league goals and last goal dates are counted from ESPN's results and match events this season (own goals not counted). Birth dates from ESPN; join dates and aliases carried over from earlier match files where the player appeared. Head-to-head dates not filled (no recent league meeting checked). Coach career numbers not filled; Jakirovic birth date not filled; De Zerbi appointed 31 Mar 2026 (Wikipedia).",
+ "notes": "Premier League, Mon 14 Dec 2026 8pm at the MKM Stadium. Hull City 11th (21 pts, 5-6-3); last three: W 3-2 at Crystal Palace (29/11), D 1-1 vs Nottingham Forest (02/12), W 2-0 at AFC Bournemouth (05/12). Tottenham Hotspur 12th (20 pts, 5-5-4); last three: W 2-0 at Sunderland (29/11), D 1-1 vs Fulham (03/12), D 1-1 vs Arsenal (06/12). Line-ups not announced yet: players are each team's match-day squad (starting XI and substitutes, ESPN) from its last league match, Hull City on 5 Dec and Tottenham Hotspur on 6 Dec; the file is rebuilt once the line-ups are out. Records, positions, last win/draw/loss dates and every player's season league goals and last goal dates are counted from ESPN's results and match events this season (own goals not counted). Birth dates from ESPN; join dates and aliases carried over from earlier match files where the player appeared. Head-to-head dates not filled. Coaches carried over from each team's previous match file. Added automatically by the daily job.",
  "game": {
   "sport": "epl",
   "date": "2026-12-14",
@@ -625,7 +625,7 @@ PRESETS.push({
   ],
   "keyDates": [
    {
-    "label": "De Zerbi appointed at Tottenham Hotspur",
+    "label": "Roberto De Zerbi appointed at Tottenham Hotspur",
     "date": "2026-03-31"
    }
   ],
