@@ -149,7 +149,10 @@ def update_index(new_ids):
 NHL = 'https://api-web.nhle.com/v1'
 
 
-def nhl_day(DATE, force):
+NHL_PENDING = 'lineup changes for this game were not checked'
+
+
+def nhl_day(DATE, force, no_new=False):
     games = [g for g in get(f'{NHL}/score/{DATE}').get('games', []) if g.get('gameType') in (2, 3) and g.get('gameDate') == DATE]
     if not games:
         return []
@@ -161,10 +164,20 @@ def nhl_day(DATE, force):
     AB = {a: fold(s['teamName']['default']) for a, s in stand.items()}
     prev = (dt.date.fromisoformat(DATE) - dt.timedelta(1)).isoformat()
     busy = {x[s]['abbrev'] for x in get(f'{NHL}/score/{prev}').get('games', []) if x.get('gameState') not in ('OFF', 'FINAL') for s in ('homeTeam', 'awayTeam')}
-    todo = []
+    todo, sheet = [], {}
     for g in games:
         h, a = g['homeTeam']['abbrev'], g['awayTeam']['abbrev']
-        if existing('nhl', DATE, AB[h], AB[a]) and not force:
+        old = existing('nhl', DATE, AB[h], AB[a])
+        if old and not force:
+            # rebuild once the NHL game sheet lists who dressed (only before or during the game,
+            # so the season numbers don't yet include tonight)
+            if NHL_PENDING not in old.get('notes', '') or g.get('gameState') in ('OFF', 'FINAL'):
+                continue
+            pg = get(f"{NHL}/gamecenter/{g['id']}/boxscore").get('playerByGameStats') or {}
+            if all(pg.get(s, {}).get('forwards') and pg.get(s, {}).get('goalies') for s in ('homeTeam', 'awayTeam')):
+                sheet[g['id']] = pg; todo.append(g)
+            continue
+        if not old and no_new:
             continue
         if busy & {h, a}:  # last night's game not final yet: its result and lineup would be missing
             print(f'{AB[a]} at {AB[h]}: waiting, {", ".join(sorted(busy & {h, a}))} still playing {prev}')
@@ -185,12 +198,20 @@ def nhl_day(DATE, force):
         return t, out
     SCH = dict(pmap(sched, teams, 8))
     STATS = dict(pmap(lambda t: (t, get(f'{NHL}/club-stats/{t}/{SEASON}/2')), teams, 8))
-    pick = []
+    pick, gconf = [], {}
+    tgame = {g[s]['abbrev']: g for g in todo for s in ('homeTeam', 'awayTeam')}
     for t in teams:
         gs = sorted(STATS[t]['goalies'], key=lambda g: (-g.get('gamesStarted', 0), -g['gamesPlayed']))[0]
-        last = sorted([g for g in SCH[t] if str(g['season']) == SEASON and g['gameType'] == 2 and g['gameState'] in ('OFF', 'FINAL') and g['gameDate'] < DATE], key=lambda g: g['gameDate'])[-1]
-        bx = get(f"{NHL}/gamecenter/{last['id']}/boxscore", keep=True)['playerByGameStats']
-        side = 'homeTeam' if last['homeTeam']['abbrev'] == t else 'awayTeam'
+        now = tgame[t]
+        if now['id'] in sheet:  # tonight's game sheet
+            bx, side = sheet[now['id']], 'homeTeam' if now['homeTeam']['abbrev'] == t else 'awayTeam'
+            st = [x['playerId'] for x in bx[side]['goalies'] if x.get('starter')]
+            row = next((r for r in STATS[t]['goalies'] if st and r['playerId'] == st[0]), None)
+            gs, gconf[t] = (row, True) if row else (gs, False)
+        else:
+            last = sorted([g for g in SCH[t] if str(g['season']) == SEASON and g['gameType'] == 2 and g['gameState'] in ('OFF', 'FINAL') and g['gameDate'] < DATE], key=lambda g: g['gameDate'])[-1]
+            bx = get(f"{NHL}/gamecenter/{last['id']}/boxscore", keep=True)['playerByGameStats']
+            side = 'homeTeam' if last['homeTeam']['abbrev'] == t else 'awayTeam'
         ids = [p['playerId'] for p in bx[side]['forwards'] + bx[side]['defense']]
         rows = {p['playerId']: p for p in STATS[t]['skaters']}
         sk = sorted([rows[i] for i in ids if i in rows], key=lambda p: (-p['goals'], -p['points']))
@@ -292,9 +313,11 @@ def nhl_day(DATE, force):
         gs_ = lambda sd: (lambda nm, r: f"{nm} ({r['wins']}-{r['losses']}-{r['overtimeLosses']}, {('%.3f' % r['savePercentage']).lstrip('0')} save %)")(*goalie[sd])
         venue = fold(g.get('venue', {}).get('default')) or LG[hn]['venue']
         notes = (f"NHL, {dayname(DATE)} {clock(tm)} ET at {venue}. {hn} {tw(hs)}; {an} {tw(as_)}.{lmt} "
-                 f"Goalies not confirmed: listed the goalie with the most starts this season, {gs_('home')} for {hn} and {gs_('away')} for {an}. "
-                 f"Skaters are the full lineup each team dressed in its last game (forwards and defence); lineup changes for this game were not checked. "
-                 f"Records, standings, schedules, rosters, birth dates and every player number (season and career goals and games, vs the opponent, at home/on the road, last goal dates) are counted from the official NHL API game logs before this game; "
+                 + (f"Line-ups from the NHL game sheet for this game: skaters as dressed; starting goalies {gs_('home')}{'' if gconf.get(h) else ' (not marked as starter, most starts)'} for {hn} and {gs_('away')}{'' if gconf.get(a) else ' (not marked as starter, most starts)'} for {an}. "
+                    if g['id'] in sheet else
+                    f"Goalies not confirmed: listed the goalie with the most starts this season, {gs_('home')} for {hn} and {gs_('away')} for {an}. "
+                    f"Skaters are the full lineup each team dressed in its last game (forwards and defence); {NHL_PENDING}; the file is rebuilt when the NHL game sheet lists who dressed. ")
+                 + f"Records, standings, schedules, rosters, birth dates and every player number (season and career goals and games, vs the opponent, at home/on the road, last goal dates) are counted from the official NHL API game logs before this game; "
                  f"head-to-head dates cover {seasons[-1][:4]}-{seasons[-1][6:]} onward. "
                  + ("Coach career games and wins carried over from the previous match file, brought up to date with this season's NHL results." if coaches_ok else "Coach career numbers not filled for a coach with no earlier match file.")
                  + " Added automatically by the daily job.")
@@ -321,7 +344,7 @@ def short(n):
     return re.sub(r'[^a-z0-9]+', '-', fold(n).lower()).strip('-')
 
 
-def epl_day(DATE, force):
+def epl_day(DATE, force, no_new=False):
     evs = [e for e in get(f"{ESPN}/scoreboard?dates={DATE.replace('-', '')}").get('events', []) if e['date'][:10] == DATE]
     made = []
     for e in evs:
@@ -331,6 +354,8 @@ def epl_day(DATE, force):
         S = get(f"{ESPN}/summary?event={e['id']}")
         confirmed = any(r.get('roster') for r in S.get('rosters', []))
         if old and not force and not (confirmed and PENDING in old.get('notes', '')):
+            continue
+        if not old and no_new:
             continue
         made.append(epl_game(DATE, e, S, comp, confirmed, old))
     return made
@@ -444,12 +469,15 @@ def main():
     ap.add_argument('--leagues', default='nhl,epl')
     ap.add_argument('--force', action='store_true', help='rebuild games that already have a file')
     ap.add_argument('--github', action='store_true', help='write the ids to $GITHUB_OUTPUT')
+    ap.add_argument('--refresh-only', action='store_true', help='only swap in line-ups, add no new games')
     a = ap.parse_args()
     DATE = a.date or dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d')
     made, failed = [], []
     for lg in a.leagues.split(','):
         try:
-            made += {'nhl': nhl_day, 'epl': epl_day}[lg](DATE, a.force)
+            made += {'nhl': nhl_day, 'epl': epl_day}[lg](DATE, a.force, a.refresh_only)
+            if lg == 'nhl' and not a.date:  # games after midnight UTC belong to yesterday's NHL date
+                made += nhl_day((dt.date.fromisoformat(DATE) - dt.timedelta(1)).isoformat(), False, True)
         except Exception as e:  # one league failing must not block the other
             failed.append(lg)
             print(f'::warning::{lg} failed: {e!r}', file=sys.stderr)
