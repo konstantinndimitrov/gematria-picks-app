@@ -1,5 +1,5 @@
 /* ---------- connection map: animated, click to zoom into a connection ---------- */
-const mapRoot = () => document.querySelector('body > .webwrap.full') || document.querySelector(`#v-${view} .webwrap`);
+const mapRoot = () => document.querySelector('body > .webwrap.full') || document.querySelector(`#v-${typeof view === 'undefined' ? '' : view} .webwrap`);
 let webData = null, webFocus = null, webVB = null, webAnim = 0, webGeo = null, webDrawn = '';
 // map filters: exact links only, one team's sources only
 let webExact = false, webSide = 'all';
