@@ -25,6 +25,7 @@ const mFold = x => String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCas
 const mPts = m => m.sc?.pts || 0;
 const mHits = m => (m.sc?.hits || []);
 const mByPts = ms => [...ms].sort((a, b) => mPts(b) - mPts(a));
+const mHitTxt = h => esc(h.t) + (h.chain?.length ? ` <span class="ms-step">${h.chain.map(esc).join(', ')}</span>` : '');
 // a link = the entry's number plus the reason it matched; the same link can be counted for two outcomes
 const mSig = m => m.e.n + '|' + (mHits(m)[0]?.key || mHits(m)[0]?.t || '');
 function mCats(o) {
@@ -37,6 +38,26 @@ function mFindPlayer(list, name) {
   let i = list.findIndex(s => mFold(s.name) === f);
   if (i < 0) i = list.findIndex(s => { const g = mFold(s.name); return g.split(' ').pop() === last && g[0] === f[0]; });
   return i;
+}
+
+// your settings that check fewer link types than the site's defaults (the Misses page uses your settings, like the Decode page)
+function missNarrow() {
+  const st = S.set, D = DEF_SET, out = [];
+  if ((+st.hops || 0) < D.hops) out.push(['hops', 'Link depth is set to exact matches only, so one-step links are not checked (173 is the 40th prime, so "Canadiens" = 173 reaches 40)']);
+  if (D.composites && st.composites === false) out.push(['composites', 'Composite links are off (57 is the 40th composite)']);
+  if (D.primeChain && st.primeChain === false) out.push(['primeChain', 'Prime chains are off']);
+  if (D.useEvents && !st.useEvents) out.push(['useEvents', 'Events are switched off, so no event links are checked']);
+  else { const g = Object.entries(st.evGroups || {}).filter(([, v]) => v === false).map(([k]) => GE.EV_GROUPS[k] || k); if (g.length) out.push(['evGroups', `Event groups switched off: ${g.join(', ')}`]); }
+  const ci = Object.keys(D.ciphers).filter(k => D.ciphers[k] && !(st.ciphers || {})[k]).map(k => GE.CIPHERS[k]?.name || k); if (ci.length) out.push(['ciphers', `Ciphers switched off: ${ci.join(', ')}`]);
+  const ca = Object.entries(st.cats || {}).filter(([, v]) => v === false).map(([k]) => GE.CATS[k] || k); if (ca.length) out.push(['cats', `Sources switched off: ${ca.join(', ')}`]);
+  return out;
+}
+// the same match with the default linking (your own library, events and themes kept)
+function missDefaultSettings(g) {
+  const b = btSettings(g, S.set.trials || 300, false, []), D = DEF_SET;
+  return { ...b, hops: Math.max(+b.hops || 0, D.hops), composites: b.composites !== false || D.composites, primeChain: b.primeChain !== false || D.primeChain, useEvents: true,
+    ciphers: { ...(b.ciphers || {}), ...Object.fromEntries(Object.entries(D.ciphers).filter(([, v]) => v)) }, cats: Object.fromEntries(Object.entries(b.cats || {}).filter(([, v]) => v !== false)),
+    events: (S.set.events || []).filter(e => e.on !== false) };
 }
 
 // the analysis of one finished match
@@ -66,6 +87,15 @@ function missAnalyze(src) {
     out.bestA = bestA; out.bestT = bestT; out.singleToResult = bestA > bestT;
     const hit = new Set(A.matches.map(m => m.e.key));
     out.unmatched = A.entries.filter(e => !hit.has(e.key));
+    // numbers with no link under your settings that the default linking does reach
+    out.wouldLink = [];
+    if (out.unmatched.length && missNarrow().length) {
+      try {
+        const D = GE.analyze(loadGame(clone(src.pr.game)), missDefaultSettings(g)).outcomes?.[result];
+        const byKey = new Map((D?.matches || []).map(m => [m.e.key, m]));
+        out.wouldLink = out.unmatched.map(e => byKey.get(e.key)).filter(Boolean);
+      } catch (e) {}
+    }
   }
   if (out.score) {
     const list = X.scoresAll || X.scores || [];
@@ -127,7 +157,7 @@ function missPatterns(list) {
 const mCatName = k => GE.CATS[k] || k;
 const mN = v => (Math.round(v * 10) / 10).toFixed(1);
 function mLink(m, extra = '') {
-  const hs = mHits(m).slice(0, 2).map(h => esc(h.t)).join('<br>');
+  const hs = mHits(m).slice(0, 2).map(mHitTxt).join('<br>');
   return `<li><div class="ms-lk"><b>${esc(m.e.t)}</b>${extra}<span class="ms-pts">${mN(mPts(m))}</span></div>${hs ? `<div class="ms-why">${hs}</div>` : ''}</li>`;
 }
 function mCatBars(rows, max, cls) {
@@ -160,14 +190,15 @@ function missCard(x) {
     parts.push(`<div class="ms-two"><div><h3>Groups that favoured ${esc(O[x.top].label)}</h3>${mCatBars(x.forPick, max, 'p')}</div><div><h3>Groups that favoured ${esc(O[x.result].label)}</h3>${mCatBars(x.forResult, max, 'r')}</div></div>`);
     parts.push(`<div class="ms-two"><div><h3>Links that carried ${esc(O[x.top].label)}</h3><ul class="ms-links">${x.topLinks.map(l => mLink(l.m, l.shared ? '<span class="tag">Also counted for the result</span>' : '')).join('')}</ul></div>
       <div><h3>Strongest links for ${esc(O[x.result].label)}</h3><ul class="ms-links">${x.resLinks.map(m => mLink(m)).join('') || '<li class="muted">None</li>'}</ul>
-      ${x.unmatched.length ? `<p class="muted small">No link for ${x.unmatched.length} of its numbers: ${x.unmatched.slice(0, 6).map(e => esc(e.t)).join('; ')}${x.unmatched.length > 6 ? '; …' : ''}</p>` : ''}</div></div>`);
+      ${x.unmatched.length ? `<p class="muted small">No link with your settings for ${x.unmatched.length} of its numbers: ${x.unmatched.slice(0, 6).map(e => esc(e.t)).join('; ')}${x.unmatched.length > 6 ? '; …' : ''}</p>` : ''}
+      ${x.wouldLink.length ? `<h3 class="ms-h">Linked with the default settings</h3><ul class="ms-links">${mByPts(x.wouldLink).map(m => mLink(m)).join('')}</ul>` : ''}</div></div>`);
   }
   if (x.score && x.X.scorePick) parts.push(`<p class="ms-score">Score pick ${esc(X.scorePick.label)}. The real score, ${esc(x.score)}, ${x.scoreRank ? `ranked ${x.scoreRank} of ${x.scoreCount} among` : 'was not among'} the decode's scores.</p>`);
   if (x.scorers) {
     const p = x.pick;
     const rows = x.scorers.map(s => s.missing ? `<tr><td>${esc(s.name)}</td><td colspan="4" class="muted">Not in the player list, so the decode could not read him</td></tr>`
-      : `<tr><td>${esc(s.name)}${s.goals > 1 ? ` <span class="muted small">${s.goals} goals</span>` : ''}${s.solid ? ' <span class="tag ch">Solid</span>' : ''}</td><td class="n">${s.rank} of ${s.of}</td><td class="n">${s.z.toFixed(2)}</td><td class="n">${s.links}</td><td>${s.best ? `${esc(s.best.e.t)}<div class="ms-why">${esc(mHits(s.best)[0]?.t || '')}</div>` : '<span class="muted">No link</span>'}</td></tr>`).join('');
-    parts.push(`<h3 class="ms-h">Scorers</h3>${p ? `<p class="small">Scorer pick <b>${esc(p.name)}</b> (strength ${p.z.toFixed(2)}, ${p.links} link${p.links === 1 ? '' : 's'})${p.best ? `, carried by ${esc(p.best.e.t)}: ${esc(mHits(p.best)[0]?.t || '')}` : ''}. ${x.scorerMiss ? 'He did not score.' : 'He scored.'}</p>` : ''}
+      : `<tr><td>${esc(s.name)}${s.goals > 1 ? ` <span class="muted small">${s.goals} goals</span>` : ''}${s.solid ? ' <span class="tag ch">Solid</span>' : ''}</td><td class="n">${s.rank} of ${s.of}</td><td class="n">${s.z.toFixed(2)}</td><td class="n">${s.links}</td><td>${s.best ? `${esc(s.best.e.t)}<div class="ms-why">${s.best && mHits(s.best)[0] ? mHitTxt(mHits(s.best)[0]) : ''}</div>` : '<span class="muted">No link</span>'}</td></tr>`).join('');
+    parts.push(`<h3 class="ms-h">Scorers</h3>${p ? `<p class="small">Scorer pick <b>${esc(p.name)}</b> (strength ${p.z.toFixed(2)}, ${p.links} link${p.links === 1 ? '' : 's'})${p.best ? `, carried by ${esc(p.best.e.t)}: ${mHits(p.best)[0] ? mHitTxt(mHits(p.best)[0]) : ''}` : ''}. ${x.scorerMiss ? 'He did not score.' : 'He scored.'}</p>` : ''}
       ${x.sameLink.length ? `<p class="small">The same link also carried ${x.sameLink.map(esc).join(', ')}, who scored.</p>` : ''}
       <div class="scroll"><table class="ms-tab"><thead><tr><th>Scored</th><th class="n">Rank</th><th class="n">Strength</th><th class="n">Links</th><th>Best link</th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="muted">No goals</td></tr>'}</tbody></table></div>
       ${x.own.length ? `<p class="muted small">Own goal${x.own.length > 1 ? 's' : ''} not counted: ${x.own.map(n => esc(n.replace(/\s*\(own goal\)/i, ''))).join(', ')}</p>` : ''}`);
@@ -199,6 +230,9 @@ function missSummary(P, list) {
 }
 function renderMisses() {
   const body = $('missBody'); if (!body) return;
+  // a settings change re-reads every match
+  const sig = JSON.stringify([S.set.hops, S.set.composites, S.set.primeChain, S.set.useEvents, S.set.evGroups, S.set.ciphers, S.set.cats, (S.set.events || []).length, (S.set.library || []).length, S.set.minNum]);
+  if (sig !== MISS.sig && !MISS.busy) { MISS.cache.clear(); MISS.sig = sig; }
   const src = missSources();
   if (!src.length) { body.innerHTML = '<div class="card"><p class="empty">No finished matches yet. Results added to the Track record show up here.</p></div>'; return; }
   const todo = src.filter(s => !MISS.cache.has(s.id));
@@ -222,6 +256,7 @@ function renderMisses() {
   body.innerHTML = `<p class="ms-intro">Every finished match the decode got wrong: which links carried the wrong result and which ones pointed to the real one. This page only reads the decode; it changes no weights or percentages.</p>
     <div class="ms-bar"><div class="pills" role="tablist" aria-label="Which misses">${pill('filter', 'all', 'All misses')}${pill('filter', 'team', 'Result missed')}${pill('filter', 'scorer', 'Scorer missed')}</div>
     ${sports.length > 1 ? `<div class="pills" role="tablist" aria-label="Sport">${pill('sport', 'all', 'All sports')}${sports.map(s => pill('sport', s, esc(SPORTS[s]?.label || s))).join('')}</div>` : ''}</div>
+    ${(() => { const n = missNarrow(); return n.length ? `<div class="card ms-warn"><h2 class="sec-title">Your settings check fewer links than the defaults</h2><ul class="ms-find">${n.map(([, t]) => `<li>${esc(t)}</li>`).join('')}</ul><p class="small">These numbers count as "no link" here and on the Decode page. Each match below also lists what the default settings would link. Change it in <a href="#settings">Settings</a>.</p></div>` : ''; })()}
     ${missSummary(missPatterns(inSport.filter(x => x.any)), inSport.filter(x => x.any))}
     <h2 class="sec-title ms-list-h">${shown.length} match${shown.length === 1 ? '' : 'es'}</h2>
     ${shown.map(missCard).join('') || '<div class="card"><p class="empty">Nothing missed here.</p></div>'}`;
