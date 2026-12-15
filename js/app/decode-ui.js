@@ -10,7 +10,7 @@ const ICON = {
 
 // header: date line, then the two teams side by side, centred
 function dxHeadHTML(R, g) {
-  const meta = [R.dateLabel, g.time, SPORTS[g.sport]?.label].filter(Boolean).map(esc).join(' · ');
+  const meta = [R.dateLabel, g.time, g.custom?.league || SPORTS[g.sport]?.label].filter(Boolean).map(esc).join(' · ');
   const tm = side => `<span class="dx-tm ${side}">${dxLogo(side)}<span class="dx-nm">${esc(nm(side))}</span></span>`;
   return `<header class="dx-head"><div class="h-date dx-meta">${meta}</div>
     <h1 class="dx-teams">${tm('home')}<span class="dx-vs">vs</span>${tm('away')}</h1></header>`;

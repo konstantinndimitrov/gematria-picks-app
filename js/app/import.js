@@ -13,7 +13,7 @@ function cleanGame(raw) {
   const side = v => v === 'away' ? 'away' : 'home';
   return { ...b, sport, date: cleanDate(g.date) || b.date, time: /^\d{1,2}:\d{2}$/.test(g.time || '') ? g.time : b.time, tz: cleanNum(g.tz) === '' ? b.tz : +g.tz,
     moonOverride: GE.SIGNS.includes(g.moonOverride) ? g.moonOverride : '',
-    custom: { draws: !!g.custom?.draws, ptsWin: cleanNum(g.custom?.ptsWin) || 0, ptsDraw: cleanNum(g.custom?.ptsDraw) || 0, stat: cleanStr(g.custom?.stat ?? 'goals', 30) },
+    custom: { draws: !!g.custom?.draws, ptsWin: cleanNum(g.custom?.ptsWin) || 0, ptsDraw: cleanNum(g.custom?.ptsDraw) || 0, stat: cleanStr(g.custom?.stat ?? 'goals', 30), league: cleanStr(g.custom?.league ?? '', 60) },
     home: team(g.home), away: team(g.away),
     phrases: cleanList(g.phrases, 60, p => cleanStr(p)),
     people: cleanList(g.people, 80, p => ({ name: cleanStr(p.name), role: p.role === 'coach' || p.role === 'player' ? p.role : '', aliases: cleanStr(p.aliases), side: side(p.side), jersey: cleanNum(p.jersey), born: cleanDate(p.born), gs: cleanNum(p.gs), ga: cleanNum(p.ga), gsVs: cleanNum(p.gsVs), gaVs: cleanNum(p.gaVs), gsVenue: cleanNum(p.gsVenue), gaVenue: cleanNum(p.gaVenue), gp: cleanNum(p.gp), gpVs: cleanNum(p.gpVs), tallies: cleanStr(p.tallies, 400), lastGoal: cleanDate(p.lastGoal), lastVs: cleanDate(p.lastVs), lastHome: cleanDate(p.lastHome), lastAway: cleanDate(p.lastAway), lastOther: cleanStr(p.lastOther, 400), signed: cleanDate(p.signed), debut: cleanDate(p.debut), firstGoal: cleanDate(p.firstGoal), gpClub: cleanNum(p.gpClub), gsClub: cleanNum(p.gsClub) })),
