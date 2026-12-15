@@ -30,6 +30,23 @@ for pid, r in out['res'].items():
         pick = r['pick'] + (f" ⚠ {r['flag']}" if r['flag'] else '')
         rows.append(f"| {r['title']} | {r['shares']} | {pick} | {r['score']} | {r['scorer']} | {r['solid']} |")
 table = '\n'.join(rows)
+# freeze the official decode of every game that has not started yet (js/data/official.js); a started game keeps its frozen one
+if out['ok']:
+    import datetime as dt
+    op = os.path.join(ROOT, 'js', 'data', 'official.js')
+    s = open(op, encoding='utf8').read() if os.path.exists(op) else ''
+    off = json.loads(s[s.index('{'):s.rindex('}') + 1]) if '{' in s else {}
+    now = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S')
+    frozen = []
+    for pid, r in out['res'].items():
+        if isinstance(r, dict) and r.get('off') and r['kick'][:19] > now:
+            off[pid] = {**r['off'], 'at': now + 'Z', 'kick': r['kick']}; frozen.append(pid)
+    if frozen:
+        with open(op, 'w', encoding='utf8', newline='\n') as f:
+            f.write('/* The official decode of each prepared match: default settings, frozen before kickoff by tools/check.py.\n'
+                    '   The Track record and the Misses page use these, so every browser shows the same picks. */\n'
+                    'const OFFICIAL = ' + json.dumps(dict(sorted(off.items())), ensure_ascii=False, indent=1) + ';\n')
+        print('froze the official decode of', ', '.join(frozen))
 print(table)
 if os.environ.get('GITHUB_STEP_SUMMARY'):
     with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf8') as f:
