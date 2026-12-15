@@ -11,7 +11,7 @@
 .dx-ic svg,.dx-save svg{width:20px;height:20px}
 .dx-save{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 var(--s4) 0 var(--s3);white-space:nowrap}
 
-.dx-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);gap:var(--s5);align-items:start}
+.dx-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr);gap:var(--s5) var(--s6);align-items:center}
 .dx-left{display:grid;gap:var(--s3);min-width:0}
 .dx-verdict{display:grid;gap:var(--s4)}
 .dx-pick{display:grid;gap:4px;padding:0}
@@ -91,3 +91,6 @@
 /* descriptions: small and quiet everywhere */
 .sub,.lnote,.ms-intro,.lab-intro,.pl-s,.honest,.hd .sub,p.small.muted{font-size:var(--t-12)!important;line-height:1.45;color:var(--ink-3)}
 .hero2.dx .dx-acts .dx-ic{flex:0 0 44px!important;width:44px!important}
+.dx-bar{height:72px}
+.dx-seg b{font-size:var(--t-24)}
+@media (max-width:700px){.dx-bar{height:56px}.dx-seg b{font-size:var(--t-20)}}
