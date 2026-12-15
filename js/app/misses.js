@@ -254,7 +254,7 @@ function renderMisses() {
   const inSport = all.filter(x => MISS.sport === 'all' || x.g.sport === MISS.sport);
   const shown = inSport.filter(x => MISS.filter === 'team' ? x.teamMiss : MISS.filter === 'scorer' ? x.scorerMiss : x.any);
   const pill = (grp, k, l) => `<button role="tab" data-ms="${grp}" data-k="${k}" aria-selected="${MISS[grp] === k}">${l}</button>`;
-  body.innerHTML = `<p class="ms-intro">Every finished match the decode got wrong: which links carried the wrong result and which ones pointed to the real one. This page only reads the decode; it changes no weights or percentages.</p>
+  body.innerHTML = `<p class="ms-intro">Finished matches the decode got wrong, and the links behind each miss</p>
     <div class="ms-bar"><div class="pills" role="tablist" aria-label="Which misses">${pill('filter', 'all', 'All misses')}${pill('filter', 'team', 'Result missed')}${pill('filter', 'scorer', 'Scorer missed')}</div>
     ${sports.length > 1 ? `<div class="pills" role="tablist" aria-label="Sport">${pill('sport', 'all', 'All sports')}${sports.map(s => pill('sport', s, esc(SPORTS[s]?.label || s))).join('')}</div>` : ''}</div>
     ${(() => { const n = missNarrow(); return n.length ? `<div class="card ms-warn"><h2 class="sec-title">Your Decode page checks fewer links than this page</h2><ul class="ms-find">${n.map(([, t]) => `<li>${esc(t)}</li>`).join('')}</ul><p class="small">This page always reads the official decode (the site's default settings), the same for everyone. Your own settings are narrower, so your Decode page can show other shares. Change it in <a href="#settings">Settings</a>.</p></div>` : ''; })()}

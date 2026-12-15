@@ -5,7 +5,7 @@ function renderResearch() {
   const el = $('resBody'); if (!el) return;
   const tabs = [['seasons', 'Seasons'], ['search', 'Search'], ['rules', 'Test an idea']];
   const ran = SEAS.filter(s => s.idx).length;
-  el.innerHTML = `<div class="card"><div class="hd"><div><h2>Research</h2><div class="sub">Decode whole seasons of finished matches, search them, and test your own ideas against what really happened.</div></div></div>
+  el.innerHTML = `<div class="card"><div class="hd"><div><h2>Research</h2><div class="sub">Decode past seasons and test ideas on them.</div></div></div>
     <div class="pills" role="tablist" aria-label="Research sections" style="margin-bottom:0">${tabs.map(([k, l]) => `<button role="tab" data-rtab="${k}" aria-selected="${RS.tab === k}">${l}</button>`).join('')}</div></div>
     <div id="rsPane">${RS.tab === 'seasons' ? seasonsHTML() : !ran ? `<div class="card"><p class="empty">Add a season and press Run first. Search and idea tests work on decoded seasons.</p><button data-ract="tab-seasons">Go to Seasons</button></div>` : RS.tab === 'search' ? searchHTML() : rulesHTML()}</div>`;
   if (RUN) runProgress();

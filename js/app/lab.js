@@ -104,7 +104,7 @@ function labCardHTML() {
   const head = '<thead><tr><th>Rule</th><th class="n">Games it picks</th><th class="n">Right</th><th class="n">Guessing</th><th class="n">Decode top, same games</th><th></th></tr></thead>';
   const sc = A.sc;
   return `<div class="card lab"><h2 class="sec-title">Rule Lab: the patterns, tested across whole seasons</h2>
-    <p class="small muted lab-intro">Every match of each season was decoded with the site's default settings, using only what was known before it. A rule picks one result per match (or skips it on a tie); "Right" is how often that result happened. "Decode top, same games" is the decode's own top result on exactly those games, and the coloured number is the gap in points. Marking a rule adds a line to the Decode page; it never changes the shares.</p>
+    <p class="small muted lab-intro">Each rule picks one result per past match. Right = how often it happened. Coloured = gap to the decode top.</p>
     <div class="pills" role="tablist" aria-label="Season">${pill('all', 'All seasons')}${LAB.idx.map(x => pill(x.lab, `${esc(x.name)} <span class="muted">${x.games}</span>`)).join('')}</div>
     <div class="scroll"><table class="ms-tab lab-t">${head}<tbody>${A.main.filter(x => x.n).map(x => labRow(x, marks)).join('')}</tbody></table></div>
     <details class="more"><summary>By link group <span class="num muted">${A.cat.length}</span></summary><div class="more-in"><p class="small muted">The result with more points from one group of links. Groups that pick in fewer than 30 games are left out.</p>
