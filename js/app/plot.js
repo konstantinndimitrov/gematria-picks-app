@@ -42,7 +42,7 @@ function plotHTML() {
   const counts = Object.keys(K).map(k => [k, L.filter(x => x.kind === k).length]).filter(([, n]) => n), pk = (() => { try { return peakLinks().length; } catch (e) { return 0; } })(); const ot = (() => { try { return otPoints().length; } catch (e) { return 0; } })();
   return `<details class="plot" id="plotBox"${plotOpen ? ' open' : ''}>
     <summary><span class="pl-t">Plot</span><span class="pl-s">Player milestones and team links</span>
-      <span class="pl-c">${pk ? `<i class="pk-peak">${pk} peak</i>` : ''}${ot ? `<i class="pk-ot">${ot} OT/SO</i>` : ''}${counts.map(([k, n]) => `<i class="pk-${k}">${n} ${K[k].toLowerCase()}${n > 1 ? 's' : ''}</i>`).join('') || (pk || ot ? '' : '<i>none found</i>')}</span></summary>
+      <span class="pl-c">${pk ? `<i class="pk-peak">${pk} peak</i>` : ''}${ot ? `<i class="pk-ot">${ot} OT/SO</i>` : ''}${counts.map(([k, n]) => `<i class="pk-${k}">${n} ${K[k].toLowerCase()}${n > 1 ? (/(ch|sh|s|x)$/.test(K[k]) ? 'es' : 's') : ''}</i>`).join('') || (pk || ot ? '' : '<i>none found</i>')}</span></summary>
     <div class="pl-body">${peakHTML()}${otHTML()}${storiesHTML()}${firstHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
     ${by.map(({ o, rows }) => `<h3 style="--c:${OC[o]}">If ${esc(R.outcomes[o].label)}</h3><ul class="pl-list">${rows.map(x => `<li class="pk-${x.kind}">
       <span class="pl-k">${K[x.kind]}</span><div><b>${esc(x.rec)}</b><span class="pl-l">${esc(x.link)}</span><small>${esc(x.why)}</small></div></li>`).join('')}</ul>`).join('') || '<p class="muted">No story links for this match yet.</p>'}</div></details>`;
@@ -171,47 +171,8 @@ function firstHTML() {
     <b>${esc(s.p.name)} to score first</b><small>${esc(nm(s.p.side))} · ${s.links.length} links</small><ul class="pl-sub">${s.links.slice(0, 10).map(l => `<li>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
 }
 
-/* ---------- Peak links (rule from the 11 Dec results; marked only, never weighted) ----------
-   A team's SEASON record lands on the time since a past meeting of the two teams,
-   and the result points the same way as that meeting (its winner wins again). */
-const H2H_RE = /since (.+?)'s last (win|loss|draw) vs (.+?)(?: at home| on the road)? \(/;
-function peakLinks(RR = R) {
-  if (!RR || !RR.outcomes) return [];
-  const g = S.game, all = [];
-  for (const k of RR.outs) for (const m of RR.outcomes[k].matches || []) for (const h of m.sc.hits || []) {
-    if (h.hop || h.cat !== 'teamdate' || !h.span) continue;
-    const x = h.t.match(H2H_RE); if (x) all.push({ k, m, h, x });
-  }
-  const out = [], seen = new Set(), keys = [];
-  for (const a of all) {
-    if (!/\(season\)/.test(a.m.e.t)) continue;
-    const [, X, res, Y] = a.x, lastWinner = res === 'draw' ? 'draw' : res === 'win' ? X : Y;
-    const winner = a.k === 'draw' ? 'draw' : g[a.k]?.name;
-    if (winner !== lastWinner) continue;
-    keys.push(a.k + '|' + a.h.key);
-    const key = a.k + '|' + a.m.e.key; if (seen.has(key)) continue; seen.add(key);
-    out.push({ o: a.k, m: a.m, h: a.h, why: lastWinner === 'draw' ? 'That meeting was a draw, and this points to another draw' : `${lastWinner} won that meeting and win again here` });
-  }
-  // meeting-date form (rule from the 12 Dec results): the date of a past meeting, read as a number,
-  // lands on the records of one result only. That result is the Peak, whoever won the meeting.
-  const DATE_RE = /^(.+?)'s last (win|loss|draw) vs (.+?)(?: at home| on the road)? \d+\/\d+ → \d+$/, byT = new Map();
-  for (const k of RR.outs) for (const m of RR.outcomes[k].matches || []) for (const h of m.sc.hits || []) {
-    if (h.hop || h.cat !== 'teamdate' || h.span || !DATE_RE.test(h.t)) continue;
-    if (!byT.has(h.t)) byT.set(h.t, []); byT.get(h.t).push({ k, m, h });
-  }
-  const one = [...byT.values()].filter(L => new Set(L.map(a => a.k)).size === 1);
-  // if one-sided meeting dates point to different results, they cancel out and none is marked
-  const dOuts = new Set(one.map(L => L[0].k));
-  for (const L of dOuts.size === 1 ? one : []) {
-    for (const a of L) {
-      keys.push(a.k + '|' + a.h.key);
-      const key = a.k + '|' + a.m.e.key; if (seen.has(key)) continue; seen.add(key);
-      out.push({ o: a.k, m: a.m, h: a.h, date: true, why: 'The date of that meeting lands only on this result' });
-    }
-  }
-  out.pkKeys = new Set(keys);
-  return out;
-}
+/* ---------- Peak links: the rule lives in the engine (js/engine/analyze.js) and counts in the decode ---------- */
+function peakLinks(RR = R) { if (!RR || !RR.outcomes) return []; return RR.peaks || GE.peakLinks(RR, S.game); }
 
 /* ---------- overtime / shootout (rule from the 12 Dec results; marked only, never weighted) ----------
    In hockey a team's losses count regulation only, so "stay on N losses" also comes true when it loses
@@ -236,6 +197,6 @@ const isPeak = (o, h) => { if (pkCache.R !== R) pkCache = { R, v: peakLinks() };
 function peakHTML() {
   let L = []; try { L = peakLinks(); } catch (e) {}
   if (!L.length) return '';
-  return `<h3 class="pl-h">Peak links</h3><p class="muted small">Two forms. A team's season record equals the time since a past meeting of the two teams, pointing to the same winner as that meeting (11 Dec: 3 of 4 games, right each time). Or the date of a past meeting, read as a number, lands on the records of one result only (12 Dec). If meeting dates point to different results, none is marked. Marked only: it doesn't change the pick or the shares.</p>
+  return `<h3 class="pl-h">Peak links</h3><p class="muted small">Two forms. A team's season record equals the time since a past meeting of the two teams, pointing to the same winner as that meeting (11 Dec: 3 of 4 games, right each time). Or the date of a past meeting, read as a number, lands on the records of one result only (12 Dec). If meeting dates point to different results, none counts. The record a Peak link lands on counts again in the decode (Settings → Picks).</p>
   <ul class="pl-list">${L.map(p => `<li class="pk-peak"><span class="pl-k">Peak</span><div><b>${esc(p.m.e.t)}</b><span class="pl-l">${esc(p.h.t)}</span><small>Points to: ${esc(R.outcomes[p.o].label)} · ${esc(p.why)}</small></div></li>`).join('')}</ul>`;
 }

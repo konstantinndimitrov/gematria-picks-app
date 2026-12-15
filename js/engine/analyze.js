@@ -328,7 +328,7 @@ function analyze(g, s) {
   }
   let seed = 0; for (const ch of `${g.date}|${nameOf('home')}|${nameOf('away')}`) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
   const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  function baseline(list, win, C, trials = s.trials || 300, sfn = scoreNum) {
+  function baseline(list, win, C, trials = s.trials || 300, sfn = scoreNum, keep = false) {
     if (!list.length) return { mu: 0, sd: 0, z: 0, pct: 0.5 };
     const vals = [];
     for (let t = 0; t < trials; t++) {
@@ -337,10 +337,10 @@ function analyze(g, s) {
     }
     const mu = vals.reduce((a, b) => a + b, 0) / vals.length, sd = Math.sqrt(vals.reduce((a, b) => a + (b - mu) ** 2, 0) / vals.length);
     const below = vals.filter(v => v < C).length, ties = vals.filter(v => v === C).length;
-    return { mu, sd, z: sd > 0 ? (C - mu) / sd : 0, pct: (below + ties / 2) / vals.length };
+    return { mu, sd, z: sd > 0 ? (C - mu) / sd : 0, pct: (below + ties / 2) / vals.length, ...(keep ? { vals } : {}) };
   }
 
-  const outcomes = {};
+  const outcomes = {}, bvals = {};
   for (const o of outs) {
     const list = ents[o]; let score = 0, exp = 0; const raw = {}, matches = [];
     for (const e of list) {
@@ -348,7 +348,7 @@ function analyze(g, s) {
       const sc = scoreNum(e.n); exp += chance(e.n) * e.share;
       if (sc.pts) { score += sc.pts * e.share; for (const c in sc.raw) raw[c] = (raw[c] || 0) + sc.raw[c] * e.share; }
     }
-    const st = strength(list, o), bl = baseline(list, o, st.C);
+    const st = strength(list, o), { vals: bv, ...bl } = baseline(list, o, st.C, undefined, undefined, true); bvals[o] = bv;
     list.forEach((e, i) => { const sc = scoreNum(e.n); if (sc.pts) matches.push({ e, sc, str: st.per[i] }); });
     const byN = new Map(); for (const e of list) { if (!byN.has(e.n)) byN.set(e.n, []); byN.get(e.n).push(e); }
     const echoes = [];
@@ -356,6 +356,20 @@ function analyze(g, s) {
     matches.sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0));
     outcomes[o] = { label: label(o), entries: list, matches, echoes, score, expected: exp, edge: score - exp, raw, C: st.C, web: st.web, webSrc: st.webSrc, links: st.links, ...bl,
       matched: new Set(matches.map(m => m.e.n)).size, total: new Set(list.map(e => e.n)).size };
+  }
+  // Peak links count in the decode (user's choice, 15 Dec 2026): the record a Peak link lands on counts again, times s.peakW
+  const peaks = peakLinks({ outs, outcomes }, g), pW = s.peakW ?? 1;
+  if (pW > 0) {
+    const done = new Set();
+    for (const p of peaks) {
+      const k = p.o + '|' + p.m.e.key; if (done.has(k)) continue; done.add(k);
+      const O = outcomes[p.o], add = pW * (p.m.str?.v || 0); O.C += add; O.peak = (O.peak || 0) + add;
+    }
+    for (const o of outs) {
+      const O = outcomes[o], v = bvals[o]; if (!O.peak) continue;
+      O.z = O.sd > 0 ? (O.C - O.mu) / O.sd : 0;
+      if (v && v.length) O.pct = (v.filter(x => x < O.C).length + v.filter(x => x === O.C).length / 2) / v.length;
+    }
   }
   const T = s.temp || 2.5;
   const ex = outs.map(o => Math.exp((outcomes[o].entries.length ? outcomes[o].z : 0) / T)), tot = ex.reduce((a, b) => a + b, 0);
@@ -449,6 +463,45 @@ function analyze(g, s) {
     if (hits) primeChains.push({ src: c.src, steps, hits, fed });
   }
   primeChains.sort((a, b) => (b.fed > 0) - (a.fed > 0) || b.hits - a.hits || b.steps.length - a.steps.length);
-  return { base, outs, outcomes, ranked, lean, gap, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
+  return { base, outs, outcomes, ranked, lean, gap, peaks, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
     sky: sk, moonSign, ruler, weekday: wd, dateLabel: fmt(gt), doy: dy, left, bln: bln(ms) };
+}
+
+/* ---------- Peak links (rules from the 11 and 12 Dec results) ----------
+   1. A team's SEASON record lands on the time since a past meeting of the two teams,
+      and the result points the same way as that meeting (its winner wins again).
+   2. The date of a past meeting, read as a number, lands on the records of one result only.
+      If meeting dates point to different results, they cancel out and none is marked. */
+function peakLinks(RR, g) {
+  if (!RR || !RR.outcomes) return [];
+  const H2H_RE = /since (.+?)'s last (win|loss|draw) vs (.+?)(?: at home| on the road)? \(/;
+  const all = [];
+  for (const k of RR.outs) for (const m of RR.outcomes[k].matches || []) for (const h of m.sc.hits || []) {
+    if (h.hop || h.cat !== 'teamdate' || !h.span) continue;
+    const x = h.t.match(H2H_RE); if (x) all.push({ k, m, h, x });
+  }
+  const out = [], seen = new Set(), keys = [];
+  for (const a of all) {
+    if (!/\(season\)/.test(a.m.e.t)) continue;
+    const [, X, res, Y] = a.x, lastWinner = res === 'draw' ? 'draw' : res === 'win' ? X : Y;
+    const winner = a.k === 'draw' ? 'draw' : g[a.k]?.name;
+    if (winner !== lastWinner) continue;
+    keys.push(a.k + '|' + a.h.key);
+    const key = a.k + '|' + a.m.e.key; if (seen.has(key)) continue; seen.add(key);
+    out.push({ o: a.k, m: a.m, h: a.h, why: lastWinner === 'draw' ? 'That meeting was a draw, and this points to another draw' : `${lastWinner} won that meeting and win again here` });
+  }
+  const DATE_RE = /^(.+?)'s last (win|loss|draw) vs (.+?)(?: at home| on the road)? \d+\/\d+ → \d+$/, byT = new Map();
+  for (const k of RR.outs) for (const m of RR.outcomes[k].matches || []) for (const h of m.sc.hits || []) {
+    if (h.hop || h.cat !== 'teamdate' || h.span || !DATE_RE.test(h.t)) continue;
+    if (!byT.has(h.t)) byT.set(h.t, []); byT.get(h.t).push({ k, m, h });
+  }
+  const one = [...byT.values()].filter(L => new Set(L.map(a => a.k)).size === 1);
+  const dOuts = new Set(one.map(L => L[0].k));
+  for (const L of dOuts.size === 1 ? one : []) for (const a of L) {
+    keys.push(a.k + '|' + a.h.key);
+    const key = a.k + '|' + a.m.e.key; if (seen.has(key)) continue; seen.add(key);
+    out.push({ o: a.k, m: a.m, h: a.h, date: true, why: 'The date of that meeting lands only on this result' });
+  }
+  out.pkKeys = new Set(keys);
+  return out;
 }
