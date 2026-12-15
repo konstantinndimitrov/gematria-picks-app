@@ -1,0 +1,40 @@
+/* ===== Misses page (js/app/misses.js) ===== */
+.ms-intro{color:var(--ink-2);max-width:68ch;line-height:1.55;margin:0 0 var(--s4)}
+.ms-bar{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.ms-list-h{margin-top:var(--s5)}
+.ms-card{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r3);margin-bottom:var(--s3)}
+.ms-card>summary{display:flex;align-items:flex-start;gap:var(--s3);padding:var(--s4) var(--s5);border-radius:var(--r3);font-weight:400}
+.ms-card>summary::before{margin-top:.55em}
+.ms-main{flex:1;min-width:0;display:grid;gap:2px}
+.ms-card>summary::-webkit-details-marker{display:none}
+.ms-card>summary:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.ms-date{color:var(--ink-3);font-size:var(--t-13);font-variant-numeric:tabular-nums}
+.ms-title{font-weight:600}
+.ms-tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}.ms-tags .tag{margin:0}
+.ms-line{color:var(--ink-2);font-size:var(--t-14)}
+.ms-title{font-size:var(--t-16)}
+.ms-card[open]>summary{border-bottom:1px solid var(--line);border-radius:var(--r3) var(--r3) 0 0}
+@media (hover:hover) and (pointer:fine){.ms-card>summary:hover{background:var(--bg-2)}}
+.ms-body{padding:var(--s4) var(--s5) var(--s5);display:grid;gap:var(--s4)}
+.ms-body h3,.ms-h{font-size:var(--t-14);font-weight:600;margin:0 0 var(--s2)}
+.tag.ms-bad{border-color:var(--accent-line);color:var(--accent)}
+.tag.ms-ok{color:var(--ink)}
+.ms-tab td,.ms-tab th{padding:8px var(--s3)}
+.ms-find{margin:0;padding-left:1.1em;display:grid;gap:6px;line-height:1.55;max-width:75ch}
+.ms-plain{margin:0 0 var(--s3);padding-left:1.1em;display:grid;gap:4px}
+.ms-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}
+@media (max-width:720px){.ms-two{grid-template-columns:minmax(0,1fr)}.ms-card>summary{flex-wrap:wrap}.ms-tags{width:100%;justify-content:flex-start;padding-left:calc(6px + var(--s3))}.ms-body,.ms-card>summary{padding-left:var(--s4);padding-right:var(--s4)}}
+.ms-cb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:var(--s3);align-items:center;font-size:var(--t-13);margin-bottom:6px}
+.ms-tr{height:6px;background:var(--bg-3);border-radius:3px;position:relative;overflow:hidden}
+.ms-fl{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--ink-3)}
+.ms-fl.r{background:var(--accent)}
+.ms-v{font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
+.ms-links{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.ms-lk{display:flex;gap:var(--s2);align-items:baseline;font-size:var(--t-14)}
+.ms-lk b{font-weight:500;flex:1;min-width:0}
+.ms-pts{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:var(--t-13)}
+.ms-why{color:var(--ink-3);font-size:var(--t-13);line-height:1.5;margin-top:2px}
+.ms-score{margin:0;color:var(--ink-2)}
+/* nav: 7 sections; on the phone tab bar "Track record" is shortened to "Record" so labels don't collide */
+.nav a .nav-s{display:none}
+@media (max-width:700px){.nav a .nav-l{display:none}.nav a .nav-s{display:block}.nav a{font-size:10.5px}}
