@@ -129,6 +129,22 @@ function drawMind() {
   const box = $('mindBox'); if (!box || !R) return;
   box.innerHTML = `<div class="mm-bar"><span class="muted small">The whole decode on one page: each result, its strongest record numbers, and what lands on them. Hover a node for the full text, or open Full screen to move, zoom and explore.</span>
     <span class="mm-acts"><button type="button" data-mm="full">Full screen</button><button type="button" data-mm="png">Save image</button></span></div><div class="mm-fig">${mindSVG()}</div>`;
+  const svg = box.querySelector('.mm-fig svg'); if (svg && animOnce(svg, 'mm')) mmGrow(svg);
+}
+// the branches grow out from the match: trunks, then record numbers, then what lands on them
+function mmGrow(svg) {
+  const lay = k => (k.match(/\./g) || []).length, seen = [0, 0, 0], T0 = [100, 360, 660], GAP = [70, 24, 8], DUR = [300, 280, 260];
+  const at = {};
+  svg.querySelectorAll('.mm-links path[data-k]').forEach(p => {
+    const k = p.dataset.k, l = Math.min(2, lay(k)), d = Math.min(T0[l] + seen[l]++ * GAP[l], T0[l] + 440);
+    at[k] = d + DUR[l];
+    if (!p.getAttribute('stroke-dasharray')) { p.setAttribute('pathLength', '1'); p.style.strokeDasharray = '1'; }
+    p.classList.add(p.getAttribute('stroke-dasharray') ? 'mmg-f' : 'mmg-d'); p.style.setProperty('--d', d + 'ms'); p.style.setProperty('--t', DUR[l] + 'ms');
+  });
+  svg.querySelector('.mm-centre')?.classList.add('mmg-n');
+  svg.querySelectorAll('.mm-nodes [data-k]').forEach(n => { n.classList.add('mmg-n'); n.style.setProperty('--d', ((at[n.dataset.k] ?? 600) - 120) + 'ms'); });
+  svg.classList.add('mmg');
+  setTimeout(() => { svg.classList.remove('mmg'); svg.querySelectorAll('.mmg-d').forEach(p => { p.removeAttribute('pathLength'); p.style.strokeDasharray = ''; }); }, 2000);
 }
 
 function saveMind(opt) {
