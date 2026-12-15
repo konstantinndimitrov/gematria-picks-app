@@ -102,10 +102,10 @@ function renderPrediction() {
   const pane = (k, inner) => `<div class="pane" data-pane="${k}" role="tabpanel"${dTab === k ? '' : ' hidden'}>${inner}</div>`;
   const narrowNote = typeof missNarrow === 'function' && missNarrow().length ? `<p class="dx-note">Your settings are narrower than the official decode · <a href="#settings">Settings</a></p>` : '';
   body.innerHTML = `<section class="hero2 dx">
-    ${dxHeadHTML(R, g, hasRec)}
+    ${dxHeadHTML(R, g)}
     ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}
       ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}
-      <p class="dx-note">Share of the decode, not win odds</p>${narrowNote}</div>
+      ${narrowNote}</div>
       ${dxPastHTML(R)}</div>` : `<div class="dx-left">${readout}</div>`}
   </section>
     ${hasRec ? plotHTML() : ''}
