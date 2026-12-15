@@ -76,7 +76,7 @@ function playAnalyzing() {
   const cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), steps = [...el.querySelectorAll('.fx-steps span')];
   let C = fxColors(), size = 0, dpr = 1, raf = 0, t0 = 0, done = false;
   const fit = () => { size = Math.max(260, Math.min(innerWidth - 24, innerHeight - 150, 760)); dpr = Math.min(2, devicePixelRatio || 1); cv.width = cv.height = Math.round(size * dpr); cv.style.width = cv.style.height = size + 'px'; };
-  const close = () => { if (done) return; done = true; el.classList.add('out'); removeEventListener('resize', fit); removeEventListener('keydown', onKey, true); setTimeout(() => { cancelAnimationFrame(raf); el.remove(); FX = null; document.querySelector('#saveBtn, main')?.focus?.({ preventScroll: true }); }, 380); };
+  const close = () => { if (done) return; done = true; el.classList.add('out'); try { if (view !== 'prediction') { location.hash = '#prediction'; scrollTo(0, 0); } } catch (e) {} removeEventListener('resize', fit); removeEventListener('keydown', onKey, true); setTimeout(() => { cancelAnimationFrame(raf); el.remove(); FX = null; document.querySelector('#saveBtn, main')?.focus?.({ preventScroll: true }); }, 380); };
   const onKey = e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); close(); } };
   el.addEventListener('click', close); addEventListener('resize', fit); addEventListener('keydown', onKey, true);
   fit(); FX = { close };
