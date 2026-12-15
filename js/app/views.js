@@ -1,7 +1,7 @@
-/* ---------- views: five sections, Match has three sub-pages ---------- */
-const VIEWS = ['setup', 'prediction', 'players', 'league', 'tracker', 'research', 'tools', 'settings'];
+/* ---------- views: the top sections, Match has three sub-pages ---------- */
+const VIEWS = ['setup', 'prediction', 'players', 'league', 'tracker', 'misses', 'research', 'tools', 'settings'];
 const ALIAS = { teams: 'league', decode: 'prediction', record: 'tracker', library: 'tools' };
-const GROUP = { setup: 'match', prediction: 'match', players: 'match', league: 'league', research: 'research', tracker: 'record', tools: 'library', settings: 'settings' };
+const GROUP = { setup: 'match', prediction: 'match', players: 'match', league: 'league', research: 'research', tracker: 'record', misses: 'misses', tools: 'library', settings: 'settings' };
 let view = 'setup', lastSub = null;
 try { lastSub = localStorage.getItem(LS + '-sub'); } catch (e) {}
 function renderCtx() {
@@ -21,7 +21,7 @@ function showView() {
   $('subbar').hidden = GROUP[view] !== 'match';
   $('strip').hidden = view !== 'setup';
   renderCtx();
-  if (view === 'setup') renderSetup(); if (view === 'prediction') renderPrediction(); if (view === 'players') renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'settings') renderSettings();
+  if (view === 'setup') renderSetup(); if (view === 'prediction') renderPrediction(); if (view === 'players') renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'misses') renderMisses(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'settings') renderSettings();
   renderStrip(); updateSteps(); renderSportSw();
   if (prev !== view) window.scrollTo(0, 0);
   const vEl = $('v-' + view); if (!motionOff() && prev !== view) { vEl.classList.remove('enter'); void vEl.offsetWidth; vEl.classList.add('enter'); }
