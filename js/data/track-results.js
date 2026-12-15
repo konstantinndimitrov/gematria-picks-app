@@ -1,4 +1,4 @@
-/* Finished prepared matches: final score and every scorer (ESPN). Added to each browser's Track record once */
+/* Finished prepared matches: final score and every scorer (ESPN; NHL from the NHL score feed, shootout goals not counted). Added to each browser's Track record once */
 const TRACK_RESULTS = [
   {"id": "forest-chelsea-2026-11-27", "h": 3, "a": 2, "scorers": ["Igor Jesus", "Morgan Gibbs-White", "Emmanuel Emegha"]},
   {"id": "ipswich-aston-villa-2026-11-28", "h": 2, "a": 2, "scorers": ["Alysson", "Emersonn", "Joao Gomes", "Leif Davis"]},
@@ -16,5 +16,11 @@ const TRACK_RESULTS = [
   {"id": "newcastle-man-utd-2026-12-02", "h": 2, "a": 1, "scorers": ["Harvey Barnes", "Luke Shaw"]},
   {"id": "bournemouth-hull-2026-12-05", "h": 0, "a": 2, "scorers": ["Lucas Gourna-Douath", "Mohamed Belloumi"]},
   {"id": "leeds-ipswich-2026-12-05", "h": 2, "a": 1, "scorers": ["Dominic Calvert-Lewin", "Florentino"]},
-  {"id": "aston-villa-crystal-palace-2026-12-05", "h": 3, "a": 3, "scorers": ["Jean-Philippe Mateta", "Yeremy Pino", "Alysson", "Brian Madjo", "Ibrahim Mbaye"]}
+  {"id": "aston-villa-crystal-palace-2026-12-05", "h": 3, "a": 3, "scorers": ["Jean-Philippe Mateta", "Yeremy Pino", "Alysson", "Brian Madjo", "Ibrahim Mbaye"]},
+  {"id": "hull-tottenham-2026-12-14", "h": 2, "a": 0, "scorers": ["Oliver McBurnie", "Antonin Kinsky (own goal)"]},
+  {"id": "philadelphia-flyers-florida-panthers-2026-12-14", "h": 4, "a": 3, "scorers": ["Matvei Michkov", "Trevor Zegras", "Owen Tippett", "Lars Eller", "Sam Bennett", "Seth Jones"]},
+  {"id": "montreal-canadiens-edmonton-oilers-2026-12-14", "h": 4, "a": 1, "scorers": ["Noah Dobson", "Connor McDavid", "Dylan Larkin", "Juraj Slafkovsky", "Oliver Kapanen"]},
+  {"id": "colorado-avalanche-utah-mammoth-2026-12-14", "h": 2, "a": 3, "scorers": ["Dmitri Simashev", "Devon Toews", "Brock Nelson", "Dylan Guenther"]},
+  {"id": "san-jose-sharks-vancouver-canucks-2026-12-14", "h": 5, "a": 2, "scorers": ["Luca Cagnoni", "Luke Schenn", "Will Smith", "Ivar Stenberg", "Elias Pettersson", "Kiefer Sherwood"]},
+  {"id": "ottawa-senators-buffalo-sabres-2026-12-14", "h": 3, "a": 4, "scorers": ["Claude Giroux", "Tim Stutzle", "Rasmus Dahlin", "Zach Benson", "Jack Quinn", "Konsta Helenius"]}
 ];
