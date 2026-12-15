@@ -81,12 +81,35 @@ function dxPastHTML(R) {
 
 /* ---------- links: each result's numbers, strongest first ---------- */
 const dxHit = h => esc(cap(h.t)) + (h.chainWith ? `, same span gives ${esc(String(h.chainWith.x.n))}` : '') + (h.chain?.length ? ` <span class="ms-step">${h.chain.map(esc).join(', ')}</span>` : '');
+let DX_LK = {};
 function dxLinksHTML(R) {
+  DX_LK = {};
   const cols = R.ranked.map(o => {
-    const x = R.outcomes[o], ms = mByPts(x.matches).filter(m => mPts(m) > 0);
-    const li = m => `<li class="lk"><span class="lk-n num">${nb(m.e.n)}</span><div class="lk-b"><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 2).map(dxHit).join('<br>')}</small></div><span class="lk-p num" title="points">${mN(mPts(m))}</span></li>`;
+    const x = R.outcomes[o], ms = mByPts(x.matches).filter(m => mPts(m) > 0); DX_LK[o] = ms;
+    const li = (m, i) => `<li class="lk" data-o="${o}" data-mi="${i}" tabindex="0" role="button" aria-expanded="false" aria-label="Trace ${esc(m.e.t)}"><span class="lk-n num">${nb(m.e.n)}</span><div class="lk-b"><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 2).map(dxHit).join('<br>')}</small></div><span class="lk-p num" title="points">${mN(mPts(m))}</span></li>`;
     return `<section class="lk-col" style="--c:${OC[o]}"><header><i></i><b>${esc(x.label)}</b><span class="num">${pc(x.proj)} · ${x.matched} of ${x.total} linked</span></header>
-      ${ms.length ? `<ol class="lk-list">${ms.slice(0, 6).map(li).join('')}</ol>${ms.length > 6 ? `<details class="lk-more"><summary>${ms.length - 6} more</summary><ol class="lk-list">${ms.slice(6).map(li).join('')}</ol></details>` : ''}` : '<p class="muted small">No links.</p>'}</section>`;
+      ${ms.length ? `<ol class="lk-list">${ms.slice(0, 6).map((m, i) => li(m, i)).join('')}</ol>${ms.length > 6 ? `<details class="lk-more"><summary>${ms.length - 6} more</summary><ol class="lk-list">${ms.slice(6).map((m, i) => li(m, i + 6)).join('')}</ol></details>` : ''}` : '<p class="muted small">No links.</p>'}</section>`;
   }).join('');
   return `<div class="lk-cols">${cols}</div>`;
 }
+
+/* ---------- link trace: click a link to replay how it reaches the number ---------- */
+function dxTraceHTML(m) {
+  const h = mHits(m)[0]; if (!h) return '';
+  const st = [], gm = /^"(.+)" = (\d+) \((.+)\)$/.exec(h.t), chain = h.chain || [];
+  const chip = (cls, main, sub) => st.push(`<span class="tr-s ${cls}"><b>${main}</b>${sub ? `<small>${sub}</small>` : ''}</span>`);
+  if (gm) { chip('w', esc(gm[1]), 'word'); if (chain.length || +gm[2] !== +m.e.n) chip('v num', esc(gm[2]), esc(gm[3])); }
+  else chip('t', esc(cap(h.t)), '');
+  for (const c of chain) chip('c', esc(c), '');
+  chip('n num', esc(String(m.e.n)), gm && !chain.length && +gm[2] === +m.e.n ? esc(gm[3]) : '');
+  return `<div class="lk-tr" aria-live="polite">${st.map((x, i) => (i ? `<i class="tr-a" style="--i:${i}" aria-hidden="true"></i>` : '') + x.replace('class="tr-s', `style="--i:${i}" class="tr-s`)).join('')}</div>`;
+}
+function dxTraceToggle(li) {
+  const open = li.getAttribute('aria-expanded') === 'true';
+  li.closest('.lk-cols')?.querySelectorAll('.lk[aria-expanded="true"]').forEach(x => { x.setAttribute('aria-expanded', 'false'); x.querySelector('.lk-tr')?.remove(); });
+  if (open) return;
+  const m = DX_LK[li.dataset.o]?.[+li.dataset.mi]; if (!m) return;
+  li.setAttribute('aria-expanded', 'true'); li.insertAdjacentHTML('beforeend', dxTraceHTML(m));
+}
+document.addEventListener('click', e => { const li = e.target.closest('.lk[data-o]'); if (li && !e.target.closest('a,summary')) dxTraceToggle(li); });
+document.addEventListener('keydown', e => { const li = e.target.closest?.('.lk[data-o]'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); dxTraceToggle(li); } });

@@ -2,6 +2,9 @@
 /* motion: numbers count from their last value, bars grow from their last width, views and cards ease in */
 const MOT = { vals: new Map(), widths: new Map() };
 const motionOff = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// plays an entrance once per match and view; later visits show the finished state
+const ANIM_SEEN = new Set();
+function animOnce(el, tag) { if (!el) return false; const g = S.game, k = `${tag}|${g.date}|${g.home?.name}|${g.away?.name}`; if (motionOff() || ANIM_SEEN.has(k)) { el.classList.add('still'); return false; } ANIM_SEEN.add(k); return true; }
 const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function animateIn(root) {
   if (!root) return;
