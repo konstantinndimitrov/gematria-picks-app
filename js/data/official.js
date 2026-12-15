@@ -25,7 +25,7 @@ const OFFICIAL = {
    "Sam Bennett",
    "Pavel Zacha"
   ],
-  "at": "2026-12-15T08:35:48Z",
+  "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
  "buffalo-sabres-calgary-flames-2026-12-15": {
@@ -52,7 +52,7 @@ const OFFICIAL = {
    "Zach Benson",
    "Joel Farabee"
   ],
-  "at": "2026-12-15T08:35:48Z",
+  "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
  "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
@@ -65,11 +65,11 @@ const OFFICIAL = {
    "away": "Carolina Hurricanes win"
   },
   "proj": {
-   "home": 0.871,
-   "away": 0.129
+   "home": 0.943,
+   "away": 0.057
   },
   "z": {
-   "home": 4.187,
+   "home": 6.436,
    "away": -0.58
   },
   "lean": "home",
@@ -79,7 +79,7 @@ const OFFICIAL = {
    "Mark Jankowski",
    "Taylor Hall"
   ],
-  "at": "2026-12-15T08:35:48Z",
+  "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
  "dallas-stars-washington-capitals-2026-12-15": {
@@ -92,11 +92,11 @@ const OFFICIAL = {
    "away": "Washington Capitals win"
   },
   "proj": {
-   "home": 0.364,
-   "away": 0.636
+   "home": 0.47,
+   "away": 0.53
   },
   "z": {
-   "home": -0.51,
+   "home": 0.585,
    "away": 0.88
   },
   "lean": null,
@@ -105,7 +105,7 @@ const OFFICIAL = {
   "solid": [
    "Jamie Benn"
   ],
-  "at": "2026-12-15T08:35:48Z",
+  "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T02:30:00.000Z"
  },
  "detroit-red-wings-los-angeles-kings-2026-12-15": {
@@ -118,20 +118,20 @@ const OFFICIAL = {
    "away": "Los Angeles Kings win"
   },
   "proj": {
-   "home": 0.504,
-   "away": 0.496
+   "home": 0.493,
+   "away": 0.507
   },
   "z": {
    "home": 1.158,
-   "away": 1.118
+   "away": 1.227
   },
   "lean": null,
-  "scorePick": "3-1",
+  "scorePick": "1-5",
   "scorer": "Emmitt Finnie",
   "solid": [
    "Trevor Moore"
   ],
-  "at": "2026-12-15T08:35:48Z",
+  "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:30:00.000Z"
  },
  "minnesota-wild-toronto-maple-leafs-2026-12-15": {
@@ -158,7 +158,7 @@ const OFFICIAL = {
    "Auston Matthews",
    "Zack MacEwen"
   ],
-  "at": "2026-12-15T08:35:48Z",
+  "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T01:00:00.000Z"
  },
  "nashville-predators-seattle-kraken-2026-12-15": {
@@ -185,7 +185,7 @@ const OFFICIAL = {
    "Vince Dunn",
    "Roman Josi"
   ],
-  "at": "2026-12-15T08:35:48Z",
+  "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T01:00:00.000Z"
  },
  "new-jersey-devils-new-york-rangers-2026-12-15": {
@@ -198,12 +198,12 @@ const OFFICIAL = {
    "away": "New York Rangers win"
   },
   "proj": {
-   "home": 0.83,
-   "away": 0.17
+   "home": 0.878,
+   "away": 0.122
   },
   "z": {
-   "home": 3.609,
-   "away": -0.348
+   "home": 4.896,
+   "away": -0.048
   },
   "lean": "home",
   "scorePick": "5-4",
@@ -212,7 +212,7 @@ const OFFICIAL = {
    "Jack Hughes",
    "Timo Meier"
   ],
-  "at": "2026-12-15T08:35:48Z",
+  "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
  "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": {
@@ -225,20 +225,20 @@ const OFFICIAL = {
    "away": "Tampa Bay Lightning win"
   },
   "proj": {
-   "home": 0.629,
-   "away": 0.371
+   "home": 0.546,
+   "away": 0.454
   },
   "z": {
    "home": 1.475,
-   "away": 0.159
+   "away": 1.015
   },
-  "lean": "home",
+  "lean": null,
   "scorePick": "5-4",
   "scorer": "Rickard Rakell",
   "solid": [
    "Jake Guentzel"
   ],
-  "at": "2026-12-15T08:35:48Z",
+  "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
  "st-louis-blues-winnipeg-jets-2026-12-15": {
@@ -265,7 +265,7 @@ const OFFICIAL = {
    "Jimmy Snuggerud",
    "Kyle Connor"
   ],
-  "at": "2026-12-15T08:35:48Z",
+  "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T01:00:00.000Z"
  },
  "utah-mammoth-new-york-islanders-2026-12-15": {
@@ -278,12 +278,12 @@ const OFFICIAL = {
    "away": "New York Islanders win"
   },
   "proj": {
-   "home": 0.297,
-   "away": 0.703
+   "home": 0.182,
+   "away": 0.818
   },
   "z": {
    "home": -0.369,
-   "away": 1.789
+   "away": 3.389
   },
   "lean": "away",
   "scorePick": "1-5",
@@ -292,7 +292,7 @@ const OFFICIAL = {
    "Lawson Crouse",
    "Vincent Trocheck"
   ],
-  "at": "2026-12-15T08:35:48Z",
+  "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T02:00:00.000Z"
  }
 };
