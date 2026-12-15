@@ -97,32 +97,26 @@ function renderPrediction() {
     <dl class="sumrow">${R.scorePick ? `<div><dt>Score</dt><dd class="num">${esc(R.scorePick.label)}</dd></div>` : ''}${c.stat ? `<div><dt>Scorer</dt><dd>${sp ? `<a href="#players">${esc(sp.name)}</a>` : '<span class="muted">none clear</span>'}</dd></div>` : ''}</dl>` : '';
   const lead = R.lean ? R.outcomes[R.lean] : null;
   const hasNext = ['home', 'away'].some(sd => g[sd]?.next?.date && g[sd].next.opp);
-  const tabs = [['why', 'Why'], ['map', 'Connection map'], ['mind', 'Mind map'], ['scores', 'Score map'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext) && (k !== 'mind' || S.set.mindMap !== false));
+  const tabs = [['why', 'Links'], ['map', 'Map'], ['mind', 'Mind map'], ['scores', 'Scores'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext) && (k !== 'mind' || S.set.mindMap !== false));
   if (!tabs.some(([k]) => k === dTab)) dTab = tabs[0][0];
   const pane = (k, inner) => `<div class="pane" data-pane="${k}" role="tabpanel"${dTab === k ? '' : ' hidden'}>${inner}</div>`;
-  body.innerHTML = `<section class="hero2">
-    <div class="h-top"><div><div class="h-date">${esc(R.dateLabel)}${g.time ? ` · ${esc(g.time)}` : ''}${SPORTS[g.sport] ? ` · ${esc(SPORTS[g.sport].label)}` : ''}</div>
-      <h1>${esc(nm('home'))} <span class="vs">vs</span> ${esc(nm('away'))}</h1>
-      <div class="h-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('<i>·</i>')}</div></div>
-      ${hasRec ? '<div class="acts"><button class="pri" id="saveBtn">Save pick</button><button id="copyBtn" aria-label="Copy write-up">Copy<span class="wide"> write-up</span></button><button id="fxBtn" title="Replay the analysis" aria-label="Replay the analysis">▶ Replay</button></div>' : ''}</div>
-    ${hasRec ? `<div class="h-stats">
-        <div class="h-stat"><span>Pick</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${lead ? '' : `<small>No clear lean${R.outcomes.draw && R.outcomes.draw.proj > top.proj ? `. A draw needs a ${S.set.drawGap ?? 10}-point lead` : ''}</small>`}${noClearRead() ? `<small class="ncr" title="Display only: the pick itself is unchanged">⚠ No clear read: ${esc(noClearRead())}</small>` : ''}</div>
-        <div class="h-stat"><span>Score</span><b>${R.scorePick ? esc(R.scorePick.label) : '–'}</b></div>
-        ${c.stat ? `<div class="h-stat"><span>Scorer</span><b>${sp ? `<a href="#players">${esc(sp.name)}</a>` : '–'}</b>${(R.scorers || []).filter(x => x.solid && x !== sp).length ? `<small>Also solid: ${R.scorers.filter(x => x.solid && x !== sp).map(x => esc(x.name)).join(', ')}</small>` : ''}</div>` : ''}</div>
-      <div class="h-res" role="group" aria-label="Results">${R.outs.map(o => { const x = R.outcomes[o]; return `<button class="rrow${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]}" data-why="${o}" aria-pressed="${whyTab === o}"><span class="rn-l">${esc(x.label)}</span><span class="rn-bar"><span data-w="${(x.proj * 100).toFixed(1)}" data-wk="oc-${o}"></span></span><b class="rn-p" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b><span class="rn-b">beats ${pc(x.pct)} of random</span></button>`; }).join('')}</div>
+  const narrowNote = typeof missNarrow === 'function' && missNarrow().length ? `<p class="dx-note">Your settings check fewer links than the official decode. <a href="#settings">Settings</a></p>` : '';
+  body.innerHTML = `<section class="hero2 dx">
+    ${dxHeadHTML(R, g, hasRec)}
+    ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}
       ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}
-      ${typeof labMarksHTML === 'function' ? labMarksHTML() : ''}
-      ${typeof missNarrow === 'function' && missNarrow().length ? `<p class="honest">Your settings check fewer links than the official decode (the site's defaults), so these shares can differ from the Track record and Misses. <a href="#settings">Settings</a></p>` : ''}
-      <p class="honest">The bar is each result's share of the decode. "Beats random" is how often its numbers link better than random numbers (50% = chance). Tap a result to see its map. For fun, not a win chance.</p>` : readout}
+      <p class="dx-note">Bar = share of the decode, not a win chance. Tap a side to see its links.</p>${narrowNote}</div>
+      ${dxPastHTML(R)}</div>` : `<div class="dx-left">${readout}</div>`}
   </section>
     ${hasRec ? plotHTML() : ''}
     <section class="dash"><div class="dtabs" role="tablist" aria-label="Decode">${tabs.map(([k, l]) => `<button role="tab" data-dtab="${k}" aria-selected="${dTab === k}">${l}</button>`).join('')}<span class="mark" aria-hidden="true"></span></div>
-    ${hasRec ? pane('why', why.length ? why.slice(0, 8).map(fRow).join('') + (why.length > 8 ? more('More decodes', why.length - 8, why.slice(8).map(fRow).join('')) : '') : '<p class="muted">No decodes yet.</p>') : ''}
+    ${hasRec ? pane('why', dxLinksHTML(R)) : ''}
     ${hasRec ? pane('map', '<div id="whyCard"></div>') : ''}
     ${hasRec && S.set.mindMap !== false ? pane('mind', '<div id="mindBox"></div>') : ''}
     ${hasRec && hasNext ? pane('chain', '<div id="chainBox"></div>') : ''}
     ${hasRec ? pane('scores', R.scoresAll?.length ? scoreMap() : '<p class="muted">No scores decoded.</p>') : ''}
-    ${pane('more', `
+    ${pane('more', `<div class="dx-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    ${why.length ? more('Key findings, as sentences', why.length, why.map(fRow).join('')) : ''}
     ${c.stat && R.scorers.length ? more('Goalscorers', null, R.scorers.slice(0, 5).map(p => { const [w, cl] = sword(p.z); return `<div class="p"><div><b>${esc(p.name)}</b> <span class="muted small">${esc(nm(p.side))}</span></div><span class="sw ${cl}">${w}</span></div>`; }).join('') + '<a href="#players" class="link">All players</a>') : ''}
     ${R.teamLinks?.length ? more('Team names, one link away', R.teamLinks.length, R.teamLinks.map(fRow).join('')) : ''}
     ${ahead.length ? more('Next-match numbers', ahead.length, ahead.map(fRow).join('')) : ''}
@@ -176,7 +170,7 @@ $('predBody').addEventListener('click', e => {
   const dt = e.target.closest('[data-dtab]'); if (dt) { setDTab(dt.dataset.dtab); return; }
   if (e.target.closest('[data-more]')) { webMore = !webMore; webFocus = null; renderWhy(); return; }
   const w = e.target.closest('[data-why]');
-  if (w) { whyTab = w.dataset.why; document.querySelectorAll('.oc,.rbar,.rrow').forEach(b => b.setAttribute('aria-pressed', b.dataset.why === whyTab)); document.querySelectorAll('.orbit .arc').forEach(a => a.classList.toggle('on', a.dataset.why === whyTab)); arcPicked = true; document.querySelector('.orbit')?.classList.add('picked'); if (!w.closest('#whyCard')) setDTab('map'); renderWhy(); if (w.classList.contains('oc') || w.classList.contains('rbar') || w.classList.contains('rrow') || w.classList.contains('link')) $('whyCard')?.scrollIntoView?.({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
+  if (w) { whyTab = w.dataset.why; document.querySelectorAll('.oc,.rbar,.rrow,.dx-seg').forEach(b => b.setAttribute('aria-pressed', b.dataset.why === whyTab)); document.querySelectorAll('.orbit .arc').forEach(a => a.classList.toggle('on', a.dataset.why === whyTab)); arcPicked = true; document.querySelector('.orbit')?.classList.add('picked'); if (!w.closest('#whyCard')) setDTab('map'); renderWhy(); if (w.classList.contains('oc') || w.classList.contains('rbar') || w.classList.contains('rrow') || w.classList.contains('dx-seg') || w.classList.contains('link')) $('whyCard')?.scrollIntoView?.({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
   if (e.target.closest?.('#fxBtn')) { playAnalyzing(); return; }
   if (e.target.id === 'saveBtn') savePick();
   if (e.target.closest?.('#copyBtn')) copyWriteup();
