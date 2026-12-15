@@ -38,3 +38,5 @@
 /* nav: 7 sections; on the phone tab bar "Track record" is shortened to "Record" so labels don't collide */
 .nav a .nav-s{display:none}
 @media (max-width:700px){.nav a .nav-l{display:none}.nav a .nav-s{display:block}.nav a{font-size:10.5px}}
+.ms-step{color:var(--ink-2)}
+.ms-warn{border-color:var(--accent-line)}
