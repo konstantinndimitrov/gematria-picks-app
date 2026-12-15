@@ -29,7 +29,6 @@ function dxVerdictHTML(R, c) {
     <div class="h-stat dx-pick"><span class="dx-k">Pick</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
     <div class="dx-bar" role="group" aria-label="Share of the decode">${seg}</div>
     <div class="dx-legend">${leg}</div>
-    <div class="acts dx-acts"><button id="fxBtn" class="dx-ic" title="Replay the analysis" aria-label="Replay the analysis">${ICON.replay}</button><button class="pri dx-save" id="saveBtn">${ICON.save}Save pick</button></div>
   </div>`;
 }
 // right column, under similar past games: score and scorer
