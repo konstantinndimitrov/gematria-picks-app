@@ -33,15 +33,15 @@
 .dx-legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s2) var(--s4);margin-top:calc(-1 * var(--s2))}
 .dx-lg{display:flex;gap:8px;align-items:center;font-size:var(--t-14);font-weight:600}
 .dx-lg i{width:9px;height:9px;border-radius:50%;background:var(--c)}
-.dx-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4);padding-top:var(--s4);border-top:1px solid var(--line)}
-.dx-stats{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);margin:0}
-.dx-stats>div{padding:0;border:0!important;display:grid;gap:4px}
+.dx-right{display:grid;gap:var(--s3);align-content:start;min-width:0}
+.dx-stats{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s4) var(--s6);margin:0;background:var(--bg-0);border-radius:var(--r2);padding:var(--s4)}
+.dx-stats>div{padding:0;border:0!important;display:grid;gap:4px;align-content:start}
 .dx-stats dt{font-size:var(--t-13);color:var(--ink-3)}
 .dx-stats dd{margin:0;font-size:var(--t-24);font-weight:700;letter-spacing:-.01em;line-height:1.15;font-family:var(--font-ui)}
 .dx-stats dd a{text-decoration:none}
 .dx-stats dd a:hover{text-decoration:underline}
 .dx-stats small{font-size:var(--t-12);color:var(--ink-3)}
-.dx-acts{display:flex;gap:var(--s2)}
+.dx-acts{display:flex;gap:var(--s2);justify-content:flex-end;padding-top:var(--s4);border-top:1px solid var(--line)}
 .dx-note{font-size:var(--t-12);color:var(--ink-3);margin:0}
 
 /* similar past games */
