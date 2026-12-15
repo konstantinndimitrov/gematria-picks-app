@@ -3,6 +3,7 @@
 let fxWant = (() => { try { return !sessionStorage.getItem('gpFxSeen') && !motionOff(); } catch (e) { return false; } })();
 let FX = null;
 
+const FX_SPEED = 8;
 const FXT = { scan: [450, 3050], ciph: [2900, 5750], link: [5600, 8350], verd: [8200, 9700], end: 10150 };
 const fxClamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const fxEase = x => 1 - Math.pow(1 - fxClamp(x), 3);
@@ -84,7 +85,7 @@ function playAnalyzing() {
   el.querySelector('.fx-skip').focus({ preventScroll: true });
   const frame = now => {
     if (!t0) t0 = now;
-    const t = now - t0;
+    const t = (now - t0) * FX_SPEED; // the whole run plays in about 1.2 s, then a 0.35 s fade (under 2 s in all)
     draw(t);
     const si = t < FXT.ciph[0] + 150 ? 0 : t < FXT.link[0] + 150 ? 1 : 2;
     steps.forEach((s, i) => { s.classList.toggle('on', i === si && t < FXT.verd[0]); s.classList.toggle('done', i < si || t >= FXT.verd[0]); });

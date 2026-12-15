@@ -19,7 +19,6 @@ function dxHeadHTML(R, g) {
 // verdict: the pick, one bar split by share, then score, scorer and the actions
 function dxVerdictHTML(R, c) {
   const top = R.outcomes[R.ranked[0]], lead = R.lean ? R.outcomes[R.lean] : null, sp = R.scorerPick, ncr = noClearRead();
-  const solid = (R.scorers || []).filter(x => x.solid && x !== sp);
   const flags = [!lead ? `<span class="dx-flag">No clear lean${R.outcomes.draw && R.outcomes.draw.proj > top.proj ? ` · draw needs a ${S.set.drawGap ?? 10}-point lead` : ''}</span>` : '',
     ncr ? `<span class="dx-flag warn ncr" title="Display only: the pick itself is unchanged">No clear read: ${esc(ncr)}</span>` : ''].join('');
   const order = R.outs.slice().sort((a, b) => ({ home: 0, draw: 1, away: 2 })[a] - ({ home: 0, draw: 1, away: 2 })[b]);
@@ -30,14 +29,16 @@ function dxVerdictHTML(R, c) {
     <div class="h-stat dx-pick"><span class="dx-k">Pick</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
     <div class="dx-bar" role="group" aria-label="Share of the decode">${seg}</div>
     <div class="dx-legend">${leg}</div>
-    <div class="dx-row">
-      <dl class="dx-stats">
-        <div class="h-stat"><dt>Score</dt><dd class="num">${R.scorePick ? esc(R.scorePick.label) : '–'}</dd></div>
-        ${c.stat ? `<div class="h-stat"><dt>Scorer</dt><dd>${sp ? `<a href="#players" style="color:${OC[sp.side] || 'var(--ink)'}">${esc(sp.name)}</a>` : '–'}</dd>${solid.length ? `<small>Also solid: ${solid.map(x => esc(x.name)).join(', ')}</small>` : ''}</div>` : ''}
-      </dl>
-      <div class="acts dx-acts"><button id="fxBtn" class="dx-ic" title="Replay the analysis" aria-label="Replay the analysis">${ICON.replay}</button><button class="pri dx-save" id="saveBtn">${ICON.save}Save pick</button></div>
-    </div>
+    <div class="acts dx-acts"><button id="fxBtn" class="dx-ic" title="Replay the analysis" aria-label="Replay the analysis">${ICON.replay}</button><button class="pri dx-save" id="saveBtn">${ICON.save}Save pick</button></div>
   </div>`;
+}
+// right column, under similar past games: score and scorer
+function dxScoreHTML(R, c) {
+  const sp = R.scorerPick, solid = (R.scorers || []).filter(x => x.solid && x !== sp);
+  return `<dl class="dx-stats">
+    <div class="h-stat"><dt>Score</dt><dd class="num">${R.scorePick ? esc(R.scorePick.label) : '–'}</dd></div>
+    ${c.stat ? `<div class="h-stat"><dt>Scorer</dt><dd>${sp ? `<a href="#players" style="color:${OC[sp.side] || 'var(--ink)'}">${esc(sp.name)}</a>` : '–'}</dd>${solid.length ? `<small>Also solid: ${solid.map(x => esc(x.name)).join(', ')}</small>` : ''}</div>` : ''}
+  </dl>`;
 }
 
 /* ---------- past seasons: how games in the same situation went ---------- */
