@@ -4,7 +4,7 @@ let fxWant = (() => { try { return !sessionStorage.getItem('gpFxSeen') && !motio
 let FX = null;
 
 const FX_SPEED = 2.45;
-const FXT = { scan: [450, 3050], ciph: [2900, 5750], link: [5600, 8350], verd: [8200, 9700], end: 10150 };
+const FXT = { scan: [450, 3050], ciph: [2900, 5750], link: [5600, 8350], verd: [8200, 11000], end: 11450 };
 const fxClamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const fxEase = x => 1 - Math.pow(1 - fxClamp(x), 3);
 const fxInOut = x => { x = fxClamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -85,7 +85,7 @@ function playAnalyzing() {
   el.querySelector('.fx-skip').focus({ preventScroll: true });
   const frame = now => {
     if (!t0) t0 = now;
-    const t = (now - t0) * FX_SPEED; // the whole run lasts about 4.5 s from open to close
+    const t = (now - t0) * FX_SPEED; // the whole run lasts about 5 s from open to close; the verdict holds about 1.1 s
     draw(t);
     const si = t < FXT.ciph[0] + 150 ? 0 : t < FXT.link[0] + 150 ? 1 : 2;
     steps.forEach((s, i) => { s.classList.toggle('on', i === si && t < FXT.verd[0]); s.classList.toggle('done', i < si || t >= FXT.verd[0]); });
