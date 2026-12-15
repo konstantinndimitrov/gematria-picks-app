@@ -1,0 +1,16 @@
+[
+ {
+  "file": "nhl-2025-26.json",
+  "name": "NHL 2025-26",
+  "sport": "nhl",
+  "games": 1312,
+  "lab": "nhl-2025-26.lab.json"
+ },
+ {
+  "file": "epl-2025-26.json",
+  "name": "Premier League 2025-26",
+  "sport": "epl",
+  "games": 380,
+  "lab": "epl-2025-26.lab.json"
+ }
+]
