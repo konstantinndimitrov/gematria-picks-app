@@ -41,7 +41,7 @@ function plotHTML() {
   const by = R.ranked.map(o => ({ o, rows: L.filter(x => x.o === o).sort((a, b) => order[a.kind] - order[b.kind]) })).filter(x => x.rows.length);
   const counts = Object.keys(K).map(k => [k, L.filter(x => x.kind === k).length]).filter(([, n]) => n), pk = (() => { try { return peakLinks().length; } catch (e) { return 0; } })(); const ot = (() => { try { return otPoints().length; } catch (e) { return 0; } })();
   return `<details class="plot" id="plotBox"${plotOpen ? ' open' : ''}>
-    <summary><span class="pl-t">Plot</span><span class="pl-s">Player milestones tied to story themes, and links tied to these teams</span>
+    <summary><span class="pl-t">Plot</span><span class="pl-s">Player milestones and team links</span>
       <span class="pl-c">${pk ? `<i class="pk-peak">${pk} peak</i>` : ''}${ot ? `<i class="pk-ot">${ot} OT/SO</i>` : ''}${counts.map(([k, n]) => `<i class="pk-${k}">${n} ${K[k].toLowerCase()}${n > 1 ? 's' : ''}</i>`).join('') || (pk || ot ? '' : '<i>none found</i>')}</span></summary>
     <div class="pl-body">${peakHTML()}${otHTML()}${storiesHTML()}${firstHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
     ${by.map(({ o, rows }) => `<h3 style="--c:${OC[o]}">If ${esc(R.outcomes[o].label)}</h3><ul class="pl-list">${rows.map(x => `<li class="pk-${x.kind}">

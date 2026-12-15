@@ -73,7 +73,7 @@ function renderLeague() {
       <dl class="lh-facts">${facts.map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('')}</dl></section>
     <div class="lbar"><input id="teamQ" type="search" placeholder="Search team, city${L ? `, ${L.coachWord.toLowerCase()}` : ''} or ${L ? L.venueWord.toLowerCase() : 'stadium'}" value="${esc(teamQ)}" aria-label="Search teams">
       <span class="muted small">${shown.length} of ${teams.length}</span></div>
-    <p class="muted small lnote">${L ? `Picking a team fills in its ${L.coachWord.toLowerCase()} (with birthday) in Setup. The decode uses each team's founding, ${L.venueWord.toLowerCase()} and its opening, and the date the ${L.coachWord.toLowerCase()} was hired. Data from Wikipedia, 11 Dec 2026. Change any of it under Library → Clubs.` : 'Founding and stadium dates come from Library → Clubs, where you can change them.'}</p>
+    <p class="muted small lnote">${L ? 'Wikipedia, 11 Dec 2026 · edit in Library → Clubs' : 'Edit in Library → Clubs'}</p>
     <div class="tgrid">${shown.map(t => teamCard(sp, t)).join('') || '<div class="empty">No team matches.</div>'}</div>`;
 }
 $('leagueBody').addEventListener('input', e => { if (e.target.id !== 'teamQ') return; teamQ = e.target.value; const pos = e.target.selectionStart; renderLeague(); const i = $('teamQ'); i.focus(); i.setSelectionRange(pos, pos); });

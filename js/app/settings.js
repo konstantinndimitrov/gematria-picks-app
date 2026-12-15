@@ -3,7 +3,7 @@ function renderSettings() {
   const st = S.set, flag = (k, l) => `<label><input type="checkbox" data-flag="${k}"${st[k] ? ' checked' : ''}>${l}</label>`;
   const theme = document.documentElement.dataset.theme;
   const group = (title, text, inner) => `<section class="setgroup"><header><h3>${title}</h3><p>${text}</p></header><div>${inner}</div></section>`;
-  $('setBody').innerHTML = `<div class="card"><div class="hd"><div><h2>Settings</h2><div class="sub">The defaults work. Change these only to tune the method.</div></div></div>
+  $('setBody').innerHTML = `<div class="card"><div class="hd"><div><h2>Settings</h2><div class="sub">Defaults work. Change only to tune.</div></div></div>
   ${group('Display', 'Which parts of the match page are shown.', `<div class="checks">${flag('mindMap', 'Show the Mind map tab')}</div>`)}
   ${group('Ciphers', 'Which ciphers turn names and phrases into numbers.', `<div class="checks">${Object.entries(GE.CIPHERS).map(([k, x]) => `<label><input type="checkbox" data-cip="${k}"${st.ciphers[k] ? ' checked' : ''}>${x.name}</label>`).join('')}</div>
     <div class="grid" style="margin-top:12px"><label>Satanic and Reverse Satanic count only from<input type="number" step="1" min="0" data-set="satMin" value="${st.satMin ?? 300}"></label></div>`)}
