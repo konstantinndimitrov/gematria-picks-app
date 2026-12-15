@@ -62,35 +62,21 @@ function dxRow(label, r, extra = '') {
 }
 function dxPastHTML(R) {
   const sport = S.game.sport;
-  if (!LAB.idx) { labLoad(); return `<aside class="dx-past"><div class="ps-h"><b>Past seasons</b></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></aside>`; }
+  if (!LAB.idx) { labLoad(); return `<aside class="dx-past"><div class="ps-h">Similar past games</div><div class="skel" aria-hidden="true"><i></i><i></i></div></aside>`; }
   const files = LAB.idx.filter(x => x.sport === sport && LAB.files[x.lab]);
   if (!files.length) return '';
   const feats = files.flatMap(x => LAB.files[x.lab].feats).filter(f => f.res);
-  const X = dxOfficialX(R), cur = labFromX(X), me = labSit(cur), lbl = o => X.outcomes[o]?.label || o;
-  const sideWord = { home: 'Home pick', away: 'Away pick', draw: 'Draw pick' }[me.side];
+  const X = dxOfficialX(R), me = labSit(labFromX(X)), lbl = o => X.outcomes[o]?.label || o;
+  // similar = same pick side, strongest link agreeing or not, clear lean or not
   const same = feats.filter(f => { const s = labSit(f); return s.side === me.side && s.split === me.split && s.lean === me.lean; });
-  const chips = [sideWord, me.split ? 'Link disagrees' : 'Link agrees', me.lean ? 'Clear lean' : 'No clear lean'];
-  const dot = o => `<i class="ps-dot" style="--c:${OC[o]}"></i>`;
-  const rows = [
-    dxRow(`<span class="ps-t">Decode top</span> ${dot(me.side)}<span class="ps-o">${esc(lbl(me.side))}</span>`, labRate(same, f => f.top)),
-    me.split ? dxRow(`<span class="ps-t">Strongest link</span> ${dot(me.sg)}<span class="ps-o">${esc(lbl(me.sg))}</span>`, labRate(same, f => labSit(f).sg)) : ''
-  ].join('');
-  const wide = [
-    dxRow(sideWord + 's', labRate(feats.filter(f => f.top === me.side), f => f.top)),
-    me.split ? dxRow('Link vs top: link', labRate(feats.filter(f => labSit(f).split), f => labSit(f).sg)) : dxRow('Link and top agree', labRate(feats.filter(f => labSit(f).sg && !labSit(f).split), f => f.top)),
-    dxRow(me.lean ? 'Clear leans' : 'No clear lean', labRate(feats.filter(f => !!f.lean === me.lean), f => f.top))
-  ].join('');
-  // scorer ranks: how often the player ranked 1, 2, 3 scored
-  const sc = feats.filter(f => f.s && f.s.n >= 3), ppl = sc.reduce((a, f) => a + f.s.n, 0), scorers = sc.reduce((a, f) => a + f.s.r.length, 0);
-  const rk = k => sc.length ? Math.round(sc.filter(f => f.s.r.includes(k)).length / sc.length * 100) : 0, base = ppl ? Math.round(scorers / ppl * 100) : 0;
-  const scoreR = labRate(feats.filter(f => f.sp), f => f.sp === f.fs ? f.res : '_'), scoreP = scoreR.n ? Math.round(scoreR.k / scoreR.n * 100) : 0;
-  return `<aside class="dx-past" aria-label="Past seasons">
-    <div class="ps-h"><b>Past seasons</b><span class="num">${feats.length.toLocaleString()} ${esc(SPORTS[sport]?.label || '')} games</span></div>
-    <div class="ps-chips">${chips.map(t => `<span>${esc(t)}</span>`).join('')}</div>
-    <p class="ps-cap">Same situation</p><ul class="ps-list big">${rows || '<li class="ps-row"><span class="ps-l muted">No past games like this</span></li>'}</ul>
-    <p class="ps-cap">Wider</p><ul class="ps-list">${wide}</ul>
-    ${S.game.sport && R.scorers?.length ? `<p class="ps-cap">Scorer rank that scored</p><div class="ps-rk">${[1, 2, 3].map(k => `<span><small>#${k}</small><b class="num">${rk(k)}%</b></span>`).join('')}<span class="muted"><small>any player</small><b class="num">${base}%</b></span></div>` : ''}
-    <p class="ps-foot num">Exact score right ${scoreP}% · <a href="#misses">Rule Lab</a></p>
+  const top = labRate(same, f => f.top), lk = me.split ? labRate(same, f => labSit(f).sg) : null;
+  if (!top.n) return `<aside class="dx-past"><div class="ps-h">Similar past games</div><p class="ps-none">None yet</p></aside>`;
+  const p = r => Math.round(r.k / r.n * 100), best = lk && p(lk) > p(top) ? 'link' : 'top';
+  const row = (o, r, tag, on) => `<div class="ps-big${on ? ' best' : ''}" style="--c:${OC[o]}"><b class="num">${p(r)}%</b><span><em>${esc(lbl(o))}</em><small>${tag}</small></span></div>`;
+  return `<aside class="dx-past" aria-label="Similar past games">
+    <div class="ps-h">Similar past games<span class="num">${top.n.toLocaleString()} games</span></div>
+    ${row(me.side, top, 'decode pick won', best === 'top')}
+    ${lk ? row(me.sg, lk, 'strongest link won', best === 'link') : ''}
     ${typeof labMarksHTML === 'function' ? labMarksHTML() : ''}
   </aside>`;
 }

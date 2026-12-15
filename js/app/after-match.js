@@ -20,7 +20,7 @@ function renderAfter() {
     }
     out = `<div class="small" style="display:grid;gap:8px;margin-top:12px">${L.join('')}</div>`;
   }
-  el.innerHTML = `<div class="hd"><div><h2>After the match</h2><div class="sub">Type the final score and who scored. The app shows where they ranked and which numbers fitted. Saved with the match and in your track record.</div></div></div>
+  el.innerHTML = `<div class="hd"><div><h2>After the match</h2><div class="sub">Final score and scorers. Saved to your track record.</div></div></div>
     <div class="grid"><label>${esc(nm('home'))}<input type="number" min="0" data-after="home" value="${esc(res.home ?? '')}"></label><label>${esc(nm('away'))}<input type="number" min="0" data-after="away" value="${esc(res.away ?? '')}"></label></div>
     <div class="checks" style="margin-top:10px">${names.map(n => `<label><input type="checkbox" data-scored="${esc(n)}"${sc.includes(n) ? ' checked' : ''}>${esc(n)}</label>`).join('')}</div>${out}`;
 }
