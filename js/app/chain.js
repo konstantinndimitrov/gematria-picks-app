@@ -100,12 +100,12 @@ function renderPrediction() {
   const tabs = [['why', 'Links'], ['map', 'Map'], ['mind', 'Mind map'], ['scores', 'Scores'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext) && (k !== 'mind' || S.set.mindMap !== false));
   if (!tabs.some(([k]) => k === dTab)) dTab = tabs[0][0];
   const pane = (k, inner) => `<div class="pane" data-pane="${k}" role="tabpanel"${dTab === k ? '' : ' hidden'}>${inner}</div>`;
-  const narrowNote = typeof missNarrow === 'function' && missNarrow().length ? `<p class="dx-note">Your settings check fewer links than the official decode. <a href="#settings">Settings</a></p>` : '';
+  const narrowNote = typeof missNarrow === 'function' && missNarrow().length ? `<p class="dx-note">Your settings are narrower than the official decode · <a href="#settings">Settings</a></p>` : '';
   body.innerHTML = `<section class="hero2 dx">
     ${dxHeadHTML(R, g, hasRec)}
     ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}
       ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}
-      <p class="dx-note">Bar = share of the decode, not a win chance. Tap a side to see its links.</p>${narrowNote}</div>
+      <p class="dx-note">Share of the decode, not win odds</p>${narrowNote}</div>
       ${dxPastHTML(R)}</div>` : `<div class="dx-left">${readout}</div>`}
   </section>
     ${hasRec ? plotHTML() : ''}
@@ -143,7 +143,7 @@ function scoreMap() {
   let k = 0;
   const cell = (h, a) => { const x = at(h, a); if (!x) return '<div class="sc0" aria-hidden="true"></div>'; const s = step(x.pct), lab = `${h}-${a}: ${R.outcomes[x.o].label}, beats ${pc(x.pct)} of random sets`;
     return `<div class="scell s${s}${R.scorePick === x ? ' pick' : ''}" style="--i:${Math.min(k++, 30)}" title="${esc(lab)}" role="img" aria-label="${esc(lab)}"><span class="num">${h}-${a}</span></div>`; };
-  return `<div class="card"><div class="hd"><div><h2 class="sec-title">Score map</h2><div class="sub">Each square is a final score. Darker = its numbers link more strongly. Outlined = the score pick.</div></div></div>
+  return `<div class="card"><div class="hd"><div><h2 class="sec-title">Score map</h2><div class="sub">Darker = stronger links. Outlined = score pick.</div></div></div>
     <div class="smap" style="--cols:${as.length}"><div class="sax"></div>${as.map(a => `<div class="sax num">${a}</div>`).join('')}
     ${hs.map(h => `<div class="sax num">${h}</div>${as.map(a => cell(h, a)).join('')}`).join('')}</div>
     <div class="slegend"><span class="muted small">${esc(nm('home'))} goals down, ${esc(nm('away'))} goals across</span><span class="ssteps"><span class="muted small">weaker</span>${[0, 1, 2, 3, 4].map(s => `<i class="s${s}"></i>`).join('')}<span class="muted small">stronger</span></span></div></div>`;
