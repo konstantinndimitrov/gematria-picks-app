@@ -140,9 +140,9 @@ function renderPrediction() {
 function scoreMap() {
   const all = R.scoresAll, hs = [...new Set(all.map(x => x.h))].sort((a, b) => a - b), as = [...new Set(all.map(x => x.a))].sort((a, b) => a - b), at = (h, a) => all.find(x => x.h === h && x.a === a);
   const step = p => Math.max(0, Math.min(4, Math.floor((p - 0.5) / 0.1)));
-  let k = 0;
+  const rank = new Map([...all].sort((x, y) => (x === R.scorePick) - (y === R.scorePick) || x.pct - y.pct).map((x, i) => [x, i])), stp = Math.min(22, 1000 / Math.max(1, all.length));
   const cell = (h, a) => { const x = at(h, a); if (!x) return '<div class="sc0" aria-hidden="true"></div>'; const s = step(x.pct), lab = `${h}-${a}: ${R.outcomes[x.o].label}, beats ${pc(x.pct)} of random sets`;
-    return `<div class="scell s${s}${R.scorePick === x ? ' pick' : ''}" style="--i:${Math.min(k++, 30)}" title="${esc(lab)}" role="img" aria-label="${esc(lab)}"><span class="num">${h}-${a}</span></div>`; };
+    return `<div class="scell s${s}${R.scorePick === x ? ' pick' : ''}" style="--i:${rank.get(x)};--st:${stp.toFixed(1)}ms" title="${esc(lab)}" role="img" aria-label="${esc(lab)}"><span class="num">${h}-${a}</span></div>`; };
   return `<div class="card"><div class="hd"><div><h2 class="sec-title">Score map</h2><div class="sub">Darker = stronger links. Outlined = score pick.</div></div></div>
     <div class="smap" style="--cols:${as.length}"><div class="sax"></div>${as.map(a => `<div class="sax num">${a}</div>`).join('')}
     ${hs.map(h => `<div class="sax num">${h}</div>${as.map(a => cell(h, a)).join('')}`).join('')}</div>
