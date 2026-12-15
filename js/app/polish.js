@@ -6,7 +6,7 @@ function heroIn(root) {
   if (k !== heroKey) { heroKey = k; heroT0 = now; }
   const gone = now - heroT0; // a re-render mid-entrance picks up where it was instead of starting over
   if (gone > 1500 || motionOff()) return;
-  const seq = [['.h-date', 0], ['h1', 70], ['.acts', 440], ['.dx-pick', 520], ['.dx-bar', 600], ['.dx-legend', 680], ['.dx-acts', 740], ['.dx-past', 760], ['.dx-stats', 840]];
+  const seq = [['.h-date', 0], ['h1', 70], ['.dx-pick', 520], ['.dx-bar', 600], ['.dx-legend', 680], ['.dx-past', 760], ['.dx-stats', 840]];
   for (const [sel, t, step = 0] of seq) root.querySelectorAll('.hero2 ' + sel).forEach((el, i) => {
     el.style.setProperty('--hd', Math.round(t + i * step - gone) + 'ms'); el.classList.add('hin');
   });
