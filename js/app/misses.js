@@ -63,7 +63,8 @@ function missDefaultSettings(g) {
 // the analysis of one finished match
 function missAnalyze(src) {
   const g = loadGame(clone(src.pr.game));
-  const X = GE.analyze(g, btSettings(g, S.set.trials || 300, false, []));
+  // always the official decode (the site's default settings), so every browser reads the same misses
+  const X = GE.analyze(g, officialSettings(g, 300, []));
   if (X.error || !X.outs) return null;
   const res = src.res || (src.h == null ? null : src.h > src.a ? 'home' : src.h < src.a ? 'away' : 'draw');
   // a draw that the sport can't end in (NHL overtime) is already folded into home/away by the score
@@ -89,7 +90,7 @@ function missAnalyze(src) {
     out.unmatched = A.entries.filter(e => !hit.has(e.key));
     // numbers with no link under your settings that the default linking does reach
     out.wouldLink = [];
-    if (out.unmatched.length && missNarrow().length) {
+    if (false) { // the page now reads the official decode, so there is nothing extra to link
       try {
         const D = GE.analyze(loadGame(clone(src.pr.game)), missDefaultSettings(g)).outcomes?.[result];
         const byKey = new Map((D?.matches || []).map(m => [m.e.key, m]));
@@ -256,8 +257,9 @@ function renderMisses() {
   body.innerHTML = `<p class="ms-intro">Every finished match the decode got wrong: which links carried the wrong result and which ones pointed to the real one. This page only reads the decode; it changes no weights or percentages.</p>
     <div class="ms-bar"><div class="pills" role="tablist" aria-label="Which misses">${pill('filter', 'all', 'All misses')}${pill('filter', 'team', 'Result missed')}${pill('filter', 'scorer', 'Scorer missed')}</div>
     ${sports.length > 1 ? `<div class="pills" role="tablist" aria-label="Sport">${pill('sport', 'all', 'All sports')}${sports.map(s => pill('sport', s, esc(SPORTS[s]?.label || s))).join('')}</div>` : ''}</div>
-    ${(() => { const n = missNarrow(); return n.length ? `<div class="card ms-warn"><h2 class="sec-title">Your settings check fewer links than the defaults</h2><ul class="ms-find">${n.map(([, t]) => `<li>${esc(t)}</li>`).join('')}</ul><p class="small">These numbers count as "no link" here and on the Decode page. Each match below also lists what the default settings would link. Change it in <a href="#settings">Settings</a>.</p></div>` : ''; })()}
+    ${(() => { const n = missNarrow(); return n.length ? `<div class="card ms-warn"><h2 class="sec-title">Your Decode page checks fewer links than this page</h2><ul class="ms-find">${n.map(([, t]) => `<li>${esc(t)}</li>`).join('')}</ul><p class="small">This page always reads the official decode (the site's default settings), the same for everyone. Your own settings are narrower, so your Decode page can show other shares. Change it in <a href="#settings">Settings</a>.</p></div>` : ''; })()}
     ${missSummary(missPatterns(inSport.filter(x => x.any)), inSport.filter(x => x.any))}
+    ${typeof labCardHTML === 'function' ? labCardHTML() : ''}
     <h2 class="sec-title ms-list-h">${shown.length} match${shown.length === 1 ? '' : 'es'}</h2>
     ${shown.map(missCard).join('') || '<div class="card"><p class="empty">Nothing missed here.</p></div>'}`;
 }

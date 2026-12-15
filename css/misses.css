@@ -40,3 +40,14 @@
 @media (max-width:700px){.nav a .nav-l{display:none}.nav a .nav-s{display:block}.nav a{font-size:10.5px}}
 .ms-step{color:var(--ink-2)}
 .ms-warn{border-color:var(--accent-line)}
+/* Rule Lab (js/app/lab.js) */
+.lab-intro{max-width:80ch;line-height:1.55;margin:0 0 var(--s3)}
+.lab-t td{vertical-align:top}
+.lab-nm{font-weight:550}
+.lab-t button{min-height:32px;padding:0 10px;font-size:var(--t-13);white-space:nowrap}
+.lab-up{color:var(--accent);font-variant-numeric:tabular-nums}
+.lab-dn{color:var(--ink-3);font-variant-numeric:tabular-nums}
+.labmarks{margin-top:var(--s3);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3) var(--s4);background:var(--bg-0)}
+.labmarks .lbl{font-size:var(--t-12);color:var(--ink-3);margin-bottom:4px}
+.labmarks ul{margin:0;padding-left:1.1em;display:grid;gap:4px;font-size:var(--t-14)}
+@media (max-width:700px){.lab-t .ms-why{display:none}.lab-t td,.lab-t th{padding-left:6px;padding-right:6px}}

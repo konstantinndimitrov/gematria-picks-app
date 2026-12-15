@@ -6,6 +6,7 @@ document.addEventListener('click', async e => {
   if (b.dataset.ropen) { const [sid, i] = b.dataset.ropen.split(':'); const s = SEAS.find(x => x.id === sid), m = s?.matches?.[+i]; if (!m) return; S.game = loadGame(clone(m.game)); whyTab = null; touch(); location.hash = '#prediction'; showView(); toast(`Loaded ${m.title}. Final score ${m.result.home}-${m.result.away}`); return; }
   const a = b.dataset.ract, s = SEAS.find(x => x.id === b.dataset.sid);
   if (a === 'add') $('fileIn').click();
+  else if (a === 'ship') { b.disabled = true; b.textContent = 'Loading…'; try { await loadBacktest(await fetch('data/seasons/' + b.dataset.file).then(r => r.json())); } catch (err) { toast('That season could not be loaded'); } renderResearch(); }
   else if (a === 'tab-seasons') { RS.tab = 'seasons'; renderResearch(); }
   else if (a === 'run') seasonRun(s);
   else if (a === 'stop') { if (RUN) RUN.cancel = true; }

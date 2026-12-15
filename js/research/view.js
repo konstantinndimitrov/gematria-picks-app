@@ -11,12 +11,17 @@ function renderResearch() {
   if (RUN) runProgress();
   animateIn(el);
 }
+// seasons prepared with the site (data/seasons/index.json): one click loads them
+function shipButtons() {
+  if (!RS.ship) { RS.ship = []; fetch('data/seasons/index.json').then(r => r.json()).then(x => { RS.ship = x; if (view === 'research') renderResearch(); }).catch(() => {}); }
+  return RS.ship.filter(x => !SEAS.some(s => s.name === x.name)).map(x => `<button class="pri" data-ract="ship" data-file="${esc(x.file)}">Load ${esc(x.name)} <span class="num">(${x.games} games)</span></button>`).join('');
+}
 function seasonsHTML() {
   const used = S.set.useBt && S.set.bt;
   const sum = SEAS.filter(s => s.report);
   const tot = sum.reduce((a, s) => { const l = s.report.lean; return { k: a.k + l.k, n: a.n + l.n, mu: a.mu + l.mu }; }, { k: 0, n: 0, mu: 0 });
   return `<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
-      <button class="pri" data-ract="add">Add a season file</button>
+      ${shipButtons()}<button class="${RS.ship?.length ? '' : 'pri'}" data-ract="add">Add a season file</button>
       <label>Random comparisons<select id="rsTrials">${[[100, '100 (fastest)'], [150, '150'], [300, '300 (same as live picks)']].map(([v, l]) => `<option value="${v}"${RS.trials == v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
       <label class="small" style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" id="rsTuned"${RS.tuned ? ' checked' : ''}${used ? '' : ' disabled'}> Run with my tuned weights${used ? '' : ' (none applied yet)'}</label><label class="small" style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" id="rsChain"${RS.chain ? ' checked' : ''}> Also run the next-match check (slower)</label></div>
     ${used ? `<p class="small" style="margin-top:8px">Live picks use weights tuned on <b>${esc(S.set.bt.name)}</b>. <button class="link" data-ract="untune">Stop using them</button></p>` : ''}

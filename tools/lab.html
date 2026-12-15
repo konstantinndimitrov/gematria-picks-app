@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>lab</title>
+<!-- Decodes every match of the prepared seasons in the real app with default settings and saves the Rule Lab file
+     for each one (POST to tools/build_lab.py). tools/lab.html?files=nhl-2025-26.json,epl-2025-26.json
+     Title becomes "LAB OK" or "LAB FAIL". -->
+<script>sessionStorage.setItem('gpFxSeen', '1');</script>
+<pre id="out">running</pre>
+<iframe id="app" src="../index.html" style="width:1200px;height:800px;border:0"></iframe>
+<script>
+const files = (new URLSearchParams(location.search).get('files') || '').split(',').filter(Boolean);
+const out = document.getElementById('out'), say = t => { out.textContent = t; };
+document.getElementById('app').addEventListener('load', () => setTimeout(async () => {
+  try {
+    const w = frames[0];
+    const build = w.eval('labBuild');
+    for (const f of files) {
+      const res = await build(f, (i, n) => { document.title = `${f} ${i}/${n}`; });
+      const r = await fetch('/save?file=' + encodeURIComponent(f.replace(/\.json$/, '.lab.json')) + '&src=' + encodeURIComponent(f), { method: 'POST', body: JSON.stringify(res) });
+      if (!r.ok) throw new Error('save failed for ' + f);
+      say(out.textContent + `\n${f}: ${res.feats.length} of ${res.games} games`);
+    }
+    document.title = 'LAB OK';
+  } catch (e) { document.title = 'LAB FAIL'; say('ERROR ' + e.message); }
+}, 300));
+</script>

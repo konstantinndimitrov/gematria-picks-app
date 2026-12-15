@@ -111,6 +111,8 @@ function renderPrediction() {
         ${c.stat ? `<div class="h-stat"><span>Scorer</span><b>${sp ? `<a href="#players">${esc(sp.name)}</a>` : '–'}</b>${(R.scorers || []).filter(x => x.solid && x !== sp).length ? `<small>Also solid: ${R.scorers.filter(x => x.solid && x !== sp).map(x => esc(x.name)).join(', ')}</small>` : ''}</div>` : ''}</div>
       <div class="h-res" role="group" aria-label="Results">${R.outs.map(o => { const x = R.outcomes[o]; return `<button class="rrow${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]}" data-why="${o}" aria-pressed="${whyTab === o}"><span class="rn-l">${esc(x.label)}</span><span class="rn-bar"><span data-w="${(x.proj * 100).toFixed(1)}" data-wk="oc-${o}"></span></span><b class="rn-p" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b><span class="rn-b">beats ${pc(x.pct)} of random</span></button>`; }).join('')}</div>
       ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}
+      ${typeof labMarksHTML === 'function' ? labMarksHTML() : ''}
+      ${typeof missNarrow === 'function' && missNarrow().length ? `<p class="honest">Your settings check fewer links than the official decode (the site's defaults), so these shares can differ from the Track record and Misses. <a href="#settings">Settings</a></p>` : ''}
       <p class="honest">The bar is each result's share of the decode. "Beats random" is how often its numbers link better than random numbers (50% = chance). Tap a result to see its map. For fun, not a win chance.</p>` : readout}
   </section>
     ${hasRec ? plotHTML() : ''}

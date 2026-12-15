@@ -31,7 +31,7 @@ def get(u, keep=False):
     err = None
     for _ in range(3):
         try:
-            d = json.loads(subprocess.run(['curl', '-sL', '--max-time', '40', u], capture_output=True, check=True).stdout.decode('utf8'))
+            d = json.loads(subprocess.run(['curl', '-sL', '--compressed', '--max-time', '40', u], capture_output=True, check=True).stdout.decode('utf8'))
             break
         except Exception as e:
             err = e
@@ -241,10 +241,17 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
             row = next((r for r in STATS[t]['goalies'] if st and r['playerId'] == st[0]), None)
             gs, gconf[t] = (row, True) if row else (gs, False)
         else:
-            last = sorted([g for g in SCH[t] if str(g['season']) == SEASON and g['gameType'] == 2 and g['gameState'] in ('OFF', 'FINAL') and g['gameDate'] < DATE], key=lambda g: g['gameDate'])[-1]
-            bx = get(f"{NHL}/gamecenter/{last['id']}/boxscore", keep=True)['playerByGameStats']
-            side = 'homeTeam' if last['homeTeam']['abbrev'] == t else 'awayTeam'
-        ids = [p['playerId'] for p in bx[side]['forwards'] + bx[side]['defense']]
+            # no game sheet yet: everyone who dressed in the team's last three games and is still on its roster
+            # (one game alone misses a player who sat out that night)
+            lasts = sorted([g for g in SCH[t] if str(g['season']) == SEASON and g['gameType'] == 2 and g['gameState'] in ('OFF', 'FINAL') and g['gameDate'] < DATE], key=lambda g: g['gameDate'])[-3:]
+            roster = {p['id'] for k in ('forwards', 'defensemen') for p in get(f'{NHL}/roster/{t}/current').get(k, [])}
+            ids = []
+            for last in reversed(lasts):
+                bx0 = get(f"{NHL}/gamecenter/{last['id']}/boxscore", keep=True)['playerByGameStats']
+                sd0 = 'homeTeam' if last['homeTeam']['abbrev'] == t else 'awayTeam'
+                ids += [p['playerId'] for p in bx0[sd0]['forwards'] + bx0[sd0]['defense'] if p['playerId'] not in ids and (p['playerId'] in roster or last is lasts[-1])]
+        if now['id'] in sheet:
+            ids = [p['playerId'] for p in bx[side]['forwards'] + bx[side]['defense']]
         rows = {p['playerId']: p for p in STATS[t]['skaters']}
         sk = sorted([rows[i] for i in ids if i in rows], key=lambda p: (-p['goals'], -p['points']))
         pick += [(t, gs['playerId'], 'G')] + [(t, p['playerId'], 'S') for p in sk]
@@ -350,7 +357,7 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
                     f"Line-ups from the NHL game sheet for this game: skaters as dressed; starting goalies {gs_('home')}{'' if gconf.get(h) else ' (not marked as starter, most starts)'} for {hn} and {gs_('away')}{'' if gconf.get(a) else ' (not marked as starter, most starts)'} for {an}. "
                     if g['id'] in sheet else
                     f"Goalies not confirmed: listed the goalie with the most starts this season, {gs_('home')} for {hn} and {gs_('away')} for {an}. "
-                    f"Skaters are the full lineup each team dressed in its last game (forwards and defence); {NHL_PENDING}; the file is rebuilt when the NHL game sheet lists who dressed. ")
+                    f"Skaters are everyone each team dressed in its last three games and still has on its roster (forwards and defence); {NHL_PENDING}; the file is rebuilt when the NHL game sheet lists who dressed. ")
                  + f"Records, standings, schedules, rosters, birth dates and every player number (season and career goals and games, vs the opponent, at home/on the road, last goal dates) are counted from the official NHL API game logs before this game; "
                  f"head-to-head dates cover {seasons[-1][:4]}-{seasons[-1][6:]} onward. "
                  + ("Coach career games and wins carried over from the previous match file, brought up to date with this season's NHL results." if coaches_ok else "Coach career numbers not filled for a coach with no earlier match file.")
@@ -423,7 +430,13 @@ def epl_game(DATE, e, S, comp, confirmed, old):
     else:
         squads, src = {}, {}
         for tid in (hid, aid):
-            last = teams[tid][-1]; squads[tid] = EV[last['id']]['rosters'].get(tid, []); src[tid] = last['date'][:10]
+            # everyone in the team's match-day squads of its last three league matches (one squad alone misses a player who was rested)
+            squads[tid], seen = [], set()
+            for last in reversed(teams[tid][-3:]):
+                for p in EV[last['id']]['rosters'].get(tid, []):
+                    if p['id'] not in seen:
+                        seen.add(p['id']); squads[tid].append(p)
+            src[tid] = teams[tid][-3]['date'][:10] if len(teams[tid]) >= 3 else teams[tid][0]['date'][:10]
     ATH = dict(pmap(lambda i: (i, (lambda a: {k: a.get(k) for k in ('fullName', 'dateOfBirth')})(get(f'https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/athletes/{i}'))), [p['id'] for v in squads.values() for p in v]))
     res = {}
     for tid, L in teams.items():
@@ -481,7 +494,7 @@ def epl_game(DATE, e, S, comp, confirmed, old):
     lt, tz = local(utc_of(e['date']), 'uk'); tm = lt.strftime('%H:%M')
     venue = re.sub(r'^The ', '', fold(S.get('gameInfo', {}).get('venue', {}).get('fullName') or ''))
     sq = ('Players are both confirmed match-day squads (starting XI and substitutes, ESPN). ' if confirmed else
-          f"{PENDING}: players are each team's match-day squad (starting XI and substitutes, ESPN) from its last league match, {hn} on {dayname(src[hid])[4:-5]} and {an} on {dayname(src[aid])[4:-5]}; the file is rebuilt once the line-ups are out. ")
+          f"{PENDING}: players are everyone in each team's match-day squads (starting XI and substitutes, ESPN) of its last three league matches, {hn} since {dayname(src[hid])[4:-5]} and {an} since {dayname(src[aid])[4:-5]}; the file is rebuilt once the line-ups are out. ")
     notes = (f"Premier League, {dayname(DATE)} {clock(tm)}{' (UK)' if tz else ''} at the {venue}. {hn} {ordn(pos(hn))} ({pts(hn)} pts, {hw}-{hd}-{hl}); last three: {form(H)}. "
              f"{an} {ordn(pos(an))} ({pts(an)} pts, {aw}-{ad}-{al}); last three: {form(A)}. " + sq +
              "Records, positions, last win/draw/loss dates and every player's season league goals and last goal dates are counted from ESPN's results and match events this season (own goals not counted). "
