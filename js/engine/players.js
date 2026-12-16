@@ -173,7 +173,8 @@ function decodePlayers(ctx) {
     for (const x of twins.slice(0, 2)) pf.push({ twin: true, n: x.n, text: `Birthday twin: ${rd(x.mine[0])} and ${rd(x.theirs[0])}, and the match is ${x.n} days ${x.how} ${x.famous}'s birthday (born ${x.born}).`, w: 60 });
     if (jc) pf.push({ jersey: true, n: jc.jersey, text: `${p.name} wears #${jc.jersey}: ${jc.why.join('; ')}.` });
     for (const m of matches) for (const h of m.sc.hits) if (h.hop === 0 || h.chainWith) pf.push({ n: m.e.n, chain: !!h.chainWith, text: h.chainWith ? `${cap1(h.t)}: the same span also gives ${h.chainWith.x.n}, ${h.chainWith.fact}. ${m.e.t}.` : `${cap1(h.t)} → ${m.e.t}`, w: h.chainWith ? 100 : h.wt });
-    scorers.push({ name: p.name, side: p.side, label: p.name, entries: list, matches, C: st.C, web: st.web, webSrc: st.webSrc, links: st.links, ...bl, zBase: bl.z, z: bl.z + jb + nd + tb + sdb + stb, zRec: bl.z + jb + nd + tb + sdb + stb, pctRec: bl.pct, gs: has(p.gs) ? +p.gs : 0, jersey: jc || null, dayName, twins, spanDay, story, echo, deep: deep.sort((a, b) => b.ties.length - a.ties.length || a.n - b.n), all, levels, forms: allForms, findings: pf.slice(0, 1).concat(pf.slice(1).sort((a, b) => (b.w || 0) - (a.w || 0))).slice(0, 8) });
+    const lgT = pd(p.lastGoal), drought = isNaN(lgT) ? null : Math.round((gt - lgT) / 864e5);
+    scorers.push({ name: p.name, side: p.side, label: p.name, drought, entries: list, matches, C: st.C, web: st.web, webSrc: st.webSrc, links: st.links, ...bl, zBase: bl.z, z: bl.z + jb + nd + tb + sdb + stb, zRec: bl.z + jb + nd + tb + sdb + stb, pctRec: bl.pct, gs: has(p.gs) ? +p.gs : 0, jersey: jc || null, dayName, twins, spanDay, story, echo, deep: deep.sort((a, b) => b.ties.length - a.ties.length || a.n - b.n), all, levels, forms: allForms, findings: pf.slice(0, 1).concat(pf.slice(1).sort((a, b) => (b.w || 0) - (a.w || 0))).slice(0, 8) });
   }
   // strength: one third each of record numbers (vs random, with name bonuses), gold/silver name links and season goals,
   // each ranked among this match's players. Over 4 EPL seasons the top player scored 34.9% of the time (records alone 26.5%, random 23.3%)
@@ -185,10 +186,14 @@ function decodePlayers(ctx) {
     scorers.forEach((p, i) => { p.mix = { rec: a[i], links: b[i], goals: c[i] }; p.pct = m[i]; p.z = sd > 0 ? (m[i] - mu) / sd : 0; });
   }
   scorers.sort((a, b) => b.z - a.z);
+  // form gate (user's choice, 16 Dec 2026): the pick and "Solid" need a league goal this season and, when the date is known,
+  // a goal in the last s.formDays days (45). Past seasons: Premier League #1 hit 17.4% -> 20.9% (2025-26), 10.0% -> 15.1% (2026-27); NHL about the same
+  const fd = s.formDays ?? 45;
+  scorers.forEach(p => { p.form = fd <= 0 || (p.gs > 0 && (p.drought == null || p.drought <= fd)); });
   // "Solid": the few players who stand clearly above this match's field, like a team lean (display only, never changes the scorer pick)
   const solidZ = s.solidZ ?? 1.5, solidMax = s.solidMax ?? 3;
   scorers.forEach(p => { p.solid = false; });
-  scorers.filter(p => p.z >= solidZ).slice(0, solidMax).forEach(p => { p.solid = true; });
-  const scorerPick = scorers[0] && scorers[0].z >= (s.scorerZ ?? 1.5) ? scorers[0] : null;
+  scorers.filter(p => p.z >= solidZ && p.form).slice(0, solidMax).forEach(p => { p.solid = true; });
+  const top = scorers.find(p => p.form), scorerPick = top && top.z >= (s.scorerZ ?? 1.5) ? top : null;
   return { scorers, scorerPick };
 }

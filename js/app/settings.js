@@ -16,6 +16,7 @@ function renderSettings() {
       <label>Lead a draw needs to be the pick (points)<input type="number" step="1" min="0" data-set="drawGap" value="${st.drawGap ?? 10}"></label>
       <label>Strength needed for a lean (1 is strong)<input type="number" step="0.25" data-set="minZ" value="${st.minZ}"></label>
       <label>Strength needed for a scorer pick<input type="number" step="0.25" data-set="scorerZ" value="${st.scorerZ}"></label>
+      <label>Scorer pick needs a goal within (days, 0 = off)<input type="number" step="1" min="0" data-set="formDays" value="${st.formDays ?? 45}"></label>
       <label>Peak links in the decode<select data-set="peakW">${[[0, 'Marked only'], [1, 'Record counts twice (default)'], [2, 'Record counts three times']].map(([v, l]) => `<option value="${v}"${(st.peakW ?? 1) == v ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
     <div class="checks" style="margin-top:12px">${[['scoresOn', 'Decode the score'], ['tune', 'Tune rule weights and percentages from my track record (off: the decode alone, untuned)'], ['affinity', 'A team\'s own names count more toward its own result']].map(([k, l]) => flag(k, l)).join('')}</div>`)}
   ${group('What counts for the result', 'Sources that feed the match result. Players always count for goalscorers.', `<div class="checks">${[['teamUsesCoaches', 'Coaches\' names and dates'], ['teamUsesPlayers', 'Players\' names and dates'], ['useLib', 'The phrase library'], ['useEvents', 'The event library']].map(([k, l]) => flag(k, l)).join('')}</div>
