@@ -28,16 +28,20 @@ const CIPHERS = {
   rsqr: { name: 'Reverse Squares', short: 'Rev Squares', v: i => (26 - i) ** 2, on: false },
   sum:  { name: 'Sumerian', short: 'Sumerian', v: i => (i + 1) * 6, on: false },
   rsum: { name: 'Reverse Sumerian', short: 'Rev Sumerian', v: i => (26 - i) * 6, on: false },
+  // case-aware (the letter as written): Capitals Mixed A=1 a=2 B=3 b=4 ... ("Houston" = 223); Capitals Added a=1..z=26, A=27..Z=52
+  capm: { name: 'Capitals Mixed', short: 'Caps Mixed', v: i => 2 * i + 2, vc: (i, up) => up ? 2 * i + 1 : 2 * i + 2, on: false },
+  capa: { name: 'Capitals Added', short: 'Caps Added', v: i => i + 1, vc: (i, up) => up ? i + 27 : i + 1, on: false },
 };
 // numbers inside a phrase count at face value ("August 25th" -> +25), like Gematrinator
 function gem(phrase, key) {
   const c = CIPHERS[key]; let s = 0;
-  const t = fold(phrase).toLowerCase();
+  const f = fold(phrase), t = f.toLowerCase();
   for (const m of t.match(/\d+/g) || []) s += +m;
+  if (c.vc) { for (const ch of f) { const i = A.indexOf(ch.toLowerCase()); if (i >= 0) s += c.vc(i, ch !== ch.toLowerCase()); } return s; }
   for (const ch of t) { const i = A.indexOf(ch); if (i >= 0) s += c.v(i); }
   return s;
 }
 function letters(phrase, key) {
   const c = CIPHERS[key];
-  return [...fold(phrase)].map(ch => { const i = A.indexOf(ch.toLowerCase()); return i >= 0 ? [ch, c.v(i)] : null; }).filter(Boolean);
+  return [...fold(phrase)].map(ch => { const i = A.indexOf(ch.toLowerCase()); return i >= 0 ? [ch, c.vc ? c.vc(i, ch !== ch.toLowerCase()) : c.v(i)] : null; }).filter(Boolean);
 }

@@ -1349,6 +1349,28 @@ PRESETS.push({
     "o": 2,
     "t": "",
     "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Vegas Golden Knights",
+    "split": "all-time",
+    "w": 420,
+    "d": "",
+    "l": 232,
+    "o": 83,
+    "t": 0,
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "San Jose Sharks",
+    "split": "all-time",
+    "w": 1218,
+    "d": "",
+    "l": 1158,
+    "o": 224,
+    "t": 121,
+    "pts": ""
    }
   ],
   "keyDates": [],

@@ -1349,6 +1349,28 @@ PRESETS.push({
     "o": 4,
     "t": "",
     "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Colorado Avalanche",
+    "split": "all-time",
+    "w": 1785,
+    "d": "",
+    "l": 1449,
+    "o": 182,
+    "t": 261,
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "New York Islanders",
+    "split": "all-time",
+    "w": 1899,
+    "d": "",
+    "l": 1760,
+    "o": 225,
+    "t": 347,
+    "pts": ""
    }
   ],
   "keyDates": [],

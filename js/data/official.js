@@ -11,21 +11,21 @@ const OFFICIAL = {
    "away": "Vancouver Canucks win"
   },
   "proj": {
-   "home": 0.575,
-   "away": 0.425
+   "home": 0.535,
+   "away": 0.465
   },
   "z": {
-   "home": 1.491,
-   "away": 0.739
+   "home": 0.946,
+   "away": 0.591
   },
-  "lean": "home",
+  "lean": null,
   "scorePick": "7-1",
   "scorer": "Mikael Granlund",
   "solid": [
    "Leo Carlsson",
    "Cutter Gauthier"
   ],
-  "at": "2026-12-16T03:42:10Z",
+  "at": "2026-12-16T14:57:13Z",
   "kick": "2026-12-17T02:00:00.000Z"
  },
  "boston-bruins-florida-panthers-2026-12-15": {
@@ -92,12 +92,12 @@ const OFFICIAL = {
    "away": "New York Islanders win"
   },
   "proj": {
-   "home": 0.641,
-   "away": 0.359
+   "home": 0.637,
+   "away": 0.363
   },
   "z": {
-   "home": 3.54,
-   "away": 2.086
+   "home": 3.384,
+   "away": 1.978
   },
   "lean": "home",
   "scorePick": "5-4",
@@ -105,7 +105,7 @@ const OFFICIAL = {
   "solid": [
    "Artturi Lehkonen"
   ],
-  "at": "2026-12-16T14:56:33Z",
+  "at": "2026-12-16T14:58:26Z",
   "kick": "2026-12-17T02:00:00.000Z"
  },
  "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
@@ -278,12 +278,12 @@ const OFFICIAL = {
    "away": "New York Rangers win"
   },
   "proj": {
-   "home": 0.578,
-   "away": 0.422
+   "home": 0.517,
+   "away": 0.483
   },
   "z": {
-   "home": 0.772,
-   "away": -0.012
+   "home": 0.516,
+   "away": 0.345
   },
   "lean": null,
   "scorePick": "5-2",
@@ -292,7 +292,7 @@ const OFFICIAL = {
    "Travis Konecny",
    "Mika Zibanejad"
   ],
-  "at": "2026-12-16T03:42:10Z",
+  "at": "2026-12-16T14:57:13Z",
   "kick": "2026-12-17T00:30:00.000Z"
  },
  "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": {
@@ -385,21 +385,21 @@ const OFFICIAL = {
    "away": "San Jose Sharks win"
   },
   "proj": {
-   "home": 0.553,
-   "away": 0.447
+   "home": 0.518,
+   "away": 0.482
   },
   "z": {
-   "home": 1.133,
-   "away": 0.606
+   "home": 1.041,
+   "away": 0.859
   },
-  "lean": "home",
+  "lean": null,
   "scorePick": "5-2",
   "scorer": "Will Smith",
   "solid": [
    "Mark Stone",
    "Ivar Stenberg"
   ],
-  "at": "2026-12-16T03:42:10Z",
+  "at": "2026-12-16T14:57:13Z",
   "kick": "2026-12-17T03:00:00.000Z"
  }
 };
