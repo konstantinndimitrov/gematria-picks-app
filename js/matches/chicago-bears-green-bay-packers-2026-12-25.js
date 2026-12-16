@@ -55,7 +55,7 @@ PRESETS.push({
     "born": "2003-12-12",
     "gs": 5,
     "lastGoal": "2026-12-13",
-    "lastHome": "2026-11-09",
+    "lastHome": "2026-11-08",
     "lastAway": "2026-12-13",
     "aliases": "",
     "signed": ""
@@ -93,8 +93,8 @@ PRESETS.push({
     "jersey": 11,
     "born": "1988-02-17",
     "gs": 1,
-    "lastGoal": "2026-09-29",
-    "lastHome": "2026-09-29",
+    "lastGoal": "2026-09-28",
+    "lastHome": "2026-09-28",
     "lastAway": "",
     "aliases": "",
     "signed": ""
@@ -146,7 +146,7 @@ PRESETS.push({
     "born": "1994-08-08",
     "gs": 2,
     "lastGoal": "2026-12-13",
-    "lastHome": "2026-09-29",
+    "lastHome": "2026-09-28",
     "lastAway": "2026-12-13",
     "aliases": "",
     "signed": ""
@@ -223,8 +223,8 @@ PRESETS.push({
     "jersey": 1,
     "born": "1999-04-19",
     "gs": 1,
-    "lastGoal": "2026-11-09",
-    "lastHome": "2026-11-09",
+    "lastGoal": "2026-11-08",
+    "lastHome": "2026-11-08",
     "lastAway": "",
     "aliases": "",
     "signed": ""
@@ -269,8 +269,8 @@ PRESETS.push({
     "jersey": 0,
     "born": "2003-08-01",
     "gs": 8,
-    "lastGoal": "2026-12-14",
-    "lastHome": "2026-12-14",
+    "lastGoal": "2026-12-13",
+    "lastHome": "2026-12-13",
     "lastAway": "2026-12-06",
     "aliases": "",
     "signed": ""
@@ -282,8 +282,8 @@ PRESETS.push({
     "jersey": 8,
     "born": "1998-02-11",
     "gs": 4,
-    "lastGoal": "2026-12-14",
-    "lastHome": "2026-12-14",
+    "lastGoal": "2026-12-13",
+    "lastHome": "2026-12-13",
     "lastAway": "2026-10-25",
     "aliases": "",
     "signed": ""
@@ -308,8 +308,8 @@ PRESETS.push({
     "jersey": 85,
     "born": "2000-11-03",
     "gs": 3,
-    "lastGoal": "2026-10-30",
-    "lastHome": "2026-10-30",
+    "lastGoal": "2026-10-29",
+    "lastHome": "2026-10-29",
     "lastAway": "2026-10-25",
     "aliases": "",
     "signed": ""
@@ -334,8 +334,8 @@ PRESETS.push({
     "jersey": 10,
     "born": "1998-11-02",
     "gs": 3,
-    "lastGoal": "2026-12-14",
-    "lastHome": "2026-12-14",
+    "lastGoal": "2026-12-13",
+    "lastHome": "2026-12-13",
     "lastAway": "2026-11-08",
     "aliases": "",
     "signed": ""
@@ -425,8 +425,8 @@ PRESETS.push({
     "jersey": 9,
     "born": "1999-05-12",
     "gs": 10,
-    "lastGoal": "2026-12-14",
-    "lastHome": "2026-12-14",
+    "lastGoal": "2026-12-13",
+    "lastHome": "2026-12-13",
     "lastAway": "2026-12-06",
     "aliases": "",
     "signed": ""
@@ -523,10 +523,10 @@ PRESETS.push({
    "lastWin": "2026-12-13",
    "lastLoss": "2026-10-11",
    "lastDraw": "",
-   "lastWinVs": "2026-01-11",
+   "lastWinVs": "2026-01-10",
    "lastLossVs": "2026-10-11",
    "lastDrawVs": "",
-   "lastWinVsVenue": "2026-01-11",
+   "lastWinVsVenue": "2026-01-10",
    "lastLossVsVenue": ""
   },
   "away": {
@@ -535,13 +535,13 @@ PRESETS.push({
    "city": "Green Bay, Wisconsin",
    "firstGame": "2026-09-13",
    "lastWin": "2026-12-06",
-   "lastLoss": "2026-12-14",
+   "lastLoss": "2026-12-13",
    "lastDraw": "",
    "lastWinVs": "2026-10-11",
-   "lastLossVs": "2026-01-11",
+   "lastLossVs": "2026-01-10",
    "lastDrawVs": "",
    "lastWinVsVenue": "",
-   "lastLossVsVenue": "2026-01-11"
+   "lastLossVsVenue": "2026-01-10"
   }
  }
 });
