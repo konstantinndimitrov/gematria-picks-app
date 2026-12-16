@@ -43,6 +43,24 @@ def get(u, keep=False):
     return d
 
 
+
+_FT = None
+def nhl_franchise(abbrev):
+    """All-time regular-season totals of the franchise the team belongs to (every city and name it has had)."""
+    global _FT
+    if _FT is None:
+        try:
+            rows = get('https://records.nhl.com/site/api/franchise-team-totals?cayenneExp=gameTypeId=2%20and%20activeFranchise=1')['data']
+        except Exception:
+            rows = []
+        by = {}
+        for r in rows:
+            f = by.setdefault(r['franchiseId'], {'wins': 0, 'losses': 0, 'otl': 0, 'ties': 0, 'codes': set()})
+            f['wins'] += r.get('wins') or 0; f['losses'] += r.get('losses') or 0; f['otl'] += r.get('overtimeLosses') or 0; f['ties'] += r.get('ties') or 0
+            if r.get('lastSeasonId') is None: f['codes'].add(r.get('triCode'))
+        _FT = {c: f for f in by.values() for c in f['codes']}
+    return _FT.get(abbrev)
+
 def pmap(fn, items, n=10):
     with cf.ThreadPoolExecutor(n) as ex:
         return list(ex.map(fn, items))
@@ -336,6 +354,10 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
         rec = lambda sd, who, sp, w, l, o, pts: {'side': sd, 'who': who, 'split': sp, 'w': w, 'd': '', 'l': l, 'o': o, 't': '', 'pts': pts}
         recs = [rec('home', hn, 'season', hs['wins'], hs['losses'], hs['otLosses'], hs['points']), rec('away', an, 'season', as_['wins'], as_['losses'], as_['otLosses'], as_['points']),
                 rec('home', hn, 'at home', hs['homeWins'], hs['homeLosses'], hs['homeOtLosses'], ''), rec('away', an, 'on the road', as_['roadWins'], as_['roadLosses'], as_['roadOtLosses'], '')]
+        for sd, t, who in (('home', h, hn), ('away', a, an)):  # franchise all-time regular-season record, as published before the game
+            ft = nhl_franchise(t)
+            if ft:
+                recs.append({**rec(sd, who, 'all-time', ft['wins'], ft['losses'], ft['otl'], ''), 't': ft['ties']})
         nums = [{'label': f'{hn} division position', 'value': hs['divisionSequence']}, {'label': f'{an} division position', 'value': as_['divisionSequence']},
                 {'label': f'{hn} conference position', 'value': hs['conferenceSequence']}, {'label': f'{an} conference position', 'value': as_['conferenceSequence']}]
         h2h = [x for x in gh if res(x, h)[1] == a]; lm = h2h[-1] if h2h else None
