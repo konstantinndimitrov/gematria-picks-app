@@ -1,6 +1,33 @@
 /* The official decode of each prepared match: default settings, frozen before kickoff by tools/check.py.
    The Track record and the Misses page use these, so every browser shows the same picks. */
 const OFFICIAL = {
+ "anaheim-ducks-vancouver-canucks-2026-12-16": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Anaheim Ducks win",
+   "away": "Vancouver Canucks win"
+  },
+  "proj": {
+   "home": 0.575,
+   "away": 0.425
+  },
+  "z": {
+   "home": 1.491,
+   "away": 0.739
+  },
+  "lean": "home",
+  "scorePick": "7-1",
+  "scorer": "Mikael Granlund",
+  "solid": [
+   "Leo Carlsson",
+   "Cutter Gauthier"
+  ],
+  "at": "2026-12-16T03:42:10Z",
+  "kick": "2026-12-17T02:00:00.000Z"
+ },
  "boston-bruins-florida-panthers-2026-12-15": {
   "outs": [
    "home",
@@ -215,6 +242,33 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
+ "philadelphia-flyers-new-york-rangers-2026-12-16": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Philadelphia Flyers win",
+   "away": "New York Rangers win"
+  },
+  "proj": {
+   "home": 0.578,
+   "away": 0.422
+  },
+  "z": {
+   "home": 0.772,
+   "away": -0.012
+  },
+  "lean": null,
+  "scorePick": "5-2",
+  "scorer": "J.T. Miller",
+  "solid": [
+   "Travis Konecny",
+   "Mika Zibanejad"
+  ],
+  "at": "2026-12-16T03:42:10Z",
+  "kick": "2026-12-17T00:30:00.000Z"
+ },
  "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": {
   "outs": [
    "home",
@@ -294,5 +348,32 @@ const OFFICIAL = {
   ],
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T02:00:00.000Z"
+ },
+ "vegas-golden-knights-san-jose-sharks-2026-12-16": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Vegas Golden Knights win",
+   "away": "San Jose Sharks win"
+  },
+  "proj": {
+   "home": 0.553,
+   "away": 0.447
+  },
+  "z": {
+   "home": 1.133,
+   "away": 0.606
+  },
+  "lean": "home",
+  "scorePick": "5-2",
+  "scorer": "Will Smith",
+  "solid": [
+   "Mark Stone",
+   "Ivar Stenberg"
+  ],
+  "at": "2026-12-16T03:42:10Z",
+  "kick": "2026-12-17T03:00:00.000Z"
  }
 };
