@@ -82,6 +82,32 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
+ "colorado-avalanche-new-york-islanders-2026-12-16": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Colorado Avalanche win",
+   "away": "New York Islanders win"
+  },
+  "proj": {
+   "home": 0.637,
+   "away": 0.363
+  },
+  "z": {
+   "home": 3.384,
+   "away": 1.978
+  },
+  "lean": "home",
+  "scorePick": "5-4",
+  "scorer": "Gabriel Landeskog",
+  "solid": [
+   "Artturi Lehkonen"
+  ],
+  "at": "2026-12-16T14:58:26Z",
+  "kick": "2026-12-17T02:00:00.000Z"
+ },
  "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
   "outs": [
    "home",
