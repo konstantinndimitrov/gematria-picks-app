@@ -824,3 +824,4 @@ button.lvc.on{border-color:var(--accent-line);color:var(--accent);background:var
 .fx-skip:hover{color:var(--ink);border-color:var(--accent-line)}
 .fx-skip:focus-visible{box-shadow:var(--focus);outline:none}
 #fxBtn{display:inline-flex;align-items:center;gap:6px}
+.pc-nm em.cold{color:var(--ink-3);font-weight:500}
