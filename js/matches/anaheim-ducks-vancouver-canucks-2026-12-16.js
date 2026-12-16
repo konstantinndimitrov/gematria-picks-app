@@ -1318,6 +1318,28 @@ PRESETS.push({
     "o": 2,
     "t": "",
     "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Anaheim Ducks",
+    "split": "all-time",
+    "w": 1165,
+    "d": "",
+    "l": 1054,
+    "o": 230,
+    "t": 107,
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Vancouver Canucks",
+    "split": "all-time",
+    "w": 1847,
+    "d": "",
+    "l": 1942,
+    "o": 211,
+    "t": 391,
+    "pts": ""
    }
   ],
   "keyDates": [],
