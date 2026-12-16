@@ -463,7 +463,26 @@ function analyze(g, s) {
     if (hits) primeChains.push({ src: c.src, steps, hits, fed });
   }
   primeChains.sort((a, b) => (b.fed > 0) - (a.fed > 0) || b.hits - a.hits || b.steps.length - a.steps.length);
-  return { base, outs, outcomes, ranked, lean, gap, peaks, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
+  /* key numbers (triangulation): a record or score number reached by 3+ different KINDS of source,
+     e.g. a name in a cipher + a date span + the date numerology. Prime/composite steps count as a bridge.
+     Shown as a marker and in the Story; it does not change the shares. */
+  const KIND = x => x.nw ? 'Number words' : x.ph ? 'Gematria' : x.fam != null ? 'Date spans' : (x.cat === 'num' || x.cat === 'doy' || x.cat === 'datec') ? 'Date numerology' : x.cat === 'sky' ? 'Moon' : /^ev_|^ann$|^club$|^season$/.test(x.cat) ? 'Event dates' : 'Counts';
+  const feedsOf = new Map(), feed = (n, f) => { if (!feedsOf.has(n)) feedsOf.set(n, []); feedsOf.get(n).push(f); };
+  for (const o of outs) for (const e of outcomes[o].entries) feed(e.n, { o, label: outcomes[o].label, t: e.t, rec: true });
+  for (const sc of scores) { const hi = Math.max(sc.h, sc.a), lo = Math.min(sc.h, sc.a), n1 = +`${hi}${lo}`, n2 = +`${sc.h}${sc.a}`; feed(n1, { o: sc.o, label: `${sc.label} score`, t: `${hi}-${lo} read as ${n1}` }); if (n2 !== n1) feed(n2, { o: sc.o, label: `${sc.label} score`, t: `${sc.h}-${sc.a} (home first) read as ${n2}` }); }
+  const keyNums = [];
+  for (const [n, fd] of feedsOf) {
+    // 20+ only (small numbers meet three kinds by chance); the three kinds must be direct and include a name in a cipher and a date
+    if (n < Math.max(20, s.minNum ?? 8)) continue;
+    const m = new Map(); for (const x of byNum.get(n) || []) { if (!teamSource(x) || x.hop > 1) continue; const k0 = x.key; if (!m.has(k0) || x.hop < m.get(k0).hop) m.set(k0, x); }
+    const srcs = [...m.values()], kinds = new Set(srcs.filter(x => !x.hop).map(KIND));
+    if (kinds.size < 3 || !kinds.has('Gematria') || !(kinds.has('Date spans') || kinds.has('Date numerology'))) continue;
+    const os = new Set(fd.filter(f => f.rec).map(f => f.o));
+    keyNums.push({ n, kinds: [...kinds], srcs: srcs.sort((x, y) => x.hop - y.hop || KIND(x).localeCompare(KIND(y))).map(x => ({ t: x.t, kind: x.hop ? 'Prime bridge' : KIND(x), cat: x.cat, hop: x.hop, chain: x.chain, owner: x.owner })), feeds: fd, outs: [...os], w: kinds.size * 10 + Math.min(srcs.length, 12) });
+  }
+  keyNums.sort((x, y) => y.w - x.w || x.n - y.n);
+  for (const o of outs) outcomes[o].keys = keyNums.filter(k => k.outs.length === 1 && k.outs[0] === o).length;
+  return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, gap, peaks, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
     sky: sk, moonSign, ruler, weekday: wd, dateLabel: fmt(gt), doy: dy, left, bln: bln(ms) };
 }
 

@@ -19,7 +19,7 @@ function dotPlot() {
     <div class="dscale"><span>0%</span><span>50%</span><span>100%</span></div>
     <ul class="dleg">${R.outs.map(o => `<li><i style="--c:${OC[o]}"></i>${esc(R.outcomes[o].label)} <b class="num">${pc(R.outcomes[o].pct)}</b></li>`).join('')}</ul></div>`;
 }
-let dTab = 'why', arcPicked = false;
+let dTab = 'story', arcPicked = false;
 function moveMark(animate = true) {
   const tabs = document.querySelector('#predBody .dtabs'), on = tabs?.querySelector('[aria-selected=true]'), m = tabs?.querySelector('.mark'); if (!on || !m) return;
   if (!animate) m.style.transition = 'none';
@@ -30,5 +30,5 @@ function setDTab(k) {
   dTab = k; const body = $('predBody');
   body.querySelectorAll('[data-dtab]').forEach(b => b.setAttribute('aria-selected', b.dataset.dtab === k));
   body.querySelectorAll('.pane').forEach(p => { const on = p.dataset.pane === k; p.hidden = !on; if (on && !motionOff()) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); } });
-  moveMark(); if (k === 'map') { webVB = null; drawWeb(); } if (k === 'mind') drawMind(); if (k === 'scores') animOnce(body.querySelector('.smap'), 'sc'); if (k === 'why') stagger(body, '.pane[data-pane=why] .find');
+  moveMark(); if (k === 'map') { webVB = null; drawWeb(); } if (k === 'mind') drawMind(); if (k === 'scores') animOnce(body.querySelector('.smap'), 'sc'); if (k === 'why') stagger(body, '.pane[data-pane=why] .find'); if (k === 'story') stagger(body, '.story .st-sec');
 }
