@@ -19,6 +19,7 @@
 .dx-pick>b{font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .dx-flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .dx-flag{font-size:var(--t-12);color:var(--ink-2);background:var(--bg-2);border-radius:999px;padding:3px 10px}
+.dx-flag.swap{color:var(--accent);background:color-mix(in oklab,var(--accent) 14%,transparent)}
 .dx-flag.warn{color:var(--warn);background:color-mix(in oklab,var(--warn) 14%,transparent)}
 
 .dx-bar{display:flex;gap:3px;height:58px}
