@@ -14,7 +14,7 @@ function renderPlayers() {
     return `<div class="pc${open ? ' open' : ''}${sp === p ? ' pick' : ''}" style="--c:${OC[p.side] || 'var(--draw)'}">
       <button class="pc-head" data-player="${esc(p.name)}" aria-expanded="${open}" aria-controls="pDetail">
         <span class="pc-sh num">${j !== '' && j != null ? esc(j) : '–'}</span>
-        <span class="pc-main"><span class="pc-nm">${esc(p.name)}${sp === p ? '<em>Pick</em>' : p.solid ? '<em class="solid">Solid</em>' : ''}</span><span class="pc-top">${esc(pTeaser(p.findings[0]?.text) || 'No connection yet')}</span></span>
+        <span class="pc-main"><span class="pc-nm">${esc(p.name)}${sp === p ? '<em>Pick</em>' : p.solid ? '<em class="solid">Solid</em>' : p.form === false ? `<em class="cold">${p.gs > 0 ? `No goal in ${p.drought} days` : 'No goal this season'}</em>` : ''}</span><span class="pc-top">${esc(pTeaser(p.findings[0]?.text) || 'No connection yet')}</span></span>
         ${ring(p)}<span class="pc-chev" aria-hidden="true"></span></button>
       ${open ? '<div class="pdrop" id="pDetail"></div>' : ''}</div>`; };
   const team = sd => { const tp = ps.filter(p => p.side === sd); return tp.length ? `<section class="pteam" style="--c:${OC[sd]}"><header><b>${esc(nm(sd))}</b><span>${tp.length} player${tp.length === 1 ? '' : 's'}</span></header>${tp.sort((a, b) => b.pct - a.pct).map(card).join('')}</section>` : ''; };
