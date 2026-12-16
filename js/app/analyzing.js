@@ -3,8 +3,8 @@
 let fxWant = (() => { try { return !sessionStorage.getItem('gpFxSeen') && !motionOff(); } catch (e) { return false; } })();
 let FX = null;
 
-const FX_SPEED = 2.45;
-const FXT = { scan: [450, 4275], ciph: [4125, 8200], link: [8050, 12025], verd: [11875, 14675], end: 15125 }; // each of the three steps got 0.5 s more (1225 at FX_SPEED 2.45)
+const FX_SPEED = 3.15;
+const FXT = { scan: [450, 4275], ciph: [4125, 8200], link: [8050, 12025], verd: [11875, 14675], end: 15125 }; // at FX_SPEED 3.15 the whole run lasts about 5.5 s from open to close
 const fxClamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const fxEase = x => 1 - Math.pow(1 - fxClamp(x), 3);
 const fxInOut = x => { x = fxClamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -85,7 +85,7 @@ function playAnalyzing() {
   el.querySelector('.fx-skip').focus({ preventScroll: true });
   const frame = now => {
     if (!t0) t0 = now;
-    const t = (now - t0) * FX_SPEED; // the whole run lasts about 6.6 s from open to close; the verdict holds about 1.1 s
+    const t = (now - t0) * FX_SPEED; // the whole run lasts about 5.5 s from open to close; the verdict holds about 0.9 s
     draw(t);
     const si = t < FXT.ciph[0] + 150 ? 0 : t < FXT.link[0] + 150 ? 1 : 2;
     steps.forEach((s, i) => { s.classList.toggle('on', i === si && t < FXT.verd[0]); s.classList.toggle('done', i < si || t >= FXT.verd[0]); });
@@ -106,6 +106,38 @@ function playAnalyzing() {
     const noGlow = () => { ctx.shadowBlur = 0; };
     const ring = (r, col, w, a0 = 0, a1 = 360, dash) => { ctx.beginPath(); ctx.arc(c, c, r, rad(a0), rad(a1)); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); };
     const dot = (x, y, r, col) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); };
+    // ---- sacred geometry, drawn faint behind each stage ----
+    const circ = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke(); };
+    const at = (r, a) => P(r, a);
+    function flowerOfLife(r, a0, col, alpha) { // 19 circles on a hex grid, inside a bounding circle
+      ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = 1;
+      const pts = [[c, c]]; for (let k = 0; k < 6; k++) { pts.push(at(r, a0 + k * 60)); pts.push(at(r * 2, a0 + k * 60)); pts.push(at(r * Math.sqrt(3), a0 + 30 + k * 60)); }
+      for (const [x, y] of pts) circ(x, y, r); circ(c, c, r * 3); ctx.restore();
+    }
+    function metatron(d, a0, col, alpha, u) { // 13 circles of the Fruit of Life joined by every line
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 1;
+      const pts = [[c, c]]; for (let k = 0; k < 6; k++) pts.push(at(d, a0 + k * 60)); for (let k = 0; k < 6; k++) pts.push(at(d * 2, a0 + k * 60));
+      ctx.globalAlpha = alpha; for (const [x, y] of pts) circ(x, y, d / 2);
+      const L = []; for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) L.push([pts[i], pts[j]]);
+      ctx.globalAlpha = alpha * .7; const n = Math.floor(L.length * fxClamp(u));
+      for (let i = 0; i < n; i++) { const [[x0, y0], [x1, y1]] = L[i]; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
+      ctx.restore();
+    }
+    function goldenSpiral(rMax, a0, col, alpha, u) { // logarithmic spiral growing by phi every quarter turn
+      const b = Math.log((1 + Math.sqrt(5)) / 2) / 90, turns = 4 * 90, r0 = rMax / Math.exp(b * turns), end = turns * fxClamp(u);
+      ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = 1.4; ctx.beginPath();
+      for (let th = 0; th <= end; th += 3) { const [x, y] = at(r0 * Math.exp(b * th), a0 + th); th ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke(); ctx.restore();
+    }
+    function starPolygon(r, n, k, a0, col, alpha) { // {n/k} star, e.g. {12/5}
+      ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath();
+      for (let i = 0; i <= n; i++) { const [x, y] = at(r, a0 + (i * k % n) * 360 / n); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke(); ctx.restore();
+    }
+    function vesica(r, a0, col, alpha) { // two circles through each other's centres
+      ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = 1;
+      const [x0, y0] = at(r / 2, a0 + 90), [x1, y1] = at(r / 2, a0 - 90); circ(x0, y0, r); circ(x1, y1, r); ctx.restore();
+    }
 
     // ---- frame: bezel with turning ticks, and the split meter that fills over the whole run ----
     const boot = fxEase(t / 650), rot = t * .006;
@@ -126,6 +158,7 @@ function playAnalyzing() {
     if (kA > 0) {
       ctx.save(); ctx.beginPath(); ctx.arc(c, c, R0 * .97, 0, Math.PI * 2); ctx.clip(); ctx.globalAlpha = kA;
       const grow = fxEase(uA * 3);
+      flowerOfLife(R0 * .3 * grow, t * .004, C.acc, kA * .16); vesica(s * .09 * grow, -t * .01, C.home, kA * .3);
       for (let r = .2; r < .95; r += .18) ring(R0 * r * grow, C.line, 1);
       for (let a = 0; a < 360; a += 30) { const [x, y] = P(R0 * .97 * grow, a); ctx.beginPath(); ctx.moveTo(c, c); ctx.lineTo(x, y); ctx.strokeStyle = C.line; ctx.lineWidth = a % 90 ? .6 : 1; ctx.stroke(); }
       const swept = uA * 1.75 * 360, lead = swept % 360;
@@ -182,6 +215,7 @@ function playAnalyzing() {
           if (pr >= 1) { const [tx, ty] = P(r, end + 6); text(String(cp.v), tx, ty, cols[i], s * .015, 600, true, 'left', kB); }
         }
       });
+      metatron(R0 * .29, 30 + uB * 40, C.acc2, kB * .3, uB * 1.6); // Metatron's cube over the cipher rings, under the date ring and core
       // date ring turning the other way; key numbers lock gold, then thread into the core
       const rd = R0 * .55; ctx.globalAlpha = kB; ring(rd, C.acc, 1.4, 0, 360, [1, 6]);
       D.chips.forEach((cp, j) => {
@@ -221,6 +255,7 @@ function playAnalyzing() {
     // ---- stage 3: constellation core, then the verdict ----
     const kC = fxClamp((t - FXT.link[0]) / 320), uC = fxU(t, FXT.link), vV = fxEase(fxU(t, FXT.verd));
     if (kC > 0) {
+      starPolygon(R0 * .78, 12, 5, -t * .003, C.acc, kC * .12); goldenSpiral(R0 * .72, t * .005, C.gold, kC * .34, uC * 1.3);
       ctx.globalAlpha = kC;
       // ring of bars that beats with the links
       const beat = D.nodes.reduce((e, nd) => { const d = uC - (nd.at + .22); return e + (d > 0 && d < .05 ? 1 - d / .05 : 0); }, 0);
