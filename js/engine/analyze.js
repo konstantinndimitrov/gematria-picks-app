@@ -32,7 +32,7 @@ function analyze(g, s) {
   const dateAsNum = (t, label, cat, owner) => { const [M, D] = md2(t); add(+`${M}${D}`, `${label} ${M}/${D} → ${M}${D}`, cat, owner); if (M !== D) add(+`${D}${M}`, `${label} ${D}/${M} → ${D}${M}`, cat, owner); };
   const teams = { home: g.home || {}, away: g.away || {} };
   const nameOf = side => teams[side].name || (side === 'home' ? 'Home' : 'Away');
-  for (const side of ['home', 'away']) { const t = teams[side]; phrase(t.name, 'team', side); for (const a of String(t.aliases || '').split(',')) phrase(a, 'team', side); phrase(t.city, 'team', side); }
+  for (const side of ['home', 'away']) { const t = teams[side], ow = s.nameSwap ? (side === 'home' ? 'away' : 'home') : side; phrase(t.name, 'team', ow); for (const a of String(t.aliases || '').split(',')) phrase(a, 'team', ow); phrase(t.city, 'team', ow); } // nameSwap: each team's names credited to the other (Swap check)
   if (s.useLib) for (const p of s.library || []) phrase(p, 'lib');
 
   // the date itself
