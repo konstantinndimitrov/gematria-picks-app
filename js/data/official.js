@@ -55,6 +55,33 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
+ "boston-bruins-st-louis-blues-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Boston Bruins win",
+   "away": "St. Louis Blues win"
+  },
+  "proj": {
+   "home": 0.288,
+   "away": 0.712
+  },
+  "z": {
+   "home": -0.443,
+   "away": 1.821
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": "Jimmy Snuggerud",
+  "solid": [
+   "Pavel Buchnevich",
+   "Philip Broberg"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T00:00:00.000Z"
+ },
  "buffalo-sabres-calgary-flames-2026-12-15": {
   "outs": [
    "home",
@@ -135,6 +162,32 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
+ "columbus-blue-jackets-seattle-kraken-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Columbus Blue Jackets win",
+   "away": "Seattle Kraken win"
+  },
+  "proj": {
+   "home": 0.528,
+   "away": 0.472
+  },
+  "z": {
+   "home": 0.746,
+   "away": 0.462
+  },
+  "lean": null,
+  "scorePick": "7-3",
+  "scorer": "Matty Beniers",
+  "solid": [
+   "Jordan Eberle"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T00:00:00.000Z"
+ },
  "dallas-stars-washington-capitals-2026-12-15": {
   "outs": [
    "home",
@@ -186,6 +239,33 @@ const OFFICIAL = {
   ],
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:30:00.000Z"
+ },
+ "edmonton-oilers-dallas-stars-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Edmonton Oilers win",
+   "away": "Dallas Stars win"
+  },
+  "proj": {
+   "home": 0.704,
+   "away": 0.296
+  },
+  "z": {
+   "home": 1.862,
+   "away": -0.306
+  },
+  "lean": "home",
+  "scorePick": "4-2",
+  "scorer": "Jason Robertson",
+  "solid": [
+   "Wyatt Johnston",
+   "Jamie Benn"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T01:00:00.000Z"
  },
  "minnesota-wild-toronto-maple-leafs-2026-12-15": {
   "outs": [
@@ -268,6 +348,33 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
+ "new-jersey-devils-toronto-maple-leafs-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New Jersey Devils win",
+   "away": "Toronto Maple Leafs win"
+  },
+  "proj": {
+   "home": 0.744,
+   "away": 0.256
+  },
+  "z": {
+   "home": 1.418,
+   "away": -1.245
+  },
+  "lean": "home",
+  "scorePick": "7-3",
+  "scorer": "Timo Meier",
+  "solid": [
+   "Connor Brown",
+   "Arseny Gritsyuk"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T00:30:00.000Z"
+ },
  "philadelphia-flyers-new-york-rangers-2026-12-16": {
   "outs": [
    "home",
@@ -294,6 +401,32 @@ const OFFICIAL = {
   ],
   "at": "2026-12-16T14:57:13Z",
   "kick": "2026-12-17T00:30:00.000Z"
+ },
+ "pittsburgh-penguins-los-angeles-kings-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Pittsburgh Penguins win",
+   "away": "Los Angeles Kings win"
+  },
+  "proj": {
+   "home": 0.481,
+   "away": 0.519
+  },
+  "z": {
+   "home": 1.276,
+   "away": 1.469
+  },
+  "lean": null,
+  "scorePick": "2-4",
+  "scorer": "Ben Kindel",
+  "solid": [
+   "Kris Letang"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T00:00:00.000Z"
  },
  "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": {
   "outs": [
@@ -348,6 +481,59 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T01:00:00.000Z"
  },
+ "tampa-bay-lightning-calgary-flames-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Tampa Bay Lightning win",
+   "away": "Calgary Flames win"
+  },
+  "proj": {
+   "home": 0.681,
+   "away": 0.319
+  },
+  "z": {
+   "home": 1.363,
+   "away": -0.539
+  },
+  "lean": "home",
+  "scorePick": "7-2",
+  "scorer": "Jake Guentzel",
+  "solid": [
+   "Yegor Sharangovich"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T00:00:00.000Z"
+ },
+ "utah-mammoth-carolina-hurricanes-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Utah Mammoth win",
+   "away": "Carolina Hurricanes win"
+  },
+  "proj": {
+   "home": 0.316,
+   "away": 0.684
+  },
+  "z": {
+   "home": -0.775,
+   "away": 1.161
+  },
+  "lean": "away",
+  "scorePick": "2-4",
+  "scorer": "Dylan Guenther",
+  "solid": [
+   "Jackson Blake",
+   "Sean Walker"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T02:00:00.000Z"
+ },
  "utah-mammoth-new-york-islanders-2026-12-15": {
   "outs": [
    "home",
@@ -401,5 +587,31 @@ const OFFICIAL = {
   ],
   "at": "2026-12-16T14:57:13Z",
   "kick": "2026-12-17T03:00:00.000Z"
+ },
+ "washington-capitals-detroit-red-wings-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Washington Capitals win",
+   "away": "Detroit Red Wings win"
+  },
+  "proj": {
+   "home": 0.361,
+   "away": 0.639
+  },
+  "z": {
+   "home": -0.564,
+   "away": 0.864
+  },
+  "lean": null,
+  "scorePick": "1-5",
+  "scorer": "Boone Jenner",
+  "solid": [
+   "Emmitt Finnie"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T00:00:00.000Z"
  }
 };
