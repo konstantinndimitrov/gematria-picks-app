@@ -57,10 +57,10 @@ main,.strip{position:relative;z-index:1}
 .pills.mo-glbox button::after{display:none}
 
 /* page morph */
-::view-transition-old(root){animation:moVtOut .26s cubic-bezier(.4,0,1,1) both}
-::view-transition-new(root){animation:moVtIn .38s cubic-bezier(.2,.8,.2,1) both}
-@keyframes moVtOut{to{opacity:0;transform:scale(.985);filter:blur(3px)}}
-@keyframes moVtIn{from{opacity:0;transform:scale(1.015);filter:blur(3px)}}
+::view-transition-old(root){animation:moVtOut .16s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:moVtIn .26s cubic-bezier(.2,.8,.2,1) both}
+@keyframes moVtOut{to{opacity:0;transform:scale(.99)}}
+@keyframes moVtIn{from{opacity:0;transform:scale(1.01)}}
 .top{view-transition-name:side}#moBg{view-transition-name:mobg}#decor{view-transition-name:decor}
 ::view-transition-group(side),::view-transition-group(mobg),::view-transition-group(decor){animation:none}
 ::view-transition-old(side),::view-transition-old(mobg),::view-transition-old(decor){display:none}
