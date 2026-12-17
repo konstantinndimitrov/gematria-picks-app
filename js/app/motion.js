@@ -92,7 +92,7 @@ function moPlayDecode() {
   const v = document.querySelector('#predBody .dx-verdict'), head = document.querySelector('#predBody .dx-head'); if (!v || !head || motionOff()) return;
   const key = head.querySelector('.dx-teams')?.textContent + '|' + head.querySelector('.dx-meta')?.textContent; if (key === moMatch) return;
   if (document.querySelector('body > .fx') || $('v-prediction').hidden) return; // wait until the analyzing overlay has gone and Decode shows
-  moMatch = key;
+  moMatch = key; if (typeof SFX !== 'undefined') { SFX.shimmer(); setTimeout(SFX.lock, 650); }
   head.querySelectorAll('img.dx-logo').forEach((im, i) => { if (im.complete) return moShatter(im, i); im.style.opacity = '0'; im.addEventListener('load', () => moShatter(im, i), { once: true }); im.addEventListener('error', () => { im.style.opacity = ''; }, { once: true }); });
 }
 function moGlitch(el, done) {
