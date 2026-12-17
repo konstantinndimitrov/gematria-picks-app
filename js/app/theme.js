@@ -148,7 +148,7 @@ function applyTheme(force = false) {
   let el = $('decor'); if (!el) { el = document.createElement('div'); el.id = 'decor'; el.setAttribute('aria-hidden', 'true'); document.body.prepend(el); }
   snowStop(); el.className = mode === 'still' ? 'still' : ''; if (typeof decorChrome === 'function') decorChrome(mode, xmas);
   if (mode === 'off') { el.innerHTML = ''; return; }
-  el.innerHTML = GEO.bg() + (THEMES[sport] || (() => ''))(xmas);
+  el.innerHTML = (THEMES[sport] || (() => ''))(xmas); if (typeof moBg === 'function') moBg();
   if (xmas) snowStart(el, mode === 'still');
 }
 // the light/dark switch changes snow and line colours
