@@ -23,6 +23,7 @@ function renderSettings() {
     <details style="margin-top:8px"><summary>Rule types</summary><div class="checks" style="margin-top:4px">${Object.entries(GE.CATS).map(([k, l]) => `<label><input type="checkbox" data-cat="${k}"${st.cats[k] !== false ? ' checked' : ''}>${l}${st.tune === true && LW[k] ? ` <span class="muted small num">×${LW[k].toFixed(2)}</span>` : ''}</label>`).join('')}</div></details>`)}
   ${typeof sndSettingsHTML === 'function' ? sndSettingsHTML() : ''}
   ${group('Data', 'Appearance, backups and resetting.', `<div class="grid"><label>Theme<select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label>
+      <label>Card see-through <span class="small muted" data-see-v>${cardSee()}%</span><input type="range" min="0" max="90" step="5" data-see value="${cardSee()}"></label>
       <label>Decorations<select data-sact="decor">${[['on', 'On (snow from 1 Dec to 6 Jan)'], ['still', 'Still (no motion)'], ['off', 'Off']].map(([v, l]) => `<option value="${v}"${decorMode() === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button data-sact="backup">Download a backup</button><button data-sact="restore">Load a backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden><button data-sact="reset">${resetArmed ? 'Press again to reset settings' : 'Reset settings to defaults'}</button></div>
     <p class="small muted" style="margin-top:8px">Your settings and library are saved in this browser after every change and stay through site updates. Each browser and device keeps its own copy: use a backup to move them. The backup holds your picks, settings and loaded matches. Resetting keeps your picks, matches and seasons.</p>`)}</div>`;
@@ -60,3 +61,10 @@ $('setBody').addEventListener('input', e => {
   if (t.dataset.cip) st.ciphers[t.dataset.cip] = t.checked; else if (t.dataset.flag) st[t.dataset.flag] = t.checked; else if (t.dataset.cat) st.cats[t.dataset.cat] = t.checked; else if (t.dataset.set) st[t.dataset.set] = +t.value; else return;
   touch();
 });
+
+/* card see-through: how much of the background shows through the cards (0 = solid). Saved in this browser. */
+function cardSee() { try { return +(localStorage.getItem('gp-card-see') ?? 0) || 0; } catch (e) { return 0; } }
+function applyCardSee(v = cardSee()) { document.documentElement.style.setProperty('--card-see', v + '%'); }
+applyCardSee();
+document.addEventListener('input', e => { const r = e.target.closest('[data-see]'); if (!r) return; applyCardSee(+r.value);
+  const o = r.parentElement.querySelector('[data-see-v]'); if (o) o.textContent = r.value + '%'; try { localStorage.setItem('gp-card-see', r.value); } catch (er) {} });
