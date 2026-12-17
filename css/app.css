@@ -130,7 +130,7 @@ label>input,label>select{margin-top:6px}
 /* ===== layout ===== */
 main{padding:var(--s5) 0 calc(var(--s7) + 16px)}
 .view[hidden]{display:none}
-.card{background:color-mix(in srgb,var(--bg-1) calc(100% - var(--card-see,0%)),transparent);border:1px solid var(--line);border-radius:var(--r3);padding:var(--s5);margin-bottom:var(--s4)}
+.card{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r3);padding:var(--s5);margin-bottom:var(--s4)}
 .card>h2+p,.card>h3+p{margin-top:var(--s1)}
 .card>.hd{display:flex;align-items:flex-start;gap:var(--s3);margin-bottom:var(--s4)}
 .card>.hd .sub{color:var(--ink-2);font-size:var(--t-14);margin-top:2px}
@@ -825,3 +825,6 @@ button.lvc.on{border-color:var(--accent-line);color:var(--accent);background:var
 .fx-skip:focus-visible{box-shadow:var(--focus);outline:none}
 #fxBtn{display:inline-flex;align-items:center;gap:6px}
 .pc-nm em.cold{color:var(--ink-3);font-weight:500}
+
+/* Settings → Card see-through: every top-level panel lets the background show through */
+.card,.verdict,.hero2,.hero-main,.hero-side,.dash,.pbanner,.pc{background-color:color-mix(in srgb,var(--bg-1) calc(100% - var(--card-see,0%)),transparent)}
