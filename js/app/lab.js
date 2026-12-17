@@ -97,7 +97,7 @@ function labRow(x, marks) {
     <td>${x.r.id === 'top' ? '' : `<button class="${on ? 'pri' : ''}" data-labmark="${esc(x.r.id)}" aria-pressed="${on}">${on ? 'Marked' : 'Mark on Decode'}</button>`}</td></tr>`;
 }
 function labCardHTML() {
-  if (!LAB.idx) { labLoad(); return `<div class="card"><h2 class="sec-title">Rule Lab</h2><p class="muted">Loading the prepared seasons…</p></div>`; }
+  if (!LAB.idx) { labLoad(); return `<div class="card"><h2 class="sec-title">Rule Lab</h2><p class="muted geo-load">Loading the prepared seasons…</p></div>`; }
   if (!LAB.idx.length) return `<div class="card"><h2 class="sec-title">Rule Lab</h2><p class="muted">${esc(LAB.err || 'No prepared seasons yet.')}</p></div>`;
   const feats = labFeats(LAB.sel), A = labAll(feats), marks = S.set.labMarks || {};
   const pill = (k, l) => `<button role="tab" data-labsel="${esc(k)}" aria-selected="${LAB.sel === k}">${l}</button>`;
