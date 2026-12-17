@@ -219,9 +219,10 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
             byhand.add(g['id']); todo.append(g)
             continue
         if old and not force:
-            # rebuild once the NHL game sheet lists who dressed (only before or during the game,
-            # so the season numbers don't yet include tonight)
-            if NHL_PENDING not in old.get('notes', '') or g.get('gameState') in ('OFF', 'FINAL'):
+            # rebuild once the NHL game sheet lists who dressed, but only before puck drop:
+            # after that the official pick is frozen, so the page must keep the frozen version
+            started = g.get('gameState') not in ('FUT', 'PRE') or g.get('startTimeUTC', '') <= dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+            if NHL_PENDING not in old.get('notes', '') or started:
                 continue
             pg = get(f"{NHL}/gamecenter/{g['id']}/boxscore").get('playerByGameStats') or {}
             if all(pg.get(s, {}).get('forwards') and pg.get(s, {}).get('goalies') for s in ('homeTeam', 'awayTeam')):
