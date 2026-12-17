@@ -12,7 +12,7 @@ const ICON = {
 function dxHeadHTML(R, g) {
   const meta = [R.dateLabel, g.time, g.custom?.league || SPORTS[g.sport]?.label].filter(Boolean).map(esc).join(' · ');
   const tm = side => `<span class="dx-tm ${side}">${dxLogo(side)}<span class="dx-nm">${esc(nm(side))}</span></span>`;
-  return `<header class="dx-head"><div class="h-date dx-meta">${meta}</div>
+  return `<header class="dx-head">${GEO.vesica()}<div class="h-date dx-meta">${meta}</div>
     <h1 class="dx-teams">${tm('home')}<span class="dx-vs">vs</span>${tm('away')}</h1></header>`;
 }
 
@@ -26,7 +26,7 @@ function dxVerdictHTML(R, c) {
       <b class="num" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b></button>`; }).join('');
   const leg = order.map(o => `<span class="dx-lg" style="--c:${OC[o]}"><i></i>${esc(R.outcomes[o].label)}</span>`).join('');
   return `<div class="dx-verdict">
-    <div class="h-stat dx-pick"><span class="dx-k">Pick</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
+    <div class="h-stat dx-pick"><span class="dx-k">${lead ? GEO.yantra(OC[R.lean]) : ''}Pick</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
     <div class="dx-bar" role="group" aria-label="Share of the decode">${seg}</div>
     <div class="dx-legend">${leg}</div>
   </div>`;

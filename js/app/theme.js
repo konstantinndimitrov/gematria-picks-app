@@ -148,7 +148,7 @@ function applyTheme(force = false) {
   let el = $('decor'); if (!el) { el = document.createElement('div'); el.id = 'decor'; el.setAttribute('aria-hidden', 'true'); document.body.prepend(el); }
   snowStop(); el.className = mode === 'still' ? 'still' : '';
   if (mode === 'off') { el.innerHTML = ''; return; }
-  el.innerHTML = (THEMES[sport] || (() => ''))(xmas);
+  el.innerHTML = GEO.bg() + (THEMES[sport] || (() => ''))(xmas);
   if (xmas) snowStart(el, mode === 'still');
 }
 // the light/dark switch changes snow and line colours
