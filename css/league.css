@@ -73,7 +73,7 @@
 /* side bar layout: the switcher sits under the logo, full width, as the section picker */
 @media (min-width:1100px){
   .top .end{display:contents}
-  .sportsw{order:1;margin-top:calc(-1 * var(--s3))}.nav{order:2}#themeBtn{order:3;margin-top:auto}
+  .sportsw{order:1;margin-top:calc(-1 * var(--s3))}.nav{order:2}#soundBtn{order:3;margin-top:auto}#themeBtn{order:4}
   .sportsw button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;height:auto;min-height:44px;padding:5px 2px;border-radius:14px;font-size:11px;line-height:1.1;white-space:nowrap}.sportsw{border-radius:18px}.sportsw button span{display:inline}
 }
 /* team logo on a soft light tile, so dark logos stay visible in the dark theme */
