@@ -95,7 +95,7 @@ function moPlayDecode() {
   moMatch = key;
   const bar = v.querySelector('.dx-bar'); if (bar) { bar.classList.add('mo-play'); setTimeout(() => bar.classList.remove('mo-play'), 2200); }
   const b = v.querySelector('.dx-pick b'); if (b) moGlitch(b, () => { b.classList.add('mo-glow'); setTimeout(() => b.classList.remove('mo-glow'), 1600); });
-  head.querySelectorAll('img.dx-logo').forEach((im, i) => im.complete && im.naturalWidth ? moShatter(im, i) : im.addEventListener('load', () => moShatter(im, i), { once: true }));
+  head.querySelectorAll('img.dx-logo').forEach((im, i) => { if (im.complete) return moShatter(im, i); im.style.opacity = '0'; im.addEventListener('load', () => moShatter(im, i), { once: true }); im.addEventListener('error', () => { im.style.opacity = ''; }, { once: true }); });
 }
 function moGlitch(el, done) {
   const fin = el.textContent, pool = '01ΣΔΩπφ#%&@$<>/\\|=+*', n = fin.length, T = 700, t0 = performance.now(); el.classList.add('mo-glitch'); el.setAttribute('aria-label', fin);
@@ -106,8 +106,9 @@ function moGlitch(el, done) {
 }
 function moShatter(im, idx) {
   const host = im.parentElement; if (!host || host.querySelector('.mo-shards')) return;
+  host.style.position = 'relative'; const hr = host.getBoundingClientRect(), ir = im.getBoundingClientRect();
   const N = 4, box = document.createElement('div'); box.className = 'mo-shards'; box.setAttribute('aria-hidden', 'true');
-  box.style.cssText = `left:${im.offsetLeft}px;top:${im.offsetTop}px;width:${im.offsetWidth}px;height:${im.offsetHeight}px`;
+  box.style.cssText = `left:${ir.left - hr.left}px;top:${ir.top - hr.top}px;width:${ir.width}px;height:${ir.height}px`;
   let h = '';
   for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (const tri of [0, 1]) {
     const a = c / N * 100, b2 = (c + 1) / N * 100, t = r / N * 100, bt = (r + 1) / N * 100;
@@ -115,7 +116,7 @@ function moShatter(im, idx) {
     const ang = Math.random() * 6.283, dist = 40 + Math.random() * 70, d = (Math.hypot(c - 1.5, r - 1.5) * 60 + Math.random() * 120 + idx * 120) | 0;
     h += `<i style="clip-path:polygon(${poly});background-image:url('${im.currentSrc || im.src}');--x:${(Math.cos(ang) * dist) | 0}px;--y:${(Math.sin(ang) * dist) | 0}px;--r:${((Math.random() - .5) * 220) | 0}deg;animation-delay:${d}ms"></i>`;
   }
-  box.innerHTML = h; host.style.position = 'relative'; host.appendChild(box); im.style.opacity = '0';
+  box.innerHTML = h; host.appendChild(box); im.style.opacity = '0';
   setTimeout(() => { im.style.opacity = ''; box.remove(); }, 1500 + idx * 120);
 }
 
