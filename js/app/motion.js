@@ -145,7 +145,7 @@ function moGlide() {
 /* ===== page morph between sections (View Transitions where supported) ===== */
 if (document.startViewTransition) {
   removeEventListener('hashchange', showView);
-  addEventListener('hashchange', () => { if (motionOff()) return showView(); document.documentElement.classList.add('mo-vt'); const t = document.startViewTransition(() => showView()); t.finished.finally(() => document.documentElement.classList.remove('mo-vt')); });
+  addEventListener('hashchange', () => { if (motionOff()) return showView(); document.documentElement.classList.add('mo-vt'); const t = document.startViewTransition(() => showView()); t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {}); { const c = () => document.documentElement.classList.remove('mo-vt'); t.finished.then(c, c); } });
 }
 
 /* ===== wiring ===== */
