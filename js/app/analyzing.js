@@ -256,7 +256,7 @@ function playAnalyzing() {
         const isWin = D.lean === h.o, r = s * .06 * (1 + (isWin ? .18 * vV : 0)), x = X(h.x), y = Y(h.y), col = colOf(h.o), shown = h.p * fxEase(uC * 1.4), im = X3.logo[h.o];
         ctx.globalAlpha = kC * dim(h.o); const g = ctx.createRadialGradient(x, y, r * .6, x, y, r * 2.2); g.addColorStop(0, rgba(col, .25 + (isWin ? .2 * vV : 0))); g.addColorStop(1, rgba(col, 0)); ctx.fillStyle = g; ctx.fillRect(x - r * 2.2, y - r * 2.2, r * 4.4, r * 4.4);
         ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = rgba(C.bg1, .92); ctx.fill(); glow(col, isWin ? 12 + 18 * vV : 8); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke(); noGlow();
-        if (im && im.complete && im.naturalWidth) { ctx.beginPath(); ctx.arc(x, y, r * .86, 0, Math.PI * 2); ctx.fillStyle = C.glow ? 'rgba(236,239,246,.94)' : 'rgba(255,255,255,1)'; ctx.fill(); const w = r * 1.25; ctx.drawImage(im, x - w / 2, y - w / 2, w, w); }
+        if (im && im.complete && im.naturalWidth) { const w = r * 1.3; ctx.save(); ctx.shadowColor = C.glow ? 'rgba(235,240,255,.9)' : rgba(col, .8); ctx.shadowBlur = s * .012; ctx.drawImage(im, x - w / 2, y - w / 2, w, w); ctx.shadowBlur = s * .005; ctx.drawImage(im, x - w / 2, y - w / 2, w, w); ctx.restore(); }
         else { const hl = h.label.length > 8 ? h.label.slice(0, 7) + '.' : h.label; text(hl, x, y, col, Math.min(s * .018, r * 1.6 / Math.max(4, hl.length)), 700, true, 'center', kC * dim(h.o)); }
         text(`${Math.round(shown * 100)}%`, x, y + r + s * .034, isWin && vV > .5 ? col : '#fff', s * .03, 650, false, 'center', kC * dim(h.o));
       }
