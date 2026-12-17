@@ -30,3 +30,19 @@
 /* narrow screens have no margins: keep only small, faint pieces */
 @media (max-width:1100px){.d-holly{display:none}.d-flag{top:auto;bottom:24vh;right:1vw;width:60px}.d-goal{width:240px;left:-40px;bottom:3vh}.d-item{opacity:calc(var(--decor-a) * .6)}}
 @media (max-width:700px){.d-goal,.d-flag{display:none}.d-ball{width:110px;right:-18px;bottom:calc(var(--bottom-h) + 12px)}.d-pitch{opacity:.05}}
+
+/* high-detail pieces (js/app/decor-hd.js): bulbs twinkle, baubles sway; sidebar and match-bar decorations */
+.hd-bulb .hd-glow{animation:hdTw 2.8s ease-in-out infinite;animation-delay:calc(var(--i) * -.41s)}
+@keyframes hdTw{0%,100%{opacity:.35}50%{opacity:1}}
+.hd-bauble{transform-box:fill-box;transform-origin:50% 0;animation:hdSway 5s ease-in-out infinite;animation-delay:calc(var(--i) * -1.3s)}
+@keyframes hdSway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.hd-side{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hd-side svg{position:absolute;left:0;top:0;display:block}
+.top>:not(.hd-side){position:relative;z-index:1}
+.subbar{overflow:visible}
+.hd-bar{position:absolute;left:0;right:0;bottom:-30px;height:40px;pointer-events:none;z-index:2;overflow:hidden}
+.hd-bar svg{display:block}
+.hd-side.still *,.hd-bar.still *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.hd-side *,.hd-bar *{animation:none!important}}
+@media (max-width:1099px){.hd-bar{bottom:-26px;opacity:.85}}
+@media (max-width:760px){.hd-bar{display:none}}
