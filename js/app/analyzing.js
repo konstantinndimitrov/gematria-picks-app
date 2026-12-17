@@ -100,7 +100,9 @@ function playAnalyzing() {
   for (const o of ['home', 'away']) { const u = teamLogo(S.game.sport, nm(o)); if (u) { const im = new Image(); im.decoding = 'async'; im.src = u; X3.logo[o] = im; } }
   { const pool = D.blips.map(b => String(b.n)).concat(D.chips.map(q => String(q.n))); const r = fxRng(D.title.length * 7919 + 17);
     for (let i = 0; i < 18; i++) X3.rain.push({ x: (i + .5) / 18 + (r() - .5) * .03, v: .00004 + r() * .00006, o: r(), nums: Array.from({ length: 9 }, () => pool[(r() * pool.length) | 0] || String((r() * 900 + 10) | 0)) });
-    D.blips.forEach((b, i) => X3.fly.push({ n: b.n, a: b.a, r0: 1.15 + r() * .25, node: 1 + (i % 26), at: .05 + r() * .62 })); }
+    D.blips.forEach((b, i) => X3.fly.push({ n: b.n, a: b.a, r0: 1.15 + r() * .25, node: 1 + (i % 26), at: .05 + r() * .62 }));
+    X3.dust = Array.from({ length: 70 }, () => ({ a: r() * 360, d: .2 + r() * 1.05, v: (r() - .5) * .004, tw: r() * 6.28, sz: .4 + r() * 1.2 }));
+    X3.burst = Array.from({ length: 34 }, () => ({ a: r() * 360, v: .5 + r() * .8, sz: .6 + r() * 1.4 })); }
 
   // ---- drawing: aurora, number rain, glowing 3D geometry, constellation (the site's own style) ----
   function draw(t) {
@@ -140,7 +142,18 @@ function playAnalyzing() {
     const prog = fxClamp(t / FXT.verd[0]);
     ctx.globalAlpha = boot * .5; ctx.strokeStyle = C.line2; ctx.lineWidth = 1; circ(c, c, R0 * 1.08);
     ctx.globalAlpha = boot; glow(C.acc, 10); ctx.beginPath(); ctx.arc(c, c, R0 * 1.08, rad(0), rad(360 * prog)); ctx.strokeStyle = C.acc2; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineCap = 'butt'; noGlow();
-    { const [hx, hy] = P(R0 * 1.08, 360 * prog); glow('#fff', 12); dot(hx, hy, s * .005, '#fff'); noGlow(); }
+    { const [hx, hy] = P(R0 * 1.08, 360 * prog); glow('#fff', 12); dot(hx, hy, s * .005, '#fff'); noGlow();
+      const fl = ctx.createRadialGradient(hx, hy, 0, hx, hy, s * .05); fl.addColorStop(0, rgba(C.acc2, .35)); fl.addColorStop(1, rgba(C.acc2, 0)); ctx.fillStyle = fl; ctx.fillRect(hx - s * .05, hy - s * .05, s * .1, s * .1); }
+    // stardust: tiny twinkling points slowly circling
+    for (const d of X3.dust) { const [x, y] = P(R0 * d.d, d.a + t * d.v), tw = .5 + .5 * Math.sin(t * .003 + d.tw); ctx.globalAlpha = boot * (.12 + .4 * tw) * (d.d > 1 ? .6 : 1); dot(x, y, d.sz * (s / 900) * (1 + tw * .6), d.d > .9 ? C.acc2 : '#fff'); }
+    // two tilted orbits, each with a small moon (an orrery round the figure)
+    for (const [k, tilt, sp, col] of [[1.0, -18, .00035, C.acc2], [.82, 24, -.0005, C.gold]]) {
+      ctx.save(); ctx.translate(c, c); ctx.rotate(tilt * Math.PI / 180); ctx.scale(1, .32); ctx.globalAlpha = boot * .16; ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, R0 * k, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      const th = t * sp, mx = Math.cos(th) * R0 * k, my = Math.sin(th) * R0 * k * .32, ca = Math.cos(tilt * Math.PI / 180), sa = Math.sin(tilt * Math.PI / 180), front = Math.sin(th) > 0;
+      ctx.globalAlpha = boot * (front ? .9 : .35); glow(col, 12); dot(c + mx * ca - my * sa, c + mx * sa + my * ca, s * (front ? .006 : .004), col); noGlow();
+    }
+    // a soft shockwave each time a new stage starts
+    for (const t1 of [FXT.ciph[0], FXT.link[0], FXT.verd[0]]) { const q = (t - t1) / 1400; if (q <= 0 || q >= 1) continue; ctx.globalAlpha = (1 - q) * .5; ctx.strokeStyle = C.acc2; ctx.lineWidth = 2 * (1 - q) + .5; glow(C.acc2, 14); circ(c, c, R0 * (.15 + q * 1.05)); noGlow(); }
     ctx.globalAlpha = 1;
 
     // ---- 3D Metatron's cube (the same figure as the page background), built edge by edge ----
@@ -159,7 +172,8 @@ function playAnalyzing() {
       const pr = cube(R0 * .78, t * .0006, fxEase(uA * 1.5), kA, 0);
       let landed = 0;
       for (const f of X3.fly) {
-        const q = fxEase((uA - f.at) / .28); if (q <= 0) continue; if (q >= 1) { landed++; continue; }
+        const raw = (uA - f.at) / .28, q = fxEase(raw); if (q <= 0) continue;
+        if (q >= 1) { landed++; const lq = (raw - 1) * 4; if (lq < 1) { const [nx, ny] = pr[f.node]; ctx.globalAlpha = kA * (1 - lq) * .8; ctx.strokeStyle = C.acc2; ctx.lineWidth = 1; circ(nx, ny, s * (.004 + lq * .022)); } continue; }
         const [sx0, sy0] = P(R0 * f.r0, f.a), [tx, ty] = pr[f.node], x = sx0 + (tx - sx0) * q, y = sy0 + (ty - sy0) * q;
         ctx.globalAlpha = kA * (1 - q * .6); text(String(f.n), x, y, C.ink2, s * .015, 400, true, 'center', kA * (1 - q) * .9);
         ctx.globalAlpha = kA * q * .5; ctx.beginPath(); ctx.moveTo(sx0 + (tx - sx0) * Math.max(0, q - .15), sy0 + (ty - sy0) * Math.max(0, q - .15)); ctx.lineTo(x, y); ctx.strokeStyle = C.acc2; ctx.lineWidth = 1; ctx.stroke();
@@ -184,6 +198,11 @@ function playAnalyzing() {
         const ch = String.fromCharCode(65 + i), on = typedSet.has(ch), [x, y] = P(R0 * .95, i * 360 / 26 + uB * 30);
         if (on) glow(C.acc2, 12); text(ch, x, y, on ? '#fff' : C.ink3, s * (on ? .022 : .016), on ? 700 : 400, true, 'center', kB * (on ? 1 : .45)); noGlow();
       }
+      ctx.save(); ctx.globalAlpha = kB * .14; ctx.strokeStyle = C.gold; ctx.lineWidth = 1;
+      for (const off of [0, 60]) { ctx.beginPath(); for (let i = 0; i < 3; i++) { const [x, y] = P(R0 * .7, off + i * 120 - uB * 40); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); ctx.stroke(); }
+      ctx.restore();
+      if (typed > 0 && typed < letters.length + 1) { const ch = letters[Math.min(typed, letters.length) - 1], i = ch.charCodeAt(0) - 65, [lx, ly] = P(R0 * .95, i * 360 / 26 + uB * 30), fl = (uB * 400) % 1;
+        const g = ctx.createLinearGradient(lx, ly, c, c); g.addColorStop(0, rgba(C.acc2, .7 * (1 - fl * .5))); g.addColorStop(1, rgba(C.acc2, 0)); ctx.globalAlpha = kB; ctx.strokeStyle = g; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(c, c); ctx.stroke(); }
       // four ciphers as glowing orbs on a turning square, joined into a star
       const cols = [C.acc2, C.home, C.away, C.gold], orb = D.ciphers.map((cp, i) => { const [x, y] = P(R0 * .52, 45 + i * 90 + uB * 25); return { cp, x, y, col: cols[i], pr: fxEase((uB - .12 - i * .1) / .3) }; });
       ctx.globalAlpha = kB * .3; ctx.strokeStyle = C.acc2; ctx.lineWidth = 1;
@@ -217,11 +236,14 @@ function playAnalyzing() {
         ctx.save(); ctx.translate(x, y); ctx.rotate(t * .0003); ctx.globalAlpha = vV * .55; ctx.strokeStyle = col; ctx.lineWidth = 1.1; glow(col, 10);
         for (const [k2, up] of [[1, 1], [.8, -1], [.62, 1], [.66, -1], [.42, 1], [.46, -1], [.24, -1], [.3, 1], [.12, -1]]) { ctx.beginPath(); for (let i = 0; i < 3; i++) { const a = (up > 0 ? -90 : 90) + i * 120; ctx.lineTo(Math.cos(a * Math.PI / 180) * r * k2, Math.sin(a * Math.PI / 180) * r * k2 + (up > 0 ? -1 : 1) * r * k2 * .08); } ctx.closePath(); ctx.stroke(); }
         circ(0, 0, r * 1.08); circ(0, 0, r * 1.18); noGlow(); ctx.restore();
+        const bq = fxClamp(fxU(t, FXT.verd) * 1.6); if (bq < 1) for (const b of X3.burst) { const d = s * .07 + s * .22 * b.v * fxEase(bq), a = b.a * Math.PI / 180; ctx.globalAlpha = (1 - bq) * .9; glow(col, 8); dot(x + Math.cos(a) * d, y + Math.sin(a) * d, b.sz * (s / 800) * (1 - bq * .5), b.v > .9 ? '#fff' : col); noGlow(); }
+        { const rq = fxClamp(fxU(t, FXT.verd) * 1.3); ctx.globalAlpha = (1 - rq) * .7; ctx.strokeStyle = col; ctx.lineWidth = 2; glow(col, 12); circ(x, y, s * .06 + s * .2 * fxEase(rq)); noGlow(); }
       }
       for (const [a, b] of D.edges) {
         const e = fxEase((uC - Math.max(a.at, b.at || 0) - .24) / .1); if (e <= 0) continue;
         const [x0, y0] = posOf(a), [x1, y1] = posOf(b); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e);
         ctx.strokeStyle = colOf(a.o); ctx.lineWidth = 1; ctx.globalAlpha = kC * .35 * dim(a.o); ctx.stroke();
+        if (e >= 1) { const ph = (t * .0009 + (a.tx + (b.tx || 0)) * 3.7) % 1; if (ph < .55) { const q = ph / .55; ctx.globalAlpha = kC * dim(a.o) * Math.sin(q * Math.PI); glow(colOf(a.o), 8); dot(x0 + (x1 - x0) * q, y0 + (y1 - y0) * q, s * .0028, '#fff'); noGlow(); } }
       }
       for (const nd of D.nodes) {
         if (uC < nd.at) continue; const [x, y, q] = posOf(nd), col = nd.peak ? C.gold : colOf(nd.o);
