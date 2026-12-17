@@ -35,7 +35,7 @@ function renderSetup() {
   const g = S.game, c = cfg(), st = c.stat;
   $('teamList').innerHTML = (SPORTS[g.sport]?.teams || []).map(([n]) => `<option value="${esc(n)}">`).join('');
   const sec = s => SECTIONS[s] ? s : 'epl'; // other football (e.g. a cup tie) sits with Football
-  const pl = allPresets().filter(p => sec(p.game?.sport || 'epl') === sec(g.sport));
+  const pl = allPresets().filter(p => sec(p.game?.sport || 'epl') === sec(g.sport) && !p.game?.custom?.league); // only the section's own league (EPL, NHL, NFL, MLB): other competitions stay out of the list
   const presets = `<div class="card"><div class="hd" style="margin-bottom:8px"><div><h2>Load a match</h2><div class="sub">Upload a match file or pick a saved one.</div></div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><button class="pri" data-act="upload">Upload match file</button>
     ${pl.length ? `<label style="flex:1 1 240px">Prepared matches<select id="presetSel">${presetOptions(pl)}</select></label>` : ''}
