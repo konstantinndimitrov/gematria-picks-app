@@ -1,4 +1,5 @@
-/* ---------- "Analyzing" sequence: scan → ciphers → linking → verdict, drawn on one canvas from the real decode ---------- */
+/* ---------- "Analyzing" sequence: gather → ciphers → linking → verdict, drawn on one canvas from the real decode,
+   in the site's style: aurora, number rain, the 3D Metatron cube, a constellation and the team logos ---------- */
 // plays once per browser session when a match first shows, again whenever a match is loaded, and on "Replay"
 let fxWant = (() => { try { return !sessionStorage.getItem('gpFxSeen') && !motionOff(); } catch (e) { return false; } })();
 let FX = null;
@@ -94,210 +95,159 @@ function playAnalyzing() {
   };
   document.fonts?.ready ? document.fonts.ready.then(() => { raf = requestAnimationFrame(frame); }) : (raf = requestAnimationFrame(frame));
 
-  // ---- drawing helpers (angles in degrees, 0 at the top, clockwise) ----
+  // ---- extra scene data: logos, number rain, where each scanned number flies to ----
+  const X3 = { logo: {}, rain: [], fly: [] };
+  for (const o of ['home', 'away']) { const u = teamLogo(S.game.sport, nm(o)); if (u) { const im = new Image(); im.decoding = 'async'; im.src = u; X3.logo[o] = im; } }
+  { const pool = D.blips.map(b => String(b.n)).concat(D.chips.map(q => String(q.n))); const r = fxRng(D.title.length * 7919 + 17);
+    for (let i = 0; i < 18; i++) X3.rain.push({ x: (i + .5) / 18 + (r() - .5) * .03, v: .00004 + r() * .00006, o: r(), nums: Array.from({ length: 9 }, () => pool[(r() * pool.length) | 0] || String((r() * 900 + 10) | 0)) });
+    D.blips.forEach((b, i) => X3.fly.push({ n: b.n, a: b.a, r0: 1.15 + r() * .25, node: 1 + (i % 26), at: .05 + r() * .62 })); }
+
+  // ---- drawing: aurora, number rain, glowing 3D geometry, constellation (the site's own style) ----
   function draw(t) {
-    const s = size, c = s / 2, R0 = s * .405;
+    const s = size, c = s / 2, R0 = s * .4;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, s, s);
-    const P = (r, a) => [c + r * Math.sin(a * Math.PI / 180), c - r * Math.cos(a * Math.PI / 180)];
-    const rad = a => (a - 90) * Math.PI / 180;
+    const rad = a => (a - 90) * Math.PI / 180, P = (r, a) => [c + r * Math.cos(rad(a)), c + r * Math.sin(rad(a))];
+    const rgba = (col, a) => { const h = String(col).trim(); let m = /^#([0-9a-f]{6})$/i.exec(h); if (m) { const n = parseInt(m[1], 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; }
+      m = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(h); if (m) return `rgba(${parseInt(m[1] + m[1], 16)},${parseInt(m[2] + m[2], 16)},${parseInt(m[3] + m[3], 16)},${a})`; return h; };
     const font = (px, w = 500, mono = true) => { ctx.font = `${w} ${px}px ${mono ? '"Martian Mono",ui-monospace,monospace' : '"Instrument Sans",system-ui,sans-serif'}`; };
     const text = (str, x, y, col, px, w, mono = true, align = 'center', alpha = 1) => { ctx.globalAlpha = alpha; font(px, w, mono); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(str, x, y); ctx.globalAlpha = 1; };
-    const glow = (col, b) => { ctx.shadowColor = col; ctx.shadowBlur = C.glow ? b : 0; };
-    const noGlow = () => { ctx.shadowBlur = 0; };
-    const ring = (r, col, w, a0 = 0, a1 = 360, dash) => { ctx.beginPath(); ctx.arc(c, c, r, rad(a0), rad(a1)); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.stroke(); ctx.setLineDash([]); };
+    const glow = (col, b) => { ctx.shadowColor = col; ctx.shadowBlur = C.glow ? b : 0; }, noGlow = () => { ctx.shadowBlur = 0; };
     const dot = (x, y, r, col) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); };
-    // ---- sacred geometry, drawn faint behind each stage ----
     const circ = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke(); };
-    const at = (r, a) => P(r, a);
-    function flowerOfLife(r, a0, col, alpha) { // 19 circles on a hex grid, inside a bounding circle
-      ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = 1;
-      const pts = [[c, c]]; for (let k = 0; k < 6; k++) { pts.push(at(r, a0 + k * 60)); pts.push(at(r * 2, a0 + k * 60)); pts.push(at(r * Math.sqrt(3), a0 + 30 + k * 60)); }
-      for (const [x, y] of pts) circ(x, y, r); circ(c, c, r * 3); ctx.restore();
-    }
-    function metatron(d, a0, col, alpha, u) { // 13 circles of the Fruit of Life joined by every line
-      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 1;
-      const pts = [[c, c]]; for (let k = 0; k < 6; k++) pts.push(at(d, a0 + k * 60)); for (let k = 0; k < 6; k++) pts.push(at(d * 2, a0 + k * 60));
-      ctx.globalAlpha = alpha; for (const [x, y] of pts) circ(x, y, d / 2);
-      const L = []; for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) L.push([pts[i], pts[j]]);
-      ctx.globalAlpha = alpha * .7; const n = Math.floor(L.length * fxClamp(u));
-      for (let i = 0; i < n; i++) { const [[x0, y0], [x1, y1]] = L[i]; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
-      ctx.restore();
-    }
-    function goldenSpiral(rMax, a0, col, alpha, u) { // logarithmic spiral growing by phi every quarter turn
-      const b = Math.log((1 + Math.sqrt(5)) / 2) / 90, turns = 4 * 90, r0 = rMax / Math.exp(b * turns), end = turns * fxClamp(u);
-      ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = 1.4; ctx.beginPath();
-      for (let th = 0; th <= end; th += 3) { const [x, y] = at(r0 * Math.exp(b * th), a0 + th); th ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-      ctx.stroke(); ctx.restore();
-    }
-    function starPolygon(r, n, k, a0, col, alpha) { // {n/k} star, e.g. {12/5}
-      ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.beginPath();
-      for (let i = 0; i <= n; i++) { const [x, y] = at(r, a0 + (i * k % n) * 360 / n); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-      ctx.stroke(); ctx.restore();
-    }
-    function vesica(r, a0, col, alpha) { // two circles through each other's centres
-      ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.lineWidth = 1;
-      const [x0, y0] = at(r / 2, a0 + 90), [x1, y1] = at(r / 2, a0 - 90); circ(x0, y0, r); circ(x1, y1, r); ctx.restore();
-    }
+    const colOf = o => o === 'home' ? C.home : o === 'away' ? C.away : C.draw;
+    const boot = fxEase(t / 700);
 
-    // ---- frame: bezel with turning ticks, and the split meter that fills over the whole run ----
-    const boot = fxEase(t / 650), rot = t * .006;
-    ctx.globalAlpha = .9 * boot; ring(R0, C.line2, 1.2, 0, 360 * boot);
-    for (let i = 0; i < 120; i++) { const a = i * 3 + rot, big = i % 5 === 0; if (i / 120 > boot) break; const [x0, y0] = P(R0 - (big ? s * .022 : s * .011), a), [x1, y1] = P(R0 - 2, a); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.strokeStyle = big ? C.ink3 : C.line2; ctx.lineWidth = big ? 1.1 : .7; ctx.stroke(); }
-    ctx.globalAlpha = 1;
-    const Rm = R0 + s * .045, N = 36, stepA = 172 / N, fill = fxInOut((t - FXT.scan[0]) / (FXT.verd[0] + 300 - FXT.scan[0]));
-    for (let i = 0; i < N; i++) {
-      const hOn = i < N * D.home * fill, aOn = i < N * D.away * fill, a0 = 184 + i * stepA, b1 = 176 - i * stepA;
-      ctx.globalAlpha = boot;
-      if (hOn) glow(C.home, 8); ring(Rm, hOn ? C.home : C.line, s * .016, a0, a0 + stepA - 1.3); noGlow();
-      if (aOn) glow(C.away, 8); ring(Rm, aOn ? C.away : C.line, s * .016, b1 - stepA + 1.3, b1); noGlow();
+    // 1) aurora: team colours drifting behind everything
+    const blob = (x, y, r, col, a) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, rgba(col, a)); g.addColorStop(1, rgba(col, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, s, s); };
+    ctx.globalAlpha = boot;
+    blob(c - s * .26 + Math.sin(t * .0004) * s * .05, c - s * .1, s * .5, C.home, C.glow ? .16 : .1);
+    blob(c + s * .26 + Math.cos(t * .00035) * s * .05, c + s * .1, s * .5, C.away, C.glow ? .14 : .09);
+    blob(c, c, s * .34, C.acc, C.glow ? .1 : .06);
+    // 2) number rain from this match's own numbers, faded to a circle
+    font(s * .016, 400);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const col of X3.rain) {
+      const y0 = ((t * col.v + col.o) % 1) * s * 1.4 - s * .4;
+      col.nums.forEach((n, k) => { const y = y0 + k * s * .045; if (y < -20 || y > s + 20) return; ctx.globalAlpha = boot * (k === col.nums.length - 1 ? .5 : .07 + .02 * k); ctx.fillStyle = k === col.nums.length - 1 ? C.acc2 : C.ink3; ctx.fillText(n, col.x * s, y); });
     }
+    ctx.globalAlpha = 1; ctx.save(); ctx.globalCompositeOperation = 'destination-in';
+    { const g = ctx.createRadialGradient(c, c, R0 * .5, c, c, s * .5); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, s, s); }
+    ctx.restore();
+    // 3) halo: a faint flower of life turning slowly, and one thin progress arc for the whole run
+    ctx.save(); ctx.globalAlpha = boot * .07; ctx.strokeStyle = C.acc; ctx.lineWidth = 1;
+    { const r = R0 * .34, a0 = t * .0015, pts = [[c, c]]; for (let k = 0; k < 6; k++) { pts.push(P(r, a0 + k * 60)); pts.push(P(r * 2, a0 + k * 60)); pts.push(P(r * Math.sqrt(3), a0 + 30 + k * 60)); } for (const [x, y] of pts) circ(x, y, r); }
+    ctx.restore();
+    const prog = fxClamp(t / FXT.verd[0]);
+    ctx.globalAlpha = boot * .5; ctx.strokeStyle = C.line2; ctx.lineWidth = 1; circ(c, c, R0 * 1.08);
+    ctx.globalAlpha = boot; glow(C.acc, 10); ctx.beginPath(); ctx.arc(c, c, R0 * 1.08, rad(0), rad(360 * prog)); ctx.strokeStyle = C.acc2; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineCap = 'butt'; noGlow();
+    { const [hx, hy] = P(R0 * 1.08, 360 * prog); glow('#fff', 12); dot(hx, hy, s * .005, '#fff'); noGlow(); }
     ctx.globalAlpha = 1;
 
-    // ---- stage 1: deep scan ----
+    // ---- 3D Metatron's cube (the same figure as the page background), built edge by edge ----
+    const cube = (r, spin, built, alpha, flat) => {
+      const ay = spin, ax = .45 + Math.sin(spin * .7) * .25, cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+      const pr = MO_NODES.map(([x, y, z]) => { let X = x * cy + z * sy, Z = -x * sy + z * cy, Y = y * cx - Z * sx; Z = y * sx + Z * cx; Z *= 1 - flat; const k = 3.2 / (3.2 + Z * .5); return [c + X * r * k / 2, c + Y * r * k / 2, Z]; });
+      const n = Math.floor(MO_EDGES.length * fxClamp(built));
+      for (let i = 0; i < n; i++) { const [a, b] = MO_EDGES[i], A = pr[a], B = pr[b], d = (A[2] + B[2]) / 4; ctx.globalAlpha = alpha * (.16 + .2 * (1 - d) / 2); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.strokeStyle = C.acc2; ctx.lineWidth = 1; ctx.stroke(); }
+      pr.forEach(([x, y, z], i) => { if (i && fxClamp(built * 1.3) < i / 27) return; const k = (1 - z / 2.4) / 2; ctx.globalAlpha = alpha * (.45 + .55 * k); glow(i ? C.acc2 : C.home, 10); dot(x, y, s * (.0035 + .003 * k) * (i ? 1 : 1.6), i ? '#fff' : C.home); noGlow(); });
+      ctx.globalAlpha = 1; return pr;
+    };
+
+    // ---- stage 1: gathering the numbers into the geometry ----
     const kA = fxAlpha(t, FXT.scan), uA = fxU(t, FXT.scan);
     if (kA > 0) {
-      ctx.save(); ctx.beginPath(); ctx.arc(c, c, R0 * .97, 0, Math.PI * 2); ctx.clip(); ctx.globalAlpha = kA;
-      const grow = fxEase(uA * 3);
-      flowerOfLife(R0 * .3 * grow, t * .004, C.acc, kA * .16); vesica(s * .09 * grow, -t * .01, C.home, kA * .3);
-      for (let r = .2; r < .95; r += .18) ring(R0 * r * grow, C.line, 1);
-      for (let a = 0; a < 360; a += 30) { const [x, y] = P(R0 * .97 * grow, a); ctx.beginPath(); ctx.moveTo(c, c); ctx.lineTo(x, y); ctx.strokeStyle = C.line; ctx.lineWidth = a % 90 ? .6 : 1; ctx.stroke(); }
-      const swept = uA * 1.75 * 360, lead = swept % 360;
-      if (ctx.createConicGradient) {
-        const g = ctx.createConicGradient(rad(lead - 75), c, c);
-        g.addColorStop(0, 'rgba(47,198,207,0)'); g.addColorStop(75 / 360, 'rgba(47,198,207,.34)'); g.addColorStop(75 / 360 + .001, 'rgba(47,198,207,0)'); g.addColorStop(1, 'rgba(47,198,207,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c, c, R0 * .97, 0, Math.PI * 2); ctx.fill();
+      const pr = cube(R0 * .78, t * .0006, fxEase(uA * 1.5), kA, 0);
+      let landed = 0;
+      for (const f of X3.fly) {
+        const q = fxEase((uA - f.at) / .28); if (q <= 0) continue; if (q >= 1) { landed++; continue; }
+        const [sx0, sy0] = P(R0 * f.r0, f.a), [tx, ty] = pr[f.node], x = sx0 + (tx - sx0) * q, y = sy0 + (ty - sy0) * q;
+        ctx.globalAlpha = kA * (1 - q * .6); text(String(f.n), x, y, C.ink2, s * .015, 400, true, 'center', kA * (1 - q) * .9);
+        ctx.globalAlpha = kA * q * .5; ctx.beginPath(); ctx.moveTo(sx0 + (tx - sx0) * Math.max(0, q - .15), sy0 + (ty - sy0) * Math.max(0, q - .15)); ctx.lineTo(x, y); ctx.strokeStyle = C.acc2; ctx.lineWidth = 1; ctx.stroke();
       }
-      const [lx, ly] = P(R0 * .97, lead); glow(C.home, 14); ctx.beginPath(); ctx.moveTo(c, c); ctx.lineTo(lx, ly); ctx.strokeStyle = C.home; ctx.lineWidth = 2; ctx.stroke(); noGlow();
-      for (const b of D.blips) {
-        const [x, y] = P(R0 * b.r, b.a), seen = swept >= b.a, d = (lead - b.a + 360) % 360, gl = seen && d < 75 ? 1 - d / 75 : 0;
-        if (gl > .05) glow(C.home, 10);
-        dot(x, y, 1.4 + 2.4 * gl, gl > .05 ? C.home : C.ink3); noGlow();
-        if (seen) text(String(b.n), x + s * .012, y - s * .012, gl > .05 ? C.home : C.ink3, s * .016, 400, true, 'left', (.25 + .75 * gl) * kA);
-        ctx.globalAlpha = kA;
-      }
-      ctx.restore(); ctx.globalAlpha = kA;
-      // locks: a reticle snaps on when the beam first reaches a key number
-      for (const L of D.locks) {
-        const ul = L.a / (1.75 * 360); if (uA < ul) continue;
-        const lu = fxClamp((uA - ul) * (FXT.scan[1] - FXT.scan[0]) / 260), [x, y] = P(R0 * L.r, L.a), sc = 1 + 1.2 * (1 - fxEase(lu)), q = s * .03 * sc;
-        glow(C.gold, 16); dot(x, y, s * .008, C.gold); noGlow();
-        ctx.save(); ctx.translate(x, y); ctx.rotate(t * .002); ctx.beginPath(); ctx.arc(0, 0, s * .028, 0, Math.PI * 2); ctx.strokeStyle = C.gold; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
-        ctx.strokeStyle = C.gold; ctx.lineWidth = 2;
-        for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { ctx.beginPath(); ctx.moveTo(x + sx * q, y + sy * q - sy * q * .35); ctx.lineTo(x + sx * q, y + sy * q); ctx.lineTo(x + sx * q - sx * q * .35, y + sy * q); ctx.stroke(); }
-        const la = fxEase(lu) * kA;
-        text(String(L.n), x, y - s * .058, C.gold, s * .03, 700, false, 'center', la);
-        if (L.tag) text(L.tag, x, y + s * .056, C.ink2, s * .017, 400, true, 'center', la * .9);
-      }
-      // centre hex with the scan count
-      ctx.beginPath(); for (let i = 0; i < 6; i++) { const [x, y] = P(s * .055, i * 60); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath();
-      ctx.fillStyle = C.bg1; ctx.fill(); glow(C.home, 10); ctx.strokeStyle = C.home; ctx.lineWidth = 1.5; ctx.stroke(); noGlow();
-      text(`${Math.round(uA * 100)}%`, c, c + 1, C.ink, s * .026, 600, false, 'center', kA);
-      ctx.globalAlpha = 1;
+      // key numbers settle gold around the figure, each with where it came from
+      D.locks.forEach((L, i) => {
+        const lu = fxEase((uA - .3 - i * .18) / .16); if (lu <= 0) return;
+        const [x, y] = P(R0 * (.86 + (1 - lu) * .3), L.a), pu = .5 + .5 * Math.sin(t * .004 + i);
+        ctx.globalAlpha = kA * lu; const g = ctx.createRadialGradient(x, y, 0, x, y, s * .06); g.addColorStop(0, rgba(C.gold, .35 * pu + .1)); g.addColorStop(1, rgba(C.gold, 0)); ctx.fillStyle = g; ctx.fillRect(x - s * .06, y - s * .06, s * .12, s * .12);
+        glow(C.gold, 16); text(String(L.n), x, y, C.gold, s * .036, 650, false, 'center', kA * lu); noGlow();
+        if (L.tag) text(L.tag, x, y + s * .034, C.ink2, s * .014, 400, true, 'center', kA * lu * .85);
+      });
+      text(`${landed} numbers`, c, c + R0 * .66, C.ink3, s * .016, 500, true, 'center', kA * .9);
     }
 
-    // ---- stage 2: cipher orrery ----
+    // ---- stage 2: the name through the ciphers ----
     const kB = fxAlpha(t, FXT.ciph), uB = fxU(t, FXT.ciph);
     if (kB > 0) {
-      ctx.globalAlpha = kB;
-      const typed = Math.floor(fxClamp(uB / .32) * D.who.replace(/\s/g, '').length);
-      const typedSet = new Set(); { let k = 0; for (const ch of D.who) { if (ch === ' ') continue; if (k++ < typed) typedSet.add(ch); } }
+      cube(R0 * .78, t * .0006, 1, kB * .35, fxEase(uB * 2) * .9); // the figure settles flat behind
+      const letters = D.who.replace(/\s/g, ''), typed = Math.floor(fxClamp(uB / .3) * letters.length), typedSet = new Set(letters.slice(0, typed));
       for (let i = 0; i < 26; i++) {
-        const ch = String.fromCharCode(65 + i), on = typedSet.has(ch), [x, y] = P(R0 * .885, i * 360 / 26 + uB * 40);
-        if (on) glow(C.acc, 10); text(ch, x, y, on ? C.acc2 : C.ink3, s * (on ? .024 : .019), on ? 700 : 400, true, 'center', kB * (on ? 1 : .7)); noGlow();
+        const ch = String.fromCharCode(65 + i), on = typedSet.has(ch), [x, y] = P(R0 * .95, i * 360 / 26 + uB * 30);
+        if (on) glow(C.acc2, 12); text(ch, x, y, on ? '#fff' : C.ink3, s * (on ? .022 : .016), on ? 700 : 400, true, 'center', kB * (on ? 1 : .45)); noGlow();
       }
-      const vmax = Math.max(...D.ciphers.map(x => x.v), 1), cols = [C.acc, C.home, C.away, C.gold];
-      D.ciphers.forEach((cp, i) => {
-        const r = R0 * (.775 - i * .048), pr = fxEase((uB - .12 - i * .08) / .42), end = 4 + 340 * (cp.v / vmax) * pr;
-        ctx.globalAlpha = kB; ring(r, C.line, s * .016);
-        if (pr > 0) {
-          ring(r, cols[i], s * .016, 0, end, [2.2, 1.6]);
-          const [hx, hy] = P(r, end); glow(cols[i], 14); dot(hx, hy, s * .007, '#fff'); noGlow();
-          if (pr >= 1) { const [tx, ty] = P(r, end + 6); text(String(cp.v), tx, ty, cols[i], s * .015, 600, true, 'left', kB); }
-        }
-      });
-      metatron(R0 * .29, 30 + uB * 40, C.acc2, kB * .3, uB * 1.6); // Metatron's cube over the cipher rings, under the date ring and core
-      // date ring turning the other way; key numbers lock gold, then thread into the core
-      const rd = R0 * .55; ctx.globalAlpha = kB; ring(rd, C.acc, 1.4, 0, 360, [1, 6]);
-      D.chips.forEach((cp, j) => {
-        const a = cp.a - uB * 70, [x, y] = P(rd, a), gi = D.chips.filter(q => q.gold).indexOf(cp), lockU = .5 + gi * .09, on = cp.gold && uB >= lockU;
-        const w = s * (.026 + .012 * String(cp.n).length), h = s * .034;
-        ctx.globalAlpha = kB; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w / 2, y - h / 2, w, h, h / 2) : ctx.rect(x - w / 2, y - h / 2, w, h);
-        ctx.fillStyle = C.bg2; ctx.fill(); if (on) glow(C.gold, 12); ctx.strokeStyle = on ? C.gold : C.line2; ctx.lineWidth = on ? 1.6 : 1; ctx.stroke(); noGlow();
-        text(String(cp.n), x, y + .5, on ? C.gold : C.ink2, s * .017, on ? 700 : 400, true, 'center', kB);
-        if (on) {
-          const tu = fxEase((uB - lockU) / .14), [ex, ey] = P(R0 * .37, a), [mx, my] = P(rd * .62, a + 22), pts = 24;
-          ctx.beginPath(); for (let k = 0; k <= pts * tu; k++) { const q = k / pts, px = (1 - q) ** 2 * x + 2 * (1 - q) * q * mx + q * q * ex, py = (1 - q) ** 2 * y + 2 * (1 - q) * q * my + q * q * ey; k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
-          glow(C.gold, 10); ctx.strokeStyle = C.gold; ctx.lineWidth = 1.5; ctx.globalAlpha = kB * .9; ctx.stroke(); noGlow();
-          const q = (t * .0012 + j * .3) % 1; if (tu >= 1) { const px = (1 - q) ** 2 * x + 2 * (1 - q) * q * mx + q * q * ex, py = (1 - q) ** 2 * y + 2 * (1 - q) * q * my + q * q * ey; glow('#fff', 12); dot(px, py, s * .004, '#fff'); noGlow(); }
-        }
-      });
-      // core: the name types in, every letter shows its value, the total rolls up
-      ctx.globalAlpha = kB;
-      const rc = R0 * .37, gr = ctx.createRadialGradient(c, c - rc * .2, 0, c, c, rc);
-      gr.addColorStop(0, C.glow ? 'rgba(91,63,208,.55)' : 'rgba(91,63,208,.12)'); gr.addColorStop(1, C.bg1);
-      ctx.beginPath(); ctx.arc(c, c, rc, 0, Math.PI * 2); ctx.fillStyle = gr; ctx.fill(); ring(rc, C.acc, 1);
-      glow(C.acc, 10); ring(rc * .92, C.acc, 2.5, 0, 360 * uB); noGlow();
-      const letters = [...D.who], cw = Math.min(s * .03, rc * 1.6 / Math.max(letters.length, 1)); let k = 0;
-      letters.forEach((ch, i) => {
-        const x = c + (i - (letters.length - 1) / 2) * cw; if (ch === ' ') return; const on = k++ < typed;
-        text(ch, x, c - rc * .38, on ? C.ink : C.line2, Math.min(s * .026, cw * 1.05), 700, true, 'center', kB);
-        if (on) text(String(D.redOf(ch)), x, c - rc * .2, C.gold, Math.min(s * .016, cw * .7), 500, true, 'center', kB);
-      });
-      const ci = Math.max(0, Math.min(3, D.ciphers.reduce((m, _, i) => fxEase((uB - .12 - i * .08) / .42) > 0 ? i : m, 0))), cp = D.ciphers[ci];
-      if (cp && uB > .12) {
-        const val = Math.round(cp.v * fxEase((uB - .12 - ci * .08) / .42));
-        glow(C.acc, 18); text(String(val), c, c + rc * .16, C.ink, s * .085, 600, false, 'center', kB); noGlow();
-        text(cp.short.toUpperCase(), c, c + rc * .55, C.acc2, s * .015, 500, true, 'center', kB);
+      // four ciphers as glowing orbs on a turning square, joined into a star
+      const cols = [C.acc2, C.home, C.away, C.gold], orb = D.ciphers.map((cp, i) => { const [x, y] = P(R0 * .52, 45 + i * 90 + uB * 25); return { cp, x, y, col: cols[i], pr: fxEase((uB - .12 - i * .1) / .3) }; });
+      ctx.globalAlpha = kB * .3; ctx.strokeStyle = C.acc2; ctx.lineWidth = 1;
+      orb.forEach((a, i) => orb.forEach((b, j) => { if (j <= i || Math.min(a.pr, b.pr) <= 0) return; ctx.globalAlpha = kB * .25 * Math.min(a.pr, b.pr); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }));
+      for (const o of orb) {
+        if (o.pr <= 0) continue; const r = s * .052 * (.6 + .4 * o.pr);
+        ctx.globalAlpha = kB * o.pr; const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, r * 1.8); g.addColorStop(0, rgba(o.col, .3)); g.addColorStop(1, rgba(o.col, 0)); ctx.fillStyle = g; ctx.fillRect(o.x - r * 2, o.y - r * 2, r * 4, r * 4);
+        ctx.beginPath(); ctx.arc(o.x, o.y, r, 0, Math.PI * 2); ctx.fillStyle = rgba(C.bg1, .85); ctx.fill(); glow(o.col, 14); ctx.strokeStyle = o.col; ctx.lineWidth = 1.5; ctx.stroke(); noGlow();
+        text(String(Math.round(o.cp.v * o.pr)), o.x, o.y - r * .12, '#fff', s * .026, 650, false, 'center', kB * o.pr);
+        text(o.cp.short.toUpperCase(), o.x, o.y + r * .45, o.col, s * .011, 500, true, 'center', kB * o.pr);
       }
-      ctx.globalAlpha = 1;
+      // the name, with each letter's value under it
+      const cw = Math.min(s * .032, R0 * 1.1 / Math.max(D.who.length, 1)); let k = 0;
+      [...D.who].forEach((ch, i) => { const x = c + (i - (D.who.length - 1) / 2) * cw; if (ch === ' ') return; const on = k++ < typed;
+        if (on) glow(C.acc2, 10); text(ch, x, c - s * .02, on ? '#fff' : C.line2, Math.min(s * .03, cw * 1.05), 700, false, 'center', kB); noGlow();
+        if (on) text(String(D.redOf(ch)), x, c + s * .022, C.gold, Math.min(s * .015, cw * .6), 500, true, 'center', kB); });
+      // date numbers drift round the outside; the key ones glow gold
+      D.chips.forEach((q, j) => { const [x, y] = P(R0 * .8, q.a - uB * 50), on = q.gold && uB > .45 + j * .02; if (on) glow(C.gold, 12);
+        text(String(q.n), x, y, on ? C.gold : C.ink3, s * (on ? .02 : .015), on ? 650 : 400, true, 'center', kB * (on ? 1 : .55)); noGlow(); });
     }
 
-    // ---- stage 3: constellation core, then the verdict ----
+    // ---- stage 3: the constellation forms around each team, then the verdict ----
     const kC = fxClamp((t - FXT.link[0]) / 320), uC = fxU(t, FXT.link), vV = fxEase(fxU(t, FXT.verd));
     if (kC > 0) {
-      starPolygon(R0 * .78, 12, 5, -t * .003, C.acc, kC * .12); goldenSpiral(R0 * .72, t * .005, C.gold, kC * .34, uC * 1.3);
-      ctx.globalAlpha = kC;
-      // ring of bars that beats with the links
-      const beat = D.nodes.reduce((e, nd) => { const d = uC - (nd.at + .22); return e + (d > 0 && d < .05 ? 1 - d / .05 : 0); }, 0);
-      for (let i = 0; i < 120; i++) {
-        const a = i * 3, nz = .35 + .65 * Math.abs(Math.sin(i * .37 + t * .004) * Math.cos(i * .11 - t * .0023)), h = s * (.012 + .05 * nz * (.45 + .55 * fxClamp(beat / 2)) + .012 * D.bars[i]);
-        const col = a > 190 && a < 350 ? C.home : a > 10 && a < 170 ? C.away : C.acc, [x0, y0] = P(R0 * .82, a), [x1, y1] = P(R0 * .82 + h * fxEase(uC * 4), a);
-        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.strokeStyle = col; ctx.lineCap = 'round'; ctx.lineWidth = s * .006; ctx.globalAlpha = kC * (.45 + .5 * nz); ctx.stroke(); ctx.lineCap = 'butt';
+      const X = v => c + v * R0, Y = v => c + v * R0, dim = o => D.lean ? (o === D.lean ? 1 : 1 - .65 * vV) : 1;
+      const posOf = nd => { if (nd.hub) return [X(nd.tx), Y(nd.ty), 1]; const q = fxEase((uC - nd.at) / .24); return [X(nd.sx + (nd.tx - nd.sx) * q), Y(nd.sy + (nd.ty - nd.sy) * q), q]; };
+      // sri yantra blooms behind the winner
+      const win = D.lean && D.hubs.find(h => h.o === D.lean);
+      if (win && vV > 0) {
+        const x = X(win.x), y = Y(win.y), r = s * .16 * fxEase(vV * 1.2), col = colOf(win.o);
+        ctx.save(); ctx.translate(x, y); ctx.rotate(t * .0003); ctx.globalAlpha = vV * .55; ctx.strokeStyle = col; ctx.lineWidth = 1.1; glow(col, 10);
+        for (const [k2, up] of [[1, 1], [.8, -1], [.62, 1], [.66, -1], [.42, 1], [.46, -1], [.24, -1], [.3, 1], [.12, -1]]) { ctx.beginPath(); for (let i = 0; i < 3; i++) { const a = (up > 0 ? -90 : 90) + i * 120; ctx.lineTo(Math.cos(a * Math.PI / 180) * r * k2, Math.sin(a * Math.PI / 180) * r * k2 + (up > 0 ? -1 : 1) * r * k2 * .08); } ctx.closePath(); ctx.stroke(); }
+        circ(0, 0, r * 1.08); circ(0, 0, r * 1.18); noGlow(); ctx.restore();
       }
-      ctx.globalAlpha = kC * .16;
-      for (let k2 = 0; k2 < 2; k2++) { ctx.beginPath(); for (let i = 0; i < 3; i++) { const [x, y] = P(R0 * .74, i * 120 + k2 * 60 + t * .004); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); ctx.strokeStyle = C.acc; ctx.lineWidth = 1; ctx.stroke(); }
-      for (let i = -1; i < 6; i++) { const [x, y] = i < 0 ? [c, c] : P(R0 * .17, i * 60 - t * .003); ctx.beginPath(); ctx.arc(x, y, R0 * .17, 0, Math.PI * 2); ctx.strokeStyle = C.acc; ctx.stroke(); }
-      const X = v => c + v * R0, Y = v => c + v * R0, posOf = nd => { if (nd.hub) return [X(nd.tx), Y(nd.ty)]; const q = fxEase((uC - nd.at) / .24); return [X(nd.sx + (nd.tx - nd.sx) * q), Y(nd.sy + (nd.ty - nd.sy) * q), q]; };
-      const colOf = o => o === 'home' ? C.home : o === 'away' ? C.away : C.draw;
-      const dim = o => D.lean ? (o === D.lean ? 1 : 1 - .6 * vV) : 1;
       for (const [a, b] of D.edges) {
         const e = fxEase((uC - Math.max(a.at, b.at || 0) - .24) / .1); if (e <= 0) continue;
-        const [x0, y0] = posOf(a), [x1, y1] = posOf(b);
-        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e); ctx.strokeStyle = colOf(a.o); ctx.lineWidth = 1; ctx.globalAlpha = kC * .4 * dim(a.o); ctx.stroke();
+        const [x0, y0] = posOf(a), [x1, y1] = posOf(b); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e);
+        ctx.strokeStyle = colOf(a.o); ctx.lineWidth = 1; ctx.globalAlpha = kC * .35 * dim(a.o); ctx.stroke();
       }
       for (const nd of D.nodes) {
-        if (uC < nd.at) continue;
-        const [x, y, q] = posOf(nd), col = nd.peak ? C.gold : colOf(nd.o); ctx.globalAlpha = kC * dim(nd.o);
-        if (q < 1) { const [px, py] = [X(nd.sx + (nd.tx - nd.sx) * Math.max(0, q - .12)), Y(nd.sy + (nd.ty - nd.sy) * Math.max(0, q - .12))]; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.strokeStyle = col; ctx.globalAlpha = kC * .35; ctx.lineWidth = 1.2; ctx.stroke(); ctx.globalAlpha = kC * dim(nd.o); }
-        if (nd.peak && q >= 1) { const pu = .5 + .5 * Math.sin(t * .006 + nd.tx * 9); const hg = ctx.createRadialGradient(x, y, 0, x, y, s * .045); hg.addColorStop(0, C.glow ? 'rgba(245,199,107,.5)' : 'rgba(138,90,0,.25)'); hg.addColorStop(1, 'rgba(245,199,107,0)'); ctx.fillStyle = hg; ctx.globalAlpha = kC * (.5 + .5 * pu) * dim(nd.o); ctx.beginPath(); ctx.arc(x, y, s * .045, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = kC * dim(nd.o); }
-        glow(col, nd.peak ? 14 : 6); dot(x, y, s * (nd.peak ? .008 : .0045), col); noGlow();
-        if (q >= 1) text(String(nd.n), x + s * .013, y - s * .012, nd.peak ? C.gold : C.ink2, s * (nd.peak ? .019 : .014), nd.peak ? 700 : 400, true, 'left', kC * dim(nd.o) * (nd.peak ? 1 : .75));
+        if (uC < nd.at) continue; const [x, y, q] = posOf(nd), col = nd.peak ? C.gold : colOf(nd.o);
+        if (nd.peak && q >= 1) { const pu = .5 + .5 * Math.sin(t * .006 + nd.tx * 9), g = ctx.createRadialGradient(x, y, 0, x, y, s * .05); g.addColorStop(0, rgba(C.gold, .45)); g.addColorStop(1, rgba(C.gold, 0)); ctx.fillStyle = g; ctx.globalAlpha = kC * (.5 + .5 * pu) * dim(nd.o); ctx.fillRect(x - s * .05, y - s * .05, s * .1, s * .1); }
+        ctx.globalAlpha = kC * dim(nd.o); glow(col, nd.peak ? 14 : 8); dot(x, y, s * (nd.peak ? .007 : .0038), nd.peak ? C.gold : '#fff'); noGlow();
+        if (q >= 1) text(String(nd.n), x + s * .012, y - s * .012, nd.peak ? C.gold : C.ink2, s * (nd.peak ? .019 : .013), nd.peak ? 700 : 400, true, 'left', kC * dim(nd.o) * (nd.peak ? 1 : .7));
       }
+      // the teams: their logos in glowing rings, share counting up under them
       for (const h of D.hubs) {
-        const win = D.lean === h.o, sc = 1 + (win ? .22 * vV : 0), r = s * .052 * sc, x = X(h.x), y = Y(h.y), col = colOf(h.o), shown = h.p * fxEase(uC * 1.4);
-        ctx.globalAlpha = kC * dim(h.o);
-        ctx.beginPath(); ctx.arc(x, y, r * 1.5, 0, Math.PI * 2); ctx.fillStyle = col; ctx.globalAlpha = kC * dim(h.o) * (.07 + (win ? .1 * vV : 0)); ctx.fill(); ctx.globalAlpha = kC * dim(h.o);
-        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = C.bg1; ctx.fill(); glow(col, win ? 10 + 16 * vV : 8); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke(); noGlow();
-        const hl = h.label.length > 8 ? h.label.slice(0, 7) + '.' : h.label; text(hl, x, y - r * .25, col, Math.min(s * .017, r * 1.5 / Math.max(4, hl.length)), 700, true, 'center', kC * dim(h.o));
-        text(`${Math.round(shown * 100)}%`, x, y + r * .33, C.ink, Math.min(s * .022, r * .45), 600, false, 'center', kC * dim(h.o));
+        const isWin = D.lean === h.o, r = s * .06 * (1 + (isWin ? .18 * vV : 0)), x = X(h.x), y = Y(h.y), col = colOf(h.o), shown = h.p * fxEase(uC * 1.4), im = X3.logo[h.o];
+        ctx.globalAlpha = kC * dim(h.o); const g = ctx.createRadialGradient(x, y, r * .6, x, y, r * 2.2); g.addColorStop(0, rgba(col, .25 + (isWin ? .2 * vV : 0))); g.addColorStop(1, rgba(col, 0)); ctx.fillStyle = g; ctx.fillRect(x - r * 2.2, y - r * 2.2, r * 4.4, r * 4.4);
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = rgba(C.bg1, .92); ctx.fill(); glow(col, isWin ? 12 + 18 * vV : 8); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke(); noGlow();
+        if (im && im.complete && im.naturalWidth) { ctx.beginPath(); ctx.arc(x, y, r * .86, 0, Math.PI * 2); ctx.fillStyle = C.glow ? 'rgba(236,239,246,.94)' : 'rgba(255,255,255,1)'; ctx.fill(); const w = r * 1.25; ctx.drawImage(im, x - w / 2, y - w / 2, w, w); }
+        else { const hl = h.label.length > 8 ? h.label.slice(0, 7) + '.' : h.label; text(hl, x, y, col, Math.min(s * .018, r * 1.6 / Math.max(4, hl.length)), 700, true, 'center', kC * dim(h.o)); }
+        text(`${Math.round(shown * 100)}%`, x, y + r + s * .034, isWin && vV > .5 ? col : '#fff', s * .03, 650, false, 'center', kC * dim(h.o));
       }
-      // verdict in the centre
+      // the verdict: the pick in large type, then a split bar like the decode page's
       if (vV > 0) {
-        ctx.globalAlpha = vV; const col = D.lean ? colOf(D.lean) : C.ink;
-        const bw = s * .44, bh = s * .1, bx = c - bw / 2, by = c + R0 * .48 - bh / 2;
-        ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 12) : ctx.rect(bx, by, bw, bh); ctx.fillStyle = C.bg1; ctx.globalAlpha = vV * .92; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.globalAlpha = vV; ctx.stroke();
-        text('PICK', c, by + bh * .3, C.ink3, s * .014, 500, true, 'center', vV);
-        glow(col, 12); text(D.pickLabel, c, by + bh * .66, col, Math.min(s * .03, bw / Math.max(8, D.pickLabel.length) * 1.7), 600, false, 'center', vV); noGlow();
+        const top = D.hubs.slice().sort((a, b) => b.p - a.p)[0], lab = D.lean ? D.pickLabel : R.outcomes[top.o].label, col = colOf(D.lean || top.o), y = c + R0 * .62;
+        text(D.lean ? 'PICK' : 'PICK · NO CLEAR LEAN', c, y - s * .05, C.ink3, s * .013, 500, true, 'center', vV);
+        glow(col, 16); text(lab, c, y, col, Math.min(s * .05, s * .95 / Math.max(8, lab.length) * 1.7), 650, false, 'center', vV); noGlow();
+        const bw = s * .5, bh = s * .016, bx = c - bw / 2, by = y + s * .05, hw = bw * (D.home / Math.max(.001, D.home + D.away)) * fxEase(vV * 1.3);
+        ctx.globalAlpha = vV; ctx.fillStyle = rgba(C.line2, .6); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, bh / 2) : ctx.rect(bx, by, bw, bh); ctx.fill();
+        ctx.fillStyle = C.home; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, Math.max(bh, hw), bh, bh / 2) : ctx.rect(bx, by, hw, bh); ctx.fill();
+        ctx.fillStyle = C.away; const aw = (bw - hw) * fxEase(vV * 1.3) + 0; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx + bw - aw, by, Math.max(bh, aw - 3), bh, bh / 2) : ctx.rect(bx + bw - aw, by, aw, bh); ctx.fill();
+        ctx.globalAlpha = 1;
       }
       ctx.globalAlpha = 1;
     }
