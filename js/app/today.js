@@ -65,5 +65,16 @@ function renderToday() {
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-today]'); if (!c) return;
   const pr = allPresets().find(x => x.id === c.dataset.today); if (!pr) return;
-  S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = true; location.hash = '#decode'; touch(); applyTheme(); renderSportSw();
+  if (document.querySelector('.td-cover')) return;
+  // 1) a dark cover fades in at once, so the tap answers right away and nothing half-built shows through
+  const cover = document.createElement('div'); cover.className = 'td-cover'; document.body.appendChild(cover);
+  void cover.offsetWidth; cover.classList.add('on');
+  // 2) once the cover has painted, decode the match while we stay on Today, then start the analyzing animation on top.
+  //    The animation switches to the Decode page itself when it ends, so the page is complete before anyone sees it.
+  setTimeout(() => {
+    S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = !motionOff();
+    dirty = true; clearTimeout(runT); persist(); run(); persist(); renderSportSw();
+    if (!FX) location.hash = '#decode'; // reduced motion: straight to the decode
+    setTimeout(() => { cover.classList.remove('on'); setTimeout(() => cover.remove(), 250); }, FX ? 500 : 0);
+  }, 120);
 });
