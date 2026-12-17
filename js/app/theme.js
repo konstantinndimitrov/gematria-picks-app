@@ -146,7 +146,7 @@ function applyTheme(force = false) {
   document.documentElement.dataset.sport = sport;
   const key = `${sport}|${mode}|${xmas}|${light}`; if (key === decorKey && !force) return; decorKey = key;
   let el = $('decor'); if (!el) { el = document.createElement('div'); el.id = 'decor'; el.setAttribute('aria-hidden', 'true'); document.body.prepend(el); }
-  snowStop(); el.className = mode === 'still' ? 'still' : '';
+  snowStop(); el.className = mode === 'still' ? 'still' : ''; if (typeof decorChrome === 'function') decorChrome(mode, xmas);
   if (mode === 'off') { el.innerHTML = ''; return; }
   el.innerHTML = GEO.bg() + (THEMES[sport] || (() => ''))(xmas);
   if (xmas) snowStart(el, mode === 'still');
