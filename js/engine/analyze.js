@@ -6,7 +6,7 @@
    4. refill the records with random nearby numbers to get the chance level, then project each result
    5. do the same for scorelines and for goalscorers */
 // a person is a coach or a player; files can say so, otherwise anyone with no playing stats is a coach
-const PLAYER_KEYS = ['debut', 'signed', 'firstGoal', 'gpClub', 'gsClub', 'jersey', 'gs', 'ga', 'gsVs', 'gaVs', 'gsVenue', 'gaVenue', 'lastGoal', 'lastVs', 'lastHome', 'lastAway', 'lastOther', 'tallies', 'gpVs'];
+const PLAYER_KEYS = ['careerDebut', 'careerFirstGoal', 'cg', 'debut', 'signed', 'firstGoal', 'gpClub', 'gsClub', 'jersey', 'gs', 'ga', 'gsVs', 'gaVs', 'gsVenue', 'gaVenue', 'lastGoal', 'lastVs', 'lastHome', 'lastAway', 'lastOther', 'tallies', 'gpVs'];
 const roleOf = p => p.role === 'coach' || p.role === 'player' ? p.role : PLAYER_KEYS.some(k => p[k] !== '' && p[k] != null) ? 'player' : 'coach';
 function analyze(g, s) {
   const cips = Object.keys(CIPHERS).filter(k => s.ciphers[k]);
@@ -27,7 +27,7 @@ function analyze(g, s) {
   // a span family: every form of one span (days, weeks+days, months+days...) so chains can be found
   const spanFam = (a, b, label, cat, owner, ext, meta = {}) => {
     const id = famId++; fams.set(id, { id, label, from: a, to: b, members: [], ...meta });
-    const seenN = new Set(); for (const x of (ext ? spansX : spans)(a, b, s.inclusive)) { if (seenN.has(x.n)) continue; seenN.add(x.n); add(x.n, `${x.t} ${label}`, cat, owner, `${x.t} ${label}`, id, x.form, { span: { from: a, to: b, read: x.t } }); }
+    const seenN = new Set(); for (const x of (ext ? spansX : spans)(a, b, s.inclusive)) { if (seenN.has(x.n)) continue; seenN.add(x.n); add(x.n, `${x.t} ${label}`, cat, owner, `${x.t} ${label}`, id, x.form, { ...meta, span: { from: a, to: b, read: x.t } }); }
   };
   const dateAsNum = (t, label, cat, owner) => { const [M, D] = md2(t); add(+`${M}${D}`, `${label} ${M}/${D} → ${M}${D}`, cat, owner); if (M !== D) add(+`${D}${M}`, `${label} ${D}/${M} → ${D}${M}`, cat, owner); };
   const teams = { home: g.home || {}, away: g.away || {} };
@@ -70,11 +70,12 @@ function analyze(g, s) {
     if (W1 && (has(p.gs) || has(p.ga) || p.tallies)) { phrase(`${p.name} ${W1}`, 'name', ow); const sur = forms.find(f => f.form === 'surname'); if (sur) phrase(`${sur.t} ${W1}`, 'name', ow); }
     if (W1 === 'Goal' && s.goalPhrases !== false && curRole === 'player') for (const t of goalPhrases(p, forms)) if (!new RegExp(` ${W1}$`).test(t) || !(has(p.gs) || has(p.ga) || p.tallies)) phrase(t, 'name', ow);
     if (has(p.jersey)) add(+p.jersey, `${p.name} wears #${p.jersey}`, 'jersey', ow);
-    if (has(p.gp)) add(+p.gp + 1, `${p.name}'s ${ord(+p.gp + 1)} career game`, 'count', ow);
+    if (has(p.gp)) add(+p.gp + 1, `${p.name}'s ${ord(+p.gp + 1)} game this season`, 'count', ow);
+    if (has(p.cg) && curRole === 'player') add(+p.cg + 1, `${p.name}'s ${ord(+p.cg + 1)} career game`, 'count', ow);
     if (has(p.gpVs)) add(+p.gpVs + 1, `${p.name}'s ${ord(+p.gpVs + 1)} game vs ${opp}`, 'count', ow);
     if (has(p.gpClub)) add(+p.gpClub + 1, `${p.name}'s ${ord(+p.gpClub + 1)} game for ${nameOf(p.side === 'away' ? 'away' : 'home')}`, 'count', ow);
     // signing dates (p.signed) are kept in the data but never connected
-    for (const [k, lab] of [['debut', 'club debut'], ['firstGoal', `first ${w1 || 'goal'} for the club`]]) {
+    for (const [k, lab] of [['debut', 'club debut'], ['firstGoal', `first ${w1 || 'goal'} for the club`], ['careerDebut', 'first career game'], ['careerFirstGoal', `first career ${w1 || 'goal'}`]]) {
       const t = pd(p[k]); if (isNaN(t) || t >= gt) continue;
       const lbl = `${p.name}'s ${lab}`;
       spanFam(t, gt, `since ${lbl} (${fmt(t)} → ${fmt(gt)})`, 'pmile', ow, true);
@@ -153,6 +154,15 @@ function analyze(g, s) {
     if (c.stadium) clubDate(`${c.stadium} opened`, c.opened, 'club', side);
     for (const x of c.dates || []) if (x.label) clubDate(x.label, x.date, 'club', side);
   }
+  // franchise founding (TEAM_FOUNDED, exact days only): for the player decode only (user's choice, 18 Dec 2026), never the team pick
+  if (s.playerWide !== false && typeof TEAM_FOUNDED !== 'undefined') for (const side of ['home', 'away']) {
+    const f = TEAM_FOUNDED[teams[side].name]; if (!f || (s.clubs || {})[teams[side].name]) continue;
+    const et = pd(f[0]); if (isNaN(et) || et >= gt) continue; const P = { pOnly: true }, an = anniv(et, gt);
+    spanFam(et, gt, `since ${f[1]} (${fmt(et)} → ${fmt(gt)})`, 'club', side, true, P);
+    if (an.last === gt) add(an.yearsLast, `match is on the ${ord(an.yearsLast)} anniversary of ${f[1]}`, 'club', side, undefined, null, null, P);
+    else if (an.last !== et) spanFam(an.last, gt, `after the anniversary of ${f[1]} (${fmt(an.last)} → ${fmt(gt)})`, 'club', side, false, P);
+    spanFam(gt, an.next, `before the ${ord(an.yearsNext)} anniversary of ${f[1]} (${fmt(gt)} → ${fmt(an.next)})`, 'club', side, false, P);
+  }
   // season start for this league, and each team's first game of the season
   const ssT = (s.seasonStarts || []).map(pd).filter(t => !isNaN(t) && t <= gt && gt - t < 330 * DAY).sort((a, b) => b - a)[0];
   if (ssT != null) { if (ssT === gt) add(1, 'match is on the opening day of the season', 'season'); else spanFam(ssT, gt, `since the season started (${fmt(ssT)} → ${fmt(gt)})`, 'season', null, true); }
@@ -229,7 +239,7 @@ function analyze(g, s) {
     }
     cache.set(n, out); return out;
   }; };
-  const teamSource = h => !h.nw && (!h.person || (h.role === 'coach' ? s.teamUsesCoaches !== false : s.teamUsesPlayers === true));
+  const teamSource = h => !h.nw && !h.pOnly && (!h.person || (h.role === 'coach' ? s.teamUsesCoaches !== false : s.teamUsesPlayers === true));
   const scoreNum = makeScore(teamSource);
   const chance = n => { let t = 0, c = 0; for (let k = Math.max(1, n - 15); k <= n + 15; k++) { if (k === n) continue; c++; t += scoreNum(k).pts; } return c ? t / c : 0; };
 
