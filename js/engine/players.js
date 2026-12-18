@@ -23,6 +23,11 @@ function decodePlayers(ctx) {
   const isPlayer = p => roleOf(p) === 'player';
   // a coach's birthday spans and age only count for team records, never for players
   const coachBday = b => b.role === 'coach' && (b.cat === 'bday' || b.cat === 'age');
+  // timespan rule (user's choice, 18 Dec 2026): a player can score on any day, so a word or name matching a number proves nothing alone.
+  // A player's record or name link only counts when that number is also a timespan to the match day (his birthday, debut, last goal,
+  // a Skull and Bones / 9/11 date, his age, or the day of the year). Off with s.playerSpans === false.
+  const spanRule = s.playerSpans !== false;
+  const isSpan = b => !!b.span || b.cat === 'age' || b.cat === 'doy';
   if (stat) for (const p of g.people || []) {
     if (!isPlayer(p)) continue;
     if (!p.name) continue;
@@ -45,7 +50,8 @@ function decodePlayers(ctx) {
     // personal decode: only this player's own sources, plus match-day, library, event and team-name sources
     const own = ownOf(p.name);
     const mine = h => !h.nw && own(h);
-    const sfn = makeScore(mine);
+    const sfn0 = makeScore(mine), NOPE = { pts: 0, raw: {}, hits: [] };
+    const sfn = !spanRule ? sfn0 : n => { const q = sfn0(n); return q.hits.some(isSpan) ? q : NOPE; };
     const st = strength(list, ow, null, sfn), bl = baseline(list, ow, st.C, s.trials || 300, sfn);
     const matches = []; list.forEach((e, i) => { const q = sfn(e.n); if (q.pts) matches.push({ e, sc: q, str: st.per[i] }); });
     const jc = jerseys.find(x => x.name === p.name), jb = jc ? 0.5 * lwOf('jersey') : 0;
@@ -153,17 +159,18 @@ function decodePlayers(ctx) {
     const addL = (n, mine, b, hop, via) => { const k = n + '|' + mine + '|' + b.t; if (n < 10 || seenL.has(k)) return; seenL.add(k);
       const r = Math.min(1, rarity(n, b.cat, ok) * (hop ? 3 : 1)); lv.push({ n, mine, src: b.t, via, cat: b.cat, r: +r.toFixed(3), level: LEVEL(r, b.cat, hop) }); };
     const myNums = [...[...pv].map(([v, rs0]) => [v, rd(rs0[0])]), ...list.map(e => [e.n, e.t])];
+    const spanAt = n => !spanRule || (baseByN.get(n) || []).some(b => ok(b) && isSpan(b));
     const nPV = pv.size;
     myNums.forEach(([v, mine], i) => {
       const okR = b => ok(b) && !(i >= nPV && b.nw); // the goal-count rows come after his name values
-      for (const b of baseByN.get(v) || []) if (okR(b)) addL(v, mine, b, false);
-      for (const l of links(v, s)) for (const b of baseByN.get(l.n) || []) if (okR(b)) addL(l.n, mine, b, true, l.t);
+      if (spanAt(v)) for (const b of baseByN.get(v) || []) if (okR(b)) addL(v, mine, b, false);
+      for (const l of links(v, s)) if (spanAt(l.n)) for (const b of baseByN.get(l.n) || []) if (okR(b)) addL(l.n, mine, b, true, l.t);
     });
     const LO = { gold: 0, silver: 1, bronze: 2 }; lv.sort((a, b) => LO[a.level] - LO[b.level] || a.r - b.r || a.n - b.n);
     const uniq = l => new Set(lv.filter(x => x.level === l).map(x => x.n)).size; // each number counts once per level
     const levels = { gold: uniq('gold'), silver: uniq('silver'), bronze: uniq('bronze'), list: lv.slice(0, 40) };
     levels.score = +(levels.gold + 0.3 * levels.silver).toFixed(2);
-    const nd = Math.min(3, new Set(dayName.map(x => x.n)).size) * 0.4 * lwOf('nameday'), tb = Math.min(2, twins.length) * 0.5 * lwOf('twin');
+    const nd = (spanRule ? 0 : Math.min(3, new Set(dayName.map(x => x.n)).size)) * 0.4 * lwOf('nameday'), tb = Math.min(2, twins.length) * 0.5 * lwOf('twin');
     const sdb = Math.min(2, spanDay.length) * 0.3 * lwOf('nameday'), stb = Math.min(1, story.reduce((a, x) => a + (x.every ? 0 : x.strong ? 0.5 : 0.25), 0)) * lwOf('story'); // themes open to every player only show, never score
     matches.sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0));
     const pf = [];
