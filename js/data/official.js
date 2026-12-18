@@ -351,6 +351,37 @@ const OFFICIAL = {
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T01:00:00.000Z"
  },
+ "frosinone-lazio-2026-12-18": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Frosinone win",
+   "draw": "Draw",
+   "away": "Lazio win"
+  },
+  "proj": {
+   "home": 0.255,
+   "draw": 0.389,
+   "away": 0.356
+  },
+  "z": {
+   "home": -0.7,
+   "draw": 0.357,
+   "away": 0.137
+  },
+  "lean": null,
+  "scorePick": "1-4",
+  "scorer": "Gustav Isaksen",
+  "solid": [
+   "Mattia Zaccagni",
+   "Davide Frattesi"
+  ],
+  "at": "2026-12-18T16:03:22Z",
+  "kick": "2026-12-18T17:30:00.000Z"
+ },
  "lecce-internazionale-2026-12-18": {
   "outs": [
    "home",
