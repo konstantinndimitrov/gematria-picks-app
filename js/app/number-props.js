@@ -29,6 +29,7 @@ function propsHTML(n) {
 function openProps(n) {
   n = Math.floor(Math.abs(+n)); if (!Number.isFinite(n)) return;
   const dr = $('drawer'); $('drawBody').innerHTML = propsHTML(n); $('drawNum').value = n;
+  const host = $('pSheet')?.open ? $('pSheet') : document.body; if (dr.parentElement !== host) host.appendChild(dr); // above the player sheet when it is open
   if (dr.hidden) { dr.hidden = false; dr._ret = document.activeElement; requestAnimationFrame(() => requestAnimationFrame(() => dr.classList.add('on'))); }
   dr.scrollTop = 0; $('drawClose').focus({ preventScroll: true });
 }
