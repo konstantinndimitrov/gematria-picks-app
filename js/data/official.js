@@ -109,6 +109,59 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
+ "buffalo-sabres-montreal-canadiens-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Buffalo Sabres win",
+   "away": "Montreal Canadiens win"
+  },
+  "proj": {
+   "home": 0.272,
+   "away": 0.728
+  },
+  "z": {
+   "home": -0.694,
+   "away": 1.771
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": "Tage Thompson",
+  "solid": [
+   "Zach Benson",
+   "Zachary Bolduc"
+  ],
+  "at": "2026-12-18T07:29:13Z",
+  "kick": "2026-12-19T00:30:00.000Z"
+ },
+ "colorado-avalanche-carolina-hurricanes-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Colorado Avalanche win",
+   "away": "Carolina Hurricanes win"
+  },
+  "proj": {
+   "home": 0.528,
+   "away": 0.472
+  },
+  "z": {
+   "home": 0.916,
+   "away": 0.64
+  },
+  "lean": null,
+  "scorePick": "5-4",
+  "scorer": "Martin Necas",
+  "solid": [
+   "Brock Nelson"
+  ],
+  "at": "2026-12-18T07:29:13Z",
+  "kick": "2026-12-19T02:00:00.000Z"
+ },
  "colorado-avalanche-new-york-islanders-2026-12-16": {
   "outs": [
    "home",
@@ -267,6 +320,33 @@ const OFFICIAL = {
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T01:00:00.000Z"
  },
+ "minnesota-wild-anaheim-ducks-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Minnesota Wild win",
+   "away": "Anaheim Ducks win"
+  },
+  "proj": {
+   "home": 0.848,
+   "away": 0.152
+  },
+  "z": {
+   "home": 2.709,
+   "away": -1.594
+  },
+  "lean": "home",
+  "scorePick": "7-2",
+  "scorer": "Danila Yurov",
+  "solid": [
+   "Maxim Shabanov",
+   "Kirill Kaprizov"
+  ],
+  "at": "2026-12-18T07:29:13Z",
+  "kick": "2026-12-19T01:00:00.000Z"
+ },
  "minnesota-wild-toronto-maple-leafs-2026-12-15": {
   "outs": [
    "home",
@@ -375,6 +455,84 @@ const OFFICIAL = {
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:30:00.000Z"
  },
+ "new-york-rangers-nashville-predators-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New York Rangers win",
+   "away": "Nashville Predators win"
+  },
+  "proj": {
+   "home": 0.355,
+   "away": 0.645
+  },
+  "z": {
+   "home": -0.113,
+   "away": 1.379
+  },
+  "lean": "away",
+  "scorePick": "1-4",
+  "scorer": "Alexis Lafrenière",
+  "solid": [
+   "J.T. Miller",
+   "Adam Edstrom"
+  ],
+  "at": "2026-12-18T07:29:13Z",
+  "kick": "2026-12-19T00:00:00.000Z"
+ },
+ "ottawa-senators-chicago-blackhawks-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Ottawa Senators win",
+   "away": "Chicago Blackhawks win"
+  },
+  "proj": {
+   "home": 0.256,
+   "away": 0.744
+  },
+  "z": {
+   "home": -0.709,
+   "away": 1.954
+  },
+  "lean": "away",
+  "scorePick": "1-4",
+  "scorer": "Dylan Cozens",
+  "solid": [
+   "Michael Amadio",
+   "Shane Pinto"
+  ],
+  "at": "2026-12-18T07:29:13Z",
+  "kick": "2026-12-18T18:00:00.000Z"
+ },
+ "philadelphia-flyers-detroit-red-wings-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Philadelphia Flyers win",
+   "away": "Detroit Red Wings win"
+  },
+  "proj": {
+   "home": 0.631,
+   "away": 0.369
+  },
+  "z": {
+   "home": 0.621,
+   "away": -0.725
+  },
+  "lean": null,
+  "scorePick": "7-2",
+  "scorer": "Justin Faulk",
+  "solid": [],
+  "at": "2026-12-18T07:29:13Z",
+  "kick": "2026-12-19T00:00:00.000Z"
+ },
  "philadelphia-flyers-new-york-rangers-2026-12-16": {
   "outs": [
    "home",
@@ -427,6 +585,30 @@ const OFFICIAL = {
   ],
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:00:00.000Z"
+ },
+ "pittsburgh-penguins-seattle-kraken-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Pittsburgh Penguins win",
+   "away": "Seattle Kraken win"
+  },
+  "proj": {
+   "home": 0.725,
+   "away": 0.275
+  },
+  "z": {
+   "home": 1.565,
+   "away": -0.856
+  },
+  "lean": "home",
+  "scorePick": "4-3",
+  "scorer": "Tommy Novak",
+  "solid": [],
+  "at": "2026-12-18T07:29:13Z",
+  "kick": "2026-12-19T00:00:00.000Z"
  },
  "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": {
   "outs": [
@@ -560,6 +742,33 @@ const OFFICIAL = {
   ],
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T02:00:00.000Z"
+ },
+ "vegas-golden-knights-new-york-islanders-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Vegas Golden Knights win",
+   "away": "New York Islanders win"
+  },
+  "proj": {
+   "home": 0.255,
+   "away": 0.745
+  },
+  "z": {
+   "home": -0.441,
+   "away": 2.234
+  },
+  "lean": "away",
+  "scorePick": "2-5",
+  "scorer": "Tomas Hertl",
+  "solid": [
+   "Trevor Connelly",
+   "Bo Horvat"
+  ],
+  "at": "2026-12-18T07:29:13Z",
+  "kick": "2026-12-19T03:00:00.000Z"
  },
  "vegas-golden-knights-san-jose-sharks-2026-12-16": {
   "outs": [
