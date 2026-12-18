@@ -60,8 +60,8 @@ function pTeaser(t) { const m = /^"(.+)" = (\d+) \(([^)]+)\) matches (.+?)(?: \(
 function pSheet() {
   let d = $('pSheet'); if (d) return d;
   d = document.createElement('dialog'); d.id = 'pSheet'; d.className = 'psheet'; d.setAttribute('aria-labelledby', 'psTitle');
-  d.innerHTML = '<div class="ps-card" id="pDetail"></div>'; document.body.appendChild(d);
-  d.addEventListener('cancel', e => { e.preventDefault(); if ($('drawer') && !$('drawer').hidden) return; closePlayer(); });
+  d.innerHTML = '<div class="ps-card" id="pDetail"></div>'; document.body.appendChild(d); webRO.observe(d);
+  d.addEventListener('cancel', e => { e.preventDefault(); if (($('drawer') && !$('drawer').hidden) || d.querySelector('.webwrap.full')) return; closePlayer(); });
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-psclose]')) { closePlayer(); return; } pClick(e); });
   return d;
 }
@@ -75,6 +75,7 @@ function openPlayer(name, from) {
 function closePlayer() {
   const d = $('pSheet'); if (!d?.open || d.classList.contains('closing')) return; const name = selPlayer;
   const done = () => { const dr = $('drawer'); if (dr && dr.parentElement === d) { dr.classList.remove('on'); dr.hidden = true; document.body.appendChild(dr); }
+    const fm = d.querySelector('.webwrap.full'); if (fm) setFull(fm, false);
     d.classList.remove('closing'); d.close(); document.documentElement.classList.remove('ps-lock'); selPlayer = null; webFocus = null;
     const head = [...document.querySelectorAll('#playersBody [data-player]')].find(x => x.dataset.player === name && x.classList.contains('pc-head'));
     if (head) { head.focus({ preventScroll: true }); head.scrollIntoView?.({ behavior: 'auto', block: 'nearest' }); const pc = head.closest('.pc'); pc?.classList.remove('back'); void pc?.offsetWidth; pc?.classList.add('back'); } };
@@ -122,7 +123,7 @@ function renderPlayerDetail() {
       ${levelsHTML(p)}
       ${pSec('Special links', '', nSpecial, special, false)}
       ${pSec('Every decode', '', p.findings.length, p.findings.map(f => `<div class="find"><span class="num">${nb(f.n)}</span><div class="t">${esc(f.text)}</div></div>`).join(''), false)}
-      ${pSec('Connection map', '', null, p.matches.length ? mapHTML(p.name) : '', false, 'pMapSec')}
+      ${pSec('Connection map', '', null, p.matches.length ? mapHTML(p.name, true) : '', false, 'pMapSec')}
       ${pSec('Every record he can reach', '', p.matches.length, p.matches.map(connItem).join(''), false)}
       ${pSec('Numbers equal to his name', '', p.all?.length, p.all?.length ? `<ul class="small">${p.all.slice(0, 80).map(x => `<li>${esc(`"${x.read.t}" = ${x.read.v} (${GE.CIPHERS[x.read.ck].short})`)} <span class="muted">=</span> ${esc(x.src)}</li>`).join('')}</ul>` : '', false)}
       ${pSec('Numbers with no link', '', unlinked.length, unlinked.length ? `<ul class="small">${unlinked.map(e => `<li>${esc(e.t)}</li>`).join('')}</ul>` : '', false)}

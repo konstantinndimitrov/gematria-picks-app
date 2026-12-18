@@ -1,9 +1,9 @@
 /* ---------- connection map: animated, click to zoom into a connection ---------- */
-const mapRoot = () => document.querySelector('body > .webwrap.full') || document.querySelector(`#v-${typeof view === 'undefined' ? '' : view} .webwrap`);
+const mapRoot = () => document.querySelector('body > .webwrap.full, #pSheet > .webwrap.full') || document.querySelector('#pSheet[open] .webwrap') || document.querySelector(`#v-${typeof view === 'undefined' ? '' : view} .webwrap`);
 let webData = null, webFocus = null, webVB = null, webAnim = 0, webGeo = null, webDrawn = '';
 // map filters: exact links only, one team's sources only
 let webExact = false, webSide = 'all';
-const webKeep = h => (!webExact || !h.hop) && (webSide === 'all' || h.owner === webSide);
+const webKeep = h => (!webExact || !h.hop) && (webSide === 'all' || webData?.ctx === 'player' || h.owner === webSide);
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function setVB(svg, vb) { webVB = vb; svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' ')); }
@@ -117,8 +117,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-back]') || e.target.classList?.contains('bg')) { setFocus(null); }
 });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && webFocus && $('drawer').hidden) { setFocus(null); return; }
-  if (e.key === 'Escape' && document.querySelector('.webwrap.full')) { setFull(document.querySelector('.webwrap.full'), false); return; }
+  if (e.key === 'Escape' && webFocus && $('drawer').hidden) { e.preventDefault(); setFocus(null); return; }
+  if (e.key === 'Escape' && document.querySelector('.webwrap.full')) { e.preventDefault(); setFull(document.querySelector('.webwrap.full'), false); return; }
   const f = e.target.closest?.('.webwrap [data-focus]'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setFocus(f.dataset.focus); }
 });
 document.addEventListener('mouseover', e => {
@@ -141,15 +141,15 @@ function showTip(g, t, i, shown) {
 }
 function hideTip() { document.querySelectorAll('.webwrap .wtip').forEach(t => { t.hidden = true; }); document.querySelectorAll('.webwrap svg .node.hot').forEach(n => n.classList.remove('hot')); }
 // toolbar: filters and full screen
-function mapBar() {
+function mapBar(player) {
   const b = (attr, v, label, on) => `<button type="button" data-${attr}="${v}" aria-pressed="${on}">${esc(label)}</button>`;
   return `<div class="webbar"><div class="seg" role="group" aria-label="Which links">${b('mf', 'all', 'All links', !webExact)}${b('mf', 'exact', 'Exact only', webExact)}</div>
-    <div class="seg" role="group" aria-label="Which team">${b('ms', 'all', 'Both teams', webSide === 'all')}${b('ms', 'home', nm('home'), webSide === 'home')}${b('ms', 'away', nm('away'), webSide === 'away')}</div>
+    ${player ? '' : `<div class="seg" role="group" aria-label="Which team">${b('ms', 'all', 'Both teams', webSide === 'all')}${b('ms', 'home', nm('home'), webSide === 'home')}${b('ms', 'away', nm('away'), webSide === 'away')}</div>`}
     <button type="button" class="wfull" data-full aria-pressed="false">Full screen</button></div>`;
 }
 function setFull(wrap, on) {
   // full screen lifts the map to <body>, out of the page's layers, and puts it back on close
-  if (on && !wrap._ph) { wrap._ph = document.createComment('map'); wrap.before(wrap._ph); document.body.append(wrap); }
+  if (on && !wrap._ph) { wrap._ph = document.createComment('map'); wrap.before(wrap._ph); (wrap.closest('#pSheet') || document.body).append(wrap); }
   if (!on && wrap._ph) { wrap._ph.replaceWith(wrap); wrap._ph = null; }
   wrap.classList.toggle('full', on); document.body.classList.toggle('mapfull', on);
   const b = wrap.querySelector('[data-full]'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? 'Close full screen' : 'Full screen'; }
