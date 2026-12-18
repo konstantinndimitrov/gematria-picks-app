@@ -128,12 +128,12 @@ const OFFICIAL = {
   },
   "lean": "away",
   "scorePick": "1-2",
-  "scorer": "Tage Thompson",
+  "scorer": "Zach Benson",
   "solid": [
-   "Zach Benson",
-   "Zachary Bolduc"
+   "Cole Caufield",
+   "Jiri Kulich"
   ],
-  "at": "2026-12-18T07:29:13Z",
+  "at": "2026-12-18T13:09:14Z",
   "kick": "2026-12-19T00:30:00.000Z"
  },
  "colorado-avalanche-carolina-hurricanes-2026-12-18": {
@@ -155,11 +155,12 @@ const OFFICIAL = {
   },
   "lean": null,
   "scorePick": "5-4",
-  "scorer": "Martin Necas",
+  "scorer": "Brock Nelson",
   "solid": [
-   "Brock Nelson"
+   "Martin Necas",
+   "Cale Makar"
   ],
-  "at": "2026-12-18T07:29:13Z",
+  "at": "2026-12-18T13:09:14Z",
   "kick": "2026-12-19T02:00:00.000Z"
  },
  "colorado-avalanche-new-york-islanders-2026-12-16": {
@@ -341,10 +342,9 @@ const OFFICIAL = {
   "scorePick": "7-2",
   "scorer": "Danila Yurov",
   "solid": [
-   "Maxim Shabanov",
-   "Kirill Kaprizov"
+   "Joel Eriksson Ek"
   ],
-  "at": "2026-12-18T07:29:13Z",
+  "at": "2026-12-18T13:09:14Z",
   "kick": "2026-12-19T01:00:00.000Z"
  },
  "minnesota-wild-toronto-maple-leafs-2026-12-15": {
@@ -474,12 +474,12 @@ const OFFICIAL = {
   },
   "lean": "away",
   "scorePick": "1-4",
-  "scorer": "Alexis Lafrenière",
+  "scorer": "Adam Fox",
   "solid": [
-   "J.T. Miller",
-   "Adam Edstrom"
+   "Mika Zibanejad",
+   "Steven Stamkos"
   ],
-  "at": "2026-12-18T07:29:13Z",
+  "at": "2026-12-18T13:09:14Z",
   "kick": "2026-12-19T00:00:00.000Z"
  },
  "ottawa-senators-chicago-blackhawks-2026-12-18": {
@@ -503,10 +503,10 @@ const OFFICIAL = {
   "scorePick": "1-4",
   "scorer": "Dylan Cozens",
   "solid": [
-   "Michael Amadio",
-   "Shane Pinto"
+   "Shane Pinto",
+   "Nick Cousins"
   ],
-  "at": "2026-12-18T07:29:13Z",
+  "at": "2026-12-18T13:09:14Z",
   "kick": "2026-12-18T18:00:00.000Z"
  },
  "philadelphia-flyers-detroit-red-wings-2026-12-18": {
@@ -528,9 +528,11 @@ const OFFICIAL = {
   },
   "lean": null,
   "scorePick": "7-2",
-  "scorer": "Justin Faulk",
-  "solid": [],
-  "at": "2026-12-18T07:29:13Z",
+  "scorer": "Tyson Foerster",
+  "solid": [
+   "Alex DeBrincat"
+  ],
+  "at": "2026-12-18T13:09:14Z",
   "kick": "2026-12-19T00:00:00.000Z"
  },
  "philadelphia-flyers-new-york-rangers-2026-12-16": {
@@ -606,8 +608,10 @@ const OFFICIAL = {
   "lean": "home",
   "scorePick": "4-3",
   "scorer": "Tommy Novak",
-  "solid": [],
-  "at": "2026-12-18T07:29:13Z",
+  "solid": [
+   "Matty Beniers"
+  ],
+  "at": "2026-12-18T13:09:14Z",
   "kick": "2026-12-19T00:00:00.000Z"
  },
  "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": {
@@ -762,12 +766,11 @@ const OFFICIAL = {
   },
   "lean": "away",
   "scorePick": "2-5",
-  "scorer": "Tomas Hertl",
+  "scorer": "Bo Horvat",
   "solid": [
-   "Trevor Connelly",
-   "Bo Horvat"
+   "Mark Stone"
   ],
-  "at": "2026-12-18T07:29:13Z",
+  "at": "2026-12-18T13:09:14Z",
   "kick": "2026-12-19T03:00:00.000Z"
  },
  "vegas-golden-knights-san-jose-sharks-2026-12-16": {
