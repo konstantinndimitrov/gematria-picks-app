@@ -8,7 +8,7 @@ const ST_THEMES = [
   ['The date', h => ['datec', 'num', 'doy'].includes(h.cat)],
   ['The players', h => ['name', 'bday', 'pmile', 'drought', 'count', 'age', 'jersey'].includes(h.cat)],
   ['The clubs', h => ['team', 'teamdate', 'club', 'season', 'ann'].includes(h.cat)],
-  ['History & events', h => /^ev_/.test(h.cat) || ['lib', 'phrase', 'custom'].includes(h.cat)]
+  ['History & events', h => /^ev_/.test(h.cat) || ['lib', 'phrase', 'custom', 'venue'].includes(h.cat)]
 ];
 const stTheme = h => (ST_THEMES.find(([, f]) => f(h)) || ['Other notes'])[0];
 const stN = n => `<button type="button" class="st-n" data-num="${+n}">${+n}</button>`;
