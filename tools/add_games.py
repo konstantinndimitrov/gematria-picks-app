@@ -316,7 +316,7 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
             c.update(cg=old['cg'] + len(gl), cw=old['cw'] + sum(res(g, t)[0] == 'W' for g in gl))
         return c
 
-    PK = ['name', 'role', 'aliases', 'side', 'jersey', 'born', 'gs', 'ga', 'gsVs', 'gaVs', 'gsVenue', 'gaVenue', 'gp', 'gpVs', 'tallies', 'lastGoal', 'lastVs', 'lastHome', 'lastAway', 'lastOther', 'signed', 'debut', 'firstGoal', 'gpClub', 'gsClub']
+    PK = ['name', 'role', 'aliases', 'side', 'jersey', 'born', 'gs', 'ga', 'gsVs', 'gaVs', 'gsVenue', 'gaVenue', 'gp', 'gpVs', 'tallies', 'lastGoal', 'lastVs', 'lastHome', 'lastAway', 'lastOther', 'signed', 'debut', 'firstGoal', 'gpClub', 'gsClub', 'careerDebut', 'careerFirstGoal']
     made = []
     for g in todo:
         h, a = g['homeTeam']['abbrev'], g['awayTeam']['abbrev']; hn, an = AB[h], AB[a]
@@ -334,7 +334,7 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
                 cs = [x for x in logs if str(x['gameId']).startswith(SEASON[:4])]
                 vs = [x for x in logs if x['opponentAbbrev'] == o]
                 p = {x: '' for x in PK}
-                p.update(name=name, role='player', side=side, jersey=Ld.get('sweaterNumber') or '', born=Ld.get('birthDate', ''), gp=row['gamesPlayed'],
+                p.update(name=name, role='player', side=side, jersey=Ld.get('sweaterNumber') or '', born=Ld.get('birthDate', ''), gp=row['gamesPlayed'], careerDebut=min((x['gameDate'] for x in logs), default=''),
                          cg=len(logs), cgVs=len(vs), cgVenue=sum(x['homeRoadFlag'] == ven for x in logs))
                 if kind == 'G':
                     p.update(gs=0, gsVs=0, gaVs=0, gw=sum(x.get('decision') == 'W' for x in logs))
@@ -343,7 +343,7 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
                     gl = [x['gameDate'] for x in logs if x['goals'] > 0]; glv = [x['gameDate'] for x in vs if x['goals'] > 0]
                     p.update(gs=row['goals'], ga=sum(x['goals'] for x in logs), gsVs=sum(x['goals'] for x in cs if x['opponentAbbrev'] == o),
                              gaVs=sum(x['goals'] for x in vs), gaHR=sum(x['goals'] for x in logs if x['homeRoadFlag'] == ven),
-                             lastGoal=max(gl) if gl else '', lastVs=max(glv) if glv else '')
+                             lastGoal=max(gl) if gl else '', lastVs=max(glv) if glv else '', careerFirstGoal=min(gl) if gl else '')
                 people.append(p)
         hs, as_ = stand[h], stand[a]
         gh, ga = played(h), played(a)
