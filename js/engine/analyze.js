@@ -49,6 +49,9 @@ function analyze(g, s) {
   // the Moon's age is a fraction of days cut to a whole number, so like % lit it is shown but never connected
   add(bln(ms), `Brown Lunation #${bln(ms)}`, 'sky');
   for (const p of g.phrases || []) phrase(p, 'phrase');
+  // a neutral-site venue (VENUES): its city, country and words, shared by both teams
+  const VEN = (s.venueOn !== false && typeof VENUES !== 'undefined') ? VENUES[String((g.phrases || [])[0] || '').trim()] : null;
+  if (VEN) for (const w of [VEN.city, VEN.country, ...(VEN.words || [])]) phrase(w, 'venue');
   const facts = new Map();
   const fact = (n, label) => { if (n >= 1 && !facts.has(n)) facts.set(n, label); };
   // date calculator rows: the five numerologies and the day of year (above "Days left in year") weigh DCALC_TOP, the rest 1
@@ -114,7 +117,7 @@ function analyze(g, s) {
     spanFam(t, gt, `since ${nameOf(side)}'s ${l} (${fmt(t)} → ${fmt(gt)})`, 'teamdate', side, true);
   }
   // key dates and the event library
-  const dated = [...(g.keyDates || []).filter(k => k.label).map(k => ({ name: k.label, date: k.date, cat: 'ann' })), ...(s.events || []).map(e => ({ name: e.name, date: e.date, cat: 'ev_' + (e.group || 'mine'), annual: e.annual }))];
+  const dated = [...(g.keyDates || []).filter(k => k.label).map(k => ({ name: k.label, date: k.date, cat: 'ann' })), ...(s.events || []).map(e => ({ name: e.name, date: e.date, cat: 'ev_' + (e.group || 'mine'), annual: e.annual })), ...((VEN && VEN.dates) || []).map(x => ({ name: x.label, date: x.date, cat: 'venue' }))];
   for (const e of dated) {
     const et = pd(e.date); if (isNaN(et)) continue;
     if (!e.annual) {
@@ -221,7 +224,7 @@ function analyze(g, s) {
 
   const LK = Math.min(1, Math.max(0.25, s.linkWeight ?? 0.75)), W = [3, 3 * LK, 3 * LK * LK], lw = s.learned || {};
   // sources strong enough that a one-link connection from them is shown as a key decode
-  const STRONG = new Set(['team', 'datec', 'num', 'doy', 'teamdate', 'season', 'club', 'phrase', 'ann']);
+  const STRONG = new Set(['team', 'datec', 'num', 'doy', 'teamdate', 'season', 'club', 'phrase', 'ann', 'venue']);
   const lwOf = c => s.learn ? (lw[c] ?? 1) : 1;
   // date calculator rows (num/doy with dw) share one learned factor, so the top rows always outweigh "Days left in year" and below
   const lwDate = (lwOf('num') + lwOf('doy')) / 2, srcW = h => h.dw ? h.dw * lwDate : lwOf(h.cat);
