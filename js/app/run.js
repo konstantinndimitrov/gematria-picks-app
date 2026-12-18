@@ -1,6 +1,7 @@
 /* ---------- run the engine ---------- */
 // one-time: add newer default events and phrases to settings saved before they existed (the user's own edits stay)
 function addNewDefaults(st) {
+  if (st.playerSpans === undefined) st.playerSpans = true;
   if (st.addedIgnatius) return; st.addedIgnatius = true;
   st.events = st.events || []; for (const e of EVENTS_DEFAULT) if (/^ig\d$/.test(e.id) && !st.events.some(x => x.id === e.id)) st.events.push({ ...e });
   st.library = st.library || []; for (const w of ['Ignatius of Loyola', 'Loyola']) if (!st.library.some(x => x.toLowerCase() === w.toLowerCase())) st.library.push(w);
