@@ -1,0 +1,113 @@
+/* ---------- The guardian: a huge hooded figure with a sword, drawn as a constellation of connected stars ----------
+   His shape (cloak, hood, sleeves, folds, hands, sword) is sampled once into points, and each point is joined to its
+   nearest neighbours. guardDraw() runs every frame of the analyzing sequence: a rune ring of the match's numbers
+   summons him star by star, he stands behind the stages, and at the verdict he raises the sword and its light
+   sweeps to the picked team. */
+const GUARD_W = 200, GUARD_H = 440, GUARD_PIVOT = [100, 178];
+const GUARD_SIL = 'M100 6C86 10 72 20 66 36C60 52 60 68 62 84C60 96 46 104 30 114C14 124 8 140 6 170C4 230 2 300 1 360C0 388 2 402 14 410C40 418 70 418 100 418C130 418 160 418 186 410C198 402 200 388 199 360C198 300 196 230 194 170C192 140 186 124 170 114C154 104 140 96 138 84C140 68 140 52 134 36C128 20 114 10 100 6Z';
+const GUARD_FACE = 'M100 40C85 40 76 55 76 72C76 90 87 102 100 104C113 102 124 90 124 72C124 55 115 40 100 40Z';
+const GUARD_LINES = [ // [path, spacing, brightness]
+  [GUARD_SIL, 6, 1], [GUARD_FACE, 6, .9], ['M100 30C80 30 68 50 68 72C68 94 84 110 100 112C116 110 132 94 132 72C132 50 120 30 100 30', 9, .6],
+  ['M62 94C70 120 84 134 100 136C116 134 130 120 138 94', 8, .7],
+  ['M58 118C45 150 42 205 50 252C58 266 75 262 82 242C87 214 90 192 96 180', 7, .85], ['M142 118C155 150 158 205 150 252C142 266 125 262 118 242C113 214 110 192 104 180', 7, .85],
+  ['M78 190C80 260 78 340 72 406', 9, .7], ['M122 190C120 260 122 340 128 406', 9, .7], ['M60 170C54 240 48 320 40 404', 11, .5], ['M140 170C146 240 152 320 160 404', 11, .5],
+  ['M44 112C30 180 24 280 18 408', 10, .55], ['M156 112C170 180 176 280 182 408', 10, .55], ['M22 140C18 220 14 300 10 390', 13, .4], ['M178 140C182 220 186 300 190 390', 13, .4], ['M62 92C50 104 40 116 34 134', 8, .6], ['M138 92C150 104 160 116 166 134', 8, .6], ['M90 262C88 312 86 362 84 404', 13, .4], ['M110 262C112 312 114 362 116 404', 13, .4],
+  ['M10 420C10 410 50 404 100 404C150 404 190 410 190 420C190 430 150 436 100 436C50 436 10 430 10 420Z', 7, .9],
+  ['M80 176C78 164 88 158 98 160L102 186C92 192 82 188 80 176Z', 5, .9], ['M120 176C122 164 112 158 102 160L98 186C108 192 118 188 120 176Z', 5, .9]
+];
+const GUARD_SWORD = [['M100 139A7 7 0 1 1 99.9 139Z', 4, 1], ['M100 152L100 188', 5, 1], ['M62 193L138 193', 5, 1], ['M94 198L100 404L106 198', 5, 1.1]];
+let GUARD = null;
+
+function guardInit() {
+  if (GUARD) return GUARD;
+  const P = [], S = [], sv = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  let seed = 11; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const along = (d, step, b, out, sword) => { sv.setAttribute('d', d); let L = 0; try { L = sv.getTotalLength(); } catch (e) {} for (let l = 0; l <= L; l += step) { const q = sv.getPointAtLength(l); out.push({ x: q.x, y: q.y, b, tw: r() * 6.28, d: r(), sw: sword }); } };
+  for (const [d, st, b] of GUARD_LINES) along(d, st, b, P, false);
+  for (const [d, st, b] of GUARD_SWORD) along(d, st, b, S, true);
+  // stars scattered inside the cloak (none in the dark of the hood)
+  try {
+    const cx = document.createElement('canvas').getContext('2d'), sil = new Path2D(GUARD_SIL), face = new Path2D(GUARD_FACE);
+    for (let i = 0, n = 0; i < 6000 && n < 230; i++) { const x = r() * GUARD_W, y = r() * GUARD_H; if (!cx.isPointInPath(sil, x, y) || cx.isPointInPath(face, x, y)) continue; if (P.some(p => (p.x - x) ** 2 + (p.y - y) ** 2 < 150)) continue; P.push({ x, y, b: .35 + r() * .3, tw: r() * 6.28, d: r(), sw: false }); n++; }
+  } catch (e) {}
+  const link = (pts, kN, maxD) => { const E = []; pts.forEach((a, i) => { pts.map((b, j) => [j, (a.x - b.x) ** 2 + (a.y - b.y) ** 2]).filter(([j, dd]) => j > i && dd < maxD * maxD).sort((u, v) => u[1] - v[1]).slice(0, kN).forEach(([j]) => E.push([i, j])); }); return E; };
+  GUARD = { P, S, E: link(P, 3, 24), ES: link(S, 2, 9) };
+  return GUARD;
+}
+
+/* one frame. g: { s, c, t, T (timeline), k (layer alpha), C (colours), glow, dot, rgba, nums, hubs, target: [x,y]|null, col } */
+function guardDraw(ctx, g) {
+  const G = guardInit(), { s, c, t, T, C } = g;
+  const k = s * .8 / GUARD_H, kx = k * 1.32, ox = c - GUARD_W * kx / 2, oy = c - s * .46, toX = x => ox + x * kx, toY = y => oy + y * k; // drawn a third wider than tall for a broader, grander cloak
+  const baseY = toY(414), ringRx = s * .36, ringRy = s * .07;
+  const sum = fxClamp((t - T.sum[0]) / (T.sum[1] - T.sum[0])), solid = fxEase((t - T.sum[1] + 1000) / 1000);
+  const raise = fxInOut((t - T.verd[0]) / 1000), beam = fxClamp((t - T.verd[0] - 700) / 1100);
+  const pres = g.k, star = C.glow ? '#eaf6ff' : C.acc;
+  const [pvx, pvy] = [toX(GUARD_PIVOT[0]), toY(GUARD_PIVOT[1])], rot = Math.PI * raise, sc = 1 - .26 * raise, cr = Math.cos(rot) * sc, sr = Math.sin(rot) * sc; // the raised blade tilts away from us, so it reads shorter and stays inside the frame
+  const swX = p => pvx + (toX(p.x) - pvx) * cr - (toY(p.y) - pvy) * sr, swY = p => pvy + (toX(p.x) - pvx) * sr + (toY(p.y) - pvy) * cr;
+  // a faint aura behind him
+  if (pres * sum > 0) { const au = ctx.createRadialGradient(c, toY(200), 0, c, toY(200), s * .42); au.addColorStop(0, g.rgba(C.acc2, .1 * pres * sum + .12 * raise)); au.addColorStop(1, g.rgba(C.acc2, 0)); ctx.globalAlpha = 1; ctx.fillStyle = au; ctx.fillRect(0, 0, s, s); }
+  // the rune ring: the match's numbers round an ellipse at his feet
+  const ringIn = fxEase(sum * 1.6), burst = fxClamp((t - T.link[0]) / 1500), ringA = ringIn * (1 - burst);
+  if (ringA > 0) {
+    ctx.save(); ctx.translate(c, baseY); ctx.globalAlpha = ringA * .8; ctx.strokeStyle = C.gold; ctx.lineWidth = 1.4; g.glow(C.gold, 10);
+    ctx.beginPath(); ctx.ellipse(0, 0, ringRx, ringRy, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ringIn); ctx.stroke();
+    ctx.globalAlpha = ringA * .4; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(0, 0, ringRx * .84, ringRy * .84, 0, Math.PI / 2, Math.PI / 2 + Math.PI * 2 * ringIn); ctx.stroke();
+    for (let i = 0; i < 48; i++) { if (i / 48 > ringIn) continue; const a = i / 48 * Math.PI * 2 + t * .0002; ctx.beginPath(); ctx.moveTo(Math.cos(a) * ringRx * .84, Math.sin(a) * ringRy * .84); ctx.lineTo(Math.cos(a) * ringRx * .92, Math.sin(a) * ringRy * .92); ctx.stroke(); }
+    ctx.shadowBlur = 0; ctx.restore();
+  }
+  const nums = g.nums || [];
+  ctx.font = `600 ${s * .016}px "Martian Mono",ui-monospace,monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  nums.forEach((n, i) => {
+    const f = i / nums.length, on = fxEase((ringIn - f) * 5); if (on <= 0) return;
+    const a = f * Math.PI * 2 - Math.PI / 2 + t * .00025, hx = c + Math.cos(a) * ringRx * 1.1, hy = baseY + Math.sin(a) * ringRy * 1.3;
+    let x = hx, y = hy, al = on * (1 - burst);
+    if (burst > 0 && g.hubs && g.hubs.length) { const [tx, ty] = g.hubs[i % g.hubs.length], q = fxEase(burst * 1.2 - (i % 5) * .04); x = hx + (tx - hx) * q; y = hy + (ty - hy) * q; al = on * (1 - burst * burst); }
+    ctx.globalAlpha = al; g.glow(C.gold, 8); ctx.fillStyle = C.gold; ctx.fillText(String(n), x, y); ctx.shadowBlur = 0;
+  });
+  if (pres <= 0 || sum <= 0) { ctx.globalAlpha = 1; return; }
+  // where each star is this frame: flying up from the ring during the summon, then in place
+  const pos = (p, i, sw) => {
+    const tx = sw ? swX(p) : toX(p.x), ty = sw ? swY(p) : toY(p.y), q = fxEase((sum - p.d * .5) / .5);
+    if (q >= 1) return [tx, ty, 1];
+    const a = (i * 2.399) % (Math.PI * 2), sx = c + Math.cos(a) * ringRx, sy = baseY + Math.sin(a) * ringRy;
+    return [sx + (tx - sx) * q, sy + (ty - sy) * q - Math.sin(q * Math.PI) * s * .06 * p.d, q];
+  };
+  const PP = G.P.map((p, i) => pos(p, i, false)), SP = G.S.map((p, i) => pos(p, i + 500, true));
+  // the web between the stars draws in as they arrive
+  const web = (E, pts, src, col, a) => {
+    ctx.beginPath(); for (const [i, j] of E) { const A = pts[i], B = pts[j]; if (A[2] < 1 || B[2] < 1) continue; ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); }
+    ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = Math.max(.6, s * .0012); ctx.stroke();
+  };
+  const webA = solid * pres;
+  if (webA > 0) { web(G.E, PP, G.P, C.acc2, webA * .32); web(G.ES, SP, G.S, raise > 0 ? '#ffffff' : C.acc2, webA * (.5 + .4 * raise)); }
+  // the stars themselves
+  const drawStars = (src, pts, big) => {
+    for (let i = 0; i < src.length; i++) {
+      const p = src[i], [x, y, q] = pts[i], tw = .6 + .4 * Math.sin(t * .003 + p.tw);
+      ctx.globalAlpha = pres * (q < 1 ? .9 : (.35 + .65 * p.b) * tw); const r = s * (q < 1 ? .0022 : .0014 + .0018 * p.b) * big;
+      if (p.b > .85 && q >= 1) g.glow(C.acc2, 6); g.dot(x, y, r, q < 1 ? C.gold : star); if (p.b > .85) ctx.shadowBlur = 0;
+    }
+  };
+  drawStars(G.P, PP, 1); drawStars(G.S, SP, 1 + raise * .6);
+  // eyes under the hood
+  if (solid > 0) {
+    const ey = toY(74), pulse = .55 + .45 * Math.sin(t * .0022), eyeA = solid * pres * (.4 + .6 * Math.max(raise, .5 * pulse));
+    for (const dx of [-9, 9]) { const x = toX(100 + dx), rr = s * .016, gr = ctx.createRadialGradient(x, ey, 0, x, ey, rr); gr.addColorStop(0, g.rgba(C.gold, .95)); gr.addColorStop(1, g.rgba(C.gold, 0)); ctx.globalAlpha = eyeA; ctx.fillStyle = gr; ctx.fillRect(x - rr, ey - rr, rr * 2, rr * 2); g.dot(x, ey, s * .0026, '#fff4d6'); }
+  }
+  // the blade's light: from the raised tip to the picked team
+  if (raise >= 1 && beam > 0) {
+    const tipX = pvx, tipY = pvy - (404 - GUARD_PIVOT[1]) * k * sc;
+    const fl = ctx.createRadialGradient(tipX, tipY, 0, tipX, tipY, s * .08); fl.addColorStop(0, 'rgba(255,255,255,.95)'); fl.addColorStop(.25, g.rgba(C.acc2, .55)); fl.addColorStop(1, g.rgba(C.acc2, 0));
+    ctx.globalAlpha = Math.sin(Math.min(1, beam * 1.4) * Math.PI) * .9 + .15; ctx.fillStyle = fl; ctx.fillRect(tipX - s * .08, tipY - s * .08, s * .16, s * .16);
+    if (g.target) {
+      const [tx, ty] = g.target, q = fxEase(beam * 1.5), ex = tipX + (tx - tipX) * q, ey2 = tipY + (ty - tipY) * q, fade = 1 - fxClamp((beam - .7) / .3);
+      const lg = ctx.createLinearGradient(tipX, tipY, ex, ey2); lg.addColorStop(0, 'rgba(255,255,255,.2)'); lg.addColorStop(.6, g.rgba(g.col, .8)); lg.addColorStop(1, 'rgba(255,255,255,1)');
+      ctx.lineCap = 'round'; ctx.globalCompositeOperation = 'lighter';
+      for (const [w, a] of [[s * .03, .18], [s * .012, .45], [s * .004, 1]]) { ctx.globalAlpha = fade * a; ctx.strokeStyle = w > s * .005 ? g.col : lg; ctx.lineWidth = w; if (w < s * .005) g.glow(g.col, 18); ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(ex, ey2); ctx.stroke(); ctx.shadowBlur = 0; }
+      ctx.globalAlpha = fade; g.dot(ex, ey2, s * .006, '#fff'); ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt';
+      if (q >= 1) { const hit = fxClamp((beam - .66) / .34), rr = s * (.03 + .12 * fxEase(hit)); ctx.globalAlpha = (1 - hit) * .9; ctx.strokeStyle = g.col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(tx, ty, rr, 0, Math.PI * 2); ctx.stroke(); }
+    }
+  }
+  ctx.globalAlpha = 1;
+}

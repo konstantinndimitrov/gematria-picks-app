@@ -1,11 +1,11 @@
 /* ---------- "Analyzing" sequence: gather → ciphers → linking → verdict, drawn on one canvas from the real decode,
-   in the site's style: aurora, number rain, the 3D Metatron cube, a constellation and the team logos ---------- */
+   in the site's style: aurora, number rain, the 3D Metatron cube, the constellation guardian (guardian.js), a constellation and the team logos ---------- */
 // plays once per browser session when a match first shows, again whenever a match is loaded, and on "Replay"
 let fxWant = (() => { try { return !sessionStorage.getItem('gpFxSeen') && !motionOff(); } catch (e) { return false; } })();
 let FX = null;
 
 const FX_SPEED = 3.15;
-const FXT = { scan: [450, 4275], ciph: [4125, 8200], link: [8050, 12025], verd: [11875, 14675], end: 15125 }; // at FX_SPEED 3.15 the whole run lasts about 5.5 s from open to close
+const FXT = { sum: [0, 3200], scan: [450, 4275], ciph: [4125, 8200], link: [8050, 12025], verd: [11875, 14675], end: 15125 }; // at FX_SPEED 3.15 the whole run lasts about 5.5 s from open to close
 const fxClamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const fxEase = x => 1 - Math.pow(1 - fxClamp(x), 3);
 const fxInOut = x => { x = fxClamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -155,6 +155,11 @@ function playAnalyzing() {
     // a soft shockwave each time a new stage starts
     for (const t1 of [FXT.ciph[0], FXT.link[0], FXT.verd[0]]) { const q = (t - t1) / 1400; if (q <= 0 || q >= 1) continue; ctx.globalAlpha = (1 - q) * .5; ctx.strokeStyle = C.acc2; ctx.lineWidth = 2 * (1 - q) + .5; glow(C.acc2, 14); circ(c, c, R0 * (.15 + q * 1.05)); noGlow(); }
     ctx.globalAlpha = 1;
+
+    // ---- the stone guardian: summoned from the rune ring, raises his sword at the verdict ----
+    { const lean = D.lean && D.hubs.find(h => h.o === D.lean), hp = h => [c + h.x * R0, c + h.y * R0];
+      const pres = t < FXT.ciph[0] ? .9 : t < FXT.link[0] ? .9 - .55 * fxClamp((t - FXT.ciph[0]) / 600) : t < FXT.verd[0] ? .35 + .15 * fxClamp((t - FXT.link[0]) / 900) : .5 + .5 * fxEase((t - FXT.verd[0]) / 700);
+      guardDraw(ctx, { s, c, t, T: FXT, C, k: pres * boot, glow, dot, rgba, nums: D.blips.slice(0, 22).map(b => b.n), hubs: D.hubs.map(hp), target: lean ? hp(lean) : null, col: lean ? colOf(lean.o) : C.acc2 }); }
 
     // ---- 3D Metatron's cube (the same figure as the page background), built edge by edge ----
     const cube = (r, spin, built, alpha, flat) => {
