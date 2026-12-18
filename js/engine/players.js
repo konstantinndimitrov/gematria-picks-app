@@ -5,12 +5,15 @@ function decodePlayers(ctx) {
   const NOT_PERSONAL = new Set(['teamdate', 'ann', 'echo']);
   // events reach players only from Skull and Bones (and its Bonesmen, Yale, Russell, Taft) and 9/11 (WTC, bin Laden); every other event stays with the teams
   const PLAYER_EV = /skull and bones|bonesm[ae]n|yale founded|huntington russell|alphonso taft|9\/11|world trade center|\bwtc\b|bin laden/i;
-  const evOK = b => !String(b.cat || '').startsWith('ev_') || PLAYER_EV.test(b.t || '');
   // a player's decode uses only his own sources (birthday, age, goals, games, jersey, milestones, his spans) and the match day itself
   // (weekday, date numerology, day of year, Moon and Sun, the phrase library, Skull and Bones / 9/11 events). Nothing about the teams:
   // no team names, venue, team results, club history, season start, key dates, coaches or team records.
   const DAY_CATS = new Set(['datec', 'doy', 'num', 'sky', 'lib']);
-  const ownOf = name => b => b.person ? b.person === name : DAY_CATS.has(b.cat) || (String(b.cat || '').startsWith('ev_') && PLAYER_EV.test(b.t || ''));
+  // wider ties (user's choice, 18 Dec 2026, Gematrinator-style touchdown decodes): his own team's name and city, its founding date,
+  // and every event reach the player too. Off with s.playerWide === false (back to Skull and Bones / 9/11 only, no team sources)
+  const wide = s.playerWide !== false, evPass = b => wide || PLAYER_EV.test(b.t || '');
+  const ownOf = p => b => b.person ? b.person === p.name : DAY_CATS.has(b.cat) || (String(b.cat || '').startsWith('ev_') && evPass(b))
+    || (wide && b.owner === p.side && (b.cat === 'team' || (b.cat === 'club' && /founded|awarded|approved/.test(b.t || ''))));
   const scorers = [];
   // link levels: numbers by source, to measure how rare a kind of match is around a number
   const baseByN = new Map(); for (const b of base) { if (!baseByN.has(b.n)) baseByN.set(b.n, []); baseByN.get(b.n).push(b); }
@@ -48,7 +51,7 @@ function decodePlayers(ctx) {
     if (!list.length) continue;
     const ow = p.side === 'home' || p.side === 'away' ? p.side : null;
     // personal decode: only this player's own sources, plus match-day, library, event and team-name sources
-    const own = ownOf(p.name);
+    const own = ownOf(p);
     const mine = h => !h.nw && own(h);
     const sfn0 = makeScore(mine), NOPE = { pts: 0, raw: {}, hits: [] };
     const sfn = !spanRule ? sfn0 : n => { const q = sfn0(n); return q.hits.some(isSpan) ? q : NOPE; };
@@ -110,7 +113,7 @@ function decodePlayers(ctx) {
       if (!every) for (const [v, mine] of pv) for (const r of wv.get(v) || []) if (!mine.some(m => m.t.toLowerCase() === r.t.toLowerCase()) && echo.length < 6 && !echo.some(e => e.theirs.t === r.t)) echo.push({ n: v, mine: mine[0], theirs: r });
       const evs = [], ser = new Map();
       for (const e of th.events || []) {
-        if (!PLAYER_EV.test(e.name || '')) continue;
+        if (!wide && !PLAYER_EV.test(e.name || '')) continue;
         const et = pd(e.date); if (isNaN(et)) continue;
         if (e.annual) { const an = anniv(et, gt); if (an.last !== gt) evs.push({ name: e.name, t: an.last }); evs.push({ name: e.name, t: an.next }); continue; }
         if (e.series) { const k = ser.get(e.series) || {}; if (et < gt && (!k.last || et > k.last.t)) k.last = { name: e.name, t: et }; if (et > gt && (!k.next || et < k.next.t)) k.next = { name: e.name, t: et }; ser.set(e.series, k); continue; }
