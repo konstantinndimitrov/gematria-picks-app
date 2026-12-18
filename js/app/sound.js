@@ -37,8 +37,13 @@ function sndNoise(dur, f0, f1, vol = .08, delay = 0, type = 'bandpass', dest) {
 }
 const SFX = {
   tab: () => { sndTone(660, 990, .09, .09, 'triangle'); sndTone(1320, 1980, .07, .04, 'sine', .04); },
-  scan: () => { sndNoise(1.1, 300, 2400, .05); sndTone(110, 140, 1.1, .07, 'sawtooth', 0, { f: 600, q: 6 }); },
-  ciph: () => { for (let i = 0; i < 10; i++) sndTone(900 + Math.random() * 1600, 900 + Math.random() * 1600, .05, .05, 'square', i * .11, { f: 2600 }); },
+  // Scan: a soft radar sweep rising under three sonar pings, as the numbers fly into the cube
+  scan: () => { sndTone(280, 1100, 1.3, .07, 'sine'); sndTone(560, 2200, 1.3, .025, 'triangle', .02, { f: 3000 });
+    [0, .42, .84].forEach((d, i) => { sndTone(1320, 1240, .32, .07, 'sine', .1 + d, { f: 4000, pan: i === 1 ? .5 : -.4 }); sndTone(2640, 2480, .18, .02, 'sine', .1 + d); });
+    sndNoise(1.2, 600, 3200, .03, 0, 'bandpass'); },
+  // Ciphers: four glass bells, one for each cipher orb as it lights, over a warm low note
+  ciph: () => { [880, 1108.7, 1318.5, 1760].forEach((f, i) => { const d = .12 + i * .14; sndTone(f, f, .9, .06, 'sine', d, { f: 5000, pan: [-.5, .5, -.25, .25][i] }); sndTone(f * 2, f * 2, .45, .018, 'sine', d); });
+    sndTone(220, 220, 1.1, .05, 'triangle', .05, { f: 900 }); },
   link: () => { sndTone(220, 660, 1.1, .08, 'sawtooth', 0, { f: 1400, q: 4 }); sndTone(330, 990, 1.1, .05, 'triangle', .05); },
   verd: () => { [261.6, 329.6, 392, 523.3].forEach((f, i) => sndTone(f, f, 1.8, .07, 'triangle', i * .05)); sndTone(65.4, 65.4, 1.2, .14, 'sine'); },
   shimmer: () => { for (let i = 0; i < 8; i++) sndTone(1800 + i * 260, 2200 + i * 260, .25, .025, 'sine', i * .06); sndNoise(.6, 4000, 9000, .025, 0, 'highpass'); },
