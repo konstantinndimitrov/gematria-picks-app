@@ -182,6 +182,7 @@ function hdSideSVG(xmas, h) {
   return `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}">${hdDefs()}${seal}${strand}${bough}</svg>`;
 }
 function hdBarSVG(w) {
+  if (!(w >= 60)) return ''; // the bar is hidden (e.g. on the Today page): nothing to hang lights on
   const pts = []; for (let x = 10; x <= w; x += 170) pts.push([x, 1]); if (pts[pts.length - 1][0] < w - 30) pts.push([w - 10, 1]);
   return `<svg viewBox="0 -2 ${w} 40" width="${w}" height="40">${hdDefs()}${hdStrand(pts, 16, 34, .75)}</svg>`;
 }
@@ -194,7 +195,7 @@ function decorChrome(mode, xmas) {
     const el = document.createElement('div'); el.className = 'hd-side' + still; el.setAttribute('aria-hidden', 'true');
     el.innerHTML = hdSideSVG(xmas, Math.max(560, innerHeight)); top.appendChild(el);
   }
-  if (bar && xmas) {
+  if (bar && xmas && bar.getBoundingClientRect().width >= 60) {
     const el = document.createElement('div'); el.className = 'hd-bar' + still; el.setAttribute('aria-hidden', 'true');
     el.innerHTML = hdBarSVG(Math.round(bar.getBoundingClientRect().width)); bar.appendChild(el);
   }
