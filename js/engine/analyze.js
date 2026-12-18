@@ -156,7 +156,7 @@ function analyze(g, s) {
   }
   // franchise founding (TEAM_FOUNDED, exact days only): for the player decode only (user's choice, 18 Dec 2026), never the team pick
   if (s.playerWide !== false && typeof TEAM_FOUNDED !== 'undefined') for (const side of ['home', 'away']) {
-    const f = TEAM_FOUNDED[teams[side].name]; if (!f || (s.clubs || {})[teams[side].name]) continue;
+    const f = TEAM_FOUNDED[teams[side].name]; if (!f || /^\d{4}-\d{2}-\d{2}$/.test(String(((s.clubs || {})[teams[side].name] || {}).founded || ''))) continue; // a club entry with an exact day already covers it
     const et = pd(f[0]); if (isNaN(et) || et >= gt) continue; const P = { pOnly: true }, an = anniv(et, gt);
     spanFam(et, gt, `since ${f[1]} (${fmt(et)} → ${fmt(gt)})`, 'club', side, true, P);
     if (an.last === gt) add(an.yearsLast, `match is on the ${ord(an.yearsLast)} anniversary of ${f[1]}`, 'club', side, undefined, null, null, P);
