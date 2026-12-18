@@ -1,4 +1,4 @@
-/* ---------- big motions: starfield warp between sections, the guardian behind Today (points his sword at the game
+/* ---------- big motions: the guardian behind Today (points his sword at the game
    you open), hit/miss seals on the Track record, the number storm in the Calculator, the eye on Misses.
    Drawing only: nothing here changes a decode. All of it stays still with reduced motion or Decorations "Off". ---------- */
 const mbOn = () => !motionOff() && (typeof decorMode !== 'function' || decorMode() !== 'off');
@@ -10,34 +10,9 @@ function mbCanvas(cls, z) {
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); document.body.appendChild(cv); return [cv, g];
 }
 
-/* ===== starfield warp: stars stretch into light streaks when you jump between sections ===== */
-let mbGroup = null;
-function mbWarp() {
-  const [cv, g] = mbCanvas('mb-warp', 240), W = innerWidth, H = innerHeight, side = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--side-w')) || 0;
-  const cx = side + (W - side) / 2, cy = H / 2, C = mbRgb(), T = 560, t0 = performance.now(), D = Math.hypot(W, H) / 2;
-  const S = Array.from({ length: 170 }, () => ({ a: Math.random() * 6.283, r: Math.random() * .9 + .05, w: .5 + Math.random() * 1.3, gold: Math.random() < .12 }));
-  const step = now => {
-    const p = Math.min(1, (now - t0) / T), a = Math.sin(p * Math.PI), sp = p * p * 3; g.clearRect(0, 0, W, H);
-    for (const s of S) {
-      const r0 = D * (s.r + sp * s.r * .9), r1 = r0 + D * .04 + D * sp * s.r * .55, ca = Math.cos(s.a), sa = Math.sin(s.a);
-      const lg = g.createLinearGradient(cx + ca * r0, cy + sa * r0, cx + ca * r1, cy + sa * r1); const col = s.gold ? '245,199,107' : C;
-      lg.addColorStop(0, `rgba(${col},0)`); lg.addColorStop(1, `rgba(${col},${.75 * a})`);
-      g.strokeStyle = lg; g.lineWidth = s.w; g.beginPath(); g.moveTo(cx + ca * r0, cy + sa * r0); g.lineTo(cx + ca * r1, cy + sa * r1); g.stroke();
-    }
-    const fl = g.createRadialGradient(cx, cy, 0, cx, cy, D * .5); fl.addColorStop(0, `rgba(${C},${.16 * a})`); fl.addColorStop(1, `rgba(${C},0)`); g.fillStyle = fl; g.fillRect(0, 0, W, H);
-    if (p < 1) requestAnimationFrame(step); else cv.remove();
-  };
-  requestAnimationFrame(step);
-}
-addEventListener('hashchange', () => {
-  const h = location.hash.slice(1), v = (typeof ALIAS !== 'undefined' && ALIAS[h]) || h || 'today', grp = GROUP[v] || (v === 'match' ? 'match' : null), prev = mbGroup; mbGroup = grp;
-  if (!prev || !grp || prev === grp || !mbOn() || document.querySelector('body > .fx, .td-cover, .mb-warp')) return;
-  mbWarp();
-}, { capture: true }); // runs before motion.js's page morph, which then steps aside
-
 /* ===== the guardian behind Today's picks ===== */
 const MBG = { cv: null, g: null, raf: 0, t: 0, last: 0, rot: 0, busy: false, w: 0, h: 0 };
-function mbgSize() { const cv = MBG.cv, dpr = Math.min(1.5, devicePixelRatio || 1); MBG.w = innerWidth; MBG.h = innerHeight; cv.width = MBG.w * dpr; cv.height = MBG.h * dpr; MBG.g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+function mbgSize() { const cv = MBG.cv, dpr = 1; MBG.w = innerWidth; MBG.h = innerHeight; cv.width = MBG.w * dpr; cv.height = MBG.h * dpr; MBG.g.setTransform(dpr, 0, 0, dpr, 0, 0); }
 function mbgPlace() {
   const side = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--side-w')) || 0, W = MBG.w, H = MBG.h, h = Math.min(H * .92, (W - side) * 1.25);
   return { x: side + (W - side) / 2, top: H - h * .985, h };
@@ -57,13 +32,14 @@ function mbgDraw(beam) {
   return out;
 }
 function mbgFrame(now) {
+  MBG.raf = requestAnimationFrame(mbgFrame); if (MBG.last && now - MBG.last < 31) return; // 30 frames a second is plenty for a slow figure
   const dt = Math.min(.06, (now - (MBG.last || now)) / 1000); MBG.last = now; MBG.t += dt;
   if (!MBG.busy) { MBG.rot += (0 - MBG.rot) * Math.min(1, dt * 3); mbgDraw(null); }
-  MBG.raf = requestAnimationFrame(mbgFrame);
 }
 function mbgSync() {
   const want = typeof view !== 'undefined' && view === 'today' && $('moBg') && typeof decorMode === 'function' && decorMode() !== 'off';
   if (!want) { cancelAnimationFrame(MBG.raf); MBG.raf = 0; MBG.cv?.remove(); MBG.cv = null; return; }
+  if (!GUARD) { if (!MBG.wait) { MBG.wait = 1; const go = () => { guardInit(); MBG.wait = 0; mbgSync(); }; 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200); } return; } // his shape is built when the page is idle, not during load
   if (!MBG.cv || !MBG.cv.isConnected) { MBG.cv = document.createElement('canvas'); MBG.cv.className = 'mb-guard'; MBG.cv.setAttribute('aria-hidden', 'true'); $('moBg').appendChild(MBG.cv); MBG.g = MBG.cv.getContext('2d'); mbgSize(); }
   cancelAnimationFrame(MBG.raf); MBG.raf = 0;
   if (motionOff() || decorMode() === 'still') { MBG.t = 2; mbgDraw(null); } else { MBG.last = 0; MBG.raf = requestAnimationFrame(mbgFrame); }
@@ -78,10 +54,12 @@ function mbGuardPoint(card, done) {
   const piv = guardFigure(g, { x: P.x, top: P.top, h: P.h, a: 0, t: 0, rot: 0, col: '0,0,0', gold: '0,0,0' }).pivot;
   let target = Math.atan2(to[1] - piv[1], to[0] - piv[0]) - Math.PI / 2; while (target > Math.PI) target -= 2 * Math.PI; while (target < -Math.PI) target += 2 * Math.PI;
   const t0 = performance.now(), IN = 220, TURN = 380, BEAM = 380, END = IN + TURN + BEAM;
+  let fin = false; const finish = () => { if (fin) return; fin = true; MBG.busy = false; cv.remove(); setTimeout(() => card.classList.remove('mb-struck'), 900); done(); };
+  setTimeout(finish, END + 600); // never hold the game back if frames stall
   const step = now => {
-    const e = now - t0, fin = Math.min(1, e / IN), u = Math.min(1, Math.max(0, e - IN) / TURN), rot = target * (1 - Math.pow(1 - u, 3)); g.clearRect(0, 0, W, H);
-    g.globalAlpha = .55 * fin; g.fillStyle = bg; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
-    const out = guardFigure(g, { x: P.x, top: P.top, h: P.h, a: fin * (light ? .8 : 1), t: e / 1000, rot, col: C, gold: '245,199,107', light });
+    const e = now - t0, fa = Math.min(1, e / IN), u = Math.min(1, Math.max(0, e - IN) / TURN), rot = target * (1 - Math.pow(1 - u, 3)); g.clearRect(0, 0, W, H);
+    g.globalAlpha = .55 * fa; g.fillStyle = bg; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+    const out = guardFigure(g, { x: P.x, top: P.top, h: P.h, a: fa * (light ? .8 : 1), t: e / 1000, rot, col: C, gold: '245,199,107', light });
     const q = (e - IN - TURN) / BEAM;
     if (q > 0) {
       const [x0, y0] = out.tip, k = Math.min(1, q * 1.5), ex = x0 + (to[0] - x0) * k, ey = y0 + (to[1] - y0) * k, a = q < .75 ? 1 : 1 - (q - .75) / .25;
@@ -91,7 +69,7 @@ function mbGuardPoint(card, done) {
       g.restore();
       if (k >= 1 && !card.classList.contains('mb-struck')) card.classList.add('mb-struck');
     }
-    if (e < END) requestAnimationFrame(step); else { MBG.busy = false; cv.remove(); setTimeout(() => card.classList.remove('mb-struck'), 900); done(); }
+    if (fin) return; if (e < END) requestAnimationFrame(step); else finish();
   };
   requestAnimationFrame(step);
 }
@@ -188,5 +166,5 @@ new MutationObserver(() => { if (mbQ) return; mbQ = requestAnimationFrame(() => 
 let mbEyeFor = '';
 const mbAfterView = () => { mbgSync(); if (view === 'misses' && mbEyeFor !== location.hash) { mbEyeFor = location.hash; mbEye(); } if (view !== 'misses') mbEyeFor = ''; };
 addEventListener('hashchange', () => { mbEyeFor = ''; setTimeout(mbAfterView, 30); setTimeout(mbAfterView, 420); });
-BOOT.push(() => { const h = location.hash.slice(1), v = ALIAS[h] || h || 'today'; mbGroup = GROUP[v] || 'match'; setTimeout(() => { mbAfterView(); mbSealsWatch(); }, 0); });
+BOOT.push(() => { setTimeout(() => { mbAfterView(); mbSealsWatch(); }, 0); });
 new MutationObserver(() => setTimeout(mbgSync, 0)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
