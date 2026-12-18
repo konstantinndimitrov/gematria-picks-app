@@ -22,7 +22,7 @@ const mmIcon = cat => {
   if (!cat) return 'link';
   if (cat.startsWith('ev_')) return 'star';
   return ({ team: 'team', club: 'team', name: 'name', datec: 'date', doy: 'date', season: 'date', ann: 'date', teamdate: 'clock', drought: 'clock', chain: 'clock',
-    sky: 'moon', num: 'hash', count: 'hash', jersey: 'hash', custom: 'hash', age: 'cake', bday: 'cake', lib: 'book', phrase: 'book', echo: 'link', pmile: 'trophy', ahead: 'bolt' })[cat] || 'link';
+    sky: 'moon', num: 'hash', count: 'hash', jersey: 'hash', custom: 'hash', age: 'cake', bday: 'cake', lib: 'book', phrase: 'book', venue: 'book', echo: 'link', pmile: 'trophy', ahead: 'bolt' })[cat] || 'link';
 };
 const mmCut = (s, n) => { s = String(s); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
 const mmNick = s => { s = String(s); if (s.length <= 13) return s; const w = s.split(' '); return mmCut(w.length > 1 ? w[w.length - 1] : s, 13); };
