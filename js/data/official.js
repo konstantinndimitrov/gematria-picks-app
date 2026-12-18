@@ -28,6 +28,37 @@ const OFFICIAL = {
   "at": "2026-12-16T14:57:13Z",
   "kick": "2026-12-17T02:00:00.000Z"
  },
+ "bayern-munich-werder-bremen-2026-12-18": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Bayern Munich win",
+   "draw": "Draw",
+   "away": "Werder Bremen win"
+  },
+  "proj": {
+   "home": 0.313,
+   "draw": 0.251,
+   "away": 0.436
+  },
+  "z": {
+   "home": 0.564,
+   "draw": 0.016,
+   "away": 1.392
+  },
+  "lean": "away",
+  "scorePick": "1-4",
+  "scorer": "Niclas Fullkrug",
+  "solid": [
+   "Joshua Kimmich",
+   "Lennart Karl"
+  ],
+  "at": "2026-12-18T15:56:44Z",
+  "kick": "2026-12-18T19:30:00.000Z"
+ },
  "boston-bruins-florida-panthers-2026-12-15": {
   "outs": [
    "home",
@@ -319,6 +350,37 @@ const OFFICIAL = {
   ],
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T01:00:00.000Z"
+ },
+ "lecce-internazionale-2026-12-18": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Lecce win",
+   "draw": "Draw",
+   "away": "Internazionale win"
+  },
+  "proj": {
+   "home": 0.148,
+   "draw": 0.231,
+   "away": 0.621
+  },
+  "z": {
+   "home": -1.022,
+   "draw": 0.094,
+   "away": 2.562
+  },
+  "lean": "away",
+  "scorePick": "1-4",
+  "scorer": "Petar Sucic",
+  "solid": [
+   "Willem Geubbels",
+   "Marcus Thuram"
+  ],
+  "at": "2026-12-18T15:56:44Z",
+  "kick": "2026-12-18T19:45:00.000Z"
  },
  "minnesota-wild-anaheim-ducks-2026-12-18": {
   "outs": [
