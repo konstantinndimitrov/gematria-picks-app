@@ -15,22 +15,37 @@ const GUARD_LINES = [ // [path, spacing, brightness]
   ['M10 420C10 410 50 404 100 404C150 404 190 410 190 420C190 430 150 436 100 436C50 436 10 430 10 420Z', 7, .9],
   ['M80 176C78 164 88 158 98 160L102 186C92 192 82 188 80 176Z', 5, .9], ['M120 176C122 164 112 158 102 160L98 186C108 192 118 188 120 176Z', 5, .9]
 ];
-const GUARD_SWORD = [['M100 139A7 7 0 1 1 99.9 139Z', 4, 1], ['M100 152L100 188', 5, 1], ['M62 193L138 193', 5, 1], ['M94 198L100 404L106 198', 5, 1.1]];
+const GUARD_SWORD = [['circle 100 146 7', 4, 1], ['M100 152L100 188', 5, 1], ['M62 193L138 193', 5, 1], ['M94 198L100 404L106 198', 5, 1.1]];
 let GUARD = null;
 
 function guardInit() {
   if (GUARD) return GUARD;
-  const P = [], S = [], sv = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  const P = [], S = [];
   let seed = 11; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const along = (d, step, b, out, sword) => { sv.setAttribute('d', d); let L = 0; try { L = sv.getTotalLength(); } catch (e) {} for (let l = 0; l <= L; l += step) { const q = sv.getPointAtLength(l); out.push({ x: q.x, y: q.y, b, tw: r() * 6.28, d: r(), sw: sword }); } };
+  // points every `step` units along a path of absolute M / L / C / Z commands (or "circle cx cy r"); our own sampler,
+  // because the browser's getPointAtLength took about 70 ms here and froze the page while it loaded
+  const along = (d, step, b, out, sword) => {
+    const put = (x, y) => out.push({ x, y, b, tw: r() * 6.28, d: r(), sw: sword });
+    if (d.startsWith('circle')) { const [cx, cy, rr] = d.split(' ').slice(1).map(Number), n = Math.max(6, Math.round(2 * Math.PI * rr / step)); for (let i = 0; i < n; i++) put(cx + Math.cos(i / n * 6.283) * rr, cy + Math.sin(i / n * 6.283) * rr); return; }
+    const tk = d.match(/[MLCZ]|-?\d*\.?\d+/g); let i = 0, x = 0, y = 0, sx = 0, sy = 0, acc = step; const num = () => +tk[i++];
+    const seg = f => { let px = x, py = y; for (let k = 1; k <= 24; k++) { const [qx, qy] = f(k / 24), dl = Math.hypot(qx - px, qy - py); acc += dl; while (acc >= step) { acc -= step; const u = 1 - acc / (dl || 1); put(px + (qx - px) * u, py + (qy - py) * u); } px = qx; py = qy; } };
+    while (i < tk.length) { const c = tk[i++];
+      if (c === 'M') { x = sx = num(); y = sy = num(); acc = step; }
+      else if (c === 'L') { const x1 = num(), y1 = num(), x0 = x, y0 = y; seg(t => [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t]); x = x1; y = y1; }
+      else if (c === 'C') { const a1 = num(), b1 = num(), a2 = num(), b2 = num(), x1 = num(), y1 = num(), x0 = x, y0 = y; seg(t => { const m = 1 - t; return [m * m * m * x0 + 3 * m * m * t * a1 + 3 * m * t * t * a2 + t * t * t * x1, m * m * m * y0 + 3 * m * m * t * b1 + 3 * m * t * t * b2 + t * t * t * y1]; }); x = x1; y = y1; }
+      else if (c === 'Z') { const x0 = x, y0 = y; seg(t => [x0 + (sx - x0) * t, y0 + (sy - y0) * t]); x = sx; y = sy; }
+    } // any other token is skipped
+  };
   for (const [d, st, b] of GUARD_LINES) along(d, st, b, P, false);
   for (const [d, st, b] of GUARD_SWORD) along(d, st, b, S, true);
   // stars scattered inside the cloak (none in the dark of the hood)
   try {
     const cx = document.createElement('canvas').getContext('2d'), sil = new Path2D(GUARD_SIL), face = new Path2D(GUARD_FACE);
-    for (let i = 0, n = 0; i < 6000 && n < 230; i++) { const x = r() * GUARD_W, y = r() * GUARD_H; if (!cx.isPointInPath(sil, x, y) || cx.isPointInPath(face, x, y)) continue; if (P.some(p => (p.x - x) ** 2 + (p.y - y) ** 2 < 150)) continue; P.push({ x, y, b: .35 + r() * .3, tw: r() * 6.28, d: r(), sw: false }); n++; }
+    const cell = new Map(), key = (x, y) => ((x / 12) | 0) + ',' + ((y / 12) | 0), near = (x, y) => { for (let gx = -1; gx <= 1; gx++) for (let gy = -1; gy <= 1; gy++) for (const p of cell.get(((x / 12 | 0) + gx) + ',' + ((y / 12 | 0) + gy)) || []) if ((p.x - x) ** 2 + (p.y - y) ** 2 < 150) return true; return false; };
+    const add = p => { const k = key(p.x, p.y); (cell.get(k) || cell.set(k, []).get(k)).push(p); }; P.forEach(add);
+    for (let i = 0, n = 0; i < 6000 && n < 230; i++) { const x = r() * GUARD_W, y = r() * GUARD_H; if (!cx.isPointInPath(sil, x, y) || cx.isPointInPath(face, x, y) || near(x, y)) continue; const p = { x, y, b: .35 + r() * .3, tw: r() * 6.28, d: r(), sw: false }; P.push(p); add(p); n++; }
   } catch (e) {}
-  const link = (pts, kN, maxD) => { const E = []; pts.forEach((a, i) => { pts.map((b, j) => [j, (a.x - b.x) ** 2 + (a.y - b.y) ** 2]).filter(([j, dd]) => j > i && dd < maxD * maxD).sort((u, v) => u[1] - v[1]).slice(0, kN).forEach(([j]) => E.push([i, j])); }); return E; };
+  const link = (pts, kN, maxD) => { const E = [], m2 = maxD * maxD; for (let i = 0; i < pts.length; i++) { const a = pts[i], near = []; for (let j = i + 1; j < pts.length; j++) { const dx = a.x - pts[j].x; if (dx * dx > m2) continue; const dd = dx * dx + (a.y - pts[j].y) ** 2; if (dd < m2) near.push([j, dd]); } near.sort((u, v) => u[1] - v[1]); for (let k = 0; k < Math.min(kN, near.length); k++) E.push([i, near[k][0]]); } return E; };
   GUARD = { P, S, E: link(P, 3, 24), ES: link(S, 2, 9) };
   return GUARD;
 }
