@@ -65,7 +65,9 @@ function renderToday() {
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-today]'); if (!c) return;
   const pr = allPresets().find(x => x.id === c.dataset.today); if (!pr) return;
-  if (document.querySelector('.td-cover')) return;
+  if (document.querySelector('.td-cover, .mb-struck')) return;
+  // 0) the guardian behind the page turns his sword to this game first (motion-big.js)
+  (typeof mbGuardPoint === 'function' ? mbGuardPoint : (x, f) => f())(c, () => {
   // 1) a dark cover fades in at once, so the tap answers right away and nothing half-built shows through
   const cover = document.createElement('div'); cover.className = 'td-cover'; document.body.appendChild(cover);
   void cover.offsetWidth; cover.classList.add('on');
@@ -77,4 +79,5 @@ document.addEventListener('click', e => {
     if (!FX) location.hash = '#decode'; // reduced motion: straight to the decode
     setTimeout(() => { cover.classList.remove('on'); setTimeout(() => cover.remove(), 250); }, FX ? 500 : 0);
   }, 120);
+  });
 });
