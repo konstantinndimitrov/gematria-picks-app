@@ -130,10 +130,9 @@ const OFFICIAL = {
   "scorePick": "1-2",
   "scorer": "Zach Benson",
   "solid": [
-   "Cole Caufield",
-   "Jiri Kulich"
+   "Cole Caufield"
   ],
-  "at": "2026-12-18T13:09:14Z",
+  "at": "2026-12-18T13:34:29Z",
   "kick": "2026-12-19T00:30:00.000Z"
  },
  "colorado-avalanche-carolina-hurricanes-2026-12-18": {
@@ -160,7 +159,7 @@ const OFFICIAL = {
    "Martin Necas",
    "Cale Makar"
   ],
-  "at": "2026-12-18T13:09:14Z",
+  "at": "2026-12-18T13:34:29Z",
   "kick": "2026-12-19T02:00:00.000Z"
  },
  "colorado-avalanche-new-york-islanders-2026-12-16": {
@@ -342,9 +341,9 @@ const OFFICIAL = {
   "scorePick": "7-2",
   "scorer": "Danila Yurov",
   "solid": [
-   "Joel Eriksson Ek"
+   "Bobby Brink"
   ],
-  "at": "2026-12-18T13:09:14Z",
+  "at": "2026-12-18T13:34:29Z",
   "kick": "2026-12-19T01:00:00.000Z"
  },
  "minnesota-wild-toronto-maple-leafs-2026-12-15": {
@@ -474,12 +473,12 @@ const OFFICIAL = {
   },
   "lean": "away",
   "scorePick": "1-4",
-  "scorer": "Adam Fox",
+  "scorer": "Mika Zibanejad",
   "solid": [
-   "Mika Zibanejad",
+   "Adam Fox",
    "Steven Stamkos"
   ],
-  "at": "2026-12-18T13:09:14Z",
+  "at": "2026-12-18T13:34:29Z",
   "kick": "2026-12-19T00:00:00.000Z"
  },
  "ottawa-senators-chicago-blackhawks-2026-12-18": {
@@ -503,10 +502,10 @@ const OFFICIAL = {
   "scorePick": "1-4",
   "scorer": "Dylan Cozens",
   "solid": [
-   "Shane Pinto",
-   "Nick Cousins"
+   "Frank Nazar",
+   "Shane Pinto"
   ],
-  "at": "2026-12-18T13:09:14Z",
+  "at": "2026-12-18T13:34:29Z",
   "kick": "2026-12-18T18:00:00.000Z"
  },
  "philadelphia-flyers-detroit-red-wings-2026-12-18": {
@@ -532,7 +531,7 @@ const OFFICIAL = {
   "solid": [
    "Alex DeBrincat"
   ],
-  "at": "2026-12-18T13:09:14Z",
+  "at": "2026-12-18T13:34:29Z",
   "kick": "2026-12-19T00:00:00.000Z"
  },
  "philadelphia-flyers-new-york-rangers-2026-12-16": {
@@ -611,7 +610,7 @@ const OFFICIAL = {
   "solid": [
    "Matty Beniers"
   ],
-  "at": "2026-12-18T13:09:14Z",
+  "at": "2026-12-18T13:34:29Z",
   "kick": "2026-12-19T00:00:00.000Z"
  },
  "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": {
@@ -770,7 +769,7 @@ const OFFICIAL = {
   "solid": [
    "Mark Stone"
   ],
-  "at": "2026-12-18T13:09:14Z",
+  "at": "2026-12-18T13:34:29Z",
   "kick": "2026-12-19T03:00:00.000Z"
  },
  "vegas-golden-knights-san-jose-sharks-2026-12-16": {
