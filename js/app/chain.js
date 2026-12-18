@@ -177,4 +177,4 @@ $('predBody').addEventListener('click', e => {
   if (e.target.closest?.('#copyBtn')) copyWriteup();
 });
 
-const mapHTML = label => `<div class="webwrap">${mapBar()}<div class="wtip" hidden></div><div class="fig"><svg role="img" aria-label="Connection map for ${esc(label)}"></svg></div><div class="focus" hidden></div></div>`;
+const mapHTML = (label, player) => `<div class="webwrap">${mapBar(player)}<div class="wtip" hidden></div><div class="fig"><svg role="img" aria-label="Connection map for ${esc(label)}"></svg></div><div class="focus" hidden></div></div>`;
