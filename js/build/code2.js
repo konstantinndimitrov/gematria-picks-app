@@ -1621,10 +1621,10 @@ function guardDraw(ctx, g) {
   const k = s * .8 / GUARD_H, kx = k * 1.32, ox = c - GUARD_W * kx / 2, oy = c - s * .46, toX = x => ox + x * kx, toY = y => oy + y * k; // drawn a third wider than tall for a broader, grander cloak
   const baseY = toY(414), ringRx = s * .36, ringRy = s * .07;
   const sum = fxClamp((t - T.sum[0]) / (T.sum[1] - T.sum[0])), solid = fxEase((t - T.sum[1] + 1000) / 1000);
-  const raise = fxInOut((t - T.verd[0]) / 1000), beam = fxClamp((t - T.verd[0] - 700) / 1100);
+  const raise = fxInOut((t - T.verd[0]) / 1000), pl = g.plunge || 0, ign = g.ignite || 0; // pl: the sword swings down and drives into the ring; ign: the ring flaring from the strike
   const pres = g.k, star = C.glow ? '#eaf6ff' : C.acc;
-  const [pvx, pvy] = [toX(GUARD_PIVOT[0]), toY(GUARD_PIVOT[1])], rot = Math.PI * raise + (g.tilt || 0) * raise, sc = 1 - .26 * raise, cr = Math.cos(rot) * sc, sr = Math.sin(rot) * sc; // the raised blade tilts away from us, so it reads shorter and stays inside the frame
-  const swX = p => pvx + (toX(p.x) - pvx) * cr - (toY(p.y) - pvy) * sr, swY = p => pvy + (toX(p.x) - pvx) * sr + (toY(p.y) - pvy) * cr;
+  const [pvx, pvy] = [toX(GUARD_PIVOT[0]), toY(GUARD_PIVOT[1])], rot = Math.PI * raise * (1 - pl), sc = 1 - .26 * raise * (1 - pl), cr = Math.cos(rot) * sc, sr = Math.sin(rot) * sc; // the raised blade tilts away from us, so it reads shorter and stays inside the frame
+  const swX = p => pvx + (toX(p.x) - pvx) * cr - (toY(p.y) - pvy) * sr, swY = p => pvy + (toX(p.x) - pvx) * sr + (toY(p.y) - pvy) * cr + pl * pl * s * .11;
   const lw = Math.max(.6, s * .0012), rOf = p => s * (.0014 + .0018 * p.b);
   // a faint aura behind him
   if (pres * sum > 0) g.halo(c, toY(200), s * .42, C.acc2, .1 * pres * sum + .12 * raise, true);
@@ -1636,6 +1636,14 @@ function guardDraw(ctx, g) {
     ctx.globalAlpha = ringA * .4; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(0, 0, ringRx * .84, ringRy * .84, 0, Math.PI / 2, Math.PI / 2 + TAU * ringIn);
     for (let i = 0; i < 48; i++) { if (i / 48 > ringIn) continue; const a = i / 48 * TAU + t * .0002; ctx.moveTo(Math.cos(a) * ringRx * .84, Math.sin(a) * ringRy * .84); ctx.lineTo(Math.cos(a) * ringRx * .92, Math.sin(a) * ringRy * .92); }
     ctx.stroke(); ctx.restore();
+  }
+  // the strike: the ring at his feet flares gold again, with a second ring of runes turning the other way
+  if (ign > 0) {
+    ctx.save(); ctx.translate(c, baseY); ctx.strokeStyle = C.gold;
+    ctx.globalAlpha = ign; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, 0, ringRx, ringRy, 0, 0, TAU); ctx.stroke();
+    ctx.globalAlpha = ign * .6; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(0, 0, ringRx * .84, ringRy * .84, 0, 0, TAU);
+    for (let i = 0; i < 48; i++) { const a = i / 48 * TAU - t * .0004; ctx.moveTo(Math.cos(a) * ringRx * .84, Math.sin(a) * ringRy * .84); ctx.lineTo(Math.cos(a) * ringRx * (i % 4 ? .92 : 1), Math.sin(a) * ringRy * (i % 4 ? .92 : 1)); }
+    ctx.stroke(); ctx.restore(); g.halo(c, baseY, s * .2, C.gold, ign * .5, true);
   }
   const nums = g.nums || [];
   ctx.font = `600 ${(s * .016).toFixed(1)}px "Martian Mono",ui-monospace,monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.gold;
@@ -1680,26 +1688,8 @@ function guardDraw(ctx, g) {
     ctx.globalAlpha = pres * .9; ctx.fillStyle = sum < 1 ? C.gold : star; ctx.fill(dots); }
   // eyes under the hood
   if (solid > 0) {
-    const ey = toY(74), pulse = .55 + .45 * Math.sin(t * .0022), eyeA = solid * pres * (.4 + .6 * Math.max(raise, .5 * pulse));
+    const ey = toY(74), pulse = .55 + .45 * Math.sin(t * .0022), eyeA = solid * pres * Math.min(1, (.4 + .6 * Math.max(raise, .5 * pulse)) + ign * .6);
     for (const dx of [-9, 9]) { const x = toX(100 + dx); g.halo(x, ey, s * .016, C.gold, eyeA, true); ctx.globalAlpha = eyeA; g.dot(x, ey, s * .0026, '#fff4d6'); }
-  }
-  // where the tip is, for the beams (guardBeams)
-  if (raise > 0) { const L2 = (404 - GUARD_PIVOT[1]) * k; K.tip = [pvx - L2 * sr, pvy + L2 * cr]; } else K.tip = null;
-  ctx.globalAlpha = 1;
-}
-
-/* the blade's light, drawn over everything: from the tip to each target. g: { s, t, C, cache (with .tip), halo, dot, beams: [{x,y,col,q,fade}], hold } */
-function guardBeams(ctx, g) {
-  const tip = g.cache.tip, { s, t, C } = g; if (!tip) return;
-  const [tipX, tipY] = tip;
-  if (g.hold > 0) g.halo(tipX, tipY, s * .05, C.acc2, g.hold * (.45 + .25 * Math.sin(t * .004)), true); // the raised blade waits, glowing
-  for (const b of g.beams) {
-    g.halo(tipX, tipY, s * .08, '#ffffff', b.fade * (.4 + .5 * Math.sin(Math.min(1, b.q) * Math.PI)), true);
-    const ex = tipX + (b.x - tipX) * b.q, ey = tipY + (b.y - tipY) * b.q;
-    ctx.lineCap = 'round'; ctx.globalCompositeOperation = C.glow ? 'lighter' : 'source-over';
-    for (const [w, a, col] of [[s * .03, .18, b.col], [s * .012, .45, b.col], [s * .004, 1, '#ffffff']]) { ctx.globalAlpha = b.fade * a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(ex, ey); ctx.stroke(); }
-    ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt';
-    g.halo(ex, ey, s * .05, b.col, b.fade * .9, true); ctx.globalAlpha = b.fade; g.dot(ex, ey, s * .006, '#fff');
   }
   ctx.globalAlpha = 1;
 }
@@ -1728,8 +1718,8 @@ function guardFigure(ctx, o) {
 let fxWant = (() => { try { return !sessionStorage.getItem('gpFxSeen') && !motionOff(); } catch (e) { return false; } })();
 let FX = null;
 
-const FX_SPEED = 3.15;
-const FXT = { sum: [0, 3200], scan: [450, 4275], ciph: [4125, 8200], link: [8050, 12025], verd: [11875, 14675], end: 15125 }; // at FX_SPEED 3.15 the whole run lasts about 5.5 s from open to close
+const FX_SPEED = 3.15, FX_HIT = 1380; // the sword hits the ground this long after the verdict starts
+const FXT = { sum: [0, 3200], scan: [450, 4275], ciph: [4125, 8200], link: [8050, 12025], verd: [11875, 16475], end: 16925 }; // at FX_SPEED 3.15 the whole run lasts about 5.4 s; the sword strike and the reveal take the last 1.5 s
 const fxClamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const fxEase = x => 1 - Math.pow(1 - fxClamp(x), 3);
 const fxInOut = x => { x = fxClamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -1807,61 +1797,26 @@ function playAnalyzing() {
   const D = fxData(), el = document.createElement('div');
   el.className = 'fx'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Analyzing the decode');
   el.innerHTML = `<div class="fx-in"><div class="fx-top">${esc(D.title)}</div><canvas class="fx-cv" aria-hidden="true"></canvas>
-    <div class="fx-steps">${['Scan', 'Ciphers', 'Linking'].map((s, i) => `<span data-i="${i}">${s}</span>`).join('')}</div>
-    <div class="fx-pick" hidden><span>Break a seal</span>${['home', 'away'].map(o => `<button type="button" data-seal="${o}">${esc(D.hubs.find(h => h.o === o)?.label || nm(o))}</button>`).join('')}</div></div><button class="fx-skip" type="button">Skip</button>`;
+    <div class="fx-steps">${['Scan', 'Ciphers', 'Linking'].map((s, i) => `<span data-i="${i}">${s}</span>`).join('')}</div></div><button class="fx-skip" type="button">Skip</button>`;
   document.body.appendChild(el); setTimeout(() => { if (!el.classList.contains('out')) document.body.classList.add('fx-open'); }, 350);
   const cv = el.querySelector('canvas'), ctx = cv.getContext('2d', { alpha: true, desynchronized: true }), steps = [...el.querySelectorAll('.fx-steps span')];
   let C = fxColors(), size = 0, dpr = 1, raf = 0, t0 = 0, done = false, lastSi = -1, L = {};
-  // the two seals: after the sword rises the run waits for you to break one (or picks for you after 9 s)
-  const SEAL = { hold: false, choice: null, tc: 0, hover: null, auto: false, hv: {}, pos: {}, t: 0, tilt: 0, holdNow: 0, snd: 0 }, pickEl = el.querySelector('.fx-pick');
-  function fxReveal(t) {
-    if (!SEAL.choice) return { final: 0, crack: () => 0, beams: [], len: 0 };
-    const rv = t - SEAL.tc, other = SEAL.choice === 'home' ? 'away' : 'home', tgt2 = D.lean ? (D.lean !== SEAL.choice ? D.lean : null) : other;
-    const c1 = fxClamp((rv - 700) / 800), c2 = tgt2 ? fxClamp((rv - 2200) / 800) : 0, revealT = tgt2 ? 3000 : 1500;
-    return { rv, final: fxEase((rv - revealT) / 900), crack: o => o === SEAL.choice ? c1 : o === tgt2 ? c2 : 0, len: revealT + 5600,
-      beams: [{ o: SEAL.choice, q: fxEase(rv / 700), fade: 1 - fxClamp((rv - 1300) / 500) }, tgt2 && { o: tgt2, q: fxEase((rv - 1500) / 700), fade: 1 - fxClamp((rv - 2800) / 500) }].filter(b => b && b.q > 0 && b.fade > 0) };
-  }
-  const sfx = k => { try { if (typeof SND !== 'undefined' && SND.on) SFX[k]?.(); } catch (e) {} };
-  const choose = (o, auto) => { if (SEAL.choice || !SEAL.hold) return; SEAL.choice = o; SEAL.auto = !!auto; SEAL.tc = SEAL.t; pickEl.hidden = true; cv.style.cursor = ''; el.querySelector('.fx-skip').focus({ preventScroll: true }); sfx('tab'); };
-  const hit = e => { const b = cv.getBoundingClientRect(), x = (e.clientX - b.left) * size / b.width, y = (e.clientY - b.top) * size / b.height; return ['home', 'away'].find(o => SEAL.pos[o] && Math.hypot(x - SEAL.pos[o].x, y - SEAL.pos[o].y) < SEAL.pos[o].r) || null; };
-  cv.addEventListener('pointermove', e => { if (!SEAL.hold || SEAL.choice) return; SEAL.hover = hit(e); cv.style.cursor = SEAL.hover ? 'pointer' : ''; });
-  cv.addEventListener('pointerleave', () => { if (!SEAL.choice) SEAL.hover = null; });
-  pickEl.addEventListener('pointerover', e => { const b = e.target.closest('[data-seal]'); if (b) SEAL.hover = b.dataset.seal; });
-  pickEl.addEventListener('focusin', e => { const b = e.target.closest('[data-seal]'); if (b) SEAL.hover = b.dataset.seal; });
   // canvas pixels are capped: about 700 px wide at 1.5x density at most
   const fit = () => { size = Math.max(260, Math.min(innerWidth - 24, innerHeight - 150, 700)); dpr = Math.min(1.5, devicePixelRatio || 1); cv.width = cv.height = Math.round(size * dpr); cv.style.width = cv.style.height = size + 'px'; L = {}; };
   const close = () => { if (done) return; done = true; el.classList.add('out'); document.body.classList.remove('fx-open'); try { if (view !== 'prediction') { location.hash = '#prediction'; scrollTo(0, 0); } } catch (e) {} removeEventListener('resize', fit); removeEventListener('keydown', onKey, true); setTimeout(() => { cancelAnimationFrame(raf); el.remove(); FX = null; document.querySelector('#saveBtn, main')?.focus?.({ preventScroll: true }); }, 380); };
-  const onKey = e => {
-    if (SEAL.hold && !SEAL.choice) { // while choosing: arrows move between the seals, Enter breaks the focused one, Escape skips
-      if (e.key === 'Escape') { e.preventDefault(); close(); }
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); pickEl.querySelector(`[data-seal="${e.key === 'ArrowLeft' ? 'home' : 'away'}"]`).focus(); }
-      return;
-    }
-    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); close(); }
-  };
-  el.addEventListener('click', e => {
-    if (e.target.closest('.fx-skip')) { close(); return; }
-    const b = e.target.closest('[data-seal]'); if (b) { choose(b.dataset.seal); return; }
-    if (SEAL.hold && !SEAL.choice) { if (e.target === cv) { const o = hit(e); if (o) choose(o); } return; } // while choosing, only a seal or Skip does anything
-    if (SEAL.choice && (e.target === cv || e.target.closest('.fx-in'))) return;
-    close();
-  }); addEventListener('resize', fit); addEventListener('keydown', onKey, true);
+  const onKey = e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); close(); } };
+  el.addEventListener('click', close); addEventListener('resize', fit); addEventListener('keydown', onKey, true);
   fit(); FX = { close };
   requestAnimationFrame(() => el.classList.add('on'));
   el.querySelector('.fx-skip').focus({ preventScroll: true });
   const frame = now => {
     if (!t0) t0 = now;
-    const t = (now - t0) * FX_SPEED; // the whole run lasts about 5.5 s from open to close; the verdict holds about 0.9 s
-    SEAL.t = t;
-    if (!SEAL.hold && t >= FXT.verd[0] + 1100) { SEAL.hold = true; SEAL.holdNow = now; el.querySelector('.fx-steps').hidden = true; pickEl.hidden = false; pickEl.querySelector('button').focus({ preventScroll: true }); }
-    if (SEAL.hold && !SEAL.choice && now - SEAL.holdNow > 9000) choose(D.lean && D.lean !== 'draw' ? D.lean : 'home', true);
+    const t = (now - t0) * FX_SPEED;
+    if (!FX.hit && t >= FXT.verd[0] + FX_HIT) { FX.hit = 1; try { if (typeof SND !== 'undefined' && SND.on) { SFX.lock(); SFX.shimmer(); } } catch (e) {} }
     if (!done) draw(t);
     const si = t >= FXT.verd[0] ? 3 : t < FXT.ciph[0] + 150 ? 0 : t < FXT.link[0] + 150 ? 1 : 2;
     if (si !== lastSi) { lastSi = si; steps.forEach((s, i) => { s.classList.toggle('on', i === si); s.classList.toggle('done', i < si); }); }
-    if (SEAL.choice) { const v = fxReveal(t);
-      if (SEAL.snd < 1 && v.rv >= 700) { SEAL.snd = 1; sfx('lock'); sfx('shimmer'); }
-      if (SEAL.snd < 2 && v.rv >= 2200 && v.len > 6000) { SEAL.snd = 2; sfx('lock'); }
-      if (t >= SEAL.tc + v.len && !done) close(); }
+    if (t >= FXT.verd[1] && !done) close();
     if (!done) raf = requestAnimationFrame(frame);
   };
   document.fonts?.ready ? document.fonts.ready.then(() => { raf = requestAnimationFrame(frame); }) : (raf = requestAnimationFrame(frame));
@@ -1873,7 +1828,9 @@ function playAnalyzing() {
     for (let i = 0; i < 16; i++) X3.rain.push({ x: (i + .5) / 16 + (r() - .5) * .03, v: .00004 + r() * .00006, o: r(), nums: Array.from({ length: 9 }, () => pool[(r() * pool.length) | 0] || String((r() * 900 + 10) | 0)) });
     D.blips.forEach((b, i) => X3.fly.push({ n: b.n, a: b.a, r0: 1.15 + r() * .25, node: 1 + (i % 26), at: .05 + r() * .62 }));
     X3.dust = Array.from({ length: 60 }, () => ({ a: r() * 360, d: .2 + r() * 1.05, v: (r() - .5) * .004, tw: r() * 6.28, sz: .4 + r() * 1.2 }));
-    X3.burst = Array.from({ length: 30 }, () => ({ a: r() * 360, v: .5 + r() * .8, sz: .6 + r() * 1.4 })); }
+    X3.burst = Array.from({ length: 30 }, () => ({ a: r() * 360, v: .5 + r() * .8, sz: .6 + r() * 1.4 }));
+    X3.sparks = Array.from({ length: 42 }, () => ({ a: .15 + r() * 2.84, v: .4 + r() * .9, sz: .6 + r() * 1.6, w: r() }));
+    X3.bolt = [0, 1].map(() => Array.from({ length: 9 }, (_, k) => k === 0 || k === 8 ? 0 : (r() - .5) * 2)); }
   const layer = (w, h, paint) => { const k = document.createElement('canvas'); k.width = Math.ceil(w * dpr); k.height = Math.ceil(h * dpr); const x = k.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); paint(x); return k; };
   const rgba = (col, a) => { const h = String(col).trim(); let m = /^#([0-9a-f]{6})$/i.exec(h); if (m) { const n = parseInt(m[1], 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; }
     m = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(h); if (m) return `rgba(${parseInt(m[1] + m[1], 16)},${parseInt(m[2] + m[2], 16)},${parseInt(m[3] + m[3], 16)},${a})`; return h; };
@@ -1902,15 +1859,17 @@ function playAnalyzing() {
     L.logo = {};
     for (const o of ['home', 'away']) { const im = X3.logo[o]; if (!(im && im.complete && im.naturalWidth)) continue; const w = s * .06 * 1.3, pad = s * .03, col = o === 'home' ? C.home : C.away;
       L.logo[o] = layer(w + pad * 2, w + pad * 2, x => { x.shadowColor = C.glow ? 'rgba(235,240,255,.9)' : rgba(col, .8); x.shadowBlur = s * .012 * dpr; x.drawImage(im, pad, pad, w, w); x.shadowBlur = s * .005 * dpr; x.drawImage(im, pad, pad, w, w); }); L.logo[o].pad = pad; }
-    L.logoS = {};
-    for (const o in L.logo) { const src = L.logo[o]; L.logoS[o] = layer(src.width / dpr, src.height / dpr, x => { x.filter = 'grayscale(1) brightness(.8)'; x.drawImage(src, 0, 0, src.width / dpr, src.height / dpr); }); }
     L.logoN = Object.keys(L.logo).length;
   }
 
   function draw(t) {
     if (L.s !== size || L.logoN !== Object.values(X3.logo).filter(im => im.complete && im.naturalWidth).length) build();
     const s = size, c = s / 2, R0 = s * .4;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, s, s);
+    // the verdict: sword raised, swung down into the ring (impact), the light runs to the pick
+    const vt = t - FXT.verd[0], plunge = fxInOut((vt - 1000) / 380), imp = vt - FX_HIT, hit = imp >= 0;
+    const ignite = hit ? Math.max(.45, 1 - imp / 900) : 0, bolt = fxEase((imp - 60) / 520), vV = fxEase((imp - 520) / 900), drain = fxEase((imp - 140) / 1300);
+    const shake = hit && imp < 300 ? (1 - imp / 300) * s * .007 : 0, shx = shake * Math.sin(imp * .9), shy = shake * Math.cos(imp * 1.3);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(dpr, 0, 0, dpr, shx * dpr, shy * dpr);
     const rad = a => (a - 90) * Math.PI / 180, P = (r, a) => [c + r * Math.cos(rad(a)), c + r * Math.sin(rad(a))], TAU = Math.PI * 2;
     let curFont = '';
     const font = (px, w = 500, mono = true) => { const f = FONT(px, w, mono); if (f !== curFont) { ctx.font = f; curFont = f; } };
@@ -1921,7 +1880,7 @@ function playAnalyzing() {
     const dot = (x, y, r, col) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = col; ctx.fill(); };
     const circ = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); };
     const colOf = o => o === 'home' ? C.home : o === 'away' ? C.away : C.draw;
-    const boot = fxEase(t / 700), V = fxReveal(t);
+    const boot = fxEase(t / 700);
 
     // 1) still layer: aurora, flower of life, progress track
     ctx.globalAlpha = boot; ctx.drawImage(L.bg, 0, 0, s, s);
@@ -1948,10 +1907,8 @@ function playAnalyzing() {
 
     // ---- the constellation guardian: summoned from the rune ring, raises his sword at the verdict ----
     { const hp = h => [c + h.x * R0, c + h.y * R0];
-      const pres = SEAL.choice ? 1 - .3 * V.final : t < FXT.ciph[0] ? .9 : t < FXT.link[0] ? .9 - .55 * fxClamp((t - FXT.ciph[0]) / 600) : t < FXT.verd[0] ? .35 + .15 * fxClamp((t - FXT.link[0]) / 900) : .5 + .5 * fxEase((t - FXT.verd[0]) / 700);
-      const side = o => o === 'home' ? -1 : o === 'away' ? 1 : 0, beamO = V.beams.length ? V.beams[V.beams.length - 1].o : null;
-      const want = SEAL.choice ? side(beamO) * .32 : SEAL.hold && SEAL.hover ? side(SEAL.hover) * .3 : Math.sin(t * .0007) * .05; SEAL.tilt += (want - SEAL.tilt) * .12;
-      guardDraw(ctx, { s, c, t, T: FXT, C, k: pres * boot, dpr, cache: L, halo, dot, rgba, layer, tilt: SEAL.tilt, nums: D.blips.slice(0, 22).map(b => b.n), hubs: D.hubs.map(hp) }); }
+      const pres = t < FXT.ciph[0] ? .9 : t < FXT.link[0] ? .9 - .55 * fxClamp((t - FXT.ciph[0]) / 600) : t < FXT.verd[0] ? .35 + .15 * fxClamp((t - FXT.link[0]) / 900) : .5 + .5 * fxEase((t - FXT.verd[0]) / 700);
+      guardDraw(ctx, { s, c, t, T: FXT, C, k: pres * boot, dpr, cache: L, halo, dot, rgba, layer, nums: D.blips.slice(0, 22).map(b => b.n), hubs: D.hubs.map(hp), plunge, ignite }); }
 
     // ---- 3D Metatron's cube, built edge by edge (near and far edges in two strokes) ----
     const cube = (r, spin, built, alpha, flat) => {
@@ -2028,18 +1985,23 @@ function playAnalyzing() {
 
     // ---- stage 3: the constellation forms around each team, then the verdict ----
     const kC = fxClamp((t - FXT.link[0]) / 320), uC = fxU(t, FXT.link);
-    const sIn = fxEase((t - FXT.verd[0]) / 900), fin = V.final;
     if (kC > 0) {
-      const X = v => c + v * R0, Y = v => c + v * R0, dim = o => D.lean ? (o === D.lean ? 1 : 1 - .6 * fin) : 1;
-      const posOf = nd => { if (nd.hub) return [X(nd.tx), Y(nd.ty), 1]; const q = fxEase((uC - nd.at) / .24); return [X(nd.sx + (nd.tx - nd.sx) * q), Y(nd.sy + (nd.ty - nd.sy) * q), q]; };
-      // sri yantra blooms behind the decode's pick once it is revealed
+      const X = v => c + v * R0, Y = v => c + v * R0, dim = o => D.lean ? (o === D.lean ? 1 : 1 - .65 * vV) : 1;
+      const winH = D.lean && D.hubs.find(h => h.o === D.lean);
+      const posOf = nd => { if (nd.hub) return [X(nd.tx), Y(nd.ty), 1]; const q = fxEase((uC - nd.at) / .24); let x = nd.sx + (nd.tx - nd.sx) * q, y = nd.sy + (nd.ty - nd.sy) * q;
+        if (winH && nd.o !== D.lean && drain > 0) { const k = drain * .82, sw = Math.sin(drain * Math.PI) * .12; x += (winH.x - x) * k + sw * (nd.ty - winH.y); y += (winH.y - y) * k - sw * (nd.tx - winH.x); } // the other side's stars are pulled in, spiralling
+        return [X(x), Y(y), q]; };
+      // sri yantra blooms behind the winner
       const win = D.lean && D.hubs.find(h => h.o === D.lean);
-      if (win && fin > 0) {
-        const x = X(win.x), y = Y(win.y), r = s * .16 * fxEase(fin * 1.2), col = colOf(win.o);
-        halo(x, y, r * 1.4, col, fin * .35);
-        ctx.save(); ctx.translate(x, y); ctx.rotate(t * .0003); ctx.globalAlpha = fin * .6; ctx.strokeStyle = col; ctx.lineWidth = 1.1; ctx.beginPath();
+      if (win && vV > 0) {
+        const x = X(win.x), y = Y(win.y), r = s * .16 * fxEase(vV * 1.2), col = colOf(win.o);
+        halo(x, y, r * 1.4, col, vV * .35);
+        ctx.save(); ctx.translate(x, y); ctx.rotate(t * .0003); ctx.globalAlpha = vV * .6; ctx.strokeStyle = col; ctx.lineWidth = 1.1; ctx.beginPath();
         for (const [k2, up] of [[1, 1], [.8, -1], [.62, 1], [.66, -1], [.42, 1], [.46, -1], [.24, -1], [.3, 1], [.12, -1]]) { for (let i = 0; i < 3; i++) { const a = (up > 0 ? -90 : 90) + i * 120, px = Math.cos(a * Math.PI / 180) * r * k2, py = Math.sin(a * Math.PI / 180) * r * k2 + (up > 0 ? -1 : 1) * r * k2 * .08; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); }
         ctx.moveTo(r * 1.08, 0); ctx.arc(0, 0, r * 1.08, 0, TAU); ctx.moveTo(r * 1.18, 0); ctx.arc(0, 0, r * 1.18, 0, TAU); ctx.stroke(); ctx.restore();
+        const bq = fxClamp(fxU(t, FXT.verd) * 1.6);
+        if (bq < 1) { const bp = new Path2D(); for (const b of X3.burst) { const d = s * .07 + s * .22 * b.v * fxEase(bq), a = b.a * Math.PI / 180, bx = x + Math.cos(a) * d, by = y + Math.sin(a) * d, br = b.sz * (s / 800) * (1 - bq * .5); bp.moveTo(bx + br, by); bp.arc(bx, by, br, 0, TAU); } ctx.globalAlpha = (1 - bq) * .9; ctx.fillStyle = col; ctx.fill(bp); }
+        { const rq = fxClamp(fxU(t, FXT.verd) * 1.3); ctx.globalAlpha = (1 - rq) * .7; ctx.strokeStyle = col; ctx.lineWidth = 2; circ(x, y, s * .06 + s * .2 * fxEase(rq)); }
       }
       // links: finished ones in one stroke per team, growing ones one by one
       const full = {}, pulses = {};
@@ -2055,6 +2017,7 @@ function playAnalyzing() {
       for (const o in pulses) { ctx.fillStyle = '#fff'; ctx.globalAlpha = kC * .8 * dim(o); ctx.fill(pulses[o]); }
       // stars: plain ones in one fill per team, the gold peaks on their own
       const plain = {};
+      font(s * .013, 400);
       for (const nd of D.nodes) {
         if (uC < nd.at) continue; const [x, y, q] = posOf(nd);
         if (nd.peak) {
@@ -2067,70 +2030,61 @@ function playAnalyzing() {
         if (q >= 1) { ctx.globalAlpha = kC * dim(nd.o) * .7; font(s * .013, 400); ctx.fillStyle = C.ink2; ctx.textAlign = 'left'; ctx.fillText(String(nd.n), x + s * .012, y - s * .012); ctx.textAlign = 'center'; }
       }
       for (const o in plain) { ctx.globalAlpha = kC * dim(o); ctx.fillStyle = '#fff'; ctx.fill(plain[o]); }
-
-      // the teams. Home and away become sealed medallions at the verdict; the shares stay hidden until a seal breaks
-      SEAL.pos = {};
-      for (const h of D.hubs) {
-        const x = X(h.x), y = Y(h.y), col = colOf(h.o), sealed = h.o !== 'draw', cp = sealed ? V.crack(h.o) : 1, hv = SEAL.hover === h.o && SEAL.hold && !SEAL.choice ? 1 : 0;
-        SEAL.hv[h.o] = (SEAL.hv[h.o] || 0) + (hv - (SEAL.hv[h.o] || 0)) * .18; const hq = SEAL.hv[h.o];
-        const isWin = D.lean === h.o, base = s * .06 * (1 + (sealed ? .28 * sIn : 0)), r = base * (1 + .08 * hq) * (1 + (isWin ? .12 * fin : 0)), a = kC * dim(h.o);
-        SEAL.pos[h.o] = { x, y, r: r * 1.3 };
-        // the open medallion: team ring, logo in full colour, share
-        const open = sealed ? fxEase(cp * 1.4) : 1;
-        if (open > 0) {
-          halo(x, y, r * 2.2, col, a * open * (.5 + (isWin ? .4 * fin : 0)), true);
-          ctx.globalAlpha = a * open; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = rgba(C.bg1, .92); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2 + (isWin ? fin : 0); ctx.stroke();
-          const lg = L.logo[h.o], grow = 1 + .15 * Math.sin(fxClamp(cp) * Math.PI);
-          if (lg) { const w = lg.width / dpr, sc = r / (s * .06) * grow; ctx.drawImage(lg, x - w * sc / 2, y - w * sc / 2, w * sc, w * sc); }
-          else { const hl = h.label.length > 8 ? h.label.slice(0, 7) + '.' : h.label; text(hl, x, y, col, Math.min(s * .018, r * 1.6 / Math.max(4, hl.length)), 700, true, 'center', a * open); }
-          const shown = sealed ? h.p * fxEase(cp) : h.p * fxEase(uC * 1.4);
-          text(`${Math.round(shown * 100)}%`, x, y + r + s * .036, isWin && fin > .5 ? col : '#fff', s * (sealed ? .036 : .03), 650, false, 'center', a * open);
-        }
-        if (!sealed || cp >= 1) continue;
-        // the seal itself: dark disc, gold rim, turning tick ring, a hexagram lock over the greyed logo
-        const shut = (1 - open) * kC;
-        if (cp <= 0) {
-          halo(x, y, r * 2.1, hq > .05 ? C.gold : col, shut * (.35 + .4 * hq + .15 * sIn), true);
-          ctx.globalAlpha = shut; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = rgba(C.bg1, .95); ctx.fill();
-          ctx.lineWidth = 2; ctx.strokeStyle = col; ctx.globalAlpha = shut * (1 - sIn); ctx.stroke(); ctx.strokeStyle = C.gold; ctx.globalAlpha = shut * sIn; ctx.stroke();
-          const lgS = L.logoS[h.o] || L.logo[h.o];
-          if (lgS) { const w = lgS.width / dpr, sc = r / (s * .06); ctx.globalAlpha = shut * (sIn > 0 ? .5 + .2 * hq : 1); ctx.drawImage(lgS, x - w * sc / 2, y - w * sc / 2, w * sc, w * sc); }
-          else text(h.label.slice(0, 8), x, y, col, s * .016, 700, true, 'center', shut * .6);
-          if (sIn > 0) {
-            const spin = t * .00025 * (1 + 3 * hq) * (h.o === 'home' ? 1 : -1);
-            ctx.globalAlpha = shut * sIn * .7; ctx.strokeStyle = C.gold; ctx.lineWidth = 1; ctx.beginPath();
-            for (let i = 0; i < 36; i++) { const an = spin + i / 36 * TAU, r1 = r * 1.12, r2 = r * (i % 3 ? 1.18 : 1.25); ctx.moveTo(x + Math.cos(an) * r1, y + Math.sin(an) * r1); ctx.lineTo(x + Math.cos(an) * r2, y + Math.sin(an) * r2); }
-            ctx.stroke();
-            ctx.globalAlpha = shut * sIn * (.45 + .4 * hq); ctx.lineWidth = 1.2; ctx.beginPath();
-            for (const off of [0, Math.PI]) for (let i = 0; i <= 3; i++) { const an = -spin * 2 + off - Math.PI / 2 + i * TAU / 3, px = x + Math.cos(an) * r * .8, py = y + Math.sin(an) * r * .8; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
-            ctx.stroke();
-            text(h.label.toUpperCase(), x, y + r * 1.25 + s * .03, hq > .05 ? C.gold : C.ink2, s * .015, 600, true, 'center', shut * sIn);
-          }
-        } else {
-          // breaking: a flash, the rim shatters into gold shards that fly out
-          halo(x, y, r * 3.2, '#ffffff', Math.sin(cp * Math.PI) * .9, true);
-          const fly = fxEase(cp); ctx.lineWidth = 2.4; ctx.strokeStyle = C.gold;
-          for (let i = 0; i < 12; i++) { const an = i / 12 * TAU + .3, d = s * .14 * fly * (.7 + .5 * ((i * 7) % 5) / 5), rr = r * (1 + .2 * fly);
-            ctx.globalAlpha = (1 - cp) * kC; ctx.beginPath(); ctx.arc(x + Math.cos(an + .26) * d, y + Math.sin(an + .26) * d, rr, an + fly * (i % 2 ? 1 : -1), an + .42 + fly * (i % 2 ? 1 : -1)); ctx.stroke(); }
-          ctx.globalAlpha = (1 - cp) * kC * .8; ctx.strokeStyle = col; ctx.lineWidth = 2; circ(x, y, r * (1 + 1.4 * fly));
-        }
+      // the strike: ripples across the ground, a flower of life bursting from the blade, sparks thrown up
+      if (hit) {
+        const ix = c, iy = c + s * .293;
+        for (let i = 0; i < 3; i++) { const q = fxEase((imp - i * 130) / 1100); if (q <= 0 || q >= 1) continue; ctx.globalAlpha = (1 - q) * .85; ctx.strokeStyle = i % 2 ? C.acc2 : C.gold; ctx.lineWidth = 2.4 * (1 - q) + .5; ctx.beginPath(); ctx.ellipse(ix, iy, s * (.06 + .56 * q), s * (.06 + .56 * q) * .24, 0, 0, TAU); ctx.stroke(); }
+        const gq = fxEase(imp / 1000);
+        if (gq < 1) { const fr = s * (.02 + .2 * gq), fy = iy - s * .03; halo(ix, fy, fr * 3, C.gold, (1 - gq) * .8, true);
+          ctx.save(); ctx.translate(ix, fy); ctx.rotate(gq * 1.2); ctx.globalAlpha = (1 - gq) * .8; ctx.strokeStyle = C.gold; ctx.lineWidth = 1.2; ctx.beginPath();
+          for (let k = 0; k < 7; k++) { const px = k ? Math.cos(k * Math.PI / 3) * fr : 0, py = k ? Math.sin(k * Math.PI / 3) * fr : 0; ctx.moveTo(px + fr, py); ctx.arc(px, py, fr, 0, TAU); }
+          ctx.moveTo(fr * 2, 0); ctx.arc(0, 0, fr * 2, 0, TAU);
+          for (const off of [0, Math.PI]) for (let k = 0; k <= 3; k++) { const a = off - Math.PI / 2 + k * TAU / 3; k ? ctx.lineTo(Math.cos(a) * fr * 2, Math.sin(a) * fr * 2) : ctx.moveTo(Math.cos(a) * fr * 2, Math.sin(a) * fr * 2); }
+          ctx.stroke(); ctx.restore(); }
+        const sq = imp / 1100;
+        if (sq < 1) { const sp = new Path2D(); for (const p of X3.sparks) { const d = s * .34 * p.v * fxEase(sq), x = ix + Math.cos(p.a) * d, y = iy - Math.sin(p.a) * d * .9 + s * .25 * sq * sq, r = p.sz * (s / 800) * (1 - sq * .6); sp.moveTo(x + r, y); sp.arc(x, y, r, 0, TAU); }
+          ctx.globalAlpha = (1 - sq) * .95; ctx.fillStyle = C.glow ? '#fff4d6' : C.gold; ctx.fill(sp); }
+        // the light runs from the blade through the constellation to the pick (to both teams when there is no clear lean)
+        const tos = winH ? [winH] : D.hubs.filter(h => h.o !== 'draw');
+        tos.forEach((h, bi) => {
+          const tx = X(h.x), ty = Y(h.y), col = colOf(h.o), off = X3.bolt[bi % 2], dx = tx - ix, dy = ty - iy, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len, fade = 1 - fxClamp((imp - 900) / 600);
+          if (bolt <= 0 || fade <= 0) return;
+          const pts = off.map((o, k) => { const u = k / 8; return [ix + dx * u + nx * o * s * .045, iy + dy * u + ny * o * s * .045 - Math.sin(u * Math.PI) * s * .12]; });
+          const n = bolt * 8, path = new Path2D(); path.moveTo(pts[0][0], pts[0][1]); let hx = pts[0][0], hy = pts[0][1];
+          for (let k = 1; k <= Math.ceil(n); k++) { const f = Math.min(1, n - (k - 1)), [ax, ay] = pts[k - 1], [bx, by] = pts[k]; hx = ax + (bx - ax) * f; hy = ay + (by - ay) * f; path.lineTo(hx, hy); }
+          ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalCompositeOperation = C.glow ? 'lighter' : 'source-over';
+          for (const [w, a, cl] of [[s * .026, .16, col], [s * .01, .45, col], [s * .0035, 1, '#ffffff']]) { ctx.globalAlpha = fade * a; ctx.strokeStyle = cl; ctx.lineWidth = w; ctx.stroke(path); }
+          ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+          if (bolt < 1) halo(hx, hy, s * .05, '#ffffff', fade, true);
+        });
+        // a pillar of light rises through the pick
+        if (winH && vV > 0) { const px = X(winH.x), col = colOf(winH.o), w = s * .05 * (1 + .6 * (1 - vV)), a = .55 * Math.sin(Math.min(1, vV * 1.3) * Math.PI) + .22 * vV;
+          const pg = ctx.createLinearGradient(0, 0, 0, s); pg.addColorStop(0, rgba(col, 0)); pg.addColorStop(.35, rgba(col, .5)); pg.addColorStop(.5, 'rgba(255,255,255,.85)'); pg.addColorStop(.65, rgba(col, .5)); pg.addColorStop(1, rgba(col, 0));
+          ctx.globalCompositeOperation = C.glow ? 'lighter' : 'source-over'; ctx.globalAlpha = a; ctx.fillStyle = pg; ctx.fillRect(px - w * .5, 0, w, s); ctx.globalAlpha = a * .35; ctx.fillRect(px - w * 1.6, 0, w * 3.2, s); ctx.globalCompositeOperation = 'source-over'; }
       }
-
-      // the verdict: what the seals said, the pick in large type, then a split bar like the decode page's
-      if (fin > 0) {
-        const top = D.hubs.slice().sort((a, b) => b.p - a.p)[0], lab = D.lean ? D.pickLabel : R.outcomes[top.o].label, col = colOf(D.lean || top.o), y = c + R0 * .66;
-        const msg = !D.lean ? 'THE DECODE IS SPLIT · NO CLEAR LEAN' : SEAL.auto ? 'THE DECODE CHOSE' : SEAL.choice === D.lean ? 'YOUR SEAL MATCHES THE DECODE' : 'THE DECODE CHOSE THE OTHER SEAL';
-        text(msg, c, y - s * .052, SEAL.choice === D.lean && !SEAL.auto ? C.gold : C.ink2, s * .014, 600, true, 'center', fin);
-        halo(c, y, s * .12, col, fin * .3);
-        text(lab, c, y, col, Math.min(s * .05, s * .95 / Math.max(8, lab.length) * 1.7), 650, false, 'center', fin);
-        const bw = s * .5, bh = s * .016, bx = c - bw / 2, by = y + s * .05, hw = bw * (D.home / Math.max(.001, D.home + D.away)) * fxEase(fin * 1.3);
+      // the teams: their logos in glowing rings, share counting up under them
+      for (const h of D.hubs) {
+        const isWin = D.lean === h.o, r = s * .06 * (1 + (isWin ? .18 * vV : D.lean ? -.22 * vV : 0)), x = X(h.x), y = Y(h.y), col = colOf(h.o), shown = h.p * fxEase(uC * 1.4), lg = L.logo[h.o];
+        halo(x, y, r * 2.2, col, kC * dim(h.o) * (.5 + (isWin ? .4 * vV : 0)), true);
+        ctx.globalAlpha = kC * dim(h.o); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fillStyle = rgba(C.bg1, .92); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2 + (isWin ? vV : 0); ctx.stroke();
+        if (lg) { const w = lg.width / dpr, sc = r / (s * .06); ctx.drawImage(lg, x - w * sc / 2, y - w * sc / 2, w * sc, w * sc); }
+        else { const hl = h.label.length > 8 ? h.label.slice(0, 7) + '.' : h.label; text(hl, x, y, col, Math.min(s * .018, r * 1.6 / Math.max(4, hl.length)), 700, true, 'center', kC * dim(h.o)); }
+        text(`${Math.round(shown * 100)}%`, x, y + r + s * .034, isWin && vV > .5 ? col : '#fff', s * .03, 650, false, 'center', kC * dim(h.o));
+      }
+      // the verdict: the pick in large type, then a split bar like the decode page's
+      if (vV > 0) {
+        const top = D.hubs.slice().sort((a, b) => b.p - a.p)[0], lab = D.lean ? D.pickLabel : R.outcomes[top.o].label, col = colOf(D.lean || top.o), y = c + R0 * .62;
+        text(D.lean ? 'PICK' : 'PICK · NO CLEAR LEAN', c, y - s * .05, C.ink3, s * .013, 500, true, 'center', vV);
+        halo(c, y, s * .12, col, vV * .3);
+        text(lab, c, y, col, Math.min(s * .05, s * .95 / Math.max(8, lab.length) * 1.7), 650, false, 'center', vV);
+        const bw = s * .5, bh = s * .016, bx = c - bw / 2, by = y + s * .05, hw = bw * (D.home / Math.max(.001, D.home + D.away)) * fxEase(vV * 1.3);
         const rr = (x0, w) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, by, w, bh, bh / 2) : ctx.rect(x0, by, w, bh); ctx.fill(); };
-        ctx.globalAlpha = fin; ctx.fillStyle = rgba(C.line2, .6); rr(bx, bw);
+        ctx.globalAlpha = vV; ctx.fillStyle = rgba(C.line2, .6); rr(bx, bw);
         ctx.fillStyle = C.home; rr(bx, Math.max(bh, hw));
-        ctx.fillStyle = C.away; const aw = (bw - hw) * fxEase(fin * 1.3); rr(bx + bw - aw, Math.max(bh, aw - 3));
+        ctx.fillStyle = C.away; const aw = (bw - hw) * fxEase(vV * 1.3); rr(bx + bw - aw, Math.max(bh, aw - 3));
       }
     }
-    guardBeams(ctx, { s, t, C, cache: L, halo, dot, beams: V.beams.filter(b => SEAL.pos[b.o]).map(b => ({ ...SEAL.pos[b.o], col: colOf(b.o), q: b.q, fade: b.fade })), hold: SEAL.hold && !SEAL.choice ? sIn : 0 });
+    if (hit && imp < 420) halo(c, c + s * .12, s * .62, '#ffffff', .4 * (1 - imp / 420), true); // a round flash, so no square edge
     ctx.globalAlpha = 1;
   }
 }
