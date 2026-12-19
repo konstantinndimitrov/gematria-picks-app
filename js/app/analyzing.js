@@ -4,8 +4,8 @@
 let fxWant = (() => { try { return !sessionStorage.getItem('gpFxSeen') && !motionOff(); } catch (e) { return false; } })();
 let FX = null;
 
-const FX_SPEED = 3.15, FX_HIT = 1380; // the sword hits the ground this long after the verdict starts
-const FXT = { sum: [0, 3200], scan: [450, 4275], ciph: [4125, 8200], link: [8050, 12025], verd: [11875, 16475], end: 16925 }; // at FX_SPEED 3.15 the whole run lasts about 5.4 s; the sword strike and the reveal take the last 1.5 s
+const FX_SPEED = 3.9, FX_HIT = 1380; // the sword hits the ground this long after the verdict starts
+const FXT = { sum: [0, 3200], scan: [450, 4275], ciph: [4125, 8200], link: [8050, 12025], verd: [11875, 16475], end: 16925 }; // at FX_SPEED 3.9 the whole run lasts about 4.2 s; the sword strike and the reveal take the last 1.2 s
 const fxClamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const fxEase = x => 1 - Math.pow(1 - fxClamp(x), 3);
 const fxInOut = x => { x = fxClamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
