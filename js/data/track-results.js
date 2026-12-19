@@ -82,5 +82,12 @@ const TRACK_RESULTS = [
   {"id": "coventry-aston-villa-2026-12-13", "h": 0, "a": 6, "scorers": ["Nicolas Jackson", "Johan Manzambi", "Alysson"]},
   {"id": "bayern-munich-werder-bremen-2026-12-18", "h": 2, "a": 0, "scorers": ["Luis Díaz", "Dayot Upamecano"]},
   {"id": "frosinone-lazio-2026-12-18", "h": 2, "a": 6, "scorers": ["Fisayo Dele-Bashiru", "Gustav Isaksen", "Nicolò Rovella", "Mattia Zaccagni", "Davide Frattesi", "Antonio Raimondo", "Romano Schmid"]},
-  {"id": "lecce-internazionale-2026-12-18", "h": 1, "a": 5, "scorers": ["Pio Esposito", "Nicolò Barella", "Willem Geubbels", "Marcus Thuram", "Ange-Yoan Bonny"]}
+  {"id": "lecce-internazionale-2026-12-18", "h": 1, "a": 5, "scorers": ["Pio Esposito", "Nicolò Barella", "Willem Geubbels", "Marcus Thuram", "Ange-Yoan Bonny"]},
+  {"id": "bournemouth-coventry-2026-12-19", "h": 1, "a": 1, "scorers": ["António Silva", "Tatsuhiro Sakamoto"]},
+  {"id": "brentford-newcastle-2026-12-19", "h": 1, "a": 4, "scorers": ["Dango Ouattara", "Harvey Barnes", "Joelinton", "Matias Fernandez-Pardo"]},
+  {"id": "florida-panthers-calgary-flames-2026-12-19", "h": 4, "a": 1, "scorers": ["Matthew Tkachuk", "Carter Verhaeghe", "Sam Reinhart", "Matvei Gridin", "Seth Jones"]},
+  {"id": "leeds-fulham-2026-12-19", "h": 3, "a": 0, "scorers": ["Dominic Calvert-Lewin", "Daniel James"]},
+  {"id": "liverpool-tottenham-2026-12-19", "h": 2, "a": 1, "scorers": ["Cody Gakpo", "James Maddison"]},
+  {"id": "manchester-city-hull-2026-12-19", "h": 2, "a": 1, "scorers": ["Erling Haaland", "Ilyas Ansah"]},
+  {"id": "new-jersey-devils-boston-bruins-2026-12-19", "h": 5, "a": 2, "scorers": ["JJ Peterka", "Arseny Gritsyuk", "Nico Hischier", "Anthony Mantha", "Luke Hughes", "Jonathan Aspirot", "Jack Hughes"]}
 ];
