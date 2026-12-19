@@ -1,0 +1,6519 @@
+/* js/app/storage.js */
+/* ---------- storage ---------- */
+function migrate(p) {
+  if (p.v === 2) return p;
+  const m = { A: 'home', B: 'away' };
+  return { v: 2, id: p.id, sport: 'mlb', date: p.date, home: p.a, away: p.b, outs: ['home', 'away'], labels: { home: `${p.a} win`, away: `${p.b} win` },
+    scores: { home: p.sa, away: p.sb }, edges: { home: p.sa, away: p.sb }, lean: m[p.lean] || null, raw: { home: p.ca || {}, away: p.cb || {} }, scorer: null, result: m[p.result] || null, scored: null };
+}
+const loadGame = g => { const b = blank(g.sport || 'epl'); return { ...b, ...g, home: { ...b.home, ...g.home }, away: { ...b.away, ...g.away } }; };
+let col = null, saveT = null, pickChain = Promise.resolve();
+const LS = 'gematria-picks-v2';
+try {
+  const raw = localStorage.getItem(LS);
+  const rawSet = localStorage.getItem(LS + '-set');
+  if (raw) { const o = JSON.parse(raw); if (o.game?.sport) S.game = loadGame(o.game); if (o.set) S.set = { ...clone(DEF_SET), ...o.set }; if (o.dc) S.dc = { ...clone(DEF_DC), ...o.dc }; if (Array.isArray(o.picks)) S.picks = o.picks.map(migrate); }
+  else { const old = JSON.parse(localStorage.getItem('gematria-picks-v1') || '{}'); if (Array.isArray(old.picks)) S.picks = old.picks.map(migrate); }
+  // settings and library live in their own key too, so they survive even if the larger save fails
+  if (rawSet) { const st = JSON.parse(rawSet); if (st && typeof st === 'object') S.set = { ...clone(DEF_SET), ...st }; }
+} catch (e) {}
+let saveWarned = false;
+function persist(withPicks) {
+  let ok = true;
+  try { localStorage.setItem(LS + '-set', JSON.stringify(S.set)); } catch (e) { ok = false; }
+  try { const { imported, ...rest } = S; localStorage.setItem(LS, JSON.stringify(rest)); } catch (e) { ok = false; }
+  if (!ok && !saveWarned && typeof toast === 'function') { saveWarned = true; toast('Could not save in this browser. Download a backup in Settings.'); }
+  if (!col) return;
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { col.doc('state2').set({ game: S.game, set: S.set, dc: S.dc }).catch(() => {}); }, 1200);
+  if (withPicks) pickChain = pickChain.then(() => col.doc('picks').set({ list: S.picks })).catch(e => { if (e && e.code === 'quota_exceeded') toast('Tracker storage is full'); });
+}
+// save whatever is pending when the page is closed or hidden
+addEventListener('pagehide', () => { if (dirty) persist(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && dirty) persist(); });
+// claude.ai only: shared presets and this account's saved state
+BOOT.push(async () => {
+  try {
+    if (!window.claude?.use) return;
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (db) {
+      try {
+        const ps = await db.collection('presets').get();
+        PRESETS = ps.docs.map(d => ({ id: d.id, ...clone(d.data()) })).filter(p => p.game && p.title).sort((a, b) => String(b.game.date).localeCompare(String(a.game.date)));
+      } catch (e) {}
+    }
+    const id = user && await user.id();
+    if (!db || !id) { if (PRESETS.length && !S.game.home.name) { S.game = loadGame(clone(PRESETS[0].game)); whyTab = null; } renderAllViews(); return; }
+    col = db.collection('data/users/' + id);
+    const [st, pk] = await Promise.all([col.doc('state2').get(), col.doc('picks').get()]);
+    if (st.exists && !dirty) { const d = clone(st.data()); if (d.game?.sport) S.game = loadGame(d.game); if (d.set) S.set = { ...clone(DEF_SET), ...d.set }; if (d.dc) S.dc = { ...clone(DEF_DC), ...d.dc }; }
+    try { const im = await col.doc('imports').get(); if (im.exists) { const remote = clone(im.data().list || []); S.imported = [...(S.imported || []), ...remote.filter(r => !(S.imported || []).some(x => x.id === r.id))].slice(0, 30); } } catch (e) {}
+    if (PRESETS.length && !S.game.home.name) { S.game = loadGame(clone(PRESETS[0].game)); whyTab = null; }
+    if (pk.exists) { const remote = clone(pk.data().list || []).map(migrate); const ids = new Set(remote.map(p => p.id)); S.picks = remote.concat(S.picks.filter(p => !ids.has(p.id))); }
+    seedTrack();
+    $('storeNote').textContent = 'Saved to your account on every device. Save a pick before kickoff, then tap the result afterwards.';
+    renderAllViews();
+  } catch (e) {}
+});
+;
+/* js/data/track-results.js */
+/* Finished prepared matches: final score and every scorer (ESPN; NHL from the NHL score feed, shootout goals not counted). Added to each browser's Track record once */
+const TRACK_RESULTS = [
+  {"id": "forest-chelsea-2026-11-27", "h": 3, "a": 2, "scorers": ["Igor Jesus", "Morgan Gibbs-White", "Emmanuel Emegha"]},
+  {"id": "ipswich-aston-villa-2026-11-28", "h": 2, "a": 2, "scorers": ["Alysson", "Emersonn", "Joao Gomes", "Leif Davis"]},
+  {"id": "leeds-coventry-2026-11-28", "h": 3, "a": 0, "scorers": ["Dominic Calvert-Lewin", "Sean Longstaff"]},
+  {"id": "man-utd-brentford-2026-11-28", "h": 0, "a": 4, "scorers": ["Callum Wilson", "Kristoffer Ajer", "Kevin Schade"]},
+  {"id": "everton-liverpool-2026-11-29", "h": 1, "a": 1, "scorers": ["Dominik Szoboszlai", "Jeremie Frimpong (own goal)"]},
+  {"id": "coventry-ipswich-2026-12-01", "h": 2, "a": 0, "scorers": ["Brandon Thomas-Asante"]},
+  {"id": "chelsea-crystal-palace-2026-12-02", "h": 2, "a": 1, "scorers": ["Jean-Philippe Mateta", "Levi Colwill", "Estevao"]},
+  {"id": "hull-nottingham-forest-2026-12-02", "h": 1, "a": 1, "scorers": ["Ryan Yates", "Oliver McBurnie"]},
+  {"id": "liverpool-sunderland-2026-12-02", "h": 2, "a": 1, "scorers": ["Florian Wirtz", "Wilson Isidor", "Bradley Barcola"]},
+  {"id": "man-city-leeds-2026-12-02", "h": 2, "a": 0, "scorers": ["Enzo Fernandez", "Erling Haaland"]},
+  {"id": "bournemouth-brighton-2026-12-02", "h": 0, "a": 0, "scorers": []},
+  {"id": "aston-villa-everton-2026-12-02", "h": 2, "a": 1, "scorers": ["Jake O'Brien", "Joao Gomes", "Brian Madjo"]},
+  {"id": "brentford-arsenal-2026-12-02", "h": 1, "a": 1, "scorers": ["Eberechi Eze", "Dango Ouattara"]},
+  {"id": "newcastle-man-utd-2026-12-02", "h": 2, "a": 1, "scorers": ["Harvey Barnes", "Luke Shaw"]},
+  {"id": "bournemouth-hull-2026-12-05", "h": 0, "a": 2, "scorers": ["Lucas Gourna-Douath", "Mohamed Belloumi"]},
+  {"id": "leeds-ipswich-2026-12-05", "h": 2, "a": 1, "scorers": ["Dominic Calvert-Lewin", "Florentino"]},
+  {"id": "aston-villa-crystal-palace-2026-12-05", "h": 3, "a": 3, "scorers": ["Jean-Philippe Mateta", "Yeremy Pino", "Alysson", "Brian Madjo", "Ibrahim Mbaye"]},
+  {"id": "hull-tottenham-2026-12-14", "h": 2, "a": 0, "scorers": ["Oliver McBurnie", "Antonin Kinsky (own goal)"]},
+  {"id": "philadelphia-flyers-florida-panthers-2026-12-14", "h": 4, "a": 3, "scorers": ["Matvei Michkov", "Trevor Zegras", "Owen Tippett", "Lars Eller", "Sam Bennett", "Seth Jones"]},
+  {"id": "montreal-canadiens-edmonton-oilers-2026-12-14", "h": 4, "a": 1, "scorers": ["Noah Dobson", "Connor McDavid", "Dylan Larkin", "Juraj Slafkovsky", "Oliver Kapanen"]},
+  {"id": "colorado-avalanche-utah-mammoth-2026-12-14", "h": 2, "a": 3, "scorers": ["Dmitri Simashev", "Devon Toews", "Brock Nelson", "Dylan Guenther"]},
+  {"id": "san-jose-sharks-vancouver-canucks-2026-12-14", "h": 5, "a": 2, "scorers": ["Luca Cagnoni", "Luke Schenn", "Will Smith", "Ivar Stenberg", "Elias Pettersson", "Kiefer Sherwood"]},
+  {"id": "ottawa-senators-buffalo-sabres-2026-12-14", "h": 3, "a": 4, "scorers": ["Claude Giroux", "Tim Stutzle", "Rasmus Dahlin", "Zach Benson", "Jack Quinn", "Konsta Helenius"]},
+  {"id": "carolina-hurricanes-new-york-islanders-2026-12-11", "h": 3, "a": 2, "scorers": ["Andrei Svechnikov", "Bo Horvat", "Ondrej Palat", "Seth Jarvis", "Sebastian Aho"]},
+  {"id": "detroit-red-wings-new-york-rangers-2026-12-11", "h": 4, "a": 5, "scorers": ["Adam Fox", "Will Cuylle", "Vladislav Gavrikov", "Mika Zibanejad", "Lucas Raymond", "J.T. Compher", "Alex DeBrincat", "Justin Faulk"]},
+  {"id": "philadelphia-flyers-calgary-flames-2026-12-11", "h": 4, "a": 0, "scorers": ["Owen Tippett", "Tyson Foerster"]},
+  {"id": "san-jose-sharks-los-angeles-kings-2026-12-11", "h": 5, "a": 2, "scorers": ["Sam Dickinson", "Alex Laferriere", "Will Smith", "Artemi Panarin", "Michael Misa", "Jacob Trouba", "Ivar Stenberg"]},
+  {"id": "boston-bruins-new-jersey-devils-2026-12-12", "h": 3, "a": 5, "scorers": ["Marc McLaughlin", "Charlie McAvoy", "Timo Meier", "Jack Hughes", "Luke Hughes", "Casey Mittelstadt", "Morgan Geekie"]},
+  {"id": "buffalo-sabres-anaheim-ducks-2026-12-12", "h": 3, "a": 2, "scorers": ["Peyton Krebs", "Cutter Gauthier", "Ryan Poehling", "Tage Thompson", "Owen Power"]},
+  {"id": "chicago-blackhawks-utah-mammoth-2026-12-12", "h": 1, "a": 7, "scorers": ["Teuvo Teravainen", "Dmitri Simashev", "Lawson Crouse", "Kevin Stenlund", "Dylan Guenther", "Barrett Hayton", "Vincent Trocheck"]},
+  {"id": "colorado-avalanche-washington-capitals-2026-12-12", "h": 0, "a": 2, "scorers": ["Ilya Protas", "Tom Wilson"]},
+  {"id": "columbus-blue-jackets-montreal-canadiens-2026-12-12", "h": 2, "a": 5, "scorers": ["Cole Caufield", "Matthew Knies", "Juraj Slafkovský", "Zachary Bolduc", "Dylan Larkin", "Phillip Danault", "Isac Lundeström"]},
+  {"id": "dallas-stars-st-louis-blues-2026-12-12", "h": 8, "a": 4, "scorers": ["Justin Hryckowian", "Tyler Myers", "Mason McTavish", "Esa Lindell", "Jake Neighbours", "Dylan Holloway", "Wyatt Johnston", "Arttu Hyry", "Mikko Rantanen", "Jason Robertson", "Jimmy Snuggerud"]},
+  {"id": "detroit-red-wings-florida-panthers-2026-12-12", "h": 4, "a": 5, "scorers": ["Michael Brandsegg-Nygård", "Sam Reinhart", "Seth Jones", "Anton Lundell", "Gustav Forsling", "Carter Mazur", "Alex DeBrincat", "Andrew Copp"]},
+  {"id": "los-angeles-kings-vancouver-canucks-2026-12-12", "h": 2, "a": 3, "scorers": ["Drew O'Connor", "Alex Laferriere", "Elias Pettersson", "Adrian Kempe", "Marco Rossi"]},
+  {"id": "minnesota-wild-winnipeg-jets-2026-12-12", "h": 3, "a": 1, "scorers": ["Mark Scheifele", "Maxim Shabanov", "Joel Eriksson Ek", "Michael McCarron"]},
+  {"id": "ottawa-senators-edmonton-oilers-2026-12-12", "h": 0, "a": 1, "scorers": ["Ryan Nugent-Hopkins"]},
+  {"id": "seattle-kraken-nashville-predators-2026-12-12", "h": 2, "a": 3, "scorers": ["Matthew Wood", "Mavrik Bourque", "Bobby McMann", "Shane Wright", "Alexander Kerfoot"]},
+  {"id": "tampa-bay-lightning-pittsburgh-penguins-2026-12-12", "h": 1, "a": 2, "scorers": ["Sidney Crosby", "Jeffrey Viel"]},
+  {"id": "toronto-maple-leafs-vegas-golden-knights-2026-12-12", "h": 4, "a": 3, "scorers": ["Colton Sissons", "William Nylander", "Nic Dowd", "Mark Stone", "Morgan Rielly", "Rasmus Andersson", "John Tavares"]},
+  {"id": "carolina-hurricanes-boston-bruins-2026-12-13", "h": 4, "a": 1, "scorers": ["Jordan Staal", "Marat Khusnutdinov", "William Carrier", "Jackson Blake", "Logan Stankoven"]},
+  {"id": "new-york-rangers-columbus-blue-jackets-2026-12-13", "h": 2, "a": 1, "scorers": ["Luca Del Bel Belluz", "Will Cuylle", "Vladimir Tarasenko"]},
+  {"id": "st-louis-blues-tampa-bay-lightning-2026-12-13", "h": 2, "a": 7, "scorers": ["Jake Guentzel", "Jimmy Snuggerud", "Dylan Holloway", "Brayden Point", "John Carlson", "Jakob Pelletier", "Gage Goncalves", "Ryan McDonagh"]},
+  {"id": "toronto-maple-leafs-anaheim-ducks-2026-12-13", "h": 3, "a": 4, "scorers": ["Auston Matthews", "Leo Carlsson", "Judd Caulfield", "Cutter Gauthier", "Gavin McKenna", "Jack Roslovic"]},
+  {"id": "boston-bruins-florida-panthers-2026-12-15", "h": 4, "a": 3, "scorers": ["Sam Reinhart", "Matthew Poitras", "Sandis Vilmanis", "Brady Tkachuk", "Charlie McAvoy", "Jonathan Aspirot", "JJ Peterka"]},
+  {"id": "buffalo-sabres-calgary-flames-2026-12-15", "h": 4, "a": 3, "scorers": ["Jason Zucker", "Josh Norris", "Yegor Sharangovich", "Joel Farabee", "Aydar Suniev", "Tage Thompson"]},
+  {"id": "columbus-blue-jackets-carolina-hurricanes-2026-12-15", "h": 2, "a": 8, "scorers": ["Jackson Blake", "Nikolaj Ehlers", "Damon Severson", "Jaccob Slavin", "Logan Stankoven", "Luca Del Bel Belluz", "K'Andre Miller", "Seth Jarvis", "Sebastian Aho"]},
+  {"id": "dallas-stars-washington-capitals-2026-12-15", "h": 1, "a": 3, "scorers": ["Mikko Rantanen", "Aliaksei Protas", "Alex Ovechkin", "Cole Hutson"]},
+  {"id": "detroit-red-wings-los-angeles-kings-2026-12-15", "h": 3, "a": 0, "scorers": ["Viktor Arvidsson", "Emmitt Finnie", "Justin Faulk"]},
+  {"id": "minnesota-wild-toronto-maple-leafs-2026-12-15", "h": 3, "a": 2, "scorers": ["Ryan Hartman", "John Tavares", "Easton Cowan", "Blake Coleman"]},
+  {"id": "nashville-predators-seattle-kraken-2026-12-15", "h": 2, "a": 8, "scorers": ["Ryan O'Reilly", "Adam Larsson", "Vince Dunn", "Jordan Eberle", "Jonathan Marchessault", "Bobby McMann", "Matthew Wood", "Matty Beniers"]},
+  {"id": "new-jersey-devils-new-york-rangers-2026-12-15", "h": 2, "a": 3, "scorers": ["Declan Chisholm", "Arseny Gritsyuk", "Alexis Lafrenière", "Tye Kartye", "Mika Zibanejad"]},
+  {"id": "pittsburgh-penguins-tampa-bay-lightning-2026-12-15", "h": 6, "a": 2, "scorers": ["Samuel Girard", "Bryan Rust", "Charle-Edouard D'Astous", "Rickard Rakell", "Ben Kindel", "Erik Karlsson", "Gage Goncalves", "Tommy Novak"]},
+  {"id": "st-louis-blues-winnipeg-jets-2026-12-15", "h": 1, "a": 2, "scorers": ["Alex Iafallo", "Jonatan Berggren"]},
+  {"id": "utah-mammoth-new-york-islanders-2026-12-15", "h": 2, "a": 3, "scorers": ["Brayden Schenn", "Anders Lee", "Nick Schmaltz", "Bo Horvat"]},
+  {"id": "anaheim-ducks-vancouver-canucks-2026-12-16", "h": 4, "a": 2, "scorers": ["Nikita Nesterenko", "Luke Schenn", "Beckett Sennecke", "Brendan Gallagher", "Cutter Gauthier", "Alex Killorn"]},
+  {"id": "colorado-avalanche-new-york-islanders-2026-12-16", "h": 5, "a": 3, "scorers": ["Matias Maccelli", "Nicolas Roy", "Parker Kelly", "Jean-Gabriel Pageau", "Matthew Kessel", "Artturi Lehkonen"]},
+  {"id": "philadelphia-flyers-new-york-rangers-2026-12-16", "h": 4, "a": 2, "scorers": ["Matvei Michkov", "Sean Couturier", "Denver Barkey", "Alexis Lafrenière", "Christian Dvorak"]},
+  {"id": "vegas-golden-knights-san-jose-sharks-2026-12-16", "h": 3, "a": 4, "scorers": ["Jeremy Lauzon", "Will Smith", "Trevor Connelly", "Kiefer Sherwood", "Shea Theodore", "Tyler Toffoli"]},
+  {"id": "boston-bruins-st-louis-blues-2026-12-17", "h": 3, "a": 5, "scorers": ["Jake Neighbours", "Mason McTavish", "Alexey Toropchenko", "Marat Khusnutdinov", "Ross Johnston", "Morgan Geekie", "Sean Kuraly"]},
+  {"id": "columbus-blue-jackets-seattle-kraken-2026-12-17", "h": 4, "a": 3, "scorers": ["Luca Del Bel Belluz", "Ryan Winterton", "Cole Sillinger", "Zach Werenski", "Kaapo Kakko", "Matthew Knies"]},
+  {"id": "edmonton-oilers-dallas-stars-2026-12-17", "h": 5, "a": 1, "scorers": ["Leon Draisaitl", "Owen Michaels", "Connor McDavid", "Jason Robertson"]},
+  {"id": "new-jersey-devils-toronto-maple-leafs-2026-12-17", "h": 2, "a": 1, "scorers": ["Nico Hischier", "Connor Brown", "Kirill Marchenko"]},
+  {"id": "pittsburgh-penguins-los-angeles-kings-2026-12-17", "h": 2, "a": 3, "scorers": ["Atley Calvert", "Adrian Kempe", "Sidney Crosby", "Kevin Fiala", "Erik Haula"]},
+  {"id": "tampa-bay-lightning-calgary-flames-2026-12-17", "h": 4, "a": 3, "scorers": ["Jake Guentzel", "Mikael Backlund", "Martin Pospisil", "Joel Farabee", "Sam O'Reilly", "Anthony Cirelli", "Zemgus Girgensons"]},
+  {"id": "utah-mammoth-carolina-hurricanes-2026-12-17", "h": 1, "a": 0, "scorers": ["Logan Cooley"]},
+  {"id": "washington-capitals-detroit-red-wings-2026-12-17", "h": 1, "a": 4, "scorers": ["Alex DeBrincat", "Lucas Raymond", "Jordan Kyrou", "Michael Brandsegg-Nygård", "Marco Kasper"]},
+  {"id": "buffalo-sabres-montreal-canadiens-2026-12-18", "h": 4, "a": 3, "scorers": ["Nick Suzuki", "Cole Caufield", "Jack Quinn", "Oliver Kapanen", "Zach Metsa", "Tage Thompson", "Zach Benson"]},
+  {"id": "colorado-avalanche-carolina-hurricanes-2026-12-18", "h": 3, "a": 4, "scorers": ["Devon Toews", "Jordan Staal", "T.J. Hughes", "Sean Walker", "Sebastian Aho", "Cale Makar", "Shayne Gostisbehere"]},
+  {"id": "minnesota-wild-anaheim-ducks-2026-12-18", "h": 3, "a": 2, "scorers": ["Leo Carlsson", "Ryan Hartman", "Nico Myatovic", "Matt Boldy", "Joel Eriksson Ek"]},
+  {"id": "new-york-rangers-nashville-predators-2026-12-18", "h": 1, "a": 5, "scorers": ["Adam Wilsby", "Mika Zibanejad", "Filip Forsberg", "Jack Drury", "Mavrik Bourque", "Steven Stamkos"]},
+  {"id": "ottawa-senators-chicago-blackhawks-2026-12-18", "h": 1, "a": 5, "scorers": ["Tyler Bertuzzi", "Oliver Moore", "Artyom Levshunov", "Andre Burakovsky", "Teuvo Teravainen"]},
+  {"id": "philadelphia-flyers-detroit-red-wings-2026-12-18", "h": 5, "a": 2, "scorers": ["J.T. Compher", "Christian Dvorak", "Denver Barkey", "Keegan Kolesar", "Tyson Foerster", "Trevor Zegras"]},
+  {"id": "pittsburgh-penguins-seattle-kraken-2026-12-18", "h": 5, "a": 4, "scorers": ["Hendrix Lapierre", "Jordan Eberle", "Tommy Novak", "Matty Beniers", "Rutger McGroarty", "Jacob Melanson", "Erik Karlsson"]},
+  {"id": "vegas-golden-knights-new-york-islanders-2026-12-18", "h": 2, "a": 3, "scorers": ["Emil Heineman", "Tomas Hertl", "Quinn Finley", "Mitch Marner", "Mathew Barzal"]},
+  {"id": "fulham-brentford-2026-12-12", "h": 0, "a": 2, "scorers": ["Jaidon Anthony", "Keane Lewis-Potter"]},
+  {"id": "ipswich-newcastle-2026-12-12", "h": 0, "a": 3, "scorers": ["Matias Fernandez-Pardo"]},
+  {"id": "liverpool-leeds-2026-12-12", "h": 0, "a": 0, "scorers": []},
+  {"id": "man-city-chelsea-2026-12-12", "h": 3, "a": 3, "scorers": ["Levi Colwill", "Erling Haaland", "Iliman Ndiaye", "Morgan Rogers", "Cole Palmer"]},
+  {"id": "coventry-aston-villa-2026-12-13", "h": 0, "a": 6, "scorers": ["Nicolas Jackson", "Johan Manzambi", "Alysson"]},
+  {"id": "bayern-munich-werder-bremen-2026-12-18", "h": 2, "a": 0, "scorers": ["Luis Díaz", "Dayot Upamecano"]},
+  {"id": "frosinone-lazio-2026-12-18", "h": 2, "a": 6, "scorers": ["Fisayo Dele-Bashiru", "Gustav Isaksen", "Nicolò Rovella", "Mattia Zaccagni", "Davide Frattesi", "Antonio Raimondo", "Romano Schmid"]},
+  {"id": "lecce-internazionale-2026-12-18", "h": 1, "a": 5, "scorers": ["Pio Esposito", "Nicolò Barella", "Willem Geubbels", "Marcus Thuram", "Ange-Yoan Bonny"]}
+];
+;
+/* js/data/official.js */
+/* The official decode of each prepared match: default settings, frozen before kickoff by tools/check.py.
+   The Track record and the Misses page use these, so every browser shows the same picks. */
+const OFFICIAL = {
+ "anaheim-ducks-vancouver-canucks-2026-12-16": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Anaheim Ducks win",
+   "away": "Vancouver Canucks win"
+  },
+  "proj": {
+   "home": 0.535,
+   "away": 0.465
+  },
+  "z": {
+   "home": 0.946,
+   "away": 0.591
+  },
+  "lean": null,
+  "scorePick": "7-1",
+  "scorer": "Mikael Granlund",
+  "solid": [
+   "Leo Carlsson",
+   "Cutter Gauthier"
+  ],
+  "at": "2026-12-16T14:57:13Z",
+  "kick": "2026-12-17T02:00:00.000Z"
+ },
+ "bayern-munich-werder-bremen-2026-12-18": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Bayern Munich win",
+   "draw": "Draw",
+   "away": "Werder Bremen win"
+  },
+  "proj": {
+   "home": 0.313,
+   "draw": 0.251,
+   "away": 0.436
+  },
+  "z": {
+   "home": 0.564,
+   "draw": 0.016,
+   "away": 1.392
+  },
+  "lean": "away",
+  "scorePick": "1-4",
+  "scorer": "Niclas Fullkrug",
+  "solid": [
+   "Joshua Kimmich",
+   "Lennart Karl"
+  ],
+  "at": "2026-12-18T15:56:44Z",
+  "kick": "2026-12-18T19:30:00.000Z"
+ },
+ "boston-bruins-florida-panthers-2026-12-15": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Boston Bruins win",
+   "away": "Florida Panthers win"
+  },
+  "proj": {
+   "home": 0.412,
+   "away": 0.588
+  },
+  "z": {
+   "home": 0.489,
+   "away": 1.379
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": "Sam Reinhart",
+  "solid": [
+   "Sam Bennett",
+   "Pavel Zacha"
+  ],
+  "at": "2026-12-15T20:17:48Z",
+  "kick": "2026-12-16T00:00:00.000Z"
+ },
+ "boston-bruins-st-louis-blues-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Boston Bruins win",
+   "away": "St. Louis Blues win"
+  },
+  "proj": {
+   "home": 0.288,
+   "away": 0.712
+  },
+  "z": {
+   "home": -0.443,
+   "away": 1.821
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": "Jimmy Snuggerud",
+  "solid": [
+   "Pavel Buchnevich",
+   "Philip Broberg"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T00:00:00.000Z"
+ },
+ "bournemouth-coventry-2026-12-19": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "AFC Bournemouth win",
+   "draw": "Draw",
+   "away": "Coventry City win"
+  },
+  "proj": {
+   "home": 0.294,
+   "draw": 0.3,
+   "away": 0.406
+  },
+  "z": {
+   "home": 0.572,
+   "draw": 0.621,
+   "away": 1.383
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": "Brandon Thomas-Asante",
+  "solid": [
+   "Jack Rudoni",
+   "Justin Kluivert"
+  ],
+  "at": "2026-12-19T14:57:03Z",
+  "kick": "2026-12-19T15:00:00.000Z"
+ },
+ "brentford-newcastle-2026-12-19": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Brentford win",
+   "draw": "Draw",
+   "away": "Newcastle United win"
+  },
+  "proj": {
+   "home": 0.341,
+   "draw": 0.148,
+   "away": 0.511
+  },
+  "z": {
+   "home": 0.963,
+   "draw": -1.12,
+   "away": 1.972
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": "Igor Thiago",
+  "solid": [],
+  "at": "2026-12-19T09:12:47Z",
+  "kick": "2026-12-19T12:30:00.000Z"
+ },
+ "buffalo-sabres-calgary-flames-2026-12-15": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Buffalo Sabres win",
+   "away": "Calgary Flames win"
+  },
+  "proj": {
+   "home": 0.534,
+   "away": 0.466
+  },
+  "z": {
+   "home": 2.073,
+   "away": 1.735
+  },
+  "lean": null,
+  "scorePick": "7-2",
+  "scorer": "Josh Doan",
+  "solid": [
+   "Zach Benson",
+   "Joel Farabee"
+  ],
+  "at": "2026-12-15T20:17:48Z",
+  "kick": "2026-12-16T00:00:00.000Z"
+ },
+ "buffalo-sabres-montreal-canadiens-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Buffalo Sabres win",
+   "away": "Montreal Canadiens win"
+  },
+  "proj": {
+   "home": 0.272,
+   "away": 0.728
+  },
+  "z": {
+   "home": -0.694,
+   "away": 1.771
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": "Zach Benson",
+  "solid": [
+   "Cole Caufield"
+  ],
+  "at": "2026-12-18T13:46:27Z",
+  "kick": "2026-12-19T00:30:00.000Z"
+ },
+ "colorado-avalanche-carolina-hurricanes-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Colorado Avalanche win",
+   "away": "Carolina Hurricanes win"
+  },
+  "proj": {
+   "home": 0.528,
+   "away": 0.472
+  },
+  "z": {
+   "home": 0.916,
+   "away": 0.64
+  },
+  "lean": null,
+  "scorePick": "5-4",
+  "scorer": "Brock Nelson",
+  "solid": [
+   "Martin Necas",
+   "Cale Makar"
+  ],
+  "at": "2026-12-18T13:46:27Z",
+  "kick": "2026-12-19T02:00:00.000Z"
+ },
+ "colorado-avalanche-new-york-islanders-2026-12-16": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Colorado Avalanche win",
+   "away": "New York Islanders win"
+  },
+  "proj": {
+   "home": 0.637,
+   "away": 0.363
+  },
+  "z": {
+   "home": 3.384,
+   "away": 1.978
+  },
+  "lean": "home",
+  "scorePick": "5-4",
+  "scorer": "Gabriel Landeskog",
+  "solid": [
+   "Artturi Lehkonen"
+  ],
+  "at": "2026-12-16T14:58:26Z",
+  "kick": "2026-12-17T02:00:00.000Z"
+ },
+ "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Columbus Blue Jackets win",
+   "away": "Carolina Hurricanes win"
+  },
+  "proj": {
+   "home": 0.943,
+   "away": 0.057
+  },
+  "z": {
+   "home": 6.436,
+   "away": -0.58
+  },
+  "lean": "home",
+  "scorePick": "5-4",
+  "scorer": "Kent Johnson",
+  "solid": [
+   "Mark Jankowski",
+   "Taylor Hall"
+  ],
+  "at": "2026-12-15T20:17:48Z",
+  "kick": "2026-12-16T00:00:00.000Z"
+ },
+ "columbus-blue-jackets-los-angeles-kings-2026-12-19": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Columbus Blue Jackets win",
+   "away": "Los Angeles Kings win"
+  },
+  "proj": {
+   "home": 0.356,
+   "away": 0.644
+  },
+  "z": {
+   "home": 0.045,
+   "away": 1.522
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": "Matthew Knies",
+  "solid": [
+   "Zach Werenski",
+   "Kent Johnson"
+  ],
+  "at": "2026-12-19T09:12:47Z",
+  "kick": "2026-12-20T00:00:00.000Z"
+ },
+ "columbus-blue-jackets-seattle-kraken-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Columbus Blue Jackets win",
+   "away": "Seattle Kraken win"
+  },
+  "proj": {
+   "home": 0.528,
+   "away": 0.472
+  },
+  "z": {
+   "home": 0.746,
+   "away": 0.462
+  },
+  "lean": null,
+  "scorePick": "7-3",
+  "scorer": "Matty Beniers",
+  "solid": [
+   "Jordan Eberle"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T00:00:00.000Z"
+ },
+ "dallas-stars-washington-capitals-2026-12-15": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Dallas Stars win",
+   "away": "Washington Capitals win"
+  },
+  "proj": {
+   "home": 0.47,
+   "away": 0.53
+  },
+  "z": {
+   "home": 0.585,
+   "away": 0.88
+  },
+  "lean": null,
+  "scorePick": "1-5",
+  "scorer": "Mikko Rantanen",
+  "solid": [
+   "Jamie Benn"
+  ],
+  "at": "2026-12-15T20:17:48Z",
+  "kick": "2026-12-16T02:30:00.000Z"
+ },
+ "detroit-red-wings-los-angeles-kings-2026-12-15": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Detroit Red Wings win",
+   "away": "Los Angeles Kings win"
+  },
+  "proj": {
+   "home": 0.493,
+   "away": 0.507
+  },
+  "z": {
+   "home": 1.158,
+   "away": 1.227
+  },
+  "lean": null,
+  "scorePick": "1-5",
+  "scorer": "Emmitt Finnie",
+  "solid": [
+   "Trevor Moore"
+  ],
+  "at": "2026-12-15T20:17:48Z",
+  "kick": "2026-12-16T00:30:00.000Z"
+ },
+ "edmonton-oilers-dallas-stars-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Edmonton Oilers win",
+   "away": "Dallas Stars win"
+  },
+  "proj": {
+   "home": 0.704,
+   "away": 0.296
+  },
+  "z": {
+   "home": 1.862,
+   "away": -0.306
+  },
+  "lean": "home",
+  "scorePick": "4-2",
+  "scorer": "Jason Robertson",
+  "solid": [
+   "Wyatt Johnston",
+   "Jamie Benn"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T01:00:00.000Z"
+ },
+ "edmonton-oilers-utah-mammoth-2026-12-19": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Edmonton Oilers win",
+   "away": "Utah Mammoth win"
+  },
+  "proj": {
+   "home": 0.617,
+   "away": 0.383
+  },
+  "z": {
+   "home": 2.092,
+   "away": 0.895
+  },
+  "lean": "home",
+  "scorePick": "6-3",
+  "scorer": "Leon Draisaitl",
+  "solid": [
+   "Vincent Trocheck",
+   "Mathieu Joseph"
+  ],
+  "at": "2026-12-19T09:12:47Z",
+  "kick": "2026-12-19T20:30:00.000Z"
+ },
+ "florida-panthers-calgary-flames-2026-12-19": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Florida Panthers win",
+   "away": "Calgary Flames win"
+  },
+  "proj": {
+   "home": 0.651,
+   "away": 0.349
+  },
+  "z": {
+   "home": 0.735,
+   "away": -0.826
+  },
+  "lean": null,
+  "scorePick": "2-1",
+  "scorer": "Carter Verhaeghe",
+  "solid": [
+   "Anton Lundell",
+   "Martin Pospisil"
+  ],
+  "at": "2026-12-19T09:12:47Z",
+  "kick": "2026-12-19T18:00:00.000Z"
+ },
+ "frosinone-lazio-2026-12-18": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Frosinone win",
+   "draw": "Draw",
+   "away": "Lazio win"
+  },
+  "proj": {
+   "home": 0.255,
+   "draw": 0.389,
+   "away": 0.356
+  },
+  "z": {
+   "home": -0.7,
+   "draw": 0.357,
+   "away": 0.137
+  },
+  "lean": null,
+  "scorePick": "1-4",
+  "scorer": "Gustav Isaksen",
+  "solid": [
+   "Mattia Zaccagni",
+   "Davide Frattesi"
+  ],
+  "at": "2026-12-18T16:03:22Z",
+  "kick": "2026-12-18T17:30:00.000Z"
+ },
+ "lecce-internazionale-2026-12-18": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Lecce win",
+   "draw": "Draw",
+   "away": "Internazionale win"
+  },
+  "proj": {
+   "home": 0.148,
+   "draw": 0.231,
+   "away": 0.621
+  },
+  "z": {
+   "home": -1.022,
+   "draw": 0.094,
+   "away": 2.562
+  },
+  "lean": "away",
+  "scorePick": "1-4",
+  "scorer": "Petar Sucic",
+  "solid": [
+   "Willem Geubbels",
+   "Marcus Thuram"
+  ],
+  "at": "2026-12-18T15:56:44Z",
+  "kick": "2026-12-18T19:45:00.000Z"
+ },
+ "leeds-fulham-2026-12-19": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Leeds United win",
+   "draw": "Draw",
+   "away": "Fulham win"
+  },
+  "proj": {
+   "home": 0.328,
+   "draw": 0.293,
+   "away": 0.379
+  },
+  "z": {
+   "home": 0.436,
+   "draw": 0.152,
+   "away": 0.796
+  },
+  "lean": null,
+  "scorePick": "1-2",
+  "scorer": "Sean Longstaff",
+  "solid": [
+   "Dominic Calvert-Lewin"
+  ],
+  "at": "2026-12-19T14:57:03Z",
+  "kick": "2026-12-19T15:00:00.000Z"
+ },
+ "liverpool-tottenham-2026-12-19": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Liverpool win",
+   "draw": "Draw",
+   "away": "Tottenham Hotspur win"
+  },
+  "proj": {
+   "home": 0.293,
+   "draw": 0.306,
+   "away": 0.401
+  },
+  "z": {
+   "home": 0.506,
+   "draw": 0.618,
+   "away": 1.296
+  },
+  "lean": null,
+  "scorePick": "1-2",
+  "scorer": "Alexander Isak",
+  "solid": [
+   "Bradley Barcola",
+   "Dominik Szoboszlai"
+  ],
+  "at": "2026-12-19T09:12:47Z",
+  "kick": "2026-12-19T17:30:00.000Z"
+ },
+ "manchester-city-hull-2026-12-19": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Manchester City win",
+   "draw": "Draw",
+   "away": "Hull City win"
+  },
+  "proj": {
+   "home": 0.194,
+   "draw": 0.508,
+   "away": 0.299
+  },
+  "z": {
+   "home": -1.118,
+   "draw": 1.293,
+   "away": -0.034
+  },
+  "lean": "draw",
+  "scorePick": "1-1",
+  "scorer": "Enzo Fernandez",
+  "solid": [
+   "Erling Haaland"
+  ],
+  "at": "2026-12-19T14:57:03Z",
+  "kick": "2026-12-19T15:00:00.000Z"
+ },
+ "minnesota-wild-anaheim-ducks-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Minnesota Wild win",
+   "away": "Anaheim Ducks win"
+  },
+  "proj": {
+   "home": 0.848,
+   "away": 0.152
+  },
+  "z": {
+   "home": 2.709,
+   "away": -1.594
+  },
+  "lean": "home",
+  "scorePick": "7-2",
+  "scorer": "Danila Yurov",
+  "solid": [
+   "Bobby Brink"
+  ],
+  "at": "2026-12-18T13:46:27Z",
+  "kick": "2026-12-19T01:00:00.000Z"
+ },
+ "minnesota-wild-montreal-canadiens-2026-12-19": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Minnesota Wild win",
+   "away": "Montreal Canadiens win"
+  },
+  "proj": {
+   "home": 0.545,
+   "away": 0.455
+  },
+  "z": {
+   "home": 0.461,
+   "away": 0.011
+  },
+  "lean": null,
+  "scorePick": "2-1",
+  "scorer": "Matt Boldy",
+  "solid": [
+   "Lane Hutson"
+  ],
+  "at": "2026-12-19T09:12:47Z",
+  "kick": "2026-12-20T00:00:00.000Z"
+ },
+ "minnesota-wild-toronto-maple-leafs-2026-12-15": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Minnesota Wild win",
+   "away": "Toronto Maple Leafs win"
+  },
+  "proj": {
+   "home": 0.528,
+   "away": 0.472
+  },
+  "z": {
+   "home": 0.669,
+   "away": 0.39
+  },
+  "lean": null,
+  "scorePick": "5-1",
+  "scorer": "Easton Cowan",
+  "solid": [
+   "Auston Matthews",
+   "Zack MacEwen"
+  ],
+  "at": "2026-12-15T20:17:48Z",
+  "kick": "2026-12-16T01:00:00.000Z"
+ },
+ "nashville-predators-seattle-kraken-2026-12-15": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Nashville Predators win",
+   "away": "Seattle Kraken win"
+  },
+  "proj": {
+   "home": 0.64,
+   "away": 0.36
+  },
+  "z": {
+   "home": 0.53,
+   "away": -0.907
+  },
+  "lean": null,
+  "scorePick": "2-1",
+  "scorer": "Steven Stamkos",
+  "solid": [
+   "Vince Dunn",
+   "Roman Josi"
+  ],
+  "at": "2026-12-15T20:17:48Z",
+  "kick": "2026-12-16T01:00:00.000Z"
+ },
+ "new-jersey-devils-boston-bruins-2026-12-19": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New Jersey Devils win",
+   "away": "Boston Bruins win"
+  },
+  "proj": {
+   "home": 0.506,
+   "away": 0.494
+  },
+  "z": {
+   "home": -0.783,
+   "away": -0.843
+  },
+  "lean": null,
+  "scorePick": "2-1",
+  "scorer": "David Pastrnak",
+  "solid": [],
+  "at": "2026-12-19T09:12:47Z",
+  "kick": "2026-12-19T17:00:00.000Z"
+ },
+ "new-jersey-devils-new-york-rangers-2026-12-15": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New Jersey Devils win",
+   "away": "New York Rangers win"
+  },
+  "proj": {
+   "home": 0.878,
+   "away": 0.122
+  },
+  "z": {
+   "home": 4.896,
+   "away": -0.048
+  },
+  "lean": "home",
+  "scorePick": "5-4",
+  "scorer": "Arseny Gritsyuk",
+  "solid": [
+   "Jack Hughes",
+   "Timo Meier"
+  ],
+  "at": "2026-12-15T20:17:48Z",
+  "kick": "2026-12-16T00:00:00.000Z"
+ },
+ "new-jersey-devils-toronto-maple-leafs-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New Jersey Devils win",
+   "away": "Toronto Maple Leafs win"
+  },
+  "proj": {
+   "home": 0.744,
+   "away": 0.256
+  },
+  "z": {
+   "home": 1.418,
+   "away": -1.245
+  },
+  "lean": "home",
+  "scorePick": "7-3",
+  "scorer": "Timo Meier",
+  "solid": [
+   "Connor Brown",
+   "Arseny Gritsyuk"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T00:30:00.000Z"
+ },
+ "new-york-rangers-nashville-predators-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New York Rangers win",
+   "away": "Nashville Predators win"
+  },
+  "proj": {
+   "home": 0.355,
+   "away": 0.645
+  },
+  "z": {
+   "home": -0.113,
+   "away": 1.379
+  },
+  "lean": "away",
+  "scorePick": "1-4",
+  "scorer": "Mika Zibanejad",
+  "solid": [
+   "Adam Fox",
+   "Steven Stamkos"
+  ],
+  "at": "2026-12-18T13:46:27Z",
+  "kick": "2026-12-19T00:00:00.000Z"
+ },
+ "ottawa-senators-chicago-blackhawks-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Ottawa Senators win",
+   "away": "Chicago Blackhawks win"
+  },
+  "proj": {
+   "home": 0.264,
+   "away": 0.736
+  },
+  "z": {
+   "home": -0.48,
+   "away": 2.083
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": "Shane Pinto",
+  "solid": [],
+  "at": "2026-12-18T13:46:27Z",
+  "kick": "2026-12-18T18:00:00.000Z"
+ },
+ "philadelphia-flyers-detroit-red-wings-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Philadelphia Flyers win",
+   "away": "Detroit Red Wings win"
+  },
+  "proj": {
+   "home": 0.631,
+   "away": 0.369
+  },
+  "z": {
+   "home": 0.621,
+   "away": -0.725
+  },
+  "lean": null,
+  "scorePick": "7-2",
+  "scorer": "Tyson Foerster",
+  "solid": [
+   "Alex DeBrincat"
+  ],
+  "at": "2026-12-18T13:46:27Z",
+  "kick": "2026-12-19T00:00:00.000Z"
+ },
+ "philadelphia-flyers-new-york-rangers-2026-12-16": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Philadelphia Flyers win",
+   "away": "New York Rangers win"
+  },
+  "proj": {
+   "home": 0.517,
+   "away": 0.483
+  },
+  "z": {
+   "home": 0.516,
+   "away": 0.345
+  },
+  "lean": null,
+  "scorePick": "5-2",
+  "scorer": "J.T. Miller",
+  "solid": [
+   "Travis Konecny",
+   "Mika Zibanejad"
+  ],
+  "at": "2026-12-16T14:57:13Z",
+  "kick": "2026-12-17T00:30:00.000Z"
+ },
+ "pittsburgh-penguins-los-angeles-kings-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Pittsburgh Penguins win",
+   "away": "Los Angeles Kings win"
+  },
+  "proj": {
+   "home": 0.481,
+   "away": 0.519
+  },
+  "z": {
+   "home": 1.276,
+   "away": 1.469
+  },
+  "lean": null,
+  "scorePick": "2-4",
+  "scorer": "Ben Kindel",
+  "solid": [
+   "Kris Letang"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T00:00:00.000Z"
+ },
+ "pittsburgh-penguins-seattle-kraken-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Pittsburgh Penguins win",
+   "away": "Seattle Kraken win"
+  },
+  "proj": {
+   "home": 0.725,
+   "away": 0.275
+  },
+  "z": {
+   "home": 1.565,
+   "away": -0.856
+  },
+  "lean": "home",
+  "scorePick": "4-3",
+  "scorer": "Tommy Novak",
+  "solid": [
+   "Matty Beniers"
+  ],
+  "at": "2026-12-18T13:46:27Z",
+  "kick": "2026-12-19T00:00:00.000Z"
+ },
+ "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Pittsburgh Penguins win",
+   "away": "Tampa Bay Lightning win"
+  },
+  "proj": {
+   "home": 0.546,
+   "away": 0.454
+  },
+  "z": {
+   "home": 1.475,
+   "away": 1.015
+  },
+  "lean": null,
+  "scorePick": "5-4",
+  "scorer": "Rickard Rakell",
+  "solid": [
+   "Jake Guentzel"
+  ],
+  "at": "2026-12-15T20:17:48Z",
+  "kick": "2026-12-16T00:00:00.000Z"
+ },
+ "st-louis-blues-winnipeg-jets-2026-12-15": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "St. Louis Blues win",
+   "away": "Winnipeg Jets win"
+  },
+  "proj": {
+   "home": 0.174,
+   "away": 0.826
+  },
+  "z": {
+   "home": 0.438,
+   "away": 4.336
+  },
+  "lean": "away",
+  "scorePick": "1-5",
+  "scorer": "Pavel Buchnevich",
+  "solid": [
+   "Jimmy Snuggerud",
+   "Kyle Connor"
+  ],
+  "at": "2026-12-15T20:17:48Z",
+  "kick": "2026-12-16T01:00:00.000Z"
+ },
+ "tampa-bay-lightning-calgary-flames-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Tampa Bay Lightning win",
+   "away": "Calgary Flames win"
+  },
+  "proj": {
+   "home": 0.681,
+   "away": 0.319
+  },
+  "z": {
+   "home": 1.363,
+   "away": -0.539
+  },
+  "lean": "home",
+  "scorePick": "7-2",
+  "scorer": "Jake Guentzel",
+  "solid": [
+   "Yegor Sharangovich"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T00:00:00.000Z"
+ },
+ "toronto-maple-leafs-tampa-bay-lightning-2026-12-19": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Toronto Maple Leafs win",
+   "away": "Tampa Bay Lightning win"
+  },
+  "proj": {
+   "home": 0.587,
+   "away": 0.413
+  },
+  "z": {
+   "home": 2.548,
+   "away": 1.671
+  },
+  "lean": "home",
+  "scorePick": "2-1",
+  "scorer": "Nikita Kucherov",
+  "solid": [
+   "Brayden Point",
+   "Jack Roslovic"
+  ],
+  "at": "2026-12-19T09:12:47Z",
+  "kick": "2026-12-20T00:00:00.000Z"
+ },
+ "utah-mammoth-carolina-hurricanes-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Utah Mammoth win",
+   "away": "Carolina Hurricanes win"
+  },
+  "proj": {
+   "home": 0.316,
+   "away": 0.684
+  },
+  "z": {
+   "home": -0.775,
+   "away": 1.161
+  },
+  "lean": "away",
+  "scorePick": "2-4",
+  "scorer": "Dylan Guenther",
+  "solid": [
+   "Jackson Blake",
+   "Sean Walker"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T02:00:00.000Z"
+ },
+ "utah-mammoth-new-york-islanders-2026-12-15": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Utah Mammoth win",
+   "away": "New York Islanders win"
+  },
+  "proj": {
+   "home": 0.182,
+   "away": 0.818
+  },
+  "z": {
+   "home": -0.369,
+   "away": 3.389
+  },
+  "lean": "away",
+  "scorePick": "1-5",
+  "scorer": "Dylan Guenther",
+  "solid": [
+   "Lawson Crouse",
+   "Vincent Trocheck"
+  ],
+  "at": "2026-12-15T20:17:48Z",
+  "kick": "2026-12-16T02:00:00.000Z"
+ },
+ "vancouver-canucks-san-jose-sharks-2026-12-19": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Vancouver Canucks win",
+   "away": "San Jose Sharks win"
+  },
+  "proj": {
+   "home": 0.449,
+   "away": 0.551
+  },
+  "z": {
+   "home": 1.546,
+   "away": 2.059
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": "Liam Ohgren",
+  "solid": [
+   "Marco Rossi",
+   "Michael Misa"
+  ],
+  "at": "2026-12-19T09:12:47Z",
+  "kick": "2026-12-20T03:00:00.000Z"
+ },
+ "vegas-golden-knights-new-york-islanders-2026-12-18": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Vegas Golden Knights win",
+   "away": "New York Islanders win"
+  },
+  "proj": {
+   "home": 0.255,
+   "away": 0.745
+  },
+  "z": {
+   "home": -0.441,
+   "away": 2.234
+  },
+  "lean": "away",
+  "scorePick": "2-5",
+  "scorer": "Bo Horvat",
+  "solid": [
+   "Mark Stone"
+  ],
+  "at": "2026-12-18T13:46:27Z",
+  "kick": "2026-12-19T03:00:00.000Z"
+ },
+ "vegas-golden-knights-san-jose-sharks-2026-12-16": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Vegas Golden Knights win",
+   "away": "San Jose Sharks win"
+  },
+  "proj": {
+   "home": 0.518,
+   "away": 0.482
+  },
+  "z": {
+   "home": 1.041,
+   "away": 0.859
+  },
+  "lean": null,
+  "scorePick": "5-2",
+  "scorer": "Will Smith",
+  "solid": [
+   "Mark Stone",
+   "Ivar Stenberg"
+  ],
+  "at": "2026-12-16T14:57:13Z",
+  "kick": "2026-12-17T03:00:00.000Z"
+ },
+ "washington-capitals-detroit-red-wings-2026-12-17": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Washington Capitals win",
+   "away": "Detroit Red Wings win"
+  },
+  "proj": {
+   "home": 0.361,
+   "away": 0.639
+  },
+  "z": {
+   "home": -0.564,
+   "away": 0.864
+  },
+  "lean": null,
+  "scorePick": "1-5",
+  "scorer": "Boone Jenner",
+  "solid": [
+   "Emmitt Finnie"
+  ],
+  "at": "2026-12-17T06:04:44Z",
+  "kick": "2026-12-18T00:00:00.000Z"
+ },
+ "washington-capitals-st-louis-blues-2026-12-19": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Washington Capitals win",
+   "away": "St. Louis Blues win"
+  },
+  "proj": {
+   "home": 0.359,
+   "away": 0.641
+  },
+  "z": {
+   "home": 0.155,
+   "away": 1.605
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": "Pavel Buchnevich",
+  "solid": [
+   "Alex Tuch",
+   "Cole Hutson"
+  ],
+  "at": "2026-12-19T09:12:47Z",
+  "kick": "2026-12-20T00:00:00.000Z"
+ },
+ "winnipeg-jets-dallas-stars-2026-12-19": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Winnipeg Jets win",
+   "away": "Dallas Stars win"
+  },
+  "proj": {
+   "home": 0.395,
+   "away": 0.605
+  },
+  "z": {
+   "home": 1.5,
+   "away": 2.562
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": "Mark Scheifele",
+  "solid": [
+   "Thomas Harley"
+  ],
+  "at": "2026-12-19T09:12:47Z",
+  "kick": "2026-12-20T00:00:00.000Z"
+ }
+};
+;
+/* js/data/splits.js */
+/* Public betting splits per match (moneyline): % of bets and % of money on [home, away].
+   Entered by hand from the source named; used only by the Flip marker on the Decode page. */
+const SPLITS = {
+ "boston-bruins-florida-panthers-2026-12-15": { "bets": [57, 43], "money": [31, 69], "src": "DraftKings" },
+ "buffalo-sabres-calgary-flames-2026-12-15": { "bets": [87, 13], "money": [85, 15], "src": "DraftKings" },
+ "new-jersey-devils-new-york-rangers-2026-12-15": { "bets": [84, 16], "money": [68, 32], "src": "DraftKings" },
+ "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": { "bets": [28, 72], "money": [12, 88], "src": "DraftKings" },
+ "columbus-blue-jackets-carolina-hurricanes-2026-12-15": { "bets": [12, 88], "money": [27, 73], "src": "DraftKings" },
+ "detroit-red-wings-los-angeles-kings-2026-12-15": { "bets": [46, 54], "money": [36, 64], "src": "DraftKings" },
+ "st-louis-blues-winnipeg-jets-2026-12-15": { "bets": [75, 25], "money": [27, 73], "src": "DraftKings" },
+ "nashville-predators-seattle-kraken-2026-12-15": { "bets": [79, 21], "money": [60, 40], "src": "DraftKings" },
+ "minnesota-wild-toronto-maple-leafs-2026-12-15": { "bets": [89, 11], "money": [88, 12], "src": "DraftKings" },
+ "utah-mammoth-new-york-islanders-2026-12-15": { "bets": [79, 21], "money": [95, 5], "src": "DraftKings" },
+ "dallas-stars-washington-capitals-2026-12-15": { "bets": [86, 14], "money": [90, 10], "src": "DraftKings" }
+};
+;
+/* js/app/track-seed.js */
+/* ---------- finished prepared matches: added to the Track record once per browser ---------- */
+// final scores and every scorer (ESPN match pages). The pick is the official decode (default settings, nothing learned):
+// the one frozen before kickoff when there is one, otherwise a re-run of the prepared match. A pick you already saved for the same match keeps its numbers and only gets the result filled in.
+function seedTrack() {
+  // once: seeded picks made before the official decode existed are redone with it
+  if (S.set.seededOfficial !== 1) { S.picks = S.picks.filter(p => !String(p.id).startsWith('seed-')); S.set.seededTrack = []; S.set.seededOfficial = 1; }
+  const done = new Set(S.set.seededTrack || []), todo = TRACK_RESULTS.filter(r => !done.has(r.id)); if (!todo.length) return false;
+  const fold = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  for (const r of todo) {
+    const pr = PRESETS.find(p => p.id === r.id); if (!pr) continue;
+    const g = loadGame(clone(pr.game)), result = r.h > r.a ? 'home' : r.h < r.a ? 'away' : 'draw', fs = `${r.h}-${r.a}`, hit = n => r.scorers.some(x => fold(x) === fold(n));
+    const old = S.picks.find(p => p.date === g.date && p.home === g.home.name && p.away === g.away.name);
+    if (old) { if (!old.result && old.outs.includes(result)) old.result = result; if (!old.finalScore) old.finalScore = fs; if (old.scorer && old.scored == null) old.scored = hit(old.scorer); done.add(r.id); continue; }
+    try {
+      const X = GE.analyze(g, officialSettings(g, 300, [])); if (X.error || !X.outs) continue;
+      const o = X.outcomes, f = k => Object.fromEntries(X.outs.map(x => [x, k(o[x])])), scorer = X.scorerPick?.name || null;
+      S.picks.push({ v: 2, id: 'seed-' + r.id, sport: g.sport, date: g.date, home: g.home.name, away: g.away.name, outs: X.outs, labels: f(x => x.label), scores: f(x => +x.score.toFixed(2)), edges: f(x => +x.edge.toFixed(2)),
+        raw: f(x => x.raw), z: f(x => +x.z.toFixed(3)), proj: f(x => +x.proj.toFixed(3)), lean: X.lean, scorer, scorePick: X.scorePick?.label || null, chain: null,
+        finalScore: fs, result: X.outs.includes(result) ? result : null, scored: scorer ? hit(scorer) : null, actualScorers: r.scorers });
+      // the official decode frozen before kickoff (js/data/official.js) wins over today's re-run when there is one
+      const F = typeof OFFICIAL === 'object' && OFFICIAL[r.id], P = S.picks[S.picks.length - 1];
+      if (F && F.outs?.join() === X.outs.join()) { Object.assign(P, { proj: F.proj, z: F.z, lean: F.lean, scorer: F.scorer, scorePick: F.scorePick, frozen: F.at }); P.scored = F.scorer ? hit(F.scorer) : null; }
+      done.add(r.id);
+    } catch (e) {}
+  }
+  S.set.seededTrack = [...done]; S.picks.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  persist(true); return true;
+}
+;
+/* js/app/helpers.js */
+/* ---------- helpers ---------- */
+/* motion: numbers count from their last value, bars grow from their last width, views and cards ease in */
+const MOT = { vals: new Map(), widths: new Map() };
+const motionOff = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// plays an entrance once per match and view; later visits show the finished state
+const ANIM_SEEN = new Set();
+function animOnce(el, tag) { if (!el) return false; const g = S.game, k = `${tag}|${g.date}|${g.home?.name}|${g.away?.name}`; if (motionOff() || ANIM_SEEN.has(k)) { el.classList.add('still'); return false; } ANIM_SEEN.add(k); return true; }
+const easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function animateIn(root) {
+  if (!root) return;
+  root.querySelectorAll('[data-count]').forEach(el => {
+    const key = el.dataset.ck, to = +el.dataset.count, seen = MOT.vals.has(key); MOT.vals.set(key, to);
+    if (seen || motionOff()) { el.textContent = Math.round(to * 100) + '%'; return; }
+    const t0 = performance.now(), dur = 400, ease = k => 1 - Math.pow(1 - k, 3);
+    const step = now => { const k = Math.min(1, (now - t0) / dur); el.textContent = Math.round(to * ease(k) * 100) + '%'; if (k < 1) requestAnimationFrame(step); };
+    el.textContent = '0%'; requestAnimationFrame(step);
+  });
+  root.querySelectorAll('[data-w]').forEach(el => { if (!el.closest('.meter,.ptr')) { el.style.width = el.dataset.w + '%'; return; } // proportional strips keep widths; chart bars grow
+    const t = `scaleX(${Math.max(0, Math.min(100, +el.dataset.w)) / 100})`; if (motionOff()) el.style.transform = t; else requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transform = t; })); });
+}
+function stagger(root, sel) { if (!root || motionOff()) return; root.querySelectorAll(sel).forEach((el, i) => { el.classList.remove('rise'); if (i >= 8) return; el.style.setProperty('--i', i < 3 ? i : 2 + (i - 2) * 0.8); void el.offsetWidth; el.classList.add('rise'); }); }
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const one = st => st === 'goals' ? 'goal' : st.replace(/s$/, '');
+const pc = x => `${Math.round(x * 100)}%`;
+const nm = side => S.game[side]?.name || (side === 'home' ? 'Home' : 'Away');
+const OC = { home: 'var(--home)', draw: 'var(--draw)', away: 'var(--away)' };
+const sword = z => z >= 2 ? ['Very strong', 's3'] : z >= 1 ? ['Strong', 's2'] : z >= 0.3 ? ['Moderate', 's1'] : z > -0.3 ? ['About random', 's0'] : ['Weaker than random', 's0'];
+const shortLbl = o => o === 'draw' ? 'Draw' : nm(o);
+const short = k => String(k).replace(/ \((?:[A-Z][a-z]{2} [A-Z][a-z]{2} \d+ \d{4}) → .*\)$/, '');
+const onCiphers = () => Object.entries(GE.CIPHERS).filter(([k]) => S.set.ciphers[k]);
+let toolTab = 'library', whyTab = null;
+;
+/* js/app/learning.js */
+/* ---------- learned weights + projection calibration from the tracker ---------- */
+function learn(list) { // list: only these picks (Track record by sport); none = every pick, plus the back-test
+  const st = {}, bt = !list && S.set.useBt && S.set.bt;
+  if (bt?.cats) for (const c in bt.cats) st[c] = { ...bt.cats[c] };
+  for (const p of (list || S.picks)) {
+    if (!p.result || !p.raw) continue;
+    for (const c of Object.keys(GE.CATS)) {
+      const vals = p.outs.map(o => p.raw[o]?.[c] || 0), mx = Math.max(...vals);
+      if (mx <= 0 || vals.filter(v => v === mx).length > 1) continue;
+      st[c] = st[c] || { n: 0, w: 0, base: 0 }; st[c].n++; st[c].base += 1 / p.outs.length; if (p.outs[vals.indexOf(mx)] === p.result) st[c].w++;
+    }
+  }
+  LW = {}; for (const c in st) LW[c] = Math.min(2, Math.max(0.25, (st[c].w + 3) / (st[c].base + 3)));
+  return st;
+}
+function calibrate() {
+  const ps = S.picks.filter(p => p.result && p.z && p.outs.every(o => Number.isFinite(p.z[o])));
+  const bt = S.set.useBt && S.set.bt; if (bt?.cal) for (const [o, z, i] of bt.cal) { const outs = o.split(','); if (outs[i]) ps.push({ outs, z: Object.fromEntries(outs.map((k, j) => [k, z[j]])), result: outs[i] }); }
+  if (ps.length < 15) { CAL = { T: 2.5, n: ps.length, cal: false }; return; }
+  let best = null;
+  for (const T of [0.75, 1, 1.5, 2, 2.5, 3, 4, 6, 8, 12, 20, 50]) {
+    let nll = 0;
+    for (const p of ps) { const ex = p.outs.map(o => Math.exp(p.z[o] / T)), tot = ex.reduce((a, b) => a + b, 0); nll -= Math.log(ex[p.outs.indexOf(p.result)] / tot); }
+    if (!best || nll < best.nll) best = { T, nll };
+  }
+  CAL = { T: best.T, n: ps.length, cal: true, gain: ps.reduce((a, p) => a + Math.log(p.outs.length), 0) - best.nll };
+}
+;
+/* js/app/guardian.js */
+/* ---------- The guardian: a huge hooded figure with a sword, drawn as a constellation of connected stars ----------
+   His shape (cloak, hood, sleeves, folds, hands, sword) is sampled once into points, and each point is joined to its
+   nearest neighbours. guardDraw() runs every frame of the analyzing sequence: a rune ring of the match's numbers
+   summons him star by star, he stands behind the stages, and at the verdict he raises the sword and its light
+   sweeps to the picked team. */
+const GUARD_W = 200, GUARD_H = 440, GUARD_PIVOT = [100, 178];
+const GUARD_SIL = 'M100 6C86 10 72 20 66 36C60 52 60 68 62 84C60 96 46 104 30 114C14 124 8 140 6 170C4 230 2 300 1 360C0 388 2 402 14 410C40 418 70 418 100 418C130 418 160 418 186 410C198 402 200 388 199 360C198 300 196 230 194 170C192 140 186 124 170 114C154 104 140 96 138 84C140 68 140 52 134 36C128 20 114 10 100 6Z';
+const GUARD_FACE = 'M100 40C85 40 76 55 76 72C76 90 87 102 100 104C113 102 124 90 124 72C124 55 115 40 100 40Z';
+const GUARD_LINES = [ // [path, spacing, brightness]
+  [GUARD_SIL, 6, 1], [GUARD_FACE, 6, .9], ['M100 30C80 30 68 50 68 72C68 94 84 110 100 112C116 110 132 94 132 72C132 50 120 30 100 30', 9, .6],
+  ['M62 94C70 120 84 134 100 136C116 134 130 120 138 94', 8, .7],
+  ['M58 118C45 150 42 205 50 252C58 266 75 262 82 242C87 214 90 192 96 180', 7, .85], ['M142 118C155 150 158 205 150 252C142 266 125 262 118 242C113 214 110 192 104 180', 7, .85],
+  ['M78 190C80 260 78 340 72 406', 9, .7], ['M122 190C120 260 122 340 128 406', 9, .7], ['M60 170C54 240 48 320 40 404', 11, .5], ['M140 170C146 240 152 320 160 404', 11, .5],
+  ['M44 112C30 180 24 280 18 408', 10, .55], ['M156 112C170 180 176 280 182 408', 10, .55], ['M22 140C18 220 14 300 10 390', 13, .4], ['M178 140C182 220 186 300 190 390', 13, .4], ['M62 92C50 104 40 116 34 134', 8, .6], ['M138 92C150 104 160 116 166 134', 8, .6], ['M90 262C88 312 86 362 84 404', 13, .4], ['M110 262C112 312 114 362 116 404', 13, .4],
+  ['M10 420C10 410 50 404 100 404C150 404 190 410 190 420C190 430 150 436 100 436C50 436 10 430 10 420Z', 7, .9],
+  ['M80 176C78 164 88 158 98 160L102 186C92 192 82 188 80 176Z', 5, .9], ['M120 176C122 164 112 158 102 160L98 186C108 192 118 188 120 176Z', 5, .9]
+];
+const GUARD_SWORD = [['circle 100 146 7', 4, 1], ['M100 152L100 188', 5, 1], ['M62 193L138 193', 5, 1], ['M94 198L100 404L106 198', 5, 1.1]];
+let GUARD = null;
+
+function guardInit() {
+  if (GUARD) return GUARD;
+  const P = [], S = [];
+  let seed = 11; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  // points every `step` units along a path of absolute M / L / C / Z commands (or "circle cx cy r"); our own sampler,
+  // because the browser's getPointAtLength took about 70 ms here and froze the page while it loaded
+  const along = (d, step, b, out, sword) => {
+    const put = (x, y) => out.push({ x, y, b, tw: r() * 6.28, d: r(), sw: sword });
+    if (d.startsWith('circle')) { const [cx, cy, rr] = d.split(' ').slice(1).map(Number), n = Math.max(6, Math.round(2 * Math.PI * rr / step)); for (let i = 0; i < n; i++) put(cx + Math.cos(i / n * 6.283) * rr, cy + Math.sin(i / n * 6.283) * rr); return; }
+    const tk = d.match(/[MLCZ]|-?\d*\.?\d+/g); let i = 0, x = 0, y = 0, sx = 0, sy = 0, acc = step; const num = () => +tk[i++];
+    const seg = f => { let px = x, py = y; for (let k = 1; k <= 24; k++) { const [qx, qy] = f(k / 24), dl = Math.hypot(qx - px, qy - py); acc += dl; while (acc >= step) { acc -= step; const u = 1 - acc / (dl || 1); put(px + (qx - px) * u, py + (qy - py) * u); } px = qx; py = qy; } };
+    while (i < tk.length) { const c = tk[i++];
+      if (c === 'M') { x = sx = num(); y = sy = num(); acc = step; }
+      else if (c === 'L') { const x1 = num(), y1 = num(), x0 = x, y0 = y; seg(t => [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t]); x = x1; y = y1; }
+      else if (c === 'C') { const a1 = num(), b1 = num(), a2 = num(), b2 = num(), x1 = num(), y1 = num(), x0 = x, y0 = y; seg(t => { const m = 1 - t; return [m * m * m * x0 + 3 * m * m * t * a1 + 3 * m * t * t * a2 + t * t * t * x1, m * m * m * y0 + 3 * m * m * t * b1 + 3 * m * t * t * b2 + t * t * t * y1]; }); x = x1; y = y1; }
+      else if (c === 'Z') { const x0 = x, y0 = y; seg(t => [x0 + (sx - x0) * t, y0 + (sy - y0) * t]); x = sx; y = sy; }
+    } // any other token is skipped
+  };
+  for (const [d, st, b] of GUARD_LINES) along(d, st, b, P, false);
+  for (const [d, st, b] of GUARD_SWORD) along(d, st, b, S, true);
+  // stars scattered inside the cloak (none in the dark of the hood)
+  try {
+    const cx = document.createElement('canvas').getContext('2d'), sil = new Path2D(GUARD_SIL), face = new Path2D(GUARD_FACE);
+    const cell = new Map(), key = (x, y) => ((x / 12) | 0) + ',' + ((y / 12) | 0), near = (x, y) => { for (let gx = -1; gx <= 1; gx++) for (let gy = -1; gy <= 1; gy++) for (const p of cell.get(((x / 12 | 0) + gx) + ',' + ((y / 12 | 0) + gy)) || []) if ((p.x - x) ** 2 + (p.y - y) ** 2 < 150) return true; return false; };
+    const add = p => { const k = key(p.x, p.y); (cell.get(k) || cell.set(k, []).get(k)).push(p); }; P.forEach(add);
+    for (let i = 0, n = 0; i < 6000 && n < 230; i++) { const x = r() * GUARD_W, y = r() * GUARD_H; if (!cx.isPointInPath(sil, x, y) || cx.isPointInPath(face, x, y) || near(x, y)) continue; const p = { x, y, b: .35 + r() * .3, tw: r() * 6.28, d: r(), sw: false }; P.push(p); add(p); n++; }
+  } catch (e) {}
+  const link = (pts, kN, maxD) => { const E = [], m2 = maxD * maxD; for (let i = 0; i < pts.length; i++) { const a = pts[i], near = []; for (let j = i + 1; j < pts.length; j++) { const dx = a.x - pts[j].x; if (dx * dx > m2) continue; const dd = dx * dx + (a.y - pts[j].y) ** 2; if (dd < m2) near.push([j, dd]); } near.sort((u, v) => u[1] - v[1]); for (let k = 0; k < Math.min(kN, near.length); k++) E.push([i, near[k][0]]); } return E; };
+  GUARD = { P, S, E: link(P, 3, 24), ES: link(S, 2, 9) };
+  return GUARD;
+}
+
+/* one frame. g: { s, c, t, T (timeline), k (layer alpha), C (colours), glow, dot, rgba, nums, hubs, target: [x,y]|null, col } */
+function guardDraw(ctx, g) {
+  const G = guardInit(), { s, c, t, T, C } = g;
+  const k = s * .8 / GUARD_H, kx = k * 1.32, ox = c - GUARD_W * kx / 2, oy = c - s * .46, toX = x => ox + x * kx, toY = y => oy + y * k; // drawn a third wider than tall for a broader, grander cloak
+  const baseY = toY(414), ringRx = s * .36, ringRy = s * .07;
+  const sum = fxClamp((t - T.sum[0]) / (T.sum[1] - T.sum[0])), solid = fxEase((t - T.sum[1] + 1000) / 1000);
+  const raise = fxInOut((t - T.verd[0]) / 1000), beam = fxClamp((t - T.verd[0] - 700) / 1100);
+  const pres = g.k, star = C.glow ? '#eaf6ff' : C.acc;
+  const [pvx, pvy] = [toX(GUARD_PIVOT[0]), toY(GUARD_PIVOT[1])], rot = Math.PI * raise, sc = 1 - .26 * raise, cr = Math.cos(rot) * sc, sr = Math.sin(rot) * sc; // the raised blade tilts away from us, so it reads shorter and stays inside the frame
+  const swX = p => pvx + (toX(p.x) - pvx) * cr - (toY(p.y) - pvy) * sr, swY = p => pvy + (toX(p.x) - pvx) * sr + (toY(p.y) - pvy) * cr;
+  // a faint aura behind him
+  if (pres * sum > 0) { const au = ctx.createRadialGradient(c, toY(200), 0, c, toY(200), s * .42); au.addColorStop(0, g.rgba(C.acc2, .1 * pres * sum + .12 * raise)); au.addColorStop(1, g.rgba(C.acc2, 0)); ctx.globalAlpha = 1; ctx.fillStyle = au; ctx.fillRect(0, 0, s, s); }
+  // the rune ring: the match's numbers round an ellipse at his feet
+  const ringIn = fxEase(sum * 1.6), burst = fxClamp((t - T.link[0]) / 1500), ringA = ringIn * (1 - burst);
+  if (ringA > 0) {
+    ctx.save(); ctx.translate(c, baseY); ctx.globalAlpha = ringA * .8; ctx.strokeStyle = C.gold; ctx.lineWidth = 1.4; g.glow(C.gold, 10);
+    ctx.beginPath(); ctx.ellipse(0, 0, ringRx, ringRy, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ringIn); ctx.stroke();
+    ctx.globalAlpha = ringA * .4; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(0, 0, ringRx * .84, ringRy * .84, 0, Math.PI / 2, Math.PI / 2 + Math.PI * 2 * ringIn); ctx.stroke();
+    for (let i = 0; i < 48; i++) { if (i / 48 > ringIn) continue; const a = i / 48 * Math.PI * 2 + t * .0002; ctx.beginPath(); ctx.moveTo(Math.cos(a) * ringRx * .84, Math.sin(a) * ringRy * .84); ctx.lineTo(Math.cos(a) * ringRx * .92, Math.sin(a) * ringRy * .92); ctx.stroke(); }
+    ctx.shadowBlur = 0; ctx.restore();
+  }
+  const nums = g.nums || [];
+  ctx.font = `600 ${s * .016}px "Martian Mono",ui-monospace,monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  nums.forEach((n, i) => {
+    const f = i / nums.length, on = fxEase((ringIn - f) * 5); if (on <= 0) return;
+    const a = f * Math.PI * 2 - Math.PI / 2 + t * .00025, hx = c + Math.cos(a) * ringRx * 1.1, hy = baseY + Math.sin(a) * ringRy * 1.3;
+    let x = hx, y = hy, al = on * (1 - burst);
+    if (burst > 0 && g.hubs && g.hubs.length) { const [tx, ty] = g.hubs[i % g.hubs.length], q = fxEase(burst * 1.2 - (i % 5) * .04); x = hx + (tx - hx) * q; y = hy + (ty - hy) * q; al = on * (1 - burst * burst); }
+    ctx.globalAlpha = al; g.glow(C.gold, 8); ctx.fillStyle = C.gold; ctx.fillText(String(n), x, y); ctx.shadowBlur = 0;
+  });
+  if (pres <= 0 || sum <= 0) { ctx.globalAlpha = 1; return; }
+  // where each star is this frame: flying up from the ring during the summon, then in place
+  const pos = (p, i, sw) => {
+    const tx = sw ? swX(p) : toX(p.x), ty = sw ? swY(p) : toY(p.y), q = fxEase((sum - p.d * .5) / .5);
+    if (q >= 1) return [tx, ty, 1];
+    const a = (i * 2.399) % (Math.PI * 2), sx = c + Math.cos(a) * ringRx, sy = baseY + Math.sin(a) * ringRy;
+    return [sx + (tx - sx) * q, sy + (ty - sy) * q - Math.sin(q * Math.PI) * s * .06 * p.d, q];
+  };
+  const PP = G.P.map((p, i) => pos(p, i, false)), SP = G.S.map((p, i) => pos(p, i + 500, true));
+  // the web between the stars draws in as they arrive
+  const web = (E, pts, src, col, a) => {
+    ctx.beginPath(); for (const [i, j] of E) { const A = pts[i], B = pts[j]; if (A[2] < 1 || B[2] < 1) continue; ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); }
+    ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = Math.max(.6, s * .0012); ctx.stroke();
+  };
+  const webA = solid * pres;
+  if (webA > 0) { web(G.E, PP, G.P, C.acc2, webA * .32); web(G.ES, SP, G.S, raise > 0 ? '#ffffff' : C.acc2, webA * (.5 + .4 * raise)); }
+  // the stars themselves
+  const drawStars = (src, pts, big) => {
+    for (let i = 0; i < src.length; i++) {
+      const p = src[i], [x, y, q] = pts[i], tw = .6 + .4 * Math.sin(t * .003 + p.tw);
+      ctx.globalAlpha = pres * (q < 1 ? .9 : (.35 + .65 * p.b) * tw); const r = s * (q < 1 ? .0022 : .0014 + .0018 * p.b) * big;
+      if (p.b > .85 && q >= 1) g.glow(C.acc2, 6); g.dot(x, y, r, q < 1 ? C.gold : star); if (p.b > .85) ctx.shadowBlur = 0;
+    }
+  };
+  drawStars(G.P, PP, 1); drawStars(G.S, SP, 1 + raise * .6);
+  // eyes under the hood
+  if (solid > 0) {
+    const ey = toY(74), pulse = .55 + .45 * Math.sin(t * .0022), eyeA = solid * pres * (.4 + .6 * Math.max(raise, .5 * pulse));
+    for (const dx of [-9, 9]) { const x = toX(100 + dx), rr = s * .016, gr = ctx.createRadialGradient(x, ey, 0, x, ey, rr); gr.addColorStop(0, g.rgba(C.gold, .95)); gr.addColorStop(1, g.rgba(C.gold, 0)); ctx.globalAlpha = eyeA; ctx.fillStyle = gr; ctx.fillRect(x - rr, ey - rr, rr * 2, rr * 2); g.dot(x, ey, s * .0026, '#fff4d6'); }
+  }
+  // the blade's light: from the raised tip to the picked team
+  if (raise >= 1 && beam > 0) {
+    const tipX = pvx, tipY = pvy - (404 - GUARD_PIVOT[1]) * k * sc;
+    const fl = ctx.createRadialGradient(tipX, tipY, 0, tipX, tipY, s * .08); fl.addColorStop(0, 'rgba(255,255,255,.95)'); fl.addColorStop(.25, g.rgba(C.acc2, .55)); fl.addColorStop(1, g.rgba(C.acc2, 0));
+    ctx.globalAlpha = Math.sin(Math.min(1, beam * 1.4) * Math.PI) * .9 + .15; ctx.fillStyle = fl; ctx.fillRect(tipX - s * .08, tipY - s * .08, s * .16, s * .16);
+    if (g.target) {
+      const [tx, ty] = g.target, q = fxEase(beam * 1.5), ex = tipX + (tx - tipX) * q, ey2 = tipY + (ty - tipY) * q, fade = 1 - fxClamp((beam - .7) / .3);
+      const lg = ctx.createLinearGradient(tipX, tipY, ex, ey2); lg.addColorStop(0, 'rgba(255,255,255,.2)'); lg.addColorStop(.6, g.rgba(g.col, .8)); lg.addColorStop(1, 'rgba(255,255,255,1)');
+      ctx.lineCap = 'round'; ctx.globalCompositeOperation = 'lighter';
+      for (const [w, a] of [[s * .03, .18], [s * .012, .45], [s * .004, 1]]) { ctx.globalAlpha = fade * a; ctx.strokeStyle = w > s * .005 ? g.col : lg; ctx.lineWidth = w; if (w < s * .005) g.glow(g.col, 18); ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(ex, ey2); ctx.stroke(); ctx.shadowBlur = 0; }
+      ctx.globalAlpha = fade; g.dot(ex, ey2, s * .006, '#fff'); ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt';
+      if (q >= 1) { const hit = fxClamp((beam - .66) / .34), rr = s * (.03 + .12 * fxEase(hit)); ctx.globalAlpha = (1 - hit) * .9; ctx.strokeStyle = g.col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(tx, ty, rr, 0, Math.PI * 2); ctx.stroke(); }
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* the same figure on any canvas (the Today page): o = { x: centre, top, h: height, a: alpha, t, rot: sword turn (radians),
+   col: rgb string, gold: rgb string, light } -> the sword tip, for the beam */
+function guardFigure(ctx, o) {
+  const G = guardInit(), k = o.h / GUARD_H, kx = k * 1.32, ox = o.x - GUARD_W * kx / 2, toX = x => ox + x * kx, toY = y => o.top + y * k;
+  const pvx = toX(GUARD_PIVOT[0]), pvy = toY(GUARD_PIVOT[1]), cr = Math.cos(o.rot || 0), sr = Math.sin(o.rot || 0);
+  const sw = p => { const dx = toX(p.x) - pvx, dy = toY(p.y) - pvy; return [pvx + dx * cr - dy * sr, pvy + dx * sr + dy * cr]; };
+  const PP = G.P.map(p => [toX(p.x), toY(p.y)]), SP = G.S.map(sw), C = o.col, L = o.light ? .7 : 1;
+  ctx.lineWidth = .7;
+  ctx.beginPath(); for (const [i, j] of G.E) { ctx.moveTo(PP[i][0], PP[i][1]); ctx.lineTo(PP[j][0], PP[j][1]); } ctx.strokeStyle = `rgba(${C},${.2 * o.a * L})`; ctx.stroke();
+  ctx.beginPath(); for (const [i, j] of G.ES) { ctx.moveTo(SP[i][0], SP[i][1]); ctx.lineTo(SP[j][0], SP[j][1]); } ctx.strokeStyle = `rgba(${C},${.45 * o.a * L})`; ctx.stroke();
+  const star = (x, y, b, tw) => { ctx.fillStyle = `rgba(${C},${o.a * L * (.3 + .6 * b) * (.65 + .35 * Math.sin(o.t * 2 + tw))})`; ctx.beginPath(); ctx.arc(x, y, .8 + 1.3 * b, 0, 6.283); ctx.fill(); };
+  G.P.forEach((p, i) => star(PP[i][0], PP[i][1], p.b, p.tw)); G.S.forEach((p, i) => star(SP[i][0], SP[i][1], p.b, p.tw));
+  const ey = toY(74), pulse = .55 + .45 * Math.sin(o.t * 1.6);
+  for (const dx of [-9, 9]) { const x = toX(100 + dx), r = Math.max(6, o.h * .014), g = ctx.createRadialGradient(x, ey, 0, x, ey, r); g.addColorStop(0, `rgba(${o.gold},${o.a * (.5 + .5 * pulse)})`); g.addColorStop(1, `rgba(${o.gold},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, ey - r, r * 2, r * 2); }
+  const tip = sw({ x: 100, y: 404 }); return { tip, pivot: [pvx, pvy] };
+}
+;
+/* js/app/analyzing.js */
+/* ---------- "Analyzing" sequence: gather → ciphers → linking → verdict, drawn on one canvas from the real decode,
+   in the site's style: aurora, number rain, the 3D Metatron cube, the constellation guardian (guardian.js), a constellation and the team logos ---------- */
+// plays once per browser session when a match first shows, again whenever a match is loaded, and on "Replay"
+let fxWant = (() => { try { return !sessionStorage.getItem('gpFxSeen') && !motionOff(); } catch (e) { return false; } })();
+let FX = null;
+
+const FX_SPEED = 3.15;
+const FXT = { sum: [0, 3200], scan: [450, 4275], ciph: [4125, 8200], link: [8050, 12025], verd: [11875, 14675], end: 15125 }; // at FX_SPEED 3.15 the whole run lasts about 5.5 s from open to close
+const fxClamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const fxEase = x => 1 - Math.pow(1 - fxClamp(x), 3);
+const fxInOut = x => { x = fxClamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const fxU = (t, [a, b]) => fxClamp((t - a) / (b - a));
+const fxAlpha = (t, [a, b], fade = 320) => fxClamp((t - a) / fade) * fxClamp((b - t) / fade);
+function fxRng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x ^= x + Math.imul(x ^ (x >>> 7), 61 | x); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+
+// everything the animation shows comes from the decode that is on screen
+function fxData() {
+  const g = S.game, rnd = fxRng([...(nm('home') + nm('away') + g.date)].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), 2166136261));
+  const nick = n => { const w = String(n).trim().split(/\s+/); return w.length > 1 && /^(city|united|fc|town|albion|rovers|wanderers|county|athletic|hotspur|forest|palace)$/i.test(w[w.length - 1]) ? w[0] : w[w.length - 1]; };
+  const outs = R.outs.slice(), lbl = { home: nick(nm('home')), away: nick(nm('away')), draw: 'Draw' };
+  const finds = (R.findings || []).filter(f => Number.isInteger(f.n) && f.n > 0);
+  const keyNums = [...new Set(finds.map(f => f.n))].slice(0, 6);
+  const tagOf = n => { const b = R.base.find(b => b.n === n && /^(datec|doy|num|sky)$/.test(b.cat)); const q = b && /"([^"]{2,16})"/.exec(b.t); return q ? q[1] : b && b.cat === 'doy' ? `day ${R.doy}` : ''; };
+  const pool = [...new Set(R.base.map(b => b.n).filter(n => Number.isInteger(n) && n >= 10 && n < 1000))];
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  // scan field: numbers spread over the disc; the key ones are placed apart so each lock reads clearly
+  const blips = pool.filter(n => !keyNums.includes(n)).slice(0, 46).map(n => ({ n, a: rnd() * 360, r: .16 + rnd() * .74 }));
+  const locks = keyNums.slice(0, 3).map((n, i) => ({ n, a: 50 + i * 118 + rnd() * 30, r: .46 + rnd() * .2, tag: tagOf(n) }));
+  // ciphers: the scorer pick's name (or the home team) through the four standard ciphers
+  let who = (R.scorerPick?.name || nm('home')).toUpperCase(); if (who.length > 15) who = who.split(/\s+/).pop();
+  const ciphers = ['ord', 'red', 'rev', 'rred'].filter(k => CIPHERS[k]).map(k => ({ k, short: CIPHERS[k].short, v: gem(who, k) }));
+  const redOf = ch => { const i = ch.charCodeAt(0) - 65; return i >= 0 && i < 26 ? CIPHERS.red.v(i) : ''; };
+  const dateNums = [...new Set(R.base.filter(b => (b.cat === 'num' && /date numerology/.test(b.t) && !/in words/.test(b.t)) || b.cat === 'doy').map(b => b.n))].filter(n => n > 0 && n < 1000);
+  const cv = new Set(ciphers.map(c => c.v));
+  let chips = [...new Set([...dateNums.slice(0, 10), ...keyNums.slice(0, 3)])].slice(0, 13);
+  const goldSet = new Set(chips.filter(n => keyNums.includes(n) || cv.has(n)));
+  chips = chips.map((n, i) => ({ n, gold: goldSet.has(n), a: i * 360 / chips.length }));
+  // constellation: each result's matched numbers become nodes around its hub
+  const hubPos = { home: [-.44, .02], away: [.44, .02], draw: [0, -.42] };
+  const nodes = [], hubs = outs.map(o => ({ o, x: hubPos[o][0], y: hubPos[o][1], label: lbl[o], p: R.outcomes[o].proj }));
+  for (const h of hubs) {
+    const ms = R.outcomes[h.o].matches || [], k = Math.max(9, Math.min(16, ms.length || 9)), peaks = new Set(finds.filter(f => f.o === h.o).map(f => f.n).slice(0, 2)), used = new Set();
+    for (let i = 0; i < k; i++) {
+      const n = ms[i] ? ms[i].e.n : pool[(i * 7 + nodes.length) % Math.max(1, pool.length)] || i + 10;
+      let tx, ty, tries = 0;
+      do { const a = rnd() * Math.PI * 2, d = .15 + rnd() * .22; tx = h.x + Math.cos(a) * d; ty = h.y + Math.sin(a) * d; } while ((Math.hypot(tx, ty) > .7 || (h.o !== 'draw' && Math.abs(tx) < .05)) && ++tries < 20);
+      const sa = rnd() * Math.PI * 2;
+      const peak = peaks.has(n) && !used.has(n); if (peak) used.add(n);
+      nodes.push({ o: h.o, n, tx, ty, sx: Math.cos(sa) * .96, sy: Math.sin(sa) * .96, at: .04 + (i / k) * .5 + rnd() * .06, peak });
+    }
+  }
+  const edges = [];
+  for (const h of hubs) {
+    const mine = nodes.filter(nd => nd.o === h.o);
+    mine.forEach((nd, i) => { mine.map((q, j) => [j, Math.hypot(q.tx - nd.tx, q.ty - nd.ty)]).filter(([j]) => j !== i).sort((a, b) => a[1] - b[1]).slice(0, 2).forEach(([j]) => { if (j > i) edges.push([nd, mine[j]]); }); });
+    mine.filter((_, i) => i % 3 === 0).forEach(nd => edges.push([nd, { tx: h.x, ty: h.y, at: 0, hub: true }]));
+  }
+  const pick = R.lean ? R.outcomes[R.lean] : null;
+  return { title: `${nm('home')} vs ${nm('away')}`, outs, blips, locks, who, ciphers, redOf, chips, hubs, nodes, edges, lean: R.lean,
+    pickLabel: pick ? pick.label : 'No clear lean', pickPct: pick ? pick.proj : null, home: R.outcomes.home?.proj || 0, away: R.outcomes.away?.proj || 0, bars: Array.from({ length: 120 }, () => rnd()) };
+}
+
+function fxColors() {
+  const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim();
+  const light = cs.colorScheme === 'light' || v('--bg-0').toUpperCase() === '#F4F4F8';
+  return { home: v('--home'), away: v('--away'), draw: v('--draw'), acc: v('--accent'), acc2: v('--accent-2'), ink: v('--ink'), ink2: v('--ink-2'), ink3: v('--ink-3'),
+    line: v('--line'), line2: v('--line-2'), bg0: v('--bg-0'), bg1: v('--bg-1'), bg2: v('--bg-2'), gold: light ? v('--warn') : '#F5C76B', glow: light ? 0 : 1 };
+}
+
+function playAnalyzing() {
+  if (FX || !R || !R.outs?.length || !S.game.home.name) return;
+  try { sessionStorage.setItem('gpFxSeen', '1'); } catch (e) {}
+  const D = fxData(), el = document.createElement('div');
+  el.className = 'fx'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Analyzing the decode');
+  el.innerHTML = `<div class="fx-in"><div class="fx-top">${esc(D.title)}</div><canvas class="fx-cv" aria-hidden="true"></canvas>
+    <div class="fx-steps">${['Scan', 'Ciphers', 'Linking'].map((s, i) => `<span data-i="${i}">${s}</span>`).join('')}</div></div><button class="fx-skip" type="button">Skip</button>`;
+  document.body.appendChild(el);
+  const cv = el.querySelector('canvas'), ctx = cv.getContext('2d'), steps = [...el.querySelectorAll('.fx-steps span')];
+  let C = fxColors(), size = 0, dpr = 1, raf = 0, t0 = 0, done = false;
+  const fit = () => { size = Math.max(260, Math.min(innerWidth - 24, innerHeight - 150, 760)); dpr = Math.min(2, devicePixelRatio || 1); cv.width = cv.height = Math.round(size * dpr); cv.style.width = cv.style.height = size + 'px'; };
+  const close = () => { if (done) return; done = true; el.classList.add('out'); try { if (view !== 'prediction') { location.hash = '#prediction'; scrollTo(0, 0); } } catch (e) {} removeEventListener('resize', fit); removeEventListener('keydown', onKey, true); setTimeout(() => { cancelAnimationFrame(raf); el.remove(); FX = null; document.querySelector('#saveBtn, main')?.focus?.({ preventScroll: true }); }, 380); };
+  const onKey = e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); close(); } };
+  el.addEventListener('click', close); addEventListener('resize', fit); addEventListener('keydown', onKey, true);
+  fit(); FX = { close };
+  requestAnimationFrame(() => el.classList.add('on'));
+  el.querySelector('.fx-skip').focus({ preventScroll: true });
+  const frame = now => {
+    if (!t0) t0 = now;
+    const t = (now - t0) * FX_SPEED; // the whole run lasts about 5.5 s from open to close; the verdict holds about 0.9 s
+    draw(t);
+    const si = t < FXT.ciph[0] + 150 ? 0 : t < FXT.link[0] + 150 ? 1 : 2;
+    steps.forEach((s, i) => { s.classList.toggle('on', i === si && t < FXT.verd[0]); s.classList.toggle('done', i < si || t >= FXT.verd[0]); });
+    if (t >= FXT.verd[1] && !done) close();
+    if (!done || t < FXT.end) raf = requestAnimationFrame(frame);
+  };
+  document.fonts?.ready ? document.fonts.ready.then(() => { raf = requestAnimationFrame(frame); }) : (raf = requestAnimationFrame(frame));
+
+  // ---- extra scene data: logos, number rain, where each scanned number flies to ----
+  const X3 = { logo: {}, rain: [], fly: [] };
+  for (const o of ['home', 'away']) { const u = teamLogo(S.game.sport, nm(o)); if (u) { const im = new Image(); im.decoding = 'async'; im.src = u; X3.logo[o] = im; } }
+  { const pool = D.blips.map(b => String(b.n)).concat(D.chips.map(q => String(q.n))); const r = fxRng(D.title.length * 7919 + 17);
+    for (let i = 0; i < 18; i++) X3.rain.push({ x: (i + .5) / 18 + (r() - .5) * .03, v: .00004 + r() * .00006, o: r(), nums: Array.from({ length: 9 }, () => pool[(r() * pool.length) | 0] || String((r() * 900 + 10) | 0)) });
+    D.blips.forEach((b, i) => X3.fly.push({ n: b.n, a: b.a, r0: 1.15 + r() * .25, node: 1 + (i % 26), at: .05 + r() * .62 }));
+    X3.dust = Array.from({ length: 70 }, () => ({ a: r() * 360, d: .2 + r() * 1.05, v: (r() - .5) * .004, tw: r() * 6.28, sz: .4 + r() * 1.2 }));
+    X3.burst = Array.from({ length: 34 }, () => ({ a: r() * 360, v: .5 + r() * .8, sz: .6 + r() * 1.4 })); }
+
+  // ---- drawing: aurora, number rain, glowing 3D geometry, constellation (the site's own style) ----
+  function draw(t) {
+    const s = size, c = s / 2, R0 = s * .4;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, s, s);
+    const rad = a => (a - 90) * Math.PI / 180, P = (r, a) => [c + r * Math.cos(rad(a)), c + r * Math.sin(rad(a))];
+    const rgba = (col, a) => { const h = String(col).trim(); let m = /^#([0-9a-f]{6})$/i.exec(h); if (m) { const n = parseInt(m[1], 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; }
+      m = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(h); if (m) return `rgba(${parseInt(m[1] + m[1], 16)},${parseInt(m[2] + m[2], 16)},${parseInt(m[3] + m[3], 16)},${a})`; return h; };
+    const font = (px, w = 500, mono = true) => { ctx.font = `${w} ${px}px ${mono ? '"Martian Mono",ui-monospace,monospace' : '"Instrument Sans",system-ui,sans-serif'}`; };
+    const text = (str, x, y, col, px, w, mono = true, align = 'center', alpha = 1) => { ctx.globalAlpha = alpha; font(px, w, mono); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(str, x, y); ctx.globalAlpha = 1; };
+    const glow = (col, b) => { ctx.shadowColor = col; ctx.shadowBlur = C.glow ? b : 0; }, noGlow = () => { ctx.shadowBlur = 0; };
+    const dot = (x, y, r, col) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); };
+    const circ = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke(); };
+    const colOf = o => o === 'home' ? C.home : o === 'away' ? C.away : C.draw;
+    const boot = fxEase(t / 700);
+
+    // 1) aurora: team colours drifting behind everything
+    const blob = (x, y, r, col, a) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, rgba(col, a)); g.addColorStop(1, rgba(col, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, s, s); };
+    ctx.globalAlpha = boot;
+    blob(c - s * .26 + Math.sin(t * .0004) * s * .05, c - s * .1, s * .5, C.home, C.glow ? .16 : .1);
+    blob(c + s * .26 + Math.cos(t * .00035) * s * .05, c + s * .1, s * .5, C.away, C.glow ? .14 : .09);
+    blob(c, c, s * .34, C.acc, C.glow ? .1 : .06);
+    // 2) number rain from this match's own numbers, faded to a circle
+    font(s * .016, 400);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const col of X3.rain) {
+      const y0 = ((t * col.v + col.o) % 1) * s * 1.4 - s * .4;
+      col.nums.forEach((n, k) => { const y = y0 + k * s * .045; if (y < -20 || y > s + 20) return; ctx.globalAlpha = boot * (k === col.nums.length - 1 ? .5 : .07 + .02 * k); ctx.fillStyle = k === col.nums.length - 1 ? C.acc2 : C.ink3; ctx.fillText(n, col.x * s, y); });
+    }
+    ctx.globalAlpha = 1; ctx.save(); ctx.globalCompositeOperation = 'destination-in';
+    { const g = ctx.createRadialGradient(c, c, R0 * .5, c, c, s * .5); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, s, s); }
+    ctx.restore();
+    // 3) halo: a faint flower of life turning slowly, and one thin progress arc for the whole run
+    ctx.save(); ctx.globalAlpha = boot * .07; ctx.strokeStyle = C.acc; ctx.lineWidth = 1;
+    { const r = R0 * .34, a0 = t * .0015, pts = [[c, c]]; for (let k = 0; k < 6; k++) { pts.push(P(r, a0 + k * 60)); pts.push(P(r * 2, a0 + k * 60)); pts.push(P(r * Math.sqrt(3), a0 + 30 + k * 60)); } for (const [x, y] of pts) circ(x, y, r); }
+    ctx.restore();
+    const prog = fxClamp(t / FXT.verd[0]);
+    ctx.globalAlpha = boot * .5; ctx.strokeStyle = C.line2; ctx.lineWidth = 1; circ(c, c, R0 * 1.08);
+    ctx.globalAlpha = boot; glow(C.acc, 10); ctx.beginPath(); ctx.arc(c, c, R0 * 1.08, rad(0), rad(360 * prog)); ctx.strokeStyle = C.acc2; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineCap = 'butt'; noGlow();
+    { const [hx, hy] = P(R0 * 1.08, 360 * prog); glow('#fff', 12); dot(hx, hy, s * .005, '#fff'); noGlow();
+      const fl = ctx.createRadialGradient(hx, hy, 0, hx, hy, s * .05); fl.addColorStop(0, rgba(C.acc2, .35)); fl.addColorStop(1, rgba(C.acc2, 0)); ctx.fillStyle = fl; ctx.fillRect(hx - s * .05, hy - s * .05, s * .1, s * .1); }
+    // stardust: tiny twinkling points slowly circling
+    for (const d of X3.dust) { const [x, y] = P(R0 * d.d, d.a + t * d.v), tw = .5 + .5 * Math.sin(t * .003 + d.tw); ctx.globalAlpha = boot * (.12 + .4 * tw) * (d.d > 1 ? .6 : 1); dot(x, y, d.sz * (s / 900) * (1 + tw * .6), d.d > .9 ? C.acc2 : '#fff'); }
+    // two tilted orbits, each with a small moon (an orrery round the figure)
+    for (const [k, tilt, sp, col] of [[1.0, -18, .00035, C.acc2], [.82, 24, -.0005, C.gold]]) {
+      ctx.save(); ctx.translate(c, c); ctx.rotate(tilt * Math.PI / 180); ctx.scale(1, .32); ctx.globalAlpha = boot * .16; ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(0, 0, R0 * k, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      const th = t * sp, mx = Math.cos(th) * R0 * k, my = Math.sin(th) * R0 * k * .32, ca = Math.cos(tilt * Math.PI / 180), sa = Math.sin(tilt * Math.PI / 180), front = Math.sin(th) > 0;
+      ctx.globalAlpha = boot * (front ? .9 : .35); glow(col, 12); dot(c + mx * ca - my * sa, c + mx * sa + my * ca, s * (front ? .006 : .004), col); noGlow();
+    }
+    // a soft shockwave each time a new stage starts
+    for (const t1 of [FXT.ciph[0], FXT.link[0], FXT.verd[0]]) { const q = (t - t1) / 1400; if (q <= 0 || q >= 1) continue; ctx.globalAlpha = (1 - q) * .5; ctx.strokeStyle = C.acc2; ctx.lineWidth = 2 * (1 - q) + .5; glow(C.acc2, 14); circ(c, c, R0 * (.15 + q * 1.05)); noGlow(); }
+    ctx.globalAlpha = 1;
+
+    // ---- the stone guardian: summoned from the rune ring, raises his sword at the verdict ----
+    { const lean = D.lean && D.hubs.find(h => h.o === D.lean), hp = h => [c + h.x * R0, c + h.y * R0];
+      const pres = t < FXT.ciph[0] ? .9 : t < FXT.link[0] ? .9 - .55 * fxClamp((t - FXT.ciph[0]) / 600) : t < FXT.verd[0] ? .35 + .15 * fxClamp((t - FXT.link[0]) / 900) : .5 + .5 * fxEase((t - FXT.verd[0]) / 700);
+      guardDraw(ctx, { s, c, t, T: FXT, C, k: pres * boot, glow, dot, rgba, nums: D.blips.slice(0, 22).map(b => b.n), hubs: D.hubs.map(hp), target: lean ? hp(lean) : null, col: lean ? colOf(lean.o) : C.acc2 }); }
+
+    // ---- 3D Metatron's cube (the same figure as the page background), built edge by edge ----
+    const cube = (r, spin, built, alpha, flat) => {
+      const ay = spin, ax = .45 + Math.sin(spin * .7) * .25, cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+      const pr = MO_NODES.map(([x, y, z]) => { let X = x * cy + z * sy, Z = -x * sy + z * cy, Y = y * cx - Z * sx; Z = y * sx + Z * cx; Z *= 1 - flat; const k = 3.2 / (3.2 + Z * .5); return [c + X * r * k / 2, c + Y * r * k / 2, Z]; });
+      const n = Math.floor(MO_EDGES.length * fxClamp(built));
+      for (let i = 0; i < n; i++) { const [a, b] = MO_EDGES[i], A = pr[a], B = pr[b], d = (A[2] + B[2]) / 4; ctx.globalAlpha = alpha * (.16 + .2 * (1 - d) / 2); ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.strokeStyle = C.acc2; ctx.lineWidth = 1; ctx.stroke(); }
+      pr.forEach(([x, y, z], i) => { if (i && fxClamp(built * 1.3) < i / 27) return; const k = (1 - z / 2.4) / 2; ctx.globalAlpha = alpha * (.45 + .55 * k); glow(i ? C.acc2 : C.home, 10); dot(x, y, s * (.0035 + .003 * k) * (i ? 1 : 1.6), i ? '#fff' : C.home); noGlow(); });
+      ctx.globalAlpha = 1; return pr;
+    };
+
+    // ---- stage 1: gathering the numbers into the geometry ----
+    const kA = fxAlpha(t, FXT.scan), uA = fxU(t, FXT.scan);
+    if (kA > 0) {
+      const pr = cube(R0 * .78, t * .0006, fxEase(uA * 1.5), kA, 0);
+      let landed = 0;
+      for (const f of X3.fly) {
+        const raw = (uA - f.at) / .28, q = fxEase(raw); if (q <= 0) continue;
+        if (q >= 1) { landed++; const lq = (raw - 1) * 4; if (lq < 1) { const [nx, ny] = pr[f.node]; ctx.globalAlpha = kA * (1 - lq) * .8; ctx.strokeStyle = C.acc2; ctx.lineWidth = 1; circ(nx, ny, s * (.004 + lq * .022)); } continue; }
+        const [sx0, sy0] = P(R0 * f.r0, f.a), [tx, ty] = pr[f.node], x = sx0 + (tx - sx0) * q, y = sy0 + (ty - sy0) * q;
+        ctx.globalAlpha = kA * (1 - q * .6); text(String(f.n), x, y, C.ink2, s * .015, 400, true, 'center', kA * (1 - q) * .9);
+        ctx.globalAlpha = kA * q * .5; ctx.beginPath(); ctx.moveTo(sx0 + (tx - sx0) * Math.max(0, q - .15), sy0 + (ty - sy0) * Math.max(0, q - .15)); ctx.lineTo(x, y); ctx.strokeStyle = C.acc2; ctx.lineWidth = 1; ctx.stroke();
+      }
+      // key numbers settle gold around the figure, each with where it came from
+      D.locks.forEach((L, i) => {
+        const lu = fxEase((uA - .3 - i * .18) / .16); if (lu <= 0) return;
+        const [x, y] = P(R0 * (.86 + (1 - lu) * .3), L.a), pu = .5 + .5 * Math.sin(t * .004 + i);
+        ctx.globalAlpha = kA * lu; const g = ctx.createRadialGradient(x, y, 0, x, y, s * .06); g.addColorStop(0, rgba(C.gold, .35 * pu + .1)); g.addColorStop(1, rgba(C.gold, 0)); ctx.fillStyle = g; ctx.fillRect(x - s * .06, y - s * .06, s * .12, s * .12);
+        glow(C.gold, 16); text(String(L.n), x, y, C.gold, s * .036, 650, false, 'center', kA * lu); noGlow();
+        if (L.tag) text(L.tag, x, y + s * .034, C.ink2, s * .014, 400, true, 'center', kA * lu * .85);
+      });
+      text(`${landed} numbers`, c, c + R0 * .66, C.ink3, s * .016, 500, true, 'center', kA * .9);
+    }
+
+    // ---- stage 2: the name through the ciphers ----
+    const kB = fxAlpha(t, FXT.ciph), uB = fxU(t, FXT.ciph);
+    if (kB > 0) {
+      cube(R0 * .78, t * .0006, 1, kB * .35, fxEase(uB * 2) * .9); // the figure settles flat behind
+      const letters = D.who.replace(/\s/g, ''), typed = Math.floor(fxClamp(uB / .3) * letters.length), typedSet = new Set(letters.slice(0, typed));
+      for (let i = 0; i < 26; i++) {
+        const ch = String.fromCharCode(65 + i), on = typedSet.has(ch), [x, y] = P(R0 * .95, i * 360 / 26 + uB * 30);
+        if (on) glow(C.acc2, 12); text(ch, x, y, on ? '#fff' : C.ink3, s * (on ? .022 : .016), on ? 700 : 400, true, 'center', kB * (on ? 1 : .45)); noGlow();
+      }
+      ctx.save(); ctx.globalAlpha = kB * .14; ctx.strokeStyle = C.gold; ctx.lineWidth = 1;
+      for (const off of [0, 60]) { ctx.beginPath(); for (let i = 0; i < 3; i++) { const [x, y] = P(R0 * .7, off + i * 120 - uB * 40); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); ctx.stroke(); }
+      ctx.restore();
+      if (typed > 0 && typed < letters.length + 1) { const ch = letters[Math.min(typed, letters.length) - 1], i = ch.charCodeAt(0) - 65, [lx, ly] = P(R0 * .95, i * 360 / 26 + uB * 30), fl = (uB * 400) % 1;
+        const g = ctx.createLinearGradient(lx, ly, c, c); g.addColorStop(0, rgba(C.acc2, .7 * (1 - fl * .5))); g.addColorStop(1, rgba(C.acc2, 0)); ctx.globalAlpha = kB; ctx.strokeStyle = g; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(c, c); ctx.stroke(); }
+      // four ciphers as glowing orbs on a turning square, joined into a star
+      const cols = [C.acc2, C.home, C.away, C.gold], orb = D.ciphers.map((cp, i) => { const [x, y] = P(R0 * .52, 45 + i * 90 + uB * 25); return { cp, x, y, col: cols[i], pr: fxEase((uB - .12 - i * .1) / .3) }; });
+      ctx.globalAlpha = kB * .3; ctx.strokeStyle = C.acc2; ctx.lineWidth = 1;
+      orb.forEach((a, i) => orb.forEach((b, j) => { if (j <= i || Math.min(a.pr, b.pr) <= 0) return; ctx.globalAlpha = kB * .25 * Math.min(a.pr, b.pr); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }));
+      for (const o of orb) {
+        if (o.pr <= 0) continue; const r = s * .052 * (.6 + .4 * o.pr);
+        ctx.globalAlpha = kB * o.pr; const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, r * 1.8); g.addColorStop(0, rgba(o.col, .3)); g.addColorStop(1, rgba(o.col, 0)); ctx.fillStyle = g; ctx.fillRect(o.x - r * 2, o.y - r * 2, r * 4, r * 4);
+        ctx.beginPath(); ctx.arc(o.x, o.y, r, 0, Math.PI * 2); ctx.fillStyle = rgba(C.bg1, .85); ctx.fill(); glow(o.col, 14); ctx.strokeStyle = o.col; ctx.lineWidth = 1.5; ctx.stroke(); noGlow();
+        text(String(Math.round(o.cp.v * o.pr)), o.x, o.y - r * .12, '#fff', s * .026, 650, false, 'center', kB * o.pr);
+        text(o.cp.short.toUpperCase(), o.x, o.y + r * .45, o.col, s * .011, 500, true, 'center', kB * o.pr);
+      }
+      // the name, with each letter's value under it
+      const cw = Math.min(s * .032, R0 * 1.1 / Math.max(D.who.length, 1)); let k = 0;
+      [...D.who].forEach((ch, i) => { const x = c + (i - (D.who.length - 1) / 2) * cw; if (ch === ' ') return; const on = k++ < typed;
+        if (on) glow(C.acc2, 10); text(ch, x, c - s * .02, on ? '#fff' : C.line2, Math.min(s * .03, cw * 1.05), 700, false, 'center', kB); noGlow();
+        if (on) text(String(D.redOf(ch)), x, c + s * .022, C.gold, Math.min(s * .015, cw * .6), 500, true, 'center', kB); });
+      // date numbers drift round the outside; the key ones glow gold
+      D.chips.forEach((q, j) => { const [x, y] = P(R0 * .8, q.a - uB * 50), on = q.gold && uB > .45 + j * .02; if (on) glow(C.gold, 12);
+        text(String(q.n), x, y, on ? C.gold : C.ink3, s * (on ? .02 : .015), on ? 650 : 400, true, 'center', kB * (on ? 1 : .55)); noGlow(); });
+    }
+
+    // ---- stage 3: the constellation forms around each team, then the verdict ----
+    const kC = fxClamp((t - FXT.link[0]) / 320), uC = fxU(t, FXT.link), vV = fxEase(fxU(t, FXT.verd));
+    if (kC > 0) {
+      const X = v => c + v * R0, Y = v => c + v * R0, dim = o => D.lean ? (o === D.lean ? 1 : 1 - .65 * vV) : 1;
+      const posOf = nd => { if (nd.hub) return [X(nd.tx), Y(nd.ty), 1]; const q = fxEase((uC - nd.at) / .24); return [X(nd.sx + (nd.tx - nd.sx) * q), Y(nd.sy + (nd.ty - nd.sy) * q), q]; };
+      // sri yantra blooms behind the winner
+      const win = D.lean && D.hubs.find(h => h.o === D.lean);
+      if (win && vV > 0) {
+        const x = X(win.x), y = Y(win.y), r = s * .16 * fxEase(vV * 1.2), col = colOf(win.o);
+        ctx.save(); ctx.translate(x, y); ctx.rotate(t * .0003); ctx.globalAlpha = vV * .55; ctx.strokeStyle = col; ctx.lineWidth = 1.1; glow(col, 10);
+        for (const [k2, up] of [[1, 1], [.8, -1], [.62, 1], [.66, -1], [.42, 1], [.46, -1], [.24, -1], [.3, 1], [.12, -1]]) { ctx.beginPath(); for (let i = 0; i < 3; i++) { const a = (up > 0 ? -90 : 90) + i * 120; ctx.lineTo(Math.cos(a * Math.PI / 180) * r * k2, Math.sin(a * Math.PI / 180) * r * k2 + (up > 0 ? -1 : 1) * r * k2 * .08); } ctx.closePath(); ctx.stroke(); }
+        circ(0, 0, r * 1.08); circ(0, 0, r * 1.18); noGlow(); ctx.restore();
+        const bq = fxClamp(fxU(t, FXT.verd) * 1.6); if (bq < 1) for (const b of X3.burst) { const d = s * .07 + s * .22 * b.v * fxEase(bq), a = b.a * Math.PI / 180; ctx.globalAlpha = (1 - bq) * .9; glow(col, 8); dot(x + Math.cos(a) * d, y + Math.sin(a) * d, b.sz * (s / 800) * (1 - bq * .5), b.v > .9 ? '#fff' : col); noGlow(); }
+        { const rq = fxClamp(fxU(t, FXT.verd) * 1.3); ctx.globalAlpha = (1 - rq) * .7; ctx.strokeStyle = col; ctx.lineWidth = 2; glow(col, 12); circ(x, y, s * .06 + s * .2 * fxEase(rq)); noGlow(); }
+      }
+      for (const [a, b] of D.edges) {
+        const e = fxEase((uC - Math.max(a.at, b.at || 0) - .24) / .1); if (e <= 0) continue;
+        const [x0, y0] = posOf(a), [x1, y1] = posOf(b); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e);
+        ctx.strokeStyle = colOf(a.o); ctx.lineWidth = 1; ctx.globalAlpha = kC * .35 * dim(a.o); ctx.stroke();
+        if (e >= 1) { const ph = (t * .0009 + (a.tx + (b.tx || 0)) * 3.7) % 1; if (ph < .55) { const q = ph / .55; ctx.globalAlpha = kC * dim(a.o) * Math.sin(q * Math.PI); glow(colOf(a.o), 8); dot(x0 + (x1 - x0) * q, y0 + (y1 - y0) * q, s * .0028, '#fff'); noGlow(); } }
+      }
+      for (const nd of D.nodes) {
+        if (uC < nd.at) continue; const [x, y, q] = posOf(nd), col = nd.peak ? C.gold : colOf(nd.o);
+        if (nd.peak && q >= 1) { const pu = .5 + .5 * Math.sin(t * .006 + nd.tx * 9), g = ctx.createRadialGradient(x, y, 0, x, y, s * .05); g.addColorStop(0, rgba(C.gold, .45)); g.addColorStop(1, rgba(C.gold, 0)); ctx.fillStyle = g; ctx.globalAlpha = kC * (.5 + .5 * pu) * dim(nd.o); ctx.fillRect(x - s * .05, y - s * .05, s * .1, s * .1); }
+        ctx.globalAlpha = kC * dim(nd.o); glow(col, nd.peak ? 14 : 8); dot(x, y, s * (nd.peak ? .007 : .0038), nd.peak ? C.gold : '#fff'); noGlow();
+        if (q >= 1) text(String(nd.n), x + s * .012, y - s * .012, nd.peak ? C.gold : C.ink2, s * (nd.peak ? .019 : .013), nd.peak ? 700 : 400, true, 'left', kC * dim(nd.o) * (nd.peak ? 1 : .7));
+      }
+      // the teams: their logos in glowing rings, share counting up under them
+      for (const h of D.hubs) {
+        const isWin = D.lean === h.o, r = s * .06 * (1 + (isWin ? .18 * vV : 0)), x = X(h.x), y = Y(h.y), col = colOf(h.o), shown = h.p * fxEase(uC * 1.4), im = X3.logo[h.o];
+        ctx.globalAlpha = kC * dim(h.o); const g = ctx.createRadialGradient(x, y, r * .6, x, y, r * 2.2); g.addColorStop(0, rgba(col, .25 + (isWin ? .2 * vV : 0))); g.addColorStop(1, rgba(col, 0)); ctx.fillStyle = g; ctx.fillRect(x - r * 2.2, y - r * 2.2, r * 4.4, r * 4.4);
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = rgba(C.bg1, .92); ctx.fill(); glow(col, isWin ? 12 + 18 * vV : 8); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke(); noGlow();
+        if (im && im.complete && im.naturalWidth) { const w = r * 1.3; ctx.save(); ctx.shadowColor = C.glow ? 'rgba(235,240,255,.9)' : rgba(col, .8); ctx.shadowBlur = s * .012; ctx.drawImage(im, x - w / 2, y - w / 2, w, w); ctx.shadowBlur = s * .005; ctx.drawImage(im, x - w / 2, y - w / 2, w, w); ctx.restore(); }
+        else { const hl = h.label.length > 8 ? h.label.slice(0, 7) + '.' : h.label; text(hl, x, y, col, Math.min(s * .018, r * 1.6 / Math.max(4, hl.length)), 700, true, 'center', kC * dim(h.o)); }
+        text(`${Math.round(shown * 100)}%`, x, y + r + s * .034, isWin && vV > .5 ? col : '#fff', s * .03, 650, false, 'center', kC * dim(h.o));
+      }
+      // the verdict: the pick in large type, then a split bar like the decode page's
+      if (vV > 0) {
+        const top = D.hubs.slice().sort((a, b) => b.p - a.p)[0], lab = D.lean ? D.pickLabel : R.outcomes[top.o].label, col = colOf(D.lean || top.o), y = c + R0 * .62;
+        text(D.lean ? 'PICK' : 'PICK · NO CLEAR LEAN', c, y - s * .05, C.ink3, s * .013, 500, true, 'center', vV);
+        glow(col, 16); text(lab, c, y, col, Math.min(s * .05, s * .95 / Math.max(8, lab.length) * 1.7), 650, false, 'center', vV); noGlow();
+        const bw = s * .5, bh = s * .016, bx = c - bw / 2, by = y + s * .05, hw = bw * (D.home / Math.max(.001, D.home + D.away)) * fxEase(vV * 1.3);
+        ctx.globalAlpha = vV; ctx.fillStyle = rgba(C.line2, .6); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, bh / 2) : ctx.rect(bx, by, bw, bh); ctx.fill();
+        ctx.fillStyle = C.home; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, Math.max(bh, hw), bh, bh / 2) : ctx.rect(bx, by, hw, bh); ctx.fill();
+        ctx.fillStyle = C.away; const aw = (bw - hw) * fxEase(vV * 1.3) + 0; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx + bw - aw, by, Math.max(bh, aw - 3), bh, bh / 2) : ctx.rect(bx + bw - aw, by, aw, bh); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+}
+;
+/* js/app/run.js */
+/* ---------- run the engine ---------- */
+// one-time: add newer default events and phrases to settings saved before they existed (the user's own edits stay)
+function addNewDefaults(st) {
+  if (st.playerSpans === undefined) st.playerSpans = true; if (st.playerWide === undefined) st.playerWide = true;
+  if (st.addedIgnatius) return; st.addedIgnatius = true;
+  st.events = st.events || []; for (const e of EVENTS_DEFAULT) if (/^ig\d$/.test(e.id) && !st.events.some(x => x.id === e.id)) st.events.push({ ...e });
+  st.library = st.library || []; for (const w of ['Ignatius of Loyola', 'Loyola']) if (!st.library.some(x => x.toLowerCase() === w.toLowerCase())) st.library.push(w);
+}
+const engineSettings = () => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.tune === true ? LW : {}, temp: st.tune === true ? CAL.T : 2.5, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: (st.seasonStarts || {})[S.game.sport] || [],
+  events: st.useEvents ? (st.events || []).filter(e => e.on !== false && (st.evGroups || {})[e.group] !== false) : [] }; };
+const ready = () => S.game.home.name && S.game.away.name;
+function run() {
+  learn(); calibrate();
+  R = GE.analyze(S.game, engineSettings());
+  applyTheme(); renderStrip(); renderCtx();
+  if (view === 'prediction') renderPrediction();
+  if (view === 'players') renderPlayers();
+  updateSteps();
+  if (fxWant) { fxWant = false; if (R && ready()) playAnalyzing(); } // no match on screen: skip it, so a later sport switch never starts it
+}
+;
+/* js/app/strip.js */
+/* ---------- projection strip (always visible) ---------- */
+function renderStrip() {
+  const el = $('stripIn');
+  if (!ready() || !R || R.error) { el.innerHTML = `<span class="muted">${R?.error ? esc(R.error) : 'Pick a home and away team below, or load a match file, to see the shares here.'}</span>`; return; }
+  const hasRec = R.outcomes[R.outs[0]].entries.length;
+  if (!hasRec) { el.innerHTML = `<span class="who">${esc(nm('home'))} vs ${esc(nm('away'))}</span><span class="muted">Add at least one record in step 3 to see the shares.</span>`; return; }
+  const top = R.outcomes[R.ranked[0]];
+  el.innerHTML = `<span class="who">${esc(nm('home'))} vs ${esc(nm('away'))}</span>
+    <div class="pbar" aria-hidden="true">${R.outs.map(o => `<span data-w="${(R.outcomes[o].proj * 100).toFixed(1)}" data-wk="strip-${o}" style="background:${OC[o]}"></span>`).join('')}</div>
+    <div class="legend">${R.outs.map(o => `<span><i class="dot" style="background:${OC[o]}"></i>${esc(shortLbl(o))} <b data-count="${R.outcomes[o].proj.toFixed(4)}" data-ck="strip-${o}">${pc(R.outcomes[o].proj)}</b></span>`).join('')}</div>
+    <span><b>${R.lean ? `Leans: ${esc(top.label)}` : 'No clear lean'}</b>${typeof noClearRead === 'function' && noClearRead() ? ' <span class="ncr" title="' + esc(noClearRead()) + '">⚠ No clear read</span>' : ''}</span>
+    <a href="#decode" tabindex="-1"><button>Open decode</button></a>`;
+  animateIn(el);
+}
+;
+/* js/app/setup.js */
+/* ---------- match setup ---------- */
+const sideSel = (v, k) => `<select data-k="${k}"><option value="home"${v === 'home' ? ' selected' : ''}>${esc(nm('home'))}</option><option value="away"${v === 'away' ? ' selected' : ''}>${esc(nm('away'))}</option></select>`;
+const get = path => path.split('.').reduce((o, k) => o?.[k], S.game);
+const field = (path, lab, type = 'text', extra = '') => `<label>${lab}<input data-path="${path}" type="${type}" value="${esc(get(path))}" ${extra}></label>`;
+const roleSel = (v, k) => `<select data-k="${k}"><option value="player"${v !== 'coach' ? ' selected' : ''}>Player</option><option value="coach"${v === 'coach' ? ' selected' : ''}>Coach</option></select>`;
+const inp = (k, lab, type, v, wide) => `<label${wide ? ' class="wide"' : ''}>${lab}${type === 'role' ? roleSel(v, k) : type === 'side' ? sideSel(v, k) : `<input type="${type}" data-k="${k}" value="${esc(v)}"${type === 'number' ? ' inputmode="numeric"' : ''}>`}</label>`;
+const BLANKS = {
+  people: () => ({ name: '', role: 'player', aliases: '', side: 'home', jersey: '', born: '', signed: '', debut: '', firstGoal: '', gpClub: '', gsClub: '', gs: '', ga: '', gsVs: '', gaVs: '', gsVenue: '', gaVenue: '', gp: '', gpVs: '', tallies: '', lastGoal: '', lastVs: '', lastHome: '', lastAway: '', lastOther: '' }),
+  records: () => ({ side: 'home', who: '', split: '', w: '', d: '', l: '', o: '', t: '', pts: '' }),
+  keyDates: () => ({ label: '', date: '' }), numbers: () => ({ label: '', value: '' }), phrases: () => ''
+};
+function stepHead(n, title, sub, ok) { return `<div class="hd"><span class="step${ok ? ' ok' : ''}" data-step="${n}">${ok ? '✓' : n}</span><div><h2>${title}</h2><div class="sub">${sub}</div></div></div>`; }
+/* prepared matches grouped by day: today and later are shown, earlier days sit behind "Show earlier matches" */
+let presetShowOld = false;
+const presetToday = p => { const tz = +(p.game?.tz ?? 0); return new Date(Date.now() + tz * 3600e3).toISOString().slice(0, 10); };
+const presetDay = d => { const x = new Date(d + 'T12:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); };
+function presetOptions(pl) {
+  const by = new Map();
+  for (const p of pl) { const d = p.game?.date || ''; if (!by.has(d)) by.set(d, []); by.get(d).push(p); }
+  const days = [...by.keys()].sort(), cur = days.filter(d => pl.some(p => p.game?.date === d && d >= presetToday(p)));
+  const shown = cur.length ? cur : days.slice(-1), old = days.filter(d => !shown.includes(d)).reverse();
+  const today = pl.length ? presetToday(pl[0]) : '';
+  // kickoff in the viewer's own time (the file keeps the local time of the game and its UTC offset)
+  const local = p => { const g = p.game || {}, m = /^(\d{1,2}):(\d{2})$/.exec(g.time || ''); if (!m || !g.date) return '';
+    const t = new Date(Date.UTC(+g.date.slice(0, 4), +g.date.slice(5, 7) - 1, +g.date.slice(8, 10), +m[1] - (+g.tz || 0), +m[2]));
+    const hm = t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), same = t.toDateString() === new Date(g.date + 'T12:00:00').toDateString();
+    return same ? hm : `${hm} (${t.toLocaleDateString('en-GB', { weekday: 'short' })})`; };
+  const opt = p => `<option value="${esc(p.id)}">${esc(p.title.replace(/ · [^·]+$/, ''))}${local(p) ? ` · ${esc(local(p))}` : ''}</option>`;
+  const group = (d, lab) => `<optgroup label="${esc(lab)}">${by.get(d).slice().sort((a, b) => String(a.game?.time).localeCompare(String(b.game?.time))).map(opt).join('')}</optgroup>`;
+  const nOld = old.reduce((n, d) => n + by.get(d).length, 0);
+  return `<option value="">Choose…</option>${shown.map(d => group(d, `${d === today ? 'Today' : d > today ? 'Upcoming' : 'Latest'} · ${presetDay(d)} (${by.get(d).length})`)).join('')}`
+    + (nOld ? (presetShowOld ? old.map(d => group(d, `Earlier · ${presetDay(d)} (${by.get(d).length})`)).join('') + '<option value="__hideOld">▲ Hide earlier matches</option>' : `<option value="__showOld">▼ Show earlier matches (${nOld})</option>`) : '');
+}
+function renderSetup() {
+  const g = S.game, c = cfg(), st = c.stat;
+  $('teamList').innerHTML = (SPORTS[g.sport]?.teams || []).map(([n]) => `<option value="${esc(n)}">`).join('');
+  const sec = s => SECTIONS[s] ? s : 'epl'; // other football (e.g. a cup tie) sits with Football
+  const pl = allPresets().filter(p => sec(p.game?.sport || 'epl') === sec(g.sport) && !p.game?.custom?.league); // only the section's own league (EPL, NHL, NFL, MLB): other competitions stay out of the list
+  const presets = `<div class="card"><div class="hd" style="margin-bottom:8px"><div><h2>Load a match</h2><div class="sub">Upload a match file or pick a saved one.</div></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><button class="pri" data-act="upload">Upload match file</button>
+    ${pl.length ? `<label style="flex:1 1 240px">Prepared matches<select id="presetSel">${presetOptions(pl)}</select></label>` : ''}
+    <button data-act="new">Start a blank match</button></div>
+    <details style="margin-top:10px"><summary>Or paste the match data</summary><textarea id="pasteIn" rows="5" style="width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:9px;padding:9px;font:14px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink)" placeholder='{"format": "gematria-picks-match", ...}' aria-label="Paste match data"></textarea><button data-act="paste" style="margin-top:6px">Load pasted data</button></details>
+    ${(() => { const cur = pl.find(p => p.notes && p.game?.home?.name === g.home.name && p.game?.away?.name === g.away.name && p.game?.date === g.date); return cur ? `<p class="muted small" style="margin-top:8px">${esc(cur.notes)}</p>` : ''; })()}</div>`;
+  const people = (g.people || []).map((p, i) => `<div class="item" data-list="people" data-i="${i}"><div class="row">
+      ${inp('name', 'Name', 'text', p.name, 1)}${inp('side', 'Team', 'side', p.side)}${inp('role', 'Role', 'role', p.role || (['jersey', 'gs', 'ga', 'lastGoal'].some(k => p[k] !== '' && p[k] != null) ? 'player' : 'coach'))}${inp('born', 'Birthday', 'date', p.born)}
+${inp('jersey', 'Jersey #', 'number', p.jersey)}${st ? inp('gs', `${cap(st)} this season`, 'number', p.gs) + inp('ga', `Career ${st}`, 'number', p.ga) : ''}</div>
+    ${st ? `<details><summary>${cap(st)} by opponent and venue</summary><div class="row" style="margin-top:8px">${inp('gsVs', `vs ${esc(nm(p.side === 'away' ? 'home' : 'away'))} this season`, 'number', p.gsVs)}${inp('gaVs', `vs ${esc(nm(p.side === 'away' ? 'home' : 'away'))} all-time`, 'number', p.gaVs)}${inp('gsVenue', `${p.side === 'away' ? 'On the road' : 'At home'} this season`, 'number', p.gsVenue)}${inp('gaVenue', `${p.side === 'away' ? 'On the road' : 'At home'} all-time`, 'number', p.gaVenue)}</div></details>` : ''}
+    <details><summary>More for this player</summary><div class="row" style="margin-top:8px">
+      ${inp('aliases', 'Nicknames (comma separated)', 'text', p.aliases, 1)}
+      ${inp('gp', 'Career games played', 'number', p.gp)}${inp('gpVs', 'Games vs this opponent', 'number', p.gpVs)}
+      ${inp('signed', 'Signed for the club', 'date', p.signed)}${inp('debut', 'Club debut', 'date', p.debut)}${inp('gpClub', 'Games for the club', 'number', p.gpClub)}${st ? inp('firstGoal', `First ${one(st)} for the club`, 'date', p.firstGoal) + inp('gsClub', `${cap(st)} for the club`, 'number', p.gsClub) : ''}
+      ${st ? inp('lastGoal', `Last ${one(st)}`, 'date', p.lastGoal) + inp('lastVs', `Last ${one(st)} vs this opponent`, 'date', p.lastVs) + inp('lastHome', `Last ${one(st)} at home`, 'date', p.lastHome) + inp('lastAway', `Last ${one(st)} away`, 'date', p.lastAway) + inp('tallies', `Other ${st} counts, e.g. road 54, vs Rangers 55`, 'text', p.tallies, 1) + inp('lastOther', `Other last-${one(st)} dates, e.g. vs Central 2024-10-26`, 'text', p.lastOther, 1) : ''}</div></details>
+    <div class="act"><span class="askrow"><button class="link" data-fill="${i}">Fill with Claude</button></span><button class="link" data-del="people" data-i="${i}">Remove player</button></div></div>`).join('');
+  const recs = (g.records || []).map((r, i) => `<div class="item" data-list="records" data-i="${i}"><div class="row">
+      ${inp('side', 'Team', 'side', r.side)}${inp('who', 'Whose record', 'text', r.who)}${inp('split', 'Type (season, home, vs Chelsea…)', 'text', r.split, 1)}
+      ${inp('w', 'Won', 'number', r.w)}${c.draws ? inp('d', 'Drawn', 'number', r.d) : ''}${inp('l', 'Lost', 'number', r.l)}${c.otl ? inp('o', 'OT lost', 'number', r.o) + inp('t', 'Tied (old)', 'number', r.t) : ''}${inp('pts', 'Points (type for head-to-head)', 'number', r.pts)}</div>
+    <div class="act"><span></span><button class="link" data-del="records" data-i="${i}">Remove record</button></div></div>`).join('');
+  const list = (key, cols) => (g[key] || []).map((r, i) => `<div class="item" data-list="${key}" data-i="${i}"><div class="row">${cols(r)}</div><div class="act"><span></span><button class="link" data-del="${key}" data-i="${i}">Remove</button></div></div>`).join('');
+  const quick = ready() ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button data-quick="home">+ ${esc(nm('home'))} season record</button><button data-quick="away">+ ${esc(nm('away'))} season record</button><button data-add="records">+ Other record</button></div>` : `<button data-add="records">+ Add record</button>`;
+  $('setupBody').innerHTML = presets + `
+  <div class="card">${stepHead(1, 'Teams and kickoff', 'Pick the sport, both teams and when they play.', ready() && g.date)}
+    <div class="grid"><label>Sport<select data-path="sport">${Object.entries(SPORTS).map(([k, p]) => `<option value="${k}"${g.sport === k ? ' selected' : ''}>${p.label}</option>`).join('')}</select></label>
+    ${field('home.name', 'Home team', 'text', 'list="teamList" placeholder="Start typing"')}${field('away.name', 'Away team', 'text', 'list="teamList" placeholder="Start typing"')}
+    ${field('date', 'Date', 'date')}${field('time', 'Kickoff time (local)', 'time')}</div>
+    <details style="margin-top:8px"><summary>More match options</summary><div class="grid" style="margin-top:8px">
+      ${field('home.aliases', 'Home nicknames')}${field('home.city', 'Home city')}${field('away.aliases', 'Away nicknames')}${field('away.city', 'Away city')}
+      ${field('tz', 'UTC offset at venue', 'number', 'step="0.5"')}<label>Moon sign<select data-path="moonOverride"><option value="">Auto: ${esc(R?.sky?.moon || '')}</option>${GE.SIGNS.map(s => `<option${g.moonOverride === s ? ' selected' : ''}>${s}</option>`).join('')}</select></label></div>
+      ${g.sport === 'other' ? `<div class="grid" style="margin-top:10px"><label class="checks"><span style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" data-path="custom.draws"${g.custom?.draws ? ' checked' : ''}>Draws possible</span></label>${field('custom.ptsWin', 'Points for a win', 'number')}${field('custom.ptsDraw', 'Points for a draw', 'number')}${field('custom.stat', 'Scoring stat (e.g. goals)')}</div>` : ''}
+    </details></div>
+  <div class="card">${stepHead(2, 'Players and coaches', st ? `Names, birthdays and ${st}. Fill in ${st} to get a scorer pick. Each player is decoded only with his own name, dates and numbers, plus the match day.` : 'Names and birthdays.', (g.people || []).some(p => p.name))}
+    ${people || '<div class="empty">No players yet.</div>'}<button data-add="people">+ Add player or coach</button></div>
+  <div class="card">${stepHead(3, 'Records', 'Win-draw-loss records that change with this match. Needed for a projection.', (g.records || []).some(r => r.w !== '' || r.l !== ''))}
+    ${recs || '<div class="empty">No records yet.</div>'}${quick}
+    <details style="margin-top:14px"${['home', 'away'].some(sd => TEAM_DATES.some(k => g[sd][k])) ? ' open' : ''}><summary>Last results (dates)</summary>
+      <p class="muted small">Counts from these dates feed the match result, like "3 weeks, 6 days since Chelsea's last win on the road". The season start date for each league is in Library, Seasons.</p>
+      ${['home', 'away'].map(sd => { const o = esc(nm(sd === 'home' ? 'away' : 'home')), v = sd === 'home' ? 'at home' : 'on the road';
+        return `<h3 style="margin:10px 0 6px">${esc(nm(sd))}</h3><div class="grid">${field(`${sd}.next.opp`, 'Next match: opponent', 'text', 'list="teamList"')}${field(`${sd}.next.date`, 'Next match: date', 'date')}${field(`${sd}.firstGame`, 'First game this season', 'date')}${field(`${sd}.lastWin`, 'Last win', 'date')}${field(`${sd}.lastLoss`, 'Last loss', 'date')}${c.draws ? field(`${sd}.lastDraw`, 'Last draw', 'date') : ''}${field(`${sd}.lastWinVenue`, `Last win ${v}`, 'date')}${field(`${sd}.lastLossVenue`, `Last loss ${v}`, 'date')}${c.draws ? field(`${sd}.lastDrawVenue`, `Last draw ${v}`, 'date') : ''}${field(`${sd}.lastWinVs`, `Last win vs ${o}`, 'date')}${field(`${sd}.lastLossVs`, `Last loss vs ${o}`, 'date')}${c.draws ? field(`${sd}.lastDrawVs`, `Last draw vs ${o}`, 'date') : ''}${field(`${sd}.lastWinVsVenue`, `Last win vs ${o} ${v}`, 'date')}${field(`${sd}.lastLossVsVenue`, `Last loss vs ${o} ${v}`, 'date')}</div>`; }).join('')}
+    </details></div>
+  <div class="card"><details><summary style="font-size:18px">Optional extras: key dates, phrases, numbers</summary>
+    <h3 style="margin-top:12px">Key dates</h3><p class="muted small">Season start, last win vs this opponent, manager appointed, club founded.</p>
+    ${list('keyDates', r => inp('label', 'What happened', 'text', r.label, 1) + inp('date', 'Date', 'date', r.date))}<button data-add="keyDates">+ Add date</button>
+    <h3 style="margin-top:18px">Phrases for this match</h3><p class="muted small">Stadium, derby name, competition.</p>
+    ${(g.phrases || []).map((p, i) => `<div class="item" data-list="phrases" data-i="${i}"><div class="row"><label class="wide">Phrase<input type="text" data-k="_" value="${esc(p)}"></label></div><div class="act"><span></span><button class="link" data-del="phrases" data-i="${i}">Remove</button></div></div>`).join('')}<button data-add="phrases">+ Add phrase</button>
+    <h3 style="margin-top:18px">Other numbers</h3><p class="muted small">Matchweek, games in charge, a streak.</p>
+    ${list('numbers', r => inp('label', 'Label', 'text', r.label, 1) + inp('value', 'Number', 'number', r.value))}<button data-add="numbers">+ Add number</button>
+  </details></div>`;
+}
+function updateSteps() {
+  const g = S.game, oks = { 1: ready() && g.date, 2: (g.people || []).some(p => p.name), 3: (g.records || []).some(r => r.w !== '' || r.l !== '') };
+  document.querySelectorAll('[data-step]').forEach(el => { const n = el.dataset.step, ok = !!oks[n]; el.classList.toggle('ok', ok); el.textContent = ok ? '✓' : n; });
+}
+let runT = null;
+const touch = () => { dirty = true; clearTimeout(runT); runT = setTimeout(() => { persist(); run(); persist(); }, 150); };
+const num = t => t.value === '' ? '' : +t.value;
+$('setupBody').addEventListener('input', e => {
+  const t = e.target, g = S.game;
+  if (t.dataset.path) {
+    const ks = t.dataset.path.split('.'); let o = g; while (ks.length > 1) { o[ks[0]] = o[ks[0]] || {}; o = o[ks.shift()]; }
+    o[ks[0]] = t.type === 'checkbox' ? t.checked : t.type === 'number' ? num(t) : t.value;
+    if (/^(home|away)\.name$/.test(t.dataset.path)) {
+      const side = t.dataset.path.split('.')[0], hit = (SPORTS[g.sport]?.teams || []).find(([n]) => n.toLowerCase() === t.value.trim().toLowerCase());
+      if (hit) { g[side].aliases = hit[1]; g[side].city = hit[2] || ''; for (const [k, v] of [['aliases', hit[1]], ['city', hit[2] || '']]) { const a = document.querySelector(`[data-path="${side}.${k}"]`); if (a) a.value = v; } if (addCoach(side)) { toast(`Added ${g.people[g.people.length - 1].name} as coach`); } }
+    }
+    return touch();
+  }
+  const row = t.closest('[data-list]');
+  if (row && t.dataset.k) { const L = g[row.dataset.list], i = +row.dataset.i, k = t.dataset.k, v = t.type === 'number' ? num(t) : t.value; if (k === '_') L[i] = v; else L[i][k] = v; touch(); }
+});
+$('setupBody').addEventListener('change', e => {
+  const t = e.target, p = t.dataset.path;
+  if (t.id === 'presetSel' && (t.value === '__showOld' || t.value === '__hideOld')) { presetShowOld = t.value === '__showOld'; renderSetup(); const sel = $('presetSel'); if (sel) { sel.focus(); try { sel.showPicker(); } catch (er) {} } return; }
+  if (t.id === 'presetSel' && t.value) { const pr = allPresets().find(x => x.id === t.value); if (pr) { S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = true; renderSetup(); touch(); applyTheme(); renderSportSw(); toast(`Loaded ${pr.title}`); } return; }
+  if (p === 'sport' && SECTIONS[t.value] && SECTIONS[S.game.sport]) { switchSport(t.value); return; }
+  if (p === 'sport') { S.game.sport = t.value; const sp = SPORTS[t.value]; if (sp.tz != null) { S.game.tz = sp.tz; S.game.time = sp.time; } renderSetup(); touch(); }
+  else if (p === 'custom.draws' || p === 'custom.stat' || p === 'custom.ptsWin') renderSetup();
+  else if (t.dataset.k === 'side' && t.closest('[data-list="people"]')) { const open = [...document.querySelectorAll('#setupBody details[open]')].length; renderSetup(); }
+  else if (/^(home|away)\.name$/.test(p || '')) { const a = document.activeElement?.dataset?.path; renderSetup(); if (a) document.querySelector(`[data-path="${a}"]`)?.focus(); }
+});
+$('setupBody').addEventListener('click', e => {
+  { const fb = e.target.closest('[data-fill]'); if (fb) { askFill(+fb.dataset.fill, fb); return; } }
+  const a = e.target.closest('[data-add]'), d = e.target.closest('[data-del]'), q = e.target.closest('[data-quick]'), act = e.target.closest('[data-act]');
+  if (a || q) {
+    const k = a ? a.dataset.add : 'records'; S.game[k] = S.game[k] || [];
+    const item = BLANKS[k](); if (q) { item.side = q.dataset.quick; item.who = nm(q.dataset.quick); item.split = 'season'; }
+    S.game[k].push(item); renderSetup(); touch();
+    const rows = document.querySelectorAll(`[data-list="${k}"]`); const last = rows[rows.length - 1];
+    if (last) { last.closest('details')?.setAttribute('open', ''); if (!motionOff()) last.classList.add('rise'); last.querySelector(q ? '[data-k="w"]' : 'input')?.focus(); }
+  }
+  if (d) { S.game[d.dataset.del].splice(+d.dataset.i, 1); const open = d.closest('details')?.open; renderSetup(); if (open) document.querySelector('#setupBody .card:last-child details')?.setAttribute('open', ''); touch(); }
+  if (act?.dataset.act === 'upload') { $('fileIn').click(); return; }
+  if (act?.dataset.act === 'paste') { const v = $('pasteIn').value.trim(); if (v) routeText(v); return; }
+  if (act) { S.game = blank(S.game.sport); whyTab = null; renderSetup(); touch(); toast('Blank match ready'); }
+});
+;
+/* js/app/prediction.js */
+/* ---------- prediction ---------- */
+const reason = h => `<li>${h.hop === 0 ? '<span class="tag">exact</span>' : `<span class="tag ${h.hop === 1 ? 'l' : 'l2'}">via ${h.hop === 1 ? 'link' : '2 links'}</span>`}${h.chainWith ? '<span class="tag ch">chain</span>' : ''}<b>${esc(h.t)}</b>${h.chain.length ? ' → ' + esc(h.chain.join(' → ')) : ''}${h.chainWith ? ` <span class="muted">(the same span also gives ${h.chainWith.x.n}, ${esc(h.chainWith.fact)})</span>` : ''}</li>`;
+const connItem = m => `<div class="conn"><div class="num">${nb(m.e.n)}</div><div><b>${esc(m.e.t)}</b>
+  <div class="muted small">${m.sc.hits.length} connection${m.sc.hits.length > 1 ? 's' : ''}${m.str && m.str.k > 1 ? ` from ${m.str.k} different kinds of source` : ''}</div>
+  <ul>${m.sc.hits.slice(0, 3).map(reason).join('')}</ul>${m.sc.hits.length > 3 ? `<details><summary>${m.sc.hits.length - 3} more</summary><ul>${m.sc.hits.slice(3).map(reason).join('')}</ul></details>` : ''}</div></div>`;
+function emptyMatch(title, text) { return `<div class="card"><div class="empty-state"><h2>${title}</h2><p class="muted">${text}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" data-act="upload">Load a match file</button><a href="#setup" tabindex="-1"><button>Open Setup</button></a></div></div></div>`; }
+// result orbit: one arc per result, sized by its share; tap an arc to open it on the connection map
+function orbit() {
+  const r = 84, C = 2 * Math.PI * r, gap = 4; let acc = 0;
+  const arcs = R.outs.map((o, i) => { const x = R.outcomes[o], len = Math.max(0, x.proj * C - gap), a = `<g class="arc${whyTab === o ? ' on' : ''}" data-why="${o}" tabindex="0" role="button" style="--i:${i}" aria-label="${esc(x.label)}: ${pc(x.proj)}"><circle cx="100" cy="100" r="${r}" fill="none" stroke="${OC[o]}" stroke-width="16" stroke-linecap="butt" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-acc).toFixed(1)}" transform="rotate(-90 100 100)"/></g>`; acc += x.proj * C; return a; }).join('');
+  const top = R.outcomes[R.ranked[0]];
+  return `<div class="orbit${arcPicked ? ' picked' : ''}"><svg viewBox="0 0 200 200" aria-hidden="false" role="group" aria-label="Result shares"><g class="rings"><circle cx="100" cy="100" r="62"/><circle cx="100" cy="100" r="98" stroke-dasharray="2 6"/></g>${arcs}</svg>
+    <div class="core"><b class="num" style="color:${OC[R.ranked[0]]}">${pc(top.proj)}</b><span>${esc(top.label)}</span><em>beats ${pc(top.pct)}</em></div></div>`;
+}
+function dotPlot() {
+  return `<div class="dplot" role="img" aria-label="How each result beats random number sets: ${R.outs.map(o => `${esc(R.outcomes[o].label)} ${pc(R.outcomes[o].pct)}`).join(', ')}">
+    <div class="dlbl">How each result beats random <span class="muted">(50% = chance)</span></div>
+    <div class="dtrack"><span class="dmid"></span>${R.outs.map((o, i) => `<span class="ddot" style="left:${(R.outcomes[o].pct * 100).toFixed(1)}%;--c:${OC[o]};--i:${i}" title="${esc(R.outcomes[o].label)}: beats ${pc(R.outcomes[o].pct)}"></span>`).join('')}</div>
+    <div class="dscale"><span>0%</span><span>50%</span><span>100%</span></div>
+    <ul class="dleg">${R.outs.map(o => `<li><i style="--c:${OC[o]}"></i>${esc(R.outcomes[o].label)} <b class="num">${pc(R.outcomes[o].pct)}</b></li>`).join('')}</ul></div>`;
+}
+let dTab = 'story', arcPicked = false;
+function moveMark(animate = true) {
+  const tabs = document.querySelector('#predBody .dtabs'), on = tabs?.querySelector('[aria-selected=true]'), m = tabs?.querySelector('.mark'); if (!on || !m) return;
+  if (!animate) m.style.transition = 'none';
+  m.style.width = '1px'; m.style.transform = `translateX(${on.offsetLeft}px) scaleX(${on.offsetWidth})`;
+  if (!animate) requestAnimationFrame(() => { m.style.transition = ''; });
+}
+function setDTab(k) {
+  dTab = k; const body = $('predBody');
+  body.querySelectorAll('[data-dtab]').forEach(b => b.setAttribute('aria-selected', b.dataset.dtab === k));
+  body.querySelectorAll('.pane').forEach(p => { const on = p.dataset.pane === k; p.hidden = !on; if (on && !motionOff()) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); } });
+  moveMark(); if (k === 'map') { webVB = null; drawWeb(); } if (k === 'mind') drawMind(); if (k === 'scores') animOnce(body.querySelector('.smap'), 'sc'); if (k === 'why') stagger(body, '.pane[data-pane=why] .find'); if (k === 'story') stagger(body, '.story .st-sec');
+}
+;
+/* js/app/chain.js */
+/* ---------- the chain: what each result today sets up for each team's next match (shown only, never scored) ---------- */
+let CHAIN = { key: '', data: null, busy: false };
+const H2H = /\bvs\b|all-time|h2h|head/i;
+/* "No clear read": display only, never changes the pick. Shown when the raw strength favours a
+   different result than the decode's share does, or when even the strongest result is weak (z under 1). */
+function noClearRead(RR = R) {
+  if (!RR || RR.error || !RR.outs || !RR.ranked?.length) return null;
+  const O = RR.outcomes, top = RR.ranked[0], byC = [...RR.outs].sort((a, b) => O[b].C - O[a].C);
+  if (!O[top].entries?.length) return null;
+  const why = [];
+  if (byC[0] !== top && O[byC[0]].C > O[byC[1]].C) why.push(`raw strength favours ${O[byC[0]].label}`);
+  if (O[top].z < 1) why.push('even the strongest result is weak');
+  return why.length ? why.join('; ') : null;
+}
+function bumpRec(r, res, c) { // res: W, D or L for this record's team
+  const x = { ...r }, num = v => v !== '' && v != null && Number.isFinite(+v);
+  if (res === 'W' && num(x.w)) x.w = +x.w + 1; if (res === 'D' && num(x.d)) x.d = +x.d + 1; if (res === 'L' && num(x.l)) x.l = +x.l + 1;
+  if (num(x.pts)) x.pts = +x.pts + (res === 'W' ? c.ptsWin || 0 : res === 'D' ? c.ptsDraw || 0 : 0);
+  return x;
+}
+const resFor = (o, side) => o === 'draw' ? 'D' : o === side ? 'W' : 'L';
+const findGame = (date, a, b) => allPresets().find(p => p.game?.date === date && [p.game.home?.name, p.game.away?.name].includes(a) && (!b || [p.game.home?.name, p.game.away?.name].includes(b)));
+// one team's chain: each result today -> that team's next match, decoded in full. pre = the next match's game if known; oppToday = the opponent's own game today if known
+function chainSide(g, R0, sd, st, c, pre, oppToday) {
+  const me = g[sd], nx = me.next, venue = nx.venue === 'away' ? 'away' : 'home', oppSide = venue === 'home' ? 'away' : 'home';
+  let oppRecs = [], oppNote = '';
+  if (oppToday) { const os = oppToday.home.name === nx.opp ? 'home' : 'away', OR = GE.analyze(oppToday, st);
+    if (!OR.error && OR.outs) { const oo = OR.lean || OR.ranked[0];
+      oppRecs = (oppToday.records || []).filter(r => r.side === os && !H2H.test(r.split || '')).map(r => ({ ...bumpRec(r, resFor(oo, os), c), side: oppSide }));
+      oppNote = `${nx.opp} ${oo === 'draw' ? 'draw' : resFor(oo, os) === 'W' ? 'win' : 'lose'} today (${OR.lean ? 'their lean' : 'their strongest result'})`; } }
+  const t = SPORTS[g.sport]?.teams?.find(([n]) => n.toLowerCase() === nx.opp.toLowerCase());
+  const base = pre ? clone(pre) : { ...clone(blank(g.sport)), date: nx.date, time: g.time, tz: g.tz, [venue]: { name: me.name, aliases: me.aliases, city: me.city, firstGame: me.firstGame }, [oppSide]: { name: nx.opp, aliases: t?.[1] || '', city: t?.[2] || '' }, records: [], people: [] };
+  const rows = [];
+  for (const o of R0.outs) {
+    const ng = clone(base), mine = (g.records || []).filter(r => r.side === sd && !H2H.test(r.split || '')).map(r => ({ ...bumpRec(r, resFor(o, sd), c), side: venue }));
+    ng.records = [...mine, ...(oppRecs.length ? oppRecs : pre ? (ng.records || []).filter(r => r.side === oppSide) : [])];
+    if (!pre) ng.people = (g.people || []).filter(p => p.role === 'coach' && p.side === sd).map(p => ({ ...p, side: venue }));
+    const NR = GE.analyze(ng, st); if (NR.error || !NR.outs) continue;
+    const top = NR.ranked[0];
+    rows.push({ o, top, lean: NR.lean, topLabel: NR.outcomes[top].label, z: NR.outcomes[top].z, pct: NR.outcomes[top].pct });
+  }
+  return { sd, me: me.name, nx, venue, rows, oppNote, pre: !!pre };
+}
+// the result today that sets up the clearest next matches (sum of each next match's strongest pull)
+function chainVerdict(R0, out) {
+  const score = o => out.reduce((a, x) => a + Math.max(0, x.rows.find(r => r.o === o)?.z || 0), 0);
+  const best = R0.outs.slice().sort((a, b) => score(b) - score(a))[0], pick = R0.lean || R0.ranked[0];
+  return { out, best, pick, agree: best === pick };
+}
+async function chainCompute() {
+  const g = S.game, c = cfg(), sides = ['home', 'away'].filter(sd => g[sd]?.next?.date && g[sd].next.opp && g[sd].next.date > g.date);
+  const key = JSON.stringify([g.date, g.home, g.away, g.records, g.people.filter(p => p.role === 'coach'), allPresets().length, R?.lean, R?.ranked?.[0]]);
+  if (!sides.length || !R || R.error) { CHAIN = { key, data: null, busy: false }; return; }
+  if (CHAIN.key === key && (CHAIN.data || CHAIN.busy)) return;
+  CHAIN = { key, data: null, busy: true };
+  const st = { ...engineSettings(), trials: 100 }, out = [];
+  for (const sd of sides) { await new Promise(r => setTimeout(r, 0)); const nx = g[sd].next; out.push(chainSide(g, R, sd, st, c, findGame(nx.date, g[sd].name, nx.opp)?.game || null, findGame(g.date, nx.opp)?.game || null)); }
+  if (CHAIN.key !== key) return;
+  CHAIN = { key, busy: false, data: chainVerdict(R, out) };
+  renderChain();
+}
+function renderChain() {
+  const box = $('chainBox'), note = $('chainNote'), d = CHAIN.data;
+  if (note) { note.hidden = !d; if (d) { note.className = 'chainnote ' + (d.agree ? 'yes' : 'no'); note.innerHTML = d.agree ? `<b>The next match backs today's pick</b> (${esc(R.outcomes[d.pick].label)})` : `<b>The next match points to ${esc(R.outcomes[d.best].label)}</b> instead`; } }
+  if (!box) return;
+  if (CHAIN.busy) { box.innerHTML = '<div class="chain-wait"><span class="spin" aria-hidden="true"></span>Decoding the next matches…</div>'; return; }
+  if (!d) { box.innerHTML = `<div class="empty-state"><h2>No next match yet</h2><a href="#setup" tabindex="-1"><button>Add next matches in Setup, step 3</button></a></div>`; return; }
+  box.innerHTML = `<div class="chain-verdict ${d.agree ? 'yes' : 'no'}"><span class="cv-l">Next match check</span><b>${d.agree ? `Backs today's pick: ${esc(R.outcomes[d.pick].label)}` : `Points to ${esc(R.outcomes[d.best].label)}, not ${esc(R.outcomes[d.pick].label)}`}</b></div>
+    <div class="chain-grid">${d.out.map(x => `<section class="chain-team"><header><span class="ct-from">${esc(x.me)}</span><span class="ct-arrow" aria-hidden="true">→</span><span class="ct-to">${x.venue === 'home' ? 'vs' : 'at'} ${esc(x.nx.opp)}</span><span class="ct-date num">${esc(GE.fmt(GE.pd(x.nx.date)))}</span></header>
+      ${x.oppNote ? `<div class="ct-note">${esc(x.oppNote)}</div>` : ''}
+      ${x.rows.map((r, i) => `<div class="ct-row${r.o === d.best ? ' best' : ''}" style="--i:${i}"><span class="ct-today" style="--c:${OC[r.o]}">${esc(R.outcomes[r.o].label)} today</span><span class="ct-next"><b style="color:${r.top === x.venue ? OC[x.sd] : r.top === 'draw' ? OC.draw : 'var(--ink-2)'}">${r.lean ? esc(r.topLabel) : 'No clear lean'}</b><span class="muted small">${r.lean ? '' : `${esc(r.topLabel)} strongest · `}beats ${pc(r.pct)}</span></span><span class="ct-bar"><span class="meter"><span data-w="${(r.pct * 100).toFixed(1)}"></span></span></span></div>`).join('')}</section>`).join('')}</div>`;
+  animateIn(box);
+}
+function renderPrediction() {
+  const body = $('predBody'), c = cfg();
+  if (!ready()) { body.innerHTML = emptyMatch('No match loaded', 'Load a match file I prepared, or pick two teams in Setup. The decode appears here.'); return; }
+  if (!R || R.error) { body.innerHTML = `<div class="card"><div class="empty-state"><h2>This match can't be decoded yet</h2><p class="muted">${esc(R?.error || 'Check the date and teams in Setup.')}</p><a href="#setup" tabindex="-1"><button class="pri">Open Setup</button></a></div></div>`; return; }
+  const hasRec = R.outcomes[R.outs[0]].entries.length, top = R.outcomes[R.ranked[0]], g = S.game;
+  const chips = [`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span class="chip">${esc(x)}</span>`).join('');
+  const [tw] = sword(top.z);
+  const tested = SEAS.filter(s => s.report), tk = tested.reduce((x, s) => x + s.report.lean.k, 0), tn = tested.reduce((x, s) => x + s.report.lean.n, 0), tm = tested.reduce((x, s) => x + s.report.lean.mu, 0);
+  const honest = `<p class="honest">${tn ? `Past seasons: leans right ${pc(tk / tn)}, guessing ${pc(tm / tn)}.` : 'For fun: strength is not a win chance.'}</p>`;
+  const twins = (() => { const by = new Map(); for (const b of R.base) if (b.ck && b.ph) { const k = b.ph + '|' + b.n; if (!by.has(k)) by.set(k, { ph: b.ph, n: b.n, cks: new Set(), cat: b.cat }); by.get(k).cks.add(b.ck); }
+    return [...by.values()].filter(x => x.cks.size > 1 && x.n > 9).sort((x, y) => y.cks.size - x.cks.size || x.n - y.n); })();
+  if (!whyTab || !R.outs.includes(whyTab)) whyTab = R.lean || R.ranked[0];
+  const readout = !hasRec
+    ? `<div class="lbl">Strongest connection</div><h2>Add records first</h2><p class="small muted">The decode needs records (wins, draws, losses) to turn each result into numbers. Add them in Setup, step 3.</p><div class="acts"><a href="#setup" tabindex="-1"><button class="pri">Open Setup</button></a></div>`
+    : `<div class="lbl">Strongest connection</div><h2>${R.lean ? `<em>${esc(top.label)}</em>` : 'No clear lean'}</h2>
+
+       ${honest}
+       `;
+  const fRow = f => `<div class="find"><span class="num">${nb(f.n)}</span><div><div class="o" style="color:${OC[f.o]}">${f.chain ? '<span class="tag ch">chain</span>' : ''}${f.link ? '<span class="tag jt">link</span>' : ''}${f.jersey ? '<span class="tag jt">jersey</span>' : ''}${f.own ? '<span class="tag jt">own team</span>' : ''}${esc(R.outcomes[f.o].label)}</div><div class="t">${esc(f.text)}</div></div></div>`;
+  const ahead = [], seenA = new Set(); for (const o of R.outs) for (const m of R.outcomes[o].matches) for (const h of m.sc.hits) if (h.cat === 'ahead' && h.hop === 0) { const t = `${cap(h.t)} → ${m.e.t}`; if (!seenA.has(t)) { seenA.add(t); ahead.push({ o, n: m.e.n, text: t }); } }
+  const why = R.findings.filter((f, i, a) => a.findIndex(x => x.n === f.n && x.o === f.o) === i);
+  const sp = R.scorerPick, more = (title, n, inner) => `<details class="more"><summary>${title}${n != null ? ` <span class="num muted">${n}</span>` : ''}</summary><div class="more-in">${inner}</div></details>`;
+  const bars = hasRec ? `<div class="rbars" role="group" aria-label="Result shares">${R.outs.map(o => { const x = R.outcomes[o]; return `<button class="rbar${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]}" data-why="${o}" aria-pressed="${whyTab === o}"><span class="nm">${esc(x.label)}</span><span class="pct" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</span><span class="meter"><span data-w="${(x.proj * 100).toFixed(1)}" data-wk="oc-${o}"></span></span></button>`; }).join('')}</div>
+    <dl class="sumrow">${R.scorePick ? `<div><dt>Score</dt><dd class="num">${esc(R.scorePick.label)}</dd></div>` : ''}${c.stat ? `<div><dt>Scorer</dt><dd>${sp ? `<a href="#players">${esc(sp.name)}</a>` : '<span class="muted">none clear</span>'}</dd></div>` : ''}</dl>` : '';
+  const lead = R.lean ? R.outcomes[R.lean] : null;
+  const hasNext = ['home', 'away'].some(sd => g[sd]?.next?.date && g[sd].next.opp);
+  const tabs = [['story', 'Story'], ['why', 'Links'], ['map', 'Map'], ['mind', 'Mind map'], ['scores', 'Scores'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext) && (k !== 'mind' || S.set.mindMap !== false));
+  if (!tabs.some(([k]) => k === dTab)) dTab = tabs[0][0];
+  const pane = (k, inner) => `<div class="pane" data-pane="${k}" role="tabpanel"${dTab === k ? '' : ' hidden'}>${inner}</div>`;
+  const narrowNote = typeof missNarrow === 'function' && missNarrow().length ? `<p class="dx-note">Your settings are narrower than the official decode · <a href="#settings">Settings</a></p>` : '';
+  body.innerHTML = `<section class="hero2 dx">
+    ${dxHeadHTML(R, g)}
+    ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}${dxWhyHTML(R)}
+      ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}
+      ${narrowNote}</div>
+      <div class="dx-right">${dxPastHTML(R)}${dxScoreHTML(R, c)}</div></div>` : `<div class="dx-left">${readout}</div>`}
+  </section>
+    ${hasRec ? plotHTML() : ''}
+    <section class="dash"><div class="dtabs" role="tablist" aria-label="Decode">${tabs.map(([k, l]) => `<button role="tab" data-dtab="${k}" aria-selected="${dTab === k}">${l}</button>`).join('')}<span class="mark" aria-hidden="true"></span></div>
+    ${hasRec ? pane('story', storyHTML(R)) : ''}
+    ${hasRec ? pane('why', dxLinksHTML(R)) : ''}
+    ${hasRec ? pane('map', '<div id="whyCard"></div>') : ''}
+    ${hasRec && S.set.mindMap !== false ? pane('mind', '<div id="mindBox"></div>') : ''}
+    ${hasRec && hasNext ? pane('chain', '<div id="chainBox"></div>') : ''}
+    ${hasRec ? pane('scores', R.scoresAll?.length ? scoreMap() : '<p class="muted">No scores decoded.</p>') : ''}
+    ${pane('more', `<div class="dx-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    ${why.length ? more('Key findings, as sentences', why.length, why.map(fRow).join('')) : ''}
+    ${c.stat && R.scorers.length ? more('Goalscorers', null, R.scorers.slice(0, 5).map(p => { const [w, cl] = sword(p.z); return `<div class="p"><div><b>${esc(p.name)}</b> <span class="muted small">${esc(nm(p.side))}</span></div><span class="sw ${cl}">${w}</span></div>`; }).join('') + '<a href="#players" class="link">All players</a>') : ''}
+    ${R.teamLinks?.length ? more('Team names, one link away', R.teamLinks.length, R.teamLinks.map(fRow).join('')) : ''}
+    ${ahead.length ? more('Next-match numbers', ahead.length, ahead.map(fRow).join('')) : ''}
+    ${twins.length ? more('Same value in two ciphers', twins.length, twins.slice(0, 8).map(x => `<div class="find"><span class="num">${nb(x.n)}</span><div><div class="o">${esc(x.ph)}</div><div class="t">${[...x.cks].map(k => esc(GE.CIPHERS[k]?.name || k)).join(' and ')}</div></div></div>`).join('')) : ''}
+    ${R.primeChains?.length ? more('Prime chains', R.primeChains.length, R.primeChains.slice(0, 20).map(c => `<div class="find"><span class="num">${nb(c.src.n)}</span><div><div class="o">${esc(c.src.t)}</div>${c.steps.map(st => `<div class="t">→ ${esc(st.t)}${st.srcs.length || st.feeds.length ? `. ${nb(st.n)} meets: ${[...st.srcs.map(esc), ...st.feeds.map(f => `<b style="color:${OC[f.o]}">${esc(f.t)}</b>`)].join('; ')}` : ''}</div>`).join('')}</div></div>`).join('')) : ''}
+    ${more('Where words and dates meet', null, '<div id="xref"></div>')}
+    ${more('Every number in this match', R.base.length, `<div class="scroll" style="max-height:560px;overflow:auto"><table><thead><tr><th class="n">Number</th><th>Source</th><th>Type</th></tr></thead><tbody>${R.base.slice().sort((a, b) => a.n - b.n).map(b => `<tr><td class="n">${nb(b.n)}</td><td>${esc(b.t)}</td><td>${esc(GE.CATS[b.cat])}</td></tr>`).join('')}</tbody></table></div>`)}
+    ${more('How the decode works', null, `<ol class="small" style="padding-left:20px;max-width:68ch">
+      <li>Names, phrases and dates around the match become numbers (ciphers, date sums, day counts).</li>
+      <li>Each result changes the records. Those new numbers are checked against everything decoded, including the next match.</li>
+      <li>A number counts more when different kinds of source meet on it, or when it is the team's own name.</li>
+      <li>Players never feed the result. They are decoded on their own in Players.</li>
+      <li>Random numbers are tried 300 times. "Beats random" says how often the real links score higher.</li>
+      <li>Shares compare the results. They are not win chances.</li></ol>`)}`)}</section>`;
+  moveMark(false);
+  if (hasRec && hasNext) { renderChain(); setTimeout(chainCompute, 60); }
+  renderWhy(); renderXref(); if (dTab === 'mind' && typeof drawMind === 'function') drawMind();
+  animateIn(body); stagger(body, '.find'); heroIn(body); watchHeadline();
+}
+// every decoded score as a heat grid: rows = home goals, columns = away goals, shade = how strongly it beats random
+function scoreMap() {
+  const all = R.scoresAll, hs = [...new Set(all.map(x => x.h))].sort((a, b) => a - b), as = [...new Set(all.map(x => x.a))].sort((a, b) => a - b), at = (h, a) => all.find(x => x.h === h && x.a === a);
+  const step = p => Math.max(0, Math.min(4, Math.floor((p - 0.5) / 0.1)));
+  const rank = new Map([...all].sort((x, y) => (x === R.scorePick) - (y === R.scorePick) || x.pct - y.pct).map((x, i) => [x, i])), stp = Math.min(22, 1000 / Math.max(1, all.length));
+  const cell = (h, a) => { const x = at(h, a); if (!x) return '<div class="sc0" aria-hidden="true"></div>'; const s = step(x.pct), lab = `${h}-${a}: ${R.outcomes[x.o].label}, beats ${pc(x.pct)} of random sets`;
+    return `<div class="scell s${s}${R.scorePick === x ? ' pick' : ''}" style="--i:${rank.get(x)};--st:${stp.toFixed(1)}ms" title="${esc(lab)}" role="img" aria-label="${esc(lab)}"><span class="num">${h}-${a}</span></div>`; };
+  return `<div class="card"><div class="hd"><div><h2 class="sec-title">Score map</h2><div class="sub">Darker = stronger links. Outlined = score pick.</div></div></div>
+    <div class="smap" style="--cols:${as.length}"><div class="sax"></div>${as.map(a => `<div class="sax num">${a}</div>`).join('')}
+    ${hs.map(h => `<div class="sax num">${h}</div>${as.map(a => cell(h, a)).join('')}`).join('')}</div>
+    <div class="slegend"><span class="muted small">${esc(nm('home'))} goals down, ${esc(nm('away'))} goals across</span><span class="ssteps"><span class="muted small">weaker</span>${[0, 1, 2, 3, 4].map(s => `<i class="s${s}"></i>`).join('')}<span class="muted small">stronger</span></span></div></div>`;
+}
+function renderWhy() {
+  const card = $('whyCard'); if (!card) return; const c = cfg();
+  const tabs = R.outs.map(o => `<button role="tab" data-why="${o}" aria-selected="${whyTab === o}">${esc(R.outcomes[o].label)}</button>`).join('');
+  let h = `<div class="pills" role="tablist" aria-label="Result to show">${tabs}</div>`;
+  const o = R.outcomes[whyTab];
+  h += o.matches.length ? `<div class="mleg small muted"><span><i class="dot" style="background:var(--home)"></i>${esc(nm('home'))}</span><span><i class="dot" style="background:var(--away)"></i>${esc(nm('away'))}</span><span><i class="dot" style="background:var(--draw)"></i>Neutral</span><span><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="currentColor" stroke-width="2.4"/></svg>exact</span><span><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/></svg>one link</span><span><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 4"/></svg>two links</span></div>${mapHTML(o.label)}${o.matches.length > 8 ? `<button class="link" data-more="1">${webMore ? 'Show fewer links' : `Show more links (${Math.min(o.matches.length, 16)} numbers)`}</button>` : ''}
+    <details class="more"><summary>All connections <span class="num muted">${o.matches.length}</span></summary><div class="more-in">${o.matches.map(connItem).join('')}</div></details>` : '<p class="muted">Nothing connects to this result yet.</p>';
+  const miss = o.entries.filter(e => !o.matches.some(m => m.e === e));
+  if (miss.length) h += `<details><summary>${miss.length} numbers with no connection</summary><ul class="small">${miss.map(e => `<li>${esc(e.t)}</li>`).join('')}</ul></details>`;
+  if (webData?.label !== o.label) webFocus = null;
+  card.innerHTML = h; card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap'); webData = o.matches.length ? { ...o, ctx: 'result' } : null; webVB = null; drawWeb();
+}
+function renderXref() {
+  const el = $('xref'); if (!el) return;
+  el.innerHTML = R.xref.slice(0, 16).map(x => { const feeds = [...new Set(x.feeds.map(f => f.label))];
+    return `<div class="xr"><div class="num">${nb(x.n)}</div><div>${x.srcs.slice(0, 5).map(s => `<span class="src" style="border-color:${s.owner === 'home' ? 'var(--home)' : s.owner === 'away' ? 'var(--away)' : 'var(--line)'}">${esc(short(s.key))}</span>`).join('')}${x.srcs.length > 5 ? `<span class="muted small"> +${x.srcs.length - 5}</span>` : ''}
+      <div class="muted small">${feeds.length ? `Supports ${feeds.map(f => `<b>${esc(f)}</b>`).join(' and ')}` : 'Not one of the record numbers'}</div></div></div>`; }).join('') || '<p class="muted">None yet.</p>';
+}
+$('predBody').addEventListener('click', e => {
+  const dt = e.target.closest('[data-dtab]'); if (dt) { setDTab(dt.dataset.dtab); return; }
+  const dg = e.target.closest('[data-dtab-go]'); if (dg) { setDTab(dg.dataset.dtabGo); document.querySelector('.dash')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (e.target.closest('[data-more]')) { webMore = !webMore; webFocus = null; renderWhy(); return; }
+  const w = e.target.closest('[data-why]');
+  if (w) { whyTab = w.dataset.why; document.querySelectorAll('.oc,.rbar,.rrow,.dx-seg').forEach(b => b.setAttribute('aria-pressed', b.dataset.why === whyTab)); document.querySelectorAll('.orbit .arc').forEach(a => a.classList.toggle('on', a.dataset.why === whyTab)); arcPicked = true; document.querySelector('.orbit')?.classList.add('picked'); if (!w.closest('#whyCard')) setDTab('map'); renderWhy(); if (w.classList.contains('oc') || w.classList.contains('rbar') || w.classList.contains('rrow') || w.classList.contains('dx-seg') || w.classList.contains('link')) $('whyCard')?.scrollIntoView?.({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
+  if (e.target.closest?.('#fxBtn')) { playAnalyzing(); return; }
+  if (e.target.id === 'saveBtn') savePick();
+  if (e.target.closest?.('#copyBtn')) copyWriteup();
+});
+
+const mapHTML = (label, player) => `<div class="webwrap">${mapBar(player)}<div class="wtip" hidden></div><div class="fig"><svg role="img" aria-label="Connection map for ${esc(label)}"></svg></div><div class="focus" hidden></div></div>`;
+;
+/* js/app/connection-map.js */
+/* ---------- connection map: animated, click to zoom into a connection ---------- */
+const mapRoot = () => document.querySelector('body > .webwrap.full, #pSheet > .webwrap.full') || document.querySelector('#pSheet[open] .webwrap') || document.querySelector(`#v-${typeof view === 'undefined' ? '' : view} .webwrap`);
+let webData = null, webFocus = null, webVB = null, webAnim = 0, webGeo = null, webDrawn = '';
+// map filters: exact links only, one team's sources only
+let webExact = false, webSide = 'all';
+const webKeep = h => (!webExact || !h.hop) && (webSide === 'all' || webData?.ctx === 'player' || h.owner === webSide);
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function setVB(svg, vb) { webVB = vb; svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' ')); }
+// cubic-bezier(.32,.72,0,1): the drawer curve, solved for x → y
+const bezier = (x1, y1, x2, y2) => t => { let u = t; for (let i = 0; i < 8; i++) { const x = 3 * (1 - u) ** 2 * u * x1 + 3 * (1 - u) * u * u * x2 + u ** 3 - t, dx = 3 * (1 - u) ** 2 * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u * u * (1 - x2); if (Math.abs(x) < 1e-5 || !dx) break; u = Math.min(1, Math.max(0, u - x / dx)); } return 3 * (1 - u) ** 2 * u * y1 + 3 * (1 - u) * u * u * y2 + u ** 3; };
+const easeDrawer = bezier(0.32, 0.72, 0, 1);
+function animVB(svg, to, ms = 400) {
+  cancelAnimationFrame(webAnim);
+  const from = webVB || to.slice();
+  if (reduceMotion()) { setVB(svg, to); return; }
+  const t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0) / ms), e = easeDrawer(k); setVB(svg, from.map((v, i) => v + (to[i] - v) * e)); if (k < 1) webAnim = requestAnimationFrame(step); };
+  webAnim = requestAnimationFrame(step);
+}
+function drawWeb() {
+  const fig = mapRoot()?.querySelector('.fig'); if (!fig || !webData) return;
+  const svg = fig.querySelector('svg'), Wd = fig.clientWidth; if (!Wd) return;
+  const wrap = mapRoot(), big = !!wrap?.classList.contains('full');
+  const pkS = sr => webData.ctx === 'result' && typeof isPeak === 'function' && (sr.edges || sr.sc.hits.map(h => ({ hit: h }))).some(e => R.outs.some(o => R.outcomes[o].label === webData.label && isPeak(o, e.hit)));
+  const ms = webData.matches.filter(m => m.sc.hits.some(webKeep)).sort((a, b) => pkS(b) - pkS(a)).slice(0, webMore ? 16 : 8), srcMap = new Map();
+  if (!ms.length) { svg.innerHTML = ''; svg.setAttribute('height', 90); fig.style.height = '90px'; fig.dataset.empty = 'No links match these filters'; webGeo = null; return; }
+  delete fig.dataset.empty;
+  ms.forEach((m, i) => { const seen = new Set(); for (const h of m.sc.hits) { if (!webKeep(h) || seen.has(h.key)) continue; seen.add(h.key); if (!srcMap.has(h.key)) srcMap.set(h.key, { key: h.key, owner: h.owner, edges: [], w: 0, hit: h }); const so = srcMap.get(h.key); so.edges.push({ i, hop: h.hop, hit: h }); so.w += h.wt; } });
+  const srcs = [...srcMap.values()].sort((a, b) => pkS(b) - pkS(a) || b.edges.length - a.edges.length || b.w - a.w).slice(0, webMore ? 28 : 14);
+  const narrow = Wd < 560, rowH = narrow ? 40 : big ? 54 : 46, rows = Math.max(srcs.length, ms.length), H = rows * rowH + 24;
+  const xs = narrow ? Wd * 0.6 : Wd * 0.4, xn = narrow ? Wd * 0.84 : Wd * 0.53, xr = xn + 26;
+  const yS = i => 12 + (i + 0.5) * (rows * rowH / Math.max(srcs.length, 1)), yN = i => 12 + (i + 0.5) * (rows * rowH / ms.length);
+  const col = o => o === 'home' ? 'var(--home)' : o === 'away' ? 'var(--away)' : 'var(--draw)';
+  const fs = narrow ? 14 : 16, fit = (t, px) => { const m = Math.max(6, Math.floor(px / (fs * 0.47))); return t.length > m ? t.slice(0, m - 1) + '…' : t; };
+  webGeo = { W: Wd, H, xs, xn, xr, narrow, srcs, ms, yS, yN };
+  const sig = `${webData.label}|${webExact}|${webSide}|${Wd}|${ms.map(m => m.e.n).join(',')}`, fresh = sig.split('|')[0] + ms.map(m => m.e.n).join(',') !== webDrawn;
+  webDrawn = sig.split('|')[0] + ms.map(m => m.e.n).join(',');
+  let edges = '', nodes = '';
+  let d = 0;
+  srcs.forEach((sr, si) => { for (const e of sr.edges) { const y1 = yS(si), y2 = yN(e.i), mx = (xs + xn) / 2;
+    edges += `<path class="edge${fresh ? ' draw' : ''}" data-s="${si}" data-n="${e.i}" data-hop="${e.hop}" d="M${xs + 7},${y1} C${mx},${y1} ${mx},${y2} ${xn - 22},${y2}" fill="none" stroke="${col(sr.owner)}" stroke-width="${e.hop ? 1.8 : 3}" pathLength="100" style="--d:${(d++ * 0.03).toFixed(2)}s"/>`; } });
+  srcs.forEach((sr, si) => { const y = yS(si); nodes += `<g class="snode node" data-focus="src:${si}" tabindex="0" role="button" aria-label="${esc(short(sr.key))}: show how it connects" style="--d:${(si * 0.04).toFixed(2)}s"><rect x="0" y="${y - 18}" width="${xs + 12}" height="36" rx="6" class="hit" fill="transparent"/><circle cx="${xs}" cy="${y}" r="7" fill="${col(sr.owner)}"/>${pkS(sr) ? `<circle cx="${xs}" cy="${y}" r="11" fill="none" stroke="#f5c76b" stroke-width="2.5"/>` : ''}<text x="${xs - 14}" y="${y + 5.5}" text-anchor="end" font-size="${fs}" fill="currentColor">${pkS(sr) ? '<tspan fill="#f5c76b" font-weight="700">PEAK · </tspan>' : ''}${esc(fit(short(sr.key), xs - 14 - (pkS(sr) ? 70 : 0)))}</text></g>`; });
+  ms.forEach((m, i) => { const y = yN(i); nodes += `<g class="nnode node" data-focus="num:${i}" tabindex="0" role="button" aria-label="${m.e.n}: ${esc(m.e.t)}. Show how it connects" style="--d:${(0.25 + i * 0.05).toFixed(2)}s"><circle class="halo" cx="${xn}" cy="${y}" r="28" fill="var(--accent)" opacity="0"/><circle cx="${xn}" cy="${y}" r="21" fill="var(--node)" stroke="var(--accent-line)" stroke-width="1.5"/><text x="${xn}" y="${y + 5}" text-anchor="middle" font-size="${narrow ? 13 : 15}" font-weight="700" fill="var(--node-ink)" style="stroke:none;font-family:var(--font-num)">${m.e.n}</text>${narrow ? '' : `<text class="rlab" x="${xr + 6}" y="${y + 5.5}" font-size="${fs}" fill="currentColor">${esc(fit(m.e.t, Wd - xr - 4))}</text>`}</g>`; });
+  svg.innerHTML = `<rect class="bg" x="-5000" y="-5000" width="10000" height="10000" fill="transparent"/><g class="edges">${edges}</g><g class="nodes">${nodes}</g>`;
+  svg.setAttribute('height', H); fig.style.height = H + 'px';
+  // always start from the whole map at its new size; a selected number re-zooms below (applyFocus)
+  cancelAnimationFrame(webAnim); setVB(svg, [0, 0, Wd, H]);
+  svg.classList.toggle('fresh', fresh);
+  if (fresh && !reduceMotion()) setTimeout(() => { svg.classList.remove('fresh'); svg.querySelectorAll('.edge.draw').forEach(p => { p.classList.remove('draw'); settleEdge(p); }); }, 1400);
+  else svg.querySelectorAll('.edge').forEach(p => { p.classList.remove('draw'); settleEdge(p); });
+  if (webFocus) applyFocus(false);
+}
+function settleEdge(p) { p.removeAttribute('pathLength'); const hop = +p.dataset.hop; if (hop === 1) p.setAttribute('stroke-dasharray', '6 4'); else if (hop === 2) p.setAttribute('stroke-dasharray', '2 4'); else p.removeAttribute('stroke-dasharray'); }
+function focusBox(sIdx, nIdx) {
+  const G = webGeo, ys = [...sIdx.map(G.yS), ...nIdx.map(G.yN)];
+  const panelW = G.narrow ? 0 : Math.min(480, G.W * 0.5), vw = G.W - panelW, H = G.H;
+  const cx0 = 0, cx1 = G.xn + 34, cy0 = Math.min(...ys) - 40, cy1 = Math.max(...ys) + 40;
+  const sc = Math.max(1, Math.min(vw / (cx1 - cx0), H / (cy1 - cy0), 2.2));
+  const w = G.W / sc, h = H / sc;
+  return [(cx0 + cx1) / 2 - (vw / 2) / sc, (cy0 + cy1) / 2 - h / 2, w, h];
+}
+function applyFocus(animate = true) {
+  const wrap = mapRoot(), fig = wrap?.querySelector('.fig'), svg = fig?.querySelector('svg'); if (!svg || !webGeo) return;
+  const panel = wrap.querySelector('.focus');
+  if (!webFocus) {
+    wrap.classList.remove('focused'); svg.querySelectorAll('.dim,.hot,.flow,.sel').forEach(el => el.classList.remove('dim', 'hot', 'flow', 'sel'));
+    panel.classList.remove('on'); setTimeout(() => { if (!webFocus) panel.hidden = true; }, reduceMotion() ? 0 : 450);
+    animVB(svg, [0, 0, webGeo.W, webGeo.H]); return;
+  }
+  const [type, idx] = webFocus.split(':'), i = +idx, G = webGeo;
+  if ((type === 'num' && !G.ms[i]) || (type === 'src' && !G.srcs[i])) { webFocus = null; return applyFocus(animate); }
+  let sIdx = [], nIdx = [];
+  if (type === 'num') { nIdx = [i]; G.srcs.forEach((s, si) => { if (s.edges.some(e => e.i === i)) sIdx.push(si); }); }
+  else { sIdx = [i]; nIdx = [...new Set(G.srcs[i].edges.map(e => e.i))]; }
+  svg.querySelectorAll('.edge').forEach(p => { const on = type === 'num' ? +p.dataset.n === i : +p.dataset.s === i; p.classList.toggle('dim', !on); p.classList.toggle('flow', on); });
+  svg.querySelectorAll('.snode').forEach(g => { const si = +g.dataset.focus.split(':')[1]; g.classList.toggle('dim', !sIdx.includes(si)); g.classList.toggle('sel', type === 'src' && si === i); });
+  svg.querySelectorAll('.nnode').forEach(g => { const ni = +g.dataset.focus.split(':')[1]; g.classList.toggle('dim', !nIdx.includes(ni)); g.classList.toggle('sel', type === 'num' && ni === i); });
+  wrap.classList.add('focused');
+  panel.innerHTML = type === 'num' ? focusNum(i) : focusSrc(i);
+  panel.hidden = false; requestAnimationFrame(() => panel.classList.add('on')); panel.scrollTop = 0;
+  if (animate) animVB(svg, focusBox(sIdx, nIdx)); else setVB(svg, focusBox(sIdx, nIdx));
+}
+function letterRow(ph, ck) {
+  const L = GE.letters(ph, ck), digits = (String(ph).match(/\d+/g) || []).map(Number);
+  return `<div class="lrow">${L.map(([c, v]) => `<span><b>${esc(c)}</b><i>${v}</i></span>`).join('')}${digits.map(n => `<span><b>${n}</b><i>${n}</i></span>`).join('')}</div>`;
+}
+function explainHit(h) {
+  const kind = h.hop === 0 ? 'Exact match' : h.hop === 1 ? 'One step away' : 'Two steps away';
+  let body = '';
+  if (h.ph) body = `<p class="xs"><b>"${esc(h.ph)}"</b> = <b class="xv">${GE.gem(h.ph, h.ck)}</b> <span class="muted">in ${esc(GE.CIPHERS[h.ck]?.name || '')}</span></p>${letterRow(h.ph, h.ck)}`;
+  else if (h.span) body = `<p class="xs">From <b>${esc(GE.fmt(h.span.from))}</b> to <b>${esc(GE.fmt(h.span.to))}</b> is <b class="xv">${esc(h.span.read)}</b></p>`;
+  else body = `<p class="xs">${esc(h.t)}</p>`;
+  const steps = h.chain.length ? `<ol class="steps">${h.chain.map(c => `<li>${esc(c)}</li>`).join('')}</ol>` : '';
+  const where = [GE.CATS[h.cat] || h.cat, h.owner ? `${nm(h.owner)}${h.person ? ` (${h.person})` : ''}` : ''].filter(Boolean).join(' · ');
+  const ch = h.chainWith ? `<p class="chainp"><span class="tag ch">chain</span> The same span also gives <b>${h.chainWith.x.n}</b> (${esc(h.chainWith.x.t.split(' (')[0])}), which is ${esc(h.chainWith.fact)}.</p>` : '';
+  return `<div class="xh"><div class="xk"><span class="tag ${h.hop === 0 ? '' : h.hop === 1 ? 'l' : 'l2'}">${kind}</span><span class="xw">${esc(where)}</span></div>${body}${steps}${ch}</div>`;
+}
+function focusNum(i) {
+  const m = webGeo.ms[i], o = webData, n = m.sc.hits.length;
+  return `<div class="fhd"><button class="link" data-back>← Back to the map</button><button data-num="${m.e.n}">Number properties</button></div>
+    <div class="fbig">${m.e.n}</div><h3>${esc(m.e.t)}</h3><p class="fsub">${o.ctx === 'player' ? `If ${esc(o.label)} scores` : `If it's a ${esc(o.label)}`} · ${n} connection${n > 1 ? 's' : ''}</p>
+    ${m.sc.hits.map(explainHit).join('')}`;
+}
+function focusSrc(si) {
+  const s = webGeo.srcs[si], nums = [...new Set(s.edges.map(e => e.i))];
+  return `<div class="fhd"><button class="link" data-back>← Back to the map</button></div>
+    <h3 style="font-size:24px">${esc(short(s.key))}</h3>${explainHit(s.hit)}
+    <h3 style="margin-top:14px">Reaches ${nums.length} number${nums.length > 1 ? 's' : ''} for ${esc(webData.ctx === 'player' ? webData.label : webData.label)}</h3>
+    ${nums.map(n => { const m = webGeo.ms[n]; return `<button class="reach" data-focus="num:${n}"><span class="rn">${m.e.n}</span><span>${esc(m.e.t)}</span></button>`; }).join('')}`;
+}
+let webMore = false;
+function setFocus(f) { webFocus = f; applyFocus(true); }
+document.addEventListener('click', e => {
+  const wrap = e.target.closest('.webwrap'); if (!wrap) return;
+  const f = e.target.closest('[data-focus]'); if (f) { e.preventDefault(); setFocus(f.dataset.focus === webFocus ? null : f.dataset.focus); return; }
+  if (e.target.closest('[data-back]') || e.target.classList?.contains('bg')) { setFocus(null); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && webFocus && $('drawer').hidden) { e.preventDefault(); setFocus(null); return; }
+  if (e.key === 'Escape' && document.querySelector('.webwrap.full')) { e.preventDefault(); setFull(document.querySelector('.webwrap.full'), false); return; }
+  const f = e.target.closest?.('.webwrap [data-focus]'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setFocus(f.dataset.focus); }
+});
+document.addEventListener('mouseover', e => {
+  const svg = e.target.closest?.('.webwrap svg'); if (!svg || webFocus) return;
+  svg.querySelectorAll('.hot').forEach(x => x.classList.remove('hot'));
+  const g = e.target.closest('[data-focus]'); svg.classList.toggle('hovering', !!g); if (!g) return;
+  const [t, i] = g.dataset.focus.split(':');
+  const es = [...svg.querySelectorAll(`.edge[data-${t === 'num' ? 'n' : 's'}="${i}"]`)]; es.forEach(p => p.classList.add('hot'));
+  const on = new Set([g.dataset.focus, ...es.map(p => t === 'num' ? 'src:' + p.dataset.s : 'num:' + p.dataset.n)]);
+  svg.querySelectorAll('.node').forEach(n => n.classList.toggle('hot', on.has(n.dataset.focus)));
+  showTip(g, t, +i, es.length);
+});
+document.addEventListener('mouseout', e => { const g = e.target.closest?.('.webwrap [data-focus]'); if (g && !g.contains(e.relatedTarget)) hideTip(); });
+document.addEventListener('mousemove', e => { const tip = document.querySelector('.webwrap .wtip:not([hidden])'); if (!tip) return; const r = tip.parentElement.getBoundingClientRect(); let x = e.clientX - r.left + 16, y = e.clientY - r.top + 16; if (x + tip.offsetWidth > r.width - 8) x = e.clientX - r.left - tip.offsetWidth - 12; tip.style.transform = `translate(${x}px,${y + tip.parentElement.scrollTop}px)`; });
+function showTip(g, t, i, shown) {
+  const wrap = g.closest('.webwrap'), tip = wrap?.querySelector('.wtip'); if (!tip || !webGeo) return;
+  if (t === 'num') { const m = webGeo.ms[i]; if (!m) return; const n = m.sc.hits.filter(webKeep).length; tip.innerHTML = `<b>${m.e.n}</b> ${esc(m.e.t)}<span>${n} connection${n > 1 ? 's' : ''}${n > shown ? ` (${shown} on the map)` : ''} · click for all</span>`; }
+  else { const s = webGeo.srcs[i]; if (!s) return; const k = new Set(s.edges.map(e => e.i)).size; tip.innerHTML = `<b>${esc(short(s.key))}</b><span>reaches ${k} number${k > 1 ? 's' : ''} · click for details</span>`; }
+  tip.hidden = false;
+}
+function hideTip() { document.querySelectorAll('.webwrap .wtip').forEach(t => { t.hidden = true; }); document.querySelectorAll('.webwrap svg .node.hot').forEach(n => n.classList.remove('hot')); }
+// toolbar: filters and full screen
+function mapBar(player) {
+  const b = (attr, v, label, on) => `<button type="button" data-${attr}="${v}" aria-pressed="${on}">${esc(label)}</button>`;
+  return `<div class="webbar"><div class="seg" role="group" aria-label="Which links">${b('mf', 'all', 'All links', !webExact)}${b('mf', 'exact', 'Exact only', webExact)}</div>
+    ${player ? '' : `<div class="seg" role="group" aria-label="Which team">${b('ms', 'all', 'Both teams', webSide === 'all')}${b('ms', 'home', nm('home'), webSide === 'home')}${b('ms', 'away', nm('away'), webSide === 'away')}</div>`}
+    <button type="button" class="wfull" data-full aria-pressed="false">Full screen</button></div>`;
+}
+function setFull(wrap, on) {
+  // full screen lifts the map to <body>, out of the page's layers, and puts it back on close
+  if (on && !wrap._ph) { wrap._ph = document.createComment('map'); wrap.before(wrap._ph); (wrap.closest('#pSheet') || document.body).append(wrap); }
+  if (!on && wrap._ph) { wrap._ph.replaceWith(wrap); wrap._ph = null; }
+  wrap.classList.toggle('full', on); document.body.classList.toggle('mapfull', on);
+  const b = wrap.querySelector('[data-full]'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? 'Close full screen' : 'Full screen'; }
+  webVB = null; webDrawn = ''; requestAnimationFrame(() => drawWeb());
+}
+document.addEventListener('click', e => {
+  const wrap = e.target.closest('.webwrap'); if (!wrap) return;
+  const mf = e.target.closest('[data-mf]'), msd = e.target.closest('[data-ms]');
+  if (mf || msd) { if (mf) webExact = mf.dataset.mf === 'exact'; if (msd) webSide = msd.dataset.ms;
+    wrap.querySelectorAll('[data-mf]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.mf === 'exact') === webExact));
+    wrap.querySelectorAll('[data-ms]').forEach(x => x.setAttribute('aria-pressed', x.dataset.ms === webSide));
+    webFocus = null; hideTip(); cancelAnimationFrame(webAnim); wrap.classList.remove('focused'); const pn = wrap.querySelector('.focus'); if (pn) { pn.classList.remove('on'); pn.hidden = true; }
+    webVB = null; webDrawn = ''; drawWeb(); return; }
+  if (e.target.closest('[data-full]')) setFull(wrap, !wrap.classList.contains('full'));
+}, true);
+const webRO = new ResizeObserver(() => drawWeb()); webRO.observe($('predBody')); webRO.observe($('playersBody'));
+;
+/* js/app/players.js */
+/* ---------- players: decoded separately from the match result ---------- */
+let selPlayer = null;
+function renderPlayers() {
+  const body = $('playersBody'), c = cfg();
+  if (!ready() || !R || R.error) { body.innerHTML = emptyMatch('No match loaded', 'Load a match file or pick two teams in Setup. Each player is then decoded on his own.'); return; }
+  if (!c.stat) { body.innerHTML = `<div class="card"><div class="empty-state"><h2>No player decode for this sport</h2><p class="muted">This sport has no scoring stat set. Choose one in Setup to decode players.</p></div></div>`; return; }
+  const ps = R.scorers;
+  if (!ps.length) { body.innerHTML = `<div class="card"><div class="empty-state"><h2>No players yet</h2><p class="muted">Add players with their ${esc(c.stat)} in Setup, step 2. Each one is decoded with his own name, birthday, goal dates and jersey.</p><a href="#setup" tabindex="-1"><button class="pri">Add players in Setup</button></a></div></div>`; return; }
+  if (selPlayer && !ps.some(p => p.name === selPlayer)) selPlayer = null;
+  if (!selPlayer && $('pSheet')?.open) { $('pSheet').close(); document.documentElement.classList.remove('ps-lock'); }
+  const sp = R.scorerPick, shirt = p => g0(p.name)?.jersey, g0 = n => (S.game.people || []).find(x => x.name === n);
+  // strength ring: 0-100, records + name links + season goals ranked in this match (or share of random sets beaten, if the mix is off)
+  const ring = (p, big) => { const r = 22, C = 2 * Math.PI * r, L = C * p.pct; return `<svg class="pring${big ? ' big' : ''}" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/><circle class="pr-arc" cx="28" cy="28" r="${r}" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${L.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 28 28)"/><text x="28" y="32" text-anchor="middle">${Math.round(p.pct * 100)}</text></svg>`; };
+  const card = p => { const open = p.name === selPlayer, j = shirt(p);
+    return `<div class="pc${open ? ' open' : ''}${sp === p ? ' pick' : ''}" style="--c:${OC[p.side] || 'var(--draw)'}">
+      <button class="pc-head" data-player="${esc(p.name)}" aria-haspopup="dialog">
+        <span class="pc-sh num">${j !== '' && j != null ? esc(j) : '–'}</span>
+        <span class="pc-main"><span class="pc-nm">${esc(p.name)}${sp === p ? '<em>Pick</em>' : p.solid ? '<em class="solid">Solid</em>' : p.form === false ? `<em class="cold">${p.gs > 0 ? `No goal in ${p.drought} days` : 'No goal this season'}</em>` : ''}</span><span class="pc-top">${esc(pTeaser(p.findings[0]?.text) || 'No connection yet')}</span></span>
+        ${ring(p)}<span class="pc-chev" aria-hidden="true"></span></button></div>`; };
+  const team = sd => { const tp = ps.filter(p => p.side === sd); return tp.length ? `<section class="pteam" style="--c:${OC[sd]}"><header><b>${esc(nm(sd))}</b><span>${tp.length} player${tp.length === 1 ? '' : 's'}</span></header>${tp.sort((a, b) => b.pct - a.pct).map(card).join('')}</section>` : ''; };
+  body.innerHTML = `${sp ? `<button class="pbanner" data-player="${esc(sp.name)}" style="--c:${OC[sp.side] || 'var(--draw)'}"><span class="pb-sh num">#${esc(shirt(sp) ?? '–')}</span><span class="pb-main"><span class="eyebrow">Scorer pick</span><span class="pb-nm">${esc(sp.name)}</span><span class="pb-top">${esc(pTeaser(sp.findings[0]?.text) || '')}</span></span>${ring(sp, true)}</button>` : `<div class="pbanner none"><span class="pb-main"><span class="eyebrow">Scorer pick</span><span class="pb-nm">No clear pick</span></span></div>`}
+    ${(() => { const so = ps.filter(p => p.solid); return so.length ? `<div class="psolid"><span class="eyebrow">Solid players</span><div class="psolid-row">${so.map(p => `<button data-player="${esc(p.name)}" style="--c:${OC[p.side] || 'var(--draw)'}"><b>${esc(p.name)}</b><span>${esc(nm(p.side))} · ${Math.round(p.pct * 100)}</span></button>`).join('')}</div><p class="psub">Solid = stands clearly above this match's other players (1.5 or more standard deviations above the average strength), at most 3. The scorer pick is the top one.</p></div>` : `<div class="psolid none"><span class="eyebrow">Solid players</span><p class="psub">No player stands clearly above the rest in this match.</p></div>`; })()}
+    <div class="pcols">${team('home')}${team('away')}</div>
+    <div class="card" id="afterBox"></div>`;
+  renderAfter(); if ($('pSheet')?.open) renderPlayerDetail(); animateIn(body); stagger(body, '.pc');
+}
+;
+/* js/app/after-match.js */
+/* ---------- after the match: what fitted the real score and scorers ---------- */
+function renderAfter() {
+  const el = $('afterBox'); if (!el || !R || R.error) return;
+  const g = S.game, res = g.result || {}, names = [...new Set([...R.scorers.map(p => p.name), ...(g.people || []).filter(p => p.name && p.role === 'player').map(p => p.name)])];
+  const sc = res.scorers || [], has2 = res.home !== '' && res.home != null && res.away !== '' && res.away != null;
+  let out = '';
+  if (has2 || sc.length) {
+    const L = [];
+    if (has2) {
+      const h = +res.home, a = +res.away, o = h > a ? 'home' : h < a ? 'away' : R.outs.includes('draw') ? 'draw' : null;
+      if (o && R.outcomes[o]) { const rk = R.ranked.indexOf(o) + 1; L.push(`<div><b>Result: ${esc(R.outcomes[o].label)}.</b> The app ranked it ${rk} of ${R.ranked.length}${R.lean ? ` (it leaned ${esc(R.outcomes[R.lean].label)})` : ' (no lean)'}. Its share was ${pc(R.outcomes[o].proj)}.</div>`); }
+      const all = R.scoresAll || [], i = all.findIndex(x => x.h === h && x.a === a);
+      L.push(i >= 0 ? `<div><b>Score ${h}-${a}:</b> ranked ${i + 1} of ${all.length} scores, beating ${pc(all[i].pct)} of random sets.${R.scorePick ? ` The score pick was ${esc(R.scorePick.label)}.` : ''}</div>` : `<div><b>Score ${h}-${a}:</b> outside the scores the app decodes.</div>`);
+    }
+    for (const n of sc) {
+      const i = R.scorers.findIndex(x => x.name === n), p = R.scorers[i];
+      if (!p) { L.push(`<div><b>${esc(n)}:</b> not decoded (add his ${esc(cfg().stat || 'goals')} in Setup).</div>`); continue; }
+      const [w] = sword(p.z), hit = p.matches.map(m => m.e.t);
+      L.push(`<div><b>${esc(n)}:</b> ranked ${i + 1} of ${R.scorers.length} players (${w}, ${p.mix ? `strength ${Math.round(p.pct * 100)}` : `beats ${pc(p.pct)}`}).${hit.length ? ` Numbers that came true and were connected: ${esc(hit.slice(0, 4).join('; '))}.` : ''}${p.findings[0] ? ` Top decode: ${esc(p.findings[0].text)}` : ''}</div>`);
+    }
+    out = `<div class="small" style="display:grid;gap:8px;margin-top:12px">${L.join('')}</div>`;
+  }
+  el.innerHTML = `<div class="hd"><div><h2>After the match</h2><div class="sub">Final score and scorers. Saved to your track record.</div></div></div>
+    <div class="grid"><label>${esc(nm('home'))}<input type="number" min="0" data-after="home" value="${esc(res.home ?? '')}"></label><label>${esc(nm('away'))}<input type="number" min="0" data-after="away" value="${esc(res.away ?? '')}"></label></div>
+    <div class="checks" style="margin-top:10px">${names.map(n => `<label><input type="checkbox" data-scored="${esc(n)}"${sc.includes(n) ? ' checked' : ''}>${esc(n)}</label>`).join('')}</div>${out}`;
+}
+$('playersBody').addEventListener('change', e => {
+  const t = e.target; if (!t.dataset.after && !t.dataset.scored) return;
+  const g = S.game, r = g.result = { home: '', away: '', scorers: [], ...(g.result || {}) };
+  if (t.dataset.after) r[t.dataset.after] = t.value === '' ? '' : +t.value;
+  else r.scorers = t.checked ? [...new Set([...r.scorers, t.dataset.scored])] : r.scorers.filter(x => x !== t.dataset.scored);
+  const pk = S.picks.find(p => p.date === g.date && p.home === nm('home') && p.away === nm('away'));
+  if (pk && r.home !== '' && r.away !== '') { const h = +r.home, a = +r.away; pk.result = h > a ? 'home' : h < a ? 'away' : pk.outs.includes('draw') ? 'draw' : null; pk.finalScore = `${h}-${a}`; if (pk.scorer) pk.scored = r.scorers.includes(pk.scorer); persist(true); }
+  else persist();
+  renderAfter();
+});
+;
+/* js/app/ask-claude.js */
+/* ---------- ask Claude (needs the sample permission; hidden when not available) ---------- */
+let SAMPLE = null; const askReady = (async () => { try { SAMPLE = window.claude?.use ? await window.claude.use('sample') : null; } catch (e) { SAMPLE = null; } document.body.classList.toggle('can-ask', !!SAMPLE); })();
+const askErr = e => e?.code === 'not_granted' ? 'Claude is switched off for this page (Permissions menu).' : e?.code === 'rate_limited' ? 'Too many requests. Try again in a minute.' : 'Claude did not answer. Try again.';
+async function askStory(btn) {
+  const p = R?.scorers.find(x => x.name === selPlayer), out = $('storyOut'); if (!p || !SAMPLE || !out) return;
+  const lang = $('storyLang')?.value === 'bg' ? 'Bulgarian' : 'English', g = S.game;
+  const facts = [...p.findings.map(f => f.text), ...(p.story || []).slice(0, 8).map(x => x.text), ...(p.echo || []).map(e => `"${e.mine.t}" = ${e.n}, same as "${e.theirs.t}"`), ...(p.all || []).slice(0, 25).map(x => `"${x.read.t}" = ${x.n} (${GE.CIPHERS[x.read.ck].short}) = ${x.src}`)];
+  const prompt = `You write short gematria decodes of football matches in the style of Gematrinator: a story that ties a player's name to the date and events. Write in ${lang}, plain words, 120-180 words, no emoji, no betting advice. Use ONLY the facts below; do not invent numbers or dates. End with one sentence saying these links were found by the app and are not predictions.
+Match: ${nm('home')} vs ${nm('away')}, ${g.date}. Player: ${p.name} (${nm(p.side)}).
+Facts:
+- ${facts.join('\n- ')}`;
+  btn.disabled = true; out.textContent = 'Thinking…';
+  try { const r = await SAMPLE(prompt, { onText: ({ text }) => { out.textContent = text; }, cache: false }); out.textContent = r.text; }
+  catch (e) { out.textContent = askErr(e); } finally { btn.disabled = false; }
+}
+async function askFill(i, btn) {
+  const g = S.game, p = g.people?.[i]; if (!p?.name || !SAMPLE) return toast(p?.name ? 'Ask Claude is not available here' : 'Type the name first');
+  const st = cfg().stat || 'goals', club = nm(p.side === 'away' ? 'away' : 'home');
+  const prompt = `Give facts about the ${SPORTS[g.sport]?.label || ''} player or coach "${p.name}" of ${club}, as they stood just BEFORE ${g.date}. Reply with JSON only, these keys, null when you are not sure (never guess):
+{"role":"player|coach","born":"YYYY-MM-DD","jersey":number,"signed":"YYYY-MM-DD date he joined ${club}","debut":"YYYY-MM-DD first competitive game for ${club}","firstGoal":"YYYY-MM-DD first ${st} for ${club}","gpClub":number games for ${club} all competitions,"gsClub":number ${st} for ${club} all competitions,"gs":number league ${st} this season,"ga":number career ${st} all clubs,"gp":number career games,"lastGoal":"YYYY-MM-DD his last ${st}","aliases":"nicknames, comma separated"}`;
+  btn.disabled = true; const old = btn.textContent; btn.textContent = 'Asking Claude…';
+  try {
+    const r = await SAMPLE.json(prompt, { modelTier: 'complex' }), filled = [];
+    const okDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) && String(v) < g.date;
+    for (const k of ['born', 'signed', 'debut', 'firstGoal', 'lastGoal']) if ((p[k] === '' || p[k] == null) && okDate(r?.[k])) { p[k] = r[k]; filled.push(k); }
+    for (const k of ['jersey', 'gpClub', 'gsClub', 'gs', 'ga', 'gp']) if ((p[k] === '' || p[k] == null) && Number.isFinite(+r?.[k]) && r[k] !== null && r[k] !== '') { p[k] = Math.max(0, Math.round(+r[k])); filled.push(k); }
+    if (!p.aliases && typeof r?.aliases === 'string') { p.aliases = r.aliases.slice(0, 200); filled.push('aliases'); }
+    if (!p.role && (r?.role === 'player' || r?.role === 'coach')) p.role = r.role;
+    touch(); renderSetup(); toast(filled.length ? `Filled ${filled.length} fields from Claude's memory. Check them: recent stats can be out of date` : 'Claude was not sure of anything new');
+  } catch (e) { toast(askErr(e)); } finally { btn.disabled = false; btn.textContent = old; }
+}
+// links by level: gold = rare and about this match, silver = fairly rare or one prime/composite step, bronze = common
+// each link is one row: his phrase | the number | what it matches
+const lvSplit = t => { const m = /^"(.+)" = (\d+) \((.+)\)$/.exec(t || ''); return m ? { main: m[1], n: +m[2], sub: m[3] } : null; };
+function lvSide(t) {
+  const q = lvSplit(t); if (q) return `<span class="lvq">${esc(q.main)}</span><span class="lvsub">${esc(q.sub)}</span>`;
+  const d = /^(.*?) \(([^()]*→[^()]*)\)$/.exec(t || '');
+  return d ? `<span class="lvt">${esc(d[1])}</span><span class="lvsub">${esc(d[2])}</span>` : `<span class="lvt">${esc(t)}</span>`;
+}
+// one link as a plain sentence: NAME "phrase" (cipher) / MATCHES what it equals
+function levelsHTML(p) {
+  const L = p.levels; if (!L || !L.list.length) return '';
+  const side = (t, lab) => { const q = lvSplit(t), d = !q && /^(.*?) \(([^()]*→[^()]*)\)$/.exec(t || '');
+    return `<div class="lvline"><span class="lvlab">${lab}</span><span class="lvbody">${q ? `<span class="lvq">“${esc(q.main)}”</span> <span class="lvpill">${esc(q.sub)}</span>` : `<span class="lvt">${esc(d ? d[1] : t)}</span>${d ? `<span class="lvsub">${esc(d[2])}</span>` : ''}`}</span></div>`; };
+  const row = x => { const m = lvSplit(x.mine);
+    return `<li class="lvrow lv-${x.level[0]}"><div class="lvn">${m ? m.n : x.n}</div><div class="lvbodies">${side(x.mine, m ? 'His name' : 'His number')}${side(x.src, 'Matches')}${x.via ? `<div class="lvline"><span class="lvlab">Via</span><span class="lvbody lvsub">${esc(x.via)}</span></div>` : ''}</div></li>`; };
+  const pick = l => { const seen = new Set(); return L.list.filter(x => x.level === l && !seen.has(x.n + x.mine) && seen.add(x.n + x.mine)); };
+  const g = pick('gold').slice(0, 12), s = pick('silver').slice(0, 12), b = pick('bronze').slice(0, 30);
+  const first = g.length ? 'g' : s.length ? 's' : 'b';
+  const tab = (k, lab, n, shown) => !n ? '' : !shown ? `<span class="lvc lv-off" title="Common links are counted but not listed">${n} ${lab}</span>` : `<button class="lvc lv-${k}${k === first ? ' on' : ''}" data-lvtab="${k}" aria-pressed="${k === first}">${n} ${lab}${shown < n ? ` <small>(top ${shown})</small>` : ''}</button>`;
+  return `<section class="lvbox" data-show="${first}"><header class="lvhead"><div><b>Strongest links</b><div class="psub">Where a reading of his name equals a number from this match.</div></div></header>
+    <div class="lvcounts" role="group" aria-label="Link level">${tab('g', 'gold', L.gold, g.length)}${tab('s', 'silver', L.silver, s.length)}${tab('b', 'bronze', L.bronze, b.length)}</div>
+    <p class="lvlegend"><b>Gold</b> rare and about this match · <b>Silver</b> fairly rare · <b>Bronze</b> common</p>
+    <ul class="lvrows">${[...g, ...s, ...b].map(row).join('')}</ul></section>`;
+}
+const pSec = (title, sub, n, body, open, id) => body ? `<details class="psec"${open ? ' open' : ''}${id ? ` id="${id}"` : ''}><summary><span class="psec-t"><b>${title}</b>${n != null ? `<span class="pcount">${n}</span>` : ''}</span>${sub ? `<span class="psub">${sub}</span>` : ''}</summary><div class="psec-b">${body}</div></details>` : '';
+// the card's one-line teaser: "phrase" = n → what it matches
+function pTeaser(t) { const m = /^"(.+)" = (\d+) \(([^)]+)\) matches (.+?)(?: \([^()]*→[^()]*\))?$/.exec(t || ''); return m ? `“${m[1]}” = ${m[2]} → ${m[4]}` : t; }
+// the player sheet: a centred panel over the page (a full-height sheet on phones); closing puts him back in the list
+function pSheet() {
+  let d = $('pSheet'); if (d) return d;
+  d = document.createElement('dialog'); d.id = 'pSheet'; d.className = 'psheet'; d.setAttribute('aria-labelledby', 'psTitle');
+  d.innerHTML = '<div class="ps-card" id="pDetail"></div>'; document.body.appendChild(d); webRO.observe(d);
+  d.addEventListener('cancel', e => { e.preventDefault(); if (($('drawer') && !$('drawer').hidden) || d.querySelector('.webwrap.full')) return; closePlayer(); });
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-psclose]')) { closePlayer(); return; } pClick(e); });
+  return d;
+}
+function openPlayer(name, from) {
+  selPlayer = name; const d = pSheet(); renderPlayerDetail();
+  const r = from?.getBoundingClientRect?.();
+  if (r) { d.style.setProperty('--ox', `${r.left + r.width / 2 - innerWidth / 2}px`); d.style.setProperty('--oy', `${r.top + r.height / 2 - innerHeight / 2}px`); }
+  d.classList.remove('closing'); if (!d.open) d.showModal(); document.documentElement.classList.add('ps-lock');
+  d.querySelector('.ps-card').scrollTop = 0; d.querySelector('[data-psclose]')?.focus({ preventScroll: true });
+}
+function closePlayer() {
+  const d = $('pSheet'); if (!d?.open || d.classList.contains('closing')) return; const name = selPlayer;
+  const done = () => { const dr = $('drawer'); if (dr && dr.parentElement === d) { dr.classList.remove('on'); dr.hidden = true; document.body.appendChild(dr); }
+    const fm = d.querySelector('.webwrap.full'); if (fm) setFull(fm, false);
+    d.classList.remove('closing'); d.close(); document.documentElement.classList.remove('ps-lock'); selPlayer = null; webFocus = null;
+    const head = [...document.querySelectorAll('#playersBody [data-player]')].find(x => x.dataset.player === name && x.classList.contains('pc-head'));
+    if (head) { head.focus({ preventScroll: true }); head.scrollIntoView?.({ behavior: 'auto', block: 'nearest' }); const pc = head.closest('.pc'); pc?.classList.remove('back'); void pc?.offsetWidth; pc?.classList.add('back'); } };
+  if (motionOff() || reduceMotion()) { done(); return; }
+  d.classList.add('closing'); setTimeout(done, 170);
+}
+function renderPlayerDetail() {
+  const p = R.scorers.find(x => x.name === selPlayer), el = $('pDetail'); if (!p || !el) return;
+  const [w] = sword(p.z), who = (S.game.people || []).find(x => x.name === p.name) || {}, st = cfg().stat || 'goals', col = OC[p.side] || 'var(--draw)';
+  const rank = [...R.scorers].sort((a, b) => b.pct - a.pct).indexOf(p) + 1, score = Math.round(p.pct * 100);
+  const fdate = d => { const x = new Date(d + 'T12:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
+  const one = st === 'goals' ? 'goal' : st.replace(/s$/, '');
+  const facts = [who.gs !== '' && who.gs != null && `${who.gs} ${st} this season`, who.ga !== '' && who.ga != null && `${who.ga} career`, who.lastGoal && `Last ${one} ${fdate(who.lastGoal)}`, who.born && `Born ${fdate(who.born)}`].filter(Boolean);
+  const badge = R.scorerPick === p ? '<em class="ps-tag">Scorer pick</em>' : p.solid ? '<em class="ps-tag solid">Solid</em>' : p.form === false ? `<em class="ps-tag cold">${p.gs > 0 ? `No ${one} in ${p.drought} days` : `No ${one} this season`}</em>` : '';
+  const R2 = 30, C = 2 * Math.PI * R2;
+  const ring = `<svg class="ps-ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${R2}" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="36" cy="36" r="${R2}" fill="none" stroke="var(--c)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C * p.pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/></svg>`;
+  const tile = (lab, v, note) => `<div class="ps-tile"><span>${lab}</span><b class="num">${Math.round(v * 100)}</b><i style="--v:${Math.round(v * 100)}%"></i>${note ? `<small>${note}</small>` : ''}</div>`;
+  const tiles = p.mix ? `<div class="ps-tiles">${tile('Records', p.mix.rec, `${p.matches.length} of ${p.entries.length} linked`)}${tile('Name links', p.mix.links, `${p.levels.gold} gold, ${p.levels.silver} silver`)}${tile(`Season ${st}`, p.mix.goals, `${p.gs} ${p.gs === 1 ? one : st}`)}</div>` : '';
+  const why = (p.findings || []).slice(0, 3);
+  const reach = p.matches.slice(0, 3);
+  const special = [
+    p.story?.length || p.echo?.length ? `<div class="jbox jstory"><span class="jnum">${(p.story[0] || p.echo[0]).n}</span><div><b>The story in his name</b><div class="muted small">${esc(p.story[0]?.theme || '')}</div>${[...new Set(p.echo.map(e => e.n))].map(n => { const es = p.echo.filter(e => e.n === n); return `<div>${esc(`${es[0].mine.ck ? `"${es[0].mine.t}" = ${n} (${GE.CIPHERS[es[0].mine.ck].short})` : `${es[0].mine.t} = ${n}`}, the same as ${es.map(e => `"${e.theirs.t}" (${GE.CIPHERS[e.theirs.ck].short})`).join(', ')}`)}</div>`; }).join('')}${p.story.slice(0, 8).map(x => `<div>${esc(x.text)}</div>`).join('')}</div></div>` : '',
+    p.deep?.length ? `<div class="jbox jstory"><span class="jnum">${p.deep[0].n}</span><div><b>Deep link</b><div class="muted small">${esc(p.deep[0].theme)}</div>${p.deep.slice(0, 4).map(x => `<div><b class="num">${x.n}</b>: ${x.ties.map(esc).join(' · ')}</div>`).join('')}</div></div>` : '',
+    p.dayName?.length ? `<div class="jbox"><span class="jnum">${p.dayName[0].n}</span><div><b>His name fits the day</b>${p.dayName.slice(0, 6).map(x => `<div>${esc(x.reads.slice(0, 3).map(r => `"${r.t}" = ${r.v} (${GE.CIPHERS[r.ck].short})`).join(', '))}${esc(x.how || '')} matches ${esc(x.day)}</div>`).join('')}</div></div>` : '',
+    p.spanDay?.length ? `<div class="jbox"><span class="jnum">${p.spanDay[0].n}</span><div><b>His span fits the day</b>${p.spanDay.slice(0, 4).map(x => `<div>${esc(x.text)}</div>`).join('')}</div></div>` : '',
+    p.twins?.length ? `<div class="jbox"><span class="jnum">${p.twins[0].n}</span><div><b>Birthday twin</b>${p.twins.slice(0, 4).map(x => `<div>${esc(`"${x.mine[0].t}" = ${x.n} (${GE.CIPHERS[x.mine[0].ck].short}) and "${x.theirs[0].t}" = ${x.n} (${GE.CIPHERS[x.theirs[0].ck].short}). The match is ${x.n} days ${x.how} ${x.famous}'s birthday (born ${x.born}).`)}</div>`).join('')}</div></div>` : '',
+    p.jersey ? `<div class="jbox"><span class="jnum">#${p.jersey.jersey}</span><div><b>Jersey decode</b>${p.jersey.why.map(x => `<div>${esc(x)}</div>`).join('')}</div></div>` : ''].join('');
+  const nSpecial = [p.story?.length || p.echo?.length, p.deep?.length, p.dayName?.length, p.spanDay?.length, p.twins?.length, p.jersey].filter(Boolean).length;
+  const unlinked = p.entries.filter(e => !p.matches.some(m => m.e === e));
+  el.style.setProperty('--c', col);
+  el.innerHTML = `<header class="ps-head">
+      <span class="ps-sh num">${who.jersey !== '' && who.jersey != null ? esc(who.jersey) : '–'}</span>
+      <div class="ps-who"><h2 id="psTitle">${esc(p.name)}</h2><p>${esc(nm(p.side))}${badge}</p></div>
+      <button class="ps-x" data-psclose aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </header>
+    <section class="ps-hero">
+      <div class="ps-score">${ring}<b class="num">${score}</b></div>
+      <div class="ps-say"><b>${esc(w)}</b><span>#${rank} of ${R.scorers.length} players</span></div>
+      ${tiles}
+    </section>
+    ${facts.length ? `<div class="ps-facts">${facts.map(f => `<span>${esc(f)}</span>`).join('')}</div>` : ''}
+    ${why.length ? `<section class="ps-sec"><h3>Best links</h3>${why.map(f => `<div class="ps-row"><b class="num">${esc(f.n)}</b><span>${esc(f.text)}</span></div>`).join('')}</section>` : '<p class="muted ps-none">None of his numbers connect yet.</p>'}
+    ${reach.length ? `<section class="ps-sec"><h3>He can reach today</h3>${reach.map(m => `<div class="ps-row"><b class="num">${m.e.n}</b><span>${esc(m.e.t)}</span><small>${m.sc?.hits?.length ?? 0} links</small></div>`).join('')}</section>` : ''}
+    <details class="ps-more"><summary>All details</summary><div class="ps-more-b">
+      ${levelsHTML(p)}
+      ${pSec('Special links', '', nSpecial, special, false)}
+      ${pSec('Every decode', '', p.findings.length, p.findings.map(f => `<div class="find"><span class="num">${nb(f.n)}</span><div class="t">${esc(f.text)}</div></div>`).join(''), false)}
+      ${pSec('Connection map', '', null, p.matches.length ? mapHTML(p.name, true) : '', false, 'pMapSec')}
+      ${pSec('Every record he can reach', '', p.matches.length, p.matches.map(connItem).join(''), false)}
+      ${pSec('Numbers equal to his name', '', p.all?.length, p.all?.length ? `<ul class="small">${p.all.slice(0, 80).map(x => `<li>${esc(`"${x.read.t}" = ${x.read.v} (${GE.CIPHERS[x.read.ck].short})`)} <span class="muted">=</span> ${esc(x.src)}</li>`).join('')}</ul>` : '', false)}
+      ${pSec('Numbers with no link', '', unlinked.length, unlinked.length ? `<ul class="small">${unlinked.map(e => `<li>${esc(e.t)}</li>`).join('')}</ul>` : '', false)}
+      <div class="askrow"><button data-ask="story">Ask Claude for the story</button><select id="storyLang" aria-label="Language"><option value="en">English</option><option value="bg">Български</option></select></div><div id="storyOut" class="small" style="white-space:pre-wrap;margin:8px 0" aria-live="polite"></div>
+    </div></details>`;
+  if (webData?.label !== p.name) webFocus = null;
+  webData = p.matches.length ? { label: p.name, matches: p.matches, ctx: 'player' } : null; webVB = null;
+  $('pMapSec')?.addEventListener('toggle', e => { if (e.target.open) drawWeb(); });
+}
+// clicks inside the list or the sheet
+function pClick(e) {
+  const lt = e.target.closest('[data-lvtab]'); if (lt) { const box = lt.closest('.lvbox'); box.dataset.show = lt.dataset.lvtab; box.querySelectorAll('[data-lvtab]').forEach(x => { x.classList.toggle('on', x === lt); x.setAttribute('aria-pressed', x === lt); }); return true; }
+  const ab = e.target.closest('[data-ask="story"]'); if (ab) { askStory(ab); return true; }
+  return false;
+}
+$('playersBody').addEventListener('click', e => {
+  if (pClick(e)) return;
+  const b = e.target.closest('[data-player]'); if (!b) return;
+  openPlayer(b.dataset.player, b.closest('.pc') || b);
+});
+;
+/* js/app/save-pick.js */
+/* ---------- save pick / write-up ---------- */
+function savePick() {
+  if (!R || R.error || !ready()) return toast('Pick both teams first');
+  const o = R.outcomes, f = k => Object.fromEntries(R.outs.map(x => [x, k(o[x])]));
+  S.picks.unshift({ v: 2, id: Date.now().toString(36), sport: S.game.sport, date: S.game.date, home: nm('home'), away: nm('away'), outs: R.outs, labels: f(x => x.label), scores: f(x => +x.score.toFixed(2)), edges: f(x => +x.edge.toFixed(2)),
+    raw: f(x => x.raw), z: f(x => +x.z.toFixed(3)), proj: f(x => +x.proj.toFixed(3)), lean: R.lean, scorer: R.scorerPick?.name || null, scorePick: R.scorePick?.label || null, chain: CHAIN.data && !CHAIN.busy ? CHAIN.data.best : null, finalScore: '', result: null, scored: null });
+  persist(true); renderTracker(); toast('Saved. Mark the result in Tracker after the match');
+}
+function writeup() {
+  const top = R.outcomes[R.ranked[0]];
+  const L = [`${R.dateLabel}: ${nm('home')} vs ${nm('away')}`, `${R.weekday} · Moon in ${S.game.moonOverride || R.sky.moon} · Sun in ${R.sky.sun}`, R.lean ? `Strongest connection: ${top.label} (${pc(top.proj)} of the connection strength)` : 'No clear lean', R.outs.map(o => `${R.outcomes[o].label} ${pc(R.outcomes[o].proj)}`).join(' · '), ''];
+  for (const o of R.outs) { const x = R.outcomes[o]; L.push(`${x.label}: ${pc(x.proj)}, ${sword(x.z)[0].toLowerCase()}`); for (const m of x.matches.slice(0, 6)) { L.push(`• ${m.e.t}`); for (const h of m.sc.hits.slice(0, 3)) L.push(`   ${h.t}${h.chain.length ? ' → ' + h.chain.join(' → ') : ''}`); } L.push(''); }
+  if (R.scorePick) L.push(`Score pick: ${R.scorePick.label}`, '');
+  if (R.findings.length) { L.push('Key findings:'); for (const f of R.findings.slice(0, 6)) L.push(`• ${f.text}`); L.push(''); }
+  if (R.scorerPick) { L.push(`Scorer pick: ${R.scorerPick.name}`); for (const m of R.scorerPick.matches) { L.push(`• ${m.e.t}`); for (const h of m.sc.hits.slice(0, 3)) L.push(`   ${h.t}${h.chain.length ? ' → ' + h.chain.join(' → ') : ''}`); } }
+  return L.join('\n');
+}
+async function copyWriteup() { try { await navigator.clipboard.writeText(writeup()); toast('Write-up copied'); } catch (e) { toast('Copy was blocked by the browser'); } }
+;
+/* js/app/tracker.js */
+/* ---------- tracker ---------- */
+$('hist').addEventListener('change', e => { const t = e.target; if (!t.dataset.final) return; const p = S.picks.find(x => x.id === t.dataset.final); if (p) { p.finalScore = t.value.trim(); persist(true); renderTracker(); } });
+$('hist').addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]'); if (!b) return;
+  const p = S.picks.find(x => x.id === b.dataset.pick); if (!p) return;
+  const r = b.dataset.r;
+  if (r === 'del') S.picks = S.picks.filter(x => x !== p);
+  else if (r === 'yes' || r === 'no') p.scored = p.scored === (r === 'yes') ? null : r === 'yes';
+  else p.result = p.result === r ? null : r;
+  persist(true); renderTracker(); run();
+});
+let trSport = null; // the Track record's sport filter: null follows the sport chosen in the sidebar
+const pickSport = p => p.sport || 'epl';
+function renderTracker() {
+  calibrate();
+  const ALL = S.picks, counts = {}; ALL.forEach(p => { const k = pickSport(p); counts[k] = (counts[k] || 0) + 1; });
+  const sports = Object.keys(SECTIONS).filter(k => counts[k]);
+  let sel = trSport ?? (counts[curSport()] ? curSport() : 'all'); if (sel !== 'all' && !counts[sel]) sel = 'all';
+  const PK = sel === 'all' ? ALL : ALL.filter(p => pickSport(p) === sel);
+  const sw = $('trSport'); if (sw) sw.innerHTML = sports.length > 1 ? [['all', 'All sports', ALL.length], ...sports.map(k => [k, SECTIONS[k], counts[k]])].map(([k, l, n]) => `<button type="button" role="tab" data-tr-sport="${k}" aria-selected="${sel === k}">${esc(l)} <span class="num">${n}</span></button>`).join('') : '';
+  const st = learn(sel === 'all' ? undefined : PK);
+  const done = PK.filter(p => p.result), leaned = done.filter(p => p.lean), hits = leaned.filter(p => p.lean === p.result).length;
+  const chanceHits = leaned.reduce((t, p) => t + 1 / p.outs.length, 0);
+  const sp = PK.filter(p => p.scorer && p.scored != null), sh = sp.filter(p => p.scored).length;
+  $('kpis').innerHTML = [[leaned.length ? `${hits} of ${leaned.length}` : '–', leaned.length ? `Picks correct (guessing would get about ${chanceHits.toFixed(1)})` : 'Picks correct'],
+    [sp.length ? `${sh} of ${sp.length}` : '–', 'Scorer picks that scored'], (() => { const ss = PK.filter(p => p.scorePick && /^\d+\s*-\s*\d+$/.test(p.finalScore || '')); const hit = ss.filter(p => p.finalScore.replace(/\s/g, '') === p.scorePick).length; return [ss.length ? `${hit} of ${ss.length}` : '–', 'Score picks exactly right']; })(), [PK.length - done.length, 'Waiting for a result'],
+    (() => { const cp = PK.filter(p => p.chain && p.result); return [cp.length ? `${cp.filter(p => p.chain === p.result).length} of ${cp.length}` : '–', 'Next-match check right']; })(),
+    S.set.tune !== true ? ['Off', 'Tuning is off: rule weights and percentages come from the decode alone (switch it on in Settings)'] : [CAL.cal ? 'Tuned' : `${CAL.n} of 15`, CAL.cal ? (CAL.gain > 0.5 ? 'Percentages are tuned to your results' : 'So far connections have barely predicted results, so percentages stay close to even') : 'Results needed before percentages are tuned']]
+    .map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  const ks = Object.keys(st).sort((a, b) => st[b].n - st[a].n);
+  $('bars').innerHTML = ks.length ? ks.map(k => { const c = st[k], r = c.w / c.n; return `<div class="bar"><span>${esc(GE.CATS[k] || k)}</span><div class="tr"><div class="fl" style="width:${(r * 100).toFixed(1)}%"></div><div class="mid" style="left:${(c.base / c.n * 100).toFixed(1)}%"></div></div><span class="vv">${c.w} of ${c.n} · weight ×${(S.set.tune === true ? LW[k] || 1 : 1).toFixed(2)}</span></div>`; }).join('')
+    : '<p class="empty">Mark some results and each rule type shows how often it was right. It takes 50 or more matches before this means much.</p>';
+  const short3 = { home: 'Home', draw: 'Draw', away: 'Away' };
+  $('hist').innerHTML = PK.map(p => `<tr><td style="white-space:nowrap">${esc(p.date)}</td><td>${esc(p.home)} vs ${esc(p.away)}</td><td>${typeof mbSeal === 'function' ? mbSeal(p) : ''}${p.lean ? esc(p.labels[p.lean]) + (p.proj ? ` <span class="muted small">${pc(p.proj[p.lean])}</span>` : '') : '<span class="muted">No pick</span>'}</td><td>${esc(p.scorer || '–')}</td><td style="white-space:nowrap">${esc(p.scorePick || '–')}${p.scorePick ? `<input data-final="${esc(p.id)}" value="${esc(p.finalScore || '')}" placeholder="Final" aria-label="Final score" style="width:72px;min-height:36px;margin-left:6px;padding:4px 6px">` : ''}</td>
+    <td class="res">${p.outs.map(o => `<button data-pick="${esc(p.id)}" data-r="${o}" class="${p.result === o ? 'on' : ''}" title="${esc(p.labels[o])}">${short3[o]}</button>`).join('')}</td>
+    <td class="res">${p.scorer ? `<button data-pick="${esc(p.id)}" data-r="yes" class="${p.scored === true ? 'on' : ''}">Yes</button><button data-pick="${esc(p.id)}" data-r="no" class="${p.scored === false ? 'on' : ''}">No</button>` : ''}</td>
+    <td><button class="link" data-pick="${esc(p.id)}" data-r="del" aria-label="Delete pick">Delete</button></td></tr>`).join('') || '<tr><td colspan="8" class="empty">No picks yet. Save one from the Decode page.</td></tr>';
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-tr-sport]'); if (!b) return; trSport = b.dataset.trSport; renderTracker(); });
+;
+/* js/app/number-props.js */
+/* ---------- number properties (drawer + lookup) ---------- */
+function matchPhrases() {
+  const g = S.game, c = cfg(), W1 = c.stat ? cap(one(c.stat)).replace(/\b\w/g, x => x.toUpperCase()) : '', out = [];
+  const push = (p, src) => { p = String(p || '').trim(); if (p) out.push([p, src]); };
+  for (const sd of ['home', 'away']) { push(g[sd].name, 'team'); String(g[sd].aliases || '').split(',').forEach(a => push(a, 'team')); push(g[sd].city, 'city'); }
+  for (const p of g.people || []) { const fs = S.set.nameForms !== false ? GE.nameForms(p.name) : [{ t: p.name, form: 'full' }]; fs.forEach(f => push(f.t, 'player')); String(p.aliases || '').split(',').forEach(a => push(a, 'player')); if (W1 && p.name) { push(`${p.name} ${W1}`, 'player'); const su = fs.find(f => f.form === 'surname'); if (su) push(`${su.t} ${W1}`, 'player'); } }
+  for (const f of S.set.twins !== false ? S.set.famous || [] : []) push(f.name, 'famous person');
+  for (const p of g.phrases || []) push(p, 'match phrase');
+  if (R && !R.error) { push(R.weekday, 'date'); push(g.moonOverride || R.sky.moon, 'moon'); push(R.sky.sun, 'sun'); }
+  for (const p of S.set.library || []) push(p, 'library');
+  return out;
+}
+function propsHTML(n) {
+  const p = GE.props(n);
+  const tag = p.primeIdx ? `${GE.ord(p.primeIdx)} prime number` : p.compIdx ? `${GE.ord(p.compIdx)} composite number` : '';
+  const isL = Object.entries(p.is || {}).filter(([, k]) => k).map(([k, i]) => `${GE.ord(i)} ${k.toLowerCase()} number`);
+  const eq = []; for (const [ph, src] of matchPhrases()) for (const [k, x] of onCiphers()) if (GE.gem(ph, k) === n) eq.push(`<li><b>${esc(ph)}</b> · ${x.short} <span class="muted">(${esc(src)})</span></li>`);
+  const inMatch = R && !R.error ? R.base.filter(b => b.n === n).map(b => `<li>${esc(b.t)}</li>`).concat(R.outs.flatMap(o => R.outcomes[o].entries.filter(e => e.n === n).map(e => `<li>${esc(R.outcomes[o].label)}: ${esc(e.t)}</li>`))) : [];
+  const fac = p.factors.length ? p.factors.map(([b, e]) => e > 1 ? `${b}<sup>${e}</sup>` : b).join(' × ') : String(n);
+  return `<div class="bign">${n}</div>${tag ? `<div class="ptag">${tag}</div>` : ''}${isL.length ? `<div class="muted">${isL.join(' · ')}</div>` : ''}
+    <h3>Words equal to ${n}</h3>${eq.length ? `<ul>${eq.join('')}</ul>` : '<p class="muted small">None in this match or your library.</p>'}
+    ${inMatch.length ? `<h3>In this match</h3><ul>${inMatch.join('')}</ul>` : ''}
+    <h3>Links</h3><ul>${GE.links(n, {}).map(l => `<li>${esc(l.t)} → ${nb(l.n)}</li>`).join('')}</ul>
+    <h3>The ${GE.ord(n)}…</h3><table>${Object.entries(p.nth).filter(([, v]) => v != null).map(([k, v]) => `<tr><td>${k.replace(' #', '')}</td><td class="n">${nb(v)}</td></tr>`).join('')}</table>
+    <h3>Divisors</h3><p>${n} = ${fac}</p>${p.divisors ? `<p class="muted small">${p.divisors.length} divisors, sum ${nb(p.divSum)}: ${p.divisors.slice(0, 60).map(nb).join(', ')}${p.divisors.length > 60 ? ' …' : ''}</p>` : ''}
+    <p class="muted small">Digit sum ${nb(p.digitSum)} · Reversed ${nb(p.reversed)}</p>
+    <h3>Other bases</h3><table><thead><tr><th class="n">Read as base</th><th>System</th><th class="n">Written in base</th></tr></thead><tbody>${['Octal', 'Duodecimal', 'Hexadecimal', 'Binary'].map(k => `<tr><td class="n">${p.from[k] != null && !Number.isNaN(p.from[k]) ? nb(p.from[k]) : '–'}</td><td>${k}</td><td class="n">${esc(p.to[k])}</td></tr>`).join('')}</tbody></table>`;
+}
+function openProps(n) {
+  n = Math.floor(Math.abs(+n)); if (!Number.isFinite(n)) return;
+  const dr = $('drawer'); $('drawBody').innerHTML = propsHTML(n); $('drawNum').value = n;
+  const host = $('pSheet')?.open ? $('pSheet') : document.body; if (dr.parentElement !== host) host.appendChild(dr); // above the player sheet when it is open
+  if (dr.hidden) { dr.hidden = false; dr._ret = document.activeElement; requestAnimationFrame(() => requestAnimationFrame(() => dr.classList.add('on'))); }
+  dr.scrollTop = 0; $('drawClose').focus({ preventScroll: true });
+}
+function closeProps() { const dr = $('drawer'); if (dr.hidden) return; dr.classList.remove('on'); setTimeout(() => { if (!dr.classList.contains('on')) dr.hidden = true; }, motionOff() ? 0 : 380); dr._ret?.focus?.(); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-num]'); if (b) { e.preventDefault(); openProps(+b.dataset.num); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeProps(); });
+$('drawClose').addEventListener('click', closeProps);
+$('drawNum').addEventListener('change', e => { if (e.target.value !== '') openProps(+e.target.value); });
+$('look').addEventListener('input', e => {
+  const v = e.target.value.trim(), out = $('lookOut');
+  if (!v) { out.innerHTML = ''; return; }
+  if (/^\d+$/.test(v)) { out.innerHTML = `<div class="props">${propsHTML(+v)}</div>`; return; }
+  out.innerHTML = `<div class="look">${onCiphers().map(([k, x]) => `<div><b>${nb(GE.gem(v, k))}</b>${x.short}</div>`).join('')}</div>`;
+});
+;
+/* js/app/import.js */
+/* ---------- match files: import ---------- */
+// Format: { "format": "gematria-picks-match", "version": 1, "matches": [ { "title": "...", "game": { ...match setup... }, "sources": [...], "notes": "..." } ] }
+// Also accepted: a single { "title", "game" } object, or a bare game object with home/away.
+const FILE_FORMAT = 'gematria-picks-match';
+const TEAM_DATES = ['firstGame', 'lastWin', 'lastLoss', 'lastDraw', 'lastWinVenue', 'lastLossVenue', 'lastDrawVenue', 'lastWinVs', 'lastLossVs', 'lastDrawVs', 'lastWinVsVenue', 'lastLossVsVenue'];
+const cleanStr = (v, n = 200) => v == null ? '' : String(v).slice(0, n).trim();
+const cleanNum = v => v === '' || v == null || Number.isNaN(+v) ? '' : +v;
+const cleanDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || '')) ? String(v) : '';
+const cleanList = (a, max, f) => Array.isArray(a) ? a.slice(0, max).map(f) : [];
+function cleanGame(raw) {
+  const g = raw || {}, sport = SPORTS[g.sport] ? g.sport : 'other', b = blank(sport);
+  const team = t => ({ name: cleanStr(t?.name), aliases: cleanStr(t?.aliases), city: cleanStr(t?.city), ...Object.fromEntries(TEAM_DATES.map(k => [k, cleanDate(t?.[k])])), next: { opp: cleanStr(t?.next?.opp), date: cleanDate(t?.next?.date), venue: t?.next?.venue === 'away' ? 'away' : 'home' } });
+  const side = v => v === 'away' ? 'away' : 'home';
+  return { ...b, sport, date: cleanDate(g.date) || b.date, time: /^\d{1,2}:\d{2}$/.test(g.time || '') ? g.time : b.time, tz: cleanNum(g.tz) === '' ? b.tz : +g.tz,
+    moonOverride: GE.SIGNS.includes(g.moonOverride) ? g.moonOverride : '',
+    custom: { draws: !!g.custom?.draws, ptsWin: cleanNum(g.custom?.ptsWin) || 0, ptsDraw: cleanNum(g.custom?.ptsDraw) || 0, stat: cleanStr(g.custom?.stat ?? 'goals', 30), league: cleanStr(g.custom?.league ?? '', 60) },
+    home: team(g.home), away: team(g.away),
+    phrases: cleanList(g.phrases, 60, p => cleanStr(p)),
+    people: cleanList(g.people, 80, p => ({ name: cleanStr(p.name), role: p.role === 'coach' || p.role === 'player' ? p.role : '', aliases: cleanStr(p.aliases), side: side(p.side), jersey: cleanNum(p.jersey), born: cleanDate(p.born), gs: cleanNum(p.gs), ga: cleanNum(p.ga), gsVs: cleanNum(p.gsVs), gaVs: cleanNum(p.gaVs), gsVenue: cleanNum(p.gsVenue), gaVenue: cleanNum(p.gaVenue), gp: cleanNum(p.gp), gpVs: cleanNum(p.gpVs), tallies: cleanStr(p.tallies, 400), lastGoal: cleanDate(p.lastGoal), lastVs: cleanDate(p.lastVs), lastHome: cleanDate(p.lastHome), lastAway: cleanDate(p.lastAway), lastOther: cleanStr(p.lastOther, 400), signed: cleanDate(p.signed), debut: cleanDate(p.debut), firstGoal: cleanDate(p.firstGoal), gpClub: cleanNum(p.gpClub), gsClub: cleanNum(p.gsClub) })),
+    records: cleanList(g.records, 100, r => ({ side: side(r.side), who: cleanStr(r.who), split: cleanStr(r.split), w: cleanNum(r.w), d: cleanNum(r.d), l: cleanNum(r.l), o: cleanNum(r.o), t: cleanNum(r.t), pts: cleanNum(r.pts) })),
+    keyDates: cleanList(g.keyDates, 80, k => ({ label: cleanStr(k.label), date: cleanDate(k.date) })).filter(k => k.label && k.date),
+    numbers: cleanList(g.numbers, 80, n => ({ label: cleanStr(n.label), value: cleanNum(n.value) })).filter(n => n.label && n.value !== '') };
+}
+function parseMatchFile(text) {
+  let o; try { o = JSON.parse(text); } catch (e) { throw new Error('This is not a valid match file (it is not JSON).'); }
+  const list = Array.isArray(o?.matches) ? o.matches : Array.isArray(o) ? o : o?.game ? [o] : o?.home ? [{ game: o }] : null;
+  if (!list || !list.length) throw new Error('No matches found in this file.');
+  return list.slice(0, 30).map((m, i) => { const game = cleanGame(m.game || m); if (!game.home.name || !game.away.name) throw new Error(`Match ${i + 1} is missing a team name.`);
+    return { id: 'imp-' + Date.now().toString(36) + '-' + i, title: cleanStr(m.title) || `${game.home.name} vs ${game.away.name} · ${game.date}`, game, notes: cleanStr(m.notes, 600), imported: new Date().toISOString().slice(0, 10) }; });
+}
+// a prepared match replaces the user's own copy with the same title (the prepared one is newer)
+const allPresets = () => [...(S.imported || []).filter(m => !PRESETS.some(p => p.title === m.title)), ...PRESETS];
+function importText(text) {
+  let ms; try { ms = parseMatchFile(text); } catch (e) { toast(e.message); return; }
+  S.imported = [...ms, ...(S.imported || []).filter(x => !ms.some(m => m.title === x.title))].slice(0, 30);
+  S.game = loadGame(clone(ms[0].game)); whyTab = null; fxWant = true; persistImports(); touch();
+  toast(ms.length > 1 ? `${ms.length} matches imported. Loaded ${ms[0].title}` : `Loaded ${ms[0].title}`);
+  location.hash = '#prediction'; showView();
+}
+function persistImports() { try { localStorage.setItem(LS + '-imports', JSON.stringify(S.imported || [])); } catch (e) {} if (col) col.doc('imports').set({ list: S.imported || [] }).catch(() => {}); }
+try { const im = JSON.parse(localStorage.getItem(LS + '-imports') || '[]'); if (Array.isArray(im)) S.imported = im; } catch (e) {}
+$('fileIn').addEventListener('change', async e => { const f = e.target.files?.[0]; e.target.value = ''; if (!f) return; if (f.size > 8e6) return toast('That file is too large.'); routeText(await f.text()); });
+function routeText(text) { let o = null; try { o = JSON.parse(text); } catch (e) {} if (o && isBacktest(o)) return loadBacktest(o); importText(text); }
+;
+/* js/research/intro.js */
+/* ---------- Research: seasons of finished matches, search, rule tester ---------- */
+// Season file: { "format": "gematria-picks-backtest", "version": 1, "league": "...", "matches": [ { "title", "game": {...}, "result": { "home": 2, "away": 1, "scorers": ["..."] } } ] }
+const BT_FORMAT = 'gematria-picks-backtest';
+const FORMS = ['d', 'md', 'wd', 'w', 'm', 'yd', 'ymd', 'ywd', 'fm', 'fw', 'lm', 'sm'];
+const FORMN = { d: 'days', md: 'months & days', wd: 'weeks & days', w: 'weeks', m: 'months', yd: 'years & days', ymd: 'years, months & days', ywd: 'years, weeks & days', fm: 'full months', fw: 'full weeks', lm: 'lunar months', sm: 'sidereal months' };
+const KINDS = ['c', 'c2', 'w', 'd', 'l', 'p', 'o', 't', 'g'];
+const KINDN = { c: 'W-D-L', c2: 'W-L', w: 'wins', d: 'draws', l: 'losses', p: 'points', o: 'OT losses', t: 'ties', g: 'goals' };
+const GRPS = [['season', 'Season record'], ['venue', 'Home or road record'], ['weekday', 'Weekday record'], ['h2h', 'Head-to-head record'], ['coach', "Coach's record"], ['other', 'Other record'],
+  ['pseason', "Player's season goals"], ['pvs', "Player's goals vs this opponent"], ['pvenue', "Player's home or away goals"], ['pother', "Player's other counts"]];
+const GRPI = Object.fromEntries(GRPS.map(([k], i) => [k, i]));
+let SEAS = [], RS = { tab: 'seasons', q: '', qf: { season: 'all', cat: '', ck: '', hop: 1 }, rule: { target: 'result', cat: '', ck: '', whose: 'any', grp: '', kind: '', hop: 1, num: '', text: '', twin: false }, ruleRes: null, searchRes: null, open: null, filter: 'all', tuned: false, trials: 300 };
+;
+/* js/research/storage.js */
+/* ---- storage: IndexedDB, falling back to memory for this visit ---- */
+const IDB = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { try { const r = indexedDB.open('gematria-research', 1); r.onupgradeneeded = () => r.result.createObjectStore('seasons', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }));
+  const run = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction('seasons', mode), q = fn(t.objectStore('seasons')); t.oncomplete = () => res(q && 'result' in q ? q.result : undefined); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); };
+  return { put: v => run('readwrite', s => s.put(v)), del: id => run('readwrite', s => s.delete(id)), all: () => run('readonly', s => s.getAll()) };
+})();
+let idbOK = true;
+async function seasonsLoad() {
+  try { const all = await IDB.all(); for (const s of all || []) if (s.idx && s.idx.some(ix => ix && ix.v !== 2)) { s.idx = null; s.report = null; } SEAS = (all || []).sort((a, b) => String(b.name).localeCompare(String(a.name))); } catch (e) { idbOK = false; }
+  try { localStorage.removeItem(LS + '-bt'); } catch (e) {}
+  if (view === 'research') renderResearch(); if (view === 'prediction') renderPrediction();
+}
+async function seasonSave(s) { try { await IDB.put(s); } catch (e) { if (idbOK) { idbOK = false; toast('This browser would not save seasons. They will stay until you close the page.'); } } }
+;
+/* js/research/load.js */
+/* ---- loading a season file ---- */
+function parseBacktest(o) {
+  const list = Array.isArray(o?.matches) ? o.matches : [];
+  const ms = [];
+  for (const m of list.slice(0, 3000)) {
+    const r = m?.result; if (!r || r.home === '' || r.away === '' || !Number.isFinite(+r.home) || !Number.isFinite(+r.away)) continue;
+    const game = cleanGame(m.game || {}); if (!game.home.name || !game.away.name) continue;
+    ms.push({ title: cleanStr(m.title) || `${game.home.name} vs ${game.away.name} · ${game.date}`, game, result: { home: +r.home, away: +r.away, scorers: cleanList(r.scorers, 40, s => cleanStr(s, 80)).filter(Boolean) } });
+  }
+  if (!ms.length) throw new Error('No matches with a final score were found in this file.');
+  return { name: cleanStr(o.league || o.title, 120) || 'Season', notes: cleanStr(o.notes, 800), matches: ms };
+}
+const isBacktest = o => o?.format === BT_FORMAT || (Array.isArray(o?.matches) && o.matches.length > 30 && o.matches.every(m => m?.result));
+async function loadBacktest(o) {
+  let b; try { b = parseBacktest(o); } catch (e) { toast(e.message); return; }
+  const old = SEAS.find(s => s.name === b.name);
+  const s = { id: old?.id || 's' + Date.now().toString(36), name: b.name, notes: b.notes, matches: b.matches, idx: null, labels: null, report: null, rows: null, at: null };
+  SEAS = [s, ...SEAS.filter(x => x !== old)].sort((a, c) => String(c.name).localeCompare(String(a.name)));
+  await seasonSave(s);
+  RS.tab = 'seasons'; toast(`${b.name}: ${b.matches.length} finished matches added. Press Run to decode them`);
+  location.hash = '#research'; showView();
+}
+;
+/* js/research/run.js */
+/* ---- running a season: prediction rows + a compact index of every connection ---- */
+function cfgFor(g) {
+  const p = SPORTS[g.sport];
+  return g.sport === 'other' || !p ? { draws: !!g.custom?.draws, otl: false, ptsWin: +g.custom?.ptsWin || 0, ptsDraw: +g.custom?.ptsDraw || 0, stat: g.custom?.stat ?? 'goals', scoreCfg: { max: 5, maxTotal: 7 } } : p;
+}
+function btSettings(g, trials, tuned, starts) {
+  const c = cfgFor(g), st = S.set;
+  return { ...st, bt: null, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: [...((st.seasonStarts || {})[g.sport] || []), ...(starts || [])], draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: tuned ? LW : {}, temp: tuned ? CAL.T : 2.5, trials,
+    events: st.useEvents ? (st.events || []).filter(e => e.on !== false && (st.evGroups || {})[e.group] !== false) : [] };
+}
+function btRow(m, R) {
+  const r = m.result, outs = R.outs;
+  const res = r.home === r.away ? (outs.includes('draw') ? 'draw' : null) : r.home > r.away ? 'home' : 'away';
+  const f = k => Object.fromEntries(outs.map(o => [o, k(R.outcomes[o])]));
+  const sp = R.scorePick;
+  return { title: m.title, date: m.game.date, home: m.game.home.name, away: m.game.away.name, outs, res, lean: R.lean, top: R.ranked[0], z: f(x => +x.z.toFixed(3)), proj: f(x => +x.proj.toFixed(3)), raw: f(x => x.raw),
+    score: `${r.home}-${r.away}`, scorePick: sp ? (Number.isFinite(sp.h) ? `${sp.h}-${sp.a}` : String(sp.label).replace(/\s/g, '')) : null,
+    scorer: R.scorerPick?.name || null, scorers: r.scorers, pz: (R.scorers || []).map(s => [s.name, +(+s.z || 0).toFixed(2)]) };
+}
+const CATK = () => Object.keys(GE.CATS), CKK = () => Object.keys(GE.CIPHERS);
+function sigLabel(b) {
+  let t = String(b.t).replace(/\s*\([^()]*→[^()]*\)/g, '');
+  if (b.ck) t = t.replace(/ = -?\d+ \(/, ' (');
+  else if (b.form) t = t.replace(/^(?:exactly )?\d+ (?:full |lunar |sidereal )?[a-z]+(?:, \d+ [a-z]+)*\s+/i, '');
+  return t;
+}
+function sigText(n, label, form, ck) { return form ? `${n} (${FORMN[FORMS[form - 1]] || ''}) ${label}` : ck ? label.replace(/" \(/, `" = ${n} (`) : label; }
+function entryGroup(split, player) {
+  if (player) return /^vs /i.test(split) ? 'pvs' : /home|road|away/i.test(split) ? 'pvenue' : /season/i.test(split) ? 'pseason' : 'pother';
+  return split === 'season' ? 'season' : /^(at home|on the road)$/.test(split) ? 'venue' : /^on \w+days/.test(split) ? 'weekday' : /^vs /.test(split) ? 'h2h' : /^with /.test(split) ? 'coach' : 'other';
+}
+function idxMatch(R, g, L) {
+  const lab = s => { let i = L.m.get(s); if (i === undefined) { i = L.a.length; L.a.push(s); L.m.set(s, i); } return i; };
+  const catI = Object.fromEntries(CATK().map((k, i) => [k, i])), ckI = Object.fromEntries(CKK().map((k, i) => [k, i + 1])), formI = Object.fromEntries(FORMS.map((k, i) => [k, i + 1]));
+  const tw = new Map(); for (const b of R.base) if (b.ck && b.ph) { const k = b.ph + '|' + b.n; if (!tw.has(k)) tw.set(k, new Set()); tw.get(k).add(b.ck); }
+  const baseBy = new Map(); for (const b of R.base) if (!baseBy.has(b.t)) baseBy.set(b.t, b);
+  const sideOf = new Map(); for (const r of g.records || []) sideOf.set(r.who, r.side); sideOf.set(g.home.name, 'home'); sideOf.set(g.away.name, 'away');
+  const own = o => o === 'home' ? 1 : o === 'away' ? 2 : 0;
+  const S = [], sM = new Map(), E = [], eM = new Map(), C = [], P = [], PC = [];
+  const sid = h => { let i = sM.get(h.t); if (i !== undefined) return i; const b = baseBy.get(h.t) || h; i = S.length / 3; sM.set(h.t, i);
+    const twin = b.ck && b.ph && (tw.get(b.ph + '|' + b.n)?.size || 0) > 1 ? 1 : 0;
+    S.push(b.n, lab(sigLabel(b)), (catI[b.cat] ?? 255) | own(b.owner) << 8 | (formI[b.form] || 0) << 10 | (ckI[b.ck] || 0) << 14 | (b.person ? 1 : 0) << 20 | twin << 21); return i; };
+  const eid = (e, side, player) => { const k = (player ? 'P:' : '') + e.key; let i = eM.get(k); if (i !== undefined) return i; i = E.length / 5; eM.set(k, i);
+    let label, kind = 0, grp;
+    if (player) { label = String(e.t).replace(/\d+/g, '#'); grp = entryGroup(e.kind || '', true); kind = 8; }
+    else { const m = /^(.*?) \((.*)\) can /.exec(e.t) || /^(.*?) \(([^)]*)\)/.exec(e.t) || [null, '', '']; const kd = String(e.key).split('|')[1] || ''; kind = Math.max(0, KINDS.indexOf(kd)); grp = entryGroup(m[2], false);
+      side = sideOf.get(m[1]) || side; label = `${m[1]} (${m[2]}) ${KINDN[KINDS[kind]] || ''}`; }
+    E.push(e.n, lab(label), kind, GRPI[grp] ?? 5, own(side)); return i; };
+  R.outs.forEach((o, oi) => { for (const m of R.outcomes[o].matches) { const ei = eid(m.e, null, false); for (const h of m.sc.hits) C.push(oi, ei, sid(h), h.hop || 0, h.hop ? lab(h.chain.join(' → ')) : -1); } });
+  (R.scorers || []).forEach((p, pi) => { P.push(lab(p.name), own(p.side)); for (const m of p.matches || []) { const ei = eid(m.e, p.side, true); for (const h of m.sc.hits) PC.push(pi, ei, sid(h), h.hop || 0, h.hop ? lab(h.chain.join(' → ')) : -1); } });
+  const small = arr => arr.every(v => v >= -1 && v < 65535) ? Uint16Array.from(arr, v => v < 0 ? 65535 : v) : Int32Array.from(arr);
+  return { v: 2, outs: R.outs.join(','), S: Int32Array.from(S), E: Int32Array.from(E), C: small(C), P: small(P), PC: small(PC) };
+}
+let RUN = null;
+function seasonRun(s) {
+  if (RUN || !s?.matches?.length) return;
+  const trials = Math.max(50, Math.min(300, +RS.trials || 300)), tuned = !!RS.tuned;
+  RUN = { s, i: 0, rows: [], idx: [], L: { a: [], m: new Map() }, trials, tuned, chain: !!RS.chain, t0: performance.now(), cancel: false };
+  const first = new Map(); let open = '';
+  for (const m of s.matches) { const dt = m.game.date; if (!open || dt < open) open = dt; for (const sd of ['home', 'away']) { const n = m.game[sd].name; if (!first.has(n) || dt < first.get(n)) first.set(n, dt); } }
+  const games = new Map(); for (const m of s.matches) for (const [sd, os] of [['home', 'away'], ['away', 'home']]) { const n = m.game[sd].name; if (!games.has(n)) games.set(n, []); games.get(n).push({ date: m.game.date, opp: m.game[os].name, venue: sd }); }
+  for (const l of games.values()) l.sort((a, b) => a.date.localeCompare(b.date));
+  const nextOf = (n, dt, own) => own?.date ? own : (games.get(n) || []).find(x => x.date > dt) || {};
+  const withFirst = g => ({ ...g, home: { ...g.home, firstGame: g.home.firstGame || first.get(g.home.name) || '', next: nextOf(g.home.name, g.date, g.home.next) }, away: { ...g.away, firstGame: g.away.firstGame || first.get(g.away.name) || '', next: nextOf(g.away.name, g.date, g.away.next) } });
+  renderResearch();
+  const step = () => {
+    if (!RUN) return;
+    if (RUN.cancel) { RUN = null; renderResearch(); return; }
+    const end = performance.now() + 50;
+    while (RUN.i < s.matches.length && performance.now() < end) {
+      const m = s.matches[RUN.i++];
+      try { const g = withFirst(m.game), st0 = btSettings(g, trials, tuned, open ? [open] : []), R = GE.analyze(g, st0), row = btRow(m, R);
+        if (RUN.chain) { const cst = { ...st0, trials: 60 }, c = cfgFor(g), find = (dt, a, b) => s.matches.find(x => x.game.date === dt && [x.game.home.name, x.game.away.name].includes(a) && (!b || [x.game.home.name, x.game.away.name].includes(b)))?.game || null;
+          const out = ['home', 'away'].filter(sd => g[sd].next?.date).map(sd => chainSide(g, R, sd, cst, c, find(g[sd].next.date, g[sd].name, g[sd].next.opp), find(g.date, g[sd].next.opp)));
+          if (out.length) row.chain = chainVerdict(R, out).best; }
+        RUN.rows.push(row); RUN.idx.push(idxMatch(R, g, RUN.L)); }
+      catch (e) { RUN.rows.push({ err: true, title: m.title }); RUN.idx.push(null); }
+    }
+    runProgress();
+    if (RUN.i < s.matches.length) setTimeout(step, 0);
+    else {
+      const r = RUN; RUN = null;
+      s.report = btReport(r.rows); s.rows = r.rows.map(({ raw, ...x }) => x); s.idx = r.idx; s.labels = r.L.a; s.at = new Date().toISOString().slice(0, 10); s.trials = trials; s.tuned = tuned;
+      delete s._L; seasonSave(s); renderResearch(); toast(`${s.name} decoded`);
+    }
+  };
+  setTimeout(step, 40);
+}
+function runProgress() {
+  const bar = $('rsBar'), txt = $('rsTxt'); if (!bar || !RUN) return;
+  const n = RUN.s.matches.length, k = RUN.i / n, el = (performance.now() - RUN.t0) / 1000, left = RUN.i ? el / RUN.i * (n - RUN.i) : 0;
+  bar.style.setProperty('--p', k.toFixed(3));
+  txt.textContent = `${RUN.i} of ${n} matches${RUN.i > 3 ? ` · about ${left > 90 ? Math.round(left / 60) + ' min' : Math.max(1, Math.round(left)) + ' s'} left` : ''}`;
+}
+;
+/* js/research/stats.js */
+/* ---- statistics ---- */
+function erfc(x) { const t = 1 / (1 + 0.5 * Math.abs(x)), y = t * Math.exp(-x * x - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277))))))))); return x >= 0 ? y : 2 - y; }
+function sig(k, ps) { const mu = ps.reduce((a, b) => a + b, 0), v = ps.reduce((a, p) => a + p * (1 - p), 0), z = v ? (k - mu) / Math.sqrt(v) : 0; return { k, n: ps.length, mu, z, p: 0.5 * erfc(z / Math.SQRT2) }; }
+function bestT(rows) {
+  let best = null;
+  for (const T of [0.75, 1, 1.5, 2, 2.5, 3, 4, 6, 8, 12, 20, 50]) {
+    let nll = 0; for (const r of rows) { const ex = r.outs.map(o => Math.exp(r.z[o] / T)), tot = ex.reduce((a, b) => a + b, 0); nll -= Math.log(ex[r.outs.indexOf(r.res)] / tot); }
+    if (!best || nll < best.nll) best = { T, nll };
+  }
+  return { T: best.T, gain: rows.reduce((a, r) => a + Math.log(r.outs.length), 0) - best.nll };
+}
+function btReport(all) {
+  const rows = all.filter(r => !r.err && r.res && r.outs.every(o => Number.isFinite(r.z[o])));
+  const n = rows.length, cnt = o => rows.filter(r => r.res === o).length;
+  const outs = [...new Set(rows.flatMap(r => r.outs))];
+  const rate = Object.fromEntries(outs.map(o => [o, n ? cnt(o) / n : 0]));
+  const L = rows.filter(r => r.lean), lean = sig(L.filter(r => r.lean === r.res).length, L.map(r => 1 / r.outs.length));
+  const leanBase = sig(L.filter(r => r.lean === r.res).length, L.map(r => rate[r.lean]));
+  const top = sig(rows.filter(r => r.top === r.res).length, rows.map(r => 1 / r.outs.length));
+  const topBase = sig(rows.filter(r => r.top === r.res).length, rows.map(r => rate[r.top]));
+  const fav = outs.slice().sort((a, b) => rate[b] - rate[a])[0];
+  const byOut = outs.map(o => { const x = L.filter(r => r.lean === o); return { o, n: x.length, w: x.filter(r => r.res === o).length, base: rate[o] }; });
+  const byZ = [0, 0.5, 1, 1.5, 2, 2.5].map(t => { const x = rows.filter(r => r.z[r.top] >= t); return { t, ...sig(x.filter(r => r.top === r.res).length, x.map(r => 1 / r.outs.length)), base: sig(x.filter(r => r.top === r.res).length, x.map(r => rate[r.top])) }; });
+  const cats = {};
+  for (const r of all) {
+    if (r.err || !r.res || !r.raw) continue;
+    for (const c of Object.keys(GE.CATS)) {
+      const v = r.outs.map(o => r.raw[o]?.[c] || 0), mx = Math.max(...v);
+      if (mx <= 0 || v.filter(x => x === mx).length > 1) continue;
+      const C = cats[c] = cats[c] || { n: 0, w: 0, base: 0, var: 0 }; const p = 1 / r.outs.length;
+      C.n++; C.base += p; C.var += p * (1 - p); if (r.outs[v.indexOf(mx)] === r.res) C.w++;
+    }
+  }
+  for (const c in cats) { const C = cats[c]; C.z = C.var ? (C.w - C.base) / Math.sqrt(C.var) : 0; delete C.var; }
+  const scoreFreq = {}; for (const r of rows) scoreFreq[r.score] = (scoreFreq[r.score] || 0) + 1;
+  const common = Object.entries(scoreFreq).sort((a, b) => b[1] - a[1])[0] || ['–', 0];
+  const SP = rows.filter(r => r.scorePick), spHit = SP.filter(r => r.scorePick === r.score).length;
+  const SC = rows.filter(r => r.scorer), scHit = SC.filter(r => r.scorers.includes(r.scorer)).length;
+  const cand = rows.flatMap(r => r.pz.map(([nm_, z]) => ({ z, hit: r.scorers.includes(nm_) })));
+  const candRate = cand.length ? cand.filter(c => c.hit).length / cand.length : 0;
+  const pzBy = [-99, 0, 1, 1.5, 2].map(t => { const x = cand.filter(c => c.z >= t); return { t, n: x.length, w: x.filter(c => c.hit).length }; });
+  const cal = n >= 15 ? bestT(rows) : null;
+  return { n, skipped: all.length - n, rate, fav, lean, leanBase, top, topBase, byOut, byZ, cats, common, sp: { n: SP.length, w: spHit }, sc: { n: SC.length, w: scHit, rate: candRate }, pzBy, cal, ncats: Object.keys(cats).length };
+}
+;
+/* js/research/tune.js */
+/* ---- tuning the live picks from a season ---- */
+function btApply(s, on) {
+  if (on && s?.report) {
+    const rows = (s.rows || []).filter(r => !r.err && r.res);
+    S.set.bt = { name: s.name, n: s.report.n, at: new Date().toISOString().slice(0, 10), cats: Object.fromEntries(Object.entries(s.report.cats).map(([c, x]) => [c, { n: x.n, w: x.w, base: +x.base.toFixed(3) }])),
+      cal: rows.map(r => [r.outs.join(','), r.outs.map(o => r.z[o]), r.outs.indexOf(r.res)]) };
+    S.set.useBt = true; toast(`Live picks now use weights tuned on ${s.name}`);
+  } else { S.set.useBt = false; toast('Live picks no longer use tuned weights'); }
+  persist(); run(); renderResearch();
+}
+;
+/* js/research/rules.js */
+/* ---- evaluating a rule or a search over the index ---- */
+const RES_OUT = ['home', 'draw', 'away'];
+const sMeta = (ix, si) => ix.S[si * 3 + 2], mCat = m => m & 255, mOwn = m => (m >> 8) & 3, mForm = m => (m >> 10) & 15, mCk = m => (m >> 14) & 63, mTwin = m => (m >> 21) & 1;
+function sigOK(f, ix, si) {
+  const m = sMeta(ix, si);
+  if (f.cat !== '' && f.cat != null && mCat(m) !== +f.cat) return false;
+  if (f.ck && mCk(m) !== +f.ck) return false;
+  if (f.twin && !mTwin(m)) return false;
+  return true;
+}
+function matchQuery(f, s, ix, ci, arr) {
+  // arr = C or PC; ci = start index of a 5-tuple
+  const si = arr[ci + 2], ei = arr[ci + 1], hop = arr[ci + 3];
+  if (hop > (f.hop ?? 1)) return false;
+  if (!sigOK(f, ix, si)) return false;
+  const e5 = ei * 5;
+  if (f.grp !== '' && f.grp != null && ix.E[e5 + 3] !== +f.grp) return false;
+  if (f.kind !== '' && f.kind != null && ix.E[e5 + 2] !== +f.kind) return false;
+  if (f.num !== '' && f.num != null) { const n = +f.num; if (ix.S[si * 3] !== n && ix.E[e5] !== n) return false; }
+  if (f.text && !String(s.labels[ix.S[si * 3 + 1]]).toLowerCase().includes(f.text)) return false;
+  return true;
+}
+function teamRates(s) {
+  if (s._tr) return s._tr;
+  const t = {}, add = (k, w) => { (t[k] = t[k] || { n: 0, w: 0 }).n++; if (w) t[k].w++; };
+  let n = 0, dr = 0;
+  for (const r of s.rows || []) { if (r.err || !r.res) continue; n++; if (r.res === 'draw') dr++; add(r.home, r.res === 'home'); add(r.away, r.res === 'away'); }
+  return (s._tr = { t, draw: n ? dr / n : 0 });
+}
+// the fair yardstick: how often that team won that season (or how often draws happened)
+function expOf(s, row, pick) { const tr = teamRates(s); if (pick === 'draw') return tr.draw; const x = tr.t[pick === 'home' ? row.home : row.away]; return x?.n ? x.w / x.n : 1 / 3; }
+function evalSeason(s, f, wantList) {
+  const rate = s.report?.rate || {}, out = { name: s.name, fired: 0, picks: 0, right: 0, ps: [], pg: [], list: [], players: 0, scored: 0, pbase: [] };
+  s.idx.forEach((ix, mi) => {
+    if (!ix) return; const row = s.rows[mi]; if (!row || row.err) return;
+    const outs = ix.outs.split(',');
+    if (f.target === 'scorer') {
+      const P = ix.P, PC = ix.PC, fired = new Set(), det = new Map();
+      for (let ci = 0; ci < PC.length; ci += 5) {
+        if (!matchQuery(f, s, ix, ci, PC)) continue;
+        if (f.whose && f.whose !== 'any') { const so = mOwn(sMeta(ix, PC[ci + 2])), po = P[PC[ci] * 2 + 1]; if (f.whose === 'own' ? so !== po : (so === 0 || so === po)) continue; }
+        fired.add(PC[ci]); if (wantList && !det.has(PC[ci])) det.set(PC[ci], ci);
+      }
+      const nP = P.length / 2, scorers = new Set(row.scorers);
+      for (let pi = 0; pi < nP; pi++) { const sc = scorers.has(s.labels[P[pi * 2]]); out.pbase.push(sc); if (fired.has(pi)) { out.players++; if (sc) out.scored++; if (wantList && out.list.length < 400) out.list.push({ mi, pi, ci: det.get(pi), sc }); } }
+      if (fired.size) out.fired++;
+      return;
+    }
+    const C = ix.C, hit = new Map(), det = [];
+    for (let ci = 0; ci < C.length; ci += 5) {
+      if (!matchQuery(f, s, ix, ci, C)) continue;
+      const o = outs[C[ci]];
+      if (f.whose && f.whose !== 'any') { const so = mOwn(sMeta(ix, C[ci + 2])), oo = o === 'home' ? 1 : o === 'away' ? 2 : 0; if (!oo) continue; if (f.whose === 'own' ? so !== oo : (so === 0 || so === oo)) continue; }
+      hit.set(o, (hit.get(o) || 0) + 1); if (wantList && det.length < 4) det.push(ci);
+    }
+    if (!hit.size) return;
+    out.fired++;
+    let pick = null;
+    const mx = Math.max(...hit.values()), tops = [...hit].filter(([, c]) => c === mx);
+    if (tops.length === 1) { pick = tops[0][0]; out.picks++; out.ps.push(expOf(s, row, pick)); out.pg.push(1 / outs.length); if (pick === row.res) out.right++; }
+    if (wantList && out.list.length < 400) out.list.push({ mi, pick, hit: [...hit.keys()], det });
+  });
+  out.base = sig(out.right, out.ps); out.guess = sig(out.right, out.pg);
+  if (f.target === 'scorer') { const br = out.pbase.length ? out.pbase.filter(Boolean).length / out.pbase.length : 0; out.prate = br; out.pz = sig(out.scored, Array(out.players).fill(br)); }
+  return out;
+}
+const ranSeasons = sel => SEAS.filter(s => s.idx && (sel === 'all' || !sel || s.id === sel));
+function evalAll(f, sel, wantList) { const per = ranSeasons(sel).map(s => ({ s, r: evalSeason(s, f, wantList) })); return per; }
+;
+/* js/research/view.js */
+/* ---- view ---- */
+const pctS = x => (x * 100).toFixed(0) + '%';
+function heldUp(r, scorer) { const z = scorer ? r.pz : r.base; const n = scorer ? r.players : r.picks; return n >= 20 && z.p < 0.05; }
+function renderResearch() {
+  const el = $('resBody'); if (!el) return;
+  const tabs = [['seasons', 'Seasons'], ['search', 'Search'], ['rules', 'Test an idea']];
+  const ran = SEAS.filter(s => s.idx).length;
+  el.innerHTML = `<div class="card"><div class="hd"><div><h2>Research</h2><div class="sub">Decode past seasons and test ideas on them.</div></div></div>
+    <div class="pills" role="tablist" aria-label="Research sections" style="margin-bottom:0">${tabs.map(([k, l]) => `<button role="tab" data-rtab="${k}" aria-selected="${RS.tab === k}">${l}</button>`).join('')}</div></div>
+    <div id="rsPane">${RS.tab === 'seasons' ? seasonsHTML() : !ran ? `<div class="card"><p class="empty">Add a season and press Run first. Search and idea tests work on decoded seasons.</p><button data-ract="tab-seasons">Go to Seasons</button></div>` : RS.tab === 'search' ? searchHTML() : rulesHTML()}</div>`;
+  if (RUN) runProgress();
+  animateIn(el);
+}
+// seasons prepared with the site (data/seasons/index.json): one click loads them
+function shipButtons() {
+  if (!RS.ship) { RS.ship = []; fetch('data/seasons/index.json').then(r => r.json()).then(x => { RS.ship = x; if (view === 'research') renderResearch(); }).catch(() => {}); }
+  return RS.ship.filter(x => !SEAS.some(s => s.name === x.name)).map(x => `<button class="pri" data-ract="ship" data-file="${esc(x.file)}">Load ${esc(x.name)} <span class="num">(${x.games} games)</span></button>`).join('');
+}
+function seasonsHTML() {
+  const used = S.set.useBt && S.set.bt;
+  const sum = SEAS.filter(s => s.report);
+  const tot = sum.reduce((a, s) => { const l = s.report.lean; return { k: a.k + l.k, n: a.n + l.n, mu: a.mu + l.mu }; }, { k: 0, n: 0, mu: 0 });
+  return `<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+      ${shipButtons()}<button class="${RS.ship?.length ? '' : 'pri'}" data-ract="add">Add a season file</button>
+      <label>Random comparisons<select id="rsTrials">${[[100, '100 (fastest)'], [150, '150'], [300, '300 (same as live picks)']].map(([v, l]) => `<option value="${v}"${RS.trials == v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label class="small" style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" id="rsTuned"${RS.tuned ? ' checked' : ''}${used ? '' : ' disabled'}> Run with my tuned weights${used ? '' : ' (none applied yet)'}</label><label class="small" style="display:flex;gap:6px;align-items:center;min-height:44px"><input type="checkbox" id="rsChain"${RS.chain ? ' checked' : ''}> Also run the next-match check (slower)</label></div>
+    ${used ? `<p class="small" style="margin-top:8px">Live picks use weights tuned on <b>${esc(S.set.bt.name)}</b>. <button class="link" data-ract="untune">Stop using them</button></p>` : ''}
+    ${!idbOK ? '<p class="small muted">This browser is not saving seasons, so they stay only until you close the page.</p>' : ''}
+    ${sum.length > 1 ? `<p style="margin-top:10px"><b>All decoded seasons together:</b> picks right ${tot.k} of ${tot.n} (${tot.n ? pctS(tot.k / tot.n) : '–'}). Guessing gets about ${tot.mu.toFixed(0)} (${tot.n ? pctS(tot.mu / tot.n) : '–'}).</p>` : ''}</div>
+    ${SEAS.length ? SEAS.map(seasonCard).join('') : '<div class="card"><div class="empty-state"><h2>No seasons yet</h2><p class="muted">Add a season file I prepared, such as backtest-epl-2024-25.json, then press Run. Search and idea tests work on decoded seasons.</p><button class="pri" data-ract="add">Add a season file</button></div></div>'}`;
+}
+function seasonCard(s) {
+  const running = RUN?.s === s, r = s.report;
+  const status = running ? `<div class="prog" style="margin-top:10px"><i id="rsBar"></i></div><p class="small muted num" id="rsTxt" style="margin-top:8px">Starting…</p><div class="skel" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div style="margin-top:12px"><button data-ract="stop">Stop</button></div>`
+    : `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="${s.idx ? '' : 'pri'}" data-ract="run" data-sid="${esc(s.id)}"${RUN ? ' disabled' : ''}>${s.idx ? 'Run again' : 'Run'}</button>${r ? `<button data-ract="rep" data-sid="${esc(s.id)}">${RS.open === s.id ? 'Hide report' : 'Show report'}</button>` : ''}<button class="link" data-ract="del" data-sid="${esc(s.id)}">Remove</button></div>`;
+  const line = r ? `Picks right ${r.lean.k} of ${r.lean.n} (${r.lean.n ? pctS(r.lean.k / r.lean.n) : '–'}), guessing ${r.lean.n ? pctS(r.lean.mu / r.lean.n) : '–'}. Decoded ${esc(s.at)}${s.tuned ? ' with tuned weights' : ''}.` : 'Not decoded yet. Press Run to decode every match.';
+  const ch = (s.rows || []).filter(x => x.chain && x.res), chLine = ch.length ? ` Next-match check right ${ch.filter(x => x.chain === x.res).length} of ${ch.length} (${pctS(ch.filter(x => x.chain === x.res).length / ch.length)}), guessing ${pctS(ch.reduce((a, x) => a + 1 / x.outs.length, 0) / ch.length)}.` : '';
+  return `<div class="card"><h2>${esc(s.name)}</h2><p class="small muted" style="margin-top:4px">${s.matches?.length || 0} matches. ${line}${chLine}</p>${status}${RS.open === s.id && r && !running ? btReportHTML(s, r) : ''}</div>`;
+}
+const yes = p => p < 0.05;
+function verdictLine(s, what) {
+  if (!s.n) return `No ${what} were made.`;
+  const pct = x => (x * 100).toFixed(1) + '%';
+  return `${s.k} of ${s.n} right (${pct(s.k / s.n)}). Guessing would get about ${s.mu.toFixed(0)} (${pct(s.mu / s.n)}). ` +
+    (yes(s.p) ? `That beats guessing; luck alone does this well ${s.p < 0.001 ? 'less than 1 time in 1,000' : `about ${Math.max(1, Math.round(s.p * 100))} times in 100`}.` : `That is what guessing produces (luck alone does at least this well ${Math.round(s.p * 100)} times in 100).`);
+}
+function btReportHTML(s, r) {
+  const pct = x => (x * 100).toFixed(0) + '%', lbl = o => o === 'draw' ? 'Draw' : o === 'home' ? 'Home win' : 'Away win';
+  const kp = [[r.lean.n ? `${r.lean.k} of ${r.lean.n}` : '–', 'Picks right'], [r.lean.n ? pct(r.lean.k / r.lean.n) : '–', `Guessing: ${r.lean.n ? pct(r.lean.mu / r.lean.n) : '–'}`],
+    [`${r.top.k} of ${r.top.n}`, 'Top-rated result right, every match'], [r.sp.n ? `${r.sp.w} of ${r.sp.n}` : '–', 'Score picks exactly right'], [r.sc.n ? `${r.sc.w} of ${r.sc.n}` : '–', 'Scorer picks that scored']];
+  const sigTag = b => b.n < 20 ? '<span class="muted">too few</span>' : yes(b.base?.p ?? b.p) ? '<b style="color:var(--home)">beats the odds</b>' : '<span class="muted">like guessing</span>';
+  const overall = yes(r.lean.p) && yes(r.leanBase.p) ? 'The picks beat guessing and beat simply following how often each result happens.'
+    : yes(r.lean.p) ? `The picks beat a pure guess, but not by more than you get from how often each result happens (${lbl(r.fav).toLowerCase()}s were ${pct(r.rate[r.fav])} of matches).`
+    : 'Over this season the connections did not predict results better than chance.';
+  const topLine = r.topBase && yes(r.top.p) && !yes(r.topBase.p) ? ` That is only because home wins are common: always picking the home team got ${pct(r.rate.home || 0)}.` : '';
+  const catRows = Object.entries(r.cats).filter(([, c]) => c.n >= 20).sort((a, b) => b[1].z - a[1].z);
+  const stand = 2.9;
+  const rowsOK = (s.rows || []).length;
+  return `<div class="kpis" style="margin-top:16px">${kp.map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+  <h3 style="margin-top:18px">Verdict</h3>
+  <p>${esc(verdictLine(r.lean, 'picks'))}</p><p>${esc(overall)}</p>
+  <p class="small muted">Picking the top-rated result in every match: ${esc(verdictLine(r.top, 'picks'))}${esc(topLine)} Always picking ${lbl(r.fav).toLowerCase()} would have been right ${pct(r.rate[r.fav])} of the time.</p>
+  <h3 style="margin-top:18px">Does a stronger connection mean a better pick?</h3>
+  <div class="scroll"><table><thead><tr><th>Strength</th><th>Matches</th><th>Right</th><th>Guessing</th><th></th></tr></thead><tbody>${r.byZ.map(b => `<tr><td>${b.t === 0 ? 'Any above random' : `${b.t} or more`}</td><td>${b.n}</td><td>${b.n ? `${b.k} (${pct(b.k / b.n)})` : '–'}</td><td>${b.n ? pct(b.mu / b.n) : '–'}</td><td>${sigTag(b)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small muted">If the method works, "Right" should climb as strength goes up. "Beats the odds" also allows for how often each result happens.</p>
+  <h3 style="margin-top:18px">Picks by result</h3>
+  <div class="scroll"><table><thead><tr><th>Pick</th><th>Made</th><th>Right</th><th>How often it happened</th></tr></thead><tbody>${r.byOut.map(b => `<tr><td>${lbl(b.o)}</td><td>${b.n}</td><td>${b.n ? `${b.w} (${pct(b.w / b.n)})` : '–'}</td><td>${pct(b.base)}</td></tr>`).join('')}</tbody></table></div>
+  <h3 style="margin-top:18px">Which rule types worked</h3>
+  <p class="small muted">How often the result each rule type favoured happened. The dashed line is guessing. With about ${r.ncats} rule types at once, one or two look good by luck, so a rule only stands out at strength ${stand} or more.</p>
+  <div class="bars">${catRows.map(([k, c]) => `<div class="bar"><span>${esc(GE.CATS[k] || k)}</span><div class="tr"><div class="fl" data-wk="bt-${esc(s.id)}-${k}" data-w="${(c.w / c.n * 100).toFixed(1)}"></div><div class="mid" style="left:${(c.base / c.n * 100).toFixed(1)}%"></div></div><span class="vv">${c.w} of ${c.n} · ${c.z >= stand ? '<b style="color:var(--home)">stands out</b>' : c.z <= -stand ? 'worse than guessing' : `strength ${c.z >= 0 ? '+' : ''}${c.z.toFixed(1)}`}</span></div>`).join('') || '<p class="empty">No rule type fired often enough.</p>'}</div>
+  <h3 style="margin-top:18px">Scores and scorers</h3>
+  <p>Score picks were exactly right ${r.sp.w} of ${r.sp.n} times (${r.sp.n ? pct(r.sp.w / r.sp.n) : '–'}). The most common score was ${esc(r.common[0])} (${r.common[1]} times), so always picking it would have got ${r.n ? pct(r.common[1] / r.n) : '–'}.</p>
+  <p>Of all the players listed, ${pct(r.sc.rate)} scored. ${r.pzBy.slice(1).map(b => b.n ? `Strength ${b.t}+: ${b.w} of ${b.n} scored (${pct(b.w / b.n)})` : '').filter(Boolean).join('. ')}.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">${S.set.useBt && S.set.bt?.name === s.name ? '' : `<button data-ract="tune" data-sid="${esc(s.id)}">Tune live picks on this season</button>`}${rowsOK ? `<button data-ract="list" data-sid="${esc(s.id)}">${RS.list === s.id ? 'Hide matches' : 'Show every match'}</button>` : ''}</div>
+  <p class="small muted" style="margin-top:6px">Tuning moves weights toward the rule types that did best here. Judge it on a different season: tick "Run with my tuned weights" and run another season.</p>
+  ${RS.list === s.id ? btListHTML(s) : ''}`;
+}
+function btListHTML(s) {
+  const lbl = (r, o) => !o ? '<span class="muted">No pick</span>' : o === 'draw' ? 'Draw' : esc(o === 'home' ? r.home : r.away);
+  const f = RS.filter || 'all';
+  const rows = s.rows.map((r, i) => [r, i]).filter(([r]) => !r.err && (f === 'all' || (f === 'picks' && r.lean) || (f === 'hits' && r.lean && r.lean === r.res) || (f === 'miss' && r.lean && r.lean !== r.res)));
+  return `<div class="pills" role="tablist" style="margin-top:14px">${[['all', 'All'], ['picks', 'Picks only'], ['hits', 'Right'], ['miss', 'Wrong']].map(([k, l]) => `<button role="tab" data-rfil="${k}" aria-selected="${f === k}">${l}</button>`).join('')}</div>
+  <div class="scroll" style="max-height:520px;overflow:auto;margin-top:8px"><table><thead><tr><th>Date</th><th>Match</th><th>Pick</th><th>Score</th><th>Score pick</th><th>Scorer pick</th><th></th></tr></thead><tbody>${rows.map(([r, i]) =>
+    `<tr><td style="white-space:nowrap">${esc(r.date)}</td><td>${esc(r.home)} vs ${esc(r.away)}</td><td>${lbl(r, r.lean)}${r.lean ? (r.lean === r.res ? ' <b style="color:var(--home)">✓</b>' : ' <span class="muted">✗</span>') : ''}</td><td>${esc(r.score)}</td><td>${esc(r.scorePick || '–')}${r.scorePick && r.scorePick === r.score ? ' <b style="color:var(--home)">✓</b>' : ''}</td><td>${esc(r.scorer || '–')}${r.scorer ? (r.scorers.includes(r.scorer) ? ' <b style="color:var(--home)">✓</b>' : ' <span class="muted">✗</span>') : ''}</td><td><button class="link" data-ropen="${esc(s.id)}:${i}">Open</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">Nothing here.</td></tr>'}</tbody></table></div>`;
+}
+
+/* search */
+const catOpts = (v) => `<option value="">Any</option>${CATK().map((k, i) => `<option value="${i}"${String(v) === String(i) ? ' selected' : ''}>${esc(GE.CATS[k])}</option>`).join('')}`;
+const ckOpts = (v) => `<option value="">Any</option>${CKK().map((k, i) => `<option value="${i + 1}"${String(v) === String(i + 1) ? ' selected' : ''}>${esc(GE.CIPHERS[k].name)}</option>`).join('')}`;
+const seasonOpts = v => `<option value="all">All decoded seasons</option>${SEAS.filter(s => s.idx).map(s => `<option value="${esc(s.id)}"${v === s.id ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}`;
+const hopOpts = v => `<option value="1"${+v === 1 ? ' selected' : ''}>Exact or through one link</option><option value="0"${+v === 0 ? ' selected' : ''}>Exact matches only</option>`;
+function searchHTML() {
+  const q = RS.qf;
+  return `<div class="card"><h3>Search the seasons</h3><p class="small muted">Type a number (like 47), a name (Liverpool, Salah) or a word (eclipse, Jesuit). You'll see every match where it was decoded and connected to a result, and how often that result happened.</p>
+    <form id="rsSearch" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><input id="rsQ" value="${esc(RS.q)}" placeholder="47, Liverpool, eclipse…" aria-label="Search" style="flex:1;min-width:180px"><button class="pri" type="submit">Search</button></form>
+    <div class="grid" style="margin-top:10px"><label>Seasons<select data-qf="season">${seasonOpts(q.season)}</select></label><label>Rule type<select data-qf="cat">${catOpts(q.cat)}</select></label><label>Cipher<select data-qf="ck">${ckOpts(q.ck)}</select></label><label>Links<select data-qf="hop">${hopOpts(q.hop)}</select></label></div></div>
+    <div id="rsOut">${RS.searchRes ? resultsHTML(RS.searchRes, false) : ''}</div>`;
+}
+function doSearch() {
+  const q = String(RS.q || '').trim(); if (!q) { RS.searchRes = null; return; }
+  const f = { target: 'result', cat: RS.qf.cat, ck: RS.qf.ck, hop: +RS.qf.hop, whose: 'any', grp: '', kind: '', twin: false, num: /^-?\d+$/.test(q) ? +q : '', text: /^-?\d+$/.test(q) ? '' : q.toLowerCase() };
+  RS.searchRes = { f, q, per: evalAll(f, RS.qf.season, true) };
+}
+function resultsHTML(res, isRule) {
+  const per = res.per, scorer = res.f.target === 'scorer';
+  if (!per.length) return '<div class="card"><p class="empty">No decoded seasons match that choice.</p></div>';
+  if (scorer) {
+    const T = per.reduce((a, { r }) => ({ p: a.p + r.players, s: a.s + r.scored, b: a.b + r.prate * r.players }), { p: 0, s: 0, b: 0 });
+    const held = per.filter(({ r }) => heldUp(r, true)).length;
+    return `<div class="card"><h3>${isRule ? 'How this idea did' : 'Results'}</h3>
+      <p style="margin-top:6px">${T.p ? `It picked out ${T.p} players. ${T.s} of them scored (${pctS(T.s / T.p)}). Players in general scored ${T.p ? pctS(T.b / T.p) : '–'} of the time.` : 'It never fired for a player.'}</p>
+      ${badge(held, per.length)}
+      <div class="scroll" style="margin-top:10px"><table><thead><tr><th>Season</th><th>Players picked</th><th>Scored</th><th>All players</th><th></th></tr></thead><tbody>${per.map(({ s, r }) => `<tr><td>${esc(s.name)}</td><td>${r.players}</td><td>${r.players ? `${r.scored} (${pctS(r.scored / r.players)})` : '–'}</td><td>${pctS(r.prate)}</td><td>${r.players < 20 ? '<span class="muted">too few</span>' : heldUp(r, true) ? '<b style="color:var(--home)">beats the odds</b>' : '<span class="muted">like chance</span>'}</td></tr>`).join('')}</tbody></table></div>
+      ${listHTML(per, true)}</div>`;
+  }
+  const T = per.reduce((a, { r }) => ({ fired: a.fired + r.fired, picks: a.picks + r.picks, right: a.right + r.right, mu: a.mu + r.base.mu, g: a.g + r.guess.mu }), { fired: 0, picks: 0, right: 0, mu: 0, g: 0 });
+  const held = per.filter(({ r }) => heldUp(r, false)).length;
+  return `<div class="card"><h3>${isRule ? 'How this idea did' : `“${esc(res.q)}”`}</h3>
+    <p style="margin-top:6px">${T.fired ? `${isRule ? 'It fired' : 'It connected to a result'} in ${T.fired} matches. In ${T.picks} most of its connections pointed to one result, and that result happened ${T.right} time${T.right === 1 ? "" : "s"} (${T.picks ? pctS(T.right / T.picks) : '–'}). Guessing gets about ${T.picks ? pctS(T.g / T.picks) : '–'}. Going by how often those teams won that season, you'd expect about ${T.picks ? pctS(T.mu / T.picks) : '–'}.` : 'No connections found.'}</p>
+    ${T.picks ? badge(held, per.length) : ''}${T.picks ? '' : '<!--'}<p class="small muted">"Expected" allows for team strength: a team that wins a lot makes its own names and players look good, so an idea has to beat that team's real win rate.</p>${T.picks ? '' : '-->'}
+    <div class="scroll" style="margin-top:10px"><table><thead><tr><th>Season</th><th>Matches</th><th>Mostly one result</th><th>Right</th><th>Expected</th><th></th></tr></thead><tbody>${per.map(({ s, r }) => `<tr><td>${esc(s.name)}</td><td>${r.fired}</td><td>${r.picks}</td><td>${r.picks ? `${r.right} (${pctS(r.right / r.picks)})` : '–'}</td><td>${r.picks ? pctS(r.base.mu / r.picks) : '–'}</td><td>${r.picks < 20 ? '<span class="muted">too few</span>' : heldUp(r, false) ? '<b style="color:var(--home)">beats the odds</b>' : '<span class="muted">like chance</span>'}</td></tr>`).join('')}</tbody></table></div>
+    ${listHTML(per, false)}</div>`;
+}
+function badge(held, n) {
+  if (n < 2) return `<p class="small muted">Test it on more than one season before trusting it.</p>`;
+  return held === n ? `<p><span class="badge" style="background:var(--home)">Held up in all ${n} seasons</span></p>` : held ? `<p class="small">Beat the odds in ${held} of ${n} seasons. If it does not hold up every season, it is most likely luck.</p>` : `<p class="small muted">Did not beat the odds in any season.</p>`;
+}
+function connText(s, ix, ci, arr) {
+  const si = arr[ci + 2], ei = arr[ci + 1], hop = arr[ci + 3], ch = arr[ci + 4];
+  const o = si * 3, m = ix.S[o + 2];
+  const st = sigText(ix.S[o], s.labels[ix.S[o + 1]], mForm(m), mCk(m));
+  const en = ix.E[ei * 5], el = s.labels[ix.E[ei * 5 + 1]];
+  return `${esc(st)}${hop ? ` <span class="muted small">→ ${esc(s.labels[ch] || 'link')}</span>` : ''} <span class="muted">meets</span> ${esc(el.replace(/#/g, en))}${/#/.test(el) ? '' : ` <b>${en}</b>`}`;
+}
+function listHTML(per, scorer) {
+  const items = per.flatMap(({ s, r }) => r.list.map(x => ({ s, x }))).slice(0, 300);
+  if (!items.length) return '';
+  const lab = o => o === 'draw' ? 'Draw' : o === 'home' ? 'Home win' : 'Away win';
+  return `<details style="margin-top:12px"><summary>Show the matches (${items.length}${items.length === 300 ? '+' : ''})</summary><div class="scroll" style="max-height:560px;overflow:auto;margin-top:8px"><table><thead><tr><th>Date</th><th>Match</th><th>Connection</th><th>${scorer ? 'Player' : 'Points to'}</th><th>Result</th><th></th></tr></thead><tbody>${items.map(({ s, x }) => {
+    const row = s.rows[x.mi], ix = s.idx[x.mi];
+    if (scorer) return `<tr><td style="white-space:nowrap">${esc(row.date)}</td><td>${esc(row.home)} vs ${esc(row.away)}</td><td class="small">${x.ci != null ? connText(s, ix, x.ci, ix.PC) : ''}</td><td>${esc(s.labels[ix.P[x.pi * 2]])}</td><td>${x.sc ? '<b style="color:var(--home)">Scored ✓</b>' : '<span class="muted">No goal</span>'}</td><td>${s.matches?.[x.mi] ? `<button class="link" data-ropen="${esc(s.id)}:${x.mi}">Open</button>` : ''}</td></tr>`;
+    return `<tr><td style="white-space:nowrap">${esc(row.date)}</td><td>${esc(row.home)} vs ${esc(row.away)}</td><td class="small">${x.det.slice(0, 2).map(ci => connText(s, ix, ci, ix.C) + ` <span class="small" style="color:${OC[ix.outs.split(',')[ix.C[ci]]]}">(${lab(ix.outs.split(',')[ix.C[ci]])})</span>`).join('<br>')}</td><td>${x.pick ? lab(x.pick) : '<span class="muted">Split evenly</span>'}</td><td>${esc(row.score)} ${x.pick ? (x.pick === row.res ? '<b style="color:var(--home)">✓</b>' : '<span class="muted">✗</span>') : ''}</td><td>${s.matches?.[x.mi] ? `<button class="link" data-ropen="${esc(s.id)}:${x.mi}">Open</button>` : ''}</td></tr>`;
+  }).join('')}</tbody></table></div></details>`;
+}
+
+/* rule tester */
+function ruleName(f) {
+  const bits = [];
+  bits.push(f.target === 'scorer' ? 'Scorer idea:' : 'Result idea:');
+  bits.push(f.cat !== '' ? GE.CATS[CATK()[+f.cat]] : 'any decode');
+  if (f.ck) bits.push(`in ${GE.CIPHERS[CKK()[+f.ck - 1]].name}`);
+  if (f.twin) bits.push('(same value in two ciphers)');
+  if (f.text) bits.push(`containing “${f.text}”`);
+  if (f.num !== '' && f.num != null) bits.push(`= ${f.num}`);
+  if (f.whose === 'own') bits.push(f.target === 'scorer' ? '· his own team' : '· the team’s own'); if (f.whose === 'opp') bits.push('· the other team’s');
+  bits.push('meets'); bits.push(f.grp !== '' ? GRPS[+f.grp][1].toLowerCase() : f.target === 'scorer' ? 'his goal counts' : 'any record');
+  if (f.kind !== '' && f.target !== 'scorer') bits.push(`(${KINDN[KINDS[+f.kind]]})`);
+  bits.push(+f.hop ? '· exact or one link' : '· exact only');
+  return bits.join(' ');
+}
+function rulesHTML() {
+  const f = RS.rule, sc = f.target === 'scorer';
+  const grpOpts = `<option value="">Any</option>${GRPS.map(([k, l], i) => (sc ? k.startsWith('p') : !k.startsWith('p')) ? `<option value="${i}"${String(f.grp) === String(i) ? ' selected' : ''}>${l}</option>` : '').join('')}`;
+  const kindOpts = `<option value="">Any</option>${KINDS.slice(0, 6).map((k, i) => `<option value="${i}"${String(f.kind) === String(i) ? ' selected' : ''}>${KINDN[k]}</option>`).join('')}`;
+  const saved = S.set.rules || [];
+  return `<div class="card"><h3>Test an idea</h3><p class="small muted">Build an idea the way you'd say it, for example "a team's own name in Reverse Ordinal meets its season record". It is checked against every decoded season.</p>
+    <div class="grid" style="margin-top:10px">
+      <label>What it predicts<select data-rf="target"><option value="result"${!sc ? ' selected' : ''}>Match result</option><option value="scorer"${sc ? ' selected' : ''}>Goalscorer</option></select></label>
+      <label>What is decoded<select data-rf="cat">${catOpts(f.cat)}</select></label>
+      <label>Cipher<select data-rf="ck">${ckOpts(f.ck)}</select></label>
+      <label>Whose<select data-rf="whose"><option value="any">Anyone's</option><option value="own"${f.whose === 'own' ? ' selected' : ''}>${sc ? "His own team's" : 'The team it points to'}</option><option value="opp"${f.whose === 'opp' ? ' selected' : ''}>The other team's</option></select></label>
+      <label>Meets which number<select data-rf="grp">${grpOpts}</select></label>
+      ${sc ? '' : `<label>Record shape<select data-rf="kind">${kindOpts}</select></label>`}
+      <label>Links<select data-rf="hop">${hopOpts(f.hop)}</select></label>
+      <label>Only this number (optional)<input data-rf="num" inputmode="numeric" value="${esc(f.num)}" placeholder="e.g. 33"></label>
+      <label>Decode contains (optional)<input data-rf="text" value="${esc(f.text)}" placeholder="e.g. Salah, eclipse"></label></div>
+    <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" data-rf="twin"${f.twin ? ' checked' : ''}> Only phrases with the same value in two ciphers</label>
+    <p class="small" style="margin-top:8px"><b id="rsName">${esc(ruleName(f))}</b></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="pri" data-ract="test">Test it</button><button data-ract="save">Save idea</button><button class="link" data-ract="reset">Start over</button></div></div>
+    <div id="rsRule">${RS.ruleRes ? resultsHTML(RS.ruleRes, true) : ''}</div>
+    ${saved.length ? `<div class="card"><h3>Saved ideas</h3>${saved.map((r, i) => `<div class="find" style="grid-template-columns:minmax(0,1fr) auto"><div><b class="small">${esc(ruleName(r.f))}</b><div class="small muted">${esc(r.last || 'Not tested yet')}</div></div><div style="display:flex;gap:6px"><button data-ract="load" data-ri="${i}">Test</button><button class="link" data-ract="unsave" data-ri="${i}">Delete</button></div></div>`).join('')}</div>` : ''}`;
+}
+function summaryOf(res) {
+  const per = res.per;
+  if (res.f.target === 'scorer') { const p = per.reduce((a, { r }) => a + r.players, 0), s = per.reduce((a, { r }) => a + r.scored, 0); return `${s} of ${p} picked players scored · held up in ${per.filter(({ r }) => heldUp(r, true)).length} of ${per.length} seasons`; }
+  const k = per.reduce((a, { r }) => a + r.right, 0), n = per.reduce((a, { r }) => a + r.picks, 0); return `${k} of ${n} right (${n ? pctS(k / n) : '–'}) · held up in ${per.filter(({ r }) => heldUp(r, false)).length} of ${per.length} seasons`;
+}
+function testRule() { RS.ruleRes = { f: { ...RS.rule, hop: +RS.rule.hop }, per: evalAll({ ...RS.rule, hop: +RS.rule.hop, text: String(RS.rule.text || '').toLowerCase().trim() }, 'all', true) }; }
+;
+/* js/research/events.js */
+/* ---- events ---- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-rtab],[data-ract],[data-rfil],[data-ropen]'); if (!b || !b.closest('#resBody')) return;
+  if (b.dataset.rtab) { RS.tab = b.dataset.rtab; renderResearch(); return; }
+  if (b.dataset.rfil) { RS.filter = b.dataset.rfil; renderResearch(); return; }
+  if (b.dataset.ropen) { const [sid, i] = b.dataset.ropen.split(':'); const s = SEAS.find(x => x.id === sid), m = s?.matches?.[+i]; if (!m) return; S.game = loadGame(clone(m.game)); whyTab = null; touch(); location.hash = '#prediction'; showView(); toast(`Loaded ${m.title}. Final score ${m.result.home}-${m.result.away}`); return; }
+  const a = b.dataset.ract, s = SEAS.find(x => x.id === b.dataset.sid);
+  if (a === 'add') $('fileIn').click();
+  else if (a === 'ship') { b.disabled = true; b.textContent = 'Loading…'; try { await loadBacktest(await fetch('data/seasons/' + b.dataset.file).then(r => r.json())); } catch (err) { toast('That season could not be loaded'); } renderResearch(); }
+  else if (a === 'tab-seasons') { RS.tab = 'seasons'; renderResearch(); }
+  else if (a === 'run') seasonRun(s);
+  else if (a === 'stop') { if (RUN) RUN.cancel = true; }
+  else if (a === 'rep') { RS.open = RS.open === s.id ? null : s.id; renderResearch(); }
+  else if (a === 'list') { RS.list = RS.list === s.id ? null : s.id; renderResearch(); }
+  else if (a === 'del') { if (RUN?.s === s) RUN.cancel = true; SEAS = SEAS.filter(x => x !== s); try { await IDB.del(s.id); } catch (err) {} renderResearch(); toast(`${s.name} removed`); }
+  else if (a === 'tune') btApply(s, true);
+  else if (a === 'untune') btApply(null, false);
+  else if (a === 'test') { testRule(); renderResearch(); }
+  else if (a === 'reset') { RS.rule = { target: 'result', cat: '', ck: '', whose: 'any', grp: '', kind: '', hop: 1, num: '', text: '', twin: false }; RS.ruleRes = null; renderResearch(); }
+  else if (a === 'save') { testRule(); S.set.rules = [{ f: { ...RS.rule }, last: summaryOf(RS.ruleRes) }, ...(S.set.rules || [])].slice(0, 40); persist(); renderResearch(); toast('Idea saved'); }
+  else if (a === 'load') { const r = S.set.rules[+b.dataset.ri]; if (!r) return; RS.rule = { ...r.f }; testRule(); r.last = summaryOf(RS.ruleRes); persist(); renderResearch(); }
+  else if (a === 'unsave') { S.set.rules.splice(+b.dataset.ri, 1); persist(); renderResearch(); }
+});
+document.addEventListener('change', e => {
+  const t = e.target; if (!t.closest?.('#resBody')) return;
+  if (t.id === 'rsTrials') RS.trials = +t.value;
+  else if (t.id === 'rsTuned') RS.tuned = t.checked;
+  else if (t.id === 'rsChain') RS.chain = t.checked;
+  else if (t.dataset.qf) { RS.qf[t.dataset.qf] = t.value; if (RS.q) { doSearch(); $('rsOut').innerHTML = resultsHTML(RS.searchRes, false); } }
+  else if (t.dataset.rf && !(t.tagName === 'INPUT' && t.type !== 'checkbox')) { RS.rule[t.dataset.rf] = t.type === 'checkbox' ? t.checked : t.value; if (t.dataset.rf === 'target') { RS.rule.grp = ''; RS.ruleRes = null; } renderResearch(); }
+});
+document.addEventListener('input', e => { const t = e.target; if (!t.closest?.('#resBody') || !t.dataset.rf || t.tagName !== 'INPUT' || t.type === 'checkbox') return; RS.rule[t.dataset.rf] = t.value; const n = $('rsName'); if (n) n.textContent = ruleName(RS.rule); });
+document.addEventListener('submit', e => { if (e.target.id !== 'rsSearch') return; e.preventDefault(); RS.q = $('rsQ').value; doSearch(); $('rsOut').innerHTML = RS.searchRes ? resultsHTML(RS.searchRes, false) : ''; animateIn($('rsOut')); });
+BOOT.push(seasonsLoad);
+;
+/* js/app/tools.js */
+/* ---------- tools: date calculator, library ---------- */
+const TOOLS = [['library', 'Phrases'], ['events', 'Events'], ['clubs', 'Clubs'], ['themes', 'Name themes'], ['famous', 'Famous people'], ['seasons', 'Seasons'], ['lookup', 'Ciphers & number lookup'], ['dates', 'Date calculator']];
+function renderTools() {
+  $('toolTabs').innerHTML = TOOLS.map(([k, l]) => `<button role="tab" data-tool="${k}" aria-selected="${toolTab === k}">${l}</button>`).join('');
+  for (const [k] of TOOLS) $('tool-' + k).hidden = k !== toolTab;
+  if (toolTab === 'dates') renderDates(); if (toolTab === 'library') renderLib(); if (toolTab === 'events') renderEvents(); if (toolTab === 'famous') renderFamous(); if (toolTab === 'clubs') renderClubs(); if (toolTab === 'themes') renderThemes(); if (toolTab === 'seasons') renderSeasons();
+}
+$('toolTabs').addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) { toolTab = b.dataset.tool; renderTools(); } });
+function datePicks() {
+  const g = S.game, gt = GE.pd(g.date), L = [['Match date', g.date], ['Today', today()]], iso = t => new Date(t).toISOString().slice(0, 10), st = one(cfg().stat || 'goals');
+  for (const p of g.people || []) {
+    if (!p.name) continue; const bt = GE.pd(p.born);
+    if (!isNaN(bt)) { L.push([`${p.name}: born`, p.born]); if (!isNaN(gt) && bt < gt) { const an = GE.anniv(bt, gt); L.push([`${p.name}: last birthday`, iso(an.last)], [`${p.name}: next birthday`, iso(an.next)]); } }
+    if (p.lastGoal) L.push([`${p.name}: last ${st}`, p.lastGoal]); if (p.lastVs) L.push([`${p.name}: last ${st} vs opponent`, p.lastVs]);
+  }
+  for (const k of g.keyDates || []) { const kt = GE.pd(k.date); if (isNaN(kt) || !k.label) continue; L.push([k.label, k.date]); if (!isNaN(gt) && kt < gt) { const an = GE.anniv(kt, gt); if (an.last !== kt) L.push([`${k.label}: last anniversary`, iso(an.last)]); L.push([`${k.label}: next anniversary`, iso(an.next)]); } }
+  return L;
+}
+function dateCard(w) {
+  const v = S.dc[w], t = GE.pd(v);
+  return `<div class="big">${isNaN(t) ? 'Pick a date' : esc(GE.fmt(t))}</div><label>Date<input type="date" data-dc="${w}" value="${esc(v)}"></label>
+    <label>Or fill from<select data-pick="${w}"><option value="">Choose…</option>${datePicks().map(([l, d]) => `<option value="${esc(d)}">${esc(l)} · ${esc(d)}</option>`).join('')}</select></label>`;
+}
+const numTable = t => `<div><h3 style="margin-bottom:6px">${esc(GE.fmt(t))}</h3><table class="ntab">${GE.dateNums(t).map(r => `<tr class="${r.kind || ''}"><td>${esc(r.t)}</td><td class="n">${nb(r.n)}</td></tr>`).join('')}</table></div>`;
+function renderDates() {
+  const dc = S.dc; if (!dc.a) dc.a = S.game.date || today(); if (!dc.b) dc.b = today();
+  $('dcA').innerHTML = dateCard('a'); $('dcB').innerHTML = dateCard('b');
+  const a = GE.pd(dc.a), b = GE.pd(dc.b);
+  if (isNaN(a) || isNaN(b)) { $('dRes').innerHTML = '<p class="empty">Pick two dates.</p>'; $('dTabs').innerHTML = ''; return; }
+  const [lo, hi] = a <= b ? [a, b] : [b, a], bd = GE.breakdown(lo, hi, dc.units, dc.incl), D = GE.durations(lo, hi, dc.incl);
+  const part = (n, u) => `${nb(n)}<small>${u}${n === 1 ? '' : 's'}</small>`;
+  const main = [bd.y != null && part(bd.y, 'Year'), bd.m != null && part(bd.m, 'Month'), bd.w != null && part(bd.w, 'Week'), bd.d != null && part(bd.d, 'Day')].filter(Boolean).join(' ');
+  const v = a2 => a2.map(([n, u]) => `<b>${nb(n)}</b> ${u}${n === 1 ? '' : 's'}`).join(', ');
+  $('dRes').innerHTML = `<div class="muted">Time between</div><div class="span">${main}</div>${bd.rest ? `<div class="muted small">plus ${bd.rest} day${bd.rest === 1 ? '' : 's'}</div>` : ''}
+    <div class="units">${[['y', 'Years'], ['m', 'Months'], ['w', 'Weeks'], ['d', 'Days']].map(([k, l]) => `<label><input type="checkbox" data-unit="${k}"${dc.units[k] ? ' checked' : ''}>${l}</label>`).join('')}<label><input type="checkbox" id="dcIncl"${dc.incl ? ' checked' : ''}>Include end date</label></div>
+    <div class="vars">${[v([[D.y, 'Year'], [D.yd, 'Day']]), v([[D.y, 'Year'], [D.ym, 'Month'], [D.ymd, 'Day']]), v([[D.y, 'Year'], [Math.floor(D.yd / 7), 'Week'], [D.yd % 7, 'Day']]), v([[D.m, 'Month'], [D.md, 'Day']]), v([[D.w, 'Week'], [D.wd, 'Day']]), v([[D.days, 'Day']])].map(x => `<div>${x}</div>`).join('')}</div>
+    <button style="margin-top:10px" id="dcSwap">Swap dates</button>`;
+  $('dTabs').innerHTML = numTable(a) + numTable(b);
+}
+$('tool-dates').addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.dc) S.dc[t.dataset.dc] = t.value; else if (t.dataset.pick && t.value) S.dc[t.dataset.pick] = t.value;
+  else if (t.dataset.unit) S.dc.units[t.dataset.unit] = t.checked; else if (t.id === 'dcIncl') S.dc.incl = t.checked; else return;
+  renderDates(); persist();
+});
+$('tool-dates').addEventListener('click', e => { if (e.target.id === 'dcSwap') { [S.dc.a, S.dc.b] = [S.dc.b, S.dc.a]; renderDates(); persist(); } });
+function renderLib() {
+  $('libUse').checked = !!S.set.useLib;
+  const cs = onCiphers(), f = $('libFind').value.trim(), fn = f === '' ? null : +f;
+  const rows = (S.set.library || []).map((p, i) => [p, i, cs.map(([k]) => GE.gem(p, k))]).filter(([, , v]) => fn == null || v.includes(fn));
+  $('libTable').innerHTML = `<thead><tr><th>Phrase</th>${cs.map(([, x]) => `<th class="n">${esc(x.short)}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map(([p, i, vals]) => `<tr><td>${esc(p)}</td>${vals.map(v => `<td class="n"${fn === v ? ' style="font-weight:700;color:var(--pri)"' : ''}>${nb(v)}</td>`).join('')}<td><button class="link" data-libdel="${i}">Remove</button></td></tr>`).join('') || `<tr><td colspan="${cs.length + 2}" class="empty">${fn == null ? 'The library is empty.' : `No phrase equals ${fn}.`}</td></tr>`}</tbody>`;
+}
+$('libUse').addEventListener('change', e => { S.set.useLib = e.target.checked; touch(); });
+const libAdd = () => { const v = $('libNew').value.trim(); if (!v) return; S.set.library = S.set.library || []; if (!S.set.library.some(x => x.toLowerCase() === v.toLowerCase())) S.set.library.push(v); $('libNew').value = ''; renderLib(); touch(); };
+$('libAdd').addEventListener('click', libAdd);
+$('libNew').addEventListener('keydown', e => { if (e.key === 'Enter') libAdd(); });
+$('libReset').addEventListener('click', () => { S.set.library = LIB_DEFAULT.slice(); renderLib(); touch(); toast('Library reset'); });
+$('libFind').addEventListener('input', renderLib);
+$('libTable').addEventListener('click', e => { const b = e.target.closest('[data-libdel]'); if (b) { S.set.library.splice(+b.dataset.libdel, 1); renderLib(); touch(); } });
+;
+/* js/app/clubs.js */
+/* ---------- clubs: founded, stadium, trophies and other club dates ---------- */
+let clubSel = '';
+function renderClubs() {
+  const cl = S.set.clubs || (S.set.clubs = clone(CLUBS_DEFAULT)), g = S.game, teams = (SPORTS[g.sport]?.teams || []).map(([n]) => n);
+  const names = [...new Set([g.home.name, g.away.name, ...teams, ...Object.keys(cl)].filter(Boolean))];
+  if (!clubSel || !names.includes(clubSel)) clubSel = g.home.name || names[0] || '';
+  const c = cl[clubSel] || {};
+  $('clubBody').innerHTML = `<div class="grid"><label>Club<select id="clubSel">${names.map(n => `<option${n === clubSel ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div>
+    ${clubSel ? `<div class="grid" style="margin-top:12px">
+      <label>Founded (date, or just the year)<input data-club="founded" value="${esc(c.founded || '')}" placeholder="1905-03-10 or 1865"></label>
+      <label>Stadium<input data-club="stadium" value="${esc(c.stadium || '')}"></label>
+      <label>Stadium opened (date or year)<input data-club="opened" value="${esc(c.opened || '')}" placeholder="2019-04-03 or 1898"></label></div>
+    <h3 style="margin:16px 0 6px">Other club dates</h3><p class="muted small">Last title, last trophy, cup finals, famous wins.</p>
+    ${(c.dates || []).length ? `<ul class="srows">${c.dates.map((x, i) => `<li><span>${esc(x.label)} <span class="num muted">${esc(x.date)}</span></span><button class="link" data-clubdel="${i}" aria-label="Remove ${esc(x.label)}">Remove</button></li>`).join('')}</ul>` : '<p class="small muted">None yet.</p>'}
+    <div class="grid"><input id="clubLab" placeholder="What happened, e.g. Won the FA Cup" aria-label="What happened"><input id="clubDate" type="date" aria-label="Date"><div><button id="clubAdd">Add date</button></div></div>` : '<p class="muted">Pick teams in Setup first.</p>'}
+    <div style="margin-top:12px"><button id="clubReset">Reset all clubs to the default data</button></div>`;
+}
+$('clubBody').addEventListener('change', e => {
+  const t = e.target; if (t.id === 'clubSel') { clubSel = t.value; renderClubs(); return; }
+  if (t.dataset.club) { const cl = S.set.clubs; cl[clubSel] = { ...(cl[clubSel] || {}), [t.dataset.club]: t.value.trim() }; touch(); }
+});
+$('clubBody').addEventListener('click', e => {
+  const t = e.target, cl = S.set.clubs;
+  if (t.id === 'clubAdd') { const label = $('clubLab').value.trim(), date = $('clubDate').value; if (!label || !date) return toast('Add what happened and a date'); const c = cl[clubSel] = { ...(cl[clubSel] || {}) }; c.dates = [...(c.dates || []), { label, date }]; renderClubs(); touch(); }
+  else if (t.dataset.clubdel) { cl[clubSel].dates.splice(+t.dataset.clubdel, 1); renderClubs(); touch(); }
+  else if (t.id === 'clubReset') { S.set.clubs = clone(CLUBS_DEFAULT); renderClubs(); touch(); toast('Club data reset'); }
+});
+;
+/* js/app/themes.js */
+/* ---------- name themes: a word in a player's name opens its own words and dates ---------- */
+const evLines = evs => (evs || []).map(e => `${e.name}, ${e.annual ? e.date.slice(5) : e.date}`).join('\n');
+function parseEvLines(t) { return String(t || '').split('\n').map(l => { const m = /^(.*?),?\s*(\d{4}-\d{2}-\d{2}|\d{2}-\d{2})\s*$/.exec(l.trim()); if (!m || !m[1].trim()) return null; const annual = m[2].length === 5; return { name: m[1].trim().replace(/,$/, ''), date: annual ? '2000-' + m[2] : m[2], series: '', annual }; }).filter(Boolean).map((e, _, a) => ({ ...e, series: !e.annual && a.filter(x => x.name === e.name).length > 1 ? e.name : '' })); }
+const csv = t => String(t || '').split(',').map(x => x.trim()).filter(Boolean);
+function renderThemes() {
+  const my = S.set.myThemes || (S.set.myThemes = []);
+  const card = (th, i) => `<div class="item"${i == null ? '' : ` data-theme="${i}"`}><div class="row">
+    <label class="wide">Theme name<input data-tk="name" value="${esc(th.name)}"${i == null ? ' readonly' : ''}></label>
+    <label class="wide">Names that open it (comma separated, part of a name is enough; * = every player, shown only, not scored)<input data-tk="triggers" value="${esc(th.triggers.join(', '))}"${i == null ? ' readonly' : ''}></label>
+    <label class="wide">Words to check (comma separated)<textarea rows="2" data-tk="words"${i == null ? ' readonly' : ''}>${esc(th.words.join(', '))}</textarea></label>
+    <label class="wide">Dates, one per line: "What, YYYY-MM-DD" (or "What, MM-DD" for every year)<textarea rows="4" data-tk="events"${i == null ? ' readonly' : ''}>${esc(evLines(th.events))}</textarea></label></div>
+    ${i == null ? '<p class="small muted">Built in. Copy it to make your own version.</p>' : `<div class="act"><span></span><button class="link" data-thdel="${i}">Remove theme</button></div>`}</div>`;
+  $('themeBody').innerHTML = `<div class="checks"><label><input type="checkbox" id="thUse"${S.set.stories !== false ? ' checked' : ''}>Use name themes in player decodes</label></div>
+    <h3 style="margin:14px 0 6px">My themes</h3>${my.map((t, i) => card(t, i)).join('') || '<p class="small muted">None yet.</p>'}
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="thAdd">New theme</button>${SYMBOLS.map((t, i) => `<button data-thcopy="${i}">Copy "${esc(t.name)}"</button>`).join('')}</div>
+    <h3 style="margin:18px 0 6px">Built in</h3>${SYMBOLS.map(t => card(t, null)).join('')}`;
+}
+$('themeBody').addEventListener('change', e => {
+  const t = e.target, my = S.set.myThemes;
+  if (t.id === 'thUse') { S.set.stories = t.checked; touch(); return; }
+  const it = t.closest('[data-theme]'); if (!it || !t.dataset.tk) return; const th = my[+it.dataset.theme];
+  const k = t.dataset.tk; th[k] = k === 'name' ? t.value.trim() : k === 'events' ? parseEvLines(t.value) : k === 'triggers' ? csv(t.value).map(x => x.toLowerCase()) : csv(t.value);
+  touch(); if (k === 'events') { const n = th.events.length; toast(`${n} date${n === 1 ? '' : 's'} read`); }
+});
+$('themeBody').addEventListener('click', e => {
+  const t = e.target, my = S.set.myThemes;
+  if (t.id === 'thAdd') { my.push({ name: 'My theme', triggers: [], words: [], events: [] }); renderThemes(); touch(); }
+  else if (t.dataset.thcopy) { const s0 = SYMBOLS[+t.dataset.thcopy]; my.push(clone({ ...s0, name: s0.name + ' (mine)' })); renderThemes(); touch(); }
+  else if (t.dataset.thdel) { my.splice(+t.dataset.thdel, 1); renderThemes(); touch(); }
+});
+;
+/* js/app/famous.js */
+/* ---------- famous people (birthday twins) ---------- */
+function renderFamous() {
+  const st = S.set, list = st.famous || [], f = ($('famFind')?.value || '').trim(), fn = /^\d+$/.test(f) ? +f : null, cs = onCiphers();
+  const rows = list.map((p, i) => [p, i, cs.map(([k]) => GE.gem(p.name, k))]).filter(([p, , v]) => !f || (fn != null ? v.includes(fn) : p.name.toLowerCase().includes(f.toLowerCase())));
+  $('famBody').innerHTML = `<div class="checks"><label><input type="checkbox" id="famUse"${st.twins !== false ? ' checked' : ''}>Look for birthday twins in player decodes</label></div>
+    <div class="grid" style="margin:12px 0"><input id="famName" placeholder="Name" aria-label="Famous person's name"><input id="famBorn" type="date" aria-label="Birthday"><div style="display:flex;gap:8px"><button id="famAdd" class="pri">Add person</button><button id="famReset">Reset list</button></div></div>
+    <input id="famFind" placeholder="Search by name or number" aria-label="Search famous people" value="${esc(f)}" style="max-width:320px">
+    <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Name</th><th>Born</th>${cs.map(([, x]) => `<th class="n">${esc(x.short)}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map(([p, i, vals]) => `<tr><td>${esc(p.name)}</td><td class="num" style="white-space:nowrap">${esc(p.born)}</td>${vals.map(v => `<td class="n">${nb(v)}</td>`).join('')}<td><button class="link" data-famdel="${i}" aria-label="Remove ${esc(p.name)}">Remove</button></td></tr>`).join('')}</tbody></table></div>
+    <p class="small muted" style="margin-top:8px">${list.length} people. Surname values count too.</p>`;
+}
+$('famBody').addEventListener('click', e => {
+  const t = e.target, st = S.set;
+  if (t.id === 'famAdd') { const name = $('famName').value.trim(), born = $('famBorn').value; if (!name || !born) return toast('Add a name and a birthday'); st.famous = st.famous || []; if (!st.famous.some(x => x.name.toLowerCase() === name.toLowerCase())) st.famous.push({ name, born }); renderFamous(); touch(); }
+  else if (t.dataset.famdel) { st.famous.splice(+t.dataset.famdel, 1); renderFamous(); touch(); }
+  else if (t.id === 'famReset') { st.famous = FAMOUS_DEFAULT.map(x => ({ ...x })); renderFamous(); touch(); toast('Famous people reset'); }
+});
+$('famBody').addEventListener('change', e => { if (e.target.id === 'famUse') { S.set.twins = e.target.checked; touch(); } });
+$('famBody').addEventListener('input', e => { if (e.target.id === 'famFind') { const pos = e.target.selectionStart; renderFamous(); const x = $('famFind'); x.focus(); x.setSelectionRange(pos, pos); } });
+;
+/* js/app/season-starts.js */
+/* ---------- season start dates per league ---------- */
+function renderSeasons() {
+  const ss = S.set.seasonStarts || (S.set.seasonStarts = clone(SEASON_STARTS));
+  $('seaBody').innerHTML = Object.entries(SPORTS).map(([k, p]) => `<div class="item"><h3 style="margin:0 0 6px">${esc(p.label)}</h3>
+    ${(ss[k] || []).length ? `<ul class="srows">${(ss[k] || []).slice().sort().map(d => `<li><span class="num">${esc(GE.fmt(GE.pd(d)))}</span><button class="link" data-seadel="${k}|${esc(d)}" aria-label="Remove ${esc(d)}">Remove</button></li>`).join('')}</ul>` : '<p class="small muted">No dates yet.</p>'}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label>Opening day<input type="date" data-seanew="${k}"></label><button data-seaadd="${k}">Add date</button></div></div>`).join('') +
+    `<div style="margin-top:12px"><button id="seaReset">Reset to the default dates</button></div>`;
+}
+$('seaBody').addEventListener('click', e => {
+  const t = e.target, ss = S.set.seasonStarts;
+  if (t.dataset.seaadd) { const k = t.dataset.seaadd, v = document.querySelector(`[data-seanew="${k}"]`).value; if (!v) return toast('Pick a date'); ss[k] = [...new Set([...(ss[k] || []), v])]; renderSeasons(); touch(); }
+  else if (t.dataset.seadel) { const [k, d] = t.dataset.seadel.split('|'); ss[k] = (ss[k] || []).filter(x => x !== d); renderSeasons(); touch(); }
+  else if (t.id === 'seaReset') { S.set.seasonStarts = clone(SEASON_STARTS); renderSeasons(); touch(); toast('Season dates reset'); }
+});
+;
+/* js/app/event-library.js */
+/* ---------- event library ---------- */
+function renderEvents() {
+  const st = S.set, G = GE.EV_GROUPS, evs = st.events || [], f = ($('evFind')?.value || '').trim().toLowerCase();
+  const cnt = k => evs.filter(e => e.group === k).length;
+  $('evBody').innerHTML = `<div class="checks"><label><input type="checkbox" id="evUse"${st.useEvents ? ' checked' : ''}>Use event dates in predictions</label></div>
+    <h3 style="margin:12px 0 6px">Groups</h3><div class="checks">${Object.entries(G).map(([k, l]) => `<label><input type="checkbox" data-evg="${k}"${(st.evGroups || {})[k] !== false ? ' checked' : ''}>${l} <span class="muted small">(${cnt(k)})</span></label>`).join('')}</div>
+    <h3 style="margin:16px 0 6px">Add an event</h3><div class="grid"><label>Name<input id="evName" placeholder="e.g. Club's last title"></label><label>Date<input id="evDate" type="date"></label>
+      <label>Group<select id="evGroup">${Object.entries(G).map(([k, l]) => `<option value="${k}"${k === 'mine' ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+      <div style="align-self:end;display:flex;gap:10px;align-items:center"><label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" id="evAnnual">Every year</label><button class="pri" id="evAdd">Add</button></div></div>
+    <div class="grid" style="margin-top:14px"><input id="evFind" placeholder="Search events" value="${esc(f)}" aria-label="Search events"><div><button id="evReset">Reset to the default list</button></div></div>
+    ${Object.entries(G).map(([k, l]) => { const rows = evs.map((e, i) => [e, i]).filter(([e]) => e.group === k && (!f || e.name.toLowerCase().includes(f))); if (!rows.length) return '';
+      return `<h3 style="margin:16px 0 4px">${l}</h3><div class="scroll"><table><tbody>${rows.map(([e, i]) => `<tr><td style="width:44px"><input type="checkbox" data-evon="${i}"${e.on !== false ? ' checked' : ''} aria-label="Use ${esc(e.name)}"></td><td>${esc(e.name)}</td><td class="n">${e.annual ? 'Every ' + esc(String(e.date).slice(5)) : esc(e.date)}</td><td class="n"><button class="link" data-evdel="${i}">Remove</button></td></tr>`).join('')}</tbody></table></div>`; }).join('')}`;
+}
+$('evBody').addEventListener('change', e => {
+  const t = e.target, st = S.set;
+  if (t.id === 'evUse') st.useEvents = t.checked; else if (t.dataset.evg) { st.evGroups = st.evGroups || {}; st.evGroups[t.dataset.evg] = t.checked; } else if (t.dataset.evon) st.events[+t.dataset.evon].on = t.checked; else return;
+  touch();
+});
+$('evBody').addEventListener('input', e => { if (e.target.id === 'evFind') { const pos = e.target.selectionStart; renderEvents(); const f = $('evFind'); f.focus(); f.setSelectionRange(pos, pos); } });
+$('evBody').addEventListener('click', e => {
+  const t = e.target;
+  if (t.id === 'evAdd') { const name = $('evName').value.trim(), date = $('evDate').value; if (!name || !date) return toast('Add a name and a date'); S.set.events.push({ id: 'u' + Date.now().toString(36), name, date, group: $('evGroup').value, on: true, annual: $('evAnnual').checked }); renderEvents(); touch(); toast('Event added'); }
+  if (t.dataset.evdel) { S.set.events.splice(+t.dataset.evdel, 1); renderEvents(); touch(); }
+  if (t.id === 'evReset') { S.set.events = EVENTS_DEFAULT.map(x => ({ ...x })); S.set.evGroups = {}; renderEvents(); touch(); toast('Event list reset'); }
+});
+;
+/* js/app/settings.js */
+/* ---------- settings ---------- */
+function renderSettings() {
+  const st = S.set, theme = document.documentElement.dataset.theme;
+  // one row = short name + one short line + a switch
+  const tg = (attr, on, name, hint) => `<label class="tg"><span class="tg-t"><b>${name}</b>${hint ? `<small>${hint}</small>` : ''}</span><input type="checkbox" role="switch" ${attr}${on ? ' checked' : ''}><i class="tg-sw" aria-hidden="true"></i></label>`;
+  const flag = (k, name, hint) => tg(`data-flag="${k}"`, st[k], name, hint);
+  const flags = list => `<div class="tg-grid">${list.map(a => flag(...a)).join('')}</div>`;
+  const sel = (key, label, opts, cur) => `<label class="fld"><span>${label}</span><select data-set="${key}">${opts.map(([v, l]) => `<option value="${v}"${cur == v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
+  const num = (key, label, val, step = 1, min) => `<label class="fld"><span>${label}</span><input type="number" step="${step}"${min != null ? ` min="${min}"` : ''} data-set="${key}" value="${val}"></label>`;
+  const group = (id, title, text, inner) => `<section class="setgroup" id="set-${id}"><header><h3>${title}</h3><p>${text}</p></header><div>${inner}</div></section>`;
+  const nav = [['display', 'Display'], ['ciphers', 'Ciphers'], ['players', 'Players'], ['linking', 'Linking'], ['picks', 'Picks'], ['sources', 'Result sources'], ['sound', 'Sound'], ['data', 'Data']];
+  $('setBody').innerHTML = `<div class="card setcard"><div class="hd"><div><h2>Settings</h2><div class="sub">Defaults work. Change only to tune.</div></div></div>
+  <nav class="setnav" aria-label="Settings sections">${nav.map(([id, l]) => `<a href="#settings" data-jump="${id === 'sound' ? 'sndGroup' : 'set-' + id}">${l}</a>`).join('')}</nav>
+  ${group('display', 'Display', 'What the match page shows.', flags([['mindMap', 'Mind map tab', 'Show it on the match page']]))}
+  ${group('ciphers', 'Ciphers', 'Which ciphers turn words into numbers.', `<div class="cchips">${Object.entries(GE.CIPHERS).map(([k, x]) => `<label class="cchip"><input type="checkbox" data-cip="${k}"${st.ciphers[k] ? ' checked' : ''}><span>${x.name}</span></label>`).join('')}</div>
+    <div class="fld-row">${num('satMin', 'Satanic ciphers count from', st.satMin ?? 300, 1, 0)}</div>`)}
+  ${group('players', 'Players', 'How goalscorers are read.', flags([
+    ['nameForms', 'Name forms', 'Surname alone, Alex or Alexander, name + goal'],
+    ['goalPhrases', 'Goalscorer phrases', '“First Goalscorer”, “To Score”, zeros dropped'],
+    ['strengthMix', 'Mixed strength', 'Records, name links and goals, a third each'],
+    ['nameDay', 'Match-day boost', 'Name equals a date number or his span'],
+    ['playerSpans', 'Need a timespan', 'Words alone don’t count'],
+    ['playerWide', 'Wider sources', 'Own team name, founding date, all events'],
+    ['birthLinks', 'Birth ties', 'Born N days after his coach, teammates, event births; draft pick'],
+    ['nameTrans', 'Name translations', 'George = Jorge, John = Juan'],
+    ['stories', 'Name stories', 'A symbol in the name brings its words and dates'],
+    ['twins', 'Birthday twins', 'Famous people born the same day'],
+    ['clubsOn', 'Club history', 'Founded, stadium, trophies (also feeds the result)']]))}
+  ${group('linking', 'Linking', 'How one number reaches another.', `<div class="fld-row">
+      ${sel('hops', 'Link depth', [[0, 'Exact only'], [1, '1 step (146 → 111)'], [2, '2 steps (146 → 111 → 81)']], st.hops)}
+      ${sel('linkWeight', 'A 1-step link is worth', [[0.5, 'Half'], [0.75, 'Three quarters (default)'], [1, 'A full match']], st.linkWeight ?? 0.75)}
+      ${num('minNum', 'Skip record numbers below', st.minNum)}</div>
+    ${flags([
+    ['composites', 'Composites', '38 is the 25th composite'],
+    ['primeChain', 'Prime chains', '113 is the 30th prime, so 30 counts'],
+    ['chains', 'Span chains', 'One span hits the date and a result'],
+    ['concat', 'Records as numbers', '10-3-2 → 1032'],
+    ['figurate', 'Shape numbers', 'Triangular, square, star, pentagonal'],
+    ['perm', 'Rearranged digits', '572 ↔ 527'],
+    ['mirror', 'Mirror digits', '52 ↔ 25'],
+    ['dropZeros', 'Drop zeros', '602 → 62'],
+    ['digitSum', 'Digit sums', '54 → 9'],
+    ['inclusive', 'Count the end day', 'Day spans include the match day']])}`)}
+  ${group('picks', 'Picks', 'When a lean, score or scorer is named.', `<div class="fld-row">
+      ${num('leanGap', 'Lean: lead over next (pts)', st.leanGap)}
+      ${num('drawGap', 'Draw: lead needed (pts)', st.drawGap ?? 10, 1, 0)}
+      ${num('minZ', 'Lean: min strength', st.minZ, 0.25)}
+      ${num('scorerZ', 'Scorer: min strength', st.scorerZ, 0.25)}
+      ${num('formDays', 'Scorer: goal within (days, 0 off)', st.formDays ?? 45, 1, 0)}
+      ${sel('peakW', 'Peak links', [[0, 'Marked only'], [1, 'Count twice (default)'], [2, 'Count three times']], st.peakW ?? 1)}</div>
+    ${flags([
+    ['scoresOn', 'Score decode', 'Read a final score'],
+    ['affinity', 'Own-name bonus', 'A team’s names count more for itself'],
+    ['tune', 'Tune from track record', 'Off keeps the decode untuned']])}`)}
+  ${group('sources', 'Result sources', 'What feeds the match result.', `${flags([
+    ['teamUsesCoaches', 'Coaches', 'Names and dates'],
+    ['teamUsesPlayers', 'Players', 'Names and dates'],
+    ['useLib', 'Phrase library', 'Your saved phrases'],
+    ['useEvents', 'Event library', 'Anniversaries and spans']])}
+    <details class="setmore"><summary>Rule types</summary><div class="tg-grid">${Object.entries(GE.CATS).map(([k, l]) => tg(`data-cat="${k}"`, st.cats[k] !== false, l + (st.tune === true && LW[k] ? ` <span class="muted small num">×${LW[k].toFixed(2)}</span>` : ''), '')).join('')}</div></details>`)}
+  ${typeof sndSettingsHTML === 'function' ? sndSettingsHTML() : ''}
+  ${group('data', 'Data', 'Look, backups and reset.', `<div class="fld-row">
+      <label class="fld"><span>Theme</span><select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label>
+      <label class="fld"><span>Decorations</span><select data-sact="decor">${[['on', 'On (snow 1 Dec – 6 Jan)'], ['still', 'Still'], ['off', 'Off']].map(([v, l]) => `<option value="${v}"${decorMode() === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label class="fld"><span>Card see-through <b class="num" data-see-v>${cardSee()}%</b></span><input type="range" min="0" max="90" step="5" data-see value="${cardSee()}"></label></div>
+    <div class="set-btns"><button data-sact="backup">Download backup</button><button data-sact="restore">Load backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden><button data-sact="reset" class="${resetArmed ? 'warn' : ''}">${resetArmed ? 'Press again to reset' : 'Reset to defaults'}</button></div>
+    <p class="small muted set-note">Saved in this browser after every change. Use a backup to move to another device. Reset keeps your picks, matches and seasons.</p>`)}</div>`;
+}
+$('setBody').addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault(); document.getElementById(j.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+let resetArmed = false, resetT = null;
+$('setBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-sact]'); if (!b || b.tagName === 'SELECT') return;
+  if (b.dataset.sact === 'backup') {
+    const text = JSON.stringify({ format: 'gematria-picks-backup', version: 1, created: new Date().toISOString(), picks: S.picks, set: S.set, imported: S.imported || [], game: S.game }, null, 1);
+    const filename = `gematria-picks-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    const fallback = () => { const u = URL.createObjectURL(new Blob([text], { type: 'application/json' })), aEl = document.createElement('a'); aEl.href = u; aEl.download = filename; document.body.appendChild(aEl); aEl.click(); aEl.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast('Backup saved'); };
+    const dl = window.claude?.use ? window.claude.use('downloads') : Promise.resolve(null);
+    Promise.resolve(dl).then(d => d ? d.save({ filename, data: text }).then(() => toast('Backup saved'), () => toast('Backup not saved')) : fallback()).catch(fallback);
+  } else if (b.dataset.sact === 'restore') { $('restoreFile').click();
+  } else if (b.dataset.sact === 'reset') {
+    if (!resetArmed) { resetArmed = true; renderSettings(); clearTimeout(resetT); resetT = setTimeout(() => { resetArmed = false; if (view === 'settings') renderSettings(); }, 4000); return; }
+    resetArmed = false; const keep = { library: S.set.library, events: S.set.events, famous: S.set.famous, clubs: S.set.clubs, myThemes: S.set.myThemes, seasonStarts: S.set.seasonStarts, rules: S.set.rules, bt: S.set.bt, useBt: S.set.useBt };
+    S.set = { ...clone(DEF_SET), ...keep }; persist(); run(); renderSettings(); toast('Settings reset');
+  }
+});
+$('setBody').addEventListener('change', e => { const t = e.target; if (t.dataset.sact === 'theme') setTheme(t.value);
+  if (t.id === 'restoreFile' && t.files[0]) {
+    t.files[0].text().then(txt => {
+      const o = JSON.parse(txt); if (o.format !== 'gematria-picks-backup' || !o.set) throw new Error('not a backup');
+      S.set = { ...clone(DEF_SET), ...o.set };
+      if (Array.isArray(o.picks)) { const ids = new Set(S.picks.map(p => p.id)); S.picks = S.picks.concat(o.picks.map(migrate).filter(p => !ids.has(p.id))); }
+      if (Array.isArray(o.imported)) { S.imported = [...(S.imported || []), ...o.imported.filter(r => !(S.imported || []).some(x => x.id === r.id))]; if (typeof persistImports === 'function') persistImports(); }
+      persist(true); run(); renderAllViews(); toast('Backup loaded');
+    }).catch(() => toast('That file is not a Gematria Picks backup'));
+    t.value = ''; return;
+  }
+  if (t.dataset.sact === 'decor') { try { localStorage.setItem(DECOR_KEY, t.value); } catch (er) {} applyTheme(true); } });
+$('setBody').addEventListener('input', e => {
+  const t = e.target, st = S.set;
+  if (t.dataset.cip) st.ciphers[t.dataset.cip] = t.checked; else if (t.dataset.flag) st[t.dataset.flag] = t.checked; else if (t.dataset.cat) st.cats[t.dataset.cat] = t.checked; else if (t.dataset.set) st[t.dataset.set] = +t.value; else return;
+  touch();
+});
+
+/* card see-through: how much of the background shows through the cards (0 = solid). Saved in this browser. */
+function cardSee() { try { return +(localStorage.getItem('gp-card-see') ?? 0) || 0; } catch (e) { return 0; } }
+function applyCardSee(v = cardSee()) { document.documentElement.style.setProperty('--card-see', v + '%'); }
+applyCardSee();
+document.addEventListener('input', e => { const r = e.target.closest('[data-see]'); if (!r) return; applyCardSee(+r.value);
+  const o = r.parentElement.querySelector('[data-see-v]'); if (o) o.textContent = r.value + '%'; try { localStorage.setItem('gp-card-see', r.value); } catch (er) {} });
+;
+/* js/app/misses.js */
+/* ---------- Misses: every finished match the decode got wrong, and which links carried it ----------
+   Read-only. It re-runs the untuned decode of each finished prepared match (as the Track record does) and compares the
+   outcome the decode put on top with the one that happened, and the scorer pick with the players who scored.
+   It never changes weights, percentages or saved picks. */
+const MISS = { cache: new Map(), filter: 'all', sport: 'all', busy: false };
+
+// finished matches: the shipped results, then results you marked yourself on prepared matches
+function missSources() {
+  const out = [], seen = new Set();
+  for (const r of (typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS : [])) {
+    const pr = PRESETS.find(p => p.id === r.id); if (!pr) continue;
+    seen.add(r.id); out.push({ id: r.id, pr, h: r.h, a: r.a, scorers: r.scorers });
+  }
+  for (const p of S.picks) {
+    if (!p.result || String(p.id).startsWith('seed-')) continue;
+    const pr = PRESETS.find(x => x.game.date === p.date && x.game.home.name === p.home && x.game.away.name === p.away);
+    if (!pr || seen.has(pr.id)) continue;
+    const m = /^(\d+)\s*-\s*(\d+)$/.exec(p.finalScore || '');
+    seen.add(pr.id); out.push({ id: pr.id, pr, h: m ? +m[1] : null, a: m ? +m[2] : null, res: p.result, scorers: p.actualScorers || null });
+  }
+  return out.sort((x, y) => String(y.pr.game.date).localeCompare(String(x.pr.game.date)));
+}
+
+const mFold = x => String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s*\(own goal\)\s*/, '').trim();
+const mPts = m => m.sc?.pts || 0;
+const mHits = m => (m.sc?.hits || []);
+const mByPts = ms => [...ms].sort((a, b) => mPts(b) - mPts(a));
+const mHitTxt = h => esc(h.t) + (h.chain?.length ? ` <span class="ms-step">${h.chain.map(esc).join(', ')}</span>` : '');
+// a link = the entry's number plus the reason it matched; the same link can be counted for two outcomes
+const mSig = m => m.e.n + '|' + (mHits(m)[0]?.key || mHits(m)[0]?.t || '');
+function mCats(o) {
+  const t = {};
+  for (const m of o.matches) for (const [k, v] of Object.entries(m.sc?.raw || {})) t[k] = (t[k] || 0) + v;
+  return t;
+}
+function mFindPlayer(list, name) {
+  const f = mFold(name), last = f.split(' ').pop();
+  let i = list.findIndex(s => mFold(s.name) === f);
+  if (i < 0) i = list.findIndex(s => { const g = mFold(s.name); return g.split(' ').pop() === last && g[0] === f[0]; });
+  return i;
+}
+
+// your settings that check fewer link types than the site's defaults (the Misses page uses your settings, like the Decode page)
+function missNarrow() {
+  const st = S.set, D = DEF_SET, out = [];
+  if ((+st.hops || 0) < D.hops) out.push(['hops', 'Link depth is set to exact matches only, so one-step links are not checked (173 is the 40th prime, so "Canadiens" = 173 reaches 40)']);
+  if (D.composites && st.composites === false) out.push(['composites', 'Composite links are off (57 is the 40th composite)']);
+  if (D.primeChain && st.primeChain === false) out.push(['primeChain', 'Prime chains are off']);
+  if (D.useEvents && !st.useEvents) out.push(['useEvents', 'Events are switched off, so no event links are checked']);
+  else { const g = Object.entries(st.evGroups || {}).filter(([, v]) => v === false).map(([k]) => GE.EV_GROUPS[k] || k); if (g.length) out.push(['evGroups', `Event groups switched off: ${g.join(', ')}`]); }
+  const ci = Object.keys(D.ciphers).filter(k => D.ciphers[k] && !(st.ciphers || {})[k]).map(k => GE.CIPHERS[k]?.name || k); if (ci.length) out.push(['ciphers', `Ciphers switched off: ${ci.join(', ')}`]);
+  const ca = Object.entries(st.cats || {}).filter(([, v]) => v === false).map(([k]) => GE.CATS[k] || k); if (ca.length) out.push(['cats', `Sources switched off: ${ca.join(', ')}`]);
+  return out;
+}
+// the same match with the default linking (your own library, events and themes kept)
+function missDefaultSettings(g) {
+  const b = btSettings(g, S.set.trials || 300, false, []), D = DEF_SET;
+  return { ...b, hops: Math.max(+b.hops || 0, D.hops), composites: b.composites !== false || D.composites, primeChain: b.primeChain !== false || D.primeChain, useEvents: true,
+    ciphers: { ...(b.ciphers || {}), ...Object.fromEntries(Object.entries(D.ciphers).filter(([, v]) => v)) }, cats: Object.fromEntries(Object.entries(b.cats || {}).filter(([, v]) => v !== false)),
+    events: (S.set.events || []).filter(e => e.on !== false) };
+}
+
+// the analysis of one finished match
+function missAnalyze(src) {
+  const g = loadGame(clone(src.pr.game));
+  // always the official decode (the site's default settings), so every browser reads the same misses
+  const X = GE.analyze(g, officialSettings(g, 300, []));
+  if (X.error || !X.outs) return null;
+  const res = src.res || (src.h == null ? null : src.h > src.a ? 'home' : src.h < src.a ? 'away' : 'draw');
+  // a draw that the sport can't end in (NHL overtime) is already folded into home/away by the score
+  const result = X.outs.includes(res) ? res : null;
+  const top = X.outs.reduce((a, b) => X.outcomes[b].proj > X.outcomes[a].proj ? b : a);
+  const O = X.outcomes, out = { id: src.id, g, X, result, top, lean: X.lean, score: src.h == null ? null : `${src.h}-${src.a}` };
+  out.teamMiss = !!result && top !== result;
+
+  if (out.teamMiss) {
+    const A = O[result], T = O[top];
+    const ca = mCats(A), ct = mCats(T), keys = [...new Set([...Object.keys(ca), ...Object.keys(ct)])];
+    const delta = keys.map(k => ({ k, d: (ct[k] || 0) - (ca[k] || 0), a: ca[k] || 0, t: ct[k] || 0 })).filter(x => Math.abs(x.d) >= 0.05);
+    out.forPick = delta.filter(x => x.d > 0).sort((a, b) => b.d - a.d);
+    out.forResult = delta.filter(x => x.d < 0).sort((a, b) => a.d - b.d);
+    const sigA = new Map(A.matches.map(m => [mSig(m), m]));
+    out.topLinks = mByPts(T.matches).slice(0, 5).map(m => ({ m, shared: sigA.has(mSig(m)) }));
+    out.resLinks = mByPts(A.matches).slice(0, 5);
+    out.shared = T.matches.filter(m => sigA.has(mSig(m)));
+    out.sharedPts = out.shared.reduce((t, m) => t + mPts(m), 0);
+    const bestA = mPts(mByPts(A.matches)[0] || {}), bestT = mPts(mByPts(T.matches)[0] || {});
+    out.bestA = bestA; out.bestT = bestT; out.singleToResult = bestA > bestT;
+    const hit = new Set(A.matches.map(m => m.e.key));
+    out.unmatched = A.entries.filter(e => !hit.has(e.key));
+    // numbers with no link under your settings that the default linking does reach
+    out.wouldLink = [];
+    if (false) { // the page now reads the official decode, so there is nothing extra to link
+      try {
+        const D = GE.analyze(loadGame(clone(src.pr.game)), missDefaultSettings(g)).outcomes?.[result];
+        const byKey = new Map((D?.matches || []).map(m => [m.e.key, m]));
+        out.wouldLink = out.unmatched.map(e => byKey.get(e.key)).filter(Boolean);
+      } catch (e) {}
+    }
+  }
+  if (out.score) {
+    const list = X.scoresAll || X.scores || [];
+    const i = list.findIndex(s => String(s.label).replace(/\s/g, '') === out.score);
+    out.scoreRank = i < 0 ? null : i + 1; out.scoreCount = list.length;
+    out.scoreMiss = !!X.scorePick && String(X.scorePick.label).replace(/\s/g, '') !== out.score;
+  }
+  if (src.scorers) {
+    const ranked = [...X.scorers].sort((a, b) => b.z - a.z);
+    const pick = X.scorerPick;
+    const goals = src.scorers.filter(n => !/own goal/i.test(n)), own = src.scorers.filter(n => /own goal/i.test(n));
+    const uniq = [...new Set(goals.map(mFold))].map(f => goals.find(n => mFold(n) === f));
+    out.scorers = uniq.map(n => {
+      const i = mFindPlayer(ranked, n); if (i < 0) return { name: n, missing: true };
+      const s = ranked[i], best = mByPts(s.matches)[0];
+      return { name: s.name, side: s.side, rank: i + 1, of: ranked.length, z: s.z, solid: !!s.solid, links: s.matches.length, best, goals: goals.filter(x => mFold(x) === mFold(n)).length };
+    });
+    out.own = own;
+    out.pick = pick ? { name: pick.name, z: pick.z, links: pick.matches.length, best: mByPts(pick.matches)[0], side: pick.side } : null;
+    out.scorerMiss = !!pick && !goals.some(n => mFold(n) === mFold(pick.name) || mFindPlayer([pick], n) === 0);
+    // the pick's best link also carried a player who did score
+    const pSig = out.pick?.best ? mSig(out.pick.best) : null;
+    out.sameLink = pSig ? out.scorers.filter(s => !s.missing && s.best && mSig(s.best) === pSig && mFold(s.name) !== mFold(pick.name)).map(s => s.name) : [];
+  }
+  out.any = out.teamMiss || out.scorerMiss;
+  return out;
+}
+
+// patterns across every miss in view
+function missPatterns(list) {
+  const team = list.filter(x => x.teamMiss), sc = list.filter(x => x.scorerMiss);
+  const cat = {};
+  for (const x of team) {
+    for (const d of x.forPick) { const c = cat[d.k] ||= { pick: 0, res: 0, nPick: 0, nRes: 0 }; c.pick += d.d; c.nPick++; }
+    for (const d of x.forResult) { const c = cat[d.k] ||= { pick: 0, res: 0, nPick: 0, nRes: 0 }; c.res -= d.d; c.nRes++; }
+  }
+  const side = {}; for (const x of team) { const k = `${x.top}>${x.result}`; side[k] = (side[k] || 0) + 1; }
+  const buckets = { '1 to 3': 0, '4 to 8': 0, '9 to 20': 0, '21 and lower': 0, 'not in the list': 0 };
+  const bestCat = {}, pickCat = {};
+  for (const x of list) {
+    for (const s of x.scorers || []) {
+      if (s.missing) { buckets['not in the list']++; continue; }
+      buckets[s.rank <= 3 ? '1 to 3' : s.rank <= 8 ? '4 to 8' : s.rank <= 20 ? '9 to 20' : '21 and lower']++;
+      const c = mHits(s.best || {})[0]?.cat; if (c) bestCat[c] = (bestCat[c] || 0) + 1;
+    }
+  }
+  for (const x of sc) { const c = mHits(x.pick?.best || {})[0]?.cat; if (c) pickCat[c] = (pickCat[c] || 0) + 1; }
+  return {
+    n: list.length, team: team.length, scorer: sc.length,
+    leanMiss: team.filter(x => x.lean).length, withResult: list.filter(x => x.result).length,
+    single: team.filter(x => x.singleToResult).length, shared: team.filter(x => x.shared.length).length,
+    matchRate: team.filter(x => { const A = x.X.outcomes[x.result], T = x.X.outcomes[x.top]; return A.matched / A.total > T.matched / T.total; }).length,
+    cat, side, buckets, bestCat, pickCat, sameLink: sc.filter(x => x.sameLink.length).length,
+    scoreMiss: list.filter(x => x.scoreMiss).length, scoreN: list.filter(x => x.score && x.X.scorePick).length
+  };
+}
+
+/* ---------- page ---------- */
+const mCatName = k => GE.CATS[k] || k;
+const mN = v => (Math.round(v * 10) / 10).toFixed(1);
+function mLink(m, extra = '') {
+  const hs = mHits(m).slice(0, 2).map(mHitTxt).join('<br>');
+  return `<li><div class="ms-lk"><b>${esc(m.e.t)}</b>${extra}<span class="ms-pts">${mN(mPts(m))}</span></div>${hs ? `<div class="ms-why">${hs}</div>` : ''}</li>`;
+}
+function mCatBars(rows, max, cls) {
+  if (!rows.length) return '<p class="muted small">None</p>';
+  return rows.slice(0, 5).map(r => `<div class="ms-cb"><span>${esc(mCatName(r.k))}</span><div class="ms-tr"><div class="ms-fl ${cls}" style="width:${(Math.abs(r.d) / max * 100).toFixed(1)}%"></div></div><span class="ms-v">${mN(Math.abs(r.d))}</span></div>`).join('');
+}
+function missCard(x) {
+  const X = x.X, O = X.outcomes, g = x.g, head = [];
+  if (x.teamMiss) head.push(`<span class="tag ms-bad">Result missed</span>`);
+  if (x.scorerMiss) head.push(`<span class="tag ms-bad">Scorer missed</span>`);
+  if (x.result && !x.teamMiss) head.push(`<span class="tag ms-ok">Result right</span>`);
+  const sum = `<summary><span class="ms-main"><span class="ms-date">${esc(g.date)}</span><span class="ms-title">${esc(g.home.name)} vs ${esc(g.away.name)}</span>
+    <span class="ms-line">Decode: ${esc(O[x.top].label)} ${pc(O[x.top].proj)}${x.lean ? '' : ' (no lean)'}</span>
+    <span class="ms-line">Result: ${x.result ? esc(O[x.result].label) : 'not marked'}${x.score ? ` ${esc(x.score)}` : ''}</span></span><span class="ms-tags">${head.join('')}</span></summary>`;
+  const parts = [];
+  // outcomes side by side
+  parts.push(`<div class="scroll"><table class="ms-tab"><thead><tr><th>Outcome</th><th class="n">Share</th><th class="n">Links matched</th><th class="n">Total points</th><th class="n">Strongest link</th></tr></thead><tbody>${
+    X.outs.map(k => { const o = O[k]; const t = k === x.result ? '<span class="tag ms-ok">Result</span>' : k === x.top ? '<span class="tag ms-bad">Decode top</span>' : '';
+      return `<tr><td>${t}${esc(o.label)}</td><td class="n">${pc(o.proj)}</td><td class="n">${o.matched} of ${o.total}</td><td class="n">${mN(o.score)}</td><td class="n">${mN(mPts(mByPts(o.matches)[0] || {}))}</td></tr>`; }).join('')}</tbody></table></div>`);
+  if (x.teamMiss) {
+    const find = [];
+    if (x.singleToResult) find.push(`The strongest single link of the match (${mN(x.bestA)}) pointed to ${esc(O[x.result].label)}, but ${esc(O[x.top].label)} won on total points.`);
+    if (x.shared.length) find.push(`${x.shared.length} link${x.shared.length > 1 ? 's' : ''} (${mN(x.sharedPts)} points) counted for both ${esc(O[x.top].label)} and ${esc(O[x.result].label)}.`);
+    const A = O[x.result], T = O[x.top];
+    if (A.matched / A.total > T.matched / T.total) find.push(`${esc(A.label)} matched a bigger share of its numbers (${A.matched} of ${A.total}) than ${esc(T.label)} (${T.matched} of ${T.total}).`);
+    if (x.forPick[0]) find.push(`The biggest gap in favour of the decode top came from ${esc(mCatName(x.forPick[0].k))} (${mN(x.forPick[0].d)} points).`);
+    if (x.forResult[0]) find.push(`The biggest gap in favour of the result came from ${esc(mCatName(x.forResult[0].k))} (${mN(-x.forResult[0].d)} points).`);
+    parts.push(`<ul class="ms-find">${find.map(f => `<li>${f}</li>`).join('')}</ul>`);
+    const max = Math.max(...x.forPick.map(r => r.d), ...x.forResult.map(r => -r.d), 1);
+    parts.push(`<div class="ms-two"><div><h3>Groups that favoured ${esc(O[x.top].label)}</h3>${mCatBars(x.forPick, max, 'p')}</div><div><h3>Groups that favoured ${esc(O[x.result].label)}</h3>${mCatBars(x.forResult, max, 'r')}</div></div>`);
+    parts.push(`<div class="ms-two"><div><h3>Links that carried ${esc(O[x.top].label)}</h3><ul class="ms-links">${x.topLinks.map(l => mLink(l.m, l.shared ? '<span class="tag">Also counted for the result</span>' : '')).join('')}</ul></div>
+      <div><h3>Strongest links for ${esc(O[x.result].label)}</h3><ul class="ms-links">${x.resLinks.map(m => mLink(m)).join('') || '<li class="muted">None</li>'}</ul>
+      ${x.unmatched.length ? `<p class="muted small">No link with your settings for ${x.unmatched.length} of its numbers: ${x.unmatched.slice(0, 6).map(e => esc(e.t)).join('; ')}${x.unmatched.length > 6 ? '; …' : ''}</p>` : ''}
+      ${x.wouldLink.length ? `<h3 class="ms-h">Linked with the default settings</h3><ul class="ms-links">${mByPts(x.wouldLink).map(m => mLink(m)).join('')}</ul>` : ''}</div></div>`);
+  }
+  if (x.score && x.X.scorePick) parts.push(`<p class="ms-score">Score pick ${esc(X.scorePick.label)}. The real score, ${esc(x.score)}, ${x.scoreRank ? `ranked ${x.scoreRank} of ${x.scoreCount} among` : 'was not among'} the decode's scores.</p>`);
+  if (x.scorers) {
+    const p = x.pick;
+    const rows = x.scorers.map(s => s.missing ? `<tr><td>${esc(s.name)}</td><td colspan="4" class="muted">Not in the player list, so the decode could not read him</td></tr>`
+      : `<tr><td>${esc(s.name)}${s.goals > 1 ? ` <span class="muted small">${s.goals} goals</span>` : ''}${s.solid ? ' <span class="tag ch">Solid</span>' : ''}</td><td class="n">${s.rank} of ${s.of}</td><td class="n">${s.z.toFixed(2)}</td><td class="n">${s.links}</td><td>${s.best ? `${esc(s.best.e.t)}<div class="ms-why">${s.best && mHits(s.best)[0] ? mHitTxt(mHits(s.best)[0]) : ''}</div>` : '<span class="muted">No link</span>'}</td></tr>`).join('');
+    parts.push(`<h3 class="ms-h">Scorers</h3>${p ? `<p class="small">Scorer pick <b>${esc(p.name)}</b> (strength ${p.z.toFixed(2)}, ${p.links} link${p.links === 1 ? '' : 's'})${p.best ? `, carried by ${esc(p.best.e.t)}: ${mHits(p.best)[0] ? mHitTxt(mHits(p.best)[0]) : ''}` : ''}. ${x.scorerMiss ? 'He did not score.' : 'He scored.'}</p>` : ''}
+      ${x.sameLink.length ? `<p class="small">The same link also carried ${x.sameLink.map(esc).join(', ')}, who scored.</p>` : ''}
+      <div class="scroll"><table class="ms-tab"><thead><tr><th>Scored</th><th class="n">Rank</th><th class="n">Strength</th><th class="n">Links</th><th>Best link</th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="muted">No goals</td></tr>'}</tbody></table></div>
+      ${x.own.length ? `<p class="muted small">Own goal${x.own.length > 1 ? 's' : ''} not counted: ${x.own.map(n => esc(n.replace(/\s*\(own goal\)/i, ''))).join(', ')}</p>` : ''}`);
+  }
+  return `<details class="ms-card">${sum}<div class="ms-body">${parts.join('')}</div></details>`;
+}
+function missSummary(P, list) {
+  const kp = [[`${P.team} of ${P.withResult}`, 'Results missed (decode top was wrong)'], [`${P.scorer} of ${list.filter(x => x.pick).length}`, 'Scorer picks that missed'],
+    [P.scoreN ? `${P.scoreMiss} of ${P.scoreN}` : '–', 'Score picks that missed']].map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  const side = Object.entries(P.side).sort((a, b) => b[1] - a[1]).map(([k, n]) => { const [t, r] = k.split('>'), w = { home: 'home win', away: 'away win', draw: 'draw' }; return `<li>Decode top <b>${w[t]}</b>, result <b>${w[r]}</b>: ${n}</li>`; }).join('');
+  const cats = Object.entries(P.cat), max = Math.max(1, ...cats.map(([, c]) => Math.max(c.pick, c.res)));
+  const catRows = (key, n, cls) => cats.filter(([, c]) => c[key] > 0).sort((a, b) => b[1][key] - a[1][key]).slice(0, 6)
+    .map(([k, c]) => `<div class="ms-cb"><span>${esc(mCatName(k))}</span><div class="ms-tr"><div class="ms-fl ${cls}" style="width:${(c[key] / max * 100).toFixed(1)}%"></div></div><span class="ms-v">${mN(c[key])} <span class="muted">in ${c[n]}</span></span></div>`).join('') || '<p class="muted small">None</p>';
+  const b = Object.entries(P.buckets).map(([k, n]) => `<li>Rank ${k}: <b>${n}</b></li>`).join('').replace('Rank not in the list', 'Not in the list');
+  const cl = o => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => `${esc(mCatName(k))} ${n}`).join(', ') || 'none';
+  return `<div class="card"><div class="kpis">${kp}</div></div>
+    ${P.team ? `<div class="card"><h2 class="sec-title">Across the missed results</h2>
+      <ul class="ms-find"><li>The strongest single link pointed to the real result in <b>${P.single} of ${P.team}</b>.</li>
+      <li>A link counted for both the decode top and the real result in <b>${P.shared} of ${P.team}</b>.</li>
+      <li>The real result matched a bigger share of its numbers in <b>${P.matchRate} of ${P.team}</b>.</li>
+      <li>${P.leanMiss} of the ${P.team} were clear picks; the rest were no-lean games where the top result missed.</li></ul>
+      <h3 class="ms-h">Side</h3><ul class="ms-plain">${side}</ul>
+      <div class="ms-two"><div><h3>Groups that most often favoured the wrong result</h3>${catRows('pick', 'nPick', 'p')}</div><div><h3>Groups that most often favoured the real result</h3>${catRows('res', 'nRes', 'r')}</div></div>
+      <p class="muted small">Points are the gap between the two outcomes in each missed match, added up; "in N" is how many misses it happened in.</p></div>` : ''}
+    ${list.some(x => x.scorers) ? `<div class="card"><h2 class="sec-title">Across the scorers</h2>
+      <h3 class="ms-h">Where the players who scored were ranked</h3><ul class="ms-plain">${b}</ul>
+      <ul class="ms-find"><li>Best link of the players who scored, by group: ${cl(P.bestCat)}.</li><li>Best link of the missed scorer picks, by group: ${cl(P.pickCat)}.</li>
+      <li>In <b>${P.sameLink} of ${P.scorer}</b> missed scorer picks, the pick's best link also carried a player who scored.</li></ul></div>` : ''}`;
+}
+function renderMisses() {
+  const body = $('missBody'); if (!body) return;
+  // a settings change re-reads every match
+  const sig = JSON.stringify([S.set.hops, S.set.composites, S.set.primeChain, S.set.useEvents, S.set.evGroups, S.set.ciphers, S.set.cats, (S.set.events || []).length, (S.set.library || []).length, S.set.minNum]);
+  if (sig !== MISS.sig && !MISS.busy) { MISS.cache.clear(); MISS.sig = sig; }
+  const src = missSources();
+  if (!src.length) { body.innerHTML = '<div class="card"><p class="empty">No finished matches yet. Results added to the Track record show up here.</p></div>'; return; }
+  const todo = src.filter(s => !MISS.cache.has(s.id));
+  if (todo.length) {
+    body.innerHTML = `<div class="card"><p class="muted">Reading ${src.length - todo.length} of ${src.length} finished matches…</p></div>`;
+    if (MISS.busy) return; MISS.busy = true;
+    const step = () => {
+      const s = todo.shift();
+      try { MISS.cache.set(s.id, missAnalyze(s)); } catch (e) { MISS.cache.set(s.id, null); }
+      if (todo.length && view === 'misses') { const p = body.querySelector('.muted'); if (p) p.textContent = `Reading ${src.length - todo.length} of ${src.length} finished matches…`; setTimeout(step, 0); }
+      else { MISS.busy = false; if (view === 'misses') renderMisses(); }
+    };
+    setTimeout(step, 0); return;
+  }
+  const all = src.map(s => MISS.cache.get(s.id)).filter(Boolean);
+  const sports = [...new Set(all.map(x => x.g.sport))];
+  if (MISS.sport !== 'all' && !sports.includes(MISS.sport)) MISS.sport = 'all';
+  const inSport = all.filter(x => MISS.sport === 'all' || x.g.sport === MISS.sport);
+  const shown = inSport.filter(x => MISS.filter === 'team' ? x.teamMiss : MISS.filter === 'scorer' ? x.scorerMiss : x.any);
+  const pill = (grp, k, l) => `<button role="tab" data-ms="${grp}" data-k="${k}" aria-selected="${MISS[grp] === k}">${l}</button>`;
+  body.innerHTML = `<p class="ms-intro">Finished matches the decode got wrong, and the links behind each miss</p>
+    <div class="ms-bar"><div class="pills" role="tablist" aria-label="Which misses">${pill('filter', 'all', 'All misses')}${pill('filter', 'team', 'Result missed')}${pill('filter', 'scorer', 'Scorer missed')}</div>
+    ${sports.length > 1 ? `<div class="pills" role="tablist" aria-label="Sport">${pill('sport', 'all', 'All sports')}${sports.map(s => pill('sport', s, esc(SPORTS[s]?.label || s))).join('')}</div>` : ''}</div>
+    ${(() => { const n = missNarrow(); return n.length ? `<div class="card ms-warn"><h2 class="sec-title">Your Decode page checks fewer links than this page</h2><ul class="ms-find">${n.map(([, t]) => `<li>${esc(t)}</li>`).join('')}</ul><p class="small">This page always reads the official decode (the site's default settings), the same for everyone. Your own settings are narrower, so your Decode page can show other shares. Change it in <a href="#settings">Settings</a>.</p></div>` : ''; })()}
+    ${missSummary(missPatterns(inSport.filter(x => x.any)), inSport.filter(x => x.any))}
+    ${typeof labCardHTML === 'function' ? labCardHTML() : ''}
+    <h2 class="sec-title ms-list-h">${shown.length} match${shown.length === 1 ? '' : 'es'}</h2>
+    ${shown.map(missCard).join('') || '<div class="card"><p class="empty">Nothing missed here.</p></div>'}`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-ms]'); if (!b) return;
+  MISS[b.dataset.ms] = b.dataset.k; renderMisses();
+});
+;
+/* js/app/feed.js */
+/* ---------- feed: X accounts that post decodes ----------
+   X no longer serves profile timelines to embeds ("Rate limit exceeded"), so the feed holds posts you paste:
+   each one shows as X's own embedded post, filed under its account. Everything is kept in this browser. */
+const FEED_KEY = 'gp-feed', FEED_POSTS = 'gp-feed-posts';
+const feedGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? d; } catch (e) { return d; } };
+const feedPut = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+function feedList() { const a = feedGet(FEED_KEY, []); return Array.isArray(a) ? a : []; }
+function feedSave(a) { feedPut(FEED_KEY, a); }
+function feedPosts() { const o = feedGet(FEED_POSTS, {}); return o && typeof o === 'object' ? o : {}; }
+let feedSel = 'all', feedJs = null;
+function feedWidgets() {
+  if (window.twttr?.widgets) return Promise.resolve(window.twttr);
+  if (!feedJs) feedJs = new Promise((ok, bad) => { const s = document.createElement('script'); s.src = 'https://platform.twitter.com/widgets.js'; s.async = true; s.charset = 'utf-8'; s.onload = () => (window.twttr?.ready ? twttr.ready(ok) : ok(window.twttr)); s.onerror = () => { feedJs = null; bad(); }; document.head.appendChild(s); });
+  return feedJs;
+}
+// "x.com/name/status/123", "@name" or "name" → { h, id }
+function feedParse(txt) {
+  const t = String(txt || '').trim(), m = t.match(/(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status(?:es)?\/(\d{1,25})/i);
+  if (m) return { h: m[1], id: m[2] };
+  const p = t.replace(/^@/, '').replace(/^https?:\/\/(www\.|mobile\.)?(x|twitter)\.com\//i, '').split(/[/?#]/)[0];
+  return /^[A-Za-z0-9_]{1,15}$/.test(p) ? { h: p } : null;
+}
+const feedNewest = (a, b) => (b.length - a.length) || (b < a ? -1 : b > a ? 1 : 0); // post ids grow over time
+function feedAddPost(h, id) {
+  const list = feedList(); let acc = list.find(x => x.toLowerCase() === h.toLowerCase());
+  if (!acc) { acc = h; list.push(h); feedSave(list); }
+  const P = feedPosts(), arr = P[acc] || []; if (arr.includes(id)) return 'have';
+  P[acc] = [id, ...arr].sort(feedNewest); feedPut(FEED_POSTS, P); return acc;
+}
+function renderFeed() {
+  const list = feedList(), P = feedPosts(), el = $('feedBody'); if (!el) return;
+  if (feedSel !== 'all' && !list.includes(feedSel)) feedSel = 'all';
+  const dark = document.documentElement.dataset.theme !== 'light';
+  const shown = feedSel === 'all' ? list : [feedSel], total = list.reduce((n, h) => n + (P[h] || []).length, 0);
+  const post = (h, id) => `<div class="feed-post" data-feed-post="${id}"><blockquote class="twitter-tweet" data-theme="${dark ? 'dark' : 'light'}" data-dnt="true" data-conversation="none"><a href="https://twitter.com/${encodeURIComponent(h)}/status/${id}">Loading post…</a></blockquote>
+    <div class="feed-post-foot"><a href="https://x.com/${encodeURIComponent(h)}/status/${id}" target="_blank" rel="noopener">Open on X ↗</a><button type="button" class="feed-rm" data-feed-rm="${esc(h)}|${id}">Remove</button></div></div>`;
+  el.innerHTML = `<div class="card feed-top"><form class="feed-add" data-feed-add><label class="fld"><span>Add an account or paste a post link</span><div class="feed-in"><input name="h" placeholder="@handle or x.com/…/status/…" maxlength="200" autocomplete="off" spellcheck="false"></div></label><button type="submit">Add</button></form>
+    ${list.length ? `<div class="feed-acc" role="group" aria-label="Accounts"><button type="button" data-feed-sel="all" class="${feedSel === 'all' ? 'on' : ''}">All (${total})</button>${list.map(h => `<span class="feed-chip${feedSel === h ? ' on' : ''}"><button type="button" data-feed-sel="${esc(h)}">@${esc(h)} <b class="num">${(P[h] || []).length}</b></button><button type="button" class="feed-x" data-feed-del="${esc(h)}" aria-label="Remove @${esc(h)} and its posts">×</button></span>`).join('')}</div>` : ''}
+    <p class="small muted">Copy a post's link on X (Share → Copy link) and paste it here. It shows under its account, newest first.</p></div>
+    ${list.length ? `<div class="feed-grid${feedSel === 'all' ? '' : ' one'}">${shown.map(h => { const ids = P[h] || []; return `<section class="card feed-card"><header><b>@${esc(h)}</b><a href="https://x.com/${encodeURIComponent(h)}" target="_blank" rel="noopener">Profile on X ↗</a></header>
+      <form class="feed-add feed-add-in" data-feed-add data-feed-for="${esc(h)}"><input name="h" placeholder="Paste a post link from @${esc(h)}" maxlength="200" autocomplete="off" spellcheck="false" aria-label="Paste a post link from @${esc(h)}"><button type="submit">Add</button></form>
+      <div class="feed-posts">${ids.length ? ids.map(id => post(h, id)).join('') : `<p class="small muted feed-none">No posts yet. Paste a link above.</p>`}</div></section>`; }).join('')}</div>`
+    : `<div class="card feed-empty"><p>No accounts yet. Add a handle, or paste a post link and its account is added for you.</p></div>`}`;
+  const grid = el.querySelector('.feed-grid'); if (!grid || !grid.querySelector('.twitter-tweet')) return;
+  feedWidgets().then(tw => tw.widgets.load(grid)).catch(() => grid.querySelectorAll('.twitter-tweet a').forEach(a => { a.textContent = 'X did not load this post. Open it on X ↗'; }));
+}
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-feed-add]'); if (!f) return; e.preventDefault();
+  const r = feedParse(f.h.value), forH = f.dataset.feedFor;
+  if (!r) { toast('Paste an X handle or a post link'); return; }
+  if (r.id) {
+    if (forH && r.h.toLowerCase() !== forH.toLowerCase()) toast(`That post is by @${r.h}: filed under @${r.h}`);
+    const acc = feedAddPost(r.h, r.id); if (acc === 'have') { toast('That post is already in the feed'); return; }
+    if (!forH || forH.toLowerCase() === r.h.toLowerCase()) toast('Post added under @' + acc);
+  } else {
+    if (forH) { toast('Paste a post link (x.com/…/status/…)'); return; }
+    const list = feedList(); if (list.some(x => x.toLowerCase() === r.h.toLowerCase())) { toast('@' + r.h + ' is already in the feed'); return; }
+    list.push(r.h); feedSave(list); toast('Added @' + r.h);
+  }
+  renderFeed();
+});
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-feed-sel]'); if (s) { feedSel = s.dataset.feedSel; renderFeed(); return; }
+  const d = e.target.closest('[data-feed-del]'); if (d) { const h = d.dataset.feedDel; feedSave(feedList().filter(x => x !== h)); const P = feedPosts(); delete P[h]; feedPut(FEED_POSTS, P); renderFeed(); toast('Removed @' + h); return; }
+  const r = e.target.closest('[data-feed-rm]'); if (r) { const [h, id] = r.dataset.feedRm.split('|'), P = feedPosts(); P[h] = (P[h] || []).filter(x => x !== id); feedPut(FEED_POSTS, P); renderFeed(); toast('Post removed'); }
+});
+;
+/* js/app/lab.js */
+/* ---------- Rule Lab: the patterns the Misses page finds, tested across whole past seasons ----------
+   Each prepared season (data/seasons/, built by tools/build_season.py) is decoded once with the site's default
+   settings (tools/build_lab.py), and every match is reduced to a few numbers per outcome: its share, strongest
+   single link, total points, points from links no other outcome shares, share of numbers matched and points per
+   link group. The rules below are read from those numbers. Nothing here changes weights or percentages; a rule you
+   mark only shows as a line on the Decode page. */
+const LAB = { idx: null, files: {}, sel: 'all', loading: false, err: '' };
+
+// the decode a fresh browser makes: default settings, nothing tuned
+function officialSettings(g, trials = 300, starts = []) {
+  const keep = S.set, st = clone(DEF_SET); addNewDefaults(st); addLeagueDefaults(st);
+  S.set = st; try { return btSettings(g, trials, false, starts); } finally { S.set = keep; }
+}
+const r1 = v => Math.round(v * 10) / 10;
+
+// one decoded match -> the numbers the rules read
+function labFromX(X) {
+  const O = X.outcomes, outs = X.outs, sig = {};
+  for (const o of outs) sig[o] = new Set(O[o].matches.map(mSig));
+  const f = { outs, lean: X.lean || null, top: outs.reduce((a, b) => O[b].proj > O[a].proj ? b : a), p: {}, b: {}, t: {}, u: {}, m: {}, c: {} };
+  for (const o of outs) {
+    const x = O[o], others = outs.filter(k => k !== o);
+    f.p[o] = Math.round(x.proj * 1000) / 1000; f.b[o] = r1(mPts(mByPts(x.matches)[0] || {})); f.t[o] = r1(x.score); f.m[o] = [x.matched, x.total];
+    f.u[o] = r1(x.matches.filter(m => !others.some(k => sig[k].has(mSig(m)))).reduce((s, m) => s + mPts(m), 0));
+    f.c[o] = Object.fromEntries(Object.entries(mCats(x)).filter(([, v]) => v >= 0.05).map(([k, v]) => [k, r1(v)]));
+  }
+  return f;
+}
+function labFeatures(m, starts) {
+  const g = loadGame(cleanGame(clone(m.game))), X = GE.analyze(g, officialSettings(g, 300, starts));
+  if (X.error || !X.outs) return null;
+  const f = labFromX(X), r = m.result, res = r.home > r.away ? 'home' : r.home < r.away ? 'away' : 'draw';
+  f.d = g.date; f.res = X.outs.includes(res) ? res : null; f.fs = `${r.home}-${r.away}`;
+  const list = X.scoresAll || []; const si = list.findIndex(s => String(s.label).replace(/\s/g, '') === f.fs); f.sr = si < 0 ? 0 : si + 1; f.sp = X.scorePick ? String(X.scorePick.label).replace(/\s/g, '') : null;
+  const ranked = [...X.scorers].sort((a, b) => b.z - a.z), goals = (r.scorers || []).filter(n => !/own goal/i.test(n));
+  const uniq = [...new Set(goals.map(mFold))];
+  f.s = { n: ranked.length, pick: X.scorerPick ? mFold(X.scorerPick.name) : null, r: uniq.map(u => mFindPlayer(ranked, u) + 1),
+    hit: X.scorerPick ? uniq.some(u => mFindPlayer([X.scorerPick], u) === 0) : null };
+  return f;
+}
+
+/* ---------- the rules ---------- */
+const argmax = (outs, v) => { let best = null, bv = -Infinity, tie = false; for (const o of outs) { const x = v(o); if (x > bv) { bv = x; best = o; tie = false; } else if (x === bv) tie = true; } return tie || bv <= 0 ? null : best; };
+const LAB_RULES = [
+  { id: 'top', name: 'Decode top', say: 'the result with the biggest share', pick: f => f.top },
+  { id: 'lean', name: 'Clear picks only', say: 'the decode top, only when it is a clear lean', pick: f => f.lean },
+  { id: 'single', name: 'Strongest single link', say: 'the result holding the strongest single link', pick: f => argmax(f.outs, o => f.b[o]) },
+  { id: 'unique', name: 'Links no other result shares', say: 'the result with the most points from links counted for it alone', pick: f => argmax(f.outs, o => f.u[o]) },
+  { id: 'rate', name: 'Most of its numbers matched', say: 'the result that matched the biggest share of its numbers', pick: f => argmax(f.outs, o => f.m[o][1] ? f.m[o][0] / f.m[o][1] : 0) },
+  { id: 'total', name: 'Most total points', say: 'the result with the most link points before random comparison', pick: f => argmax(f.outs, o => f.t[o]) },
+  { id: 'home', name: 'Home team (reference)', say: 'always the home team, to compare against', pick: f => 'home' },
+  { id: 'topHome', name: 'Decode top when it is the home team', say: 'the decode top, only when it is the home team', pick: f => f.top === 'home' ? 'home' : null },
+  { id: 'topAway', name: 'Decode top when it is the away team', say: 'the decode top, only when it is the away team', pick: f => f.top === 'away' ? 'away' : null }
+];
+const labCatRule = k => ({ id: 'cat:' + k, name: `More points from ${GE.CATS[k] || k}`, say: `the result with the most points from ${GE.CATS[k] || k}`, pick: f => argmax(f.outs, o => f.c[o]?.[k] || 0) });
+function labRuleById(id) { return LAB_RULES.find(r => r.id === id) || (id.startsWith('cat:') ? labCatRule(id.slice(4)) : null); }
+function labEval(feats, rule) {
+  let n = 0, k = 0, mu = 0, tk = 0;
+  for (const f of feats) {
+    if (!f.res) continue; const o = rule.pick(f); if (!o) continue;
+    n++; k += o === f.res; mu += 1 / f.outs.length; tk += f.top === f.res;
+  }
+  return { n, k, mu, tk };
+}
+function labAll(feats) {
+  const cats = new Set(); for (const f of feats) for (const o of f.outs) for (const c of Object.keys(f.c[o] || {})) cats.add(c);
+  const main = LAB_RULES.map(r => ({ r, ...labEval(feats, r) }));
+  const cat = [...cats].map(c => { const r = labCatRule(c); return { r, ...labEval(feats, r) }; }).filter(x => x.n >= 30).sort((a, b) => b.k / b.n - a.k / a.n);
+  const sc = { picks: 0, hits: 0, scorers: 0, top3: 0, top8: 0, missing: 0, players: 0, games: 0 };
+  for (const f of feats) {
+    if (!f.s) continue; sc.games++; sc.players += f.s.n;
+    if (f.s.hit != null) { sc.picks++; sc.hits += f.s.hit; }
+    for (const r of f.s.r) { sc.scorers++; if (!r) sc.missing++; else { if (r <= 3) sc.top3++; if (r <= 8) sc.top8++; } }
+  }
+  const sp = feats.filter(f => f.sp && f.res), spk = sp.filter(f => f.sp === f.fs).length;
+  return { main, cat, sc, score: { n: sp.length, k: spk } };
+}
+
+/* ---------- data ---------- */
+async function labLoad() {
+  if (LAB.idx || LAB.loading) return; LAB.loading = true;
+  try {
+    LAB.idx = (await fetch('data/seasons/index.json?v=' + Date.now().toString(36).slice(0, 5)).then(r => r.json())).filter(x => x.lab);
+    await Promise.all(LAB.idx.map(async x => { LAB.files[x.lab] = await fetch('data/seasons/' + x.lab).then(r => r.json()); }));
+  } catch (e) { LAB.err = 'The prepared seasons could not be loaded.'; LAB.idx = LAB.idx || []; }
+  LAB.loading = false;
+  if (view === 'misses') renderMisses(); if (view === 'prediction') renderPrediction();
+}
+const labFeats = sel => LAB.idx ? LAB.idx.filter(x => sel === 'all' || x.lab === sel).flatMap(x => LAB.files[x.lab]?.feats || []) : [];
+
+/* ---------- Misses page card ---------- */
+const lp = (k, n) => n ? `${(k / n * 100).toFixed(1)}%` : '–';
+function labRow(x, marks) {
+  const d = x.n ? x.k / x.n - x.tk / x.n : 0, on = !!marks[x.r.id];
+  return `<tr><td><b class="lab-nm">${esc(x.r.name)}</b><div class="ms-why">Picks ${esc(x.r.say)}.</div></td><td class="n">${x.n.toLocaleString()}</td><td class="n">${x.k.toLocaleString()} <span class="muted">${lp(x.k, x.n)}</span></td>
+    <td class="n">${lp(x.mu, x.n)}</td><td class="n">${x.r.id === 'top' ? '–' : `${lp(x.tk, x.n)} <span class="${d > 0 ? 'lab-up' : d < 0 ? 'lab-dn' : 'muted'}">${d > 0 ? '+' : ''}${(d * 100).toFixed(1)}</span>`}</td>
+    <td>${x.r.id === 'top' ? '' : `<button class="${on ? 'pri' : ''}" data-labmark="${esc(x.r.id)}" aria-pressed="${on}">${on ? 'Marked' : 'Mark on Decode'}</button>`}</td></tr>`;
+}
+function labCardHTML() {
+  if (!LAB.idx) { labLoad(); return `<div class="card"><h2 class="sec-title">Rule Lab</h2><p class="muted geo-load">Loading the prepared seasons…</p></div>`; }
+  if (!LAB.idx.length) return `<div class="card"><h2 class="sec-title">Rule Lab</h2><p class="muted">${esc(LAB.err || 'No prepared seasons yet.')}</p></div>`;
+  const feats = labFeats(LAB.sel), A = labAll(feats), marks = S.set.labMarks || {};
+  const pill = (k, l) => `<button role="tab" data-labsel="${esc(k)}" aria-selected="${LAB.sel === k}">${l}</button>`;
+  const head = '<thead><tr><th>Rule</th><th class="n">Games it picks</th><th class="n">Right</th><th class="n">Guessing</th><th class="n">Decode top, same games</th><th></th></tr></thead>';
+  const sc = A.sc;
+  return `<div class="card lab"><h2 class="sec-title">Rule Lab: the patterns, tested across whole seasons</h2>
+    <p class="small muted lab-intro">Each rule picks one result per past match. Right = how often it happened. Coloured = gap to the decode top.</p>
+    <div class="pills" role="tablist" aria-label="Season">${pill('all', 'All seasons')}${LAB.idx.map(x => pill(x.lab, `${esc(x.name)} <span class="muted">${x.games}</span>`)).join('')}</div>
+    <div class="scroll"><table class="ms-tab lab-t">${head}<tbody>${A.main.filter(x => x.n).map(x => labRow(x, marks)).join('')}</tbody></table></div>
+    <details class="more"><summary>By link group <span class="num muted">${A.cat.length}</span></summary><div class="more-in"><p class="small muted">The result with more points from one group of links. Groups that pick in fewer than 30 games are left out.</p>
+      <div class="scroll"><table class="ms-tab lab-t">${head}<tbody>${A.cat.map(x => labRow(x, marks)).join('')}</tbody></table></div></div></details>
+    <h3 class="ms-h" style="margin-top:var(--s4)">Scorers and scores</h3>
+    <ul class="ms-find"><li>Scorer picks that scored: <b>${sc.hits.toLocaleString()} of ${sc.picks.toLocaleString()}</b> (${lp(sc.hits, sc.picks)}).</li>
+      <li>Players who scored and were ranked 1 to 3 in their game: <b>${lp(sc.top3, sc.scorers)}</b>; 1 to 8: <b>${lp(sc.top8, sc.scorers)}</b>. A game lists ${sc.games ? (sc.players / sc.games).toFixed(1) : '–'} players on average, so ranks 1 to 3 are ${sc.players ? lp(3 * sc.games, sc.players) : '–'} of them.</li>
+      <li>Players who scored but were not in the player list: ${sc.missing.toLocaleString()} of ${sc.scorers.toLocaleString()}.</li>
+      <li>Score picks exactly right: <b>${A.score.k} of ${A.score.n}</b> (${lp(A.score.k, A.score.n)}).</li></ul>
+    <p class="small muted">${LAB.idx.filter(x => LAB.sel === 'all' || x.lab === LAB.sel).map(x => `${esc(x.name)}: ${x.games} games, decoded ${esc(LAB.files[x.lab]?.built || '')}`).join('. ')}.</p></div>`;
+}
+
+/* ---------- Decode page: lines for the rules you marked ---------- */
+function labMarksHTML() {
+  const ids = Object.keys(S.set.labMarks || {}).filter(k => S.set.labMarks[k]); if (!ids.length || !R?.outs) return '';
+  if (!LAB.idx) { labLoad(); return ''; }
+  const f = labFromX(R), all = labFeats('all');
+  const rows = ids.map(id => { const r = labRuleById(id); if (!r) return ''; const o = r.pick(f), e = labEval(all, r);
+    return `<li><b>${esc(r.name)}</b>: ${o ? `<span style="color:${OC[o]}">${esc(R.outcomes[o].label)}</span>` : '<span class="muted">no pick (tie)</span>'} <span class="muted small">right ${lp(e.k, e.n)} in ${e.n.toLocaleString()} past games, decode top ${lp(e.tk, e.n)}</span></li>`; }).join('');
+  return rows ? `<div class="labmarks"><div class="lbl">Your marked rules</div><ul>${rows}</ul></div>` : '';
+}
+
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-labsel]'); if (s) { LAB.sel = s.dataset.labsel; renderMisses(); return; }
+  const m = e.target.closest('[data-labmark]'); if (!m) return;
+  const id = m.dataset.labmark; S.set.labMarks = { ...(S.set.labMarks || {}) };
+  if (S.set.labMarks[id]) delete S.set.labMarks[id]; else S.set.labMarks[id] = true;
+  persist(); renderMisses(); toast(S.set.labMarks[id] ? 'Marked: it shows on the Decode page' : 'Mark removed');
+});
+
+/* ---------- build: run by tools/lab.html in a fresh browser (default settings) ---------- */
+async function labBuild(file, report) {
+  const o = await fetch('data/seasons/' + file).then(r => r.json());
+  const ms = o.matches, open = ms.reduce((a, m) => !a || m.game.date < a ? m.game.date : a, '');
+  const feats = [];
+  for (let i = 0; i < ms.length; i++) {
+    try { const f = labFeatures(ms[i], open ? [open] : []); if (f) feats.push(f); } catch (e) {}
+    if (i % 10 === 0) { report(i, ms.length); await new Promise(r => setTimeout(r, 0)); }
+  }
+  return { name: o.league, sport: o.sport, games: ms.length, built: new Date().toISOString().slice(0, 10), settings: 'default', feats };
+}
+;
+/* js/app/story.js */
+/* ---------- Story: the decode written up as an article (key number first, then themed sections, one exact calculation per line) ---------- */
+const ST_THEMES = [
+  ['Skull & Bones', h => /skull|bones|yale|russell|crossbones/i.test(h.t)],
+  ['The Jesuits & the Papacy', h => h.cat === 'ev_pap' || /jesuit|loyola|ignatius|pope|vatican|papal|pontiff|catholic|society of jesus/i.test(h.t)],
+  ['9/11', h => h.cat === 'ev_s911' || /9\/11|world trade|wtc|twin towers/i.test(h.t)],
+  ['Secret societies', h => h.cat === 'ev_soc' || /freemason|illuminati|templar|scottish rite|mason/i.test(h.t)],
+  ['Eclipses & the Moon', h => h.cat === 'ev_ecl' || h.cat === 'ev_moon' || h.cat === 'sky'],
+  ['The date', h => ['datec', 'num', 'doy'].includes(h.cat)],
+  ['The players', h => ['name', 'bday', 'pmile', 'drought', 'count', 'age', 'jersey'].includes(h.cat)],
+  ['The clubs', h => ['team', 'teamdate', 'club', 'season', 'ann'].includes(h.cat)],
+  ['History & events', h => /^ev_/.test(h.cat) || ['lib', 'phrase', 'custom', 'venue'].includes(h.cat)]
+];
+const stTheme = h => (ST_THEMES.find(([, f]) => f(h)) || ['Other notes'])[0];
+const stN = n => `<button type="button" class="st-n" data-num="${+n}">${+n}</button>`;
+const stLine = h => cap1(h.hop ? `${h.t}, and ${h.chain.join(' → ')}` : h.t);
+
+function storyHTML(R) {
+  if (!R || R.error || !R.outs) return '<p class="muted">No decode yet.</p>';
+  const pick = R.lean || R.ranked[0], P = R.outcomes[pick], others = R.outs.filter(o => o !== pick);
+  const keys = (R.keyNums || []).filter(k => k.outs.includes(pick) || k.feeds.some(f => !f.rec && f.o === pick));
+  const own = keys.filter(k => k.outs.length === 1 && k.outs[0] === pick);
+  const lead = own[0] || keys[0] || null, top = P.matches[0];
+  const head = lead ? `${P.label}: the ${lead.n} code` : top ? `${P.label}: ${top.e.n} on the board` : P.label;
+  const leadFeed = lead ? (lead.feeds.find(f => f.rec && f.o === pick) || lead.feeds.find(f => f.o === pick) || lead.feeds[0]) : null;
+  const dek = lead ? `${lead.n} is reached ${lead.kinds.length} ways (${lead.kinds.join(', ').toLowerCase()}) and lands on "${leadFeed.t}".`
+    : top ? `The strongest link lands on "${top.e.t}".` : '';
+  const keyBlock = k => {
+    const fd = k.feeds.filter(f => f.o === pick).slice(0, 3);
+    return `<div class="st-key"><div class="st-kn">${stN(k.n)}<span>${k.kinds.length} kinds</span></div><div class="st-kb">
+      <ul>${k.srcs.slice(0, 8).map(x => `<li><em>${esc(x.kind)}</em>${esc(cap1(x.hop ? `${x.t} (${x.chain.join(' → ')})` : x.t))}</li>`).join('')}</ul>
+      ${fd.length ? `<p class="st-feed">${fd.map(f => `→ ${esc(f.t)}`).join('<br>')}</p>` : ''}</div></div>`;
+  };
+  // themed sections from the pick's links, strongest first
+  const seen = new Set(), sec = new Map();
+  for (const m of P.matches) for (const h of m.sc.hits) {
+    const line = stLine(h), k = line + '|' + m.e.t; if (seen.has(k)) continue; seen.add(k);
+    const th = stTheme(h); if (!sec.has(th)) sec.set(th, { w: 0, rows: [] });
+    const x = sec.get(th); x.w += h.wt * (m.e.share ?? 1); x.rows.push({ n: m.e.n, line, rec: m.e.t, w: h.wt * (m.str?.conv || 1) * (m.e.share ?? 1) });
+  }
+  const order = [...sec.entries()].sort((a, b) => b[1].w - a[1].w), main = order.slice(0, 5), rest = order.slice(5).flatMap(([, x]) => x.rows);
+  const rows = L => `<ul class="st-rows">${L.sort((a, b) => b.w - a.w).slice(0, 6).map(r => `<li>${stN(r.n)}<div><p>${esc(r.line)}</p><small>→ ${esc(r.rec)}</small></div></li>`).join('')}</ul>`;
+  const other = others.map(o => { const O = R.outcomes[o], k = (R.keyNums || []).find(x => x.outs.length === 1 && x.outs[0] === o), m = O.matches[0];
+    return `<li><b style="color:${OC[o]}">${esc(O.label)}</b> · ${k ? `key number ${stN(k.n)} (${k.kinds.length} kinds)` : 'no key number'}${m ? ` · strongest: ${esc(m.e.t)}` : ''}</li>`; }).join('');
+  return `<article class="story" style="--c:${OC[pick]}">
+    <header class="st-h"><span class="st-kick">Story · ${esc(R.dateLabel)}</span><h2>${esc(head)}</h2>${dek ? `<p class="st-dek">${esc(dek)}</p>` : ''}</header>
+    ${own.length || keys.length ? `<section class="st-sec"><h3>Key numbers</h3>${(own.length ? own : keys).slice(0, 3).map(keyBlock).join('')}</section>` : ''}
+    ${main.map(([t, x]) => `<section class="st-sec"><h3>${esc(t)}</h3>${rows(x.rows)}</section>`).join('')}
+    ${rest.length ? `<section class="st-sec"><h3>Other notes</h3>${rows(rest)}</section>` : ''}
+    ${other ? `<section class="st-sec st-oth"><h3>The other side</h3><ul>${other}</ul></section>` : ''}
+  </article>`;
+}
+// marker under the pick: how many key numbers point to one result only
+function keyFlag(R) {
+  if (!R?.keyNums) return '';
+  const parts = R.outs.filter(o => R.outcomes[o].keys).map(o => `${o === 'draw' ? 'Draw' : nm(o)} ${R.outcomes[o].keys}`);
+  return parts.length ? `<span class="dx-flag key">Key numbers · ${esc(parts.join(' · '))}</span>` : '';
+}
+;
+/* js/app/geometry.js */
+/* ---------- sacred geometry: SVG figures used by the background, the decode header, the lean mark,
+   loaders and empty states. Pure drawing, no effect on any decode. ---------- */
+const GEO = (() => {
+  const f = n => +n.toFixed(2);
+  const pt = (cx, cy, d, deg) => [f(cx + d * Math.cos(deg * Math.PI / 180)), f(cy + d * Math.sin(deg * Math.PI / 180))];
+  const circ = ([x, y], r, a = '') => `<circle cx="${x}" cy="${y}" r="${r}"${a}/>`;
+  // centres of the Flower of Life (19 circles): centre, 6 at r, 6 at r*sqrt3, 6 at 2r
+  const flowerPts = (c, r) => [[c, c], ...[0, 1, 2, 3, 4, 5].flatMap(k => [pt(c, c, r, 60 * k), pt(c, c, r * Math.sqrt(3), 30 + 60 * k), pt(c, c, 2 * r, 60 * k)])];
+  const seedPts = (c, r) => [[c, c], ...[0, 1, 2, 3, 4, 5].map(k => pt(c, c, r, 60 * k - 90))];
+  // Metatron's Cube: 13 centres (centre, inner hexagon, outer hexagon) joined by every line
+  const metaPts = (c, r) => [[c, c], ...[0, 1, 2, 3, 4, 5].map(k => pt(c, c, 2 * r, 60 * k - 90)), ...[0, 1, 2, 3, 4, 5].map(k => pt(c, c, 4 * r, 60 * k - 90))];
+  function metatron(c, r) {
+    const P = metaPts(c, r); let lines = '';
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) lines += `M${P[i][0]} ${P[i][1]}L${P[j][0]} ${P[j][1]}`;
+    return `<path d="${lines}"/>${P.map(p => circ(p, r)).join('')}`;
+  }
+  const flower = (c, r) => flowerPts(c, r).map(p => circ(p, r)).join('') + circ([c, c], 3 * r);
+  const tri = (c, s, up) => { const a = up ? -90 : 90; return `<path d="M${[0, 1, 2].map(k => pt(c, c, s, a + 120 * k).join(' ')).join('L')}Z"/>`; };
+
+  return {
+    // the page background: Flower of Life inside Metatron's Cube, very faint
+    bg: () => `<div class="geo-bg"><svg viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width=".6">${flower(200, 40)}<g class="geo-meta">${metatron(200, 40)}</g></svg></div>`,
+    // decode header: vesica piscis, each circle through the other's centre, the lens behind "vs"
+    vesica: () => `<svg class="geo-vesica" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" aria-hidden="true">
+      ${circ([130, 100], 140)}${circ([270, 100], 140)}<path d="M200 -21V221M130 100H270" stroke-dasharray="2 5"/></svg>`,
+    // clear lean: a small Sri Yantra-style mark (nested triangles in a circle, point in the middle)
+    yantra: col => `<svg class="geo-yantra" viewBox="0 0 24 24" fill="none" stroke="${col || 'currentColor'}" stroke-width="1.1" aria-hidden="true">${circ([12, 12], 11)}${tri(12, 9.5, true)}${tri(12, 9.5, false)}${tri(12, 5.5, true)}${tri(12, 5.5, false)}<circle cx="12" cy="12" r="1.2" fill="${col || 'currentColor'}"/></svg>`,
+    // splash: the Seed of Life (drawn first), then the rest of the Flower
+    splash: () => { const r = 15, c = 50, seed = seedPts(c, r), rest = flowerPts(c, r).filter(p => !seed.some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < .5));
+      return `<g class="sp-seed">${seed.map(p => circ(p, r, ' pathLength="60"')).join('')}</g><g class="sp-flower">${rest.map(p => circ(p, r, ' pathLength="60"')).join('')}${circ([c, c], 3 * r, ' pathLength="60"')}</g>`; },
+  };
+})();
+;
+/* js/app/decode-ui.js */
+/* ---------- Decode page pieces: header, verdict, past seasons, links ----------
+   Display only. Nothing here changes a share, a pick or a weight. */
+
+const dxLogo = side => { const n = nm(side), u = teamLogo(S.game.sport, n); return u ? `<img class="dx-logo" src="${u}" alt="" decoding="async" onerror="this.remove()">` : ''; };
+const ICON = {
+  replay: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 5.5h-8a2 2 0 0 0-2 2v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10a1 1 0 0 1 1 1v14l-6-3.6-6 3.6v-14a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
+};
+
+// header: date line, then the two teams side by side, centred
+function dxHeadHTML(R, g) {
+  const meta = [R.dateLabel, g.time, g.custom?.league || SPORTS[g.sport]?.label].filter(Boolean).map(esc).join(' · ');
+  const tm = side => `<span class="dx-tm ${side}">${dxLogo(side)}<span class="dx-nm">${esc(nm(side))}</span></span>`;
+  return `<header class="dx-head">${GEO.vesica()}<div class="h-date dx-meta">${meta}</div>
+    <h1 class="dx-teams">${tm('home')}<span class="dx-vs">vs</span>${tm('away')}</h1></header>`;
+}
+
+// verdict: the pick, one bar split by share, then score, scorer and the actions
+function dxVerdictHTML(R, c) {
+  const top = R.outcomes[R.ranked[0]], lead = R.lean ? R.outcomes[R.lean] : null, sp = R.scorerPick, ncr = noClearRead();
+  const flags = [!lead ? `<span class="dx-flag">No clear lean${R.outcomes.draw && R.outcomes.draw.proj > top.proj ? ` · draw needs a ${S.set.drawGap ?? 10}-point lead` : ''}</span>` : '',
+    ncr ? `<span class="dx-flag warn ncr" title="Display only: the pick itself is unchanged">No clear read: ${esc(ncr)}</span>` : '', ...dxSwapFlags(R), keyFlag(R)].join('');
+  const order = R.outs.slice().sort((a, b) => ({ home: 0, draw: 1, away: 2 })[a] - ({ home: 0, draw: 1, away: 2 })[b]);
+  const seg = order.map(o => { const x = R.outcomes[o]; return `<button class="dx-seg${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]};--w:${Math.max(x.proj, 0.06).toFixed(3)}" data-why="${o}" aria-pressed="${whyTab === o}" aria-label="${esc(x.label)}: ${pc(x.proj)}">
+      <b class="num" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b></button>`; }).join('');
+  const leg = order.map(o => `<span class="dx-lg" style="--c:${OC[o]}"><i></i>${esc(R.outcomes[o].label)}</span>`).join('');
+  return `<div class="dx-verdict">
+    <div class="h-stat dx-pick"><span class="dx-k">${lead ? GEO.yantra(OC[R.lean]) : ''}Pick</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
+    <div class="dx-bar" role="group" aria-label="Share of the decode">${seg}</div>
+    <div class="dx-legend">${leg}</div>
+  </div>`;
+}
+/* ---------- Why this pick: three short lines at the top (the two strongest links, then how far ahead it is).
+   The full lists stay in the tabs below. Static: no motion near the pick. ---------- */
+function dxWhyHTML(R) {
+  const o = R.lean || R.ranked[0], x = R.outcomes[o], rest = R.ranked.filter(k => k !== o), nx = rest.length ? R.outcomes[rest[0]] : null;
+  const ms = mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 2); if (!ms.length) return '';
+  const line = m => { const h = mHits(m)[0]; return `<li><span class="dw-n num">${nb(m.e.n)}</span><span><b>${esc(m.e.t)}</b>${h ? ` <span class="dw-eq">meets</span> ${dxHit(h)}` : ''}</span></li>`; };
+  const gap = nx ? `<li><span class="dw-n num">${pc(x.proj)}</span><span>${R.lean ? `Ahead of ${esc(nx.label)} (${pc(nx.proj)})` : `Too close to ${esc(nx.label)} (${pc(nx.proj)}) for a clear lean`}: ${x.matched} of ${x.total} of its numbers linked, ${nx.matched} of ${nx.total} for the other.</span></li>` : '';
+  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}${gap}</ol><button type="button" class="dw-more" data-dtab-go="why">All links →</button></section>`;
+}
+/* ---------- Swap check: two markers, never change the shares ----------
+   Flip: the decode's top result is also the side with 60%+ of the public money, so the other side is marked.
+   Name swap: the decode re-read with each team's names credited to the other picks the other result. */
+const SWAP_MONEY = 60;
+let dxSw = { R: null, X: null };
+function dxSplit(g) {
+  if (typeof SPLITS === 'undefined') return null;
+  const p = PRESETS.find(p => p.game?.date === g.date && p.game?.home?.name === g.home?.name && p.game?.away?.name === g.away?.name);
+  return p && SPLITS[p.id] || null;
+}
+function dxSwapFlags(R) {
+  const g = S.game, out = [], top = R.ranked[0];
+  if (!R.outs || R.outs.includes('draw')) return out;
+  const sp = dxSplit(g), oth = top === 'home' ? 'away' : 'home';
+  if (sp) { const m = sp.money[top === 'home' ? 0 : 1]; if (m >= SWAP_MONEY) out.push(`<span class="dx-flag swap">Flip → ${esc(nm(oth))} · ${m}% of money on ${esc(nm(top))}</span>`); }
+  if (dxSw.R !== R) { let X = null; try { X = GE.analyze(g, { ...engineSettings(), nameSwap: true, trials: 150 }); } catch (e) {} dxSw = { R, X }; }
+  const X = dxSw.X;
+  if (X?.ranked && X.ranked[0] !== top) out.push(`<span class="dx-flag swap">Name swap → ${esc(nm(X.ranked[0]))} ${pc(X.outcomes[X.ranked[0]].proj)}</span>`);
+  return out;
+}
+// right column, under similar past games: score and scorer
+function dxScoreHTML(R, c) {
+  const sp = R.scorerPick, solid = (R.scorers || []).filter(x => x.solid && x !== sp);
+  return `<dl class="dx-stats">
+    <div class="h-stat"><dt>Score</dt><dd class="num">${R.scorePick ? esc(R.scorePick.label) : '–'}</dd></div>
+    ${c.stat ? `<div class="h-stat"><dt>Scorer</dt><dd>${sp ? `<a href="#players" style="color:${OC[sp.side] || 'var(--ink)'}">${esc(sp.name)}</a>` : '–'}</dd>${solid.length ? `<small>Also solid: ${solid.map(x => esc(x.name)).join(', ')}</small>` : ''}</div>` : ''}
+  </dl>`;
+}
+
+/* ---------- past seasons: how games in the same situation went ---------- */
+function labSit(f) { const sg = argmax(f.outs, o => f.b[o]); return { side: f.top, sg, split: !!sg && sg !== f.top, lean: !!f.lean }; }
+function labRate(list, pick) { let n = 0, k = 0, mu = 0; for (const f of list) { const o = pick(f); if (!o) continue; n++; k += o === f.res; mu += 1 / f.outs.length; } return { n, k, mu }; }
+let dxOff = { key: '', X: null };
+function dxOfficialX(R) {
+  // the seasons were decoded with the default settings, so the situation is read from the same decode
+  if (typeof missNarrow !== 'function' || !missNarrow().length) return R;
+  const g = S.game, key = JSON.stringify([g.date, g.home?.name, g.away?.name, g.people?.length, g.records?.length]);
+  if (dxOff.key !== key) { try { dxOff = { key, X: GE.analyze(g, officialSettings(g, 300, [])) }; } catch (e) { dxOff = { key, X: R }; } }
+  return dxOff.X?.outs ? dxOff.X : R;
+}
+function dxRow(label, r, extra = '') {
+  if (!r.n) return '';
+  const p = r.k / r.n, gs = r.mu / r.n, d = Math.round((p - gs) * 100), cls = d >= 2 ? 'up' : d <= -2 ? 'dn' : 'eq';
+  return `<li class="ps-row ${cls}"><span class="ps-l">${label}${extra}</span><b class="ps-v num">${Math.round(p * 100)}%</b>
+    <span class="ps-m" aria-hidden="true"><i style="width:${(p * 100).toFixed(1)}%"></i><u style="left:${(gs * 100).toFixed(1)}%"></u></span>
+    <span class="ps-d num">${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d)} <small>vs guessing</small></span><span class="ps-n num" title="past games">${r.n.toLocaleString()}${r.n < 40 ? ' · few' : ''}</span></li>`;
+}
+function dxPastHTML(R) {
+  const sport = S.game.sport;
+  if (!LAB.idx) { labLoad(); return `<aside class="dx-past"><div class="ps-h">Similar past games</div><div class="skel" aria-hidden="true"><i></i><i></i></div></aside>`; }
+  const files = LAB.idx.filter(x => x.sport === sport && LAB.files[x.lab]);
+  if (!files.length) return '';
+  const feats = files.flatMap(x => LAB.files[x.lab].feats).filter(f => f.res);
+  const X = R, me = labSit(labFromX(X)), lbl = o => X.outcomes[o]?.label || o;
+  // similar = same pick side, strongest link agreeing or not, clear lean or not
+  const same = feats.filter(f => { const s = labSit(f); return s.side === me.side && s.split === me.split && s.lean === me.lean; });
+  const top = labRate(same, f => f.top), lk = me.split ? labRate(same, f => labSit(f).sg) : null;
+  if (!top.n) return `<aside class="dx-past"><div class="ps-h">Similar past games</div><p class="ps-none">None yet</p></aside>`;
+  const p = r => Math.round(r.k / r.n * 100), best = lk && p(lk) > p(top) ? 'link' : 'top';
+  const row = (o, r, tag, on) => `<div class="ps-big${on ? ' best' : ''}" style="--c:${OC[o]}"><b class="num">${p(r)}%</b><span><em>${esc(lbl(o))}</em><small>${tag}</small></span></div>`;
+  return `<aside class="dx-past" aria-label="Similar past games">
+    <div class="ps-h">Similar past games<span class="num">${top.n.toLocaleString()} games</span></div>
+    ${row(me.side, top, 'decode pick won', best === 'top')}
+    ${lk ? row(me.sg, lk, 'strongest link won', best === 'link') : ''}
+    ${typeof labMarksHTML === 'function' ? labMarksHTML() : ''}
+  </aside>`;
+}
+
+/* ---------- links: each result's numbers, strongest first ---------- */
+const dxHit = h => esc(cap(h.t)) + (h.chainWith ? `, same span gives ${esc(String(h.chainWith.x.n))}` : '') + (h.chain?.length ? ` <span class="ms-step">${h.chain.map(esc).join(', ')}</span>` : '');
+let DX_LK = {};
+function dxLinksHTML(R) {
+  DX_LK = {};
+  const cols = R.ranked.map(o => {
+    const x = R.outcomes[o], ms = mByPts(x.matches).filter(m => mPts(m) > 0); DX_LK[o] = ms;
+    const li = (m, i) => `<li class="lk" data-o="${o}" data-mi="${i}" tabindex="0" role="button" aria-expanded="false" aria-label="Trace ${esc(m.e.t)}"><span class="lk-n num">${nb(m.e.n)}</span><div class="lk-b"><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 2).map(dxHit).join('<br>')}</small></div><span class="lk-p num" title="points">${mN(mPts(m))}</span></li>`;
+    return `<section class="lk-col" style="--c:${OC[o]}"><header><i></i><b>${esc(x.label)}</b><span class="num">${pc(x.proj)} · ${x.matched} of ${x.total} linked</span></header>
+      ${ms.length ? `<ol class="lk-list">${ms.slice(0, 6).map((m, i) => li(m, i)).join('')}</ol>${ms.length > 6 ? `<details class="lk-more"><summary>${ms.length - 6} more</summary><ol class="lk-list">${ms.slice(6).map((m, i) => li(m, i + 6)).join('')}</ol></details>` : ''}` : '<p class="muted small">No links.</p>'}</section>`;
+  }).join('');
+  return `<div class="lk-cols">${cols}</div>`;
+}
+
+/* ---------- link trace: click a link to replay how it reaches the number ---------- */
+function dxTraceHTML(m) {
+  const h = mHits(m)[0]; if (!h) return '';
+  const st = [], gm = /^"(.+)" = (\d+) \((.+)\)$/.exec(h.t), chain = h.chain || [];
+  const chip = (cls, main, sub) => st.push(`<span class="tr-s ${cls}"><b>${main}</b>${sub ? `<small>${sub}</small>` : ''}</span>`);
+  if (gm) { chip('w', esc(gm[1]), 'word'); if (chain.length || +gm[2] !== +m.e.n) chip('v num', esc(gm[2]), esc(gm[3])); }
+  else chip('t', esc(cap(h.t)), '');
+  for (const c of chain) chip('c', esc(c), '');
+  chip('n num', esc(String(m.e.n)), gm && !chain.length && +gm[2] === +m.e.n ? esc(gm[3]) : '');
+  return `<div class="lk-tr" aria-live="polite">${st.map((x, i) => (i ? `<i class="tr-a" style="--i:${i}" aria-hidden="true"></i>` : '') + x.replace('class="tr-s', `style="--i:${i}" class="tr-s`)).join('')}</div>`;
+}
+function dxTraceToggle(li) {
+  const open = li.getAttribute('aria-expanded') === 'true';
+  li.closest('.lk-cols')?.querySelectorAll('.lk[aria-expanded="true"]').forEach(x => { x.setAttribute('aria-expanded', 'false'); x.querySelector('.lk-tr')?.remove(); });
+  if (open) return;
+  const m = DX_LK[li.dataset.o]?.[+li.dataset.mi]; if (!m) return;
+  li.setAttribute('aria-expanded', 'true'); li.insertAdjacentHTML('beforeend', dxTraceHTML(m));
+}
+document.addEventListener('click', e => { const li = e.target.closest('.lk[data-o]'); if (li && !e.target.closest('a,summary')) dxTraceToggle(li); });
+document.addEventListener('keydown', e => { const li = e.target.closest?.('.lk[data-o]'); if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); dxTraceToggle(li); } });
+;
+/* js/app/calc.js */
+/* ---------- Calculator: gematria (words, ciphers, matches) and astronumeric (dates, sky, numerology) ---------- */
+const CX_KEY = 'gp-calc';
+const CX = (() => {
+  const d = { tab: 'gem', ciphers: ['ord', 'red', 'rev', 'rred'], focus: 'ord', hist: [], pin: null, only: false, chart: false, custom: null, dA: '', dB: '', incl: false, word: '' };
+  try { return { ...d, ...JSON.parse(localStorage.getItem(CX_KEY) || '{}') }; } catch (e) { return d; }
+})();
+const cxSave = () => { try { localStorage.setItem(CX_KEY, JSON.stringify(CX)); } catch (e) {} };
+const CX_ORDER = Object.keys(GE.CIPHERS);
+const cxAll = () => [...CX_ORDER, ...(CX.custom ? ['cus'] : [])];
+const cxName = k => k === 'cus' ? (CX.custom?.name || 'Custom') : GE.CIPHERS[k].short;
+const cxFull = k => k === 'cus' ? (CX.custom?.name || 'Custom') : GE.CIPHERS[k].name;
+const cxHue = k => Math.round(cxAll().indexOf(k) * 360 / cxAll().length + 262) % 360;
+const cxOn = () => CX.ciphers.filter(k => k !== 'cus' || CX.custom);
+const cxFold = p => String(p).normalize('NFD').replace(/[̀-ͯ]/g, '');
+function cxVal(p, k) {
+  if (k !== 'cus') return GE.gem(p, k);
+  const t = cxFold(p).toLowerCase(); let s = 0;
+  for (const m of t.match(/\d+/g) || []) s += +m;
+  for (const ch of t) { const i = 'abcdefghijklmnopqrstuvwxyz'.indexOf(ch); if (i >= 0) s += +CX.custom.vals[i] || 0; }
+  return s;
+}
+const cxLetters = (p, k) => k !== 'cus' ? GE.letters(p, k) : [...cxFold(p)].map(ch => { const i = 'abcdefghijklmnopqrstuvwxyz'.indexOf(ch.toLowerCase()); return i >= 0 ? [ch, +CX.custom.vals[i] || 0] : null; }).filter(Boolean);
+const cxNumOnly = v => /^[\d\s,]+$/.test(v) && /\d/.test(v);
+
+/* words to search: library, events, famous people, every team and person in the prepared matches */
+let cxIdx = null;
+function cxIndex() {
+  if (cxIdx) return cxIdx;
+  const m = new Map(), add = (t, src) => { t = String(t || '').trim(); if (t && t.length < 60 && !m.has(t.toLowerCase())) m.set(t.toLowerCase(), { t, src }); };
+  for (const p of S.set.library || []) add(p, 'Phrase');
+  for (const e of S.set.events || []) add(Array.isArray(e) ? e[0] : e.name, 'Event');
+  for (const f of S.set.famous || []) add(f.name, 'Famous');
+  for (const p of typeof PRESETS !== 'undefined' ? PRESETS : []) {
+    const g = p.game || {};
+    for (const sd of ['home', 'away']) { const t = g[sd] || {}; add(t.name, 'Team'); String(t.aliases || '').split(/[,|]/).forEach(a => add(a, 'Team')); add(t.city, 'City'); }
+    for (const q of g.people || []) add(q.name, q.role === 'coach' ? 'Coach' : 'Player');
+    for (const ph of g.phrases || []) add(ph, 'Phrase');
+  }
+  cxIdx = [...m.values()]; cxIdx.forEach(x => x.v = {});
+  return cxIdx;
+}
+const cxIv = (x, k) => x.v[k] ?? (x.v[k] = cxVal(x.t, k));
+function cxMatches(n, keys, skip) {
+  const out = [], seen = new Set();
+  for (const h of CX.hist) for (const k of keys) if (h.toLowerCase() !== skip && cxVal(h, k) === n) { out.push({ t: h, src: 'History', k }); seen.add(h.toLowerCase()); break; }
+  for (const x of cxIndex()) { if (seen.has(x.t.toLowerCase()) || x.t.toLowerCase() === skip) continue; for (const k of keys) if (cxIv(x, k) === n) { out.push({ ...x, k }); break; } }
+  return out;
+}
+
+function renderCalc() {
+  const b = $('calcBody'); if (!b) return;
+  b.innerHTML = `<div class="pills cx-tabs" role="tablist" aria-label="Calculator">${[['gem', 'Gematria'], ['astro', 'AstroNumeric']].map(([k, l]) => `<button role="tab" data-cxtab="${k}" aria-selected="${CX.tab === k}">${l}</button>`).join('')}</div>
+    <div id="cxPane"></div>`;
+  CX.tab === 'astro' ? renderAstro() : renderGem();
+}
+
+/* ---------- Gematria ---------- */
+function renderGem() {
+  const p = $('cxPane'), w = CX.word;
+  p.innerHTML = `<div class="cx-in"><input id="cxWord" value="${esc(w)}" placeholder="Word, phrase or number" aria-label="Word, phrase or number" autocomplete="off" spellcheck="false">
+      <button class="pri" id="cxAdd">Add</button></div>
+    <div class="cx-bar"><button class="cx-cbtn" id="cxPick" aria-expanded="false">Ciphers · ${cxOn().length}</button><span class="cx-hint">Enter adds to history · click a value to match it</span></div>
+    <div class="cx-pick" id="cxPickBox" hidden></div>
+    <div id="cxOut"></div>`;
+  cxPickBox(); cxOut();
+}
+function cxPickBox() {
+  const box = $('cxPickBox'); if (!box) return;
+  box.innerHTML = `<div class="cx-chips">${cxAll().map(k => `<button class="cx-chip" style="--h:${cxHue(k)}" data-cxc="${k}" aria-pressed="${CX.ciphers.includes(k)}">${esc(cxFull(k))}</button>`).join('')}</div>
+    <div class="cx-pacts"><button class="link" data-cxset="base">Basic four</button><button class="link" data-cxset="all">All</button><button class="link" data-cxset="none">None</button><button class="link" id="cxCus">${CX.custom ? 'Edit custom cipher' : 'Make a custom cipher'}</button></div>
+    <div id="cxCusBox"></div>`;
+}
+function cxCusBox() {
+  const c = CX.custom || { name: 'My cipher', vals: Array.from({ length: 26 }, (_, i) => i + 1) };
+  $('cxCusBox').innerHTML = `<div class="cx-cus"><label>Name<input id="cxCusName" value="${esc(c.name)}"></label>
+    <div class="cx-cusg">${'abcdefghijklmnopqrstuvwxyz'.split('').map((l, i) => `<label><span>${l}</span><input type="number" inputmode="numeric" data-cxv="${i}" value="${esc(c.vals[i])}"></label>`).join('')}</div>
+    <div class="cx-pacts"><button class="pri" id="cxCusSave">Save cipher</button>${CX.custom ? '<button class="link" id="cxCusDel">Delete</button>' : ''}</div></div>`;
+}
+function cxOut() {
+  const o = $('cxOut'); if (!o) return;
+  const w = CX.word.trim(), keys = cxOn();
+  if (!keys.includes(CX.focus)) CX.focus = keys[0];
+  let html = '';
+  if (!w) html = `<div class="cx-empty">${cxSigil()}<p>Type a word or a number.</p></div>`;
+  else if (cxNumOnly(w)) html = cxNumbers(w.split(/[\s,]+/).filter(Boolean).map(Number));
+  else if (!keys.length) html = '<p class="cx-note">Pick at least one cipher.</p>';
+  else html = cxWordView(w, keys);
+  o.innerHTML = html + cxHist(keys);
+}
+function cxSigil() {
+  const c = [[0, 0]]; for (let i = 0; i < 6; i++) c.push([Math.cos(i * Math.PI / 3) * 20, Math.sin(i * Math.PI / 3) * 20]);
+  return `<svg class="cx-sig" viewBox="-64 -64 128 128" aria-hidden="true">${c.map(([x, y]) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="20"/>`).join('')}<circle r="40"/><circle r="60"/></svg>`;
+}
+function cxWordView(w, keys) {
+  const f = CX.focus, total = cxVal(w, f), L = cxLetters(w, f), words = w.split(/\s+/).filter(x => /[a-z0-9]/i.test(cxFold(x)));
+  const cards = keys.map(k => { const v = cxVal(w, k); return `<button class="cx-card${k === f ? ' on' : ''}${CX.pin === v ? ' pin' : ''}" style="--h:${cxHue(k)}" data-cxf="${k}" data-cxpin="${v}"><span>${esc(cxName(k))}</span><b>${v}</b></button>`; }).join('');
+  const bd = words.map(word => { const ls = cxLetters(word, f), num = (cxFold(word).match(/\d+/g) || []).reduce((s, x) => s + +x, 0); return `<div class="cx-w">${ls.map(([ch, v]) => `<span class="cx-l"><i>${esc(ch)}</i><em>${v}</em></span>`).join('')}${num ? `<span class="cx-l num"><i>#</i><em>${num}</em></span>` : ''}<span class="cx-ws">${cxVal(word, f)}</span></div>`; }).join('');
+  const used = new Set(L.map(([ch]) => ch.toLowerCase()));
+  const chart = CX.chart ? `<div class="cx-chart">${'abcdefghijklmnopqrstuvwxyz'.split('').map(l => `<span class="${used.has(l) ? 'u' : ''}"><i>${l}</i><em>${cxLetters(l, f)[0]?.[1] ?? ''}</em></span>`).join('')}</div>` : '';
+  const ms = cxMatches(total, [f], w.toLowerCase()), any = cxMatches(total, keys.filter(k => k !== f), w.toLowerCase()).filter(x => !ms.some(y => y.t === x.t));
+  const list = a => a.slice(0, 40).map(x => `<li><button class="cx-mt" data-cxload="${esc(x.t)}">${esc(x.t)}</button><span>${esc(x.src)}${x.k !== f ? ` · ${esc(cxName(x.k))}` : ''}</span></li>`).join('');
+  return `<div class="cx-cards">${cards}</div>
+    <div class="cx-grid">
+      <section class="cx-panel cx-main" style="--h:${cxHue(f)}">
+        <div class="cx-hero">${cxSigil()}<div><span class="cx-eq">"${esc(w)}" =</span><b class="cx-big">${total}</b><span class="cx-cn">${esc(cxFull(f))}</span></div></div>
+        <div class="cx-bd">${bd}</div>
+        <div class="cx-foot"><span>${words.length} word${words.length === 1 ? '' : 's'} · ${L.length} letter${L.length === 1 ? '' : 's'}</span><button class="link" id="cxChart">${CX.chart ? 'Hide' : 'Show'} cipher chart</button><button class="link" data-num="${total}">Number facts</button></div>
+        ${chart}
+      </section>
+      <section class="cx-panel cx-side"><h3>Same value · ${total}</h3>
+        ${ms.length ? `<ul class="cx-ml">${list(ms)}</ul>` : '<p class="cx-note">Nothing in ' + esc(cxName(f)) + ' yet.</p>'}
+        ${any.length ? `<h4>In your other ciphers</h4><ul class="cx-ml">${list(any)}</ul>` : ''}
+      </section>
+    </div>`;
+}
+function cxNumbers(ns) {
+  const keys = cxOn();
+  return ns.slice(0, 6).map(n => {
+    const p = GE.props(n), tag = p.primeIdx ? `${GE.ord(p.primeIdx)} prime` : p.compIdx ? `${GE.ord(p.compIdx)} composite` : '';
+    const is = Object.entries(p.is || {}).filter(([, k]) => k).map(([k, i]) => `${GE.ord(i)} ${k.toLowerCase()}`);
+    const ms = cxMatches(n, keys, '');
+    return `<section class="cx-panel cx-numv"><div class="cx-hero">${cxSigil()}<div><b class="cx-big">${n}</b><span class="cx-cn">${[tag, ...is].join(' · ') || '&nbsp;'}</span></div></div>
+      <div class="cx-facts">${[['Prime #' + n, p.nth['Prime #']], ['Composite #' + n, p.nth['Composite #']], ['Triangular #' + n, p.nth['Triangular #']], ['Reversed', p.reversed], ['Digit sum', p.digitSum]].filter(([, v]) => v != null).map(([l, v]) => `<div><span>${l}</span><button class="cx-nv" data-cxload="${v}">${v}</button></div>`).join('')}</div>
+      <h3>Words equal to ${n}</h3>${ms.length ? `<ul class="cx-ml">${ms.slice(0, 60).map(x => `<li><button class="cx-mt" data-cxload="${esc(x.t)}">${esc(x.t)}</button><span>${esc(x.src)} · ${esc(cxName(x.k))}</span></li>`).join('')}</ul>` : '<p class="cx-note">No words found in your ciphers.</p>'}
+      <div class="cx-foot"><button class="link" data-num="${n}">All number facts</button></div></section>`;
+  }).join('');
+}
+function cxHist(keys) {
+  if (!CX.hist.length || !keys.length) return '';
+  const vals = CX.hist.map(h => keys.map(k => cxVal(h, k)));
+  const rows = CX.hist.map((h, i) => ({ h, i, v: vals[i] })).filter(r => !CX.only || CX.pin == null || r.v.includes(CX.pin));
+  return `<section class="cx-panel cx-hist"><div class="cx-hh"><h3>History</h3>
+      <label class="cx-tg"><input type="checkbox" id="cxOnly" ${CX.only ? 'checked' : ''}> Only rows with ${CX.pin != null ? CX.pin : 'the picked value'}</label>
+      ${CX.pin != null ? `<button class="link" id="cxUnpin">Clear ${CX.pin}</button>` : ''}<button class="link" id="cxClear">Clear history</button></div>
+    <div class="scroll"><table class="cx-t"><thead><tr><th>Entry</th>${keys.map(k => `<th style="--h:${cxHue(k)}">${esc(cxName(k))}</th>`).join('')}<th></th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td><button class="cx-mt" data-cxload="${esc(r.h)}">${esc(r.h)}</button></td>${r.v.map((v, j) => `<td><button class="cx-v${CX.pin === v ? ' pin' : ''}" style="--h:${cxHue(keys[j])}" data-cxpin="${v}">${v}</button></td>`).join('')}<td><button class="cx-x" data-cxdel="${r.i}" aria-label="Remove ${esc(r.h)}">×</button></td></tr>`).join('')}</tbody></table></div></section>`;
+}
+function cxAddHist() {
+  const w = CX.word.trim(); if (!w || cxNumOnly(w)) return;
+  CX.hist = [w, ...CX.hist.filter(h => h.toLowerCase() !== w.toLowerCase())].slice(0, 200); cxSave(); cxOut();
+}
+
+/* ---------- AstroNumeric ---------- */
+const cxISO = t => new Date(t).toISOString().slice(0, 10);
+const cxIntl = (t, cal) => { try { return new Intl.DateTimeFormat(`en-u-ca-${cal}`, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(t)); } catch (e) { return ''; } };
+function cxIsoWeek(t) { const d = new Date(t), wd = (d.getUTCDay() + 6) % 7, th = t - wd * GE.DAY + 3 * GE.DAY, y = new Date(th).getUTCFullYear(); return 1 + Math.floor((th - Date.UTC(y, 0, 4) + ((new Date(Date.UTC(y, 0, 4)).getUTCDay() + 6) % 7) * GE.DAY) / (7 * GE.DAY)); }
+function cxNextMoons(t) {
+  let nm = null, fm = null, prev = GE.sky(t);
+  for (let i = 1; i <= 31 && (!nm || !fm); i++) {
+    const s = GE.sky(t + i * GE.DAY);
+    if (!nm && s.age < prev.age) nm = t + i * GE.DAY;
+    if (!fm && prev.illum >= 97 && s.illum < prev.illum) fm = t + (i - 1) * GE.DAY;
+    prev = s;
+  }
+  return { nm, fm };
+}
+const RULERS = { Sunday: 'Sun', Monday: 'Moon', Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' };
+const SIGN_RULERS = { Aries: 'Mars', Taurus: 'Venus', Gemini: 'Mercury', Cancer: 'Moon', Leo: 'Sun', Virgo: 'Mercury', Libra: 'Venus', Scorpio: 'Pluto', Sagittarius: 'Jupiter', Capricorn: 'Saturn', Aquarius: 'Uranus', Pisces: 'Neptune' };
+function renderAstro() {
+  if (!CX.dA) CX.dA = today(); if (!CX.dB) CX.dB = S.game?.date && S.game.date !== CX.dA ? S.game.date : today();
+  let picks = []; try { picks = ready() ? datePicks() : [['Today', today()]]; } catch (e) { picks = [['Today', today()]]; }
+  const pick = w => `<select data-cxfill="${w}" aria-label="Fill from"><option value="">Fill from…</option>${picks.map(([l, d]) => `<option value="${esc(d)}">${esc(l)} · ${esc(d)}</option>`).join('')}</select>`;
+  $('cxPane').innerHTML = `<div class="cx-dates">
+      <label class="cx-dl"><span>Date</span><input type="date" id="cxA" value="${esc(CX.dA)}">${pick('A')}</label>
+      <label class="cx-dl"><span>Compare with</span><input type="date" id="cxB" value="${esc(CX.dB)}">${pick('B')}</label>
+    </div><div id="cxAstro"></div>`;
+  cxAstroOut();
+}
+function cxMoon(age) {
+  const f = (age + .5) / 29.530588853, k = Math.cos(2 * Math.PI * f), r = 20, rx = Math.abs(k) * r, wax = f < .5;
+  const lit = wax ? `M0,-${r} A${r},${r} 0 0 1 0,${r} A${rx.toFixed(2)},${r} 0 0 ${k > 0 ? 0 : 1} 0,-${r}Z` : `M0,-${r} A${r},${r} 0 0 0 0,${r} A${rx.toFixed(2)},${r} 0 0 ${k > 0 ? 1 : 0} 0,-${r}Z`;
+  return `<svg class="cx-moon" viewBox="-24 -24 48 48" aria-hidden="true"><circle r="${r}" class="dk"/><path d="${lit}" class="lt"/><circle r="${r}" class="rim"/></svg>`;
+}
+function cxDay(t, label) {
+  const d = new Date(t), wd = GE.WD[d.getUTCDay()], sk = GE.sky(t + GE.DAY / 2), doy = GE.diff(Date.UTC(d.getUTCFullYear(), 0, 1), t) + 1;
+  const diy = GE.diff(Date.UTC(d.getUTCFullYear(), 0, 1), Date.UTC(d.getUTCFullYear() + 1, 0, 1)), mn = cxNextMoons(t), ruler = RULERS[wd];
+  const fact = (l, v, n) => `<div><span>${l}</span><b>${n != null ? `<button class="cx-nv" data-num="${n}">${esc(v)}</button>` : esc(v)}</b></div>`;
+  const words = [wd, GE.MONTHS[d.getUTCMonth()], ruler, sk.sun, sk.moon, SIGN_RULERS[sk.moon], sk.phase].filter((x, i, a) => x && a.indexOf(x) === i);
+  const keys = cxOn().slice(0, 4);
+  return `<section class="cx-panel cx-day">
+    <div class="cx-dh">${cxMoon(sk.age)}
+      <div><span class="cx-eq">${esc(label)}</span><b class="cx-date">${wd}, ${d.getUTCDate()} ${GE.MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}</b>
+      <span class="cx-cn">${esc(sk.phase)} · ${sk.illum}% lit · Sun in ${esc(sk.sun)} · Moon in ${esc(sk.moon)}</span></div></div>
+    <div class="cx-facts">${fact('Day of year', doy, doy)}${fact('Days left', diy - doy, diy - doy)}${fact('ISO week', cxIsoWeek(t), cxIsoWeek(t))}${fact('Day ruler', ruler)}
+      ${fact('Lunation (Brown)', GE.bln(t), GE.bln(t))}${fact('Moon age', `${sk.age} days`, sk.age)}${fact('Julian Day', Math.floor(t / GE.DAY + 2440588))}
+      ${mn.fm ? fact('Next full moon', `${GE.fmt(mn.fm)} · in ${GE.diff(t, mn.fm)} days`, GE.diff(t, mn.fm)) : ''}${mn.nm ? fact('Next new moon', `${GE.fmt(mn.nm)} · in ${GE.diff(t, mn.nm)} days`, GE.diff(t, mn.nm)) : ''}
+      ${fact('Hebrew', cxIntl(t, 'hebrew'))}${fact('Islamic', cxIntl(t, 'islamic-umalqura'))}</div>
+    <div class="cx-cols"><div><h3>Date numerology</h3><table class="cx-nt">${GE.dateNums(t).map(r => `<tr><td>${esc(r.t)}</td><td><button class="cx-nv" data-num="${r.n}">${r.n}</button></td></tr>`).join('')}</table></div>
+      <div><h3>Words of the day</h3><table class="cx-nt"><thead><tr><th></th>${keys.map(k => `<th style="--h:${cxHue(k)}">${esc(cxName(k))}</th>`).join('')}</tr></thead>${words.map(x => `<tr><td>${esc(x)}</td>${keys.map(k => `<td><button class="cx-nv" style="--h:${cxHue(k)}" data-num="${cxVal(x, k)}">${cxVal(x, k)}</button></td>`).join('')}</tr>`).join('')}</table>
+      ${cxEvents(t)}</div></div>
+  </section>`;
+}
+function cxEvents(t) {
+  const d = new Date(t), md = `${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+  const ev = (S.set.events?.length ? S.set.events : EVENTS_DEFAULT).map(e => Array.isArray(e) ? { name: e[0], date: e[1] } : e).filter(e => e.date && e.date.slice(5) === md && e.date < cxISO(t));
+  return ev.length ? `<h3>Anniversaries</h3><ul class="cx-ml">${ev.map(e => { const y = d.getUTCFullYear() - +e.date.slice(0, 4); return `<li><span class="cx-evn">${esc(e.name)}</span><span>${esc(e.date.slice(0, 4))} · <button class="cx-nv" data-num="${y}">${y}</button> years</span></li>`; }).join('')}</ul>` : '';
+}
+function cxAstroOut() {
+  const o = $('cxAstro'); if (!o) return;
+  const a = GE.pd(CX.dA), b = GE.pd(CX.dB);
+  if (isNaN(a)) { o.innerHTML = '<p class="cx-note">Pick a date.</p>'; return; }
+  let span = '';
+  if (!isNaN(b) && a !== b) {
+    const [lo, hi] = a < b ? [a, b] : [b, a], D = GE.durations(lo, hi, CX.incl), S2 = GE.spansX(lo, hi, CX.incl);
+    const row = (l, n, v) => `<div><span>${l}</span><button class="cx-nv" data-num="${n}">${esc(v ?? n)}</button></div>`;
+    span = `<section class="cx-panel cx-span"><div class="cx-hh"><h3>${esc(GE.fmt(lo))} → ${esc(GE.fmt(hi))}</h3><label class="cx-tg"><input type="checkbox" id="cxIncl" ${CX.incl ? 'checked' : ''}> Count the end day</label></div>
+      <div class="cx-spanbig"><b>${D.days}</b><span>days</span></div>
+      <div class="cx-facts">${S2.map(s => row(s.t.replace(/^exactly /, 'Exactly '), s.n, s.n)).join('')}${row('Weeks', D.w)}${row('Months', D.m)}${row('Years', D.y)}</div>
+      <p class="cx-note">${GE.fmt(hi)} is ${D.days} days ${a < b ? 'after' : 'before'} ${GE.fmt(a)}</p></section>`;
+  }
+  o.innerHTML = span + cxDay(a, 'Date') + (!isNaN(b) && a !== b ? cxDay(b, 'Compare with') : '');
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  if (!e.target.closest('#v-calc')) return;
+  const t = e.target.closest('button,[data-cxtab]'); if (!t) return;
+  if (t.dataset.cxtab) { CX.tab = t.dataset.cxtab; cxSave(); renderCalc(); return; }
+  if (t.id === 'cxAdd') { cxAddHist(); $('cxWord')?.focus(); return; }
+  if (t.id === 'cxPick') { const box = $('cxPickBox'), open = box.hidden; box.hidden = !open; t.setAttribute('aria-expanded', open); return; }
+  if (t.dataset.cxc) { const k = t.dataset.cxc; CX.ciphers = CX.ciphers.includes(k) ? CX.ciphers.filter(x => x !== k) : cxAll().filter(x => x === k || CX.ciphers.includes(x)); t.setAttribute('aria-pressed', CX.ciphers.includes(k)); $('cxPick').textContent = `Ciphers · ${cxOn().length}`; cxSave(); cxOut(); return; }
+  if (t.dataset.cxset) { CX.ciphers = t.dataset.cxset === 'all' ? cxAll() : t.dataset.cxset === 'none' ? [] : ['ord', 'red', 'rev', 'rred']; cxSave(); cxPickBox(); $('cxPick').textContent = `Ciphers · ${cxOn().length}`; cxOut(); return; }
+  if (t.id === 'cxCus') { cxCusBox(); return; }
+  if (t.id === 'cxCusSave') { const vals = [...document.querySelectorAll('[data-cxv]')].map(i => Math.round(+i.value) || 0); CX.custom = { name: $('cxCusName').value.trim() || 'Custom', vals }; if (!CX.ciphers.includes('cus')) CX.ciphers.push('cus'); cxIdx?.forEach(x => delete x.v.cus); cxSave(); cxPickBox(); $('cxPick').textContent = `Ciphers · ${cxOn().length}`; cxOut(); toast('Custom cipher saved'); return; }
+  if (t.id === 'cxCusDel') { CX.custom = null; CX.ciphers = CX.ciphers.filter(k => k !== 'cus'); if (CX.focus === 'cus') CX.focus = 'ord'; cxSave(); cxPickBox(); $('cxPick').textContent = `Ciphers · ${cxOn().length}`; cxOut(); return; }
+  if (t.dataset.cxf) { CX.focus = t.dataset.cxf; CX.pin = +t.dataset.cxpin; cxSave(); cxOut(); return; }
+  if (t.dataset.cxpin) { const v = +t.dataset.cxpin; CX.pin = CX.pin === v ? null : v; cxSave(); cxOut(); return; }
+  if (t.dataset.cxload != null) { CX.word = t.dataset.cxload; cxSave(); const i = $('cxWord'); if (i) i.value = CX.word; cxOut(); window.scrollTo({ top: 0, behavior: motionOff() ? 'auto' : 'smooth' }); return; }
+  if (t.dataset.cxdel) { CX.hist.splice(+t.dataset.cxdel, 1); cxSave(); cxOut(); return; }
+  if (t.id === 'cxClear') { CX.hist = []; CX.pin = null; cxSave(); cxOut(); return; }
+  if (t.id === 'cxUnpin') { CX.pin = null; cxSave(); cxOut(); return; }
+  if (t.id === 'cxChart') { CX.chart = !CX.chart; cxSave(); cxOut(); return; }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'cxWord') { CX.word = e.target.value; cxSave(); cxOut(); }
+});
+document.addEventListener('change', e => {
+  const t = e.target; if (!t.closest?.('#v-calc')) return;
+  if (t.id === 'cxOnly') { CX.only = t.checked; cxSave(); cxOut(); }
+  if (t.id === 'cxA' || t.id === 'cxB') { CX[t.id === 'cxA' ? 'dA' : 'dB'] = t.value; cxSave(); cxAstroOut(); }
+  if (t.dataset.cxfill && t.value) { CX['d' + t.dataset.cxfill] = t.value; cxSave(); renderAstro(); }
+  if (t.id === 'cxIncl') { CX.incl = t.checked; cxSave(); cxAstroOut(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.id !== 'cxWord') return;
+  if (e.key === 'Enter') { e.preventDefault(); cxAddHist(); }
+  if (e.key === 'Escape') { e.target.value = ''; CX.word = ''; cxSave(); cxOut(); }
+});
+;
+/* js/app/views.js */
+/* ---------- views: the top sections, Match has three sub-pages ---------- */
+const VIEWS = ['today', 'setup', 'prediction', 'players', 'league', 'tracker', 'misses', 'feed', 'research', 'calc', 'tools', 'settings'];
+const ALIAS = { home: 'today', teams: 'league', decode: 'prediction', record: 'tracker', library: 'tools' };
+const GROUP = { today: 'today', setup: 'match', prediction: 'match', players: 'match', league: 'league', research: 'research', tracker: 'record', misses: 'misses', feed: 'feed', tools: 'library', calc: 'calc', settings: 'settings' };
+let view = 'setup', lastSub = null;
+try { lastSub = localStorage.getItem(LS + '-sub'); } catch (e) {}
+function renderCtx() {
+  const el = $('ctx'); if (!el) return;
+  el.innerHTML = ready() ? `<b>${esc(nm('home'))} vs ${esc(nm('away'))}</b><span>${esc(R?.dateLabel || S.game.date)}${S.game.time ? `, ${esc(S.game.time)}` : ''}${SPORTS[S.game.sport] ? `, ${esc(SPORTS[S.game.sport].label)}` : ''}</span>` : '<b>No match loaded</b><span>Load a match file or pick two teams</span>';
+}
+function showView() {
+  const h = location.hash.slice(1), prev = view;
+  let v = ALIAS[h] || h;
+  if (!h) v = 'today';
+  else if (v === 'match' || !VIEWS.includes(v)) v = VIEWS.includes(lastSub) ? lastSub : (ready() ? 'prediction' : 'setup');
+  view = v;
+  if (view !== 'players' && $('pSheet')?.open) { $('pSheet').close(); document.documentElement.classList.remove('ps-lock'); selPlayer = null; }
+  if (GROUP[view] === 'match') { lastSub = view; try { localStorage.setItem(LS + '-sub', view); } catch (e) {} }
+  for (const k of VIEWS) $('v-' + k).hidden = k !== view;
+  document.querySelectorAll('[data-group]').forEach(a => { if (a.dataset.group === GROUP[view]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('[data-sub]').forEach(a => { if (a.dataset.sub === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  document.querySelector('[data-group="match"]')?.setAttribute('href', '#' + ({ setup: 'setup', prediction: 'decode', players: 'players' }[lastSub] || 'match'));
+  $('subbar').hidden = GROUP[view] !== 'match';
+  $('strip').hidden = view !== 'setup';
+  renderCtx();
+  if (view === 'today') renderToday(); if (view === 'setup') renderSetup(); if (view === 'prediction') renderPrediction(); if (view === 'players') renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'misses') renderMisses(); if (view === 'feed') renderFeed(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'calc') renderCalc(); if (view === 'settings') renderSettings();
+  renderStrip(); updateSteps(); renderSportSw();
+  if (prev !== view) window.scrollTo(0, 0);
+  const vEl = $('v-' + view); if (!motionOff() && prev !== view) { vEl.classList.remove('enter'); void vEl.offsetWidth; vEl.classList.add('enter'); }
+}
+function setTheme(t) {
+  const th = t === 'light' ? 'light' : 'dark'; document.documentElement.dataset.theme = th;
+  try { localStorage.setItem('gp-theme', th); } catch (e) {}
+  const b = $('themeBtn'); if (b) b.setAttribute('aria-label', th === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  if (webData) { webDrawn = ''; drawWeb(); }
+}
+$('themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+setTheme(document.documentElement.dataset.theme);
+document.addEventListener('click', e => { const u = e.target.closest('[data-act="upload"]'); if (u && !u.closest('#setupBody')) $('fileIn').click(); });
+window.addEventListener('hashchange', showView);
+function renderAllViews() { run(); showView(); }
+
+let tT = null;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('on'), 2400); }
+;
+/* js/app/theme.js */
+/* ---------- sport themes: background decorations per sport ----------
+   Each sport gets a draw function in THEMES (football now; NHL and MLB can be added the same way).
+   Christmas touches (Santa hat, lights, snow, holly) show from 1 December to 6 January.
+   Decorations sit behind the cards and never take clicks. Settings > Data > Decorations: On, Still or Off. */
+const DECOR_KEY = 'gp-decor';
+const decorMode = () => { try { return localStorage.getItem(DECOR_KEY) || 'on'; } catch (e) { return 'on'; } };
+const isXmas = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+const f1 = n => +n.toFixed(1);
+
+// a classic black-and-white ball: centre pentagon, five outer pentagons cut by the rim, seams between
+function ballSVG(xmas) {
+  const C = 100, R = 92, pt = (r, deg, cx = C, cy = C) => [f1(cx + r * Math.cos(deg * Math.PI / 180)), f1(cy + r * Math.sin(deg * Math.PI / 180))];
+  const poly = (cx, cy, r, rot) => 'M' + [0, 1, 2, 3, 4].map(k => pt(r, rot + 72 * k, cx, cy).join(',')).join('L') + 'Z';
+  let pent = poly(C, C, 27, -90), seams = '';
+  for (let k = 0; k < 5; k++) {
+    const a = -90 + 72 * k, [ox, oy] = pt(76, a);
+    pent += poly(ox, oy, 27, a + 180);
+    const [x1, y1] = pt(27, a), [x2, y2] = pt(49, a); seams += `M${x1},${y1}L${x2},${y2}`;
+    const side = pt(27, a + 180 + 72, ox, oy), [ex, ey] = pt(R, a + 36); seams += `M${side.join(',')}L${ex},${ey}`;
+  }
+  const hat = xmas ? `<g class="hat" transform="rotate(-24 70 20)">
+      <path d="M22 28 C40 -6 70 -36 112 -40 C134 -42 150 -30 156 -12 C140 -24 122 -22 110 -10 C100 2 98 16 100 28 Z" fill="url(#hatRed)"/>
+      <path d="M58 -14 C78 -30 98 -36 116 -36" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="5" stroke-linecap="round"/>
+      <rect x="10" y="18" width="104" height="24" rx="12" fill="url(#fur)"/>
+      <circle cx="157" cy="-8" r="14" fill="url(#fur)"/></g>` : '';
+  return `<svg viewBox="-20 -60 240 260" class="d-ball-svg"><defs>
+      <radialGradient id="ballShade" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".62" stop-color="#0b1020" stop-opacity=".12"/><stop offset="1" stop-color="#0b1020" stop-opacity=".55"/></radialGradient>
+      <radialGradient id="ballHi" cx="34%" cy="26%" r="30%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="hatRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0464a"/><stop offset="1" stop-color="#9c1622"/></linearGradient>
+      <radialGradient id="fur" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e1ec"/></radialGradient>
+      <clipPath id="ballClip"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath></defs>
+    <ellipse cx="${C + 8}" cy="${C + R + 10}" rx="${R * 0.8}" ry="10" fill="#000" opacity=".28"/>
+    <circle cx="${C}" cy="${C}" r="${R}" fill="#f3f5f8"/>
+    <g clip-path="url(#ballClip)"><path d="${pent}" fill="#1a1d26"/><path d="${seams}" stroke="#8d95a5" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <circle cx="${C}" cy="${C}" r="${R}" fill="url(#ballShade)"/><circle cx="${C}" cy="${C}" r="${R}" fill="url(#ballHi)"/></g>
+    <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#0b1020" stroke-opacity=".35" stroke-width="2"/>${hat}</svg>`;
+}
+
+// a goal in three-quarter view: thick front frame, net receding to a smaller back frame; at Christmas, lights and snow on the bar
+function goalSVG(xmas) {
+  const F = { l: 40, r: 380, t: 70, b: 250 }, B = { l: 92, r: 328, t: 40, b: 206 };
+  const quad = (...p) => 'M' + p.map(q => q.join(',')).join('L') + 'Z';
+  const nets = [quad([B.l, B.t], [B.r, B.t], [B.r, B.b], [B.l, B.b]), quad([F.l, F.t], [B.l, B.t], [B.l, B.b], [F.l, F.b]), quad([F.r, F.t], [B.r, B.t], [B.r, B.b], [F.r, F.b]), quad([F.l, F.t], [F.r, F.t], [B.r, B.t], [B.l, B.t])];
+  let lights = '', snow = '';
+  if (xmas) {
+    const P0 = [F.l + 4, F.t + 6], P1 = [(F.l + F.r) / 2, F.t + 46], P2 = [F.r - 4, F.t + 6], at = t => [0, 1].map(i => (1 - t) ** 2 * P0[i] + 2 * (1 - t) * t * P1[i] + t * t * P2[i]);
+    const cols = ['#ff4d5e', '#ffd24d', '#3ddc84', '#5aa9ff'];
+    lights = `<path d="M${P0} Q${P1} ${P2}" fill="none" stroke="#2a3b2c" stroke-width="1.6"/>` + Array.from({ length: 15 }, (_, i) => { const [x, y] = at((i + 0.5) / 15), c = cols[i % 4];
+      return `<g class="bulb" style="--i:${i}"><circle cx="${f1(x)}" cy="${f1(y + 7)}" r="9" fill="${c}" class="glow" filter="url(#soft)"/><rect x="${f1(x - 2)}" y="${f1(y)}" width="4" height="3.5" rx="1" fill="#33403a"/><ellipse cx="${f1(x)}" cy="${f1(y + 7.5)}" rx="3.4" ry="5" fill="${c}"/><ellipse cx="${f1(x - 1)}" cy="${f1(y + 6)}" rx="1" ry="1.6" fill="#fff" opacity=".7"/></g>`; }).join('');
+    let d = `M${F.l - 9},${F.t - 2}`, x = F.l - 9, k = 0;
+    while (x < F.r + 9) { const w = 26 + (k * 37 % 18), nx = Math.min(F.r + 9, x + w); d += ` Q${f1((x + nx) / 2)},${f1(F.t - 20 - (k * 53 % 9))} ${f1(nx)},${F.t - 6}`; x = nx; k++; }
+    snow = `<path d="${d} L${F.r + 9},${F.t - 2} Q${F.r + 9},${F.t + 4} ${F.r + 2},${F.t + 4} L${F.l - 2},${F.t + 4} Q${F.l - 9},${F.t + 4} ${F.l - 9},${F.t - 2}Z" fill="url(#snowG)" stroke="#b9c9e2" stroke-width="1.2"/>`
+      + `<path d="M${F.l - 7},${F.b - 2} q10,-12 26,-4 q12,-6 22,6 Z M${F.r + 7},${F.b - 2} q-10,-12 -26,-4 q-12,-6 -22,6 Z" fill="#f4f8ff" opacity=".9"/>`;
+  }
+  return `<svg viewBox="0 0 420 280" class="d-goal-svg"><defs>
+      <pattern id="net" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H11M0 0V11" stroke="var(--decor-line)" stroke-width=".9"/></pattern>
+      <linearGradient id="post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd6e2"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#aeb7c6"/></linearGradient>
+      <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8c1cf"/></linearGradient>
+      <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe8f6"/></linearGradient>
+      <filter id="soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter></defs>
+    <ellipse cx="210" cy="${F.b + 8}" rx="200" ry="12" fill="#000" opacity=".22"/>
+    ${nets.map(p => `<path d="${p}" fill="url(#net)" opacity=".55"/>`).join('')}
+    <path d="M${B.l},${B.b}V${B.t}H${B.r}V${B.b} M${F.l},${F.b}L${B.l},${B.b}H${B.r}L${F.r},${F.b}" fill="none" stroke="var(--decor-line)" stroke-width="2" opacity=".7"/>
+    <rect x="${F.l - 7}" y="${F.t - 1}" width="14" height="${F.b - F.t + 1}" rx="5" fill="url(#post)"/><rect x="${F.r - 7}" y="${F.t - 1}" width="14" height="${F.b - F.t + 1}" rx="5" fill="url(#post)"/>
+    <rect x="${F.l - 7}" y="${F.t - 7}" width="${F.r - F.l + 14}" height="14" rx="6" fill="url(#bar)"/>${snow}${lights}</svg>`;
+}
+
+// corner flag: candy-cane pole at Christmas
+function flagSVG(xmas) {
+  return `<svg viewBox="0 0 130 300" class="d-flag-svg"><defs>
+      <pattern id="cane" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="14" height="14" fill="#f6f7fb"/><rect width="7" height="14" fill="#e23345"/></pattern>
+      <linearGradient id="flagC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${xmas ? '#2fbf71' : '#ffd24d'}"/><stop offset="1" stop-color="${xmas ? '#14784a' : '#e0a400'}"/></linearGradient></defs>
+    <ellipse cx="24" cy="290" rx="26" ry="6" fill="#000" opacity=".25"/>
+    <rect x="18" y="36" width="10" height="254" rx="5" fill="${xmas ? 'url(#cane)' : '#f3f5f8'}"/><circle cx="23" cy="34" r="7" fill="${xmas ? '#ffd24d' : '#f3f5f8'}"/>
+    <g class="flag"><path d="M28 42 C52 34 78 54 112 46 C100 66 104 84 110 100 C80 106 56 88 28 100 Z" fill="url(#flagC)"/>
+      ${xmas ? '<path d="M66 60 l4.4 9 9.9 1.4 -7.2 7 1.7 9.8 -8.8 -4.6 -8.8 4.6 1.7 -9.8 -7.2 -7 9.9 -1.4z" fill="#fff6d0"/>' : ''}</g></svg>`;
+}
+
+// a holly sprig: two spiky leaves and three berries
+function hollySVG() {
+  const leaf = (L, W, n) => { let d = 'M0,0'; for (const s of [1, -1]) for (let i = 1; i <= n; i++) { const t0 = (s > 0 ? i - 1 : n - i + 1) / n, t1 = (s > 0 ? i : n - i) / n, tm = (t0 + t1) / 2, y = t => -s * W * Math.sin(Math.PI * t);
+      d += ` Q${f1(L * tm)},${f1(y(tm) * 0.55)} ${f1(L * t1)},${f1(y(t1) * (i === n ? 0 : 1.25))}`; } return d + 'Z'; };
+  const lf = leaf(120, 30, 5);
+  return `<svg viewBox="-20 -80 260 170" class="d-holly-svg"><defs><linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3aa860"/><stop offset="1" stop-color="#145c33"/></linearGradient>
+      <radialGradient id="berry" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ff7b7b"/><stop offset=".5" stop-color="#e01d34"/><stop offset="1" stop-color="#7a0c18"/></radialGradient></defs>
+    <g transform="translate(110 10) rotate(-160)"><path d="${lf}" fill="url(#leafG)"/><path d="M4,0 L112,0" stroke="#9be0ae" stroke-opacity=".5" stroke-width="2"/></g>
+    <g transform="translate(108 6) rotate(-25)"><path d="${lf}" fill="url(#leafG)"/><path d="M4,0 L112,0" stroke="#9be0ae" stroke-opacity=".5" stroke-width="2"/></g>
+    <circle cx="104" cy="12" r="13" fill="url(#berry)"/><circle cx="124" cy="20" r="12" fill="url(#berry)"/><circle cx="110" cy="34" r="12" fill="url(#berry)"/></svg>`;
+}
+
+// pitch markings, laid flat in perspective behind everything
+function pitchSVG() {
+  const s = 'fill="none" stroke="currentColor" stroke-width="3"';
+  return `<svg viewBox="0 0 1050 680" class="d-pitch-svg" preserveAspectRatio="xMidYMid meet"><g ${s}>
+    <rect x="5" y="5" width="1040" height="670"/><line x1="525" y1="5" x2="525" y2="675"/><circle cx="525" cy="340" r="91.5"/>
+    <rect x="5" y="138.5" width="165" height="403"/><rect x="5" y="248.5" width="55" height="183"/><path d="M170,267 A91.5,91.5 0 0 1 170,413"/>
+    <rect x="880" y="138.5" width="165" height="403"/><rect x="990" y="248.5" width="55" height="183"/><path d="M880,267 A91.5,91.5 0 0 0 880,413"/>
+    <path d="M5,15 A10,10 0 0 0 15,5 M1035,5 A10,10 0 0 0 1045,15 M5,665 A10,10 0 0 1 15,675 M1045,665 A10,10 0 0 1 1035,675"/></g>
+    <g fill="currentColor"><circle cx="525" cy="340" r="5"/><circle cx="115" cy="340" r="4"/><circle cx="935" cy="340" r="4"/></g></svg>`;
+}
+
+function footballDecor(xmas) {
+  return `<div class="d-glow"></div><div class="d-pitch">${pitchSVG()}</div>
+    <div class="d-item d-goal">${goalSVG(xmas)}</div><div class="d-item d-flag">${flagSVG(xmas)}</div>
+    <div class="d-item d-ball">${ballSVG(xmas)}</div>${xmas ? `<div class="d-item d-holly">${hollySVG()}</div>` : ''}`;
+}
+const THEMES = { epl: footballDecor };
+
+/* ---- falling snow: a light canvas behind the cards; pauses when the tab is hidden ---- */
+const SNOW = { cv: null, ctx: null, flakes: [], raf: 0, last: 0, sprite: null, w: 0, h: 0 };
+function snowSprite(light) {
+  const c = document.createElement('canvas'), s = 32; c.width = c.height = s; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2), col = light ? '120,140,165' : '255,255,255';
+  gr.addColorStop(0, `rgba(${col},1)`); gr.addColorStop(.45, `rgba(${col},.8)`); gr.addColorStop(1, `rgba(${col},0)`);
+  g.fillStyle = gr; g.fillRect(0, 0, s, s); return c;
+}
+function snowSize() {
+  const cv = SNOW.cv, dpr = Math.min(2, devicePixelRatio || 1); SNOW.w = innerWidth; SNOW.h = innerHeight;
+  cv.width = SNOW.w * dpr; cv.height = SNOW.h * dpr; SNOW.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const want = Math.min(90, Math.round(SNOW.w * SNOW.h / 22000));
+  while (SNOW.flakes.length < want) SNOW.flakes.push(newFlake(true)); SNOW.flakes.length = want;
+}
+function newFlake(anywhere) { const r = 0.8 + Math.random() ** 2 * 2.8; return { x: Math.random() * SNOW.w, y: anywhere ? Math.random() * SNOW.h : -10, r, v: 18 + r * 14 + Math.random() * 10, a: 0.35 + Math.random() * 0.5, ph: Math.random() * 6.28, sw: 10 + Math.random() * 22 }; }
+function snowFrame(now) {
+  const dt = Math.min(0.05, (now - (SNOW.last || now)) / 1000); SNOW.last = now;
+  const g = SNOW.ctx; g.clearRect(0, 0, SNOW.w, SNOW.h);
+  for (const f of SNOW.flakes) {
+    f.y += f.v * dt; f.ph += dt * 0.9; if (f.y > SNOW.h + 10) Object.assign(f, newFlake(false));
+    const x = f.x + Math.sin(f.ph) * f.sw * 0.4, d = f.r * 4.2; g.globalAlpha = f.a; g.drawImage(SNOW.sprite, x - d / 2, f.y - d / 2, d, d);
+  }
+  SNOW.raf = requestAnimationFrame(snowFrame);
+}
+function snowStart(el, still) {
+  snowStop(); const cv = document.createElement('canvas'); cv.className = 'd-snow'; el.appendChild(cv);
+  SNOW.cv = cv; SNOW.ctx = cv.getContext('2d'); SNOW.flakes = []; SNOW.sprite = snowSprite(document.documentElement.dataset.theme === 'light'); snowSize();
+  if (still || reduceMotion()) { SNOW.flakes.length = Math.round(SNOW.flakes.length / 2); SNOW.last = 0; snowFrame(0); cancelAnimationFrame(SNOW.raf); SNOW.raf = 0; return; }
+  SNOW.last = 0; SNOW.raf = requestAnimationFrame(snowFrame);
+}
+function snowStop() { cancelAnimationFrame(SNOW.raf); SNOW.raf = 0; SNOW.cv?.remove(); SNOW.cv = null; }
+addEventListener('resize', () => { if (SNOW.cv) snowSize(); });
+document.addEventListener('visibilitychange', () => { if (!SNOW.cv || decorMode() !== 'on' || reduceMotion()) return; if (document.hidden) cancelAnimationFrame(SNOW.raf); else { SNOW.last = 0; SNOW.raf = requestAnimationFrame(snowFrame); } });
+
+let decorKey = '';
+function applyTheme(force = false) {
+  const sport = S.game?.sport || 'epl', mode = decorMode(), xmas = isXmas(), light = document.documentElement.dataset.theme === 'light';
+  document.documentElement.dataset.sport = sport;
+  const key = `${sport}|${mode}|${xmas}|${light}`; if (key === decorKey && !force) return; decorKey = key;
+  let el = $('decor'); if (!el) { el = document.createElement('div'); el.id = 'decor'; el.setAttribute('aria-hidden', 'true'); document.body.prepend(el); }
+  snowStop(); el.className = mode === 'still' ? 'still' : ''; if (typeof decorChrome === 'function') decorChrome(mode, xmas);
+  if (mode === 'off') { el.innerHTML = ''; return; }
+  el.innerHTML = (THEMES[sport] || (() => ''))(xmas); if (typeof moBg === 'function') moBg();
+  if (xmas) snowStart(el, mode === 'still');
+}
+// the light/dark switch changes snow and line colours
+new MutationObserver(() => applyTheme()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+BOOT.push(() => applyTheme());
+;
+/* js/app/decor-us.js */
+/* ---------- hockey and baseball decorations (same slots as football: floor, corner piece, side piece, ball, holly) ---------- */
+const XC = ['#ff4d5e', '#ffd24d', '#3ddc84', '#5aa9ff'];
+// a Santa hat sized for a 200-wide object, placed by the caller's transform
+const santaHat = tf => `<g transform="${tf}">
+    <path d="M22 28 C40 -6 70 -36 112 -40 C134 -42 150 -30 156 -12 C140 -24 122 -22 110 -10 C100 2 98 16 100 28 Z" fill="url(#hatRed2)"/>
+    <path d="M58 -14 C78 -30 98 -36 116 -36" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="5" stroke-linecap="round"/>
+    <rect x="10" y="18" width="104" height="24" rx="12" fill="url(#fur2)"/><circle cx="157" cy="-8" r="14" fill="url(#fur2)"/></g>`;
+const hatDefs = `<linearGradient id="hatRed2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0464a"/><stop offset="1" stop-color="#9c1622"/></linearGradient>
+    <radialGradient id="fur2" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9e1ec"/></radialGradient>
+    <filter id="soft2" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter>`;
+// a string of lights hanging between two points
+function garland(P0, P1, P2, n) {
+  const at = t => [0, 1].map(i => (1 - t) ** 2 * P0[i] + 2 * (1 - t) * t * P1[i] + t * t * P2[i]);
+  return `<path d="M${P0} Q${P1} ${P2}" fill="none" stroke="#2a3b2c" stroke-width="1.6"/>` + Array.from({ length: n }, (_, i) => { const [x, y] = at((i + 0.5) / n), c = XC[i % 4];
+    return `<g class="bulb" style="--i:${i}"><circle cx="${f1(x)}" cy="${f1(y + 7)}" r="9" fill="${c}" class="glow" filter="url(#soft2)"/><rect x="${f1(x - 2)}" y="${f1(y)}" width="4" height="3.5" rx="1" fill="#33403a"/><ellipse cx="${f1(x)}" cy="${f1(y + 7.5)}" rx="3.4" ry="5" fill="${c}"/><ellipse cx="${f1(x - 1)}" cy="${f1(y + 6)}" rx="1" ry="1.6" fill="#fff" opacity=".7"/></g>`; }).join('');
+}
+// a soft snow ridge along a top edge from x0 to x1 at height y
+function snowRidge(x0, x1, y) {
+  let d = `M${x0},${y + 4}`, x = x0, k = 0;
+  while (x < x1) { const w = 22 + (k * 37 % 16), nx = Math.min(x1, x + w); d += ` Q${f1((x + nx) / 2)},${f1(y - 16 - (k * 53 % 8))} ${f1(nx)},${y - 2}`; x = nx; k++; }
+  return `<path d="${d} L${x1},${y + 8} L${x0},${y + 8}Z" fill="#f6f9ff" stroke="#b9c9e2" stroke-width="1.2"/>`;
+}
+
+/* hockey */
+function rinkSVG() {
+  const s = 'fill="none" stroke="currentColor" stroke-width="4"', fo = (x, y) => `<circle cx="${x}" cy="${y}" r="75" ${s}/><circle cx="${x}" cy="${y}" r="7" fill="currentColor"/>`;
+  return `<svg viewBox="0 0 2000 850" preserveAspectRatio="xMidYMid meet"><rect x="5" y="5" width="1990" height="840" rx="280" ${s}/>
+    <line x1="1000" y1="5" x2="1000" y2="845" stroke="#ff5a6a" stroke-width="10" stroke-dasharray="26 14"/>
+    <line x1="750" y1="5" x2="750" y2="845" stroke="#5aa9ff" stroke-width="12"/><line x1="1250" y1="5" x2="1250" y2="845" stroke="#5aa9ff" stroke-width="12"/>
+    <line x1="110" y1="40" x2="110" y2="810" stroke="#ff5a6a" stroke-width="4"/><line x1="1890" y1="40" x2="1890" y2="810" stroke="#ff5a6a" stroke-width="4"/>
+    <circle cx="1000" cy="425" r="75" stroke="#5aa9ff" stroke-width="4" fill="none"/>${fo(310, 205)}${fo(310, 645)}${fo(1690, 205)}${fo(1690, 645)}
+    <path d="M110,365 A60,60 0 0 1 110,485 Z M1890,365 A60,60 0 0 0 1890,485 Z" fill="#5aa9ff" fill-opacity=".35"/></svg>`;
+}
+function hockeyNetSVG(xmas) {
+  const F = { l: 40, r: 380, t: 60, b: 250 }, B = { l: 96, r: 324, t: 96, b: 214 };
+  const quad = (...p) => 'M' + p.map(q => q.join(',')).join('L') + 'Z';
+  const nets = [quad([B.l, B.t], [B.r, B.t], [B.r, B.b], [B.l, B.b]), quad([F.l, F.t], [B.l, B.t], [B.l, B.b], [F.l, F.b]), quad([F.r, F.t], [B.r, B.t], [B.r, B.b], [F.r, F.b]), quad([F.l, F.t], [F.r, F.t], [B.r, B.t], [B.l, B.t])];
+  return `<svg viewBox="0 0 420 290"><defs>${hatDefs}
+      <pattern id="hnet" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H10M0 0V10" stroke="var(--decor-line)" stroke-width=".9"/></pattern>
+      <linearGradient id="redPost" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3162a"/><stop offset=".45" stop-color="#ff4a5c"/><stop offset="1" stop-color="#8c0f1f"/></linearGradient>
+      <linearGradient id="redBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a6a"/><stop offset="1" stop-color="#9c1424"/></linearGradient></defs>
+    <ellipse cx="210" cy="${F.b + 10}" rx="205" ry="14" fill="#9fd4ff" opacity=".18"/>
+    ${nets.map(p => `<path d="${p}" fill="url(#hnet)" opacity=".6"/>`).join('')}
+    <path d="M${F.l},${F.b}L${B.l},${B.b}H${B.r}L${F.r},${F.b}Z" fill="#ffffff" opacity=".12" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+    <rect x="${F.l - 7}" y="${F.t}" width="14" height="${F.b - F.t}" rx="6" fill="url(#redPost)"/><rect x="${F.r - 7}" y="${F.t}" width="14" height="${F.b - F.t}" rx="6" fill="url(#redPost)"/>
+    <rect x="${F.l - 7}" y="${F.t - 7}" width="${F.r - F.l + 14}" height="14" rx="6" fill="url(#redBar)"/>
+    ${xmas ? snowRidge(F.l - 10, F.r + 10, F.t - 4) + garland([F.l + 4, F.t + 6], [(F.l + F.r) / 2, F.t + 50], [F.r - 4, F.t + 6], 15) : ''}</svg>`;
+}
+function sticksSVG(xmas) {
+  const tape = xmas ? 'url(#cane)' : '#f2f4f8';
+  const stick = (flip) => `<g transform="${flip ? 'translate(220 0) scale(-1 1)' : ''}">
+      <path d="M40,10 L170,330 Q176,346 196,346 L250,346 Q262,346 262,334 L262,326 Q262,316 250,316 L196,316 Q190,316 186,306 L58,4 Z" fill="url(#shaft)" stroke="#0b1020" stroke-opacity=".35" stroke-width="2"/>
+      <path d="M40,10 L58,4 L72,38 L54,44 Z" fill="${tape}"/><path d="M200,316 L252,316 Q262,316 262,326 L262,334 Q262,346 250,346 L200,346 Z" fill="${tape}" opacity=".95"/></g>`;
+  return `<svg viewBox="-20 -10 300 380"><defs><linearGradient id="shaft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b3445"/><stop offset=".5" stop-color="#5b6a85"/><stop offset="1" stop-color="#1f2633"/></linearGradient>
+      <pattern id="cane" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#fff"/><rect width="7" height="14" fill="#e0233a"/></pattern></defs>
+    ${stick(false)}${stick(true)}${xmas ? `<circle cx="110" cy="158" r="16" fill="#e0233a"/><path d="M110,158 l-34,-18 q-8,18 6,26 Z M110,158 l34,-18 q8,18 -6,26 Z" fill="#c4182c"/>` : ''}</svg>`;
+}
+function puckSVG(xmas) {
+  return `<svg viewBox="-20 -60 240 240"><defs>${hatDefs}<linearGradient id="puckSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0f14"/><stop offset=".45" stop-color="#3a4150"/><stop offset="1" stop-color="#0d0f14"/></linearGradient>
+      <radialGradient id="puckTop" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#4a5263"/><stop offset="1" stop-color="#14171e"/></radialGradient></defs>
+    <ellipse cx="104" cy="150" rx="92" ry="18" fill="#9fd4ff" opacity=".22"/>
+    <path d="M10,90 L10,122 A90,30 0 0 0 190,122 L190,90 Z" fill="url(#puckSide)"/>
+    <path d="M10,104 A90,30 0 0 0 190,104" fill="none" stroke="#767f92" stroke-width="1.5" stroke-dasharray="3 4" opacity=".7"/>
+    <ellipse cx="100" cy="90" rx="90" ry="30" fill="url(#puckTop)"/><ellipse cx="80" cy="82" rx="38" ry="9" fill="#fff" opacity=".1"/>
+    ${xmas ? santaHat('translate(30 18) scale(.72) rotate(-14 70 20)') : ''}</svg>`;
+}
+function hockeyDecor(xmas) {
+  return `<div class="d-glow"></div><div class="d-pitch">${rinkSVG()}</div>
+    <div class="d-item d-goal">${hockeyNetSVG(xmas)}</div><div class="d-item d-flag d-sticks">${sticksSVG(xmas)}</div>
+    <div class="d-item d-ball">${puckSVG(xmas)}</div>${xmas ? `<div class="d-item d-holly">${hollySVG()}</div>` : ''}`;
+}
+
+/* baseball */
+function diamondSVG() {
+  const s = 'fill="none" stroke="currentColor" stroke-width="4"';
+  return `<svg viewBox="0 0 1400 1000" preserveAspectRatio="xMidYMid meet">
+    <path d="M700,960 L120,380 A820,820 0 0 1 1280,380 Z" ${s}/><path d="M700,960 L420,680 L700,400 L980,680 Z" ${s}/>
+    <path d="M520,780 A260,260 0 0 1 520,580 M880,780 A260,260 0 0 0 880,580" ${s} opacity=".6"/><path d="M370,630 Q700,250 1030,630" ${s} opacity=".55"/>
+    <circle cx="700" cy="690" r="34" ${s}/><g fill="currentColor"><rect x="686" y="388" width="28" height="28" transform="rotate(45 700 402)"/><rect x="406" y="666" width="28" height="28" transform="rotate(45 420 680)"/>
+    <rect x="966" y="666" width="28" height="28" transform="rotate(45 980 680)"/><path d="M684,944 H716 V958 L700,972 L684,958 Z"/></g></svg>`;
+}
+function plateSVG(xmas) {
+  return `<svg viewBox="0 0 420 260"><defs>${hatDefs}<radialGradient id="dirt" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#c2875a"/><stop offset="1" stop-color="#7a4b2c" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="210" cy="150" rx="200" ry="90" fill="url(#dirt)" opacity=".75"/>
+    <g fill="none" stroke="#fff" stroke-width="4" opacity=".8"><path d="M60,104 L150,104 L138,196 L36,196 Z"/><path d="M270,104 L360,104 L384,196 L282,196 Z"/></g>
+    <path d="M178,122 H242 V146 L210,170 L178,146 Z" fill="#f4f6fa" stroke="#b6bfcc" stroke-width="2"/>
+    ${xmas ? snowRidge(178, 242, 124) + garland([40, 86], [210, 120], [380, 86], 13) : ''}</svg>`;
+}
+function batSVG(xmas) {
+  return `<svg viewBox="0 0 120 420"><defs><linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a2b"/><stop offset=".4" stop-color="#e2b071"/><stop offset=".7" stop-color="#c48a4c"/><stop offset="1" stop-color="#7a4b22"/></linearGradient>
+      <pattern id="cane2" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#fff"/><rect width="6" height="12" fill="#e0233a"/></pattern></defs>
+    <path d="M46,12 Q60,2 74,12 Q80,120 72,250 L66,372 L54,372 L48,250 Q40,120 46,12 Z" fill="url(#wood)" stroke="#3a2412" stroke-opacity=".4" stroke-width="2"/>
+    <rect x="53" y="300" width="14" height="72" fill="${xmas ? 'url(#cane2)' : '#20242c'}" opacity=".95"/><ellipse cx="60" cy="380" rx="16" ry="8" fill="#5a3a1c"/>
+    <path d="M56,30 Q58,120 56,220" stroke="#fff" stroke-opacity=".25" stroke-width="4" fill="none" stroke-linecap="round"/>
+    ${xmas ? `<circle cx="60" cy="292" r="10" fill="#e0233a"/><path d="M60,292 l-26,-12 q-6,14 4,20 Z M60,292 l26,-12 q6,14 -4,20 Z" fill="#c4182c"/>` : ''}</svg>`;
+}
+function baseballSVG(xmas) {
+  const C = 100, R = 90;
+  // stitches: small chevrons along each seam curve
+  const st = sgn => { const P = [[C - 62 * sgn, C - 74], [C - 18 * sgn, C], [C - 62 * sgn, C + 74]]; let d = '';
+    for (let i = 1; i < 14; i++) { const t = i / 14, q = k => (1 - t) ** 2 * P[0][k] + 2 * (1 - t) * t * P[1][k] + t * t * P[2][k], dq = k => 2 * (1 - t) * (P[1][k] - P[0][k]) + 2 * t * (P[2][k] - P[1][k]);
+      const x = q(0), y = q(1), L = Math.hypot(dq(0), dq(1)), tx = dq(0) / L, ty = dq(1) / L, nx = -ty, ny = tx;
+      for (const s2 of [1, -1]) d += `M${f1(x + nx * 9 * s2 - tx * 4)},${f1(y + ny * 9 * s2 - ty * 4)}L${f1(x + nx * 2 * s2 + tx * 2)},${f1(y + ny * 2 * s2 + ty * 2)}`; }
+    return d; };
+  return `<svg viewBox="-20 -60 240 270"><defs>${hatDefs}
+      <radialGradient id="bbShade" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#2a1f14" stop-opacity=".1"/><stop offset="1" stop-color="#2a1f14" stop-opacity=".5"/></radialGradient>
+      <clipPath id="bbClip"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath></defs>
+    <ellipse cx="${C + 8}" cy="${C + R + 10}" rx="${R * 0.8}" ry="10" fill="#000" opacity=".28"/>
+    <circle cx="${C}" cy="${C}" r="${R}" fill="#fbf7ef"/>
+    <g clip-path="url(#bbClip)"><path d="M${C - 62},${C - 74} Q${C - 18},${C} ${C - 62},${C + 74} M${C + 62},${C - 74} Q${C + 18},${C} ${C + 62},${C + 74}" fill="none" stroke="#d8cdbb" stroke-width="3"/>
+      <path d="${st(-1)}${st(1)}" stroke="#d3283a" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="${C}" cy="${C}" r="${R}" fill="url(#bbShade)"/></g>
+    <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#2a1f14" stroke-opacity=".3" stroke-width="2"/>${xmas ? santaHat('rotate(-24 70 20)') : ''}</svg>`;
+}
+function baseballDecor(xmas) {
+  return `<div class="d-glow"></div><div class="d-pitch d-diamond">${diamondSVG()}</div>
+    <div class="d-item d-goal d-plate">${plateSVG(xmas)}</div><div class="d-item d-flag d-bat">${batSVG(xmas)}</div>
+    <div class="d-item d-ball">${baseballSVG(xmas)}</div>${xmas ? `<div class="d-item d-holly">${hollySVG()}</div>` : ''}`;
+}
+THEMES.nhl = hockeyDecor; THEMES.mlb = baseballDecor;
+;
+/* js/app/decor-hd.js */
+/* ---------- high-detail decorations: holly, hockey net, sticks, puck (they replace the simpler drawings in
+   theme.js / decor-us.js), plus the sidebar and top-bar pieces. Drawing only, never takes clicks. ---------- */
+const HD_COL = [['r', '#ff3347', '#ff8a96', '#b3001b'], ['g', '#ffc22e', '#ffe7a0', '#c98a00'], ['e', '#25cf73', '#9af2c2', '#0b8a46'], ['b', '#3f9cff', '#a9d3ff', '#0f5fc4']];
+const hd1 = n => +n.toFixed(1);
+
+// shared defs: glass bulbs, glows, socket, berries, leaves, snow, fur and velvet textures
+function hdDefs() {
+  return `<defs>
+    ${HD_COL.map(([k, c, hi, lo]) => `<linearGradient id="hdB${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${lo}"/></linearGradient>
+      <radialGradient id="hdG${k}"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset=".35" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}
+    <linearGradient id="hdSock" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3f36"/><stop offset=".5" stop-color="#9aa38e"/><stop offset="1" stop-color="#2b2f27"/></linearGradient>
+    <radialGradient id="hdBerry" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#ffb3b3"/><stop offset=".18" stop-color="#ff4a55"/><stop offset=".62" stop-color="#c3001b"/><stop offset="1" stop-color="#5c000c"/></radialGradient>
+    <linearGradient id="hdLeafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fae5f"/><stop offset=".55" stop-color="#1d7a3d"/><stop offset="1" stop-color="#0c4a24"/></linearGradient>
+    <linearGradient id="hdLeafB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a8a4a"/><stop offset="1" stop-color="#0f5a2c"/></linearGradient>
+    <linearGradient id="hdSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef4ff"/><stop offset="1" stop-color="#b9cbe6"/></linearGradient>
+    <radialGradient id="hdShadow"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hdVelvet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4b52"/><stop offset=".5" stop-color="#d0101f"/><stop offset="1" stop-color="#6e0610"/></linearGradient>
+    <radialGradient id="hdFur" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef2f8"/><stop offset="1" stop-color="#c4cedd"/></radialGradient>
+    <filter id="hdFluff" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+    <filter id="hdGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <radialGradient id="hdGlass" cx="32%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".12" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>`;
+}
+
+// one glass bulb hanging from (0,0); k = colour key, i = twinkle phase
+function hdBulb(x, y, k, rot, i, s = 1) {
+  return `<g class="hd-bulb" style="--i:${i}" transform="translate(${hd1(x)} ${hd1(y)}) rotate(${hd1(rot)}) scale(${s})">
+    <circle class="hd-glow" cy="13" r="19" fill="url(#hdG${k})"/>
+    <rect x="-3.4" y="-1" width="6.8" height="6.4" rx="1.4" fill="url(#hdSock)"/><path d="M-3.4 1.6H3.4M-3.4 3.6H3.4" stroke="#1d201a" stroke-opacity=".5" stroke-width=".6"/>
+    <path d="M0 5C5.2 5 7.6 10.5 7.6 14.6C7.6 19.6 4 23 0 23C-4 23 -7.6 19.6 -7.6 14.6C-7.6 10.5 -5.2 5 0 5Z" fill="url(#hdB${k})"/>
+    <path d="M0 5C5.2 5 7.6 10.5 7.6 14.6C7.6 19.6 4 23 0 23C-4 23 -7.6 19.6 -7.6 14.6C-7.6 10.5 -5.2 5 0 5Z" fill="url(#hdGlass)"/>
+    <path d="M-3.8 9.5C-4.9 12.4 -4.8 15.6 -3.2 18.4" stroke="#fff" stroke-opacity=".75" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>`;
+}
+// a wire hanging in swags through the given nail points, with bulbs every `gap` along it
+function hdStrand(pts, sag, gap, s = 1, phase = 0) {
+  let d = `M${pts[0]}`, bulbs = '', n = phase;
+  for (let j = 1; j < pts.length; j++) {
+    const [x0, y0] = pts[j - 1], [x1, y1] = pts[j], cx = (x0 + x1) / 2, cy = Math.max(y0, y1) + sag;
+    d += ` Q${hd1(cx)},${hd1(cy)} ${x1},${y1}`;
+    const L = Math.hypot(x1 - x0, y1 - y0), m = Math.max(1, Math.round(L / gap));
+    for (let q = 0; q < m; q++) {
+      const t = (q + 0.5) / m, x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y1;
+      const dx = 2 * (1 - t) * (cx - x0) + 2 * t * (x1 - cx), dy = 2 * (1 - t) * (cy - y0) + 2 * t * (y1 - cy), rot = Math.atan2(dy, dx) * 57.3 * 0.35 + (n % 2 ? 8 : -8);
+      bulbs += hdBulb(x, y, HD_COL[n % 4][0], rot, n, s); n++;
+    }
+  }
+  return `<path d="${d}" fill="none" stroke="#1f2a1f" stroke-width="${1.6 * s}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#6b7a5e" stroke-opacity=".5" stroke-width="${0.6 * s}" transform="translate(0 -.6)"/>${bulbs}`;
+}
+// a holly leaf along +x from (0,0), length L, half-width W, n spikes per side
+function hdLeaf(L, W, n) {
+  const w = t => W * Math.pow(Math.sin(Math.PI * Math.min(1, t)), 0.75);
+  let d = 'M0,0';
+  for (const s of [1, -1]) {
+    const seq = s > 0 ? [...Array(n)].map((_, i) => (i + 1) / n) : [...Array(n)].map((_, i) => (n - 1 - i) / n);
+    let prev = s > 0 ? 0 : 1;
+    for (const t of seq) {
+      const tm = (prev + t) / 2, tip = t === 1 || t === 0;
+      d += ` Q${hd1(L * tm)},${hd1(-s * w(tm) * 0.62)} ${hd1(L * t)},${hd1(tip ? 0 : -s * w(t) * 1.18)}`;
+      prev = t;
+    }
+  }
+  return d + 'Z';
+}
+let hdLeafN = 0;
+function hdHollyLeaf(tf, L = 130, W = 34, n = 5, fill = 'url(#hdLeafA)') {
+  const lf = hdLeaf(L, W, n), cid = 'hdLc' + (++hdLeafN);
+  const veins = [...Array(n - 1)].map((_, i) => { const t = (i + 1) / n, x = L * t; return `M${hd1(x - 8)},0 Q${hd1(x - 2)},${hd1(-W * .35)} ${hd1(x + 2)},${hd1(-W * .78)} M${hd1(x - 8)},0 Q${hd1(x - 2)},${hd1(W * .35)} ${hd1(x + 2)},${hd1(W * .78)}`; }).join(' ');
+  return `<g transform="${tf}"><path d="${lf}" fill="${fill}" stroke="#08361a" stroke-width="1.1" stroke-linejoin="round"/>
+    <clipPath id="${cid}"><rect x="-5" y="${-W * 2}" width="${L + 10}" height="${W * 2}"/></clipPath><path d="${lf}" clip-path="url(#${cid})" fill="#7fe0a0" fill-opacity=".14"/>
+    <path d="${veins}" fill="none" stroke="#a9eec0" stroke-opacity=".28" stroke-width="1"/>
+    <path d="M2,0 Q${L * .5},${-W * .06} ${L - 6},0" fill="none" stroke="#c9f5d6" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M${L * .18},${-W * .55} Q${L * .45},${-W * .8} ${L * .7},${-W * .5}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/></g>`;
+}
+function hdBerry(x, y, r) {
+  return `<g transform="translate(${x} ${y})"><ellipse cx="2" cy="${r * .9}" rx="${r * .9}" ry="${r * .32}" fill="url(#hdShadow)"/><circle r="${r}" fill="url(#hdBerry)"/>
+    <circle cx="${-r * .35}" cy="${-r * .38}" r="${r * .22}" fill="#fff" opacity=".85"/><circle cx="${r * .42}" cy="${r * .4}" r="${r * .12}" fill="#3a0006" opacity=".8"/></g>`;
+}
+// a pine sprig: stem with layered needles
+function hdSprig(tf, L = 120) {
+  let n = '';
+  for (let x = 6; x < L; x += 5) { const k = 1 - x / L * .5, a = 16 * k, b = 10 * k;
+    n += `M${x},0 l${hd1(a * .9)},${hd1(-b)} M${x},0 l${hd1(a * .9)},${hd1(b)} `; }
+  return `<g transform="${tf}"><path d="${n}" stroke="#0f4f2b" stroke-width="2.2" stroke-linecap="round"/><path d="${n}" stroke="#2f9a5a" stroke-width="1.1" stroke-linecap="round" transform="translate(1 -1)"/><path d="M0,0 L${L},0" stroke="#4a3220" stroke-width="2.4" stroke-linecap="round"/></g>`;
+}
+
+/* ---- holly (all sports, December) ---- */
+function hollySVG() {
+  return `<svg viewBox="-10 -90 300 210" class="d-holly-svg">${hdDefs()}
+    ${hdSprig('translate(150 18) rotate(-150)', 120)}${hdSprig('translate(150 22) rotate(-20)', 110)}
+    ${hdHollyLeaf('translate(150 8) rotate(-158)')}${hdHollyLeaf('translate(150 4) rotate(-28)', 135, 34, 5, 'url(#hdLeafB)')}${hdHollyLeaf('translate(152 14) rotate(-95)', 100, 28, 4)}
+    ${hdBerry(144, 10, 14)}${hdBerry(166, 20, 13)}${hdBerry(150, 34, 12.5)}</svg>`;
+}
+
+/* ---- hockey: puck with a Santa hat ---- */
+function puckSVG(xmas) {
+  const knurl = [...Array(60)].map((_, i) => { const x = 14 + i * 3; return `M${x},96V124`; }).join('');
+  return `<svg viewBox="-30 -90 270 270">${hdDefs()}
+    <defs><linearGradient id="hdPuckSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#050608"/><stop offset=".3" stop-color="#2b303a"/><stop offset=".42" stop-color="#5c6474"/><stop offset=".55" stop-color="#262a33"/><stop offset="1" stop-color="#050608"/></linearGradient>
+      <radialGradient id="hdPuckTop" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#4c5466"/><stop offset=".6" stop-color="#1e222b"/><stop offset="1" stop-color="#0b0d11"/></radialGradient>
+      <clipPath id="hdPuckClip"><path d="M10,92 L10,122 A90,30 0 0 0 190,122 L190,92 Z"/></clipPath></defs>
+    <ellipse cx="104" cy="150" rx="118" ry="26" fill="url(#hdShadow)"/>
+    <ellipse cx="100" cy="148" rx="104" ry="14" fill="#bfe3ff" opacity=".12"/>
+    <path d="M10,92 L10,122 A90,30 0 0 0 190,122 L190,92 Z" fill="url(#hdPuckSide)"/>
+    <g clip-path="url(#hdPuckClip)"><path d="${knurl}" stroke="#000" stroke-opacity=".55" stroke-width="1.2"/><path d="${knurl}" stroke="#8a93a6" stroke-opacity=".16" stroke-width=".6" transform="translate(1.2 0)"/></g>
+    <ellipse cx="100" cy="92" rx="90" ry="30" fill="url(#hdPuckTop)"/>
+    <ellipse cx="100" cy="92" rx="58" ry="19" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="2.4"/><ellipse cx="100" cy="91" rx="58" ry="19" fill="none" stroke="#8f99ad" stroke-opacity=".25" stroke-width="1.2"/>
+    <path d="M14,96 A90,30 0 0 0 186,96" fill="none" stroke="#a7b1c4" stroke-opacity=".45" stroke-width="1.4"/>
+    <ellipse cx="74" cy="80" rx="36" ry="8" fill="#fff" opacity=".09" transform="rotate(-6 74 80)"/>
+    ${xmas ? `<g transform="translate(40 46) rotate(-10 70 20) scale(.78)">
+      <path d="M18 30 C34 -10 66 -48 112 -52 C138 -54 156 -40 160 -18 C146 -30 126 -28 114 -14 C104 -2 102 14 104 30 Z" fill="url(#hdVelvet)"/>
+      <path d="M104 30 C102 14 104 -2 114 -14 C126 -28 146 -30 160 -18 C150 -22 136 -18 128 -6 C120 6 118 18 120 30 Z" fill="#5a020b" opacity=".55"/>
+      <path d="M44 -6 C64 -34 92 -46 118 -46" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/>
+      <path d="M18 30 C34 -10 66 -48 112 -52 C138 -54 156 -40 160 -18 C146 -30 126 -28 114 -14 C104 -2 102 14 104 30 Z" fill="#fff" filter="url(#hdGrain)" opacity=".5"/>
+      <rect x="4" y="20" width="128" height="30" rx="15" fill="url(#hdFur)" filter="url(#hdFluff)"/>
+      <path d="M14 26 Q68 18 124 26" stroke="#fff" stroke-width="3" stroke-opacity=".8" fill="none" stroke-linecap="round" filter="url(#hdFluff)"/>
+      <circle cx="161" cy="-14" r="17" fill="url(#hdFur)" filter="url(#hdFluff)"/><circle cx="156" cy="-20" r="6" fill="#fff" opacity=".8"/></g>` : ''}</svg>`;
+}
+
+/* ---- hockey: two crossed sticks with taped blades and a ribbon ---- */
+function sticksSVG(xmas) {
+  const tapeLines = [...Array(9)].map((_, i) => `M${8 + i * 9},-14 l-4,30`).join('');
+  const knob = [...Array(7)].map((_, i) => `M-8,${6 + i * 7} l16,-5`).join('');
+  const stick = (tf, id) => `<g transform="${tf}">
+      <rect x="-8" y="0" width="16" height="340" rx="5" fill="url(#hdShaft)"/>
+      <rect x="-8" y="0" width="16" height="340" rx="5" fill="url(#hdWeave)" opacity=".35"/>
+      <rect x="-3" y="4" width="3" height="330" rx="1.5" fill="#fff" opacity=".18"/>
+      <rect x="-9" y="-2" width="18" height="52" rx="6" fill="${xmas ? 'url(#hdCane)' : '#f4f6fa'}"/><path d="${knob}" stroke="#000" stroke-opacity=".18" stroke-width="1"/>
+      <path d="M-8,332 C-8,352 2,360 22,360 L96,356 C108,355 114,348 113,338 C112,330 104,327 96,328 L24,334 C14,335 8,330 8,320 Z" fill="#121418"/>
+      <g transform="translate(14 346)"><path d="M0,-12 L84,-17 C94,-18 98,-12 98,-7 C98,0 92,6 84,6 L2,10 Z" fill="${xmas ? 'url(#hdCane)' : '#22262e'}"/><path d="${tapeLines}" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/>
+        <path d="M2,-10 L84,-15" stroke="#fff" stroke-opacity=".25" stroke-width="1.6"/></g></g>`;
+  return `<svg viewBox="-40 -20 340 420">${hdDefs()}
+    <defs><linearGradient id="hdShaft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#262c38"/><stop offset=".35" stop-color="#6b7790"/><stop offset=".55" stop-color="#a9b6cc"/><stop offset=".7" stop-color="#58637a"/><stop offset="1" stop-color="#1c212b"/></linearGradient>
+      <pattern id="hdWeave" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#fff" opacity=".25"/><rect x="3" y="3" width="3" height="3" fill="#fff" opacity=".25"/></pattern>
+      <pattern id="hdCane" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="12" height="12" fill="#fbfbfd"/><rect width="5" height="12" fill="#e0182f"/><rect x="5" width="1.2" height="12" fill="#9e0d1f" opacity=".5"/></pattern></defs>
+    <ellipse cx="130" cy="392" rx="150" ry="16" fill="url(#hdShadow)"/>
+    ${stick('translate(70 0) rotate(-20)', 'a')}${stick('translate(190 0) scale(-1 1) rotate(-20)', 'b')}
+    ${xmas ? `<g transform="translate(130 150)">
+      <path d="M0 0 C-30 -34 -66 -30 -62 -6 C-58 14 -26 10 0 0Z" fill="url(#hdVelvet)"/><path d="M0 0 C30 -34 66 -30 62 -6 C58 14 26 10 0 0Z" fill="url(#hdVelvet)"/>
+      <path d="M-6 -2 C-30 -22 -52 -20 -52 -8" stroke="#ff9aa2" stroke-opacity=".5" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M6 -2 C30 -22 52 -20 52 -8" stroke="#ff9aa2" stroke-opacity=".5" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M-4 4 L-26 58 L-14 52 L-8 64 L4 8Z" fill="#b00e20"/><path d="M4 4 L22 56 L10 52 L6 64 L-4 8Z" fill="#c8142a"/>
+      <ellipse rx="11" ry="12" fill="#d1132a"/><ellipse cx="-3" cy="-4" rx="4" ry="3" fill="#fff" opacity=".35"/></g>` : ''}</svg>`;
+}
+
+/* ---- hockey: goal with netting, glossy posts, snow and lights ---- */
+function hockeyNetSVG(xmas) {
+  const mesh = (x0, y0, x1, y1, step) => { let d = ''; for (let k = -40; k < 60; k++) { const o = k * step; d += `M${x0 + o},${y0} l${(y1 - y0)},${y1 - y0} M${x0 + o},${y0} l${-(y1 - y0)},${y1 - y0} `; } return d; };
+  return `<svg viewBox="0 0 460 330">${hdDefs()}
+    <defs><linearGradient id="hdPost" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d0a17"/><stop offset=".3" stop-color="#e3162e"/><stop offset=".45" stop-color="#ff8a95"/><stop offset=".6" stop-color="#e3162e"/><stop offset="1" stop-color="#6a0612"/></linearGradient>
+      <linearGradient id="hdBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9aa4"/><stop offset=".35" stop-color="#e3162e"/><stop offset="1" stop-color="#6a0612"/></linearGradient>
+      <clipPath id="hdNetClip"><path d="M44 70 L104 108 L356 108 L416 70 L416 262 L356 232 L104 232 L44 262Z"/></clipPath>
+      <linearGradient id="hdNetShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".05"/></linearGradient></defs>
+    <ellipse cx="230" cy="276" rx="240" ry="30" fill="url(#hdShadow)"/>
+    <ellipse cx="230" cy="270" rx="226" ry="18" fill="#cfe9ff" opacity=".14"/>
+    <path d="M44 70 L104 108 L356 108 L416 70 L416 262 L356 232 L104 232 L44 262Z" fill="url(#hdNetShade)"/>
+    <g clip-path="url(#hdNetClip)"><path d="${mesh(0, 40, 460, 300, 13)}" stroke="#fff" stroke-opacity=".5" stroke-width="1"/><path d="${mesh(0, 40, 460, 300, 13)}" stroke="#000" stroke-opacity=".25" stroke-width="1" transform="translate(1 1)"/></g>
+    <path d="M104 108 L104 232 M356 108 L356 232 M104 232 L356 232" stroke="#f4f6fa" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+    <path d="M44 262 Q230 300 416 262" fill="none" stroke="#f4f6fa" stroke-width="7" stroke-linecap="round"/><path d="M44 262 Q230 300 416 262" fill="none" stroke="#8ea0b8" stroke-width="2" transform="translate(0 3)" opacity=".6"/>
+    <rect x="36" y="62" width="16" height="204" rx="7" fill="url(#hdPost)"/><rect x="408" y="62" width="16" height="204" rx="7" fill="url(#hdPost)"/>
+    <rect x="36" y="56" width="388" height="16" rx="8" fill="url(#hdBar)"/><rect x="44" y="59" width="372" height="3" rx="1.5" fill="#fff" opacity=".45"/>
+    ${xmas ? `<path d="M30 60 Q44 34 66 46 Q82 26 104 40 Q124 22 146 38 Q170 20 192 36 Q214 18 238 34 Q262 20 284 36 Q308 22 330 38 Q352 24 372 40 Q394 28 412 44 Q428 40 432 58 L432 64 L28 64Z" fill="url(#hdSnow)"/>
+      <path d="M44 52 Q90 40 140 46 Q200 36 260 44 Q330 36 410 50" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+      <g fill="#fff">${[[70, 44], [128, 36], [210, 30], [300, 34], [380, 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6"/>`).join('')}</g>
+      <path d="M52 66 q2 16 -2 26 M140 66 q2 12 -1 20 M262 66 q2 18 -2 28 M362 66 q2 12 -1 18" stroke="#e8f3ff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+      ${hdStrand([[50, 74], [230, 74], [410, 74]], 40, 30, 1)}` : ''}</svg>`;
+}
+
+/* ---- the sidebar and the match bar ---- */
+function hdSideSVG(xmas, h) {
+  // vertical string of lights down the sidebar's right edge, a snowy bough with baubles at the bottom, and a faint geometry seal
+  const W = 232, pts = []; for (let y = 120; y < h - 220; y += 140) pts.push([W - 6, y]);
+  const strand = xmas && pts.length > 1 ? hdStrand(pts.map(([x, y], i) => [x - (i % 2) * 2, y]), 0, 46, .8).replace(/Q([\d.]+),([\d.]+)/g, (m, x, y) => `Q${hd1(+x - 18)},${y}`) : '';
+  const bauble = (x, y, k, r, len, i) => `<g class="hd-bauble" style="--i:${i}"><path d="M${x},${y - len} L${x},${y - r}" stroke="#c9a54a" stroke-width="1"/>
+      <rect x="${x - 4}" y="${y - r - 6}" width="8" height="7" rx="1.5" fill="url(#hdSock)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#hdB${k})"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#hdGlass)"/>
+      <path d="M${x - r * .8},${y + r * .1} Q${x},${y + r * .45} ${x + r * .8},${y + r * .1}" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none"/></g>`;
+  const by = h - 150;
+  const bough = xmas ? `${hdSprig(`translate(-10 ${by}) rotate(8)`, 170)}${hdSprig(`translate(40 ${by + 14}) rotate(-6)`, 150)}${hdSprig(`translate(${W + 10} ${by + 4}) rotate(172)`, 160)}
+      <path d="M-6 ${by - 4} Q40 ${by - 16} 90 ${by - 6} Q150 ${by - 18} ${W + 6} ${by - 4} L${W + 6} ${by + 2} L-6 ${by + 4}Z" fill="url(#hdSnow)" opacity=".95"/>
+      ${bauble(52, by + 62, 'r', 15, 52, 0)}${bauble(116, by + 84, 'g', 18, 74, 1)}${bauble(182, by + 58, 'b', 14, 48, 2)}
+      ${hdBerry(96, by + 6, 6)}${hdBerry(106, by + 10, 5.5)}` : '';
+  const seal = `<g class="hd-seal" transform="translate(${W / 2} ${h - 70})" fill="none" stroke="var(--accent)" stroke-width=".8" opacity="${xmas ? .18 : .3}">
+      ${[[0, 0], ...[0, 1, 2, 3, 4, 5].map(k => [hd1(22 * Math.cos(k * Math.PI / 3)), hd1(22 * Math.sin(k * Math.PI / 3))])].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="22"/>`).join('')}<circle r="44"/><circle r="48"/></g>`;
+  return `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}">${hdDefs()}${seal}${strand}${bough}</svg>`;
+}
+function hdBarSVG(w) {
+  if (!(w >= 60)) return ''; // the bar is hidden (e.g. on the Today page): nothing to hang lights on
+  const pts = []; for (let x = 10; x <= w; x += 170) pts.push([x, 1]); if (pts[pts.length - 1][0] < w - 30) pts.push([w - 10, 1]);
+  return `<svg viewBox="0 -2 ${w} 40" width="${w}" height="40">${hdDefs()}${hdStrand(pts, 16, 34, .75)}</svg>`;
+}
+function decorChrome(mode, xmas) {
+  const top = document.querySelector('header.top'), bar = $('subbar');
+  document.querySelectorAll('.hd-side,.hd-bar').forEach(e => e.remove());
+  if (mode === 'off') return;
+  const still = mode === 'still' ? ' still' : '';
+  if (top && innerWidth >= 1100) {
+    const el = document.createElement('div'); el.className = 'hd-side' + still; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = hdSideSVG(xmas, Math.max(560, innerHeight)); top.appendChild(el);
+  }
+  if (bar && xmas && bar.getBoundingClientRect().width >= 60) {
+    const el = document.createElement('div'); el.className = 'hd-bar' + still; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = hdBarSVG(Math.round(bar.getBoundingClientRect().width)); bar.appendChild(el);
+  }
+}
+let hdT = 0;
+addEventListener('resize', () => { clearTimeout(hdT); hdT = setTimeout(() => decorChrome(decorMode(), isXmas()), 200); });
+;
+/* js/app/league.js */
+/* ---------- sport sections (Football, Hockey, American football, Baseball) and the Teams page ---------- */
+const SECTIONS = { epl: 'Football', nhl: 'Hockey', nfl: 'American football', mlb: 'Baseball' };
+const GAMES_KEY = 'gp-games';
+const SPORT_ICON = {
+  epl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M16 10l4.5-1.5M14.5 14.5l2.5 4M9.5 14.5 7 18.5M8 10 3.5 8.5"/></svg>',
+  nhl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3l6 13.5q.6 1.5 2.2 1.5H19"/><path d="M19 3l-6 13.5q-.6 1.5-2.2 1.5H5"/><ellipse cx="12" cy="20.5" rx="3.2" ry="1.2" fill="currentColor"/></svg>',
+  nfl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="5.5" transform="rotate(-45 12 12)"/><path d="m9 15 6-6M10.5 11.5l2 2M12 10l2 2M9 13l2 2"/></svg>',
+  mlb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 4.5q3.5 7.5 0 15M17 4.5q-3.5 7.5 0 15"/><path d="m7.6 7.5 1.4-.6M8.4 10.5l1.5-.3M8.4 13.5l1.5.3M7.6 16.5l1.4.6M16.4 7.5 15 6.9M15.6 10.5l-1.5-.3M15.6 13.5l-1.5.3M16.4 16.5 15 17.1"/></svg>'
+};
+const curSport = () => SECTIONS[S.game?.sport] ? S.game.sport : 'epl';
+
+// each sport keeps its own match: switching away stores it, switching back restores it
+function switchSport(sp) {
+  if (!SECTIONS[sp] || sp === S.game.sport) return;
+  let st = {}; try { st = JSON.parse(localStorage.getItem(GAMES_KEY) || '{}'); } catch (e) {}
+  st[S.game.sport] = S.game;
+  const pr = allPresets().find(p => (p.game?.sport || 'epl') === sp);
+  S.game = st[sp] ? loadGame(st[sp]) : pr ? loadGame(clone(pr.game)) : blank(sp);
+  try { localStorage.setItem(GAMES_KEY, JSON.stringify(st)); } catch (e) {}
+  whyTab = null; persist(); renderAllViews(); renderSportSw();
+  toast(`${SECTIONS[sp]}: ${SPORTS[sp].label}`);
+}
+function renderSportSw() {
+  const el = $('sportSw'); if (!el) return; const c = curSport();
+  el.innerHTML = Object.entries(SECTIONS).map(([k, l]) => `<button data-sport="${k}"${k === c ? ' aria-pressed="true"' : ' aria-pressed="false"'} title="${l} (${SPORTS[k].label})">${SPORT_ICON[k]}<span>${k === 'epl' ? 'EPL' : SPORTS[k].label}</span></button>`).join('');
+}
+document.addEventListener('click', e => { const b = e.target.closest('#sportSw [data-sport]'); if (b) switchSport(b.dataset.sport); });
+
+// the coach of a team, added to Setup's people list once
+function addCoach(side) {
+  const g = S.game, t = LEAGUES[g.sport]?.teams[g[side].name]; if (!t?.coach) return false;
+  g.people = g.people || []; if (g.people.some(p => p.name.trim().toLowerCase() === t.coach.toLowerCase())) return false;
+  g.people.push({ ...BLANKS.people(), name: t.coach, role: 'coach', side, born: t.born || '', signed: t.hired || '' }); return true;
+}
+
+/* ---------- Teams page ---------- */
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const nice = d => { if (!d) return ''; const [y, m, dd] = String(d).split('-'); return dd ? `${+dd} ${MON[m - 1]} ${y}` : m ? `${MON[m - 1]} ${y}` : y; };
+const ageOn = (b, on = today()) => { if (!/^\d{4}-\d\d-\d\d$/.test(b || '')) return null; let a = on.slice(0, 4) - b.slice(0, 4); if (on.slice(5) < b.slice(5)) a--; return a; };
+const daysSince = (d, on = today()) => /^\d{4}-\d\d-\d\d$/.test(d || '') ? Math.round((Date.parse(on) - Date.parse(d)) / 864e5) : null;
+const hueOf = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
+let teamQ = '';
+
+function teamInfo(sp, n) {
+  if (LEAGUES[sp]) return LEAGUES[sp].teams[n] || {};
+  const c = (S.set.clubs || CLUBS_DEFAULT)[n] || {}; return { founded: c.founded, venue: c.stadium, opened: c.opened };
+}
+function teamCard(sp, [n, alias, city]) {
+  const t = teamInfo(sp, n), L = LEAGUES[sp], g = S.game, nick = n.split(' ').slice(-1)[0], words = n.replace(/[.&]/g, '').split(' ').filter(Boolean);
+  const mono = (words.length > 1 ? words[0][0] + words[words.length - 1][0] : n.slice(0, 2)).toUpperCase(), age = ageOn(t.born), days = daysSince(t.hired);
+  const on = g.home.name === n ? 'home' : g.away.name === n ? 'away' : '';
+  const coachW = L ? L.coachWord : 'Manager';
+  const coach = t.coach ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b>${esc(t.coach)}</b><small>${t.born ? `Born ${nice(t.born)}${age != null ? ` · ${age}` : ''}` : ''}${t.hired ? `<br>Since ${nice(t.hired)}${days != null ? ` · ${days.toLocaleString()} days` : ''}` : ''}</small></span></div>`
+    : L ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b class="muted">Vacant</b></span></div>` : '';
+  return `<article class="tcard${on ? ' on' : ''}" style="--h:${hueOf(n)}">
+    <header><span class="tc-mono${teamLogo(sp, n) ? ' has-logo' : ''}" aria-hidden="true">${teamLogo(sp, n) ? `<img src="${teamLogo(sp, n)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-logo');this.remove()">` : ''}<i>${esc(mono)}</i></span><div><h3>${esc(n)}</h3><p>${esc(city || '')}</p></div>${on ? `<span class="tc-tag">${on === 'home' ? 'Home' : 'Away'}</span>` : ''}</header>
+    ${coach}
+    ${t.venue ? `<div class="tc-row"><span class="tc-k">${L ? L.venueWord : 'Stadium'}</span><span class="tc-v"><b>${esc(t.venue)}</b><small>${t.opened ? `Opened ${nice(t.opened)}` : ''}</small></span></div>` : ''}
+    ${t.founded ? `<div class="tc-row"><span class="tc-k">Founded</span><span class="tc-v"><b class="num">${esc(nice(t.founded))}</b></span></div>` : ''}
+    <footer><button class="tc-btn" data-pick="home" data-team="${esc(n)}">Set as home</button><button class="tc-btn" data-pick="away" data-team="${esc(n)}">Set as away</button></footer></article>`;
+}
+function renderLeague() {
+  const sp = curSport(), L = LEAGUES[sp], teams = [...(SPORTS[sp].teams || [])].sort((a, b) => a[0].localeCompare(b[0]));
+  const q = teamQ.trim().toLowerCase(), shown = teams.filter(([n, a, c]) => !q || `${n} ${a} ${c} ${teamInfo(sp, n).coach || ''} ${teamInfo(sp, n).venue || ''}`.toLowerCase().includes(q));
+  const ss = (S.set.seasonStarts || SEASON_STARTS)[sp] || [], start = L?.start || [...ss].sort().filter(d => d <= today()).pop();
+  const facts = [
+    start && ['Season started', nice(start), daysSince(start) != null ? `${daysSince(start)} days ago` : ''],
+    L?.next && ['Next season', nice(L.next), L.nextNote || ''],
+    L && [`${L.champWhat} champion`, L.champ, nice(L.champDate)],
+    ['Teams', String(teams.length), L ? `${teams.filter(([n]) => L.teams[n]?.coach).length} with a ${L.coachWord.toLowerCase()} listed` : 'Premier League 2026–27']
+  ].filter(Boolean);
+  $('leagueBody').innerHTML = `<section class="lhero lh-${sp}">
+      <div class="lh-txt"><p class="lh-kick">${SPORT_ICON[sp]}${SECTIONS[sp]}</p><h1>${esc(L?.name || 'Premier League')}</h1><p class="lh-sub">${esc(L?.season || '2026–27 season')} · coaches, venues and the dates that come back in every decode</p></div>
+      <dl class="lh-facts">${facts.map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('')}</dl></section>
+    <div class="lbar"><input id="teamQ" type="search" placeholder="Search team, city${L ? `, ${L.coachWord.toLowerCase()}` : ''} or ${L ? L.venueWord.toLowerCase() : 'stadium'}" value="${esc(teamQ)}" aria-label="Search teams">
+      <span class="muted small">${shown.length} of ${teams.length}</span></div>
+    <p class="muted small lnote">${L ? 'Wikipedia, 11 Dec 2026 · edit in Library → Clubs' : 'Edit in Library → Clubs'}</p>
+    <div class="tgrid">${shown.map(t => teamCard(sp, t)).join('') || '<div class="empty">No team matches.</div>'}</div>`;
+}
+$('leagueBody').addEventListener('input', e => { if (e.target.id !== 'teamQ') return; teamQ = e.target.value; const pos = e.target.selectionStart; renderLeague(); const i = $('teamQ'); i.focus(); i.setSelectionRange(pos, pos); });
+$('leagueBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]'); if (!b) return;
+  const side = b.dataset.pick, other = side === 'home' ? 'away' : 'home', g = S.game, n = b.dataset.team, hit = SPORTS[g.sport].teams.find(([x]) => x === n);
+  if (g[other].name === n) g[other] = { ...g[other], name: '', aliases: '', city: '' };
+  g[side] = { ...g[side], name: n, aliases: hit?.[1] || '', city: hit?.[2] || '' };
+  const added = addCoach(side); touch(); renderLeague(); renderCtx();
+  toast(`${n} set as ${side}${added ? ', coach added in Setup' : ''}`);
+});
+BOOT.push(renderSportSw);
+;
+/* js/app/plot.js */
+/* ---------- Plot: story links that are tied to the teams (shown on its own; never changes the pick) ---------- */
+const PROV = ['Alberta', 'British Columbia', 'Manitoba', 'Ontario', 'Quebec', 'Nova Scotia', 'Saskatchewan'];
+const EV_KEYS = Object.keys(EVENT_TIES).sort((a, b) => b.length - a.length);
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// everything that names a team: name, nicknames, city, state, country, arena and league
+function teamWords(side) {
+  const g = S.game, t = g[side], city = t.city || '', venue = side === 'home' ? (g.phrases || [])[0] || '' : '';
+  const country = PROV.some(p => city.includes(p)) ? 'Canada' : /England|Scotland|Wales/.test(city) ? 'England' : '';
+  return [t.name, t.aliases, city, country, venue, SPORTS[g.sport]?.label || ''].join(' | ');
+}
+function plotLinks() {
+  const g = S.game, words = { home: teamWords('home'), away: teamWords('away') }, seen = new Set(), out = [];
+  const coaches = (g.people || []).filter(p => p.role === 'coach' && p.name).map(p => ({ p, last: p.name.trim().split(/\s+/).slice(-1)[0] }));
+  const tie = ev => { for (const side of ['home', 'away']) for (const tag of EVENT_TIES[ev].tags) if (new RegExp(`\\b${reEsc(tag)}\\b`, 'i').test(words[side])) return { side, tag, note: EVENT_TIES[ev].notes?.[tag] || '' }; return null; };
+  // Plot runs its own check with every tagged event switched on, so the event settings can't hide a story.
+  // It's display only: the main decode (R) is left as it is.
+  const names = new Set(), evs = [];
+  for (const e of [...(S.set.events || []), ...EVENTS_DEFAULT]) if (EVENT_TIES[e.name] && !names.has(e.name) && tie(e.name)) { names.add(e.name); evs.push({ ...e, on: true }); }
+  let P = R; try { P = GE.analyze(clone(g), { ...engineSettings(), useEvents: true, evGroups: {}, events: evs }); } catch (e) {}
+  for (const k of R.ranked) for (const m of P.outcomes[k]?.matches || []) for (const h of m.sc.hits || []) {
+    if (h.hop) continue; // only exact links
+    let kind = '', why = '';
+    if (/^ev_/.test(h.cat)) {
+      const ev = EV_KEYS.find(e => h.t.includes(e)); const t = ev && tie(ev); if (!t) continue;
+      kind = 'event'; why = `${nm(t.side)}: ${t.note || t.tag}`;
+    } else {
+      const c = coaches.find(c => h.t.includes(c.p.name) || h.t.includes(`"${c.last}"`));
+      if (c) { kind = 'coach'; why = `${c.p.name}, ${nm(c.p.side)} coach`; }
+      else if (h.cat === 'team' && /^"/.test(h.t) && h.owner) { kind = 'name'; why = `${nm(h.owner)}'s name`; }
+      else continue;
+    }
+    const key = m.e.t + '|' + h.t; if (seen.has(key)) continue; seen.add(key);
+    out.push({ o: k, kind, n: m.e.n, rec: m.e.t, link: h.t, why });
+  }
+  return out;
+}
+let plotOpen = false;
+function plotHTML() {
+  const L = plotLinks(), K = { event: 'Event', coach: 'Coach', name: 'Name' }, order = { event: 0, coach: 1, name: 2 };
+  const by = R.ranked.map(o => ({ o, rows: L.filter(x => x.o === o).sort((a, b) => order[a.kind] - order[b.kind]) })).filter(x => x.rows.length);
+  const counts = Object.keys(K).map(k => [k, L.filter(x => x.kind === k).length]).filter(([, n]) => n), pk = (() => { try { return peakLinks().length; } catch (e) { return 0; } })(); const ot = (() => { try { return otPoints().length; } catch (e) { return 0; } })();
+  return `<details class="plot" id="plotBox"${plotOpen ? ' open' : ''}>
+    <summary><span class="pl-t">Plot</span><span class="pl-s">Player milestones and team links</span>
+      <span class="pl-c">${pk ? `<i class="pk-peak">${pk} peak</i>` : ''}${ot ? `<i class="pk-ot">${ot} OT/SO</i>` : ''}${counts.map(([k, n]) => `<i class="pk-${k}">${n} ${K[k].toLowerCase()}${n > 1 ? (/(ch|sh|s|x)$/.test(K[k]) ? 'es' : 's') : ''}</i>`).join('') || (pk || ot ? '' : '<i>none found</i>')}</span></summary>
+    <div class="pl-body">${peakHTML()}${otHTML()}${storiesHTML()}${firstHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
+    ${by.map(({ o, rows }) => `<h3 style="--c:${OC[o]}">If ${esc(R.outcomes[o].label)}</h3><ul class="pl-list">${rows.map(x => `<li class="pk-${x.kind}">
+      <span class="pl-k">${K[x.kind]}</span><div><b>${esc(x.rec)}</b><span class="pl-l">${esc(x.link)}</span><small>${esc(x.why)}</small></div></li>`).join('')}</ul>`).join('') || '<p class="muted">No story links for this match yet.</p>'}</div></details>`;
+}
+document.addEventListener('toggle', e => { if (e.target.id === 'plotBox') plotOpen = e.target.open; }, true);
+
+/* ---------- Player stories: a player's or coach's next milestone checked against the story themes ---------- */
+const ST_DAY = 864e5, stD = s => new Date(s + 'T12:00:00Z');
+function storyCiphers() { const on = Object.keys(CIPHERS).filter(k => (S.set.ciphers || {})[k]); return on.length ? on : ['ord', 'red', 'rev', 'rred']; }
+// every value of a phrase in the chosen ciphers: [{n, k}]
+const vals = (p, ks) => ks.map(k => ({ n: gem(p, k), k })).filter(x => x.n > 0);
+const cn = k => CIPHERS[k]?.short || k;
+// the numbers a person brings to the game: next milestone, current total, next season number, age, jersey
+function personNumbers(p, sport) {
+  const N = [], add = (n, what, main, rec) => { n = +n; if (Number.isInteger(n) && n > 0) N.push({ n, what, main: !!main, rec: !!rec, unit }); };
+  const unit = p.role === 'coach' ? 'win' : p.gw != null && p.gw !== '' ? 'win' : sport === 'mlb' ? 'home run' : 'goal';
+  const total = p.role === 'coach' ? p.cw : p.gw != null && p.gw !== '' ? p.gw : p.ga;
+  if (total !== '' && total != null && +total >= 0 && !(p.role === 'player' && +p.ga === 0 && (p.gw == null || p.gw === ''))) {
+    add(+total + 1, `next career ${unit} is his ${ord(+total + 1)}`, true, true); N[N.length - 1].goalNo = true; add(+total, `on ${total} career ${unit}s`, false, true);
+  }
+  if (p.role === 'player' && +p.gs >= 0 && p.gs !== '' && p.gs != null && !(p.gw != null && p.gw !== '')) add(+p.gs + 1, `next goal is his ${ord(+p.gs + 1)} of the season`, false, true);
+  if (p.born) { const b = stD(p.born), g = stD(S.game.date); let a = g.getUTCFullYear() - b.getUTCFullYear(); if (g < new Date(Date.UTC(g.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate(), 12))) a--; add(a, `${a} years old`); }
+  if (p.jersey) add(p.jersey, `wears ${p.jersey}`);
+  // which game this is for him: career, against this opponent, at home / on the road (counts are games before this one)
+  const opp = nm(p.side === 'home' ? 'away' : 'home'), venue = p.side === 'home' ? 'home' : 'road', gm = (v, what) => { if (v !== '' && v != null && +v >= 0) { add(+v + 1, what(+v + 1), false, true); N[N.length - 1] && (N[N.length - 1].game = true); } };
+  gm(p.cg, n => `${ord(n)} career game${p.role === 'coach' ? ' as head coach' : ''}`);
+  gm(p.cgVs, n => `${ord(n)} game vs ${opp}`);
+  gm(p.cgVenue, n => `${ord(n)} ${venue} game`);
+  // career goals at home / on the road (Plot-only field gaHR, so the scorer decode is unchanged)
+  if (p.role === 'player' && p.gaHR !== '' && p.gaHR != null && +p.gaHR >= 0) { const n = +p.gaHR + 1; add(n, `next ${venue} goal is his ${ord(n)} career ${venue} goal`, false, true); N[N.length - 1].goalNo = true; }
+  return N;
+}
+// the ways the game date sits from a theme date: years since, days/weeks/months to or from its anniversary
+function spansTo(ds, gd) {
+  const d = stD(ds), md = ds.slice(4), yr = gd.getUTCFullYear(), out = [];
+  let last = stD(yr + md); if (last > gd) last = stD((yr - 1) + md); const next = stD(stD(yr + md) > gd ? yr + md : (yr + 1) + md);
+  const yrs = last.getUTCFullYear() - d.getUTCFullYear(), after = Math.round((gd - last) / ST_DAY), before = Math.round((next - gd) / ST_DAY);
+  if (yrs > 0) out.push({ n: yrs, kind: 'yrs', rest: after, t: after ? `${yrs} years, ${after} days after` : `exactly ${yrs} years after` });
+  if (after > 0) out.push({ n: after, kind: 'd', t: `${after} days after the anniversary of` });
+  if (before > 0) out.push({ n: before, kind: 'd', t: `${before} days before the anniversary of` });
+  if (after > 0 && after % 7 === 0) out.push({ n: after / 7, kind: 'w', t: `exactly ${after / 7} weeks after the anniversary of` });
+  if (before > 0 && before % 7 === 0) out.push({ n: before / 7, kind: 'w', t: `exactly ${before / 7} weeks before the anniversary of` });
+  // the whole span since the date itself (not its anniversary): days, exact weeks, exact months
+  const tot = Math.round((gd - d) / ST_DAY);
+  if (tot > 0) { out.push({ n: tot, kind: 'tot', t: `${tot} days since` }); if (tot % 7 === 0) out.push({ n: tot / 7, kind: 'tot', t: `exactly ${tot / 7} weeks since` }); }
+  if (tot > 0 && d.getUTCDate() === gd.getUTCDate()) { const tm = (gd.getUTCFullYear() - d.getUTCFullYear()) * 12 + gd.getUTCMonth() - d.getUTCMonth(); if (tm > 0) out.push({ n: tm, kind: 'tot', t: `exactly ${tm} months since` }); }
+  if (d.getUTCDate() === gd.getUTCDate()) { // same day of the month: whole months
+    const ma = (gd.getUTCFullYear() - last.getUTCFullYear()) * 12 + gd.getUTCMonth() - last.getUTCMonth(), mb = 12 - ma;
+    if (ma > 0 && ma < 12) { out.push({ n: ma, kind: 'm', t: `exactly ${ma} months after the anniversary of` }); out.push({ n: mb, kind: 'm', t: `exactly ${mb} months before the anniversary of` }); }
+  }
+  return out;
+}
+function playerStories() {
+  const g = S.game, ks = storyCiphers(), gd = stD(g.date), out = [];
+  for (const p of (g.people || []).filter(p => p.name && (p.role === 'coach' || p.role === 'player'))) {
+    const nums = personNumbers(p, g.sport); if (!nums.some(x => x.main)) continue;
+    const forms = [...new Set([p.name, p.name.split(/\s+/).slice(-1)[0], ...String(p.aliases || '').split(',').map(s => s.trim())].filter(s => s && s.length > 2))];
+    const nameVals = forms.flatMap(f => vals(f, ks).map(v => ({ ...v, f })));
+    for (const T of STORY_THEMES) {
+      const links = [], seen = new Set(), push = (t, w, r, gn) => { if (!seen.has(t)) { seen.add(t); links.push({ t, w, r: !!r, gn: !!gn }); } };
+      const phr = T.phrases.flatMap(ph => vals(ph, ks).map(v => ({ ...v, ph })));
+      for (const x of nums) {
+        for (const [n, lab] of T.keys) if (n === x.n) push(`${x.what} = ${n} (${lab})`, x.main ? 3 : 2, x.rec, x.goalNo);
+        for (const v of phr) if (v.n === x.n && v.n >= 10) push(`${x.what} ↔ "${v.ph}" = ${v.n} (${cn(v.k)})`, x.main ? 2 : 1, x.rec, x.goalNo);
+      }
+      for (const a of nameVals) for (const b of phr) if (a.n === b.n && a.n >= 20) push(`"${a.f}" = ${a.n} (${cn(a.k)}) = "${b.ph}" (${cn(b.k)})`, 1);
+      for (const a of nameVals) for (const [n, lab] of T.keys) if (a.n === n && n >= 10) push(`"${a.f}" = ${n} (${cn(a.k)}) (${lab})`, 1);
+      // "N years, D days": the leftover days must tie to the player too, or the link does not count
+      const restTie = d => nums.find(x => x.n === d) || nameVals.find(a => a.n === d && d >= 10);
+      for (const [dn, ds] of T.dates.filter(([dn]) => /skull and bones|bonesm[ae]n|yale founded|huntington russell|alphonso taft|9\/11|world trade center|\bwtc\b|bin laden/i.test(dn))) for (const sp0 of spansTo(ds, gd)) {
+        let sp = sp0;
+        if (sp.kind === 'yrs' && sp.rest) { const r = restTie(sp.rest); if (!r) continue; sp = { ...sp, t: `${sp.t.replace(/ after$/, '')} (${sp.rest} = ${r.what || `"${r.f}" (${cn(r.k)})`}) after` }; }
+        for (const x of nums) if (sp.n === x.n && (sp.kind === 'tot' ? x.rec && sp.n >= 10 : x.game ? sp.n >= 2 : sp.kind === 'yrs' ? sp.n >= 10 : sp.n > 0)) push(`${x.what}: ${sp.t} ${dn}`, x.game ? (sp.kind === 'yrs' ? 2 : 3) : x.main || x.goalNo ? 3 : 1, x.rec, x.goalNo);
+        for (const a of nameVals) if ((sp.kind === 'yrs' || sp.kind === 'tot') && sp.n === a.n && sp.n >= 10) push(`"${a.f}" = ${sp.n} (${cn(a.k)}): ${sp.t} ${dn}`, 1);
+      }
+      const score = links.reduce((s, l) => s + l.w, 0);
+      if (links.some(l => l.r) && links.length >= 3 && score >= 5) { // a story must touch the record itself
+        const m = nums.find(x => x.main), key = T.keys.find(([n]) => n === m.n);
+        out.push({ p, T, links: links.sort((a, b) => b.gn - a.gn || b.r - a.r || b.w - a.w), score, goal: links.filter(l => l.gn), game: links.filter(l => l.r && /\d(st|nd|rd|th) (career |home |road )?game.*: /.test(l.t) && !/↔/.test(l.t)).sort((a, b) => b.w - a.w)[0], head: `${p.name} can ${m.unit === 'win' ? 'earn' : m.unit === 'home run' ? 'hit' : 'score'} career ${m.unit} ${m.n}${key ? ` (${key[1]})` : ''}` });
+      }
+    }
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+function storiesHTML() {
+  let L = []; try { L = playerStories(); } catch (e) {}
+  if (!L.length) return '<h3 class="pl-h">Player stories</h3><p class="muted small">No player or coach milestone ties to a story theme here yet. Stories need career totals (goals, wins) in the match file.</p>';
+  return `<h3 class="pl-h">Player stories</h3><ul class="pl-list">${L.slice(0, 8).map(s => `<li class="pk-story"><span class="pl-k">${esc(s.T.name.split(' /')[0])}</span><div>
+    <b>${esc(s.head)}</b>${s.game ? `<span class="pl-l">Span: ${esc(s.game.t.split(':')[0])} – ${esc(s.game.t.split(': ').slice(1).join(': '))}</span>` : ''}<span class="pl-l pl-goal">${s.goal.length ? `Goal # ties: ${s.goal.length}` : 'No tie to the goal number found'}</span><small>${esc(nm(s.p.side))} · ${s.links.length} links</small><ul class="pl-sub">${s.links.map(l => `<li${l.gn ? ' class="gn"' : ''}>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
+}
+
+/* ---------- First goalscorer: first-goal phrases checked against each player (display only) ---------- */
+const big = k => !/red/i.test(k) && !/red/i.test(CIPHERS[k]?.name || '');
+function firstScorerStories() {
+  const g = S.game, ks = storyCiphers(), out = [];
+  const fp = FIRST_PHRASES.map(ph => ({ ph, v: Object.fromEntries(ks.map(k => [k, gem(ph, k)])) }));
+  const themeVals = STORY_THEMES.flatMap(T => [...T.phrases.flatMap(ph => ks.map(k => ({ n: gem(ph, k), k, ph, T }))), ...T.keys.map(([n, lab]) => ({ n, k: null, ph: lab, T }))]);
+  for (const p of (g.people || []).filter(p => p.role === 'player' && p.name && (p.gw == null || p.gw === ''))) {
+    if (+p.ga === 0 && p.ga !== '' && p.ga != null && !(+p.gs > 0)) continue; // goalies kept as ga 0 in older files
+    const forms = [...new Set([p.name, p.name.split(/\s+/).slice(-1)[0], ...String(p.aliases || '').split(',').map(s => s.trim())].filter(s => s && s.length > 2))];
+    const nums = personNumbers(p, g.sport).filter(x => x.n >= 10);
+    const nameBig = forms.flatMap(f => ks.filter(big).map(k => ({ n: gem(f, k), k, f }))).filter(v => v.n >= 60);
+    const links = [], seen = new Set(), push = (t, w) => { if (!seen.has(t)) { seen.add(t); links.push({ t, w }); } };
+    for (const f of fp) {
+      for (const nf of forms) {
+        const same = ks.filter(k => f.v[k] >= 20 && f.v[k] === gem(nf, k));
+        if (same.length >= 2) push(`"${f.ph}" = "${nf}" in ${same.length} ciphers (${same.map(k => `${cn(k)} ${f.v[k]}`).join(', ')})`, 4);
+        // single matches only count in the big-number ciphers (reductions collide too often)
+        else for (const k of ks.filter(big)) for (const k2 of ks.filter(big)) if (f.v[k] >= 60 && f.v[k] === gem(nf, k2)) push(`"${f.ph}" = ${f.v[k]} (${cn(k)}) = "${nf}" (${cn(k2)})`, 2);
+        // the same two numbers in swapped ciphers
+        for (const [a, b] of [['red', 'rred'], ['ord', 'rev']]) if (ks.includes(a) && ks.includes(b) && f.v[a] >= 20 && f.v[a] === gem(nf, b) && f.v[b] === gem(nf, a)) push(`"${f.ph}" and "${nf}" swap the same pair: ${f.v[a]} / ${f.v[b]} (${cn(a)} ↔ ${cn(b)})`, 3);
+      }
+      for (const x of nums) for (const k of ks) if (f.v[k] === x.n && (big(k) || x.n === +p.jersey)) push(`"${f.ph}" = ${x.n} (${cn(k)}) ↔ ${x.what}`, x.game ? 2 : 1);
+      // a theme only joins in when the phrase, the theme and the player's own name all share the number
+      for (const t of themeVals) for (const k of ks.filter(big)) { const own = nameBig.find(v => v.n === t.n); if (own && f.v[k] === t.n && (!t.k || big(t.k))) push(`"${f.ph}" = ${t.n} (${cn(k)}) = ${t.k ? `"${t.ph}" (${cn(t.k)})` : t.ph} = "${own.f}" (${cn(own.k)}) · ${t.T.name}`, 1); }
+    }
+    const score = links.reduce((s, l) => s + l.w, 0), strong = links.filter(l => l.w >= 3).length, name = links.filter(l => l.w >= 2).length;
+    if (strong >= 1 && name >= 3) out.push({ p, links: links.sort((a, b) => b.w - a.w), score });
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+function firstHTML() {
+  let L = []; try { L = firstScorerStories(); } catch (e) {}
+  if (!L.length) return '';
+  return `<h3 class="pl-h">First goalscorer</h3><ul class="pl-list">${L.slice(0, 4).map(s => `<li class="pk-first"><span class="pl-k">First goal</span><div>
+    <b>${esc(s.p.name)} to score first</b><small>${esc(nm(s.p.side))} · ${s.links.length} links</small><ul class="pl-sub">${s.links.slice(0, 10).map(l => `<li>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
+}
+
+/* ---------- Peak links: the rule lives in the engine (js/engine/analyze.js) and counts in the decode ---------- */
+function peakLinks(RR = R) { if (!RR || !RR.outcomes) return []; return RR.peaks || GE.peakLinks(RR, S.game); }
+
+/* ---------- overtime / shootout (rule from the 12 Dec results; marked only, never weighted) ----------
+   In hockey a team's losses count regulation only, so "stay on N losses" also comes true when it loses
+   in overtime or a shootout. When that is a team's strongest record, a point for it is decoded. */
+function otPoints(RR = R) {
+  if (!RR || !RR.outcomes || !cfg().otl) return [];
+  const out = [];
+  for (const side of ['home', 'away']) {
+    const top = (RR.outcomes[side]?.matches || [])[0];
+    if (top && /can stay on \d+ losses$/.test(top.e.t)) out.push({ side, m: top, ot: (RR.outcomes[side === 'home' ? 'away' : 'home']?.matches || []).filter(m => m.e.t.startsWith(nm(side)) && /OT loss/.test(m.e.t)) });
+  }
+  return out;
+}
+function otHTML() {
+  let L = []; try { L = otPoints(); } catch (e) {}
+  if (!L.length) return '';
+  return `<h3 class="pl-h">Overtime / shootout</h3><p class="muted small">Losses here count regulation only, so a team that loses in overtime or a shootout also stays on its losses and gets a point. When that is a team's strongest record, the decode reads a point for it. Marked only: it doesn't change the pick or the shares.</p>
+  <ul class="pl-list">${L.map(p => `<li class="pk-ot"><span class="pl-k">OT/SO</span><div><b>Leans to a point for ${esc(nm(p.side))}</b><span class="pl-l">Strongest record: ${esc(p.m.e.t)}. It comes true with a ${esc(nm(p.side))} win or an overtime/shootout loss.</span>${p.ot.length ? `<small>Also decoded: ${esc(p.ot.map(m => m.e.t).join('; '))}</small>` : ''}</div></li>`).join('')}</ul>`;
+}
+let pkCache = { R: null, v: [] };
+const isPeak = (o, h) => { if (pkCache.R !== R) pkCache = { R, v: peakLinks() }; return !!(pkCache.v.pkKeys && pkCache.v.pkKeys.has(o + '|' + h.key)); };
+function peakHTML() {
+  let L = []; try { L = peakLinks(); } catch (e) {}
+  if (!L.length) return '';
+  return `<h3 class="pl-h">Peak links</h3><p class="muted small">Two forms. A team's season record equals the time since a past meeting of the two teams, pointing to the same winner as that meeting (11 Dec: 3 of 4 games, right each time). Or the date of a past meeting, read as a number, lands on the records of one result only (12 Dec). If meeting dates point to different results, none counts. The record a Peak link lands on counts again in the decode (Settings → Picks).</p>
+  <ul class="pl-list">${L.map(p => `<li class="pk-peak"><span class="pl-k">Peak</span><div><b>${esc(p.m.e.t)}</b><span class="pl-l">${esc(p.h.t)}</span><small>Points to: ${esc(R.outcomes[p.o].label)} · ${esc(p.why)}</small></div></li>`).join('')}</ul>`;
+}
+;
+/* js/app/mind-map.js */
+/* ---------- Mind map: the whole decode as one picture ----------
+   Centre = the match. Then each result (sized by its share), its strongest record numbers,
+   and the sources that land on each number, with an icon for the kind
+   of source. Peak links are gold. "Save image" downloads it as a PNG. Display only. */
+
+// 24x24 line icons (stroke paths)
+const MM_ICONS = {
+  team: 'M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z',
+  name: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7',
+  date: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
+  moon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z',
+  hash: 'M5 9h14M5 15h14M10 4L8 20M16 4l-2 16',
+  book: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',
+  cake: 'M4 20h16v-7H4zM4 16c2.7 0 2.7-1.5 5.3-1.5S12 16 14.7 16s2.6-1.5 5.3-1.5M12 13V9M12 6v.5',
+  trophy: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8',
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z'
+};
+const mmIcon = cat => {
+  if (!cat) return 'link';
+  if (cat.startsWith('ev_')) return 'star';
+  return ({ team: 'team', club: 'team', name: 'name', datec: 'date', doy: 'date', season: 'date', ann: 'date', teamdate: 'clock', drought: 'clock', chain: 'clock',
+    sky: 'moon', num: 'hash', count: 'hash', jersey: 'hash', custom: 'hash', age: 'cake', bday: 'cake', lib: 'book', phrase: 'book', venue: 'book', echo: 'link', pmile: 'trophy', ahead: 'bolt' })[cat] || 'link';
+};
+const mmCut = (s, n) => { s = String(s); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
+const mmNick = s => { s = String(s); if (s.length <= 13) return s; const w = s.split(' '); return mmCut(w.length > 1 ? w[w.length - 1] : s, 13); };
+// "Carolina Hurricanes (season) can move to 51 points" -> "Hurricanes 51 points"; venue splits keep a short tag
+const mmRec = t => { const m = /^(.+?) \(([^)]+)\) can (?:\w+ )*?(?:to|on) (\d+) (.+)$/.exec(t); if (!m) return mmCut(t, 24);
+  const v = { 'at home': ' (home)', 'on the road': ' (road)' }[m[2]] || (m[2] === 'season' ? '' : ` (${m[2]})`); return mmCut(`${mmNick(m[1])} ${m[3]} ${m[4]}${v}`, 30); };
+const mmVar = (name, fb) => (getComputedStyle(document.documentElement).getPropertyValue(name) || '').trim() || fb;
+
+function mindData(recN = 4, hitN = 3) {
+  const peak = typeof isPeak === 'function' ? isPeak : () => false;
+  return R.outs.map(o => {
+    const x = R.outcomes[o];
+    const recs = x.matches.map(m => {
+      const hits = m.sc.hits.slice().sort((a, b) => (peak(o, b) - peak(o, a)) || (a.hop - b.hop) || ((b.wt || 0) - (a.wt || 0)));
+      const pick = [], cats = new Set();
+      for (const h of hits) { if (pick.length >= hitN) break; if (cats.has(h.cat) && hits.length > hitN && !peak(o, h)) continue; pick.push(h); cats.add(h.cat); }
+      for (const h of hits) { if (pick.length >= hitN) break; if (!pick.includes(h)) pick.push(h); }
+      return { m, hits: pick, all: hits, more: m.sc.hits.length - pick.length, peak: pick.some(h => peak(o, h)) };
+    }).sort((a, b) => (b.peak - a.peak));
+    return { o, x, recs: recs.slice(0, recN), total: recs.length };
+  });
+}
+
+let mmIdx = {};
+function mindSVG(opt = {}) {
+  const fold = opt.fold || new Set(); mmIdx = {};
+  const C = { ink: mmVar('--ink', '#e8ecf3'), ink2: mmVar('--ink-2', '#aab3c2'), ink3: mmVar('--ink-3', '#7d8798'), line: mmVar('--line', '#2a3140'), bg: mmVar('--bg-1', '#12161f'), bg2: mmVar('--bg-2', '#1a1f2b'),
+    gold: '#f5c76b', oc: { home: mmVar('--home', '#38c6d9'), away: mmVar('--away', '#ff8a65'), draw: mmVar('--draw', '#c9ced8') } };
+  const D = mindData(opt.more ? 8 : 4, opt.more ? 6 : 3).map(d => { mmIdx[d.o] = { d }; return fold.has(d.o) ? { ...d, recs: [], folded: true } : d; }), g = S.game;
+  // two-sided tree: home branches left, away right, a draw joins the lighter side
+  const rows = d => Math.max(1, d.recs.reduce((t, r) => t + Math.max(1, r.hits.length), 0));
+  const side = { L: [], R: [] }, load = { L: 0, R: 0 };
+  for (const d of D) { const s = d.o === 'home' ? 'L' : d.o === 'away' ? 'R' : (load.L <= load.R ? 'L' : 'R'); side[s].push(d); load[s] += rows(d) + 1; }
+  const RH = 46, GAP_R = 18, GAP_O = 40, TOP = 120, X1 = 190, X2 = 370, X3 = 530, W = 1720;
+  const sideH = s => side[s].reduce((t, d) => t + rows(d) * RH + Math.max(0, d.recs.length - 1) * GAP_R, 0) + Math.max(0, side[s].length - 1) * GAP_O;
+  const bodyH = Math.max(sideH('L'), sideH('R'), 300), H = TOP + bodyH + 130, cx = W / 2, cy = TOP + bodyH / 2;
+  const curve = (x1, y1, x2, y2) => { const mx = (x1 + x2) / 2; return `M${x1.toFixed(1)},${y1.toFixed(1)} C${mx.toFixed(1)},${y1.toFixed(1)} ${mx.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`; };
+  const icon = (k, x, y, col, s = 16) => `<g transform="translate(${(x - s / 2).toFixed(1)},${(y - s / 2).toFixed(1)}) scale(${s / 24})"><path d="${MM_ICONS[k]}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  const T = (x, y, t, anchor, opts = '') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" ${opts}>${esc(t)}</text>`;
+  const halo = w => `paint-order="stroke" stroke="${C.bg}" stroke-width="${w}"`;
+  let links = '', nodes = '';
+  for (const s of ['L', 'R']) {
+    const dir = s === 'L' ? -1 : 1, out = dir > 0 ? 'start' : 'end';
+    let y = cy - sideH(s) / 2 + RH / 2;
+    for (const d of side[s]) {
+      const col = C.oc[d.o] || C.ink2, share = (d.x.proj * 100).toFixed(0), recY = [], recL = [];
+      const ox = cx + dir * X1, x2 = cx + dir * X2, x3 = cx + dir * X3, y0 = y;
+      if (!d.recs.length) { recY.push(y); nodes += T(x2, y + 5, d.folded ? `${d.total} numbers folded` : 'Nothing connects yet', 'middle', `font-size="15" fill="${C.ink3}" data-k="${d.o}"`); links += `<path data-k="${d.o}" d="${curve(ox + dir * 40, y, x2 - dir * 80, y)}" stroke="${C.line}" stroke-width="1.5" fill="none" stroke-dasharray="4 5"/>`; y += RH; }
+      d.recs.forEach((r, ri) => { const rk = `${d.o}.${ri}`; mmIdx[rk] = { d, r };
+        const k = Math.max(1, r.hits.length), ry = y + (k - 1) * RH / 2, rc = r.peak ? C.gold : col; recY.push(ry);
+        r.hits.forEach((h, i) => {
+          const hk = `${rk}.${i}`; mmIdx[hk] = { d, r, h };
+          const ly = y + i * RH, pk = typeof isPeak === 'function' && isPeak(d.o, h);
+          const hc = pk ? C.gold : h.owner === 'home' ? C.oc.home : h.owner === 'away' ? C.oc.away : C.ink3;
+          links += `<path data-k="${hk}" d="${curve(x2 + dir * 25, ry, x3 - dir * 18, ly)}" stroke="${hc}" stroke-width="${pk ? 2.6 : 1.5}" fill="none" ${h.hop ? `stroke-dasharray="${h.hop > 1 ? '1.5 4' : '5 4'}"` : ''} opacity="${pk ? 1 : .8}"/>`;
+          const ck = h.key && CIPHERS[h.key] ? ` · ${CIPHERS[h.key].short}` : '';
+          nodes += `<g class="mm-leaf" data-k="${hk}"><circle cx="${x3.toFixed(1)}" cy="${ly.toFixed(1)}" r="17" fill="${C.bg2}" stroke="${hc}" stroke-width="${pk ? 2.6 : 1.6}"/>${icon(mmIcon(h.cat), x3, ly, hc, 19)}
+            ${T(x3 + dir * 26, ly - 1, mmCut(short(h.t), 34), out, `font-size="15" fill="${pk ? C.gold : C.ink}"${pk ? ' font-weight="700"' : ''}`)}
+            ${T(x3 + dir * 26, ly + 16, `${GE.CATS[h.cat] || h.cat}${ck}${h.hop ? ` · via ${h.hop === 1 ? 'one link' : 'two links'}` : ''}${i === k - 1 && r.more > 0 ? ` · +${r.more} more` : ''}`, out, `font-size="12" fill="${C.ink3}"`)}
+            <title>${esc(h.t)}${h.chain?.length ? ' → ' + esc(h.chain.join(' → ')) : ''}</title></g>`;
+        });
+        recL.push(oy => `<path data-k="${rk}" d="${curve(ox + dir * 40, oy, x2 - dir * 26, ry)}" stroke="${rc}" stroke-width="${r.peak ? 3.2 : 2.2}" fill="none" opacity="${r.peak ? 1 : .7}"/>`);
+        nodes += `<g class="mm-rec" data-k="${rk}"><circle cx="${x2.toFixed(1)}" cy="${ry.toFixed(1)}" r="25" fill="${C.bg}" stroke="${rc}" stroke-width="${r.peak ? 3.2 : 2.2}"/>
+          <text x="${x2.toFixed(1)}" y="${(ry + 6).toFixed(1)}" text-anchor="middle" font-size="${String(r.m.e.n).length > 3 ? 13 : 17}" font-weight="800" fill="${C.ink}">${r.m.e.n}</text>
+          ${T(x2, ry + 42, mmRec(r.m.e.t), 'middle', `font-size="13" font-weight="600" fill="${rc}" ${halo(5)}`)}
+          ${r.peak ? T(x2, ry - 33, '★ PEAK', 'middle', `font-size="13" font-weight="800" fill="${C.gold}" letter-spacing=".08em" ${halo(5)}`) : ''}
+          <title>${esc(r.m.e.t)} (${r.m.sc.hits.length} links)</title></g>`;
+        y += k * RH + GAP_R;
+      });
+      y += GAP_O - (d.recs.length ? GAP_R : 0);
+      const oy = recY.reduce((a, b) => a + b, 0) / recY.length;
+      links += recL.map(f => f(oy)).join('');
+      links += `<path data-k="${d.o}" d="${curve(cx + dir * 62, cy, ox - dir * 40, oy)}" stroke="${col}" stroke-width="${(3 + d.x.proj * 10).toFixed(1)}" fill="none" opacity=".9"/>`;
+      nodes += `<g class="mm-oc" data-k="${d.o}"><circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="40" fill="${C.bg2}" stroke="${col}" stroke-width="3.5"${R.lean === d.o ? ' filter="url(#mmGlow)"' : ''}/>
+        <text x="${ox.toFixed(1)}" y="${(oy + 7).toFixed(1)}" text-anchor="middle" font-size="21" font-weight="800" fill="${col}">${share}%</text>
+        ${T(ox, oy + 62, d.x.label, 'middle', `font-size="17" font-weight="800" fill="${col}" ${halo(6)}`)}
+        ${T(ox, oy + 80, `beats ${pc(d.x.pct)} of random${R.lean === d.o ? ' · PICK' : ''}`, 'middle', `font-size="13" fill="${C.ink3}" ${halo(5)}`)}
+        <title>${esc(d.x.label)}: ${share}% of the decode</title></g>`;
+    }
+  }
+  const date = (() => { const t = new Date(String(g.date).slice(0, 10) + 'T12:00:00Z'); return isNaN(t) ? (g.date || '') : t.toUTCString().slice(0, 16); })();
+  const centre = `<g class="mm-centre"><circle cx="${cx}" cy="${cy}" r="62" fill="${C.bg2}" stroke="${C.ink3}" stroke-width="2"/>
+    <circle cx="${cx}" cy="${cy}" r="70" fill="none" stroke="${C.line}" stroke-dasharray="2 6"/>
+    <text x="${cx}" y="${cy - 14}" text-anchor="middle" font-size="16" font-weight="800" fill="${C.oc.home}">${esc(mmNick(nm('home')))}</text>
+    <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="12" fill="${C.ink3}">vs</text>
+    <text x="${cx}" y="${cy + 24}" text-anchor="middle" font-size="16" font-weight="800" fill="${C.oc.away}">${esc(mmNick(nm('away')))}</text></g>`;
+  const leg = [['team', 'Teams'], ['name', 'Names'], ['date', 'Dates'], ['clock', 'Spans'], ['star', 'Events'], ['hash', 'Numbers'], ['moon', 'Sky'], ['book', 'Phrases'], ['cake', 'Ages & birthdays'], ['trophy', 'Milestones']];
+  const legend = leg.map(([k, t], i) => `<g transform="translate(${40 + i * 128},${H - 30})">${icon(k, 8, 0, C.ink2, 16)}<text x="22" y="5" font-size="13" fill="${C.ink2}">${esc(t)}</text></g>`).join('') +
+    `<g transform="translate(40,${H - 62})"><circle cx="8" cy="0" r="6" fill="none" stroke="${C.gold}" stroke-width="2.5"/><text x="22" y="5" font-size="13" fill="${C.gold}" font-weight="700">Peak link</text>
+     <line x1="120" y1="0" x2="150" y2="0" stroke="${C.ink3}" stroke-width="1.5"/><text x="158" y="5" font-size="13" fill="${C.ink2}">exact</text>
+     <line x1="210" y1="0" x2="240" y2="0" stroke="${C.ink3}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="248" y="5" font-size="13" fill="${C.ink2}">one link</text>
+     <line x1="316" y1="0" x2="346" y2="0" stroke="${C.ink3}" stroke-width="1.5" stroke-dasharray="1.5 4"/><text x="354" y="5" font-size="13" fill="${C.ink2}">two links</text>
+     <circle cx="452" cy="0" r="5" fill="${C.oc.home}"/><text x="463" y="5" font-size="13" fill="${C.ink2}">${esc(nm('home'))}</text>
+     <circle cx="${472 + nm('home').length * 7.5}" cy="0" r="5" fill="${C.oc.away}"/><text x="${483 + nm('home').length * 7.5}" y="5" font-size="13" fill="${C.ink2}">${esc(nm('away'))}</text></g>`;
+  const head = `<text x="40" y="54" font-size="28" font-weight="800" fill="${C.ink}">${esc(nm('home'))} vs ${esc(nm('away'))}</text>
+    <text x="40" y="82" font-size="15" fill="${C.ink3}">${esc(date)} · decode mind map${R.scorePick ? ` · score ${esc(R.scorePick.label)}` : ''} · Gematria Picks</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Inter, system-ui, sans-serif" role="img" aria-label="Mind map of the decode">
+    <defs><filter id="mmGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <rect width="${W}" height="${H}" fill="${C.bg}"/>${head}
+    <g class="mm-links">${links}</g>${centre}<g class="mm-nodes">${nodes}</g>${legend}</svg>`;
+}
+
+function drawMind() {
+  const box = $('mindBox'); if (!box || !R) return;
+  box.innerHTML = `<div class="mm-bar"><span class="muted small">The whole decode on one page: each result, its strongest record numbers, and what lands on them. Hover a node for the full text, or open Full screen to move, zoom and explore.</span>
+    <span class="mm-acts"><button type="button" data-mm="full">Full screen</button><button type="button" data-mm="png">Save image</button></span></div><div class="mm-fig">${mindSVG()}</div>`;
+  const svg = box.querySelector('.mm-fig svg'); if (svg && animOnce(svg, 'mm')) mmGrow(svg);
+}
+// the branches grow out from the match: trunks, then record numbers, then what lands on them
+function mmGrow(svg) {
+  const lay = k => (k.match(/\./g) || []).length, seen = [0, 0, 0], T0 = [100, 360, 660], GAP = [70, 24, 8], DUR = [300, 280, 260];
+  const at = {};
+  svg.querySelectorAll('.mm-links path[data-k]').forEach(p => {
+    const k = p.dataset.k, l = Math.min(2, lay(k)), d = Math.min(T0[l] + seen[l]++ * GAP[l], T0[l] + 440);
+    at[k] = d + DUR[l];
+    if (!p.getAttribute('stroke-dasharray')) { p.setAttribute('pathLength', '1'); p.style.strokeDasharray = '1'; }
+    p.classList.add(p.getAttribute('stroke-dasharray') ? 'mmg-f' : 'mmg-d'); p.style.setProperty('--d', d + 'ms'); p.style.setProperty('--t', DUR[l] + 'ms');
+  });
+  svg.querySelector('.mm-centre')?.classList.add('mmg-n');
+  svg.querySelectorAll('.mm-nodes [data-k]').forEach(n => { n.classList.add('mmg-n'); n.style.setProperty('--d', ((at[n.dataset.k] ?? 600) - 120) + 'ms'); });
+  svg.classList.add('mmg');
+  setTimeout(() => { svg.classList.remove('mmg'); svg.querySelectorAll('.mmg-d').forEach(p => { p.removeAttribute('pathLength'); p.style.strokeDasharray = ''; }); }, 2000);
+}
+
+function saveMind(opt) {
+  const svg = mindSVG(opt), img = new Image(), url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+  img.onload = () => {
+    const c = document.createElement('canvas'), k = 2; c.width = img.width * k; c.height = img.height * k;
+    const x = c.getContext('2d'); x.scale(k, k); x.drawImage(img, 0, 0); URL.revokeObjectURL(url);
+    c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `mind-map-${(S.game.home?.name || 'home')}-${(S.game.away?.name || 'away')}-${S.game.date || ''}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-') + '.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, 'image/png');
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast('Could not make the image'); };
+  img.src = url;
+}
+
+
+/* ---------- full screen: drag to move, wheel or pinch to zoom, tap to focus, fold results ---------- */
+const MMF = { el: null, vb: null, base: null, focus: null, fold: new Set(), more: false, ptr: new Map(), moved: 0, pinch: null };
+const mmKeyRel = (k, f) => k === f || f.startsWith(k + '.') || k.startsWith(f + '.');
+const mmHitLine = h => { const ck = h.key && CIPHERS[h.key] ? CIPHERS[h.key].short : ''; return `<li${typeof isPeak === 'function' && MMF.focusO && isPeak(MMF.focusO, h) ? ' class="pk"' : ''}><b>${esc(h.t)}</b>${h.chain?.length ? `<span class="ch">→ ${esc(h.chain.join(' → '))}</span>` : ''}<small>${esc(GE.CATS[h.cat] || h.cat)}${ck ? ' · ' + esc(ck) : ''}${h.hop ? ` · via ${h.hop === 1 ? 'one link' : 'two links'}` : ' · exact'}</small></li>`; };
+
+function openMindFull() {
+  if (MMF.el) return;
+  const el = document.createElement('div'); el.className = 'mm-full'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Mind map, full screen');
+  el.innerHTML = `<div class="mm-fbar"><b class="mm-ft">${esc(nm('home'))} vs ${esc(nm('away'))}</b>
+    <span class="seg"><button type="button" data-mf="out" aria-label="Zoom out">−</button><button type="button" data-mf="fit">Fit</button><button type="button" data-mf="in" aria-label="Zoom in">+</button></span>
+    <button type="button" data-mf="more" aria-pressed="false">More detail</button><button type="button" data-mf="unfold" hidden>Unfold all</button>
+    <span class="mm-sp"></span><button type="button" data-mf="png">Save image</button><button type="button" class="pri" data-mf="close">Close</button></div>
+    <div class="mm-stage"></div><aside class="mm-detail" hidden></aside>
+    <div class="mm-hint">Drag to move · scroll or pinch to zoom · tap a node to focus · tap a result to fold or open its branch</div>`;
+  document.body.appendChild(el); document.body.style.overflow = 'hidden'; MMF.el = el; MMF.focus = null;
+  renderMindFull(true);
+  const st = el.querySelector('.mm-stage');
+  st.addEventListener('wheel', e => { e.preventDefault(); mmZoom(Math.exp(e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+  st.addEventListener('pointerdown', e => { try { st.setPointerCapture(e.pointerId); } catch (_) {} MMF.ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); MMF.moved = 0; if (MMF.ptr.size === 2) { const [a, b] = [...MMF.ptr.values()]; MMF.pinch = Math.hypot(a.x - b.x, a.y - b.y); } });
+  st.addEventListener('pointermove', e => {
+    const p = MMF.ptr.get(e.pointerId); if (!p) return;
+    if (MMF.ptr.size === 2) { const o = [...MMF.ptr.entries()].find(([id]) => id !== e.pointerId)[1], d = Math.hypot(e.clientX - o.x, e.clientY - o.y);
+      if (MMF.pinch) mmZoom(MMF.pinch / d, (e.clientX + o.x) / 2, (e.clientY + o.y) / 2); MMF.pinch = d; MMF.moved += 10; }
+    else { const k = MMF.vb.w / st.clientWidth; MMF.vb.x -= (e.clientX - p.x) * k; MMF.vb.y -= (e.clientY - p.y) * k; MMF.moved += Math.abs(e.clientX - p.x) + Math.abs(e.clientY - p.y); mmApply(); st.classList.toggle('drag', MMF.moved > 4); }
+    p.x = e.clientX; p.y = e.clientY;
+  });
+  const up = e => { MMF.ptr.delete(e.pointerId); if (MMF.ptr.size < 2) MMF.pinch = null; st.classList.remove('drag'); };
+  st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+  st.addEventListener('click', e => {
+    if (MMF.moved > 4) return; const n = e.target.closest('.mm-oc,.mm-rec,.mm-leaf,[data-k]');
+    if (!n) { mmFocus(null, false); return; }
+    const k = n.dataset.k; if (n.classList.contains('mm-oc') || !k.includes('.')) { if (MMF.focus === k) { mmToggleFold(k); return; } }
+    mmFocus(k);
+  });
+  st.addEventListener('dblclick', e => { const n = e.target.closest('.mm-oc'); if (n) mmToggleFold(n.dataset.k); });
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-mf]'); if (!b) return; const a = b.dataset.mf, r = st.getBoundingClientRect();
+    if (a === 'close') closeMindFull(); else if (a === 'in') mmZoom(1 / 1.3, r.left + r.width / 2, r.top + r.height / 2); else if (a === 'out') mmZoom(1.3, r.left + r.width / 2, r.top + r.height / 2);
+    else if (a === 'fit') { MMF.vb = { ...MMF.base }; mmApply(); } else if (a === 'png') saveMind({ fold: MMF.fold, more: MMF.more });
+    else if (a === 'more') { MMF.more = !MMF.more; b.setAttribute('aria-pressed', MMF.more); MMF.focus = null; renderMindFull(true); }
+    else if (a === 'unfold') { MMF.fold.clear(); renderMindFull(false); }
+    else if (a === 'fold') mmToggleFold(b.dataset.o); else if (a === 'go') { if (b.dataset.k) mmFocus(b.dataset.k); else { mmFocus(null, false); MMF.vb = { ...MMF.base }; mmApply(); } }
+  });
+}
+function renderMindFull(refit) {
+  const st = MMF.el.querySelector('.mm-stage'); st.innerHTML = mindSVG({ fold: MMF.fold, more: MMF.more });
+  const svg = st.querySelector('svg'), [, , W, H] = svg.getAttribute('viewBox').split(' ').map(Number);
+  svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  MMF.base = { x: 0, y: 0, w: W, h: H }; if (refit || !MMF.vb) MMF.vb = { ...MMF.base };
+  MMF.el.querySelector('[data-mf="unfold"]').hidden = !MMF.fold.size;
+  mmApply(); mmFocus(MMF.focus && mmIdx[MMF.focus] ? MMF.focus : null, false);
+}
+function mmApply() {
+  const svg = MMF.el?.querySelector('.mm-stage svg'); if (!svg) return; const v = MMF.vb;
+  svg.setAttribute('viewBox', `${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}`);
+}
+function mmZoom(f, px, py) {
+  const st = MMF.el.querySelector('.mm-stage'), svg = st.querySelector('svg'), v = MMF.vb, w = Math.min(MMF.base.w * 2, Math.max(MMF.base.w / 8, v.w * f)); f = w / v.w;
+  // keep the point under the cursor fixed (account for meet letterboxing)
+  const r = svg.getBoundingClientRect(), s = Math.min(r.width / v.w, r.height / v.h), ox = (r.width - v.w * s) / 2, oy = (r.height - v.h * s) / 2;
+  const gx = v.x + (px - r.left - ox) / s, gy = v.y + (py - r.top - oy) / s;
+  MMF.vb = { x: gx - (gx - v.x) * f, y: gy - (gy - v.y) * f, w: v.w * f, h: v.h * f }; mmApply();
+}
+function mmToggleFold(o) { if (!mmIdx[o]) return; MMF.fold.has(o) ? MMF.fold.delete(o) : MMF.fold.add(o); MMF.focus = o; renderMindFull(false); }
+function mmFocus(k, centre) {
+  MMF.focus = k; const st = MMF.el.querySelector('.mm-stage'), det = MMF.el.querySelector('.mm-detail');
+  st.querySelectorAll('[data-k]').forEach(n => n.classList.toggle('dim', !!k && !mmKeyRel(n.dataset.k, k)));
+  st.querySelectorAll('.mm-sel').forEach(n => n.classList.remove('mm-sel'));
+  if (!k || !mmIdx[k]) { det.hidden = true; return; }
+  st.querySelector(`g[data-k="${k}"]`)?.classList.add('mm-sel');
+  const { d, r, h } = mmIdx[k]; MMF.focusO = d.o; const col = OC[d.o];
+  let html = `<button type="button" class="mm-x" data-mf="go" data-k="" aria-label="Clear focus">×</button>`;
+  if (h) html += `<div class="mm-kind">Source</div><h3>${esc(h.t)}</h3>${h.chain?.length ? `<p class="ch">→ ${esc(h.chain.join(' → '))}</p>` : ''}
+      <p class="muted small">${esc(GE.CATS[h.cat] || h.cat)}${h.key && CIPHERS[h.key] ? ' · ' + esc(CIPHERS[h.key].name || CIPHERS[h.key].short) : ''} · ${h.hop ? `via ${h.hop === 1 ? 'one link' : 'two links'}` : 'exact'}${h.owner && h.owner !== 'neutral' ? ` · ${esc(nm(h.owner))}` : ''}</p>
+      ${typeof isPeak === 'function' && isPeak(d.o, h) ? '<p class="pkline">★ Peak link</p>' : ''}
+      <p class="small">Lands on <b>${r.m.e.n}</b>: ${esc(r.m.e.t)}</p><button type="button" data-mf="go" data-k="${k.split('.').slice(0, 2).join('.')}">See all for ${r.m.e.n}</button>`;
+  else if (r) html += `<div class="mm-kind">Record number</div><h3><span class="mm-n" style="border-color:${r.peak ? '#f5c76b' : col}">${r.m.e.n}</span>${esc(r.m.e.t)}</h3>
+      <p class="muted small">${r.all.length} link${r.all.length > 1 ? 's' : ''} land here · points to <b style="color:${col}">${esc(d.x.label)}</b></p><ul class="mm-hits">${r.all.map(mmHitLine).join('')}</ul>`;
+  else html += `<div class="mm-kind">Result</div><h3 style="color:${col}">${esc(d.x.label)}</h3>
+      <p class="small"><b>${pc(d.x.proj)}</b> of the decode · beats <b>${pc(d.x.pct)}</b> of random${R.lean === d.o ? ' · <b>the pick</b>' : ''}</p>
+      <button type="button" data-mf="fold" data-o="${d.o}">${MMF.fold.has(d.o) ? 'Open this branch' : 'Fold this branch'}</button>
+      <div class="mm-kind" style="margin-top:14px">All its record numbers (${d.total})</div>
+      <ul class="mm-recs">${R.outcomes[d.o].matches.map(m => `<li><span class="mm-n" style="border-color:${col}">${m.e.n}</span>${esc(m.e.t)} <small>${m.sc.hits.length} links</small></li>`).join('') || '<li class="muted">Nothing connects yet</li>'}</ul>`;
+  det.innerHTML = html; det.hidden = false; det.scrollTop = 0;
+  if (centre !== false) mmZoomTo(k);
+}
+// glide the camera onto a node and everything tied to it
+function mmZoomTo(k) {
+  const st = MMF.el.querySelector('.mm-stage'); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  st.querySelectorAll('g[data-k]').forEach(n => { if (!mmKeyRel(n.dataset.k, k)) return; const b = n.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
+  if (!isFinite(x0)) return;
+  const pad = 60, r = st.getBoundingClientRect(), asp = r.width / Math.max(1, r.height);
+  let w = Math.max(x1 - x0 + pad * 2, MMF.base.w / 6), h = Math.max(y1 - y0 + pad * 2, w / asp); w = Math.max(w, h * asp);
+  const to = { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h }, from = { ...MMF.vb }, t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420;
+  const step = t => { const p = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - p, 3); MMF.vb = Object.fromEntries(Object.keys(to).map(q => [q, from[q] + (to[q] - from[q]) * e])); mmApply(); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function closeMindFull() { if (!MMF.el) return; MMF.el.remove(); MMF.el = null; MMF.ptr.clear(); document.body.style.overflow = ''; }
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-mm="png"]')) saveMind();
+  else if (e.target.closest('[data-mm="full"]') || e.target.closest('#mindBox .mm-fig')) { MMF.fold = new Set(); MMF.more = false; openMindFull(); }
+});
+document.addEventListener('keydown', e => {
+  if (!MMF.el) return;
+  if (e.key === 'Escape') { e.stopPropagation(); if (MMF.focus) { mmFocus(null, false); MMF.vb = { ...MMF.base }; mmApply(); } else closeMindFull(); }
+  else if (e.key === '+' || e.key === '=') mmZoom(1 / 1.3, innerWidth / 2, innerHeight / 2);
+  else if (e.key === '-') mmZoom(1.3, innerWidth / 2, innerHeight / 2);
+  else if (e.key === '0') { MMF.vb = { ...MMF.base }; mmApply(); }
+}, true);
+;
+/* js/app/polish.js */
+/* ---------- polish: hero entrance, no doubled title, background depth ---------- */
+// The match hero comes in piece by piece, pausing after the headline. Only once per match, not on every re-render.
+let heroKey = '', heroT0 = 0;
+function heroIn(root) {
+  const g = S.game, k = `${g.date}|${nm('home')}|${nm('away')}`, now = performance.now();
+  if (k !== heroKey) { heroKey = k; heroT0 = now; }
+  const gone = now - heroT0; // a re-render mid-entrance picks up where it was instead of starting over
+  if (gone > 1500 || motionOff()) return;
+  const seq = [['.h-date', 0], ['h1', 70], ['.dx-past', 760], ['.dx-stats', 840]];
+  for (const [sel, t, step = 0] of seq) root.querySelectorAll('.hero2 ' + sel).forEach((el, i) => {
+    el.style.setProperty('--hd', Math.round(t + i * step - gone) + 'ms'); el.classList.add('hin');
+  });
+}
+
+// The bar under the header repeats the match title. Hide it while the hero's own headline is on screen.
+let headIO = null;
+function watchHeadline() {
+  const ctx = $('ctx'), h = document.querySelector('.hero2 h1'); headIO?.disconnect();
+  if (!ctx) return; if (!h || !('IntersectionObserver' in window)) { ctx.classList.remove('dup'); return; }
+  headIO = new IntersectionObserver(([e]) => ctx.classList.toggle('dup', e.isIntersecting), { rootMargin: '-120px 0px 0px 0px' });
+  headIO.observe(h);
+}
+;
+/* js/app/today.js */
+/* ---------- Today: the landing page. The next game up, then every game of the coming day with its official pick,
+   then the record. Picks come from OFFICIAL (frozen with the default settings), so nothing is decoded here. ---------- */
+const TODAY_SPORT_ORDER = ['nhl', 'epl', 'nfl', 'mlb'];
+function todayKick(p) {
+  const F = typeof OFFICIAL === 'object' && OFFICIAL[p.id]; if (F?.kick) return Date.parse(F.kick);
+  const g = p.game || {}, m = /^(\d{1,2}):(\d{2})$/.exec(g.time || ''); if (!g.date) return NaN;
+  return Date.UTC(+g.date.slice(0, 4), +g.date.slice(5, 7) - 1, +g.date.slice(8, 10), (m ? +m[1] : 12) - (+g.tz || 0), m ? +m[2] : 0);
+}
+const todayTime = t => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+const todayDay = t => { const d = new Date(t), n = new Date(), dd = Math.round((new Date(d.toDateString()) - new Date(n.toDateString())) / 864e5);
+  return dd === 0 ? 'Today' : dd === 1 ? 'Tomorrow' : dd === -1 ? 'Yesterday' : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
+function todayGames() {
+  const now = Date.now();
+  const all = allPresets().filter(p => !p.game?.custom?.league && SECTIONS[p.game?.sport || 'epl']).map(p => ({ p, t: todayKick(p), F: typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null })).filter(x => !isNaN(x.t));
+  // games from 3 h ago (still being played) up to the end of the next 36 h; if none, the next day that has games
+  let list = all.filter(x => x.t > now - 4 * 3600e3 && x.t < now + 36 * 3600e3); // from 4 h ago, so a finished game stays a while with its final score
+  if (!list.length) { const next = all.filter(x => x.t > now).sort((a, b) => a.t - b.t)[0]; if (next) list = all.filter(x => new Date(x.t).toDateString() === new Date(next.t).toDateString()); }
+  return { list: list.sort((a, b) => a.t - b.t), all };
+}
+function todayPick(x) {
+  const F = x.F; if (!F?.proj) return null;
+  const top = F.outs.slice().sort((a, b) => F.proj[b] - F.proj[a])[0];
+  return { top, label: F.labels[top].replace(/ win$/, ''), share: F.proj[top], lean: F.lean, score: F.scorePick, scorer: F.scorer, F };
+}
+function todayResult(x) { const r = (S.picks || []).find(q => q.id === x.p.id); return r?.result ? r : null; }
+function todayLogo(sp, n, cls) { const u = teamLogo(sp, n); return u ? `<img class="${cls}" src="${u}" alt="" decoding="async" onerror="this.remove()">` : `<span class="${cls} td-mono">${esc((n || '?').slice(0, 1))}</span>`; }
+function todayBar(F) {
+  const o = F.outs, col = { home: 'var(--accent)', draw: 'var(--ink-3)', away: '#E8836B' };
+  return `<div class="td-bar">${o.map(k => `<i style="flex:${F.proj[k]};background:${col[k]}"></i>`).join('')}</div>`;
+}
+function renderToday() {
+  const el = $('todayBody'); if (!el) return;
+  const { list } = todayGames(), now = Date.now();
+  const next = list.find(x => x.t > now) || list[0];
+  const card = (x, big) => {
+    const g = x.p.game, sp = g.sport || 'epl', h = g.home?.name || g.home, a = g.away?.name || g.away, pk = todayPick(x), res = todayResult(x);
+    const lv = typeof liveBits === 'function' ? liveBits(x, pk) : null;
+    const live = x.t <= now && x.t > now - 3 * 3600e3, when = lv ? lv.when : live && !res ? '<span class="td-live">Live</span>' : `${todayDay(x.t)} · ${todayTime(x.t)}`;
+    const hit = res && pk ? (res.result === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : lv?.hit || '';
+    const num = (v, i) => `<b class="td-num${lv && (i ? lv.as > lv.hs : lv.hs > lv.as) ? ' lead' : ''}"${lv ? '' : ' hidden'}>${lv ? v : ''}</b>`;
+    const pickTxt = pk ? `<div class="td-pick"><span class="td-k">Pick</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${pk.lean ? '<span class="td-lean">Clear lean</span>' : ''}${hit}</div>${todayBar(pk.F)}`
+      : '<div class="td-pick"><span class="td-k">Pick</span><b class="muted">Open to decode</b></div>';
+    const extra = pk && (pk.score || pk.scorer) ? `<div class="td-extra">${pk.score ? `<span><span class="td-k">Score</span>${esc(pk.score)}</span>` : ''}${pk.scorer ? `<span><span class="td-k">Scorer</span>${esc(pk.scorer)}</span>` : ''}</div>` : '';
+    return `<button type="button" class="td-card${big ? ' td-big' : ''}" data-today="${esc(x.p.id)}">
+      <div class="td-top"><span class="td-sp">${SPORT_ICON[sp] || ''}${esc(SPORTS[sp]?.label || sp.toUpperCase())}</span><span class="td-when">${when}</span></div>
+      <div class="td-teams"><span class="td-tm">${todayLogo(sp, h, 'td-logo')}<b>${esc(h)}</b>${num(lv?.hs, 0)}</span><span class="td-vs">vs</span><span class="td-tm">${todayLogo(sp, a, 'td-logo')}<b>${esc(a)}</b>${num(lv?.as, 1)}</span></div>
+      ${pickTxt}${extra}${big ? '<span class="td-open">Open the decode →</span>' : ''}</button>`;
+  };
+  // record from the track record: clear picks and all top picks
+  const done = (S.picks || []).filter(p => p.result && p.proj), tops = done.filter(p => p.outs.slice().sort((a, b) => p.proj[b] - p.proj[a])[0] === p.result).length;
+  const leaned = done.filter(p => p.lean), lh = leaned.filter(p => p.lean === p.result).length;
+  const sc = (S.picks || []).filter(p => p.scorer && p.scored != null), sh = sc.filter(p => p.scored).length;
+  const kpi = (v, l) => `<div class="td-kpi"><b>${v}</b><span>${l}</span></div>`;
+  const others = list.filter(x => x !== next), bySport = TODAY_SPORT_ORDER.map(sp => [sp, others.filter(x => (x.p.game.sport || 'epl') === sp)]).filter(([, a]) => a.length);
+  el.innerHTML = `
+    <header class="td-head"><div><h1>Today's picks</h1><p>Gematria decodes for every NHL, Premier League and NFL game. Tap a game to see why.</p></div></header>
+    ${typeof npHTML === 'function' ? npHTML() : ''}
+    ${next ? `<section class="td-next"><h2 class="td-h">Next up</h2>${card(next, true)}</section>` : '<p class="empty">No games in the next day and a half.</p>'}
+    ${bySport.map(([sp, a]) => `<section class="td-sec"><h2 class="td-h">${SPORT_ICON[sp] || ''}${esc(SECTIONS[sp])} <span class="muted">${a.length}</span></h2><div class="td-grid">${a.map(x => card(x)).join('')}</div></section>`).join('')}
+    <section class="td-sec"><h2 class="td-h">Record so far</h2><div class="td-kpis">
+      ${kpi(done.length ? `${tops} of ${done.length}` : '–', 'Top pick won')}${kpi(leaned.length ? `${lh} of ${leaned.length}` : '–', 'Clear leans won')}${kpi(sc.length ? `${sh} of ${sc.length}` : '–', 'Scorer picks scored')}</div>
+      <a class="td-more" href="#record">Full track record →</a></section>
+    <section class="td-sec td-how"><h2 class="td-h">How it works</h2><ol>
+      <li><b>Numbers</b><span>Records, dates and spans for both teams before the game.</span></li>
+      <li><b>Ciphers</b><span>Team, player and city names turned into numbers.</span></li>
+      <li><b>Links</b><span>Where the two meet, each result collects points. The strongest is the pick.</span></li></ol></section>`;
+  if (typeof liveTick === 'function') liveTick();
+  if (typeof npFill === 'function') npFill();
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-today]'); if (!c) return;
+  const pr = allPresets().find(x => x.id === c.dataset.today); if (!pr) return;
+  if (document.querySelector('.td-cover, .mb-struck')) return;
+  // 0) the guardian behind the page turns his sword to this game first (motion-big.js)
+  (typeof mbGuardPoint === 'function' ? mbGuardPoint : (x, f) => f())(c, () => {
+  // 1) a dark cover fades in at once, so the tap answers right away and nothing half-built shows through
+  const cover = document.createElement('div'); cover.className = 'td-cover'; document.body.appendChild(cover);
+  void cover.offsetWidth; cover.classList.add('on');
+  // 2) once the cover has painted, decode the match while we stay on Today, then start the analyzing animation on top.
+  //    The animation switches to the Decode page itself when it ends, so the page is complete before anyone sees it.
+  setTimeout(() => {
+    S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = !motionOff();
+    dirty = true; clearTimeout(runT); persist(); run(); persist(); renderSportSw();
+    if (!FX) location.hash = '#decode'; // reduced motion: straight to the decode
+    setTimeout(() => { cover.classList.remove('on'); setTimeout(() => cover.remove(), 250); }, FX ? 500 : 0);
+  }, 120);
+  });
+});
+;
+/* js/app/live.js */
+/* ---------- Live scores on Today: ESPN's public scoreboards (open to browsers), read every minute while a game on
+   the page is being played. Only adds the score and status to the cards; picks and the decode never change. ---------- */
+const LIVE = {};
+const LIVE_PATHS = { nhl: ['hockey/nhl'], nfl: ['football/nfl'], mlb: ['baseball/mlb'],
+  epl: ['soccer/eng.1', 'soccer/eng.fa', 'soccer/eng.league_cup', 'soccer/ita.1', 'soccer/ger.1', 'soccer/esp.1', 'soccer/fra.1', 'soccer/uefa.champions', 'soccer/uefa.europa'] };
+let liveT = null, liveBusy = false;
+const liveFold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(a?fc|cf|ac|sc)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const liveSame = (a, b) => { a = liveFold(a); b = liveFold(b); return !!a && !!b && (a === b || a.includes(b) || b.includes(a)); };
+const liveDay = t => new Date(t - 5 * 3600e3).toISOString().slice(0, 10).replace(/-/g, ''); // ESPN files games by US Eastern date
+function liveWanted() { // games from 15 min before to 4 h after kickoff
+  const now = Date.now(); return todayGames().list.filter(x => x.t < now + 15 * 60e3 && x.t > now - 4 * 3600e3);
+}
+async function liveFetch() {
+  const want = liveWanted(); if (!want.length || liveBusy) return false; liveBusy = true;
+  const jobs = new Map();
+  for (const x of want) for (const p of LIVE_PATHS[x.p.game.sport || 'epl'] || []) jobs.set(p + '|' + liveDay(x.t), [p, liveDay(x.t)]);
+  const evs = [];
+  await Promise.all([...jobs.values()].map(([p, d]) => fetch(`https://site.api.espn.com/apis/site/v2/sports/${p}/scoreboard?dates=${d}`).then(r => r.ok ? r.json() : null).then(j => { for (const e of j?.events || []) evs.push(e); }).catch(() => {})));
+  let changed = false;
+  for (const x of want) {
+    const g = x.p.game, h = g.home?.name || g.home, a = g.away?.name || g.away;
+    for (const e of evs) {
+      const c = e.competitions?.[0], H = c?.competitors?.find(t => t.homeAway === 'home'), A = c?.competitors?.find(t => t.homeAway === 'away'); if (!H || !A) continue;
+      const nm = t => [t.team?.displayName, t.team?.shortDisplayName, t.team?.name];
+      if (!nm(H).some(n => liveSame(n, h)) || !nm(A).some(n => liveSame(n, a))) continue;
+      const st = c.status?.type || {}, v = { state: st.state, detail: st.shortDetail || '', hs: +H.score || 0, as: +A.score || 0 };
+      if (JSON.stringify(LIVE[x.p.id]) !== JSON.stringify(v)) { LIVE[x.p.id] = v; changed = true; }
+      break;
+    }
+  }
+  liveBusy = false; return changed;
+}
+// what a card shows for a game ESPN has data for: status text, the two scores, and (when final) whether the pick was right
+function liveBits(x, pk) {
+  const L = LIVE[x.p.id]; if (!L || L.state === 'pre') return null;
+  const fin = L.state === 'post', res = L.hs > L.as ? 'home' : L.as > L.hs ? 'away' : 'draw';
+  return { fin, hs: L.hs, as: L.as,
+    when: fin ? `<span class="td-final">${esc(L.detail || 'Final')}</span>` : `<span class="td-live">${esc(L.detail || 'Live')}</span>`,
+    hit: fin && pk ? (res === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : '' };
+}
+// update the cards in place (no re-render, so nothing re-animates)
+function livePatch() {
+  const el = $('todayBody'); if (!el || view !== 'today') return;
+  for (const x of todayGames().list) {
+    const c = el.querySelector(`[data-today="${CSS.escape(x.p.id)}"]`), b = liveBits(x, todayPick(x)); if (!c || !b) continue;
+    c.querySelector('.td-when').innerHTML = b.when;
+    const n = c.querySelectorAll('.td-num'); if (n.length === 2) { n[0].textContent = b.hs; n[1].textContent = b.as; n[0].hidden = n[1].hidden = false; }
+    const lead = b.hs > b.as ? 0 : b.as > b.hs ? 1 : -1; n.forEach((e, i) => e.classList.toggle('lead', i === lead));
+    const pick = c.querySelector('.td-pick'), old = pick?.querySelector('.td-hit.live');
+    if (pick && b.hit && !pick.querySelector('.td-hit')) pick.insertAdjacentHTML('beforeend', b.hit.replace('td-hit', 'td-hit live'));
+    else if (old && !b.hit) old.remove();
+  }
+}
+async function liveTick() {
+  clearTimeout(liveT);
+  if (view === 'today' && !document.hidden) { if (await liveFetch()) livePatch(); }
+  liveT = setTimeout(liveTick, liveWanted().length ? 60e3 : 5 * 60e3);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && view === 'today') liveTick(); });
+;
+/* js/app/nightplot.js */
+/* ---------- Plot of the night: the day's strongest official pick (highest share among clear leans still to play),
+   decoded once in the background and told in a few sentences from its own top links. Nothing here changes a pick. ---------- */
+const NP_CACHE = {};
+function npChoose() {
+  const now = Date.now();
+  return todayGames().list.filter(x => x.t > now && x.F?.lean && x.F.proj).sort((a, b) => b.F.proj[b.F.lean] - a.F.proj[a.F.lean])[0] || null;
+}
+const npDates = t => String(t || '').replace(/\s*\([A-Z][a-z]{2} [A-Z][a-z]{2} \d{1,2} \d{4} → [A-Z][a-z]{2} [A-Z][a-z]{2} \d{1,2} \d{4}\)/g, '');
+function npHit(h) { // '"Jesuit" = 21 (Reduction)' → and “Jesuit” sums to 21 in Reduction; a span → matching exactly 32 weeks before …
+  const gm = /^"(.+)" = (\d+) \((.+)\)$/.exec(h.t || '');
+  if (gm) return `and “${esc(gm[1])}” sums to <b class="num">${gm[2]}</b> in ${esc(gm[3])}`;
+  const t = npDates(h.t); return `matching ${esc(t.charAt(0).toLowerCase() + t.slice(1))}`;
+}
+function npStory(x) {
+  const key = x.p.id + '|' + (x.F.at || ''); if (NP_CACHE[key]) return NP_CACHE[key];
+  const g = loadGame(clone(x.p.game)), R2 = GE.analyze(g, officialSettings(g, 300, []));
+  const o = x.F.lean, O = R2.outcomes[o]; if (!O) return null;
+  const ms = [], used = new Set(); // the two strongest links that rest on different sources
+  for (const m of mByPts(O.matches || []).filter(m => mPts(m) > 0)) { const k = mHits(m)[0]?.t || m.e.t; if (used.has(k)) continue; used.add(k); ms.push(m); if (ms.length === 2) break; }
+  const h = g.home?.name || g.home, a = g.away?.name || g.away, lab = x.F.labels[o].replace(/ win$/, '');
+  const s = [`<p><b>${esc(h)}</b> host <b>${esc(a)}</b> on ${esc(R2.weekday)}, day <b class="num">${R2.doy}</b> of the year.</p>`];
+  ms.forEach(m => { const hh = mHits(m)[0]; s.push(`<p>${esc(m.e.t)}${hh ? `, ${npHit(hh)}` : ''}.</p>`); });
+  const sp = R2.scorerPick, f = sp && (sp.findings || []).slice().sort((p, q) => (q.w || 0) - (p.w || 0))[0];
+  if (sp) s.push(`<p>The name to watch is <b>${esc(sp.name)}</b>${f ? `: ${esc(npDates(f.text))}` : '.'}</p>`);
+  s.push(`<p class="np-end">The decode leans <b>${esc(lab)}</b>, <b class="num">${Math.round(x.F.proj[o] * 100)}%</b>.</p>`);
+  return (NP_CACHE[key] = { lab, html: s.join('') });
+}
+function npHTML() { return '<section class="np" id="npBox" hidden></section>'; }
+function npFill() {
+  const box = $('npBox'), x = npChoose(); if (!box || !x) return;
+  const go = () => { let st; try { st = npStory(x); } catch (e) { st = null; } if (!st || !box.isConnected) return;
+    box.innerHTML = `<h2 class="td-h">Plot of the night</h2><div class="np-card"><svg class="np-mark" viewBox="0 0 100 100" aria-hidden="true">${[[50, 50], ...[0, 1, 2, 3, 4, 5].map(i => [50 + 16 * Math.cos(i * Math.PI / 3), 50 + 16 * Math.sin(i * Math.PI / 3)])].map(([cx, cy]) => `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="16"/>`).join('')}<circle cx="50" cy="50" r="32"/></svg><div class="np-body">${st.html}</div>
+      <button type="button" class="np-open" data-today="${esc(x.p.id)}">Open the decode →</button></div>`;
+    box.hidden = false; };
+  (window.requestIdleCallback || (f => setTimeout(f, 300)))(go, { timeout: 1500 });
+}
+;
+/* js/app/sound.js */
+/* ---------- sound: all synthesized live with Web Audio (no audio files). Off by default; the speaker button turns it
+   on and the choice is remembered. Tab switches, the analyzing stages, the decode reveal, plus a background music
+   style and a click sound chosen in Settings → Sound (both "None" until picked). ---------- */
+const SND = { ctx: null, out: null, fx: null, music: null, on: false, rev: null, force: false, musicK: 'none', clickK: 'none', vol: 35, stopMusic: null, playingK: '', prevT: 0 };
+try { const L = localStorage; SND.on = L.getItem('gp-sound') === 'on'; SND.musicK = L.getItem('gp-sound-music') || 'none'; SND.clickK = L.getItem('gp-sound-click') || 'none'; SND.vol = +(L.getItem('gp-sound-vol') ?? 35); } catch (e) {}
+const sndSave = () => { try { const L = localStorage; L.setItem('gp-sound-music', SND.musicK); L.setItem('gp-sound-click', SND.clickK); L.setItem('gp-sound-vol', SND.vol); } catch (e) {} };
+
+function sndInit() {
+  if (SND.ctx) return SND.ctx;
+  const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+  const ctx = SND.ctx = new C(), out = SND.out = ctx.createGain(); out.gain.value = 0.9;
+  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4; out.connect(comp).connect(ctx.destination);
+  const len = ctx.sampleRate * 2.4, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+  const rev = SND.rev = ctx.createConvolver(); rev.buffer = ir; const rg = ctx.createGain(); rg.gain.value = 0.28; rev.connect(rg).connect(out);
+  SND.fx = ctx.createGain(); SND.fx.gain.value = 0.55; SND.fx.connect(out); SND.fx.connect(rev);
+  SND.music = ctx.createGain(); SND.music.gain.value = 0; SND.music.connect(out); SND.music.connect(rev);
+  return ctx;
+}
+const sndOk = () => (SND.on || SND.force) && sndInit();
+// one enveloped voice: start/end frequency, length, volume, wave, delay, optional filter, destination
+function sndTone(f0, f1, dur, vol = .2, type = 'sine', delay = 0, q, dest) {
+  if (!sndOk()) return; const ctx = SND.ctx, t = ctx.currentTime + delay;
+  const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(.012, dur / 4)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  let node = o; if (q) { const bf = ctx.createBiquadFilter(); bf.type = q.type || 'lowpass'; bf.frequency.value = q.f; bf.Q.value = q.q || 1; node.connect(bf); node = bf; }
+  if (q?.pan !== undefined && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = q.pan; node.connect(p); node = p; }
+  node.connect(g).connect(dest || SND.fx); o.start(t); o.stop(t + dur + .05);
+}
+function sndNoise(dur, f0, f1, vol = .08, delay = 0, type = 'bandpass', dest) {
+  if (!sndOk()) return; const ctx = SND.ctx, t = ctx.currentTime + delay, n = Math.ceil(ctx.sampleRate * dur), b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const s = ctx.createBufferSource(), bf = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = b; bf.type = type; bf.Q.value = 3;
+  bf.frequency.setValueAtTime(f0, t); bf.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .3); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(bf).connect(g).connect(dest || SND.fx); s.start(t); s.stop(t + dur);
+}
+const SFX = {
+  tab: () => { sndTone(660, 990, .09, .09, 'triangle'); sndTone(1320, 1980, .07, .04, 'sine', .04); },
+  // Scan: a soft radar sweep rising under three sonar pings, as the numbers fly into the cube
+  scan: () => { sndTone(280, 1100, 1.3, .07, 'sine'); sndTone(560, 2200, 1.3, .025, 'triangle', .02, { f: 3000 });
+    [0, .42, .84].forEach((d, i) => { sndTone(1320, 1240, .32, .07, 'sine', .1 + d, { f: 4000, pan: i === 1 ? .5 : -.4 }); sndTone(2640, 2480, .18, .02, 'sine', .1 + d); });
+    sndNoise(1.2, 600, 3200, .03, 0, 'bandpass'); },
+  // Ciphers: four glass bells, one for each cipher orb as it lights, over a warm low note
+  ciph: () => { [880, 1108.7, 1318.5, 1760].forEach((f, i) => { const d = .12 + i * .14; sndTone(f, f, .9, .06, 'sine', d, { f: 5000, pan: [-.5, .5, -.25, .25][i] }); sndTone(f * 2, f * 2, .45, .018, 'sine', d); });
+    sndTone(220, 220, 1.1, .05, 'triangle', .05, { f: 900 }); },
+  link: () => { sndTone(220, 660, 1.1, .08, 'sawtooth', 0, { f: 1400, q: 4 }); sndTone(330, 990, 1.1, .05, 'triangle', .05); },
+  verd: () => { [261.6, 329.6, 392, 523.3].forEach((f, i) => sndTone(f, f, 1.8, .07, 'triangle', i * .05)); sndTone(65.4, 65.4, 1.2, .14, 'sine'); },
+  shimmer: () => { for (let i = 0; i < 8; i++) sndTone(1800 + i * 260, 2200 + i * 260, .25, .025, 'sine', i * .06); sndNoise(.6, 4000, 9000, .025, 0, 'highpass'); },
+  lock: () => { sndTone(90, 55, .35, .2, 'sine'); sndTone(440, 880, .12, .05, 'triangle', .02); },
+};
+
+/* ---- click sounds ---- */
+const SND_CLICKS = {
+  none: ['None', () => {}],
+  glass: ['Glass tap', () => { sndTone(2093, 2093, .12, .045, 'sine'); sndTone(4186, 4186, .07, .018, 'sine', .005); }],
+  pop: ['Soft pop', () => sndTone(420, 140, .07, .12, 'sine')],
+  chirp: ['Holo chirp', () => sndTone(1200, 2600, .05, .04, 'triangle', 0, { f: 4000 })],
+  key: ['Muted key', () => sndNoise(.035, 2600, 1700, .08, 0, 'bandpass')],
+  sonar: ['Sonar ping', () => { sndTone(1318.5, 1318.5, .3, .04, 'sine'); sndTone(1318.5, 1318.5, .25, .015, 'sine', .18); }],
+};
+
+/* ---- background music styles: each starts its voices on SND.music and returns a stop function ---- */
+function sndLoop(fn, min, max) { let id = 0, alive = true; const go = () => { if (!alive) return; fn(); id = setTimeout(go, min + Math.random() * (max - min)); }; go(); return () => { alive = false; clearTimeout(id); }; }
+function sndOsc(type, f, gain, dest) { const ctx = SND.ctx, o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f; g.gain.value = gain; o.connect(g).connect(dest); o.start(); return { o, g }; }
+function sndLfo(rate, depth, param) { const ctx = SND.ctx, o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = rate; g.gain.value = depth; o.connect(g).connect(param); o.start(); return o; }
+const SND_MUSIC = {
+  none: ['None', null],
+  space: ['Deep space', () => { // low sub swell and a slow filtered wind
+    const ctx = SND.ctx, lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 180; lp.connect(SND.music);
+    const a = sndOsc('sine', 41.2, .22, lp), b = sndOsc('sine', 61.7, .12, lp), l1 = sndLfo(.05, .1, a.g.gain), l2 = sndLfo(.037, .07, b.g.gain);
+    const n = ctx.sampleRate * 4, buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0); let last = 0;
+    for (let i = 0; i < n; i++) { last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+    const src = ctx.createBufferSource(), wf = ctx.createBiquadFilter(), wg = ctx.createGain(); src.buffer = buf; src.loop = true; wf.type = 'bandpass'; wf.frequency.value = 400; wf.Q.value = .8; wg.gain.value = .35;
+    src.connect(wf).connect(wg).connect(SND.music); src.start(); const l3 = sndLfo(.03, 260, wf.frequency);
+    return () => [a.o, b.o, l1, l2, l3, src].forEach(x => x.stop()); }],
+  bells: ['Crystal bells', () => { // sparse pentatonic bells with a long tail
+    const notes = [523.3, 587.3, 659.3, 784, 880, 1046.5, 1174.7];
+    return sndLoop(() => { const f = notes[(Math.random() * notes.length) | 0], pan = Math.random() * 1.4 - .7;
+      [[1, .05, 3], [2.76, .018, 1.6], [5.4, .008, .9]].forEach(([m, v, dur]) => sndTone(f * m, f * m, dur, v, 'sine', 0, { f: 9000, pan }, SND.music)); }, 1800, 4800); }],
+  pulse: ['Pulse grid', () => { // soft muted arpeggio over a low note, like an interface idling
+    const seq = [220, 261.6, 329.6, 392, 329.6, 261.6, 196, 246.9]; let i = 0;
+    const stop1 = sndLoop(() => { const f = seq[i++ % seq.length]; sndTone(f, f, .22, .045, 'triangle', 0, { f: 900 }, SND.music); if (i % 8 === 1) sndTone(55, 55, 2.2, .1, 'sine', 0, null, SND.music); }, 300, 300);
+    return stop1; }],
+  choir: ['Airy choir', () => { // breathy vowel pad that slowly changes from "ah" to "oo"
+    const ctx = SND.ctx, f1 = ctx.createBiquadFilter(), f2 = ctx.createBiquadFilter(), g = ctx.createGain(); f1.type = f2.type = 'bandpass'; f1.Q.value = f2.Q.value = 6; f1.frequency.value = 650; f2.frequency.value = 1100; g.gain.value = .9;
+    f1.connect(g); f2.connect(g); g.connect(SND.music);
+    const vs = [110, 164.8, 220, 277.2].flatMap(f => [-7, 7].map(det => { const o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det; og.gain.value = .03; o.connect(og); og.connect(f1); og.connect(f2); o.start(); return o; }));
+    const l1 = sndLfo(.04, 260, f1.frequency), l2 = sndLfo(.04, 300, f2.frequency), vib = vs.map(o => sndLfo(4.5, 3, o.detune));
+    return () => [...vs, l1, l2, ...vib].forEach(x => x.stop()); }],
+  stream: ['Data stream', () => // quiet high blips spread left and right, like a computer thinking
+    sndLoop(() => { const f = 1200 + Math.random() * 1800; sndTone(f, f * (Math.random() < .5 ? 1 : 1.5), .06, .02, 'sine', 0, { f: 6000, pan: Math.random() * 1.6 - .8 }, SND.music); }, 120, 420)],
+};
+function sndMusicStart(k, preview) {
+  sndMusicStop(true); if (!SND_MUSIC[k]?.[1] || !sndInit()) return; const ctx = SND.ctx; ctx.resume();
+  SND.force = true; SND.stopMusic = SND_MUSIC[k][1](); SND.force = false; SND.playingK = k;
+  // timed voices check SND.on/force when they fire, so a preview keeps force on until it stops
+  if (preview) SND.force = true;
+  const t = ctx.currentTime; SND.music.gain.cancelScheduledValues(t); SND.music.gain.setValueAtTime(SND.music.gain.value, t); SND.music.gain.linearRampToValueAtTime(SND.vol / 100, t + 2.5);
+}
+function sndMusicStop(now) {
+  if (!SND.stopMusic) return; const stop = SND.stopMusic; SND.stopMusic = null; SND.playingK = '';
+  if (!SND.ctx) return stop(); const t = SND.ctx.currentTime; SND.music.gain.cancelScheduledValues(t); SND.music.gain.setValueAtTime(SND.music.gain.value, t);
+  if (now) { SND.music.gain.setValueAtTime(0, t); stop(); } else { SND.music.gain.linearRampToValueAtTime(0, t + 1.2); setTimeout(stop, 1300); }
+}
+const sndMusicSync = () => { if (SND.on && SND.musicK !== 'none') { if (SND.playingK !== SND.musicK) sndMusicStart(SND.musicK); } else sndMusicStop(); };
+
+/* ---- the speaker button ---- */
+function sndButton() {
+  let b = $('soundBtn'); const theme = $('themeBtn'); if (!theme) return;
+  if (!b) { b = document.createElement('button'); b.className = 'iconbtn'; b.id = 'soundBtn'; b.type = 'button'; theme.before(b); b.addEventListener('click', () => sndSet(!SND.on)); }
+  b.setAttribute('aria-pressed', SND.on); b.setAttribute('aria-label', SND.on ? 'Turn sound off' : 'Turn sound on');
+  b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>${SND.on ? '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
+}
+function sndSet(on) {
+  SND.on = on; SND.force = false; try { localStorage.setItem('gp-sound', on ? 'on' : 'off'); } catch (e) {}
+  if (on) { sndInit(); SND.ctx.resume(); SFX.tab(); }
+  sndMusicSync(); sndButton(); sndPanelSync();
+}
+document.addEventListener('pointerdown', () => { if (SND.on && (!SND.ctx || SND.ctx.state !== 'running')) { sndInit(); SND.ctx.resume(); sndMusicSync(); } }, { capture: true });
+document.addEventListener('visibilitychange', () => { if (!SND.ctx) return; if (document.hidden) SND.ctx.suspend(); else if (SND.on || SND.force) SND.ctx.resume(); });
+
+/* ---- Settings → Sound: listen to each option and pick one ---- */
+function sndSettingsHTML() {
+  const row = (kind, k, label, cur) => `<div class="snd-opt${cur === k ? ' on' : ''}"><label><input type="radio" name="snd-${kind}" data-snd-pick="${kind}" value="${k}"${cur === k ? ' checked' : ''}>${label}</label>${k === 'none' ? '' : `<button type="button" class="snd-play" data-snd-play="${kind}" data-k="${k}" aria-label="Play ${label}">Play</button>`}</div>`;
+  return `<section class="setgroup" id="sndGroup"><header><h3>Sound</h3><p>Play to listen, then pick. The speaker button turns sound on or off.</p></header><div>
+    <div class="snd-cols"><div><b class="snd-h">Background music</b>${Object.entries(SND_MUSIC).map(([k, [l]]) => row('music', k, l, SND.musicK)).join('')}
+      <label class="snd-vol">Music volume<input type="range" min="5" max="100" step="5" data-snd-vol value="${SND.vol}"></label></div>
+    <div><b class="snd-h">Click sound</b>${Object.entries(SND_CLICKS).map(([k, [l]]) => row('click', k, l, SND.clickK)).join('')}</div></div>
+    <p class="small muted snd-state">${SND.on ? 'Sound is on.' : 'Sound is off: your pick plays once you turn the speaker on.'}</p></div></section>`;
+}
+function sndPanelSync() { const g = $('sndGroup'); if (g) g.outerHTML = sndSettingsHTML(); }
+let sndPrevStop = 0;
+document.addEventListener('click', e => {
+  const p = e.target.closest('[data-snd-play]'); if (!p) return; sndInit(); SND.ctx.resume();
+  const k = p.dataset.k;
+  if (p.dataset.sndPlay === 'click') { SND.force = true; SND_CLICKS[k][1](); setTimeout(() => SND_CLICKS[k][1](), 350); setTimeout(() => { SND.force = false; }, 900); return; }
+  const was = p.classList.contains('playing'); document.querySelectorAll('.snd-play.playing').forEach(x => { x.classList.remove('playing'); x.textContent = 'Play'; }); clearTimeout(sndPrevStop);
+  if (was) { sndMusicStop(); SND.force = false; return sndMusicSync(); }
+  sndMusicStart(k, true); p.classList.add('playing'); p.textContent = 'Stop';
+  sndPrevStop = setTimeout(() => { p.classList.remove('playing'); p.textContent = 'Play'; sndMusicStop(); SND.force = false; setTimeout(sndMusicSync, 1400); }, 12000);
+});
+document.addEventListener('change', e => {
+  const r = e.target.closest('[data-snd-pick]'), v = e.target.closest('[data-snd-vol]');
+  if (r) { if (r.dataset.sndPick === 'music') SND.musicK = r.value; else SND.clickK = r.value; sndSave(); sndMusicSync();
+    r.closest('div').querySelectorAll('.snd-opt').forEach(o => o.classList.toggle('on', o.querySelector('input').checked)); }
+  if (v) { SND.vol = +v.value; sndSave(); if (SND.ctx && SND.playingK) SND.music.gain.setTargetAtTime(SND.vol / 100, SND.ctx.currentTime, .2); }
+});
+document.addEventListener('input', e => { const v = e.target.closest('[data-snd-vol]'); if (v && SND.ctx && SND.playingK) { SND.vol = +v.value; SND.music.gain.setTargetAtTime(SND.vol / 100, SND.ctx.currentTime, .1); } });
+
+/* ---- hooks ---- */
+document.addEventListener('click', e => {
+  if (!SND.on) return; const el = e.target.closest('button, a, [role=tab], select, summary, input[type=checkbox], input[type=radio]'); if (!el || el.id === 'soundBtn' || el.matches('[data-snd-play]')) return;
+  if (el.matches('[role=tab], .seg > a, .seg > button, [data-sub], [data-dtab], .nav a, [data-group]')) SFX.tab(); else SND_CLICKS[SND.clickK]?.[1]();
+}, { capture: true });
+new MutationObserver(ms => {
+  if (!SND.on) return;
+  for (const m of ms) { const s = m.target; if (!s.matches?.('.fx-steps span')) continue;
+    if (s.classList.contains('on') && !s.dataset.snd) { s.dataset.snd = 1; [SFX.scan, SFX.ciph, SFX.link][+s.dataset.i]?.(); }
+    if (s.dataset.i === '2' && s.classList.contains('done') && !s.dataset.sndv) { s.dataset.sndv = 1; SFX.verd(); } }
+}).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+BOOT.push(sndButton);
+;
+/* js/app/motion.js */
+/* ---------- motion: 3D geometry field, constellation, number rain, aurora (background canvas);
+   card reveals, scroll progress, header bars; bar sweep, pick glow, glitch title, logo shatter (once per match);
+   card spotlight; page morph; sliding tab markers. Drawing only: nothing here changes a decode. ---------- */
+const MO = { cv: null, g: null, w: 0, h: 0, dpr: 1, raf: 0, last: 0, t: 0, pts: [], rain: [], col: '124,196,255', light: false, still: false };
+
+/* ===== background canvas ===== */
+function moColor() {
+  const c = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(), d = document.createElement('i');
+  d.style.color = c || '#7cc4ff'; document.body.appendChild(d); const m = getComputedStyle(d).color.match(/\d+(\.\d+)?/g) || [124, 196, 255]; d.remove();
+  return m.slice(0, 3).join(',');
+}
+// 3D Metatron field: centre + cuboctahedron (12) + cube corners (8) + octahedron tips (6)
+const MO_NODES = (() => {
+  const P = [[0, 0, 0]];
+  for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) for (const s of [1, -1]) for (const t of [1, -1]) { const v = [0, 0, 0]; v[a] = s; v[b] = t; P.push(v); }
+  for (const x of [1, -1]) for (const y of [1, -1]) for (const z of [1, -1]) P.push([x * 1.15, y * 1.15, z * 1.15]);
+  for (let a = 0; a < 3; a++) for (const s of [2, -2]) { const v = [0, 0, 0]; v[a] = s; P.push(v); }
+  return P;
+})();
+const MO_EDGES = (() => { const E = []; for (let i = 0; i < 13; i++) for (let j = i + 1; j < 13; j++) E.push([i, j]);
+  for (let i = 13; i < 21; i++) for (let j = i + 1; j < 21; j++) { const a = MO_NODES[i], b = MO_NODES[j]; if ([0, 1, 2].filter(k => a[k] !== b[k]).length === 1) E.push([i, j]); }
+  for (let i = 21; i < 27; i++) for (let j = 1; j < 13; j++) { const a = MO_NODES[i], b = MO_NODES[j]; if (Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1.8) E.push([i, j]); }
+  return E; })();
+const MO_GLYPHS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZΣΔΩπφ∞'.split('');
+
+function moSize() {
+  MO.side = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--side-w')) || 0;
+  const cv = MO.cv; MO.dpr = Math.min(1.5, devicePixelRatio || 1); MO.w = innerWidth; MO.h = innerHeight;
+  cv.width = MO.w * MO.dpr; cv.height = MO.h * MO.dpr; MO.g.setTransform(MO.dpr, 0, 0, MO.dpr, 0, 0);
+  const n = Math.round(Math.min(70, MO.w * MO.h / 26000)); MO.pts = Array.from({ length: n }, () => ({ x: Math.random() * MO.w, y: Math.random() * MO.h, vx: (Math.random() - .5) * 9, vy: (Math.random() - .5) * 9, r: .6 + Math.random() * 1.2 }));
+  const cols = Math.floor(MO.w / 30); MO.rain = Array.from({ length: cols }, (_, i) => ({ x: i * 30 + 12, y: Math.random() * MO.h, v: 22 + Math.random() * 40, s: [] }));
+}
+function moFrame(now) {
+  const dt = Math.min(0.06, (now - (MO.last || now)) / 1000); MO.last = now; MO.t += dt;
+  const g = MO.g, W = MO.w, H = MO.h, C = MO.col, L = MO.light ? .55 : 1; g.clearRect(0, 0, W, H);
+  // number rain: very faint falling cipher glyphs
+  g.font = '500 13px ui-monospace,Consolas,monospace'; g.textAlign = 'center';
+  for (const d of MO.rain) {
+    d.y += d.v * dt; if (d.y > H + 140) { d.y = -20 - Math.random() * 300; d.v = 22 + Math.random() * 40; }
+    if (!d.s.length || Math.random() < dt * 3) d.s = Array.from({ length: 7 }, () => MO_GLYPHS[(Math.random() * MO_GLYPHS.length) | 0]);
+    for (let k = 0; k < 7; k++) { g.fillStyle = `rgba(${C},${(k === 0 ? .16 : .085 * (1 - k / 7)) * L})`; g.fillText(d.s[k], d.x, d.y - k * 17); }
+  }
+  // constellation: drifting points joined when close
+  for (const p of MO.pts) { p.x += p.vx * dt; p.y += p.vy * dt; if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20; if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20; }
+  g.lineWidth = .7;
+  for (let i = 0; i < MO.pts.length; i++) { const a = MO.pts[i];
+    for (let j = i + 1; j < MO.pts.length; j++) { const b = MO.pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+      if (d2 < 19600) { g.strokeStyle = `rgba(${C},${(1 - Math.sqrt(d2) / 140) * .22 * L})`; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); } }
+    g.fillStyle = `rgba(${C},${.5 * L})`; g.beginPath(); g.arc(a.x, a.y, a.r, 0, 6.283); g.fill(); }
+  // 3D Metatron field, slowly turning, depth-faded
+  const side = MO.side;
+  const cx = side + (W - side) / 2, cy = H * .52, R = Math.min(W - side, H) * .23, ay = MO.t * .11, ax = .5 + Math.sin(MO.t * .07) * .25;
+  const cY = Math.cos(ay), sY = Math.sin(ay), cX = Math.cos(ax), sX = Math.sin(ax);
+  const P = MO_NODES.map(([x, y, z]) => { const x1 = x * cY + z * sY, z1 = -x * sY + z * cY, y1 = y * cX - z1 * sX, z2 = y * sX + z1 * cX, f = 4.2 / (4.2 + z2); return [cx + x1 * R * f, cy + y1 * R * f, z2]; });
+  for (const [i, j] of MO_EDGES) { const a = P[i], b = P[j], depth = (4 - (a[2] + b[2]) / 2) / 6; g.strokeStyle = `rgba(${C},${Math.max(.03, depth * .2) * L})`; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+  for (const p of P) { const depth = (3 - p[2]) / 5, r = 1.2 + depth * 1.6, gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 5);
+    gr.addColorStop(0, `rgba(${C},${.55 * depth * L})`); gr.addColorStop(1, `rgba(${C},0)`); g.fillStyle = gr; g.beginPath(); g.arc(p[0], p[1], r * 5, 0, 6.283); g.fill(); }
+  if (!MO.still) MO.raf = requestAnimationFrame(moFrame);
+}
+function moBg() {
+  cancelAnimationFrame(MO.raf); MO.raf = 0; const mode = typeof decorMode === 'function' ? decorMode() : 'on';
+  let wrap = $('moBg');
+  if (mode === 'off') { wrap?.remove(); MO.cv = null; return; }
+  if (!wrap) { wrap = document.createElement('div'); wrap.id = 'moBg'; wrap.setAttribute('aria-hidden', 'true'); wrap.innerHTML = '<div class="mo-aur"><i></i><i></i><i></i></div><canvas></canvas>'; document.body.prepend(wrap);
+    MO.cv = wrap.querySelector('canvas'); MO.g = MO.cv.getContext('2d'); }
+  MO.light = document.documentElement.dataset.theme === 'light'; MO.col = moColor(); MO.still = mode === 'still' || motionOff();
+  wrap.classList.toggle('still', MO.still); moSize(); MO.last = 0;
+  if (MO.still) { MO.t = 8; moFrame(performance.now()); } else MO.raf = requestAnimationFrame(moFrame);
+}
+addEventListener('resize', () => { if (MO.cv) { moSize(); if (MO.still) moFrame(performance.now()); } });
+document.addEventListener('visibilitychange', () => { if (!MO.cv || MO.still) return; if (document.hidden) cancelAnimationFrame(MO.raf); else { MO.last = 0; MO.raf = requestAnimationFrame(moFrame); } });
+
+/* ===== scroll choreography ===== */
+const moIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+  let k = 0; for (const e of es) if (e.isIntersecting) { const el = e.target; moIO.unobserve(el); el.style.setProperty('--mo-d', (k++ * 70) + 'ms'); el.classList.add('mo-in');
+    setTimeout(() => el.classList.remove('mo-rv', 'mo-in'), 1400 + k * 70); }
+}, { rootMargin: '0px 0px -8% 0px' }) : null;
+function moWatchCards(root) {
+  if (!moIO || motionOff()) return;
+  const cards = root.matches?.('.card') ? [root] : [...(root.querySelectorAll?.('.card') || [])];
+  for (const c of cards) { if (c.parentElement?.closest('.card')) continue; const r = c.getBoundingClientRect(); if (r.top > innerHeight * .95 && r.height) { c.classList.add('mo-rv'); moIO.observe(c); } }
+}
+const moProg = document.createElement('div'); moProg.id = 'moProg'; moProg.setAttribute('aria-hidden', 'true');
+let moPT = 0;
+function moProgress() { moPT = 0; const max = document.documentElement.scrollHeight - innerHeight; moProg.classList.toggle('on', max > innerHeight * .35); moProg.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`; }
+addEventListener('scroll', () => { if (!moPT) moPT = requestAnimationFrame(moProgress); }, { passive: true });
+addEventListener('resize', () => { if (!moPT) moPT = requestAnimationFrame(moProgress); });
+
+/* ===== once per match: bar sweep, pick glow, glitch title, logo shatter ===== */
+let moMatch = '';
+function moPlayDecode() {
+  const v = document.querySelector('#predBody .dx-verdict'), head = document.querySelector('#predBody .dx-head'); if (!v || !head || motionOff()) return;
+  const key = head.querySelector('.dx-teams')?.textContent + '|' + head.querySelector('.dx-meta')?.textContent; if (key === moMatch) return;
+  if (document.querySelector('body > .fx') || $('v-prediction').hidden) return; // wait until the analyzing overlay has gone and Decode shows
+  moMatch = key; if (typeof SFX !== 'undefined') { SFX.shimmer(); setTimeout(SFX.lock, 650); }
+  head.querySelectorAll('img.dx-logo').forEach((im, i) => { if (im.complete) return moShatter(im, i); im.style.opacity = '0'; im.addEventListener('load', () => moShatter(im, i), { once: true }); im.addEventListener('error', () => { im.style.opacity = ''; }, { once: true }); });
+}
+function moGlitch(el, done) {
+  const fin = el.textContent, pool = '01ΣΔΩπφ#%&@$<>/\\|=+*', n = fin.length, T = 700, t0 = performance.now(); el.classList.add('mo-glitch'); el.setAttribute('aria-label', fin);
+  const step = now => { const p = Math.min(1, (now - t0) / T), show = Math.floor(p * n * 1.15);
+    el.textContent = [...fin].map((ch, i) => ch === ' ' || i < show ? ch : pool[(Math.random() * pool.length) | 0]).join('');
+    if (p < 1) requestAnimationFrame(step); else { el.textContent = fin; el.removeAttribute('aria-label'); el.classList.remove('mo-glitch'); done && done(); } };
+  requestAnimationFrame(step);
+}
+function moShatter(im, idx) {
+  const host = im.parentElement; if (!host || host.querySelector('.mo-shards')) return;
+  host.style.position = 'relative'; const hr = host.getBoundingClientRect(), ir = im.getBoundingClientRect();
+  const N = 4, box = document.createElement('div'); box.className = 'mo-shards'; box.setAttribute('aria-hidden', 'true');
+  box.style.cssText = `left:${ir.left - hr.left}px;top:${ir.top - hr.top}px;width:${ir.width}px;height:${ir.height}px`;
+  let h = '';
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (const tri of [0, 1]) {
+    const a = c / N * 100, b2 = (c + 1) / N * 100, t = r / N * 100, bt = (r + 1) / N * 100;
+    const poly = tri ? `${a}% ${t}%,${b2}% ${t}%,${a}% ${bt}%` : `${b2}% ${t}%,${b2}% ${bt}%,${a}% ${bt}%`;
+    const ang = Math.random() * 6.283, dist = 40 + Math.random() * 70, d = (Math.hypot(c - 1.5, r - 1.5) * 60 + Math.random() * 120 + idx * 120) | 0;
+    h += `<i style="clip-path:polygon(${poly});background-image:url('${im.currentSrc || im.src}');--x:${(Math.cos(ang) * dist) | 0}px;--y:${(Math.sin(ang) * dist) | 0}px;--r:${((Math.random() - .5) * 220) | 0}deg;animation-delay:${d}ms"></i>`;
+  }
+  box.innerHTML = h; host.appendChild(box); im.style.opacity = '0';
+  setTimeout(() => { im.style.opacity = ''; box.remove(); }, 1500 + idx * 120);
+}
+
+/* ===== card spotlight (pointer devices only; no text changes) ===== */
+let moSpot = null;
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.addEventListener('pointermove', e => {
+  const c = e.target.closest?.('.card'); if (moSpot && moSpot !== c) moSpot.classList.remove('mo-spot'); moSpot = c; if (!c) return;
+  const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); c.classList.add('mo-spot');
+}, { passive: true });
+
+/* ===== sliding markers for the Setup/Decode/Players switch and pill tab rows ===== */
+const moGlPos = {};
+function moGlide() {
+  for (const box of document.querySelectorAll('.subbar .seg, .pills[role=tablist]')) {
+    const on = box.querySelector('[aria-current=page],[aria-selected=true]'), pill = box.classList.contains('pills'), key = box.getAttribute('aria-label') || '';
+    if (!on || !on.offsetWidth) { const m0 = box.querySelector(':scope > .mo-gl'); if (m0) m0.style.opacity = '0'; continue; }
+    const x = on.offsetLeft, y = pill ? 0 : on.offsetTop, w = on.offsetWidth, hgt = pill ? '' : on.offsetHeight + 'px';
+    let m = box.querySelector(':scope > .mo-gl');
+    if (!m) { // a fresh marker starts where this row's marker last was, so re-rendered rows still slide
+      m = document.createElement('span'); m.className = 'mo-gl'; m.setAttribute('aria-hidden', 'true'); box.prepend(m); box.classList.add('mo-glbox');
+      const old = moGlPos[key] || { x, y, w }; m.style.transition = 'none'; m.style.width = old.w + 'px'; m.style.height = hgt; m.style.transform = `translate(${old.x}px,${old.y}px)`; m.style.opacity = '1';
+      void m.offsetWidth; m.style.transition = '';
+    }
+    m.style.opacity = '1'; m.style.width = w + 'px'; m.style.height = hgt; m.style.transform = `translate(${x}px,${y}px)`; moGlPos[key] = { x, y, w };
+  }
+}
+
+/* ===== page morph between sections (View Transitions where supported) ===== */
+if (document.startViewTransition) {
+  removeEventListener('hashchange', showView);
+  addEventListener('hashchange', () => { if (motionOff() || document.querySelector('body > .fx, .td-cover')) return showView(); document.documentElement.classList.add('mo-vt'); const t = document.startViewTransition(() => showView()); t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {}); { const c = () => document.documentElement.classList.remove('mo-vt'); t.finished.then(c, c); } });
+}
+
+/* ===== wiring ===== */
+let moQ = 0;
+new MutationObserver(ms => {
+  for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && !n.closest?.('#moBg,.mo-shards')) moWatchCards(n);
+  if (!moQ) moQ = requestAnimationFrame(() => { moQ = 0; moGlide(); moPlayDecode(); moProgress(); });
+}).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-current', 'aria-selected', 'hidden'] });
+new MutationObserver(() => { if (MO.cv) { MO.light = document.documentElement.dataset.theme === 'light'; MO.col = moColor(); if (MO.still) moFrame(performance.now()); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+addEventListener('resize', () => requestAnimationFrame(moGlide));
+BOOT.push(() => { document.body.appendChild(moProg); moBg(); moGlide(); moProgress(); });
+;
+/* js/app/motion-big.js */
+/* ---------- big motions: the guardian behind Today (points his sword at the game
+   you open), hit/miss seals on the Track record, the number storm in the Calculator, the eye on Misses.
+   Drawing only: nothing here changes a decode. All of it stays still with reduced motion or Decorations "Off". ---------- */
+const mbOn = () => !motionOff() && (typeof decorMode !== 'function' || decorMode() !== 'off');
+const mbRgb = () => (typeof MO !== 'undefined' && MO.col) || '124,196,255';
+function mbCanvas(cls, z) {
+  const cv = document.createElement('canvas'); cv.className = cls; cv.setAttribute('aria-hidden', 'true');
+  cv.style.cssText = `position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:${z}`;
+  const dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); document.body.appendChild(cv); return [cv, g];
+}
+
+/* ===== the guardian behind Today's picks ===== */
+const MBG = { cv: null, g: null, raf: 0, t: 0, last: 0, rot: 0, busy: false, w: 0, h: 0 };
+function mbgSize() { const cv = MBG.cv, dpr = 1; MBG.w = innerWidth; MBG.h = innerHeight; cv.width = MBG.w * dpr; cv.height = MBG.h * dpr; MBG.g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+function mbgPlace() {
+  const side = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--side-w')) || 0, W = MBG.w, H = MBG.h, h = Math.min(H * .92, (W - side) * 1.25);
+  return { x: side + (W - side) / 2, top: H - h * .985, h };
+}
+function mbgDraw(beam) {
+  const g = MBG.g, W = MBG.w, H = MBG.h, P = mbgPlace(), light = document.documentElement.dataset.theme === 'light';
+  g.clearRect(0, 0, W, H);
+  const br = 1 + .012 * Math.sin(MBG.t * .9); // slow breathing
+  const out = guardFigure(g, { x: P.x, top: P.top + P.h * (1 - br) * .5, h: P.h * br, a: light ? .55 : .62, t: MBG.t, rot: MBG.rot, col: mbRgb(), gold: '245,199,107', light });
+  if (beam) {
+    const [x0, y0] = out.tip, [x1, y1] = beam.to, q = beam.q, ex = x0 + (x1 - x0) * Math.min(1, q * 1.4), ey = y0 + (y1 - y0) * Math.min(1, q * 1.4), a = Math.sin(Math.min(1, q) * Math.PI);
+    g.save(); g.globalCompositeOperation = light ? 'source-over' : 'lighter'; g.lineCap = 'round';
+    for (const [w, al] of [[14, .12], [5, .35], [1.6, .95]]) { g.strokeStyle = `rgba(${mbRgb()},${al * a})`; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(ex, ey); g.stroke(); }
+    const fl = g.createRadialGradient(x0, y0, 0, x0, y0, 40); fl.addColorStop(0, `rgba(255,255,255,${.8 * a})`); fl.addColorStop(1, `rgba(${mbRgb()},0)`); g.fillStyle = fl; g.fillRect(x0 - 40, y0 - 40, 80, 80);
+    g.restore();
+  }
+  return out;
+}
+function mbgFrame(now) {
+  MBG.raf = requestAnimationFrame(mbgFrame); if (MBG.last && now - MBG.last < 31) return; // 30 frames a second is plenty for a slow figure
+  const dt = Math.min(.06, (now - (MBG.last || now)) / 1000); MBG.last = now; MBG.t += dt;
+  if (!MBG.busy) { MBG.rot += (0 - MBG.rot) * Math.min(1, dt * 3); mbgDraw(null); }
+}
+function mbgSync() {
+  const want = typeof view !== 'undefined' && view === 'today' && $('moBg') && typeof decorMode === 'function' && decorMode() !== 'off';
+  if (!want) { cancelAnimationFrame(MBG.raf); MBG.raf = 0; MBG.cv?.remove(); MBG.cv = null; return; }
+  if (!GUARD) { if (!MBG.wait) { MBG.wait = 1; const go = () => { guardInit(); MBG.wait = 0; mbgSync(); }; 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200); } return; } // his shape is built when the page is idle, not during load
+  if (!MBG.cv || !MBG.cv.isConnected) { MBG.cv = document.createElement('canvas'); MBG.cv.className = 'mb-guard'; MBG.cv.setAttribute('aria-hidden', 'true'); $('moBg').appendChild(MBG.cv); MBG.g = MBG.cv.getContext('2d'); mbgSize(); }
+  cancelAnimationFrame(MBG.raf); MBG.raf = 0;
+  if (motionOff() || decorMode() === 'still') { MBG.t = 2; mbgDraw(null); } else { MBG.last = 0; MBG.raf = requestAnimationFrame(mbgFrame); }
+}
+/* he steps forward over the page (it dims), turns his sword to the game you opened and a beam strikes its card;
+   then the decode opens (about 0.85 s) */
+function mbGuardPoint(card, done) {
+  if (!MBG.cv || !mbOn() || !card) return done();
+  MBG.busy = true; const [cv, g] = mbCanvas('mb-gp', 245), W = innerWidth, H = innerHeight, light = document.documentElement.dataset.theme === 'light';
+  const r = card.getBoundingClientRect(), to = [r.left + r.width / 2, r.top + r.height / 2], P = mbgPlace(), C = mbRgb();
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg-0').trim() || '#0b0c10';
+  const piv = guardFigure(g, { x: P.x, top: P.top, h: P.h, a: 0, t: 0, rot: 0, col: '0,0,0', gold: '0,0,0' }).pivot;
+  let target = Math.atan2(to[1] - piv[1], to[0] - piv[0]) - Math.PI / 2; while (target > Math.PI) target -= 2 * Math.PI; while (target < -Math.PI) target += 2 * Math.PI;
+  const t0 = performance.now(), IN = 220, TURN = 380, BEAM = 380, END = IN + TURN + BEAM;
+  let fin = false; const finish = () => { if (fin) return; fin = true; MBG.busy = false; cv.remove(); setTimeout(() => card.classList.remove('mb-struck'), 900); done(); };
+  setTimeout(finish, END + 600); // never hold the game back if frames stall
+  const step = now => {
+    const e = now - t0, fa = Math.min(1, e / IN), u = Math.min(1, Math.max(0, e - IN) / TURN), rot = target * (1 - Math.pow(1 - u, 3)); g.clearRect(0, 0, W, H);
+    g.globalAlpha = .55 * fa; g.fillStyle = bg; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
+    const out = guardFigure(g, { x: P.x, top: P.top, h: P.h, a: fa * (light ? .8 : 1), t: e / 1000, rot, col: C, gold: '245,199,107', light });
+    const q = (e - IN - TURN) / BEAM;
+    if (q > 0) {
+      const [x0, y0] = out.tip, k = Math.min(1, q * 1.5), ex = x0 + (to[0] - x0) * k, ey = y0 + (to[1] - y0) * k, a = q < .75 ? 1 : 1 - (q - .75) / .25;
+      g.save(); g.globalCompositeOperation = light ? 'source-over' : 'lighter'; g.lineCap = 'round';
+      for (const [w, al] of [[18, .14], [6, .4], [2, 1]]) { g.strokeStyle = `rgba(${C},${al * a})`; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(ex, ey); g.stroke(); }
+      for (const [x, y, R] of [[x0, y0, 46], [ex, ey, 30]]) { const fl = g.createRadialGradient(x, y, 0, x, y, R); fl.addColorStop(0, `rgba(255,255,255,${.9 * a})`); fl.addColorStop(1, `rgba(${C},0)`); g.fillStyle = fl; g.fillRect(x - R, y - R, R * 2, R * 2); }
+      g.restore();
+      if (k >= 1 && !card.classList.contains('mb-struck')) card.classList.add('mb-struck');
+    }
+    if (fin) return; if (e < END) requestAnimationFrame(step); else finish();
+  };
+  requestAnimationFrame(step);
+}
+addEventListener('resize', () => { if (MBG.cv) { mbgSize(); if (!MBG.raf) mbgDraw(null); } });
+document.addEventListener('visibilitychange', () => { if (!MBG.cv) return; if (document.hidden) { cancelAnimationFrame(MBG.raf); MBG.raf = 0; } else mbgSync(); });
+
+/* ===== hit / miss seals on the Track record: stamped once per row as it scrolls in ===== */
+const MB_SEAL = {
+  ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="12" r="8" class="in"/><path d="M12 5.4l1.7 4.3 4.6.3-3.6 2.9 1.2 4.5L12 14.9l-3.9 2.5 1.2-4.5-3.6-2.9 4.6-.3z"/></svg>',
+  no: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path class="ck" d="M8 4.5l3 5.2-2.4 3 3.6 4.6-.8 2.6M15.5 5.5l-1.3 4 3.2 2.2M11 9.7l3.2-.2"/></svg>'
+};
+const mbSealSeen = (() => { try { return new Set(JSON.parse(sessionStorage.getItem('gpSeals') || '[]')); } catch (e) { return new Set(); } })();
+const mbSealIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+  let k = 0;
+  for (const e of es) if (e.isIntersecting) { const el = e.target; mbSealIO.unobserve(el); el.style.setProperty('--mb-d', (k++ * 90) + 'ms'); el.classList.add('mb-stamp');
+    mbSealSeen.add(el.dataset.seal); try { sessionStorage.setItem('gpSeals', JSON.stringify([...mbSealSeen])); } catch (x) {} }
+}, { rootMargin: '0px 0px -10% 0px' }) : null;
+function mbSeal(p) {
+  if (!p.lean || !p.result) return '';
+  const ok = p.lean === p.result;
+  return `<span class="mb-seal ${ok ? 'ok' : 'no'}" data-seal="${esc(p.id)}" role="img" aria-label="${ok ? 'Right' : 'Missed'}">${MB_SEAL[ok ? 'ok' : 'no']}</span>`;
+}
+function mbSealsWatch() {
+  if (!mbSealIO || !mbOn()) return;
+  document.querySelectorAll('#hist .mb-seal:not(.mb-w)').forEach(el => { el.classList.add('mb-w'); if (!mbSealSeen.has(el.dataset.seal)) { el.classList.add('mb-pre'); mbSealIO.observe(el); } });
+}
+
+/* ===== number storm in the Calculator: the letters spin into a vortex that collapses into the cipher totals ===== */
+let mbStormT = 0, mbStormW = '';
+document.addEventListener('input', e => {
+  if (e.target.id !== 'cxWord') return; clearTimeout(mbStormT);
+  mbStormT = setTimeout(() => { const w = e.target.value.trim(); if (!w || w === mbStormW || /^[\d\s,]+$/.test(w) || !mbOn() || document.querySelector('.mb-storm')) return; mbStormW = w; mbStorm(e.target, w); }, 550);
+});
+function mbStorm(input, word) {
+  const cards = [...document.querySelectorAll('#cxOut .cx-card')]; if (!cards.length) return;
+  const ir = input.getBoundingClientRect(), box = document.querySelector('#cxOut .cx-cards').getBoundingClientRect();
+  const [cv, g] = mbCanvas('mb-storm', 230), W = innerWidth, H = innerHeight, C = mbRgb(), cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+  const letters = [...word.replace(/\s/g, '').toUpperCase()].slice(0, 28).map((ch, i, a) => ({ ch, x0: ir.left + 18 + (ir.width - 36) * (a.length > 1 ? i / (a.length - 1) : .5), y0: ir.top + ir.height / 2, ph: Math.random() * 6.283 }));
+  const tots = cards.map(c => { const b = c.querySelector('b'), r = b.getBoundingClientRect(); return { n: b.textContent, x: r.left + r.width / 2, y: r.top + r.height / 2, h: getComputedStyle(c).getPropertyValue('--h').trim(), el: c }; });
+  cards.forEach(c => c.classList.add('mb-wait'));
+  const T = 1500, t0 = performance.now(); let flashed = false;
+  const step = now => {
+    const p = Math.min(1, (now - t0) / T); g.clearRect(0, 0, W, H);
+    // 0 – 0.55: letters leave the box and spiral in
+    const u = Math.min(1, p / .55), ease = u * u * (3 - 2 * u), R = Math.max(box.width, 160) * .42 * (1 - ease);
+    if (p < .62) {
+      g.font = '700 18px "Instrument Sans",system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      letters.forEach((l, i) => {
+        const ang = l.ph + ease * 9 + i * .4, vx = cx + Math.cos(ang) * R, vy = cy + Math.sin(ang) * R * .55, k = Math.min(1, u * 1.6);
+        const x = l.x0 + (vx - l.x0) * k, y = l.y0 + (vy - l.y0) * k; g.globalAlpha = 1 - Math.max(0, (p - .5) / .12);
+        g.shadowColor = `rgb(${C})`; g.shadowBlur = 12; g.fillStyle = '#fff'; g.fillText(l.ch, x, y);
+      });
+      g.shadowBlur = 0;
+      g.globalAlpha = Math.sin(Math.min(1, p / .6) * Math.PI) * .5; g.strokeStyle = `rgba(${C},.9)`; g.lineWidth = 1.2;
+      for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(cx, cy, R * (1 + k * .25) + 4, (R * (1 + k * .25) + 4) * .55, ease * 3 + k, 0, 4.2); g.stroke(); }
+    }
+    // 0.5 – 0.62: collapse flash
+    const f = (p - .5) / .14; if (f > 0 && f < 1) { const rr = 10 + 120 * f, gr = g.createRadialGradient(cx, cy, 0, cx, cy, rr); gr.addColorStop(0, `rgba(255,255,255,${.9 * (1 - f)})`); gr.addColorStop(.4, `rgba(${C},${.5 * (1 - f)})`); gr.addColorStop(1, `rgba(${C},0)`); g.globalAlpha = 1; g.fillStyle = gr; g.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); }
+    // 0.58 – 1: the totals fly out to their cards
+    const v = (p - .58) / .36;
+    if (v > 0) {
+      g.font = '650 26px "Instrument Sans",system-ui,sans-serif';
+      tots.forEach((o, i) => { const q = Math.min(1, Math.max(0, v - i * .06) / .8), e2 = 1 - Math.pow(1 - q, 3), x = cx + (o.x - cx) * e2, y = cy + (o.y - cy) * e2 - Math.sin(q * Math.PI) * 40;
+        if (q <= 0) return; g.globalAlpha = q < 1 ? 1 : 0; g.shadowColor = `rgb(${C})`; g.shadowBlur = 16; g.fillStyle = '#fff'; g.fillText(o.n, x, y); g.shadowBlur = 0;
+        if (q >= 1 && !o.done) { o.done = true; o.el.classList.remove('mb-wait'); o.el.classList.add('mb-hit'); setTimeout(() => o.el.classList.remove('mb-hit'), 700); } });
+    }
+    g.globalAlpha = 1;
+    if (p < 1) requestAnimationFrame(step); else { cv.remove(); cards.forEach(c => c.classList.remove('mb-wait')); }
+  };
+  requestAnimationFrame(step);
+}
+
+/* ===== the eye of providence on Misses: opens, scans the page, settles ===== */
+function mbEye() {
+  const head = document.querySelector('#v-misses .pagehead'); if (!head) return;
+  let el = head.querySelector('.mb-eye');
+  if (!el) {
+    el = document.createElement('span'); el.className = 'mb-eye'; el.setAttribute('aria-hidden', 'true');
+    const rays = Array.from({ length: 16 }, (_, i) => { const a = i / 16 * Math.PI * 2, r0 = 52, r1 = i % 2 ? 60 : 66; return `<path d="M${(60 + Math.cos(a) * r0).toFixed(1)} ${(64 + Math.sin(a) * r0).toFixed(1)}L${(60 + Math.cos(a) * r1).toFixed(1)} ${(64 + Math.sin(a) * r1).toFixed(1)}" style="--i:${i}"/>`; }).join('');
+    el.innerHTML = `<svg viewBox="-8 -6 136 136"><defs><clipPath id="mbEyeClip"><path d="M30 70Q60 44 90 70Q60 96 30 70Z"/></clipPath></defs>
+      <g class="ry">${rays}</g><path class="tri" d="M60 10L112 104L8 104Z"/>
+      <g clip-path="url(#mbEyeClip)"><g class="iris"><circle cx="60" cy="70" r="12" class="ir"/><circle cx="60" cy="70" r="5.5" class="pu"/><circle cx="56" cy="66" r="2" class="gl"/></g>
+      <rect class="lid" x="28" y="42" width="64" height="56"/></g><path class="al" d="M30 70Q60 44 90 70Q60 96 30 70Z"/></svg>`;
+    head.appendChild(el);
+  }
+  el.classList.remove('play', 'still'); void el.offsetWidth; el.classList.add(mbOn() ? 'play' : 'still');
+}
+
+/* ===== wiring ===== */
+if (typeof moBg === 'function') { const mbBase = moBg; moBg = function () { mbBase(); setTimeout(mbgSync, 0); }; } // Decorations setting changes
+let mbQ = 0;
+new MutationObserver(() => { if (mbQ) return; mbQ = requestAnimationFrame(() => { mbQ = 0; mbSealsWatch(); }); }).observe(document.body, { childList: true, subtree: true });
+// the page may switch a frame later (page morph), so look again once it has
+let mbEyeFor = '';
+const mbAfterView = () => { mbgSync(); if (view === 'misses' && mbEyeFor !== location.hash) { mbEyeFor = location.hash; mbEye(); } if (view !== 'misses') mbEyeFor = ''; };
+addEventListener('hashchange', () => { mbEyeFor = ''; setTimeout(mbAfterView, 30); setTimeout(mbAfterView, 420); });
+BOOT.push(() => { setTimeout(() => { mbAfterView(); mbSealsWatch(); }, 0); });
+new MutationObserver(() => setTimeout(mbgSync, 0)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+;
+/* js/app/main.js */
+/* Start: decode the current match and show the page (loads last) */
+for (const job of BOOT) job();
+learn(); calibrate(); R = GE.analyze(S.game, engineSettings()); showView();
+// the "Analyzing" animation: once per session when the site opens on a match; with no match open it is skipped, so a sport switch never starts it
+if (fxWant) { fxWant = false; if (ready() && view === 'prediction') playAnalyzing(); }
+setTimeout(() => { try { if (seedTrack()) { renderTracker(); run(); } } catch (e) {} }, 400);
+;
