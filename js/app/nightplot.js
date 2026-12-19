@@ -1,0 +1,36 @@
+/* ---------- Plot of the night: the day's strongest official pick (highest share among clear leans still to play),
+   decoded once in the background and told in a few sentences from its own top links. Nothing here changes a pick. ---------- */
+const NP_CACHE = {};
+function npChoose() {
+  const now = Date.now();
+  return todayGames().list.filter(x => x.t > now && x.F?.lean && x.F.proj).sort((a, b) => b.F.proj[b.F.lean] - a.F.proj[a.F.lean])[0] || null;
+}
+const npDates = t => String(t || '').replace(/\s*\([A-Z][a-z]{2} [A-Z][a-z]{2} \d{1,2} \d{4} → [A-Z][a-z]{2} [A-Z][a-z]{2} \d{1,2} \d{4}\)/g, '');
+function npHit(h) { // '"Jesuit" = 21 (Reduction)' → and “Jesuit” sums to 21 in Reduction; a span → matching exactly 32 weeks before …
+  const gm = /^"(.+)" = (\d+) \((.+)\)$/.exec(h.t || '');
+  if (gm) return `and “${esc(gm[1])}” sums to <b class="num">${gm[2]}</b> in ${esc(gm[3])}`;
+  const t = npDates(h.t); return `matching ${esc(t.charAt(0).toLowerCase() + t.slice(1))}`;
+}
+function npStory(x) {
+  const key = x.p.id + '|' + (x.F.at || ''); if (NP_CACHE[key]) return NP_CACHE[key];
+  const g = loadGame(clone(x.p.game)), R2 = GE.analyze(g, officialSettings(g, 300, []));
+  const o = x.F.lean, O = R2.outcomes[o]; if (!O) return null;
+  const ms = [], used = new Set(); // the two strongest links that rest on different sources
+  for (const m of mByPts(O.matches || []).filter(m => mPts(m) > 0)) { const k = mHits(m)[0]?.t || m.e.t; if (used.has(k)) continue; used.add(k); ms.push(m); if (ms.length === 2) break; }
+  const h = g.home?.name || g.home, a = g.away?.name || g.away, lab = x.F.labels[o].replace(/ win$/, '');
+  const s = [`<p><b>${esc(h)}</b> host <b>${esc(a)}</b> on ${esc(R2.weekday)}, day <b class="num">${R2.doy}</b> of the year.</p>`];
+  ms.forEach(m => { const hh = mHits(m)[0]; s.push(`<p>${esc(m.e.t)}${hh ? `, ${npHit(hh)}` : ''}.</p>`); });
+  const sp = R2.scorerPick, f = sp && (sp.findings || []).slice().sort((p, q) => (q.w || 0) - (p.w || 0))[0];
+  if (sp) s.push(`<p>The name to watch is <b>${esc(sp.name)}</b>${f ? `: ${esc(npDates(f.text))}` : '.'}</p>`);
+  s.push(`<p class="np-end">The decode leans <b>${esc(lab)}</b>, <b class="num">${Math.round(x.F.proj[o] * 100)}%</b>.</p>`);
+  return (NP_CACHE[key] = { lab, html: s.join('') });
+}
+function npHTML() { return '<section class="np" id="npBox" hidden></section>'; }
+function npFill() {
+  const box = $('npBox'), x = npChoose(); if (!box || !x) return;
+  const go = () => { let st; try { st = npStory(x); } catch (e) { st = null; } if (!st || !box.isConnected) return;
+    box.innerHTML = `<h2 class="td-h">Plot of the night</h2><div class="np-card"><svg class="np-mark" viewBox="0 0 100 100" aria-hidden="true">${[[50, 50], ...[0, 1, 2, 3, 4, 5].map(i => [50 + 16 * Math.cos(i * Math.PI / 3), 50 + 16 * Math.sin(i * Math.PI / 3)])].map(([cx, cy]) => `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="16"/>`).join('')}<circle cx="50" cy="50" r="32"/></svg><div class="np-body">${st.html}</div>
+      <button type="button" class="np-open" data-today="${esc(x.p.id)}">Open the decode →</button></div>`;
+    box.hidden = false; };
+  (window.requestIdleCallback || (f => setTimeout(f, 300)))(go, { timeout: 1500 });
+}

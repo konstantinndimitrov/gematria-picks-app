@@ -31,6 +31,15 @@ function dxVerdictHTML(R, c) {
     <div class="dx-legend">${leg}</div>
   </div>`;
 }
+/* ---------- Why this pick: three short lines at the top (the two strongest links, then how far ahead it is).
+   The full lists stay in the tabs below. Static: no motion near the pick. ---------- */
+function dxWhyHTML(R) {
+  const o = R.lean || R.ranked[0], x = R.outcomes[o], rest = R.ranked.filter(k => k !== o), nx = rest.length ? R.outcomes[rest[0]] : null;
+  const ms = mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 2); if (!ms.length) return '';
+  const line = m => { const h = mHits(m)[0]; return `<li><span class="dw-n num">${nb(m.e.n)}</span><span><b>${esc(m.e.t)}</b>${h ? ` <span class="dw-eq">meets</span> ${dxHit(h)}` : ''}</span></li>`; };
+  const gap = nx ? `<li><span class="dw-n num">${pc(x.proj)}</span><span>${R.lean ? `Ahead of ${esc(nx.label)} (${pc(nx.proj)})` : `Too close to ${esc(nx.label)} (${pc(nx.proj)}) for a clear lean`}: ${x.matched} of ${x.total} of its numbers linked, ${nx.matched} of ${nx.total} for the other.</span></li>` : '';
+  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}${gap}</ol><button type="button" class="dw-more" data-dtab-go="why">All links →</button></section>`;
+}
 /* ---------- Swap check: two markers, never change the shares ----------
    Flip: the decode's top result is also the side with 60%+ of the public money, so the other side is marked.
    Name swap: the decode re-read with each team's names credited to the other picks the other result. */
