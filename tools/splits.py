@@ -79,6 +79,14 @@ def main():
     old = None
     try: old = json.load(open(OUT, encoding='utf-8'))
     except Exception: pass
+    # DraftKings drops a game once it starts: keep its last splits for 3 days, marked closed
+    now = datetime.now(timezone.utc)
+    for sp, evs in out['sports'].items():
+        have = {(e['home'], e['away'], e['when']) for e in evs}
+        for e in (old or {}).get('sports', {}).get(sp, []):
+            if (e['home'], e['away'], e['when']) in have: continue
+            e.setdefault('closed', now.strftime('%Y-%m-%dT%H:%M:%SZ'))
+            if (now - datetime.strptime(e['closed'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)).days < 3: evs.append(e)
     changed = not old or old.get('sports') != out['sports']
     if changed:
         out['updated'] = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')

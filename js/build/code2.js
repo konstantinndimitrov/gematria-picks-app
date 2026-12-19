@@ -6191,7 +6191,7 @@ function moneyHTML() {
   const best = bestML || bestT ? `By our estimate, the sportsbook does best if ${[bestML && `${moneyShort(bestML.sel)} win${/s$/.test(moneyShort(bestML.sel)) ? '' : 's'}`, bestT && `the game goes ${/^over/i.test(bestT.sel) ? 'over' : 'under'} ${bestT.sel.replace(/^\D+/, '')}`].filter(Boolean).join(' and ')}.` : '';
   const upd = MONEY_DATA.updated ? new Date(MONEY_DATA.updated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
   return `<div id="moneyCard" class="mn">
-    <h3>Follow the money</h3>
+    <h3>Follow the money${e.closed ? ' <small class="mn-closed">Last splits before the game</small>' : ''}</h3>
     ${e.markets.map(m => `<div class="mn-m"><div class="mn-h"><b>${esc(m.name)}</b><span><em style="color:${sideCol(m.rows[0].sel)}">${esc(moneyShort(m.rows[0].sel))}</em> <small>${esc(m.rows[0].odds)}</small> vs <em style="color:${sideCol(m.rows[1].sel)}">${esc(moneyShort(m.rows[1].sel))}</em> <small>${esc(m.rows[1].odds)}</small></span></div>
       ${bar('Bets', 'bets', m)}${bar('Money', 'money', m)}<p class="mn-say">${esc(moneySay(m))}</p></div>`).join('')}
     ${best ? `<p class="mn-best">${esc(best)}</p>` : ''}
