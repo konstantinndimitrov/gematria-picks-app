@@ -62,3 +62,9 @@
 }
 @media (max-width:420px){.nav a span{font-size:9.5px;letter-spacing:-.01em}.nav a{min-width:0;padding-left:0;padding-right:0}}
 .td-cover{position:fixed;inset:0;z-index:299;background:var(--bg-0);opacity:0;transition:opacity .18s var(--ease-out,ease);pointer-events:none}.td-cover.on{opacity:.96}
+
+/* live scores (live.js) */
+.td-num{font-family:var(--font-num);font-size:26px;font-weight:700;line-height:1;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.td-num.lead{color:var(--ink)}
+.td-num[hidden]{display:none}
+.td-final{color:var(--ink-2);font-weight:600}
