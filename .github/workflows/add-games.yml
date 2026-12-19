@@ -82,28 +82,38 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: python3 tools/discord_post.py --github
 
+      - name: Betting splits for Follow the money
+        id: splits
+        if: always()
+        continue-on-error: true
+        run: python3 tools/splits.py --github
+
       - name: Publish
-        if: always() && (steps.build.outputs.added != '' || steps.discord.outputs.posted == '1' || (steps.results.outputs.results != '' && steps.results.outputs.results != '0'))
+        if: always() && (steps.build.outputs.added != '' || steps.discord.outputs.posted == '1' || steps.splits.outputs.changed == '1' || (steps.results.outputs.results != '' && steps.results.outputs.results != '0'))
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 tools/bundle.py
           git add index.html js/matches js/data/official.js js/data/track-results.js js/build css/build.css
           if [ -f data/discord-posted.json ]; then git add data/discord-posted.json; fi
+          if [ -f data/splits.json ]; then git add data/splits.json; fi
           git diff --cached --quiet && exit 0
-          git commit -m "Auto: ${{ steps.build.outputs.added != '' && format('games for {0}', steps.build.outputs.date) || 'results' }}" -m "${{ steps.build.outputs.added }} ${{ steps.results.outputs.results }} results"
+          git commit -m "Auto: ${{ steps.build.outputs.added != '' && format('games for {0}', steps.build.outputs.date) || 'results and splits' }}" -m "${{ steps.build.outputs.added }} ${{ steps.results.outputs.results }} results"
           if ! git pull --rebase; then
             # main changed under us (e.g. a site update touched index.html): keep this run's data files,
             # take main as it is now, and rebuild the page's file list from the files (tools/bundle.py)
             git rebase --abort
             keep=$(mktemp -d); cp -r js/matches "$keep/"; cp js/data/official.js js/data/track-results.js "$keep/"
             if [ -f data/discord-posted.json ]; then cp data/discord-posted.json "$keep/"; fi
+            if [ -f data/splits.json ]; then cp data/splits.json "$keep/"; fi
             git reset --hard origin/main
             cp -r "$keep/matches" js/; cp "$keep/official.js" "$keep/track-results.js" js/data/
             if [ -f "$keep/discord-posted.json" ]; then mkdir -p data; cp "$keep/discord-posted.json" data/; fi
+            if [ -f "$keep/splits.json" ]; then mkdir -p data; cp "$keep/splits.json" data/; fi
             python3 tools/bundle.py
             git add index.html js/matches js/data/official.js js/data/track-results.js js/build css/build.css
             if [ -f data/discord-posted.json ]; then git add data/discord-posted.json; fi
+            if [ -f data/splits.json ]; then git add data/splits.json; fi
             git diff --cached --quiet || git commit -m "Auto: ${{ steps.build.outputs.date || 'results' }} (redone on top of main)"
           fi
           git push
