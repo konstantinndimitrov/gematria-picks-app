@@ -13,7 +13,7 @@ function todayGames() {
   const now = Date.now();
   const all = allPresets().filter(p => !p.game?.custom?.league && SECTIONS[p.game?.sport || 'epl']).map(p => ({ p, t: todayKick(p), F: typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null })).filter(x => !isNaN(x.t));
   // games from 3 h ago (still being played) up to the end of the next 36 h; if none, the next day that has games
-  let list = all.filter(x => x.t > now - 3 * 3600e3 && x.t < now + 36 * 3600e3);
+  let list = all.filter(x => x.t > now - 4 * 3600e3 && x.t < now + 36 * 3600e3); // from 4 h ago, so a finished game stays a while with its final score
   if (!list.length) { const next = all.filter(x => x.t > now).sort((a, b) => a.t - b.t)[0]; if (next) list = all.filter(x => new Date(x.t).toDateString() === new Date(next.t).toDateString()); }
   return { list: list.sort((a, b) => a.t - b.t), all };
 }
@@ -34,14 +34,16 @@ function renderToday() {
   const next = list.find(x => x.t > now) || list[0];
   const card = (x, big) => {
     const g = x.p.game, sp = g.sport || 'epl', h = g.home?.name || g.home, a = g.away?.name || g.away, pk = todayPick(x), res = todayResult(x);
-    const live = x.t <= now && x.t > now - 3 * 3600e3, when = live && !res ? '<span class="td-live">Live</span>' : `${todayDay(x.t)} · ${todayTime(x.t)}`;
-    const hit = res && pk ? (res.result === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : '';
+    const lv = typeof liveBits === 'function' ? liveBits(x, pk) : null;
+    const live = x.t <= now && x.t > now - 3 * 3600e3, when = lv ? lv.when : live && !res ? '<span class="td-live">Live</span>' : `${todayDay(x.t)} · ${todayTime(x.t)}`;
+    const hit = res && pk ? (res.result === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : lv?.hit || '';
+    const num = (v, i) => `<b class="td-num${lv && (i ? lv.as > lv.hs : lv.hs > lv.as) ? ' lead' : ''}"${lv ? '' : ' hidden'}>${lv ? v : ''}</b>`;
     const pickTxt = pk ? `<div class="td-pick"><span class="td-k">Pick</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${pk.lean ? '<span class="td-lean">Clear lean</span>' : ''}${hit}</div>${todayBar(pk.F)}`
       : '<div class="td-pick"><span class="td-k">Pick</span><b class="muted">Open to decode</b></div>';
     const extra = pk && (pk.score || pk.scorer) ? `<div class="td-extra">${pk.score ? `<span><span class="td-k">Score</span>${esc(pk.score)}</span>` : ''}${pk.scorer ? `<span><span class="td-k">Scorer</span>${esc(pk.scorer)}</span>` : ''}</div>` : '';
     return `<button type="button" class="td-card${big ? ' td-big' : ''}" data-today="${esc(x.p.id)}">
       <div class="td-top"><span class="td-sp">${SPORT_ICON[sp] || ''}${esc(SPORTS[sp]?.label || sp.toUpperCase())}</span><span class="td-when">${when}</span></div>
-      <div class="td-teams"><span class="td-tm">${todayLogo(sp, h, 'td-logo')}<b>${esc(h)}</b></span><span class="td-vs">vs</span><span class="td-tm">${todayLogo(sp, a, 'td-logo')}<b>${esc(a)}</b></span></div>
+      <div class="td-teams"><span class="td-tm">${todayLogo(sp, h, 'td-logo')}<b>${esc(h)}</b>${num(lv?.hs, 0)}</span><span class="td-vs">vs</span><span class="td-tm">${todayLogo(sp, a, 'td-logo')}<b>${esc(a)}</b>${num(lv?.as, 1)}</span></div>
       ${pickTxt}${extra}${big ? '<span class="td-open">Open the decode →</span>' : ''}</button>`;
   };
   // record from the track record: clear picks and all top picks
@@ -61,6 +63,7 @@ function renderToday() {
       <li><b>Numbers</b><span>Records, dates and spans for both teams before the game.</span></li>
       <li><b>Ciphers</b><span>Team, player and city names turned into numbers.</span></li>
       <li><b>Links</b><span>Where the two meet, each result collects points. The strongest is the pick.</span></li></ol></section>`;
+  if (typeof liveTick === 'function') liveTick();
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-today]'); if (!c) return;
