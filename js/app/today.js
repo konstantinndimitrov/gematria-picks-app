@@ -54,6 +54,7 @@ function renderToday() {
   const others = list.filter(x => x !== next), bySport = TODAY_SPORT_ORDER.map(sp => [sp, others.filter(x => (x.p.game.sport || 'epl') === sp)]).filter(([, a]) => a.length);
   el.innerHTML = `
     <header class="td-head"><div><h1>Today's picks</h1><p>Gematria decodes for every NHL, Premier League and NFL game. Tap a game to see why.</p></div></header>
+    ${typeof npHTML === 'function' ? npHTML() : ''}
     ${next ? `<section class="td-next"><h2 class="td-h">Next up</h2>${card(next, true)}</section>` : '<p class="empty">No games in the next day and a half.</p>'}
     ${bySport.map(([sp, a]) => `<section class="td-sec"><h2 class="td-h">${SPORT_ICON[sp] || ''}${esc(SECTIONS[sp])} <span class="muted">${a.length}</span></h2><div class="td-grid">${a.map(x => card(x)).join('')}</div></section>`).join('')}
     <section class="td-sec"><h2 class="td-h">Record so far</h2><div class="td-kpis">
@@ -64,6 +65,7 @@ function renderToday() {
       <li><b>Ciphers</b><span>Team, player and city names turned into numbers.</span></li>
       <li><b>Links</b><span>Where the two meet, each result collects points. The strongest is the pick.</span></li></ol></section>`;
   if (typeof liveTick === 'function') liveTick();
+  if (typeof npFill === 'function') npFill();
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-today]'); if (!c) return;

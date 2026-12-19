@@ -103,7 +103,7 @@ function renderPrediction() {
   const narrowNote = typeof missNarrow === 'function' && missNarrow().length ? `<p class="dx-note">Your settings are narrower than the official decode · <a href="#settings">Settings</a></p>` : '';
   body.innerHTML = `<section class="hero2 dx">
     ${dxHeadHTML(R, g)}
-    ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}
+    ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}${dxWhyHTML(R)}
       ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}
       ${narrowNote}</div>
       <div class="dx-right">${dxPastHTML(R)}${dxScoreHTML(R, c)}</div></div>` : `<div class="dx-left">${readout}</div>`}
@@ -169,6 +169,7 @@ function renderXref() {
 }
 $('predBody').addEventListener('click', e => {
   const dt = e.target.closest('[data-dtab]'); if (dt) { setDTab(dt.dataset.dtab); return; }
+  const dg = e.target.closest('[data-dtab-go]'); if (dg) { setDTab(dg.dataset.dtabGo); document.querySelector('.dash')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (e.target.closest('[data-more]')) { webMore = !webMore; webFocus = null; renderWhy(); return; }
   const w = e.target.closest('[data-why]');
   if (w) { whyTab = w.dataset.why; document.querySelectorAll('.oc,.rbar,.rrow,.dx-seg').forEach(b => b.setAttribute('aria-pressed', b.dataset.why === whyTab)); document.querySelectorAll('.orbit .arc').forEach(a => a.classList.toggle('on', a.dataset.why === whyTab)); arcPicked = true; document.querySelector('.orbit')?.classList.add('picked'); if (!w.closest('#whyCard')) setDTab('map'); renderWhy(); if (w.classList.contains('oc') || w.classList.contains('rbar') || w.classList.contains('rrow') || w.classList.contains('dx-seg') || w.classList.contains('link')) $('whyCard')?.scrollIntoView?.({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }

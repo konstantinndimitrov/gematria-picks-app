@@ -127,3 +127,14 @@
 @keyframes mmFade{to{opacity:.8}}
 @keyframes mmPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.tr-s,.tr-a,.smap .scell,.mm-fig svg.mmg *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+
+/* Why this pick: three lines under the pick (decode-ui.js dxWhyHTML) */
+.dx-why{margin-top:var(--s4);padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--r3);background:color-mix(in srgb,var(--bg-2) calc(100% - var(--card-see,0%)),transparent)}
+.dx-why h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:.02em}
+.dx-why ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dx-why li{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:baseline;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.dx-why li b{color:var(--ink);font-weight:600}
+.dw-n{font-family:var(--font-num);font-size:16px;font-weight:700;color:var(--accent);text-align:right}
+.dw-eq{color:var(--ink-3)}
+.dx-why .ms-step{color:var(--ink-3)}
+.dw-more{margin-top:10px;padding:0;min-height:0;border:0;background:none;font-size:13px;font-weight:600;color:var(--accent);cursor:pointer}
