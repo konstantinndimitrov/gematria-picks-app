@@ -21,6 +21,8 @@ function renderSettings() {
     ['nameDay', 'Match-day boost', 'Name equals a date number or his span'],
     ['playerSpans', 'Need a timespan', 'Words alone don’t count'],
     ['playerWide', 'Wider sources', 'Own team name, founding date, all events'],
+    ['birthLinks', 'Birth ties', 'Born N days after his coach, teammates, event births; draft pick'],
+    ['nameTrans', 'Name translations', 'George = Jorge, John = Juan'],
     ['stories', 'Name stories', 'A symbol in the name brings its words and dates'],
     ['twins', 'Birthday twins', 'Famous people born the same day'],
     ['clubsOn', 'Club history', 'Founded, stadium, trophies (also feeds the result)']]))}
