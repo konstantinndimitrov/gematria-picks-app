@@ -1,9 +1,9 @@
-/* Sport sections: each sport has its own accent colour, header switcher and Teams page (js/app/league.js) */
-:root[data-sport=nhl]{--accent:#7CC8F8;--accent-2:#A5DBFF;--accent-ink:#06141F;--accent-soft:rgba(124,200,248,.13);--accent-line:rgba(124,200,248,.42);--sport-a:#7CC8F8;--sport-b:#E8424F}
-:root[data-sport=mlb]{--accent:#F2A65A;--accent-2:#F7C08A;--accent-ink:#1F1206;--accent-soft:rgba(242,166,90,.13);--accent-line:rgba(242,166,90,.42);--sport-a:#F2A65A;--sport-b:#3F7DE0}
+/* Sport sections: one site accent (#C0C9E8, app.css) for every sport; each sport keeps its decoration colours (--sport-a/-b), header switcher and Teams page (js/app/league.js) */
+:root[data-sport=nhl]{--sport-a:#7CC8F8;--sport-b:#E8424F}
+:root[data-sport=mlb]{--sport-a:#F2A65A;--sport-b:#3F7DE0}
 :root[data-sport=epl]{--sport-a:#A78BFA;--sport-b:#3ED08A}
-:root[data-theme=light][data-sport=nhl]{--accent:#0A6FB5;--accent-2:#08599A;--accent-ink:#fff;--accent-soft:rgba(10,111,181,.09);--accent-line:rgba(10,111,181,.35);--sport-a:#0A6FB5}
-:root[data-theme=light][data-sport=mlb]{--accent:#B4530F;--accent-2:#97450C;--accent-ink:#fff;--accent-soft:rgba(180,83,15,.09);--accent-line:rgba(180,83,15,.35);--sport-a:#B4530F}
+:root[data-theme=light][data-sport=nhl]{--sport-a:#0A6FB5}
+:root[data-theme=light][data-sport=mlb]{--sport-a:#B4530F}
 :root[data-theme=light][data-sport=epl]{--sport-a:#5B3FD0}
 
 /* decorations: ice for hockey, clay and grass for baseball */
