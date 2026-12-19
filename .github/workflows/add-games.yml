@@ -1,5 +1,6 @@
 # Adds the day's NHL and Premier League games to the site and publishes them.
-# Runs every 10 minutes:
+# Runs twice an hour (GitHub may start it late):
+# - every run adds final scores and scorers of finished games to the Track record (tools/add_results.py);
 # - from 05:40 Bulgarian time it builds every game of the day that has no file yet
 #   (NHL games whose teams are still playing the night before wait for a later run);
 # - all day it swaps in line-ups once they are published: Premier League XIs about an
@@ -10,7 +11,12 @@ name: Add today's games
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    # GitHub starts scheduled runs late or skips them when it is busy (the old every-10-minutes
+    # schedule ran only every 3-6 hours). Odd minutes avoid the busy top of the hour, and two
+    # extra times cover the 05:40 Sofia morning build.
+    - cron: '7,37 * * * *'
+    - cron: '43 3 * * *'
+    - cron: '13 4 * * *'
   workflow_dispatch:
     inputs:
       date:
@@ -45,6 +51,11 @@ jobs:
           key: api-${{ github.run_id }}
           restore-keys: api-
 
+      - name: Add results of finished games to the Track record
+        id: results
+        continue-on-error: true
+        run: python3 tools/add_results.py --github
+
       - name: Build match files
         id: build
         run: |
@@ -60,11 +71,11 @@ jobs:
         run: python3 tools/check.py "${{ steps.build.outputs.added }}"
 
       - name: Publish
-        if: steps.build.outputs.added != ''
+        if: always() && (steps.build.outputs.added != '' || (steps.results.outputs.results != '' && steps.results.outputs.results != '0'))
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html js/matches js/data/official.js
-          git commit -m "Auto: games for ${{ steps.build.outputs.date }}" -m "${{ steps.build.outputs.added }}"
+          git add index.html js/matches js/data/official.js js/data/track-results.js
+          git commit -m "Auto: ${{ steps.build.outputs.added != '' && format('games for {0}', steps.build.outputs.date) || 'results' }}" -m "${{ steps.build.outputs.added }} ${{ steps.results.outputs.results }} results"
           git pull --rebase
           git push
