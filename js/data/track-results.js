@@ -74,5 +74,13 @@ const TRACK_RESULTS = [
   {"id": "ottawa-senators-chicago-blackhawks-2026-12-18", "h": 1, "a": 5, "scorers": ["Tyler Bertuzzi", "Oliver Moore", "Artyom Levshunov", "Andre Burakovsky", "Teuvo Teravainen"]},
   {"id": "philadelphia-flyers-detroit-red-wings-2026-12-18", "h": 5, "a": 2, "scorers": ["J.T. Compher", "Christian Dvorak", "Denver Barkey", "Keegan Kolesar", "Tyson Foerster", "Trevor Zegras"]},
   {"id": "pittsburgh-penguins-seattle-kraken-2026-12-18", "h": 5, "a": 4, "scorers": ["Hendrix Lapierre", "Jordan Eberle", "Tommy Novak", "Matty Beniers", "Rutger McGroarty", "Jacob Melanson", "Erik Karlsson"]},
-  {"id": "vegas-golden-knights-new-york-islanders-2026-12-18", "h": 2, "a": 3, "scorers": ["Emil Heineman", "Tomas Hertl", "Quinn Finley", "Mitch Marner", "Mathew Barzal"]}
+  {"id": "vegas-golden-knights-new-york-islanders-2026-12-18", "h": 2, "a": 3, "scorers": ["Emil Heineman", "Tomas Hertl", "Quinn Finley", "Mitch Marner", "Mathew Barzal"]},
+  {"id": "fulham-brentford-2026-12-12", "h": 0, "a": 2, "scorers": ["Jaidon Anthony", "Keane Lewis-Potter"]},
+  {"id": "ipswich-newcastle-2026-12-12", "h": 0, "a": 3, "scorers": ["Matias Fernandez-Pardo"]},
+  {"id": "liverpool-leeds-2026-12-12", "h": 0, "a": 0, "scorers": []},
+  {"id": "man-city-chelsea-2026-12-12", "h": 3, "a": 3, "scorers": ["Levi Colwill", "Erling Haaland", "Iliman Ndiaye", "Morgan Rogers", "Cole Palmer"]},
+  {"id": "coventry-aston-villa-2026-12-13", "h": 0, "a": 6, "scorers": ["Nicolas Jackson", "Johan Manzambi", "Alysson"]},
+  {"id": "bayern-munich-werder-bremen-2026-12-18", "h": 2, "a": 0, "scorers": ["Luis Díaz", "Dayot Upamecano"]},
+  {"id": "frosinone-lazio-2026-12-18", "h": 2, "a": 6, "scorers": ["Fisayo Dele-Bashiru", "Gustav Isaksen", "Nicolò Rovella", "Mattia Zaccagni", "Davide Frattesi", "Antonio Raimondo", "Romano Schmid"]},
+  {"id": "lecce-internazionale-2026-12-18", "h": 1, "a": 5, "scorers": ["Pio Esposito", "Nicolò Barella", "Willem Geubbels", "Marcus Thuram", "Ange-Yoan Bonny"]}
 ];
