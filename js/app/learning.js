@@ -1,8 +1,8 @@
 /* ---------- learned weights + projection calibration from the tracker ---------- */
-function learn() {
-  const st = {}, bt = S.set.useBt && S.set.bt;
+function learn(list) { // list: only these picks (Track record by sport); none = every pick, plus the back-test
+  const st = {}, bt = !list && S.set.useBt && S.set.bt;
   if (bt?.cats) for (const c in bt.cats) st[c] = { ...bt.cats[c] };
-  for (const p of S.picks) {
+  for (const p of (list || S.picks)) {
     if (!p.result || !p.raw) continue;
     for (const c of Object.keys(GE.CATS)) {
       const vals = p.outs.map(o => p.raw[o]?.[c] || 0), mx = Math.max(...vals);
