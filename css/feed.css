@@ -1,7 +1,7 @@
 /* ---------- feed ---------- */
 .feed-top{display:flex;flex-direction:column;gap:12px}
 .feed-add{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
-.feed-add .fld{flex:1;min-width:220px;max-width:360px}
+.feed-add .fld{flex:1;min-width:220px;max-width:460px}
 .feed-in{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;padding-left:10px;background:var(--bg-2,transparent)}
 .feed-in b{color:var(--ink-3);font-weight:500}
 .feed-in input{border:0;background:none;flex:1;min-width:0;outline:none;box-shadow:none}
@@ -19,8 +19,21 @@
 .feed-card>header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
 .feed-card>header a{font-size:var(--t-12);color:var(--ink-3);text-decoration:none}
 .feed-card>header a:hover{color:var(--ink)}
-.feed-tl{padding:4px 8px;min-height:120px}
-.feed-tl>a.twitter-timeline{display:block;padding:24px 8px;color:var(--ink-3);text-decoration:none;font-size:var(--t-13)}
-.feed-fail{padding:0 16px 14px}
+.feed-grid.one{grid-template-columns:minmax(0,620px)}
+.feed-add-in{display:flex;gap:8px;padding:12px 16px 4px}
+.feed-add-in input{flex:1;min-width:0}
+.feed-posts{display:flex;flex-direction:column;gap:6px;padding:8px 12px 14px}
+.feed-post .twitter-tweet{margin:0 auto!important}
+.feed-post blockquote.twitter-tweet{border:1px solid var(--line);border-radius:12px;padding:16px;margin:0;font-size:var(--t-13)}
+.feed-post blockquote.twitter-tweet a{color:var(--ink-3);text-decoration:none}
+.feed-post-foot{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 8px;font-size:var(--t-12)}
+.feed-post-foot a{color:var(--ink-3);text-decoration:none}
+.feed-post-foot a:hover{color:var(--ink)}
+.feed-rm{background:none;border:0;color:var(--ink-3);font-size:var(--t-12);padding:4px 6px;min-height:0}
+.feed-rm:hover{color:#e5484d}
+.feed-none{padding:6px 4px}
+.feed-chip b{font-weight:500;color:var(--ink-3);margin-left:2px}
+.feed-in{padding-left:0}
+.feed-in input{padding-left:10px}
 .feed-empty p{color:var(--ink-2)}
 @media (max-width:720px){.feed-grid{grid-template-columns:1fr}}
