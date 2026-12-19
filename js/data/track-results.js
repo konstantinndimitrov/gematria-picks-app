@@ -89,5 +89,6 @@ const TRACK_RESULTS = [
   {"id": "leeds-fulham-2026-12-19", "h": 3, "a": 0, "scorers": ["Dominic Calvert-Lewin", "Daniel James"]},
   {"id": "liverpool-tottenham-2026-12-19", "h": 2, "a": 1, "scorers": ["Cody Gakpo", "James Maddison"]},
   {"id": "manchester-city-hull-2026-12-19", "h": 2, "a": 1, "scorers": ["Erling Haaland", "Ilyas Ansah"]},
-  {"id": "new-jersey-devils-boston-bruins-2026-12-19", "h": 5, "a": 2, "scorers": ["JJ Peterka", "Arseny Gritsyuk", "Nico Hischier", "Anthony Mantha", "Luke Hughes", "Jonathan Aspirot", "Jack Hughes"]}
+  {"id": "new-jersey-devils-boston-bruins-2026-12-19", "h": 5, "a": 2, "scorers": ["JJ Peterka", "Arseny Gritsyuk", "Nico Hischier", "Anthony Mantha", "Luke Hughes", "Jonathan Aspirot", "Jack Hughes"]},
+  {"id": "edmonton-oilers-utah-mammoth-2026-12-19", "h": 3, "a": 2, "scorers": ["Mathieu Joseph", "Evan Bouchard", "John Marino", "Connor McDavid"]}
 ];
