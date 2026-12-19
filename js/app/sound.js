@@ -123,7 +123,7 @@ document.addEventListener('visibilitychange', () => { if (!SND.ctx) return; if (
 /* ---- Settings → Sound: listen to each option and pick one ---- */
 function sndSettingsHTML() {
   const row = (kind, k, label, cur) => `<div class="snd-opt${cur === k ? ' on' : ''}"><label><input type="radio" name="snd-${kind}" data-snd-pick="${kind}" value="${k}"${cur === k ? ' checked' : ''}>${label}</label>${k === 'none' ? '' : `<button type="button" class="snd-play" data-snd-play="${kind}" data-k="${k}" aria-label="Play ${label}">Play</button>`}</div>`;
-  return `<section class="setgroup" id="sndGroup"><header><h3>Sound</h3><p>Press Play to listen, then pick one. The speaker button turns all sound on or off.</p></header><div>
+  return `<section class="setgroup" id="sndGroup"><header><h3>Sound</h3><p>Play to listen, then pick. The speaker button turns sound on or off.</p></header><div>
     <div class="snd-cols"><div><b class="snd-h">Background music</b>${Object.entries(SND_MUSIC).map(([k, [l]]) => row('music', k, l, SND.musicK)).join('')}
       <label class="snd-vol">Music volume<input type="range" min="5" max="100" step="5" data-snd-vol value="${SND.vol}"></label></div>
     <div><b class="snd-h">Click sound</b>${Object.entries(SND_CLICKS).map(([k, [l]]) => row('click', k, l, SND.clickK)).join('')}</div></div>
