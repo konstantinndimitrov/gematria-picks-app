@@ -5938,11 +5938,13 @@ function myDecode(p) {
 let myBusy = false;
 function myRefresh(list, done) {
   if (myBusy) return; const sig = mySig(), now = Date.now();
-  const todo = list.filter(x => x.t > now && (!MY[x.p.id] || MY[x.p.id].sig !== sig)); if (!todo.length) return;
+  // games to play: (re)decode when missing or made with other settings. Games already started: never touch a pick frozen
+  // before kickoff; one that started before Today could decode it gets a late pick, shown but not counted in your record
+  const todo = list.filter(x => { const e = MY[x.p.id]; return x.t > now ? (!e || e.sig !== sig) : (!e || (e.late && e.sig !== sig)); }); if (!todo.length) return;
   myBusy = true; let changed = false;
   const step = () => {
     const x = todo.shift();
-    if (x && x.t > Date.now()) { try { const d = myDecode(x.p); if (d) { MY[x.p.id] = { ...d, sig, at: new Date().toISOString(), kick: new Date(x.t).toISOString(), sport: x.p.game.sport || 'epl', title: `${x.p.game.home?.name || x.p.game.home} vs ${x.p.game.away?.name || x.p.game.away}` }; changed = true; } } catch (e) {} }
+    if (x) { try { const d = myDecode(x.p); if (d) { MY[x.p.id] = { ...d, sig, late: x.t <= Date.now(), at: new Date().toISOString(), kick: new Date(x.t).toISOString(), sport: x.p.game.sport || 'epl', title: `${x.p.game.home?.name || x.p.game.home} vs ${x.p.game.away?.name || x.p.game.away}` }; changed = true; } } catch (e) {} }
     if (todo.length) (window.requestIdleCallback || (f => setTimeout(f, 60)))(step, { timeout: 800 });
     else { myBusy = false; if (changed) { mySave(); done && done(); } }
   };
@@ -5957,7 +5959,7 @@ function myScored() {
   for (const [id, e] of Object.entries(MY)) {
     let r = res.get(id); const L = typeof LIVE === 'object' && LIVE[id];
     if (!r && L?.state === 'post') r = { h: L.hs, a: L.as, scorers: null };
-    if (!r || Date.parse(e.kick) > Date.now()) continue;
+    if (!r || e.late || Date.parse(e.kick) > Date.now()) continue;
     let result = r.h > r.a ? 'home' : r.a > r.h ? 'away' : 'draw'; if (!e.outs.includes(result)) result = r.h > r.a ? 'home' : 'away';
     const F = typeof OFFICIAL === 'object' ? OFFICIAL[id] : null;
     out.push({ id, e, result, score: `${r.h}-${r.a}`, scored: e.scorer && r.scorers ? r.scorers.some(x => fold(x) === fold(e.scorer)) : null,
