@@ -1,33 +1,70 @@
 /* ---------- settings ---------- */
 function renderSettings() {
-  const st = S.set, flag = (k, l) => `<label><input type="checkbox" data-flag="${k}"${st[k] ? ' checked' : ''}>${l}</label>`;
-  const theme = document.documentElement.dataset.theme;
-  const group = (title, text, inner) => `<section class="setgroup"><header><h3>${title}</h3><p>${text}</p></header><div>${inner}</div></section>`;
-  $('setBody').innerHTML = `<div class="card"><div class="hd"><div><h2>Settings</h2><div class="sub">Defaults work. Change only to tune.</div></div></div>
-  ${group('Display', 'Which parts of the match page are shown.', `<div class="checks">${flag('mindMap', 'Show the Mind map tab')}</div>`)}
-  ${group('Ciphers', 'Which ciphers turn names and phrases into numbers.', `<div class="checks">${Object.entries(GE.CIPHERS).map(([k, x]) => `<label><input type="checkbox" data-cip="${k}"${st.ciphers[k] ? ' checked' : ''}>${x.name}</label>`).join('')}</div>
-    <div class="grid" style="margin-top:12px"><label>Satanic and Reverse Satanic count only from<input type="number" step="1" min="0" data-set="satMin" value="${st.satMin ?? 300}"></label></div>`)}
-  ${group('Players', 'Extra ways a player\'s name is read. These only affect goalscorers.', `<div class="checks">${[['nameForms', 'Read names in several forms (surname alone, Alex or Alexander, name + goal)'], ['strengthMix', 'Player strength mixes record numbers, gold/silver name links and season goals (one third each). Untick for record numbers only'], ['goalPhrases', 'Goalscorer phrases (name + Goalscorer, First Goalscorer, To Score; also without zeros, 430 is 43)'], ['nameDay', 'Boost a player whose name equals a match-day number or his own span'], ['twins', 'Birthday twins with the famous-people list (Library, Famous people)'], ['clubsOn', 'Club history: founded, stadium, trophies (Library, Clubs). This feeds the match result'], ['stories', 'Name stories: a symbol in the name (like Jesus) checks its words and dates (Messiah, Easter, eclipses)']].map(([k, l]) => flag(k, l)).join('')}</div>`)}
-  ${group('Linking', 'How one number can reach another.', `<div class="grid"><label>Link depth<select data-set="hops"><option value="0"${st.hops == 0 ? ' selected' : ''}>Exact matches only</option><option value="1"${st.hops == 1 ? ' selected' : ''}>One link (146 is the 111th composite)</option><option value="2"${st.hops == 2 ? ' selected' : ''}>Two links (146 to 111 to 81)</option></select></label>
-      <label>Ignore record numbers below<input type="number" data-set="minNum" value="${st.minNum}"></label>
-      <label>How much a one-link connection counts<select data-set="linkWeight">${[[0.5, 'Half of a direct match'], [0.75, 'Three quarters (default)'], [1, 'The same as a direct match']].map(([v, l]) => `<option value="${v}"${(st.linkWeight ?? 0.75) == v ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
-    <div class="checks" style="margin-top:12px">${[['composites', 'Composite links (38 is the 25th composite). Untick to remove every composite decode'], ['chains', 'Span chains (one span matching both the date and a result)'], ['primeChain', 'Prime chains (113 is the 30th prime, so 30 is checked too, and on while the number is prime)'], ['figurate', 'Triangular, square, star and pentagonal links'], ['perm', 'Rearranged digits (572 and 527)'], ['concat', 'Read records as numbers (10-3-2 becomes 1032)'], ['dropZeros', 'Drop zeros (602 becomes 62)'], ['digitSum', 'Digit sums (54 becomes 9)'], ['mirror', 'Mirror digits (52 and 25)'], ['inclusive', 'Count the end date in day spans']].map(([k, l]) => flag(k, l)).join('')}</div>`)}
-  ${group('Picks', 'When the app names a lean, a score or a scorer.', `<div class="grid"><label>Lead needed over the next result (points)<input type="number" step="1" data-set="leanGap" value="${st.leanGap}"></label>
-      <label>Lead a draw needs to be the pick (points)<input type="number" step="1" min="0" data-set="drawGap" value="${st.drawGap ?? 10}"></label>
-      <label>Strength needed for a lean (1 is strong)<input type="number" step="0.25" data-set="minZ" value="${st.minZ}"></label>
-      <label>Strength needed for a scorer pick<input type="number" step="0.25" data-set="scorerZ" value="${st.scorerZ}"></label>
-      <label>Scorer pick needs a goal within (days, 0 = off)<input type="number" step="1" min="0" data-set="formDays" value="${st.formDays ?? 45}"></label>
-      <label>Peak links in the decode<select data-set="peakW">${[[0, 'Marked only'], [1, 'Record counts twice (default)'], [2, 'Record counts three times']].map(([v, l]) => `<option value="${v}"${(st.peakW ?? 1) == v ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
-    <div class="checks" style="margin-top:12px">${[['scoresOn', 'Decode the score'], ['tune', 'Tune rule weights and percentages from my track record (off: the decode alone, untuned)'], ['affinity', 'A team\'s own names count more toward its own result'], ['playerSpans', 'Player links need a timespan to the match day (words alone don\'t count)'], ['playerWide', 'Players also use their own team\'s name, its founding date and every event']].map(([k, l]) => flag(k, l)).join('')}</div>`)}
-  ${group('What counts for the result', 'Sources that feed the match result. Players always count for goalscorers.', `<div class="checks">${[['teamUsesCoaches', 'Coaches\' names and dates'], ['teamUsesPlayers', 'Players\' names and dates'], ['useLib', 'The phrase library'], ['useEvents', 'The event library']].map(([k, l]) => flag(k, l)).join('')}</div>
-    <details style="margin-top:8px"><summary>Rule types</summary><div class="checks" style="margin-top:4px">${Object.entries(GE.CATS).map(([k, l]) => `<label><input type="checkbox" data-cat="${k}"${st.cats[k] !== false ? ' checked' : ''}>${l}${st.tune === true && LW[k] ? ` <span class="muted small num">×${LW[k].toFixed(2)}</span>` : ''}</label>`).join('')}</div></details>`)}
+  const st = S.set, theme = document.documentElement.dataset.theme;
+  // one row = short name + one short line + a switch
+  const tg = (attr, on, name, hint) => `<label class="tg"><span class="tg-t"><b>${name}</b>${hint ? `<small>${hint}</small>` : ''}</span><input type="checkbox" role="switch" ${attr}${on ? ' checked' : ''}><i class="tg-sw" aria-hidden="true"></i></label>`;
+  const flag = (k, name, hint) => tg(`data-flag="${k}"`, st[k], name, hint);
+  const flags = list => `<div class="tg-grid">${list.map(a => flag(...a)).join('')}</div>`;
+  const sel = (key, label, opts, cur) => `<label class="fld"><span>${label}</span><select data-set="${key}">${opts.map(([v, l]) => `<option value="${v}"${cur == v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
+  const num = (key, label, val, step = 1, min) => `<label class="fld"><span>${label}</span><input type="number" step="${step}"${min != null ? ` min="${min}"` : ''} data-set="${key}" value="${val}"></label>`;
+  const group = (id, title, text, inner) => `<section class="setgroup" id="set-${id}"><header><h3>${title}</h3><p>${text}</p></header><div>${inner}</div></section>`;
+  const nav = [['display', 'Display'], ['ciphers', 'Ciphers'], ['players', 'Players'], ['linking', 'Linking'], ['picks', 'Picks'], ['sources', 'Result sources'], ['sound', 'Sound'], ['data', 'Data']];
+  $('setBody').innerHTML = `<div class="card setcard"><div class="hd"><div><h2>Settings</h2><div class="sub">Defaults work. Change only to tune.</div></div></div>
+  <nav class="setnav" aria-label="Settings sections">${nav.map(([id, l]) => `<a href="#settings" data-jump="${id === 'sound' ? 'sndGroup' : 'set-' + id}">${l}</a>`).join('')}</nav>
+  ${group('display', 'Display', 'What the match page shows.', flags([['mindMap', 'Mind map tab', 'Show it on the match page']]))}
+  ${group('ciphers', 'Ciphers', 'Which ciphers turn words into numbers.', `<div class="chips">${Object.entries(GE.CIPHERS).map(([k, x]) => `<label class="chip"><input type="checkbox" data-cip="${k}"${st.ciphers[k] ? ' checked' : ''}><span>${x.name}</span></label>`).join('')}</div>
+    <div class="fld-row">${num('satMin', 'Satanic ciphers count from', st.satMin ?? 300, 1, 0)}</div>`)}
+  ${group('players', 'Players', 'How goalscorers are read.', flags([
+    ['nameForms', 'Name forms', 'Surname alone, Alex or Alexander, name + goal'],
+    ['goalPhrases', 'Goalscorer phrases', '“First Goalscorer”, “To Score”, zeros dropped'],
+    ['strengthMix', 'Mixed strength', 'Records, name links and goals, a third each'],
+    ['nameDay', 'Match-day boost', 'Name equals a date number or his span'],
+    ['playerSpans', 'Need a timespan', 'Words alone don’t count'],
+    ['playerWide', 'Wider sources', 'Own team name, founding date, all events'],
+    ['stories', 'Name stories', 'A symbol in the name brings its words and dates'],
+    ['twins', 'Birthday twins', 'Famous people born the same day'],
+    ['clubsOn', 'Club history', 'Founded, stadium, trophies (also feeds the result)']]))}
+  ${group('linking', 'Linking', 'How one number reaches another.', `<div class="fld-row">
+      ${sel('hops', 'Link depth', [[0, 'Exact only'], [1, '1 step (146 → 111)'], [2, '2 steps (146 → 111 → 81)']], st.hops)}
+      ${sel('linkWeight', 'A 1-step link is worth', [[0.5, 'Half'], [0.75, 'Three quarters (default)'], [1, 'A full match']], st.linkWeight ?? 0.75)}
+      ${num('minNum', 'Skip record numbers below', st.minNum)}</div>
+    ${flags([
+    ['composites', 'Composites', '38 is the 25th composite'],
+    ['primeChain', 'Prime chains', '113 is the 30th prime, so 30 counts'],
+    ['chains', 'Span chains', 'One span hits the date and a result'],
+    ['concat', 'Records as numbers', '10-3-2 → 1032'],
+    ['figurate', 'Shape numbers', 'Triangular, square, star, pentagonal'],
+    ['perm', 'Rearranged digits', '572 ↔ 527'],
+    ['mirror', 'Mirror digits', '52 ↔ 25'],
+    ['dropZeros', 'Drop zeros', '602 → 62'],
+    ['digitSum', 'Digit sums', '54 → 9'],
+    ['inclusive', 'Count the end day', 'Day spans include the match day']])}`)}
+  ${group('picks', 'Picks', 'When a lean, score or scorer is named.', `<div class="fld-row">
+      ${num('leanGap', 'Lean: lead over next (pts)', st.leanGap)}
+      ${num('drawGap', 'Draw: lead needed (pts)', st.drawGap ?? 10, 1, 0)}
+      ${num('minZ', 'Lean: min strength', st.minZ, 0.25)}
+      ${num('scorerZ', 'Scorer: min strength', st.scorerZ, 0.25)}
+      ${num('formDays', 'Scorer: goal within (days, 0 off)', st.formDays ?? 45, 1, 0)}
+      ${sel('peakW', 'Peak links', [[0, 'Marked only'], [1, 'Count twice (default)'], [2, 'Count three times']], st.peakW ?? 1)}</div>
+    ${flags([
+    ['scoresOn', 'Score decode', 'Read a final score'],
+    ['affinity', 'Own-name bonus', 'A team’s names count more for itself'],
+    ['tune', 'Tune from track record', 'Off keeps the decode untuned']])}`)}
+  ${group('sources', 'Result sources', 'What feeds the match result.', `${flags([
+    ['teamUsesCoaches', 'Coaches', 'Names and dates'],
+    ['teamUsesPlayers', 'Players', 'Names and dates'],
+    ['useLib', 'Phrase library', 'Your saved phrases'],
+    ['useEvents', 'Event library', 'Anniversaries and spans']])}
+    <details class="setmore"><summary>Rule types</summary><div class="tg-grid">${Object.entries(GE.CATS).map(([k, l]) => tg(`data-cat="${k}"`, st.cats[k] !== false, l + (st.tune === true && LW[k] ? ` <span class="muted small num">×${LW[k].toFixed(2)}</span>` : ''), '')).join('')}</div></details>`)}
   ${typeof sndSettingsHTML === 'function' ? sndSettingsHTML() : ''}
-  ${group('Data', 'Appearance, backups and resetting.', `<div class="grid"><label>Theme<select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label>
-      <label>Card see-through <span class="small muted" data-see-v>${cardSee()}%</span><input type="range" min="0" max="90" step="5" data-see value="${cardSee()}"></label>
-      <label>Decorations<select data-sact="decor">${[['on', 'On (snow from 1 Dec to 6 Jan)'], ['still', 'Still (no motion)'], ['off', 'Off']].map(([v, l]) => `<option value="${v}"${decorMode() === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button data-sact="backup">Download a backup</button><button data-sact="restore">Load a backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden><button data-sact="reset">${resetArmed ? 'Press again to reset settings' : 'Reset settings to defaults'}</button></div>
-    <p class="small muted" style="margin-top:8px">Your settings and library are saved in this browser after every change and stay through site updates. Each browser and device keeps its own copy: use a backup to move them. The backup holds your picks, settings and loaded matches. Resetting keeps your picks, matches and seasons.</p>`)}</div>`;
+  ${group('data', 'Data', 'Look, backups and reset.', `<div class="fld-row">
+      <label class="fld"><span>Theme</span><select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label>
+      <label class="fld"><span>Decorations</span><select data-sact="decor">${[['on', 'On (snow 1 Dec – 6 Jan)'], ['still', 'Still'], ['off', 'Off']].map(([v, l]) => `<option value="${v}"${decorMode() === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label class="fld"><span>Card see-through <b class="num" data-see-v>${cardSee()}%</b></span><input type="range" min="0" max="90" step="5" data-see value="${cardSee()}"></label></div>
+    <div class="set-btns"><button data-sact="backup">Download backup</button><button data-sact="restore">Load backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden><button data-sact="reset" class="${resetArmed ? 'warn' : ''}">${resetArmed ? 'Press again to reset' : 'Reset to defaults'}</button></div>
+    <p class="small muted set-note">Saved in this browser after every change. Use a backup to move to another device. Reset keeps your picks, matches and seasons.</p>`)}</div>`;
 }
+$('setBody').addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault(); document.getElementById(j.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 let resetArmed = false, resetT = null;
 $('setBody').addEventListener('click', e => {
   const b = e.target.closest('[data-sact]'); if (!b || b.tagName === 'SELECT') return;

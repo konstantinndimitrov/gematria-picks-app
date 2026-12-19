@@ -623,7 +623,7 @@ th{font-family:var(--font-num);font-size:11px;text-transform:uppercase;letter-sp
 td{transition:background-color var(--d2) var(--ease-out)}
 /* settings: display headings, no notes */
 .setgroup>header h3{font-family:var(--font-display);font-size:var(--t-16)}
-.setgroup>header p,.setgroup>header .muted{display:none}
+.setgroup>header .muted{display:none}
 /* setup: round step markers in the accent */
 .step{border-radius:50%;border-color:var(--accent-line);color:var(--accent)}
 .step.ok{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -883,3 +883,41 @@ html.ps-lock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.psheet[open],.psheet.closing,.psheet[open]::backdrop,.pc.back{animation:none!important}}
 .ps-more .nb{border-bottom:0}
+
+/* ---------- settings: compact switch rows ---------- */
+.setnav{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:calc(var(--topbar-h,56px) + 6px);z-index:3;padding:8px 0 10px;margin-bottom:4px;background:linear-gradient(var(--bg-1) 70%,transparent)}
+.setnav a{font-size:var(--t-12);padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+.setnav a:hover{color:var(--ink);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.setcard .setgroup{grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:var(--s4);padding:var(--s4) 0;scroll-margin-top:120px}
+.setcard .setgroup>header p{display:block;font-size:var(--t-12);color:var(--ink-3);margin-top:4px;line-height:1.35}
+.tg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.tg{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--ink) 3%,transparent);border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);cursor:pointer;transition:border-color .15s,background .15s;min-height:48px}
+.tg:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.tg-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tg-t b{font-size:var(--t-13);font-weight:600;color:var(--ink)}
+.tg-t small{font-size:var(--t-12);color:var(--ink-3);line-height:1.3}
+.tg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.tg-sw{flex:none;width:34px;height:20px;border-radius:999px;background:color-mix(in srgb,var(--ink) 18%,transparent);position:relative;transition:background .18s}
+.tg-sw::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--ink);transition:transform .18s cubic-bezier(.3,.7,.4,1)}
+.tg input:checked~.tg-sw{background:var(--accent)}
+.tg input:checked~.tg-sw::after{transform:translateX(14px);background:#fff}
+.tg input:focus-visible~.tg-sw{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;font-size:var(--t-12);padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink-3);transition:all .15s}
+.chip input:checked+span{color:var(--ink);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.fld-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:0 0 10px}
+.chips+.fld-row{margin-top:12px}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:var(--t-12);color:var(--ink-3)}
+.fld>span{display:flex;justify-content:space-between;gap:6px}
+.fld>span b{color:var(--ink);font-weight:600}
+.fld select,.fld input[type=number]{width:100%}
+.setmore{margin-top:10px}
+.setmore>summary{cursor:pointer;font-size:var(--t-12);color:var(--ink-2);padding:4px 0}
+.setmore .tg-grid{margin-top:6px}
+.set-btns{display:flex;gap:8px;flex-wrap:wrap}
+.set-btns .warn{border-color:#e5484d;color:#e5484d}
+.set-note{margin-top:8px}
+@media (max-width:720px){.setcard .setgroup{grid-template-columns:1fr;gap:10px}.tg-grid{grid-template-columns:1fr}.setnav{top:calc(var(--topbar-h,56px));flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.setnav a{flex:none}}
