@@ -138,9 +138,10 @@ const OFFICIAL = {
   "scorePick": "1-2",
   "scorer": "Brandon Thomas-Asante",
   "solid": [
-   "Jack Rudoni"
+   "Jack Rudoni",
+   "Justin Kluivert"
   ],
-  "at": "2026-12-19T09:12:47Z",
+  "at": "2026-12-19T14:57:03Z",
   "kick": "2026-12-19T15:00:00.000Z"
  },
  "brentford-newcastle-2026-12-19": {
@@ -564,22 +565,22 @@ const OFFICIAL = {
    "away": "Fulham win"
   },
   "proj": {
-   "home": 0.326,
-   "draw": 0.295,
+   "home": 0.328,
+   "draw": 0.293,
    "away": 0.379
   },
   "z": {
-   "home": 0.321,
-   "draw": 0.073,
-   "away": 0.694
+   "home": 0.436,
+   "draw": 0.152,
+   "away": 0.796
   },
   "lean": null,
   "scorePick": "1-2",
   "scorer": "Sean Longstaff",
   "solid": [
-   "Noah Okafor"
+   "Dominic Calvert-Lewin"
   ],
-  "at": "2026-12-19T09:12:47Z",
+  "at": "2026-12-19T14:57:03Z",
   "kick": "2026-12-19T15:00:00.000Z"
  },
  "liverpool-tottenham-2026-12-19": {
@@ -625,14 +626,14 @@ const OFFICIAL = {
    "away": "Hull City win"
   },
   "proj": {
-   "home": 0.195,
-   "draw": 0.507,
+   "home": 0.194,
+   "draw": 0.508,
    "away": 0.299
   },
   "z": {
-   "home": -1.101,
-   "draw": 1.291,
-   "away": -0.03
+   "home": -1.118,
+   "draw": 1.293,
+   "away": -0.034
   },
   "lean": "draw",
   "scorePick": "1-1",
@@ -640,7 +641,7 @@ const OFFICIAL = {
   "solid": [
    "Erling Haaland"
   ],
-  "at": "2026-12-19T09:12:47Z",
+  "at": "2026-12-19T14:57:03Z",
   "kick": "2026-12-19T15:00:00.000Z"
  },
  "minnesota-wild-anaheim-ducks-2026-12-18": {

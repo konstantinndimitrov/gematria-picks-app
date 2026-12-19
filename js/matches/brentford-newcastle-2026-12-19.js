@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "brentford-newcastle-2026-12-19",
  "title": "Brentford vs Newcastle United · Sat 19 Dec 2026",
- "notes": "Premier League, Sat 19 Dec 2026 12:30pm at the Gtech Community Stadium. Brentford 5th (25 pts, 6-7-2); last three: D 1-1 vs Arsenal (02/12), D 1-1 vs Manchester City (05/12), W 2-0 at Fulham (12/12). Newcastle United 10th (22 pts, 6-4-5); last three: W 2-1 vs Manchester United (02/12), L 0-1 vs Sunderland (06/12), W 3-0 at Ipswich Town (12/12). Line-ups not announced yet: players are everyone in each team's match-day squads (starting XI and substitutes, ESPN) of its last three league matches, Brentford since 2 Dec and Newcastle United since 2 Dec; the file is rebuilt once the line-ups are out. Records, positions, last win/draw/loss dates and every player's season league goals and last goal dates are counted from ESPN's results and match events this season (own goals not counted). Birth dates from ESPN; join dates and aliases carried over from earlier match files where the player appeared. Head-to-head dates not filled. Coaches carried over from each team's previous match file. Added automatically by the daily job.",
+ "notes": "Premier League, Sat 19 Dec 2026 12:30pm at the Gtech Community Stadium. Brentford 5th (25 pts, 6-7-2); last three: D 1-1 vs Arsenal (02/12), D 1-1 vs Manchester City (05/12), W 2-0 at Fulham (12/12). Newcastle United 6th (25 pts, 6-4-5); last three: W 2-1 vs Manchester United (02/12), L 0-1 vs Sunderland (06/12), W 3-0 at Ipswich Town (12/12). Players are both confirmed match-day squads (starting XI and substitutes, ESPN). Records, positions, last win/draw/loss dates and every player's season league goals and last goal dates are counted from ESPN's results and match events this season (own goals not counted). Birth dates from ESPN; join dates and aliases carried over from earlier match files where the player appeared. Head-to-head dates not filled. Coaches carried over from each team's previous match file. Added automatically by the daily job.",
  "game": {
   "sport": "epl",
   "date": "2026-12-19",
@@ -74,19 +74,6 @@ PRESETS.push({
     "signed": ""
    },
    {
-    "name": "Vitaly Janelt",
-    "role": "player",
-    "side": "home",
-    "jersey": 27,
-    "born": "1998-05-10",
-    "gs": 3,
-    "lastGoal": "2026-11-23",
-    "lastHome": "2026-11-23",
-    "lastAway": "",
-    "aliases": "",
-    "signed": ""
-   },
-   {
     "name": "Sepp van den Berg",
     "role": "player",
     "side": "home",
@@ -96,6 +83,19 @@ PRESETS.push({
     "lastGoal": "",
     "lastHome": "",
     "lastAway": "",
+    "aliases": "",
+    "signed": ""
+   },
+   {
+    "name": "Kristoffer Ajer",
+    "role": "player",
+    "side": "home",
+    "jersey": 20,
+    "born": "1998-04-17",
+    "gs": 2,
+    "lastGoal": "2026-11-28",
+    "lastHome": "",
+    "lastAway": "2026-11-28",
     "aliases": "",
     "signed": ""
    },
@@ -139,6 +139,19 @@ PRESETS.push({
     "signed": ""
    },
    {
+    "name": "Vitaly Janelt",
+    "role": "player",
+    "side": "home",
+    "jersey": 27,
+    "born": "1998-05-10",
+    "gs": 3,
+    "lastGoal": "2026-11-23",
+    "lastHome": "2026-11-23",
+    "lastAway": "",
+    "aliases": "",
+    "signed": ""
+   },
+   {
     "name": "Mamadou Sangare",
     "role": "player",
     "side": "home",
@@ -148,19 +161,6 @@ PRESETS.push({
     "lastGoal": "",
     "lastHome": "",
     "lastAway": "",
-    "aliases": "",
-    "signed": ""
-   },
-   {
-    "name": "Yehor Yarmoliuk",
-    "role": "player",
-    "side": "home",
-    "jersey": 6,
-    "born": "2004-03-01",
-    "gs": 1,
-    "lastGoal": "2026-10-10",
-    "lastHome": "",
-    "lastAway": "2026-10-10",
     "aliases": "",
     "signed": ""
    },
@@ -204,19 +204,6 @@ PRESETS.push({
     "signed": ""
    },
    {
-    "name": "Mathias Jensen",
-    "role": "player",
-    "side": "home",
-    "jersey": 8,
-    "born": "1996-01-01",
-    "gs": 0,
-    "lastGoal": "",
-    "lastHome": "",
-    "lastAway": "",
-    "aliases": "",
-    "signed": ""
-   },
-   {
     "name": "Kevin Schade",
     "role": "player",
     "side": "home",
@@ -230,37 +217,11 @@ PRESETS.push({
     "signed": ""
    },
    {
-    "name": "Kim Ji-Soo",
+    "name": "Gustavo Nunes",
     "role": "player",
     "side": "home",
-    "jersey": 36,
-    "born": "2004-12-24",
-    "gs": 0,
-    "lastGoal": "",
-    "lastHome": "",
-    "lastAway": "",
-    "aliases": "",
-    "signed": ""
-   },
-   {
-    "name": "Hakon Valdimarsson",
-    "role": "player",
-    "side": "home",
-    "jersey": 12,
-    "born": "2001-10-13",
-    "gs": 0,
-    "lastGoal": "",
-    "lastHome": "",
-    "lastAway": "",
-    "aliases": "",
-    "signed": ""
-   },
-   {
-    "name": "Antoni Milambo",
-    "role": "player",
-    "side": "home",
-    "jersey": 17,
-    "born": "2005-04-03",
+    "jersey": 39,
+    "born": "2005-11-20",
     "gs": 0,
     "lastGoal": "",
     "lastHome": "",
@@ -282,19 +243,6 @@ PRESETS.push({
     "signed": ""
    },
    {
-    "name": "Josh Dasilva",
-    "role": "player",
-    "side": "home",
-    "jersey": 10,
-    "born": "1998-10-23",
-    "gs": 0,
-    "lastGoal": "",
-    "lastHome": "",
-    "lastAway": "",
-    "aliases": "",
-    "signed": ""
-   },
-   {
     "name": "Fabio Carvalho",
     "role": "player",
     "side": "home",
@@ -308,11 +256,11 @@ PRESETS.push({
     "signed": ""
    },
    {
-    "name": "Gustavo Nunes",
+    "name": "Mathias Jensen",
     "role": "player",
     "side": "home",
-    "jersey": 39,
-    "born": "2005-11-20",
+    "jersey": 8,
+    "born": "1996-01-01",
     "gs": 0,
     "lastGoal": "",
     "lastHome": "",
@@ -321,24 +269,11 @@ PRESETS.push({
     "signed": ""
    },
    {
-    "name": "Kristoffer Ajer",
+    "name": "Kim Ji-Soo",
     "role": "player",
     "side": "home",
-    "jersey": 20,
-    "born": "1998-04-17",
-    "gs": 2,
-    "lastGoal": "2026-11-28",
-    "lastHome": "",
-    "lastAway": "2026-11-28",
-    "aliases": "",
-    "signed": ""
-   },
-   {
-    "name": "Jannik Schuster",
-    "role": "player",
-    "side": "home",
-    "jersey": 44,
-    "born": "2006-05-16",
+    "jersey": 36,
+    "born": "2004-12-24",
     "gs": 0,
     "lastGoal": "",
     "lastHome": "",
@@ -347,11 +282,37 @@ PRESETS.push({
     "signed": ""
    },
    {
-    "name": "Benjamin Fredrick",
+    "name": "Yehor Yarmoliuk",
     "role": "player",
     "side": "home",
-    "jersey": 48,
-    "born": "2005-05-28",
+    "jersey": 6,
+    "born": "2004-03-01",
+    "gs": 1,
+    "lastGoal": "2026-10-10",
+    "lastHome": "",
+    "lastAway": "2026-10-10",
+    "aliases": "",
+    "signed": ""
+   },
+   {
+    "name": "Josh Dasilva",
+    "role": "player",
+    "side": "home",
+    "jersey": 10,
+    "born": "1998-10-23",
+    "gs": 0,
+    "lastGoal": "",
+    "lastHome": "",
+    "lastAway": "",
+    "aliases": "",
+    "signed": ""
+   },
+   {
+    "name": "Hakon Valdimarsson",
+    "role": "player",
+    "side": "home",
+    "jersey": 12,
+    "born": "2001-10-13",
     "gs": 0,
     "lastGoal": "",
     "lastHome": "",
@@ -425,15 +386,28 @@ PRESETS.push({
     "signed": ""
    },
    {
-    "name": "Jacob Murphy",
+    "name": "Joelinton",
     "role": "player",
     "side": "away",
-    "jersey": 23,
-    "born": "1995-02-24",
-    "gs": 1,
-    "lastGoal": "2026-11-07",
+    "jersey": 7,
+    "born": "1996-08-14",
+    "gs": 0,
+    "lastGoal": "",
     "lastHome": "",
-    "lastAway": "2026-11-07",
+    "lastAway": "",
+    "aliases": "Joelinton Cassio Apolinario de Lira",
+    "signed": ""
+   },
+   {
+    "name": "Jacob Ramsey",
+    "role": "player",
+    "side": "away",
+    "jersey": 41,
+    "born": "2001-05-28",
+    "gs": 1,
+    "lastGoal": "2026-09-05",
+    "lastHome": "2026-09-05",
+    "lastAway": "",
     "aliases": "",
     "signed": ""
    },
@@ -446,19 +420,6 @@ PRESETS.push({
     "gs": 0,
     "lastGoal": "",
     "lastHome": "",
-    "lastAway": "",
-    "aliases": "",
-    "signed": ""
-   },
-   {
-    "name": "Jacob Ramsey",
-    "role": "player",
-    "side": "away",
-    "jersey": 41,
-    "born": "2001-05-28",
-    "gs": 1,
-    "lastGoal": "2026-09-05",
-    "lastHome": "2026-09-05",
     "lastAway": "",
     "aliases": "",
     "signed": ""
@@ -490,16 +451,16 @@ PRESETS.push({
     "signed": ""
    },
    {
-    "name": "Joelinton",
+    "name": "Jacob Murphy",
     "role": "player",
     "side": "away",
-    "jersey": 7,
-    "born": "1996-08-14",
-    "gs": 0,
-    "lastGoal": "",
+    "jersey": 23,
+    "born": "1995-02-24",
+    "gs": 1,
+    "lastGoal": "2026-11-07",
     "lastHome": "",
-    "lastAway": "",
-    "aliases": "Joelinton Cassio Apolinario de Lira",
+    "lastAway": "2026-11-07",
+    "aliases": "",
     "signed": ""
    },
    {
@@ -508,32 +469,6 @@ PRESETS.push({
     "side": "away",
     "jersey": 8,
     "born": "2006-07-14",
-    "gs": 0,
-    "lastGoal": "",
-    "lastHome": "",
-    "lastAway": "",
-    "aliases": "",
-    "signed": ""
-   },
-   {
-    "name": "Sven Botman",
-    "role": "player",
-    "side": "away",
-    "jersey": 4,
-    "born": "2000-01-12",
-    "gs": 1,
-    "lastGoal": "2026-10-12",
-    "lastHome": "",
-    "lastAway": "2026-10-12",
-    "aliases": "",
-    "signed": ""
-   },
-   {
-    "name": "Sean Steur",
-    "role": "player",
-    "side": "away",
-    "jersey": 14,
-    "born": "2008-01-11",
     "gs": 0,
     "lastGoal": "",
     "lastHome": "",
@@ -555,28 +490,15 @@ PRESETS.push({
     "signed": ""
    },
    {
-    "name": "William Osula",
+    "name": "Anthony Elanga",
     "role": "player",
     "side": "away",
-    "jersey": 10,
-    "born": "2003-08-04",
-    "gs": 1,
-    "lastGoal": "2026-10-25",
-    "lastHome": "",
-    "lastAway": "2026-10-25",
-    "aliases": "",
-    "signed": ""
-   },
-   {
-    "name": "Afner Bernardinho Ca",
-    "role": "player",
-    "side": "away",
-    "jersey": 54,
-    "born": "",
-    "gs": 0,
-    "lastGoal": "",
-    "lastHome": "",
-    "lastAway": "",
+    "jersey": 19,
+    "born": "2002-04-27",
+    "gs": 2,
+    "lastGoal": "2026-08-29",
+    "lastHome": "2026-08-23",
+    "lastAway": "2026-08-29",
     "aliases": "",
     "signed": ""
    },
@@ -607,28 +529,15 @@ PRESETS.push({
     "signed": ""
    },
    {
-    "name": "Nick Pope",
+    "name": "Sven Botman",
     "role": "player",
     "side": "away",
-    "jersey": 1,
-    "born": "1992-04-19",
-    "gs": 0,
-    "lastGoal": "",
+    "jersey": 4,
+    "born": "2000-01-12",
+    "gs": 1,
+    "lastGoal": "2026-10-12",
     "lastHome": "",
-    "lastAway": "",
-    "aliases": "",
-    "signed": ""
-   },
-   {
-    "name": "Tino Livramento",
-    "role": "player",
-    "side": "away",
-    "jersey": 2,
-    "born": "2002-11-12",
-    "gs": 0,
-    "lastGoal": "",
-    "lastHome": "",
-    "lastAway": "",
+    "lastAway": "2026-10-12",
     "aliases": "",
     "signed": ""
    },
@@ -646,28 +555,28 @@ PRESETS.push({
     "signed": ""
    },
    {
-    "name": "Anthony Elanga",
+    "name": "Nick Pope",
     "role": "player",
     "side": "away",
-    "jersey": 19,
-    "born": "2002-04-27",
-    "gs": 2,
-    "lastGoal": "2026-08-29",
-    "lastHome": "2026-08-23",
-    "lastAway": "2026-08-29",
-    "aliases": "",
-    "signed": ""
-   },
-   {
-    "name": "Amar Dedic",
-    "role": "player",
-    "side": "away",
-    "jersey": 37,
-    "born": "2002-08-18",
+    "jersey": 1,
+    "born": "1992-04-19",
     "gs": 0,
     "lastGoal": "",
     "lastHome": "",
     "lastAway": "",
+    "aliases": "",
+    "signed": ""
+   },
+   {
+    "name": "William Osula",
+    "role": "player",
+    "side": "away",
+    "jersey": 10,
+    "born": "2003-08-04",
+    "gs": 1,
+    "lastGoal": "2026-10-25",
+    "lastHome": "",
+    "lastAway": "2026-10-25",
     "aliases": "",
     "signed": ""
    }
@@ -731,7 +640,7 @@ PRESETS.push({
    },
    {
     "label": "Newcastle United league position",
-    "value": 10
+    "value": 6
    },
    {
     "label": "Brentford points",
@@ -739,7 +648,7 @@ PRESETS.push({
    },
    {
     "label": "Newcastle United points",
-    "value": 22
+    "value": 25
    }
   ]
  }
