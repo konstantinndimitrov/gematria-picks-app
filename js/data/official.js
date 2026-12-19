@@ -611,7 +611,7 @@ const OFFICIAL = {
    "Bradley Barcola",
    "Dominik Szoboszlai"
   ],
-  "at": "2026-12-19T09:12:47Z",
+  "at": "2026-12-19T16:43:33Z",
   "kick": "2026-12-19T17:30:00.000Z"
  },
  "manchester-city-hull-2026-12-19": {
