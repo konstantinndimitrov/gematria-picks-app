@@ -59,7 +59,7 @@ function guardDraw(ctx, g) {
   const sum = fxClamp((t - T.sum[0]) / (T.sum[1] - T.sum[0])), solid = fxEase((t - T.sum[1] + 1000) / 1000);
   const raise = fxInOut((t - T.verd[0]) / 1000), beam = fxClamp((t - T.verd[0] - 700) / 1100);
   const pres = g.k, star = C.glow ? '#eaf6ff' : C.acc;
-  const [pvx, pvy] = [toX(GUARD_PIVOT[0]), toY(GUARD_PIVOT[1])], rot = Math.PI * raise, sc = 1 - .26 * raise, cr = Math.cos(rot) * sc, sr = Math.sin(rot) * sc; // the raised blade tilts away from us, so it reads shorter and stays inside the frame
+  const [pvx, pvy] = [toX(GUARD_PIVOT[0]), toY(GUARD_PIVOT[1])], rot = Math.PI * raise + (g.tilt || 0) * raise, sc = 1 - .26 * raise, cr = Math.cos(rot) * sc, sr = Math.sin(rot) * sc; // the raised blade tilts away from us, so it reads shorter and stays inside the frame
   const swX = p => pvx + (toX(p.x) - pvx) * cr - (toY(p.y) - pvy) * sr, swY = p => pvy + (toX(p.x) - pvx) * sr + (toY(p.y) - pvy) * cr;
   const lw = Math.max(.6, s * .0012), rOf = p => s * (.0014 + .0018 * p.b);
   // a faint aura behind him
@@ -119,18 +119,23 @@ function guardDraw(ctx, g) {
     const ey = toY(74), pulse = .55 + .45 * Math.sin(t * .0022), eyeA = solid * pres * (.4 + .6 * Math.max(raise, .5 * pulse));
     for (const dx of [-9, 9]) { const x = toX(100 + dx); g.halo(x, ey, s * .016, C.gold, eyeA, true); ctx.globalAlpha = eyeA; g.dot(x, ey, s * .0026, '#fff4d6'); }
   }
-  // the blade's light: from the raised tip to the picked team
-  if (raise >= 1 && beam > 0) {
-    const tipX = pvx, tipY = pvy - (404 - GUARD_PIVOT[1]) * k * sc;
-    g.halo(tipX, tipY, s * .08, '#ffffff', Math.sin(Math.min(1, beam * 1.4) * Math.PI) * .9 + .15, true);
-    if (g.target) {
-      const [tx, ty] = g.target, q = fxEase(beam * 1.5), ex = tipX + (tx - tipX) * q, ey2 = tipY + (ty - tipY) * q, fade = 1 - fxClamp((beam - .7) / .3);
-      ctx.lineCap = 'round'; ctx.globalCompositeOperation = C.glow ? 'lighter' : 'source-over';
-      for (const [w, a, col] of [[s * .03, .18, g.col], [s * .012, .45, g.col], [s * .004, 1, '#ffffff']]) { ctx.globalAlpha = fade * a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(ex, ey2); ctx.stroke(); }
-      ctx.globalAlpha = fade; g.dot(ex, ey2, s * .006, '#fff'); ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt';
-      g.halo(ex, ey2, s * .04, g.col, fade * .8);
-      if (q >= 1) { const hit = fxClamp((beam - .66) / .34), rr = s * (.03 + .12 * fxEase(hit)); ctx.globalAlpha = (1 - hit) * .9; ctx.strokeStyle = g.col; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(tx, ty, rr, 0, TAU); ctx.stroke(); }
-    }
+  // where the tip is, for the beams (guardBeams)
+  if (raise > 0) { const L2 = (404 - GUARD_PIVOT[1]) * k; K.tip = [pvx - L2 * sr, pvy + L2 * cr]; } else K.tip = null;
+  ctx.globalAlpha = 1;
+}
+
+/* the blade's light, drawn over everything: from the tip to each target. g: { s, t, C, cache (with .tip), halo, dot, beams: [{x,y,col,q,fade}], hold } */
+function guardBeams(ctx, g) {
+  const tip = g.cache.tip, { s, t, C } = g; if (!tip) return;
+  const [tipX, tipY] = tip;
+  if (g.hold > 0) g.halo(tipX, tipY, s * .05, C.acc2, g.hold * (.45 + .25 * Math.sin(t * .004)), true); // the raised blade waits, glowing
+  for (const b of g.beams) {
+    g.halo(tipX, tipY, s * .08, '#ffffff', b.fade * (.4 + .5 * Math.sin(Math.min(1, b.q) * Math.PI)), true);
+    const ex = tipX + (b.x - tipX) * b.q, ey = tipY + (b.y - tipY) * b.q;
+    ctx.lineCap = 'round'; ctx.globalCompositeOperation = C.glow ? 'lighter' : 'source-over';
+    for (const [w, a, col] of [[s * .03, .18, b.col], [s * .012, .45, b.col], [s * .004, 1, '#ffffff']]) { ctx.globalAlpha = b.fade * a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(ex, ey); ctx.stroke(); }
+    ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt';
+    g.halo(ex, ey, s * .05, b.col, b.fade * .9, true); ctx.globalAlpha = b.fade; g.dot(ex, ey, s * .006, '#fff');
   }
   ctx.globalAlpha = 1;
 }
