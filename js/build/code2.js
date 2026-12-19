@@ -2811,6 +2811,7 @@ function renderTracker() {
   const PK = sel === 'all' ? ALL : ALL.filter(p => pickSport(p) === sel);
   const sw = $('trSport'); if (sw) sw.innerHTML = sports.length > 1 ? [['all', 'All sports', ALL.length], ...sports.map(k => [k, SECTIONS[k], counts[k]])].map(([k, l, n]) => `<button type="button" role="tab" data-tr-sport="${k}" aria-selected="${sel === k}">${esc(l)} <span class="num">${n}</span></button>`).join('') : '';
   const st = learn(sel === 'all' ? undefined : PK);
+  const mr = $('myRec'); if (mr && typeof myRecordHTML === 'function') mr.innerHTML = myRecordHTML(sel);
   const done = PK.filter(p => p.result), leaned = done.filter(p => p.lean), hits = leaned.filter(p => p.lean === p.result).length;
   const chanceHits = leaned.reduce((t, p) => t + 1 / p.outs.length, 0);
   const sp = PK.filter(p => p.scorer && p.scored != null), sh = sp.filter(p => p.scored).length;
@@ -5843,10 +5844,11 @@ function todayGames() {
   if (!list.length) { const next = all.filter(x => x.t > now).sort((a, b) => a.t - b.t)[0]; if (next) list = all.filter(x => new Date(x.t).toDateString() === new Date(next.t).toDateString()); }
   return { list: list.sort((a, b) => a.t - b.t), all };
 }
-function todayPick(x) {
-  const F = x.F; if (!F?.proj) return null;
-  const top = F.outs.slice().sort((a, b) => F.proj[b] - F.proj[a])[0];
-  return { top, label: F.labels[top].replace(/ win$/, ''), share: F.proj[top], lean: F.lean, score: F.scorePick, scorer: F.scorer, F };
+function todayPick(x) { // your settings' pick (mypicks.js) when there is one, else the official one
+  const O = x.F?.proj ? x.F : null, M = typeof MY === 'object' && MY[x.p.id]?.proj ? MY[x.p.id] : null, F = M || O; if (!F) return null;
+  const tp = E => E.outs.slice().sort((a, b) => E.proj[b] - E.proj[a])[0], top = tp(F), otop = O && tp(O);
+  return { top, label: F.labels[top].replace(/ win$/, ''), share: F.proj[top], lean: F.lean, score: F.scorePick, scorer: F.scorer, F, mine: !!M,
+    offLabel: M && O && otop !== top ? O.labels[otop].replace(/ win$/, '') : '' };
 }
 function todayResult(x) { const r = (S.picks || []).find(q => q.id === x.p.id); return r?.result ? r : null; }
 function todayLogo(sp, n, cls) { const u = teamLogo(sp, n); return u ? `<img class="${cls}" src="${u}" alt="" decoding="async" onerror="this.remove()">` : `<span class="${cls} td-mono">${esc((n || '?').slice(0, 1))}</span>`; }
@@ -5864,7 +5866,7 @@ function renderToday() {
     const live = x.t <= now && x.t > now - 3 * 3600e3, when = lv ? lv.when : live && !res ? '<span class="td-live">Live</span>' : `${todayDay(x.t)} · ${todayTime(x.t)}`;
     const hit = res && pk ? (res.result === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : lv?.hit || '';
     const num = (v, i) => `<b class="td-num${lv && (i ? lv.as > lv.hs : lv.hs > lv.as) ? ' lead' : ''}"${lv ? '' : ' hidden'}>${lv ? v : ''}</b>`;
-    const pickTxt = pk ? `<div class="td-pick"><span class="td-k">Pick</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${pk.lean ? '<span class="td-lean">Clear lean</span>' : ''}${hit}</div>${todayBar(pk.F)}`
+    const pickTxt = pk ? `<div class="td-pick"><span class="td-k">Pick</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${pk.lean ? '<span class="td-lean">Clear lean</span>' : ''}${hit}${pk.offLabel ? `<span class="td-off">Official: ${esc(pk.offLabel)}</span>` : ''}</div>${todayBar(pk.F)}`
       : '<div class="td-pick"><span class="td-k">Pick</span><b class="muted">Open to decode</b></div>';
     const extra = pk && (pk.score || pk.scorer) ? `<div class="td-extra">${pk.score ? `<span><span class="td-k">Score</span>${esc(pk.score)}</span>` : ''}${pk.scorer ? `<span><span class="td-k">Scorer</span>${esc(pk.scorer)}</span>` : ''}</div>` : '';
     return `<button type="button" class="td-card${big ? ' td-big' : ''}" data-today="${esc(x.p.id)}">
@@ -5879,12 +5881,12 @@ function renderToday() {
   const kpi = (v, l) => `<div class="td-kpi"><b>${v}</b><span>${l}</span></div>`;
   const others = list.filter(x => x !== next), bySport = TODAY_SPORT_ORDER.map(sp => [sp, others.filter(x => (x.p.game.sport || 'epl') === sp)]).filter(([, a]) => a.length);
   el.innerHTML = `
-    <header class="td-head"><div><h1>Today's picks</h1><p>Gematria decodes for every NHL, Premier League and NFL game. Tap a game to see why.</p></div></header>
+    <header class="td-head"><div><h1>Today's picks</h1><p>Gematria decodes for every NHL, Premier League and NFL game, made with your settings. Tap a game to see why.</p></div></header>
     ${typeof npHTML === 'function' ? npHTML() : ''}
     ${next ? `<section class="td-next"><h2 class="td-h">Next up</h2>${card(next, true)}</section>` : '<p class="empty">No games in the next day and a half.</p>'}
     ${bySport.map(([sp, a]) => `<section class="td-sec"><h2 class="td-h">${SPORT_ICON[sp] || ''}${esc(SECTIONS[sp])} <span class="muted">${a.length}</span></h2><div class="td-grid">${a.map(x => card(x)).join('')}</div></section>`).join('')}
     <section class="td-sec"><h2 class="td-h">Record so far</h2><div class="td-kpis">
-      ${kpi(done.length ? `${tops} of ${done.length}` : '–', 'Top pick won')}${kpi(leaned.length ? `${lh} of ${leaned.length}` : '–', 'Clear leans won')}${kpi(sc.length ? `${sh} of ${sc.length}` : '–', 'Scorer picks scored')}</div>
+      ${kpi(done.length ? `${tops} of ${done.length}` : '–', 'Top pick won')}${kpi(leaned.length ? `${lh} of ${leaned.length}` : '–', 'Clear leans won')}${kpi(sc.length ? `${sh} of ${sc.length}` : '–', 'Scorer picks scored')}${(() => { const m = typeof myScored === 'function' ? myScored() : []; return m.length ? kpi(`${m.filter(x => myTop(x.e) === x.result).length} of ${m.length}`, 'Your settings: top pick won') : ''; })()}</div>
       <a class="td-more" href="#record">Full track record →</a></section>
     <section class="td-sec td-how"><h2 class="td-h">How it works</h2><ol>
       <li><b>Numbers</b><span>Records, dates and spans for both teams before the game.</span></li>
@@ -5892,6 +5894,7 @@ function renderToday() {
       <li><b>Links</b><span>Where the two meet, each result collects points. The strongest is the pick.</span></li></ol></section>`;
   if (typeof liveTick === 'function') liveTick();
   if (typeof npFill === 'function') npFill();
+  if (typeof myRefresh === 'function') myRefresh(list, () => { if (view === 'today') renderToday(); });
 }
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-today]'); if (!c) return;
@@ -5912,6 +5915,71 @@ document.addEventListener('click', e => {
   }, 120);
   });
 });
+;
+/* js/app/mypicks.js */
+/* ---------- Your-settings picks: Today decodes each game with the settings you use (not the official ones),
+   keeps the latest decode of every game until kickoff, then never changes it. Those frozen picks are scored
+   against the results, so you can see how your settings do next to the official decode. Stored in this browser. ---------- */
+const MY_KEY = 'gp-my-picks';
+let MY = (() => { try { return JSON.parse(localStorage.getItem(MY_KEY) || '{}'); } catch (e) { return {}; } })();
+const mySave = () => { try { localStorage.setItem(MY_KEY, JSON.stringify(MY)); } catch (e) {} };
+function mySig() { // a short fingerprint of your settings: a change means games still to play are decoded again
+  const s = {}; for (const [k, v] of Object.entries(S.set || {})) if (!/^seeded/.test(k)) s[k] = v;
+  const t = JSON.stringify(s); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36);
+}
+function myDecode(p) {
+  const g = loadGame(clone(p.game)), keep = S.game; let st;
+  S.game = g; try { st = engineSettings(); } finally { S.game = keep; }
+  const X = GE.analyze(g, st); if (X.error || !X.outs) return null;
+  const f = k => Object.fromEntries(X.outs.map(o => [o, k(X.outcomes[o])]));
+  return { outs: X.outs, labels: f(x => x.label), proj: f(x => +x.proj.toFixed(3)), lean: X.lean || null, scorer: X.scorerPick?.name || null, scorePick: X.scorePick?.label || null };
+}
+// decodes Today's games that haven't started and whose stored pick is missing or from other settings; one per pause
+let myBusy = false;
+function myRefresh(list, done) {
+  if (myBusy) return; const sig = mySig(), now = Date.now();
+  const todo = list.filter(x => x.t > now && (!MY[x.p.id] || MY[x.p.id].sig !== sig)); if (!todo.length) return;
+  myBusy = true; let changed = false;
+  const step = () => {
+    const x = todo.shift();
+    if (x && x.t > Date.now()) { try { const d = myDecode(x.p); if (d) { MY[x.p.id] = { ...d, sig, at: new Date().toISOString(), kick: new Date(x.t).toISOString(), sport: x.p.game.sport || 'epl', title: `${x.p.game.home?.name || x.p.game.home} vs ${x.p.game.away?.name || x.p.game.away}` }; changed = true; } } catch (e) {} }
+    if (todo.length) (window.requestIdleCallback || (f => setTimeout(f, 60)))(step, { timeout: 800 });
+    else { myBusy = false; if (changed) { mySave(); done && done(); } }
+  };
+  (window.requestIdleCallback || (f => setTimeout(f, 60)))(step, { timeout: 800 });
+}
+const myTop = e => e.outs.slice().sort((a, b) => e.proj[b] - e.proj[a])[0];
+// your frozen picks with a final result: from the Track results file, or from a live final on Today
+function myScored() {
+  const fold = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const res = new Map((typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS : []).map(r => [r.id, r]));
+  const out = [];
+  for (const [id, e] of Object.entries(MY)) {
+    let r = res.get(id); const L = typeof LIVE === 'object' && LIVE[id];
+    if (!r && L?.state === 'post') r = { h: L.hs, a: L.as, scorers: null };
+    if (!r || Date.parse(e.kick) > Date.now()) continue;
+    let result = r.h > r.a ? 'home' : r.a > r.h ? 'away' : 'draw'; if (!e.outs.includes(result)) result = r.h > r.a ? 'home' : 'away';
+    const F = typeof OFFICIAL === 'object' ? OFFICIAL[id] : null;
+    out.push({ id, e, result, score: `${r.h}-${r.a}`, scored: e.scorer && r.scorers ? r.scorers.some(x => fold(x) === fold(e.scorer)) : null,
+      off: F?.proj ? { top: myTop(F), lean: F.lean, scorer: F.scorer, scored: F.scorer && r.scorers ? r.scorers.some(x => fold(x) === fold(F.scorer)) : null } : null });
+  }
+  return out.sort((a, b) => b.e.kick.localeCompare(a.e.kick));
+}
+function myRecordHTML(sport) {
+  const all = myScored().filter(x => !sport || sport === 'all' || x.e.sport === sport); if (!all.length) return '';
+  const n = all.length, top = all.filter(x => myTop(x.e) === x.result).length, ln = all.filter(x => x.e.lean), lh = ln.filter(x => x.e.lean === x.result).length;
+  const sc = all.filter(x => x.scored != null), sh = sc.filter(x => x.scored).length;
+  const both = all.filter(x => x.off), otop = both.filter(x => x.off.top === x.result).length, oln = both.filter(x => x.off.lean), olh = oln.filter(x => x.off.lean === x.result).length;
+  const osc = both.filter(x => x.off.scored != null), osh = osc.filter(x => x.off.scored).length;
+  const diff = all.filter(x => x.off && myTop(x.e) !== x.off.top);
+  const row = (l, a, b) => `<tr><td>${l}</td><td class="num"><b>${a}</b></td><td class="num muted">${b}</td></tr>`;
+  const of = (k, m) => m ? `${k} of ${m}` : '–';
+  return `<div class="card my-rec"><h2 class="sec-title">Your settings</h2>
+    <p class="muted small">Today's picks made with your settings, frozen at kickoff, on ${n} finished game${n === 1 ? '' : 's'} in this browser.</p>
+    <div class="scroll"><table class="my-t"><thead><tr><th></th><th>Your settings</th><th>Official</th></tr></thead><tbody>
+      ${row('Top pick won', of(top, n), of(otop, both.length))}${row('Clear leans won', of(lh, ln.length), of(olh, oln.length))}${row('Scorer pick scored', of(sh, sc.length), of(osh, osc.length))}</tbody></table></div>
+    ${diff.length ? `<details class="more"><summary>Where yours differed from the official pick <span class="num muted">${diff.length}</span></summary><div class="more-in">${diff.map(x => `<div class="my-d"><span>${esc(x.e.title)} <span class="muted small">${esc(x.score)}</span></span><span>${myTop(x.e) === x.result ? '✓' : '✗'} yours ${esc(x.e.labels[myTop(x.e)].replace(/ win$/, ''))} · ${x.off.top === x.result ? '✓' : '✗'} official ${esc(x.e.labels[x.off.top].replace(/ win$/, ''))}</span></div>`).join('')}</div></details>` : ''}</div>`;
+}
 ;
 /* js/app/live.js */
 /* ---------- Live scores on Today: ESPN's public scoreboards (open to browsers), read every minute while a game on
@@ -5980,7 +6048,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && vi
 const NP_CACHE = {};
 function npChoose() {
   const now = Date.now();
-  return todayGames().list.filter(x => x.t > now && x.F?.lean && x.F.proj).sort((a, b) => b.F.proj[b.F.lean] - a.F.proj[a.F.lean])[0] || null;
+  const E = x => (typeof MY === 'object' && MY[x.p.id]?.proj) ? MY[x.p.id] : x.F; // your settings' pick when Today has made it
+  return todayGames().list.filter(x => x.t > now && E(x)?.lean && E(x).proj).sort((a, b) => E(b).proj[E(b).lean] - E(a).proj[E(a).lean])[0] || null;
 }
 const npDates = t => String(t || '').replace(/\s*\([A-Z][a-z]{2} [A-Z][a-z]{2} \d{1,2} \d{4} → [A-Z][a-z]{2} [A-Z][a-z]{2} \d{1,2} \d{4}\)/g, '');
 function npHit(h) { // '"Jesuit" = 21 (Reduction)' → and “Jesuit” sums to 21 in Reduction; a span → matching exactly 32 weeks before …
@@ -5989,17 +6058,17 @@ function npHit(h) { // '"Jesuit" = 21 (Reduction)' → and “Jesuit” sums to 
   const t = npDates(h.t); return `matching ${esc(t.charAt(0).toLowerCase() + t.slice(1))}`;
 }
 function npStory(x) {
-  const key = x.p.id + '|' + (x.F.at || ''); if (NP_CACHE[key]) return NP_CACHE[key];
-  const g = loadGame(clone(x.p.game)), R2 = GE.analyze(g, officialSettings(g, 300, []));
-  const o = x.F.lean, O = R2.outcomes[o]; if (!O) return null;
+  const key = x.p.id + '|' + mySig(); if (NP_CACHE[key]) return NP_CACHE[key];
+  const g = loadGame(clone(x.p.game)), keep = S.game; let st; S.game = g; try { st = engineSettings(); } finally { S.game = keep; }
+  const R2 = GE.analyze(g, st), o = R2.lean || R2.ranked[0], O = R2.outcomes[o]; if (!O) return null;
   const ms = [], used = new Set(); // the two strongest links that rest on different sources
   for (const m of mByPts(O.matches || []).filter(m => mPts(m) > 0)) { const k = mHits(m)[0]?.t || m.e.t; if (used.has(k)) continue; used.add(k); ms.push(m); if (ms.length === 2) break; }
-  const h = g.home?.name || g.home, a = g.away?.name || g.away, lab = x.F.labels[o].replace(/ win$/, '');
+  const h = g.home?.name || g.home, a = g.away?.name || g.away, lab = O.label.replace(/ win$/, '');
   const s = [`<p><b>${esc(h)}</b> host <b>${esc(a)}</b> on ${esc(R2.weekday)}, day <b class="num">${R2.doy}</b> of the year.</p>`];
   ms.forEach(m => { const hh = mHits(m)[0]; s.push(`<p>${esc(m.e.t)}${hh ? `, ${npHit(hh)}` : ''}.</p>`); });
   const sp = R2.scorerPick, f = sp && (sp.findings || []).slice().sort((p, q) => (q.w || 0) - (p.w || 0))[0];
   if (sp) s.push(`<p>The name to watch is <b>${esc(sp.name)}</b>${f ? `: ${esc(npDates(f.text))}` : '.'}</p>`);
-  s.push(`<p class="np-end">The decode leans <b>${esc(lab)}</b>, <b class="num">${Math.round(x.F.proj[o] * 100)}%</b>.</p>`);
+  s.push(`<p class="np-end">${R2.lean ? 'The decode leans' : 'No clear lean; the decode favours'} <b>${esc(lab)}</b>, <b class="num">${Math.round(O.proj * 100)}%</b>.</p>`);
   return (NP_CACHE[key] = { lab, html: s.join('') });
 }
 function npHTML() { return '<section class="np" id="npBox" hidden></section>'; }

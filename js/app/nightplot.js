@@ -3,7 +3,8 @@
 const NP_CACHE = {};
 function npChoose() {
   const now = Date.now();
-  return todayGames().list.filter(x => x.t > now && x.F?.lean && x.F.proj).sort((a, b) => b.F.proj[b.F.lean] - a.F.proj[a.F.lean])[0] || null;
+  const E = x => (typeof MY === 'object' && MY[x.p.id]?.proj) ? MY[x.p.id] : x.F; // your settings' pick when Today has made it
+  return todayGames().list.filter(x => x.t > now && E(x)?.lean && E(x).proj).sort((a, b) => E(b).proj[E(b).lean] - E(a).proj[E(a).lean])[0] || null;
 }
 const npDates = t => String(t || '').replace(/\s*\([A-Z][a-z]{2} [A-Z][a-z]{2} \d{1,2} \d{4} → [A-Z][a-z]{2} [A-Z][a-z]{2} \d{1,2} \d{4}\)/g, '');
 function npHit(h) { // '"Jesuit" = 21 (Reduction)' → and “Jesuit” sums to 21 in Reduction; a span → matching exactly 32 weeks before …
@@ -12,17 +13,17 @@ function npHit(h) { // '"Jesuit" = 21 (Reduction)' → and “Jesuit” sums to 
   const t = npDates(h.t); return `matching ${esc(t.charAt(0).toLowerCase() + t.slice(1))}`;
 }
 function npStory(x) {
-  const key = x.p.id + '|' + (x.F.at || ''); if (NP_CACHE[key]) return NP_CACHE[key];
-  const g = loadGame(clone(x.p.game)), R2 = GE.analyze(g, officialSettings(g, 300, []));
-  const o = x.F.lean, O = R2.outcomes[o]; if (!O) return null;
+  const key = x.p.id + '|' + mySig(); if (NP_CACHE[key]) return NP_CACHE[key];
+  const g = loadGame(clone(x.p.game)), keep = S.game; let st; S.game = g; try { st = engineSettings(); } finally { S.game = keep; }
+  const R2 = GE.analyze(g, st), o = R2.lean || R2.ranked[0], O = R2.outcomes[o]; if (!O) return null;
   const ms = [], used = new Set(); // the two strongest links that rest on different sources
   for (const m of mByPts(O.matches || []).filter(m => mPts(m) > 0)) { const k = mHits(m)[0]?.t || m.e.t; if (used.has(k)) continue; used.add(k); ms.push(m); if (ms.length === 2) break; }
-  const h = g.home?.name || g.home, a = g.away?.name || g.away, lab = x.F.labels[o].replace(/ win$/, '');
+  const h = g.home?.name || g.home, a = g.away?.name || g.away, lab = O.label.replace(/ win$/, '');
   const s = [`<p><b>${esc(h)}</b> host <b>${esc(a)}</b> on ${esc(R2.weekday)}, day <b class="num">${R2.doy}</b> of the year.</p>`];
   ms.forEach(m => { const hh = mHits(m)[0]; s.push(`<p>${esc(m.e.t)}${hh ? `, ${npHit(hh)}` : ''}.</p>`); });
   const sp = R2.scorerPick, f = sp && (sp.findings || []).slice().sort((p, q) => (q.w || 0) - (p.w || 0))[0];
   if (sp) s.push(`<p>The name to watch is <b>${esc(sp.name)}</b>${f ? `: ${esc(npDates(f.text))}` : '.'}</p>`);
-  s.push(`<p class="np-end">The decode leans <b>${esc(lab)}</b>, <b class="num">${Math.round(x.F.proj[o] * 100)}%</b>.</p>`);
+  s.push(`<p class="np-end">${R2.lean ? 'The decode leans' : 'No clear lean; the decode favours'} <b>${esc(lab)}</b>, <b class="num">${Math.round(O.proj * 100)}%</b>.</p>`);
   return (NP_CACHE[key] = { lab, html: s.join('') });
 }
 function npHTML() { return '<section class="np" id="npBox" hidden></section>'; }

@@ -31,6 +31,13 @@ def main():
     # ---- scripts
     s, e, lines = section(ih, 'JS', r'<script src="js/[^"]+"></script>', None)
     lines = [l.replace('<!-- ', '[ ').replace(' -->', ' ]') for l in lines]  # no nested comments inside the SRC comment
+    # every match file on disk is listed (newest first), so the list can be rebuilt from the files alone
+    listed = set(re.findall(r'js/matches/([^".?]+)\.js', '\n'.join(lines)))
+    import glob
+    miss = sorted((os.path.basename(f)[:-3] for f in glob.glob(os.path.join(ROOT, 'js', 'matches', '*.js')) if os.path.basename(f)[:-3] not in listed), key=lambda i: i[-10:], reverse=True)
+    if miss:
+        at = next(i for i, l in enumerate(lines) if 'js/matches/' in l)
+        lines[at:at] = [f'<script src="js/matches/{i}.js"></script>' for i in miss]
     runs, cur, kind = [], [], None
     for l in lines:
         m = re.match(r'<script src="(js/[^"?]+)', l)
