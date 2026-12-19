@@ -57,10 +57,10 @@ function guardDraw(ctx, g) {
   const k = s * .8 / GUARD_H, kx = k * 1.32, ox = c - GUARD_W * kx / 2, oy = c - s * .46, toX = x => ox + x * kx, toY = y => oy + y * k; // drawn a third wider than tall for a broader, grander cloak
   const baseY = toY(414), ringRx = s * .36, ringRy = s * .07;
   const sum = fxClamp((t - T.sum[0]) / (T.sum[1] - T.sum[0])), solid = fxEase((t - T.sum[1] + 1000) / 1000);
-  const raise = fxInOut((t - T.verd[0]) / 1000), beam = fxClamp((t - T.verd[0] - 700) / 1100);
+  const raise = fxInOut((t - T.verd[0]) / 1000), pl = g.plunge || 0, ign = g.ignite || 0; // pl: the sword swings down and drives into the ring; ign: the ring flaring from the strike
   const pres = g.k, star = C.glow ? '#eaf6ff' : C.acc;
-  const [pvx, pvy] = [toX(GUARD_PIVOT[0]), toY(GUARD_PIVOT[1])], rot = Math.PI * raise + (g.tilt || 0) * raise, sc = 1 - .26 * raise, cr = Math.cos(rot) * sc, sr = Math.sin(rot) * sc; // the raised blade tilts away from us, so it reads shorter and stays inside the frame
-  const swX = p => pvx + (toX(p.x) - pvx) * cr - (toY(p.y) - pvy) * sr, swY = p => pvy + (toX(p.x) - pvx) * sr + (toY(p.y) - pvy) * cr;
+  const [pvx, pvy] = [toX(GUARD_PIVOT[0]), toY(GUARD_PIVOT[1])], rot = Math.PI * raise * (1 - pl), sc = 1 - .26 * raise * (1 - pl), cr = Math.cos(rot) * sc, sr = Math.sin(rot) * sc; // the raised blade tilts away from us, so it reads shorter and stays inside the frame
+  const swX = p => pvx + (toX(p.x) - pvx) * cr - (toY(p.y) - pvy) * sr, swY = p => pvy + (toX(p.x) - pvx) * sr + (toY(p.y) - pvy) * cr + pl * pl * s * .11;
   const lw = Math.max(.6, s * .0012), rOf = p => s * (.0014 + .0018 * p.b);
   // a faint aura behind him
   if (pres * sum > 0) g.halo(c, toY(200), s * .42, C.acc2, .1 * pres * sum + .12 * raise, true);
@@ -72,6 +72,14 @@ function guardDraw(ctx, g) {
     ctx.globalAlpha = ringA * .4; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(0, 0, ringRx * .84, ringRy * .84, 0, Math.PI / 2, Math.PI / 2 + TAU * ringIn);
     for (let i = 0; i < 48; i++) { if (i / 48 > ringIn) continue; const a = i / 48 * TAU + t * .0002; ctx.moveTo(Math.cos(a) * ringRx * .84, Math.sin(a) * ringRy * .84); ctx.lineTo(Math.cos(a) * ringRx * .92, Math.sin(a) * ringRy * .92); }
     ctx.stroke(); ctx.restore();
+  }
+  // the strike: the ring at his feet flares gold again, with a second ring of runes turning the other way
+  if (ign > 0) {
+    ctx.save(); ctx.translate(c, baseY); ctx.strokeStyle = C.gold;
+    ctx.globalAlpha = ign; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(0, 0, ringRx, ringRy, 0, 0, TAU); ctx.stroke();
+    ctx.globalAlpha = ign * .6; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(0, 0, ringRx * .84, ringRy * .84, 0, 0, TAU);
+    for (let i = 0; i < 48; i++) { const a = i / 48 * TAU - t * .0004; ctx.moveTo(Math.cos(a) * ringRx * .84, Math.sin(a) * ringRy * .84); ctx.lineTo(Math.cos(a) * ringRx * (i % 4 ? .92 : 1), Math.sin(a) * ringRy * (i % 4 ? .92 : 1)); }
+    ctx.stroke(); ctx.restore(); g.halo(c, baseY, s * .2, C.gold, ign * .5, true);
   }
   const nums = g.nums || [];
   ctx.font = `600 ${(s * .016).toFixed(1)}px "Martian Mono",ui-monospace,monospace`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = C.gold;
@@ -116,26 +124,8 @@ function guardDraw(ctx, g) {
     ctx.globalAlpha = pres * .9; ctx.fillStyle = sum < 1 ? C.gold : star; ctx.fill(dots); }
   // eyes under the hood
   if (solid > 0) {
-    const ey = toY(74), pulse = .55 + .45 * Math.sin(t * .0022), eyeA = solid * pres * (.4 + .6 * Math.max(raise, .5 * pulse));
+    const ey = toY(74), pulse = .55 + .45 * Math.sin(t * .0022), eyeA = solid * pres * Math.min(1, (.4 + .6 * Math.max(raise, .5 * pulse)) + ign * .6);
     for (const dx of [-9, 9]) { const x = toX(100 + dx); g.halo(x, ey, s * .016, C.gold, eyeA, true); ctx.globalAlpha = eyeA; g.dot(x, ey, s * .0026, '#fff4d6'); }
-  }
-  // where the tip is, for the beams (guardBeams)
-  if (raise > 0) { const L2 = (404 - GUARD_PIVOT[1]) * k; K.tip = [pvx - L2 * sr, pvy + L2 * cr]; } else K.tip = null;
-  ctx.globalAlpha = 1;
-}
-
-/* the blade's light, drawn over everything: from the tip to each target. g: { s, t, C, cache (with .tip), halo, dot, beams: [{x,y,col,q,fade}], hold } */
-function guardBeams(ctx, g) {
-  const tip = g.cache.tip, { s, t, C } = g; if (!tip) return;
-  const [tipX, tipY] = tip;
-  if (g.hold > 0) g.halo(tipX, tipY, s * .05, C.acc2, g.hold * (.45 + .25 * Math.sin(t * .004)), true); // the raised blade waits, glowing
-  for (const b of g.beams) {
-    g.halo(tipX, tipY, s * .08, '#ffffff', b.fade * (.4 + .5 * Math.sin(Math.min(1, b.q) * Math.PI)), true);
-    const ex = tipX + (b.x - tipX) * b.q, ey = tipY + (b.y - tipY) * b.q;
-    ctx.lineCap = 'round'; ctx.globalCompositeOperation = C.glow ? 'lighter' : 'source-over';
-    for (const [w, a, col] of [[s * .03, .18, b.col], [s * .012, .45, b.col], [s * .004, 1, '#ffffff']]) { ctx.globalAlpha = b.fade * a; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(ex, ey); ctx.stroke(); }
-    ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt';
-    g.halo(ex, ey, s * .05, b.col, b.fade * .9, true); ctx.globalAlpha = b.fade; g.dot(ex, ey, s * .006, '#fff');
   }
   ctx.globalAlpha = 1;
 }
