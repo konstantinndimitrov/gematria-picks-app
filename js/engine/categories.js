@@ -6,5 +6,5 @@ const CATS = {
   teamdate: 'Team result dates', drought: 'Since last goal', count: 'Game counts', age: 'Ages', jersey: 'Jersey numbers',
   custom: 'Custom numbers', chain: 'Span chains', echo: 'Echoes',
   ...Object.fromEntries(Object.entries(EV_GROUPS).map(([k, v]) => ['ev_' + k, 'Events: ' + v])),
-  season: 'Season start & first game', club: 'Club history', pmile: 'Player milestones', ahead: 'Next match'
+  season: 'Season start & first game', club: 'Club history', pmile: 'Player milestones', kin: 'Birth ties', ahead: 'Next match'
 };
