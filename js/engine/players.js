@@ -21,7 +21,7 @@ function decodePlayers(ctx) {
   // rarity = share of the 30 nearest numbers that also have a source of this kind (0 = only this number, 1 = everywhere)
   const rarity = (n, kind, ok) => { let c = 0, t = 0; for (let k = Math.max(1, n - 15); k <= n + 15; k++) { if (k === n) continue; t++; if (kindAt(k, kind, ok)) c++; } return t ? c / t : 1; };
   // gold needs a direct match with a source about this match; events, library words and the sky stay bronze, prime/composite steps reach silver at most
-  const CORE = new Set(['team', 'name', 'datec', 'doy', 'num', 'season', 'teamdate', 'club', 'pmile', 'bday', 'drought', 'count', 'jersey', 'phrase', 'venue']);
+  const CORE = new Set(['team', 'name', 'datec', 'doy', 'num', 'season', 'teamdate', 'club', 'pmile', 'bday', 'kin', 'drought', 'count', 'jersey', 'phrase', 'venue']);
   const LEVEL = (r, cat, hop) => !CORE.has(cat) ? 'bronze' : hop ? (r < 0.1 ? 'silver' : 'bronze') : r < 0.1 ? 'gold' : r < 0.3 ? 'silver' : 'bronze';
   const isPlayer = p => roleOf(p) === 'player';
   // a coach's birthday spans and age only count for team records, never for players
@@ -43,6 +43,7 @@ function decodePlayers(ctx) {
     if (has(p.gsVenue)) L.push({ n: +p.gsVenue + 1, t: `${p.name} can score ${w1} #${+p.gsVenue + 1} ${venue} this season`, kind: `${venue}, season` });
     if (has(p.gsClub)) L.push({ n: +p.gsClub + 1, t: `${p.name} can score ${w1} #${+p.gsClub + 1} for ${nameOf(p.side === 'away' ? 'away' : 'home')}`, kind: 'Club' });
     if (has(p.gaVenue)) L.push({ n: +p.gaVenue + 1, t: `${p.name} can score ${w1} #${+p.gaVenue + 1} ${venue} all-time`, kind: `${venue}, all-time` });
+    if (has(p.draft) && +p.draft >= 1 && s.birthLinks !== false) L.push({ n: +p.draft, t: `${p.name} was the ${ord(+p.draft)} pick in his draft`, kind: 'Draft' });
     for (const part of String(p.tallies || '').split(',')) {
       const m = /^\s*(.*?)\s*(\d+)\s*$/.exec(part); if (!m) continue;
       L.push({ n: +m[2] + 1, t: `${p.name} can score ${m[1] || 'other'} ${w1} #${+m[2] + 1}`, kind: m[1] || 'other' });
@@ -61,6 +62,7 @@ function decodePlayers(ctx) {
     // his name (every form) against the match-day numbers and his own spans to the match
     const forms = s.nameForms !== false ? nameForms(p.name) : [{ t: p.name, form: 'full' }];
     const allForms = [...forms, ...String(p.aliases || '').split(',').map(x => x.trim()).filter(Boolean).map(t => ({ t, form: 'alias' }))];
+    if (s.nameTrans !== false) for (const f of nameTrans(p.name)) if (!allForms.some(x => x.t === f.t)) allForms.push(f);
     if (W1) for (const f of forms.filter(x => x.form === 'full' || x.form === 'surname')) allForms.push({ t: `${f.t} ${W1}`, form: 'goal' });
     if (W1 === 'Goal' && s.goalPhrases !== false && roleOf(p) === 'player') for (const t of goalPhrases(p, forms)) if (!allForms.some(f => f.t === t)) allForms.push({ t, form: 'goal' });
     const pv = nameVals(allForms);
@@ -155,7 +157,7 @@ function decodePlayers(ctx) {
       if (facts.has(l.n)) tg.push(facts.get(l.n));
       for (const t of tg) { const k = l.n + '|' + rs0[0].t + '|' + t; if (seenA.has(k)) continue; seenA.add(k); all.push({ n: l.n, read: rs0[0], src: `${l.t}, which matches ${t}`, cat: 'link' }); }
     }
-    const prio = c => c === 'record' ? 0 : ['pmile', 'bday', 'drought', 'datec', 'doy', 'num', 'season', 'teamdate', 'club', 'team', 'ann'].includes(c) ? 1 : 2;
+    const prio = c => c === 'record' ? 0 : ['pmile', 'bday', 'kin', 'drought', 'datec', 'doy', 'num', 'season', 'teamdate', 'club', 'team', 'ann'].includes(c) ? 1 : 2;
     all.sort((a, b) => prio(a.cat) - prio(b.cat) || a.n - b.n);
     // every link of his name or goal numbers, ranked by how rare that kind of match is (a prime/composite step counts as 3x as common)
     const ok = b => own(b) && !(b.person === p.name && b.cat === 'name'), lv = [], seenL = new Set();

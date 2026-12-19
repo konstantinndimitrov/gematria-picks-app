@@ -70,11 +70,13 @@ function analyze(g, s) {
     const forms = s.nameForms !== false ? nameForms(p.name) : [{ t: p.name, form: 'full' }];
     for (const f of forms) phrase(f.t, 'name', ow);
     for (const a of String(p.aliases || '').split(',')) phrase(a, 'name', ow);
+    if (s.nameTrans !== false && curRole === 'player') for (const f of nameTrans(p.name)) phrase(f.t, 'name', ow); // George = Jorge
     if (W1 && (has(p.gs) || has(p.ga) || p.tallies)) { phrase(`${p.name} ${W1}`, 'name', ow); const sur = forms.find(f => f.form === 'surname'); if (sur) phrase(`${sur.t} ${W1}`, 'name', ow); }
     if (W1 === 'Goal' && s.goalPhrases !== false && curRole === 'player') for (const t of goalPhrases(p, forms)) if (!new RegExp(` ${W1}$`).test(t) || !(has(p.gs) || has(p.ga) || p.tallies)) phrase(t, 'name', ow);
     if (has(p.jersey)) add(+p.jersey, `${p.name} wears #${p.jersey}`, 'jersey', ow);
     if (has(p.gp)) add(+p.gp + 1, `${p.name}'s ${ord(+p.gp + 1)} game this season`, 'count', ow);
     if (has(p.cg) && curRole === 'player') add(+p.cg + 1, `${p.name}'s ${ord(+p.cg + 1)} career game`, 'count', ow);
+    if (has(p.draft) && +p.draft >= 1 && curRole === 'player') add(+p.draft, `${p.name} was the ${ord(+p.draft)} pick in his draft`, 'pmile', ow, undefined, null, null, { pOnly: true });
     if (has(p.gpVs)) add(+p.gpVs + 1, `${p.name}'s ${ord(+p.gpVs + 1)} game vs ${opp}`, 'count', ow);
     if (has(p.gpClub)) add(+p.gpClub + 1, `${p.name}'s ${ord(+p.gpClub + 1)} game for ${nameOf(p.side === 'away' ? 'away' : 'home')}`, 'count', ow);
     // signing dates (p.signed) are kept in the data but never connected
@@ -97,6 +99,23 @@ function analyze(g, s) {
       dateAsNum(bt, `${p.name} born`, 'bday', ow);
       spanFam(bt, gt, `since ${p.name} was born (${fmt(bt)} → ${fmt(gt)})`, 'bday', ow, true);
       { const by = new Date(bt).getUTCFullYear(), bd = doy(bt); add(by, `${p.name} was born in ${by}`, 'bday', ow); add(bd, `${p.name} was born on day ${bd} of the year`, 'bday', ow); add(diy(bt) - bd, `${p.name} was born with ${diy(bt) - bd} days left in the year`, 'bday', ow); }
+    }
+    // birth ties (user's choice, 19 Dec 2026, Gematrinator-style): a player's birth against his own coach's, each teammate's and every
+    // person born in the event library ("Pope Francis born"), in every unit; and being born on one of their birthdays. Player decode only.
+    if (s.birthLinks !== false && curRole === 'player' && !isNaN(bt)) {
+      const P = { pOnly: true }, ties = [];
+      for (const q of g.people || []) {
+        if (q === p || !q.name || q.side !== p.side) continue; const qt = pd(q.born); if (isNaN(qt)) continue;
+        const r = roleOf(q); if (r === 'coach') ties.push([qt, `coach ${q.name}`, true]); else if (r === 'player') ties.push([qt, `teammate ${q.name}`, false]);
+      }
+      if (s.useEvents !== false) for (const e of s.events || []) { const m = /^(.*?)\s+born$/i.exec(String(e.name || '').trim()); const et = pd(e.date); if (m && !isNaN(et) && (s.evGroups || {})[e.group] !== false) ties.push([et, m[1], true]); }
+      for (const [qt, who, ext] of ties) {
+        if (qt === bt) continue;
+        const [a, b] = qt < bt ? [qt, bt] : [bt, qt], rel = qt < bt ? `after ${who}` : `before ${who}`;
+        spanFam(a, b, `${p.name} was born ${rel} (${fmt(qt)} / ${fmt(bt)})`, 'kin', ow, ext, P);
+        const ad = new Date(a), bd2 = new Date(b);
+        if (ad.getUTCMonth() === bd2.getUTCMonth() && ad.getUTCDate() === bd2.getUTCDate()) { const yrs = bd2.getUTCFullYear() - ad.getUTCFullYear(); add(yrs, qt < bt ? `${p.name} was born on ${who}'s ${ord(yrs)} birthday` : `${who} was born on ${p.name}'s ${ord(yrs)} birthday`, 'kin', ow, undefined, null, null, P); }
+      }
     }
     const goalDates = [];
     if (p.lastGoal) goalDates.push([p.lastGoal, `${p.name}'s last ${w1 || 'goal'}`]);
@@ -127,7 +146,7 @@ function analyze(g, s) {
     }
     if (et < gt || e.annual) {
       const an = anniv(et, gt);
-      if (an.last === gt) add(e.annual ? dn : an.yearsLast, e.annual ? `match is on ${e.name}` : `match is on the ${ord(an.yearsLast)} anniversary of ${e.name}`, e.cat);
+      if (an.last === gt) add(e.annual ? dn : an.yearsLast, e.annual ? `match is on ${e.name}` : `match is on the ${ord(an.yearsLast)} anniversary of ${e.name}`, e.cat, null, undefined, null, null, e.annual ? null : { span: { from: et, to: gt, read: `${an.yearsLast} years` } });
       else if (e.annual || an.last !== et) spanFam(an.last, gt, `after ${e.annual ? '' : 'the anniversary of '}${e.name} (${fmt(an.last)} → ${fmt(gt)})`, e.cat, null, false);
       spanFam(gt, an.next, `before ${e.annual ? '' : `the ${ord(an.yearsNext)} anniversary of `}${e.name} (${fmt(gt)} → ${fmt(an.next)})`, e.cat, null, false);
     }
