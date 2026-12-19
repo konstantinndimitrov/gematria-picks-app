@@ -136,9 +136,11 @@ const OFFICIAL = {
   },
   "lean": "away",
   "scorePick": "1-2",
-  "scorer": "Evanilson",
-  "solid": [],
-  "at": "2026-12-19T06:33:39Z",
+  "scorer": "Brandon Thomas-Asante",
+  "solid": [
+   "Jack Rudoni"
+  ],
+  "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T15:00:00.000Z"
  },
  "brentford-newcastle-2026-12-19": {
@@ -164,9 +166,9 @@ const OFFICIAL = {
   },
   "lean": "away",
   "scorePick": "1-2",
-  "scorer": "Kristoffer Ajer",
+  "scorer": "Igor Thiago",
   "solid": [],
-  "at": "2026-12-19T06:33:39Z",
+  "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T12:30:00.000Z"
  },
  "buffalo-sabres-calgary-flames-2026-12-15": {
@@ -323,10 +325,10 @@ const OFFICIAL = {
   "scorePick": "1-2",
   "scorer": "Matthew Knies",
   "solid": [
-   "Kent Johnson",
-   "Alex Laferriere"
+   "Zach Werenski",
+   "Kent Johnson"
   ],
-  "at": "2026-12-19T06:33:39Z",
+  "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-20T00:00:00.000Z"
  },
  "columbus-blue-jackets-seattle-kraken-2026-12-17": {
@@ -456,9 +458,9 @@ const OFFICIAL = {
   "scorer": "Leon Draisaitl",
   "solid": [
    "Vincent Trocheck",
-   "Logan Cooley"
+   "Mathieu Joseph"
   ],
-  "at": "2026-12-19T06:33:39Z",
+  "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T20:30:00.000Z"
  },
  "florida-panthers-calgary-flames-2026-12-19": {
@@ -480,11 +482,12 @@ const OFFICIAL = {
   },
   "lean": null,
   "scorePick": "2-1",
-  "scorer": "Brady Tkachuk",
+  "scorer": "Carter Verhaeghe",
   "solid": [
+   "Anton Lundell",
    "Martin Pospisil"
   ],
-  "at": "2026-12-19T06:33:39Z",
+  "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T18:00:00.000Z"
  },
  "frosinone-lazio-2026-12-18": {
@@ -573,8 +576,10 @@ const OFFICIAL = {
   "lean": null,
   "scorePick": "1-2",
   "scorer": "Sean Longstaff",
-  "solid": [],
-  "at": "2026-12-19T06:33:39Z",
+  "solid": [
+   "Noah Okafor"
+  ],
+  "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T15:00:00.000Z"
  },
  "liverpool-tottenham-2026-12-19": {
@@ -602,9 +607,10 @@ const OFFICIAL = {
   "scorePick": "1-2",
   "scorer": "Alexander Isak",
   "solid": [
-   "Bradley Barcola"
+   "Bradley Barcola",
+   "Dominik Szoboszlai"
   ],
-  "at": "2026-12-19T06:33:39Z",
+  "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T17:30:00.000Z"
  },
  "manchester-city-hull-2026-12-19": {
@@ -632,10 +638,9 @@ const OFFICIAL = {
   "scorePick": "1-1",
   "scorer": "Enzo Fernandez",
   "solid": [
-   "Oliver McBurnie",
    "Erling Haaland"
   ],
-  "at": "2026-12-19T06:33:39Z",
+  "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T15:00:00.000Z"
  },
  "minnesota-wild-anaheim-ducks-2026-12-18": {
@@ -685,10 +690,9 @@ const OFFICIAL = {
   "scorePick": "2-1",
   "scorer": "Matt Boldy",
   "solid": [
-   "Lane Hutson",
-   "Maxim Shabanov"
+   "Lane Hutson"
   ],
-  "at": "2026-12-19T06:33:39Z",
+  "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-20T00:00:00.000Z"
  },
  "minnesota-wild-toronto-maple-leafs-2026-12-15": {
@@ -764,11 +768,9 @@ const OFFICIAL = {
   },
   "lean": null,
   "scorePick": "2-1",
-  "scorer": "Fraser Minten",
-  "solid": [
-   "David Pastrnak"
-  ],
-  "at": "2026-12-19T06:33:39Z",
+  "scorer": "David Pastrnak",
+  "solid": [],
+  "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T17:00:00.000Z"
  },
  "new-jersey-devils-new-york-rangers-2026-12-15": {
@@ -1079,11 +1081,12 @@ const OFFICIAL = {
   },
   "lean": "home",
   "scorePick": "2-1",
-  "scorer": "Brayden Point",
+  "scorer": "Nikita Kucherov",
   "solid": [
-   "Easton Cowan"
+   "Brayden Point",
+   "Jack Roslovic"
   ],
-  "at": "2026-12-19T06:33:39Z",
+  "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-20T00:00:00.000Z"
  },
  "utah-mammoth-carolina-hurricanes-2026-12-17": {
@@ -1159,12 +1162,12 @@ const OFFICIAL = {
   },
   "lean": "away",
   "scorePick": "1-2",
-  "scorer": "Will Smith",
+  "scorer": "Liam Ohgren",
   "solid": [
-   "Liam Ohgren",
-   "Mason Marchment"
+   "Marco Rossi",
+   "Michael Misa"
   ],
-  "at": "2026-12-19T06:33:39Z",
+  "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-20T03:00:00.000Z"
  },
  "vegas-golden-knights-new-york-islanders-2026-12-18": {
@@ -1267,10 +1270,10 @@ const OFFICIAL = {
   "scorePick": "1-2",
   "scorer": "Pavel Buchnevich",
   "solid": [
-   "Cole Hutson",
-   "Jake Neighbours"
+   "Alex Tuch",
+   "Cole Hutson"
   ],
-  "at": "2026-12-19T06:33:39Z",
+  "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-20T00:00:00.000Z"
  },
  "winnipeg-jets-dallas-stars-2026-12-19": {
@@ -1294,10 +1297,9 @@ const OFFICIAL = {
   "scorePick": "1-2",
   "scorer": "Mark Scheifele",
   "solid": [
-   "Morgan Barron",
-   "Adam Lowry"
+   "Thomas Harley"
   ],
-  "at": "2026-12-19T06:33:39Z",
+  "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-20T00:00:00.000Z"
  }
 };
