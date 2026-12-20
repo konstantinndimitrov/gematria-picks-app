@@ -1549,6 +1549,51 @@ main,.strip{position:relative;z-index:1}
 .my-t{width:auto;min-width:320px}
 .my-t th,.my-t td{padding:6px 14px 6px 0;text-align:left}
 .my-d{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+
+/* Setup: the match picker (setup.js pkCardHTML) */
+.pk{display:grid;gap:14px}
+.pk-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pk-hd h2{margin:0;font-size:18px}
+.pk-tools{display:flex;gap:6px}
+.pk-tool{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;min-height:0;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:13px;font-weight:600}
+.pk-tool svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pk-tool:hover,.pk-tool[aria-expanded="true"]{color:var(--ink);border-color:var(--ink-3)}
+.pk-paste{display:flex;gap:8px;align-items:flex-end}
+.pk-paste textarea{flex:1;border:1px solid var(--line);border-radius:var(--r2);padding:9px;font:13px/1.4 ui-monospace,monospace;background:var(--bg-1);color:var(--ink);resize:vertical}
+.pk-days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.pk-days::-webkit-scrollbar{display:none}
+.pk-day{flex:0 0 auto;display:grid;gap:2px;text-align:left;padding:8px 14px;min-height:0;border-radius:var(--r2);border:1px solid var(--line);background:transparent;color:var(--ink-2)}
+.pk-day b{font-size:14px;font-weight:600;color:var(--ink)}.pk-day small{font-size:11px;color:var(--ink-3)}
+.pk-day[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:var(--accent)}
+.pk-day[aria-pressed="true"] b{color:var(--accent)}
+.pk-more{place-items:center;font-size:18px;padding:8px 10px}
+.pk-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pk-chips{display:flex;gap:6px;flex-wrap:wrap}
+.pk-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;min-height:0;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:12.5px;font-weight:600}
+.pk-chip span{font:600 11px "Martian Mono",ui-monospace,monospace;color:var(--ink-3)}
+.pk-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg-0)}.pk-chip[aria-pressed="true"] span{color:inherit;opacity:.75}
+#pkQ{flex:0 1 220px;min-width:150px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg-1);color:var(--ink);font-size:13px}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pk-card{display:grid;gap:8px;text-align:left;padding:12px 14px;min-height:0;border-radius:var(--r3);border:1px solid var(--line);background:color-mix(in srgb,var(--bg-2) calc(100% - var(--card-see,0%)),transparent);color:var(--ink);font-weight:400;transition:border-color .15s,transform .15s}
+.pk-card:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+.pk-card:active{transform:scale(.99)}
+.pk-card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.pk-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-3)}
+.pk-lg{font:600 10.5px/1 "Martian Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.pk-live{color:#E8836B;font-weight:700}.pk-ft{font-weight:600;color:var(--ink-2)}
+.pk-tm{display:flex;align-items:center;gap:9px;min-width:0}
+.pk-tm b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-logo{width:24px;height:24px;flex:0 0 24px;object-fit:contain}
+.pk-tm .td-mono{font-size:12px}
+.pk-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px}
+.pk-pick{display:inline-flex;gap:6px;align-items:baseline;color:var(--ink-2)}.pk-pick i{font-style:normal}
+.pk-pick b{font:600 12px "Martian Mono",ui-monospace,monospace;color:var(--ink)}
+.pk-pick.lean i{color:var(--accent);font-weight:600}
+.pk-pick.ok{color:#5FC88F}.pk-pick.no{color:#E8836B}
+.pk-on{font-size:11px;font-weight:700;color:var(--accent)}
+.pk-none{margin:4px 0;color:var(--ink-3);font-size:13px}
+@media (max-width:640px){.pk-grid{grid-template-columns:1fr 1fr}.pk-tool{padding:7px 10px}#pkQ{flex:1 1 100%}}
+@media (max-width:420px){.pk-grid{grid-template-columns:1fr}}
 /* css/decode.css */
 /* ---------- Decode page (js/app/decode-ui.js): header, verdict, past seasons, links ---------- */
 .hero2.dx{gap:var(--s5);padding:var(--s5) var(--s6) var(--s6)}
