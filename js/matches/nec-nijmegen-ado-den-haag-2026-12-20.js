@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "nec-nijmegen-ado-den-haag-2026-12-20",
  "title": "NEC Nijmegen vs ADO Den Haag · Sun 20 Dec 2026",
- "notes": "Eredivisie, Sun 20 Dec 2026 12:15pm (CET) at the Goffertstadion. NEC Nijmegen 8th (23 pts, 5-5-6); last three: L 0-1 vs FC Twente (29/11), W 3-0 at Sparta Rotterdam (05/12), W 1-0 at AZ Alkmaar (13/12). ADO Den Haag 17th (10 pts, 2-4-9); last three: L 0-3 at Ajax Amsterdam (22/11), L 3-4 vs FC Utrecht (29/11), D 0-0 at Willem II (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for NEC Nijmegen, ADO Den Haag (no earlier match file). Added automatically by the daily job.",
+ "notes": "Eredivisie, Sun 20 Dec 2026 12:15pm (CET) at the Goffertstadion. NEC Nijmegen 9th (20 pts, 5-5-6); last three: L 0-1 vs FC Twente (29/11), W 3-0 at Sparta Rotterdam (05/12), W 1-0 at AZ Alkmaar (13/12). ADO Den Haag 17th (10 pts, 2-4-9); last three: L 0-3 at Ajax Amsterdam (22/11), L 3-4 vs FC Utrecht (29/11), D 0-0 at Willem II (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for NEC Nijmegen, ADO Den Haag (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "eredivisie",
   "date": "2026-12-20",
@@ -92,7 +92,7 @@ PRESETS.push({
   "numbers": [
    {
     "label": "NEC Nijmegen league position",
-    "value": 8
+    "value": 9
    },
    {
     "label": "ADO Den Haag league position",
@@ -100,7 +100,7 @@ PRESETS.push({
    },
    {
     "label": "NEC Nijmegen points",
-    "value": 23
+    "value": 20
    },
    {
     "label": "ADO Den Haag points",
