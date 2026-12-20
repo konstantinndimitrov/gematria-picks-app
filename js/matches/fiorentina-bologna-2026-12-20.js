@@ -22,11 +22,11 @@ PRESETS.push({
    "lastWin": "2026-12-07",
    "lastLoss": "2026-12-13",
    "lastDraw": "2026-11-08",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2026-01-18",
+   "lastLossVs": "2024-12-15",
+   "lastDrawVs": "2025-10-26",
+   "lastWinVsVenue": "2025-05-18",
+   "lastLossVsVenue": "2023-02-05"
   },
   "away": {
    "name": "Bologna",
@@ -36,11 +36,11 @@ PRESETS.push({
    "lastWin": "2026-12-04",
    "lastLoss": "2026-12-12",
    "lastDraw": "2026-11-27",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2024-12-15",
+   "lastLossVs": "2026-01-18",
+   "lastDrawVs": "2025-10-26",
+   "lastWinVsVenue": "2023-02-05",
+   "lastLossVsVenue": "2025-05-18"
   },
   "phrases": [
    "Stadio Artemio Franchi"

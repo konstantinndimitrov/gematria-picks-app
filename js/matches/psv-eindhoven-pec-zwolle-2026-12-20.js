@@ -22,10 +22,10 @@ PRESETS.push({
    "lastWin": "2026-12-13",
    "lastLoss": "2026-10-17",
    "lastDraw": "2026-10-25",
-   "lastWinVs": "",
-   "lastLossVs": "",
+   "lastWinVs": "2026-04-23",
+   "lastLossVs": "2025-01-18",
    "lastDrawVs": "",
-   "lastWinVsVenue": "",
+   "lastWinVsVenue": "2026-04-23",
    "lastLossVsVenue": ""
   },
   "away": {
@@ -36,11 +36,11 @@ PRESETS.push({
    "lastWin": "2026-11-21",
    "lastLoss": "2026-12-12",
    "lastDraw": "2026-12-05",
-   "lastWinVs": "",
-   "lastLossVs": "",
+   "lastWinVs": "2025-01-18",
+   "lastLossVs": "2026-04-23",
    "lastDrawVs": "",
    "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastLossVsVenue": "2026-04-23"
   },
   "phrases": [
    "Philips Stadion"

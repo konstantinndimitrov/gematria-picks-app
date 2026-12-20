@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "go-ahead-eagles-ajax-amsterdam-2026-12-20",
  "title": "Go Ahead Eagles vs Ajax Amsterdam · Sun 20 Dec 2026",
- "notes": "Eredivisie, Sun 20 Dec 2026 4:45pm (CET) at the De Adelaarshorst. Go Ahead Eagles 10th (20 pts, 5-5-6); last three: L 0-4 at PSV Eindhoven (28/11), W 3-2 vs FC Twente (06/12), L 0-3 at Heerenveen (12/12). Ajax Amsterdam 2nd (35 pts, 10-5-1); last three: D 1-1 at Feyenoord Rotterdam (29/11), W 4-0 vs FC Utrecht (06/12), W 2-1 vs SC Cambuur (13/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for Go Ahead Eagles, Ajax Amsterdam (no earlier match file). Added automatically by the daily job.",
+ "notes": "Eredivisie, Sun 20 Dec 2026 4:45pm (CET) at the De Adelaarshorst. Go Ahead Eagles 10th (21 pts, 5-5-6); last three: L 0-4 at PSV Eindhoven (28/11), W 3-2 vs FC Twente (06/12), L 0-3 at Heerenveen (12/12). Ajax Amsterdam 2nd (36 pts, 10-5-1); last three: D 1-1 at Feyenoord Rotterdam (29/11), W 4-0 vs FC Utrecht (06/12), W 2-1 vs SC Cambuur (13/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for Go Ahead Eagles, Ajax Amsterdam (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "eredivisie",
   "date": "2026-12-20",
@@ -22,11 +22,11 @@ PRESETS.push({
    "lastWin": "2026-12-06",
    "lastLoss": "2026-12-12",
    "lastDraw": "2026-10-10",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2022-02-27",
+   "lastLossVs": "2025-02-23",
+   "lastDrawVs": "2026-01-17",
+   "lastWinVsVenue": "2022-02-27",
+   "lastLossVsVenue": "2024-01-14"
   },
   "away": {
    "name": "Ajax Amsterdam",
@@ -36,11 +36,11 @@ PRESETS.push({
    "lastWin": "2026-12-13",
    "lastLoss": "2026-09-05",
    "lastDraw": "2026-11-29",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2025-02-23",
+   "lastLossVs": "2022-02-27",
+   "lastDrawVs": "2026-01-17",
+   "lastWinVsVenue": "2024-01-14",
+   "lastLossVsVenue": "2022-02-27"
   },
   "phrases": [
    "De Adelaarshorst"
@@ -118,11 +118,11 @@ PRESETS.push({
    },
    {
     "label": "Go Ahead Eagles points",
-    "value": 20
+    "value": 21
    },
    {
     "label": "Ajax Amsterdam points",
-    "value": 35
+    "value": 36
    }
   ]
  }

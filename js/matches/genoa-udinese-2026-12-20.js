@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "genoa-udinese-2026-12-20",
  "title": "Genoa vs Udinese · Sun 20 Dec 2026",
- "notes": "Serie A, Sun 20 Dec 2026 6pm (CET) at the Stadio Luigi Ferraris. Genoa 13th (17 pts, 5-2-8); last three: L 0-4 at Internazionale (28/11), D 2-2 vs Torino (06/12), L 0-3 at Atalanta (14/12). Udinese 20th (9 pts, 2-3-10); last three: W 1-0 vs Fiorentina (29/11), L 0-4 at Juventus (06/12), L 2-3 vs Frosinone (11/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for Genoa, Udinese (no earlier match file). Added automatically by the daily job.",
+ "notes": "Serie A, Sun 20 Dec 2026 6pm (CET) at the Stadio Luigi Ferraris. Genoa 14th (17 pts, 5-2-8); last three: L 0-4 at Internazionale (28/11), D 2-2 vs Torino (06/12), L 0-3 at Atalanta (14/12). Udinese 18th (12 pts, 2-3-10); last three: W 1-0 vs Fiorentina (29/11), L 0-4 at Juventus (06/12), L 2-3 vs Frosinone (11/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for Genoa, Udinese (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "seriea",
   "date": "2026-12-20",
@@ -22,11 +22,11 @@ PRESETS.push({
    "lastWin": "2026-11-22",
    "lastLoss": "2026-12-14",
    "lastDraw": "2026-12-06",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2025-12-08",
+   "lastLossVs": "2026-03-20",
+   "lastDrawVs": "2023-10-01",
+   "lastWinVsVenue": "2025-04-04",
+   "lastLossVsVenue": "2026-03-20"
   },
   "away": {
    "name": "Udinese",
@@ -36,11 +36,11 @@ PRESETS.push({
    "lastWin": "2026-11-29",
    "lastLoss": "2026-12-11",
    "lastDraw": "2026-11-22",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2026-03-20",
+   "lastLossVs": "2025-12-08",
+   "lastDrawVs": "2023-10-01",
+   "lastWinVsVenue": "2026-03-20",
+   "lastLossVsVenue": "2025-04-04"
   },
   "phrases": [
    "Stadio Luigi Ferraris"
@@ -110,11 +110,11 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Genoa league position",
-    "value": 13
+    "value": 14
    },
    {
     "label": "Udinese league position",
-    "value": 20
+    "value": 18
    },
    {
     "label": "Genoa points",
@@ -122,7 +122,7 @@ PRESETS.push({
    },
    {
     "label": "Udinese points",
-    "value": 9
+    "value": 12
    }
   ]
  }

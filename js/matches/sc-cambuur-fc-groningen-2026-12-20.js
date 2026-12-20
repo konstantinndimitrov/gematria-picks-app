@@ -22,11 +22,11 @@ PRESETS.push({
    "lastWin": "2026-11-21",
    "lastLoss": "2026-12-13",
    "lastDraw": "2026-11-28",
-   "lastWinVs": "",
-   "lastLossVs": "",
+   "lastWinVs": "2023-01-26",
+   "lastLossVs": "2022-09-11",
    "lastDrawVs": "",
    "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastLossVsVenue": "2022-09-11"
   },
   "away": {
    "name": "FC Groningen",
@@ -36,10 +36,10 @@ PRESETS.push({
    "lastWin": "2026-12-13",
    "lastLoss": "2026-11-21",
    "lastDraw": "2026-12-04",
-   "lastWinVs": "",
-   "lastLossVs": "",
+   "lastWinVs": "2022-09-11",
+   "lastLossVs": "2023-01-26",
    "lastDrawVs": "",
-   "lastWinVsVenue": "",
+   "lastWinVsVenue": "2022-09-11",
    "lastLossVsVenue": ""
   },
   "phrases": [

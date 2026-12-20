@@ -22,11 +22,11 @@ PRESETS.push({
    "lastWin": "2026-10-17",
    "lastLoss": "2026-12-13",
    "lastDraw": "2026-11-29",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2025-03-16",
+   "lastLossVs": "2026-03-01",
+   "lastDrawVs": "2025-12-21",
+   "lastWinVsVenue": "2024-10-06",
+   "lastLossVsVenue": "2022-05-15"
   },
   "away": {
    "name": "FC Twente",
@@ -36,11 +36,11 @@ PRESETS.push({
    "lastWin": "2026-11-29",
    "lastLoss": "2026-12-06",
    "lastDraw": "2026-11-08",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2026-03-01",
+   "lastLossVs": "2025-03-16",
+   "lastDrawVs": "2025-12-21",
+   "lastWinVsVenue": "2022-05-15",
+   "lastLossVsVenue": "2024-10-06"
   },
   "phrases": [
    "De Kuip"
