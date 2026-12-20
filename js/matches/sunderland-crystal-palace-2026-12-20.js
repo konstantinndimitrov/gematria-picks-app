@@ -22,10 +22,10 @@ PRESETS.push({
    "lastWin": "2026-12-06",
    "lastLoss": "2026-12-02",
    "lastDraw": "2026-12-13",
-   "lastWinVs": "",
+   "lastWinVs": "2026-01-17",
    "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
+   "lastDrawVs": "2025-09-13",
+   "lastWinVsVenue": "2026-01-17",
    "lastLossVsVenue": ""
   },
   "away": {
@@ -37,10 +37,10 @@ PRESETS.push({
    "lastLoss": "2026-12-02",
    "lastDraw": "2026-12-05",
    "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
+   "lastLossVs": "2026-01-17",
+   "lastDrawVs": "2025-09-13",
    "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastLossVsVenue": "2026-01-17"
   },
   "phrases": [
    "Stadium of Light"
