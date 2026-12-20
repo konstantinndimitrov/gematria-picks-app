@@ -16,7 +16,7 @@ PRESETS.push({
   },
   "home": {
    "name": "Fiorentina",
-   "aliases": "Viola, La Viola",
+   "aliases": "Viola, La Viola, ACF Fiorentina",
    "city": "Florence, Italy",
    "firstGame": "2026-08-24",
    "lastWin": "2026-12-07",
@@ -30,7 +30,7 @@ PRESETS.push({
   },
   "away": {
    "name": "Bologna",
-   "aliases": "Rossoblu, Felsinei",
+   "aliases": "Rossoblu, Felsinei, Bologna FC 1909, Bologna FC",
    "city": "Bologna, Italy",
    "firstGame": "2026-08-24",
    "lastWin": "2026-12-04",

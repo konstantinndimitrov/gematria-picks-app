@@ -16,7 +16,7 @@ PRESETS.push({
   },
   "home": {
    "name": "Celta Vigo",
-   "aliases": "Celta, Celestes",
+   "aliases": "Celta, Celestes, RC Celta de Vigo",
    "city": "Vigo, Spain",
    "firstGame": "2026-08-22",
    "lastWin": "2026-10-18",

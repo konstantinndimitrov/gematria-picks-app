@@ -16,7 +16,7 @@ PRESETS.push({
   },
   "home": {
    "name": "Arsenal",
-   "aliases": "Gunners",
+   "aliases": "Gunners, Arsenal FC",
    "city": "London, England",
    "firstGame": "2026-08-21",
    "lastWin": "2026-12-13",
@@ -30,7 +30,7 @@ PRESETS.push({
   },
   "away": {
    "name": "Manchester United",
-   "aliases": "Man Utd, Man United, Red Devils",
+   "aliases": "Man Utd, Man United, Red Devils, Manchester United FC",
    "city": "Manchester, England",
    "firstGame": "2026-08-22",
    "lastWin": "2026-12-05",

@@ -16,7 +16,7 @@ PRESETS.push({
   },
   "home": {
    "name": "Sunderland",
-   "aliases": "Black Cats",
+   "aliases": "Black Cats, Sunderland AFC",
    "city": "Sunderland, England",
    "firstGame": "2026-08-22",
    "lastWin": "2026-12-06",
@@ -30,7 +30,7 @@ PRESETS.push({
   },
   "away": {
    "name": "Crystal Palace",
-   "aliases": "Palace, Eagles",
+   "aliases": "Palace, Eagles, Crystal Palace FC",
    "city": "London, England",
    "firstGame": "2026-08-22",
    "lastWin": "2026-12-13",

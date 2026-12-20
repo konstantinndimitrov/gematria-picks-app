@@ -16,7 +16,7 @@ PRESETS.push({
   },
   "home": {
    "name": "Torino",
-   "aliases": "Toro, Granata",
+   "aliases": "Toro, Granata, Torino FC",
    "city": "Turin, Italy",
    "firstGame": "2026-08-23",
    "lastWin": "2026-10-23",
@@ -30,7 +30,7 @@ PRESETS.push({
   },
   "away": {
    "name": "Cagliari",
-   "aliases": "Isolani, Rossoblu",
+   "aliases": "Isolani, Rossoblu, Cagliari Calcio",
    "city": "Cagliari, Italy",
    "firstGame": "2026-08-22",
    "lastWin": "2026-11-07",

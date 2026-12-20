@@ -30,7 +30,7 @@ PRESETS.push({
   },
   "away": {
    "name": "Ajax Amsterdam",
-   "aliases": "Ajax, Godenzonen",
+   "aliases": "Ajax, Godenzonen, AFC Ajax",
    "city": "Amsterdam, Netherlands",
    "firstGame": "2026-08-09",
    "lastWin": "2026-12-13",
