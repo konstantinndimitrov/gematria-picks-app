@@ -527,7 +527,7 @@ main{position:relative;z-index:0}
 .card,.verdict{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--r3);box-shadow:none}
 .card{padding:var(--s5)}
 .view{padding-block:var(--s5)}
-.view.enter{animation:viewIn 220ms var(--ease-out) both}
+.view.enter{animation:viewIn 200ms var(--ease-out) both}
 @keyframes viewIn{from{opacity:0;transform:translateY(6px)}}
 
 /* desktop: sidebar navigation */
