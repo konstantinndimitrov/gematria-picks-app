@@ -2708,7 +2708,7 @@ function guardDraw(ctx, g) {
   const pres = g.k, star = C.glow ? '#eaf6ff' : C.acc;
   const pvx0 = toX(GUARD_PIVOT[0]), pvy = toY(GUARD_PIVOT[1]), bladeL = (GUARD_TIP[1] - GUARD_PIVOT[1]) * k;
   // the pose: blade angle th (0 = straight down, positive = swung toward the screen's left), how far he has stepped aside, foreshortening
-  let th, shift = 0, sc = 1, raise = 0, side = 1, thAt = null;
+  let th, shift = 0, sc = 1, raise = 0, side = 1, thAt = null, flyX = 0, flyY = 0, flyA = 1, flying = 0;
   if (g.target) {
     const [tx, ty] = g.target, dx0 = tx - pvx0, dy = ty - pvy; side = dx0 >= 0 ? 1 : -1;
     // too close to the blade? step away from the team so the slash has room
@@ -2723,11 +2723,17 @@ function guardDraw(ctx, g) {
       return [end + side * .14 * Math.sin(post * Math.PI), 1]; };
     [th, sc] = thAt(vt); raise = fxClamp(vt / (HIT - SW));
   } else {
-    raise = fxInOut(vt / 1000); th = (GUARD_IDLE + (Math.PI - GUARD_IDLE) * raise) * (1 - pl) + (vt <= 0 ? .03 * Math.sin(t * .002) : 0); sc = 1 - .22 * raise * (1 - pl);
+    // a draw: he lifts the blade straight overhead, then throws it up; it flies through the Draw orb above him and is gone
+    raise = fxInOut(vt / (HIT - SW - 80)); th = GUARD_IDLE + (Math.PI - GUARD_IDLE) * raise + (vt <= 0 ? .03 * Math.sin(t * .002) : 0); sc = 1 - .08 * raise;
+    if (g.drawAt && vt > HIT - SW) {
+      const tipY = pvy - bladeL * sc, dist = Math.max(s * .05, tipY - g.drawAt[1]), q = fxClamp((vt - (HIT - SW)) / SW), v = 2 * dist / SW;
+      flyY = vt < HIT ? dist * q * q : dist + v * (vt - HIT); flyX = (g.drawAt[0] - pvx0) * Math.min(1, flyY / dist);
+      flyA = 1 - fxClamp((vt - HIT - 40) / 260); flying = 1;
+    }
   }
   const pvx = pvx0, cr = Math.cos(th) * sc, sr = Math.sin(th) * sc;
   const swX = p => pvx + (toX(p.x) - pvx) * cr - (toY(p.y) - pvy) * sr, swY = p => pvy + (toX(p.x) - pvx) * sr + (toY(p.y) - pvy) * cr + pl * pl * s * .11;
-  if (g.out) { g.out.tip = [swX({ x: GUARD_TIP[0], y: GUARD_TIP[1] }) + shift, swY({ x: GUARD_TIP[0], y: GUARD_TIP[1] })]; g.out.pivot = [pvx + shift, pvy]; g.out.th = th; g.out.side = side; }
+  if (g.out) { g.out.tip = [swX({ x: GUARD_TIP[0], y: GUARD_TIP[1] }) + shift + flyX, swY({ x: GUARD_TIP[0], y: GUARD_TIP[1] }) - flyY]; g.out.pivot = [pvx + shift, pvy]; g.out.th = th; g.out.side = side; }
   ctx.save(); ctx.translate(shift, 0);
   const lw = Math.max(.6, s * .0012), rOf = p => s * (.0014 + .0018 * p.b);
   // a faint aura behind him
@@ -2794,12 +2800,17 @@ function guardDraw(ctx, g) {
     ctx.lineWidth = lw * 1.6; ctx.strokeStyle = star; ctx.globalAlpha = solid * pres * .85; ctx.stroke(aw);
     ctx.globalAlpha = solid * pres; ctx.fillStyle = star; ctx.fill(ad); }
   // the sword, live (it turns at the verdict): web + stars in one stroke and one fill
-  { const sp = G.S.map((p, i) => { const tx = swX(p), ty = swY(p), q = fxEase((sum - p.d * .5) / .5); if (q >= 1) return [tx, ty, 1]; const a = ((i + 500) * 2.399) % TAU, sx = c + Math.cos(a) * ringRx, sy = baseY + Math.sin(a) * ringRy; return [sx + (tx - sx) * q, sy + (ty - sy) * q - Math.sin(q * Math.PI) * s * .06 * p.d, q]; });
+  { const sp = G.S.map((p, i) => { const tx = swX(p) + flyX, ty = swY(p) - flyY, q = fxEase((sum - p.d * .5) / .5); if (q >= 1) return [tx, ty, 1]; const a = ((i + 500) * 2.399) % TAU, sx = c + Math.cos(a) * ringRx, sy = baseY + Math.sin(a) * ringRy; return [sx + (tx - sx) * q, sy + (ty - sy) * q - Math.sin(q * Math.PI) * s * .06 * p.d, q]; });
     const web = new Path2D(), dots = new Path2D(), big = 1 + raise * .6;
     if (solid > 0) for (const [i, j] of G.ES) { const A = sp[i], B = sp[j]; if (A[2] < 1 || B[2] < 1) continue; web.moveTo(A[0], A[1]); web.lineTo(B[0], B[1]); }
     G.S.forEach((p, i) => { const [x, y, q] = sp[i], r = (q < 1 ? s * .0022 : rOf(p)) * big; dots.moveTo(x + r, y); dots.arc(x, y, r, 0, TAU); });
-    ctx.lineWidth = lw; ctx.strokeStyle = raise > 0 ? '#ffffff' : C.acc2; ctx.globalAlpha = solid * pres * (.5 + .4 * raise); ctx.stroke(web);
-    ctx.globalAlpha = pres * .9; ctx.fillStyle = sum < 1 ? C.gold : star; ctx.fill(dots);
+    // in flight: a streak of light trails the blade from his hands
+    if (flying && flyA > 0) { const hx = pvx, hy = pvy - 20 * k, bx = swX(G.S[0]) + flyX, by = swY(G.S[0]) - flyY, gr = ctx.createLinearGradient(hx, hy, bx, by);
+      gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,244,214,.9)'); ctx.lineCap = 'round'; ctx.globalCompositeOperation = C.glow ? 'lighter' : 'source-over';
+      for (const [w, a] of [[s * .03, .25], [s * .008, .9]]) { ctx.globalAlpha = pres * flyA * a; ctx.strokeStyle = gr; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(bx, by); ctx.stroke(); }
+      ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt'; }
+    ctx.lineWidth = lw; ctx.strokeStyle = raise > 0 ? '#ffffff' : C.acc2; ctx.globalAlpha = solid * pres * (.5 + .4 * raise) * flyA; ctx.stroke(web);
+    ctx.globalAlpha = pres * .9 * flyA; ctx.fillStyle = sum < 1 ? C.gold : star; ctx.fill(dots);
     // the fists over the grip, turning with the sword: drawn after it so they sit on top, in the armour's colour
     const hp = G.H.map((p, i) => { const tx = swX(p), ty = swY(p), q = fxEase((sum - p.d * .5) / .5); if (q >= 1) return [tx, ty, 1]; const a = ((i + 900) * 2.399) % TAU, sx = c + Math.cos(a) * ringRx, sy = baseY + Math.sin(a) * ringRy; return [sx + (tx - sx) * q, sy + (ty - sy) * q, q]; });
     const hw = new Path2D(), hd = new Path2D();
@@ -2955,14 +2966,14 @@ function playAnalyzing() {
   let C = fxColors(), size = 0, dpr = 1, raf = 0, t0 = 0, done = false, lastSi = -1, L = {};
   // canvas pixels are capped: about 700 px wide at 1.5x density at most
   const fit = () => { size = Math.max(260, Math.min(innerWidth - 24, innerHeight - 150, 700)); dpr = Math.min(1.5, devicePixelRatio || 1); cv.width = cv.height = Math.round(size * dpr); cv.style.width = cv.style.height = size + 'px'; L = {}; };
-  const close = () => { if (done) return; done = true; el.classList.add('out'); document.body.classList.remove('fx-open'); try { if (view !== 'prediction') { location.hash = '#prediction'; scrollTo(0, 0); } } catch (e) {} removeEventListener('resize', fit); removeEventListener('keydown', onKey, true); setTimeout(() => { cancelAnimationFrame(raf); el.remove(); FX = null; document.querySelector('#saveBtn, main')?.focus?.({ preventScroll: true }); }, 380); };
+  const close = () => { if (done) return; done = true; try { if (typeof SFX !== 'undefined' && !FX.hit) SFX.scoreStop(); } catch (e) {} el.classList.add('out'); document.body.classList.remove('fx-open'); try { if (view !== 'prediction') { location.hash = '#prediction'; scrollTo(0, 0); } } catch (e) {} removeEventListener('resize', fit); removeEventListener('keydown', onKey, true); setTimeout(() => { cancelAnimationFrame(raf); el.remove(); FX = null; document.querySelector('#saveBtn, main')?.focus?.({ preventScroll: true }); }, 380); };
   const onKey = e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); close(); } };
   el.addEventListener('click', close); addEventListener('resize', fit); addEventListener('keydown', onKey, true);
   fit(); FX = { close };
   requestAnimationFrame(() => el.classList.add('on'));
   el.querySelector('.fx-skip').focus({ preventScroll: true });
   const frame = now => {
-    if (!t0) t0 = now;
+    if (!t0) { t0 = now; try { if (typeof SND !== 'undefined' && SND.on) SFX.score((FXT.verd[0] + FX_HIT) / FX_SPEED / 1000); } catch (e) {} }
     const t = (now - t0) * FX_SPEED;
     if (!FX.sw && t >= FXT.verd[0] + FX_HIT - 380) { FX.sw = 1; try { if (typeof SND !== 'undefined' && SND.on) SFX.swing(); } catch (e) {} }
     if (!FX.hit && t >= FXT.verd[0] + FX_HIT) { FX.hit = 1; try { if (typeof SND !== 'undefined' && SND.on) SFX.strike(!!fxTarget()); } catch (e) {} }
@@ -3019,8 +3030,8 @@ function playAnalyzing() {
     if (L.s !== size || L.logoN !== Object.values(X3.logo).filter(im => im.complete && im.naturalWidth).length) build();
     const s = size, c = s / 2, R0 = s * .4;
     // the verdict: sword raised, swung down into the ring (impact), the light runs to the pick
-    const tg = fxTarget(), vt = t - FXT.verd[0], plunge = tg ? 0 : fxInOut((vt - (FX_HIT - 380)) / 380), imp = vt - FX_HIT, hit = imp >= 0;
-    const ignite = hit && !tg ? Math.max(.45, 1 - imp / 900) : 0, bolt = fxEase((imp - 60) / 520), vV = fxEase((imp - 520) / 900), drain = fxEase((imp - 140) / 1300);
+    const tg = fxTarget(), vt = t - FXT.verd[0], plunge = 0, imp = vt - FX_HIT, hit = imp >= 0;
+    const ignite = 0, dH = D.hubs.find(h => h.o === 'draw'), drawAt = [c, c + (dH ? dH.y : -.42) * R0], bolt = fxEase((imp - 60) / 520), vV = fxEase((imp - 520) / 900), drain = fxEase((imp - 140) / 1300);
     const shake = hit && imp < 300 ? (1 - imp / 300) * s * .007 : 0, shx = shake * Math.sin(imp * .9), shy = shake * Math.cos(imp * 1.3);
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(dpr, 0, 0, dpr, shx * dpr, shy * dpr);
     const rad = a => (a - 90) * Math.PI / 180, P = (r, a) => [c + r * Math.cos(rad(a)), c + r * Math.sin(rad(a))], TAU = Math.PI * 2;
@@ -3061,7 +3072,7 @@ function playAnalyzing() {
     // ---- the constellation guardian: summoned from the rune ring, raises his sword at the verdict ----
     { const hp = h => [c + h.x * R0, c + h.y * R0];
       const pres = t < FXT.ciph[0] ? .9 : t < FXT.link[0] ? .9 - .55 * fxClamp((t - FXT.ciph[0]) / 600) : t < FXT.verd[0] ? .35 + .15 * fxClamp((t - FXT.link[0]) / 900) : (.5 + .5 * fxEase((t - FXT.verd[0]) / 700)) * (1 - .45 * fxEase((t - FXT.verd[0] - FX_HIT - 300) / 600)); // fades back after the cut, so the pick reads
-      guardDraw(ctx, { s, c, t, T: FXT, C, k: pres * boot, dpr, cache: L, halo, dot, rgba, layer, nums: D.blips.slice(0, 22).map(b => b.n), hubs: D.hubs.map(hp), plunge, ignite, target: tg, hit: FX_HIT, out: (L.gOut = L.gOut || {}) }); }
+      guardDraw(ctx, { s, c, t, T: FXT, C, k: pres * boot, dpr, cache: L, halo, dot, rgba, layer, nums: D.blips.slice(0, 22).map(b => b.n), hubs: D.hubs.map(hp), plunge, ignite, target: tg, drawAt, hit: FX_HIT, out: (L.gOut = L.gOut || {}) }); }
 
     // ---- 3D Metatron's cube, built edge by edge (near and far edges in two strokes) ----
     const cube = (r, spin, built, alpha, flat) => {
@@ -3186,10 +3197,10 @@ function playAnalyzing() {
       // the strike: ripples across the ground, a flower of life bursting from the blade, sparks thrown up
       if (hit) {
         // the cut lands on the picked team (a draw: the blade in the ground at his feet); the light runs from the blade tip
-        const ix = tg ? tg[0] : c, iy = tg ? tg[1] : c + s * .293, sq2 = tg ? 1 : .24, [ox0, oy0] = tg && L.gOut?.tip ? L.gOut.tip : [ix, iy];
-        for (let i = 0; i < 3; i++) { const q = fxEase((imp - i * 130) / 1100); if (q <= 0 || q >= 1) continue; ctx.globalAlpha = (1 - q) * .85; ctx.strokeStyle = i % 2 ? C.acc2 : C.gold; ctx.lineWidth = 2.4 * (1 - q) + .5; ctx.beginPath(); ctx.ellipse(ix, iy, s * (.06 + (tg ? .3 : .56) * q), s * (.06 + (tg ? .3 : .56) * q) * sq2, 0, 0, TAU); ctx.stroke(); }
+        const ix = tg ? tg[0] : drawAt[0], iy = tg ? tg[1] : drawAt[1], sq2 = 1, [ox0, oy0] = tg && L.gOut?.tip ? L.gOut.tip : [ix, iy];
+        for (let i = 0; i < 3; i++) { const q = fxEase((imp - i * 130) / 1100); if (q <= 0 || q >= 1) continue; ctx.globalAlpha = (1 - q) * .85; ctx.strokeStyle = i % 2 ? C.acc2 : C.gold; ctx.lineWidth = 2.4 * (1 - q) + .5; ctx.beginPath(); ctx.ellipse(ix, iy, s * (.06 + .3 * q), s * (.06 + .3 * q) * sq2, 0, 0, TAU); ctx.stroke(); }
         const gq = fxEase(imp / 1000);
-        if (gq < 1) { const fr = s * (.02 + (tg ? .12 : .2) * gq), fy = iy - (tg ? 0 : s * .03); halo(ix, fy, fr * 3, C.gold, (1 - gq) * .8, true);
+        if (gq < 1) { const fr = s * (.02 + .12 * gq), fy = iy; halo(ix, fy, fr * 3, C.gold, (1 - gq) * .8, true);
           ctx.save(); ctx.translate(ix, fy); ctx.rotate(gq * 1.2); ctx.globalAlpha = (1 - gq) * .8; ctx.strokeStyle = C.gold; ctx.lineWidth = 1.2; ctx.beginPath();
           for (let k = 0; k < 7; k++) { const px = k ? Math.cos(k * Math.PI / 3) * fr : 0, py = k ? Math.sin(k * Math.PI / 3) * fr : 0; ctx.moveTo(px + fr, py); ctx.arc(px, py, fr, 0, TAU); }
           ctx.moveTo(fr * 2, 0); ctx.arc(0, 0, fr * 2, 0, TAU);
@@ -3207,7 +3218,7 @@ function playAnalyzing() {
         tos.forEach((h, bi) => {
           const tx = X(h.x), ty = Y(h.y), col = colOf(h.o), off = X3.bolt[bi % 2], dx = tx - ox0, dy = ty - oy0, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len, fade = 1 - fxClamp((imp - 900) / 600);
           if (bolt <= 0 || fade <= 0) return;
-          const pts = off.map((o, k) => { const u = k / 8; return [ox0 + dx * u + nx * o * s * (tg ? .02 : .045), oy0 + dy * u + ny * o * s * (tg ? .02 : .045) - Math.sin(u * Math.PI) * s * (tg ? .03 : .12)]; });
+          const pts = off.map((o, k) => { const u = k / 8; return [ox0 + dx * u + nx * o * s * (tg ? .02 : .045), oy0 + dy * u + ny * o * s * (tg ? .02 : .045) + Math.sin(u * Math.PI) * s * (tg ? -.03 : .08)]; });
           const n = bolt * 8, path = new Path2D(); path.moveTo(pts[0][0], pts[0][1]); let hx = pts[0][0], hy = pts[0][1];
           for (let k = 1; k <= Math.ceil(n); k++) { const f = Math.min(1, n - (k - 1)), [ax, ay] = pts[k - 1], [bx, by] = pts[k]; hx = ax + (bx - ax) * f; hy = ay + (by - ay) * f; path.lineTo(hx, hy); }
           ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalCompositeOperation = C.glow ? 'lighter' : 'source-over';
@@ -3242,7 +3253,7 @@ function playAnalyzing() {
         ctx.fillStyle = C.away; const aw = (bw - hw) * fxEase(vV * 1.3); rr(bx + bw - aw, Math.max(bh, aw - 3));
       }
     }
-    if (hit && imp < 420) { const tg2 = fxTarget(); halo(tg2 ? tg2[0] : c, tg2 ? tg2[1] : c + s * .12, s * (tg2 ? .4 : .62), '#ffffff', .4 * (1 - imp / 420), true); } // a round flash, so no square edge
+    if (hit && imp < 420) { const tg2 = fxTarget(); halo(tg2 ? tg2[0] : drawAt[0], tg2 ? tg2[1] : drawAt[1], s * .4, '#ffffff', .4 * (1 - imp / 420), true); } // a round flash, so no square edge
     ctx.globalAlpha = 1;
   }
 }
@@ -3551,6 +3562,9 @@ function dotPlot() {
 let dTab = 'story', arcPicked = false;
 function moveMark(animate = true) {
   const tabs = document.querySelector('#predBody .dtabs'), on = tabs?.querySelector('[aria-selected=true]'), m = tabs?.querySelector('.mark'); if (!on || !m) return;
+  // the decode page can be hidden while it renders (under the analysing animation): sizes read 0, so place the pill once it shows
+  if (!tabs._ro && window.ResizeObserver) { tabs._ro = new ResizeObserver(() => { if (tabs.offsetWidth) moveMark(false); }); tabs._ro.observe(tabs); }
+  if (!on.offsetWidth) return;
   if (!animate) m.style.transition = 'none';
   m.style.width = on.offsetWidth + 'px'; m.style.transform = `translateX(${on.offsetLeft}px)`;
   if (!tabs.style.getPropertyValue('--mx')) tabs.style.setProperty('--mx', on.offsetLeft + on.offsetWidth / 2 + 'px');
@@ -7729,7 +7743,7 @@ function sndNoise(dur, f0, f1, vol = .08, delay = 0, type = 'bandpass', dest) {
 // a taiko drum: a pitch-dropping body and a short skin thump
 function sndTaiko(delay = 0, vol = .3) { sndTone(120, 46, .55, vol, 'sine', delay); sndTone(240, 90, .12, vol * .3, 'triangle', delay, { f: 900 }); sndNoise(.08, 700, 200, vol * .3, delay, 'lowpass'); }
 // a koto string: bright pluck that darkens as it fades
-function sndKoto(f, delay = 0, pan = 0, dur = 1.1, vol = .07) { sndTone(f, f * .997, dur, vol, 'sawtooth', delay, { f: Math.min(4000, f * 5), q: 2, pan }); sndTone(f * 2, f * 2, dur * .5, vol * .25, 'triangle', delay, { f: 5000, pan }); }
+function sndKoto(f, delay = 0, pan = 0, dur = 1.1, vol = .07, dest) { sndTone(f, f * .997, dur, vol, 'sawtooth', delay, { f: Math.min(4000, f * 5), q: 2, pan }, dest); sndTone(f * 2, f * 2, dur * .5, vol * .25, 'triangle', delay, { f: 5000, pan }, dest); }
 // a shakuhachi note: slow breathy swell with a little vibrato and pitch bend into the note
 function sndFlute(f, dur, vol = .05, delay = 0) {
   if (!sndOk()) return; const ctx = SND.ctx, t = ctx.currentTime + delay, o = ctx.createOscillator(), g = ctx.createGain(), lf = ctx.createOscillator(), lg = ctx.createGain(), bf = ctx.createBiquadFilter();
@@ -7752,12 +7766,28 @@ const SFX = {
     for (let i = 0; i < 6; i++) sndTaiko(.45 + i * .11, .06 + i * .025); },
   // verdict: a deep temple bell (bonsho) as he winds up
   verd: () => { [[1, .12, 3.2], [2.32, .05, 2.4], [3.86, .03, 1.6], [5.1, .015, 1.1]].forEach(([m, v, d]) => sndTone(73.4 * m, 73.4 * m * .998, d, v, 'sine', 0, { f: 2500 })); },
+  // the whole analysing run as one koto line (the Ciphers figure, D Eb G A Bb), never stopping between stages:
+  // plucks on an even beat from the start, the last bar rising, and the final chord landing on the sword's hit at `hit` seconds.
+  // It plays on its own bus so Skip can fade it out.
+  score: hit => {
+    if (!sndOk()) return; const ctx = SND.ctx; SFX.scoreStop(); const bus = ctx.createGain(); bus.gain.value = 1; bus.connect(SND.fx); SND.score = bus;
+    const N = Math.max(8, Math.round(hit / .145)), st = hit / N, fall = [587.3, 466.2, 440, 392], rise = [392, 440, 466.2, 587.3], pans = [-.45, .45, -.2, .2];
+    for (let i = 0; i < N; i++) {
+      const last = i >= N - 4, f = last ? rise[i - (N - 4)] : fall[i % 4], grow = .7 + .6 * i / N;
+      sndKoto(f, i * st, pans[i % 4], last ? .9 : 1.1, .055 * grow, bus);
+      if (i % 4 === 0 && !last) { sndKoto(146.8, i * st, 0, 1.6, .04 * grow, bus); sndNoise(.05, 2400, 1800, .05 * grow, i * st, 'bandpass', bus); }
+      if (i % 8 === 4 && i < N - 4) sndKoto(220, i * st, 0, 1.2, .03 * grow, bus);
+    }
+    for (const [f, pan] of [[146.8, 0], [293.7, -.3], [587.3, .3], [880, 0]]) sndKoto(f, hit, pan, 2.4, .06, bus); // the chord on the hit
+    setTimeout(() => { if (SND.score === bus) SND.score = null; }, (hit + 3) * 1000);
+  },
+  scoreStop: () => { const b = SND.score; if (!b || !SND.ctx) return; SND.score = null; const t = SND.ctx.currentTime; b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(b.gain.value, t); b.gain.linearRampToValueAtTime(0, t + .25); setTimeout(() => { try { b.disconnect(); } catch (e) {} }, 400); },
   // the cut: a sharp whoosh through the air
   swing: () => { sndNoise(.26, 700, 6500, .16, 0, 'bandpass'); sndNoise(.18, 3000, 9000, .05, .06, 'highpass'); },
   // the blade lands: a heavy taiko hit with a ringing steel edge (on a team) or a low thud into the ground (a draw)
   strike: team => { sndTaiko(0, .45); sndTone(196, 98, .5, .08, 'triangle', 0, { f: 700 });
     if (team) { sndTone(2637, 2610, 1.2, .04, 'sine', .01); sndTone(3729, 3700, .9, .02, 'sine', .01); sndTone(5274, 5230, .5, .01, 'sine', .01); sndNoise(.25, 5000, 10000, .04, 0, 'highpass'); }
-    else sndNoise(.4, 400, 120, .12, 0, 'lowpass'); },
+    else { sndTone(3136, 3100, 1.4, .045, 'sine', .01); sndTone(4699, 4650, 1, .022, 'sine', .01); sndNoise(.35, 6000, 12000, .06, 0, 'highpass'); sndNoise(.6, 900, 300, .07, .02, 'lowpass'); } }, // a draw: the blade pierces through, a high ring and a shatter
   shimmer: () => { for (let i = 0; i < 8; i++) sndTone(1800 + i * 260, 2200 + i * 260, .25, .025, 'sine', i * .06); sndNoise(.6, 4000, 9000, .025, 0, 'highpass'); },
   lock: () => { sndTone(90, 55, .35, .2, 'sine'); sndTone(440, 880, .12, .05, 'triangle', .02); },
 };
@@ -7868,6 +7898,7 @@ document.addEventListener('click', e => {
 new MutationObserver(ms => {
   if (!SND.on) return;
   for (const m of ms) { const s = m.target; if (!s.matches?.('.fx-steps span')) continue;
+    if (SND.score) continue; // the analysing run has its own continuous score
     if (s.classList.contains('on') && !s.dataset.snd) { s.dataset.snd = 1; [SFX.scan, SFX.ciph, SFX.link][+s.dataset.i]?.(); }
     if (s.dataset.i === '2' && s.classList.contains('done') && !s.dataset.sndv) { s.dataset.sndv = 1; SFX.verd(); } }
 }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
