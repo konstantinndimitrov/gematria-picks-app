@@ -1386,4 +1386,8 @@ const DEF_DC = { a: '', b: '', units: { d: true }, incl: false };
 let S = { game: blank('epl'), set: clone(DEF_SET), picks: [], dc: clone(DEF_DC) };
 let PRESETS = []; // filled by the files in js/matches/, newest first (see index.html)
 let R = null, dirty = false, LW = {}, CAL = { T: 2.5, n: 0 };
+// the pick from stored shares, by the same rule as the Decode page: the biggest share, except that a draw needs to lead
+// the next result by the draw gap (settings, default 10 points); otherwise the next result is the pick
+const pickTop = (E, gap) => { const r = E.outs.slice().sort((a, b) => E.proj[b] - E.proj[a]), gp = E.gap ?? gap ?? 10;
+  return r[0] === 'draw' && r.length > 1 && (E.proj.draw - E.proj[r[1]]) * 100 < gp ? r[1] : r[0]; };
 ;
