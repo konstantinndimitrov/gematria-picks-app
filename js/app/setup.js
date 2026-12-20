@@ -107,7 +107,7 @@ function pkAfter(pr, anim) {
   if (anim) playAnalyzing();
   if (FX_PRE) { const p = FX_PRE; FX_PRE = null; p.classList.add('out'); setTimeout(() => p.remove(), 360); anim = false; } // no animation after all (no decode): straight to the page
   const idle = window.requestIdleCallback || (f => setTimeout(f, 30)), jobs = [() => persist(),
-    () => { if (!anim) { location.hash = '#prediction'; } toast(`Loaded ${pr.title.replace(/ · [^·]+$/, '')}`); }];
+    () => { if (!anim) { location.hash = '#prediction'; } }]; // no "Loaded" toast: the decode itself shows which match is open
   const next = () => { const j = jobs.shift(); if (!j) return; try { j(); } catch (e) {} if (jobs.length) idle(next, { timeout: 250 }); };
   requestAnimationFrame(() => requestAnimationFrame(() => idle(next, { timeout: 250 })));
 }
