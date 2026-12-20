@@ -12,5 +12,7 @@ const EVENTS_DEFAULT = [
   ['Gregorian calendar adopted', '1582-10-15', 'hist'], ['Golden Gate Bridge opened', '1937-05-27', 'hist'], ['Reagan took office', '1981-01-20', 'hist'], ['Reagan died', '2004-06-05', 'hist'],
   ['Queen Elizabeth II died', '2022-09-08', 'hist'], ['Back to the Future released', '1985-07-03', 'hist'],
   ['Premier League founded', '1992-02-20', 'sport'], ['First Premier League matchday', '1992-08-15', 'sport'], ['NFL founded', '1920-09-17', 'sport'], ['NHL founded', '1917-11-26', 'sport'], ['NBA founded', '1946-06-06', 'sport'], ['Super Bowl LI in Houston', '2017-02-05', 'sport'],
-  ['Christmas', '2000-12-25', 'hol', true]
+  ['Christmas', '2000-12-25', 'hol', true],
+  ['Pi Day', '2000-03-14', 'pi', true, 'pi1'], ['Pi Approximation Day (22/7)', '2000-07-22', 'pi', true, 'pi2'],
+  ['Pi Day recognised by the US House', '2009-03-12', 'pi', false, 'pi4']
 ].map(([name, date, group, annual, id], i) => ({ id: id || 'e' + i, name, date, group, on: true, annual: !!annual }));

@@ -1,6 +1,10 @@
 /* Story themes for Plot's "Player stories": each theme has key numbers, names/phrases and dates.
    A player's or coach's next milestone is checked against all of them (display only). */
 const STORY_THEMES = [
+  { id: 'pi', name: 'Pi (3.14)',
+    keys: [[314, 'Pi, 3.14'], [224, '"Three point one four" (Ordinal)'], [223, '"Two hundred and twenty three" = 314'], [322, '"Circle" (Reverse Satanic)']],
+    phrases: ['Pi', 'Pi Day', 'Three point one four', 'Circle', 'Eclipse'],
+    dates: [['Pi Day', '2026-03-14'], ['Pi Day', '2027-03-14'], ['First Pi Day celebrated', '1988-03-14'], ['Albert Einstein born', '1879-03-14'], ['Stephen Hawking died', '2018-03-14']] },
   { id: 'bones', name: 'Skull and Bones / Yale',
     keys: [[322, 'Skull and Bones number']],
     phrases: ['Skull and Bones', 'The Order', 'Brotherhood of Death', 'The Brotherhood of Death', 'Order of Death', 'The Tomb', 'Bonesmen', 'Russell Trust Association', 'Yale', 'Yale University', 'New Haven', 'William Huntington Russell', 'Alphonso Taft'],
