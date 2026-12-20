@@ -604,6 +604,8 @@ function analyze(g, s) {
         if (s.draws && has(r.d)) push('c', +`${nw}${nd}${nl}`, `can ${verb} to ${nw}-${nd}-${nl}`);
         if (useO) push('c', +`${nw}${nl}${ot}`, `can ${verb} to ${nw}-${nl}-${ot}`);
         push('c2', +`${nw}${nl}`, `can ${verb} to ${nw}-${nl}${s.draws || useO ? ' (wins-losses)' : ''}`);
+        // unbeaten, the record reads wins-draws: Arsenal 7-1-0 at home is "7-1" ("Manchester United" = 71)
+        if (s.draws && has(r.d) && nl === 0 && nd > 0) push('c3', +`${nw}${nd}`, `can ${verb} to ${nw}-${nd} (unbeaten)`);
         // the record reads exactly as the match date (12-19 on 12/19, or 19-12): rare, so it counts like the game's strongest link
         const [MM, DD] = md2(gt);
         if ((nw === MM && nl === DD) || (nw === DD && nl === MM)) L[L.length - 1].mirror = `record ${nw}-${nl} = match date ${MM}/${DD}`;
@@ -661,7 +663,9 @@ function analyze(g, s) {
       const conv = 1 + 0.25 * Math.min(k - 1, 4);
       // owners of team-name hits (name, nickname, city): such a hit on that same team's record counts more (strength below)
       const own = [...new Set(sc.hits.filter(h => h.cat === 'team' && h.owner).map(h => h.owner))];
-      r = { base: sum * conv + chainB, k, conv, nh: sc.hits.length, chains: sc.hits.filter(h => h.chainWith).length, keys: [...keys], own };
+      // proof kinds (user's choice, 21 Dec 2026): the match day itself (days left / day of the year) and either team's name
+      const doy = sc.hits.some(h => h.cat === 'doy'), team = own.length > 0;
+      r = { base: sum * conv + chainB, k, conv, nh: sc.hits.length, chains: sc.hits.filter(h => h.chainWith).length, keys: [...keys], own, doy, team };
     }
     m.set(ck, r); return r;
   }
@@ -672,10 +676,13 @@ function analyze(g, s) {
       if (!inf) { if (!fast) per.push(null); continue; }
       // a team's own name/nickname/city landing on its own record ("Bolts" = 31, the 11th prime, on Tampa's 11 losses): ×1.5 (user's choice, 20 Dec 2026)
       const ownT = e.side && inf.own.includes(e.side);
-      const v = (e.share ?? 1) * inf.base * (ownT ? 1.5 : 1);
+      // on a result's count or record: its own team's name ×1.5, the other team's name ×1.35, the match day's place in the year ×1.5 more
+      // ("11th win with 11 days left in the year", "7-1 at home" = "Manchester United" 71). The random baseline gets the same rule.
+      const proof = !e.side ? 1 : (ownT ? 1.5 : inf.team ? 1.35 : 1) * (inf.doy ? 1.5 : 1);
+      const v = (e.share ?? 1) * inf.base * proof;
       C += v; links += inf.nh;
       for (const key of inf.keys) src.set(key, (src.get(key) || 0) + 1);
-      if (!fast) per.push({ v, k: inf.k, conv: inf.conv, chains: inf.chains, ownT });
+      if (!fast) per.push({ v, k: inf.k, conv: inf.conv, chains: inf.chains, ownT, proof });
     }
     let web = 0; const webSrc = [];
     for (const [key, cnt] of src) if (cnt > 1) { web += 0.75 * (cnt - 1); if (!fast) webSrc.push({ key, count: cnt }); }

@@ -468,6 +468,34 @@ def coach_at_club(sp, tid, signed, DATE, cur):
     return (w, d, l) if w + d + l else None
 
 
+_SCHED = {}
+
+
+def h2h_last(sp, tid, oid, DATE, seasons=8):
+    # the team's last league win / draw / loss against this opponent before DATE, from ESPN schedules of this and earlier seasons
+    ESPN = f'{ESPN_SOCCER}/{FOOTBALL[sp][0]}'
+    y1 = int(DATE[:4]) - (1 if int(DATE[5:7]) < 7 else 0); out = []
+    for y in range(y1 - seasons, y1 + 1):
+        k = (sp, tid, y)
+        if k not in _SCHED:
+            try:
+                _SCHED[k] = get(f'{ESPN}/teams/{tid}/schedule?season={y}').get('events', [])
+            except Exception:
+                _SCHED[k] = []
+        for x in _SCHED[k]:
+            c = x['competitions'][0]
+            if not c['status']['type']['completed'] or x['date'][:10] >= DATE:
+                continue
+            me = [q for q in c['competitors'] if q['team']['id'] == tid]; op = [q for q in c['competitors'] if q['team']['id'] == oid]
+            if not me or not op:
+                continue
+            sc = lambda q: float(q['score']['value'] if isinstance(q.get('score'), dict) else q.get('score'))
+            a, b = sc(me[0]), sc(op[0]); out.append((x['date'][:10], 'W' if a > b else 'D' if a == b else 'L', me[0].get('homeAway') == 'home'))
+    out.sort()
+    last = lambda r, home=None: next((d for d, rr, h in reversed(out) if rr == r and (home is None or h == home)), '')
+    return {'W': last('W'), 'D': last('D'), 'L': last('L'), 'Wh': last('W', True), 'Lh': last('L', True)}
+
+
 def epl_day(DATE, force, no_new=False, sp='epl'):
     ESPN = f'{ESPN_SOCCER}/{FOOTBALL[sp][0]}'
     evs = [e for e in get(f"{ESPN}/scoreboard?dates={DATE.replace('-', '')}").get('events', []) if e['date'][:10] == DATE]
@@ -543,10 +571,13 @@ def epl_game(DATE, e, S, comp, confirmed, old, sp='epl'):
             recs.append({'side': c['side'], 'who': c['name'], 'split': f"league record at {NAME[tid]}", 'w': cr[0], 'd': cr[1], 'l': cr[2], 'o': '', 'pts': '', 'noPts': True})
     runs = [{'side': sd, 'who': n, **streaks(L)} for sd, n, L in (('home', hn, H), ('away', an, A))]
 
+    hh = h2h_last(sp, hid, aid, DATE)  # from the home side; the away side is its mirror (venue = this ground, where home was at home)
+
     def team(n, L):
-        ti = team_info(sp, n)
-        return {'name': n, 'aliases': ti['aliases'], 'city': ti['city'], 'firstGame': L[0]['date'] if L else '', 'lastWin': lastr(L, 'W'), 'lastLoss': lastr(L, 'L'), 'lastDraw': lastr(L, 'D'),
-                'lastWinVs': '', 'lastLossVs': '', 'lastDrawVs': '', 'lastWinVsVenue': '', 'lastLossVsVenue': ''}
+        ti = team_info(sp, n); home = n == hn
+        vs = {'lastWinVs': hh['W'] if home else hh['L'], 'lastLossVs': hh['L'] if home else hh['W'], 'lastDrawVs': hh['D'],
+              'lastWinVsVenue': hh['Wh'] if home else hh['Lh'], 'lastLossVsVenue': hh['Lh'] if home else hh['Wh']}
+        return {'name': n, 'aliases': ti['aliases'], 'city': ti['city'], 'firstGame': L[0]['date'] if L else '', 'lastWin': lastr(L, 'W'), 'lastLoss': lastr(L, 'L'), 'lastDraw': lastr(L, 'D'), **vs}
     form = lambda L: ', '.join(f"{x['r']} {x['score']} {'vs' if x['ha'] == 'home' else 'at'} {x['opp']} ({x['date'][8:]}/{x['date'][5:7]})" for x in L[-3:])
     lt, tz = local(utc_of(e['date']), ZONE); tm = lt.strftime('%H:%M')
     venue = re.sub(r'^The ', '', fold(S.get('gameInfo', {}).get('venue', {}).get('fullName') or ''))
