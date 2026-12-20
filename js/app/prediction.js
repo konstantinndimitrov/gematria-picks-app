@@ -22,6 +22,9 @@ function dotPlot() {
 let dTab = 'story', arcPicked = false;
 function moveMark(animate = true) {
   const tabs = document.querySelector('#predBody .dtabs'), on = tabs?.querySelector('[aria-selected=true]'), m = tabs?.querySelector('.mark'); if (!on || !m) return;
+  // the decode page can be hidden while it renders (under the analysing animation): sizes read 0, so place the pill once it shows
+  if (!tabs._ro && window.ResizeObserver) { tabs._ro = new ResizeObserver(() => { if (tabs.offsetWidth) moveMark(false); }); tabs._ro.observe(tabs); }
+  if (!on.offsetWidth) return;
   if (!animate) m.style.transition = 'none';
   m.style.width = on.offsetWidth + 'px'; m.style.transform = `translateX(${on.offsetLeft}px)`;
   if (!tabs.style.getPropertyValue('--mx')) tabs.style.setProperty('--mx', on.offsetLeft + on.offsetWidth / 2 + 'px');

@@ -91,7 +91,7 @@ function guardDraw(ctx, g) {
   const pres = g.k, star = C.glow ? '#eaf6ff' : C.acc;
   const pvx0 = toX(GUARD_PIVOT[0]), pvy = toY(GUARD_PIVOT[1]), bladeL = (GUARD_TIP[1] - GUARD_PIVOT[1]) * k;
   // the pose: blade angle th (0 = straight down, positive = swung toward the screen's left), how far he has stepped aside, foreshortening
-  let th, shift = 0, sc = 1, raise = 0, side = 1, thAt = null;
+  let th, shift = 0, sc = 1, raise = 0, side = 1, thAt = null, flyX = 0, flyY = 0, flyA = 1, flying = 0;
   if (g.target) {
     const [tx, ty] = g.target, dx0 = tx - pvx0, dy = ty - pvy; side = dx0 >= 0 ? 1 : -1;
     // too close to the blade? step away from the team so the slash has room
@@ -106,11 +106,17 @@ function guardDraw(ctx, g) {
       return [end + side * .14 * Math.sin(post * Math.PI), 1]; };
     [th, sc] = thAt(vt); raise = fxClamp(vt / (HIT - SW));
   } else {
-    raise = fxInOut(vt / 1000); th = (GUARD_IDLE + (Math.PI - GUARD_IDLE) * raise) * (1 - pl) + (vt <= 0 ? .03 * Math.sin(t * .002) : 0); sc = 1 - .22 * raise * (1 - pl);
+    // a draw: he lifts the blade straight overhead, then throws it up; it flies through the Draw orb above him and is gone
+    raise = fxInOut(vt / (HIT - SW - 80)); th = GUARD_IDLE + (Math.PI - GUARD_IDLE) * raise + (vt <= 0 ? .03 * Math.sin(t * .002) : 0); sc = 1 - .08 * raise;
+    if (g.drawAt && vt > HIT - SW) {
+      const tipY = pvy - bladeL * sc, dist = Math.max(s * .05, tipY - g.drawAt[1]), q = fxClamp((vt - (HIT - SW)) / SW), v = 2 * dist / SW;
+      flyY = vt < HIT ? dist * q * q : dist + v * (vt - HIT); flyX = (g.drawAt[0] - pvx0) * Math.min(1, flyY / dist);
+      flyA = 1 - fxClamp((vt - HIT - 40) / 260); flying = 1;
+    }
   }
   const pvx = pvx0, cr = Math.cos(th) * sc, sr = Math.sin(th) * sc;
   const swX = p => pvx + (toX(p.x) - pvx) * cr - (toY(p.y) - pvy) * sr, swY = p => pvy + (toX(p.x) - pvx) * sr + (toY(p.y) - pvy) * cr + pl * pl * s * .11;
-  if (g.out) { g.out.tip = [swX({ x: GUARD_TIP[0], y: GUARD_TIP[1] }) + shift, swY({ x: GUARD_TIP[0], y: GUARD_TIP[1] })]; g.out.pivot = [pvx + shift, pvy]; g.out.th = th; g.out.side = side; }
+  if (g.out) { g.out.tip = [swX({ x: GUARD_TIP[0], y: GUARD_TIP[1] }) + shift + flyX, swY({ x: GUARD_TIP[0], y: GUARD_TIP[1] }) - flyY]; g.out.pivot = [pvx + shift, pvy]; g.out.th = th; g.out.side = side; }
   ctx.save(); ctx.translate(shift, 0);
   const lw = Math.max(.6, s * .0012), rOf = p => s * (.0014 + .0018 * p.b);
   // a faint aura behind him
@@ -177,12 +183,17 @@ function guardDraw(ctx, g) {
     ctx.lineWidth = lw * 1.6; ctx.strokeStyle = star; ctx.globalAlpha = solid * pres * .85; ctx.stroke(aw);
     ctx.globalAlpha = solid * pres; ctx.fillStyle = star; ctx.fill(ad); }
   // the sword, live (it turns at the verdict): web + stars in one stroke and one fill
-  { const sp = G.S.map((p, i) => { const tx = swX(p), ty = swY(p), q = fxEase((sum - p.d * .5) / .5); if (q >= 1) return [tx, ty, 1]; const a = ((i + 500) * 2.399) % TAU, sx = c + Math.cos(a) * ringRx, sy = baseY + Math.sin(a) * ringRy; return [sx + (tx - sx) * q, sy + (ty - sy) * q - Math.sin(q * Math.PI) * s * .06 * p.d, q]; });
+  { const sp = G.S.map((p, i) => { const tx = swX(p) + flyX, ty = swY(p) - flyY, q = fxEase((sum - p.d * .5) / .5); if (q >= 1) return [tx, ty, 1]; const a = ((i + 500) * 2.399) % TAU, sx = c + Math.cos(a) * ringRx, sy = baseY + Math.sin(a) * ringRy; return [sx + (tx - sx) * q, sy + (ty - sy) * q - Math.sin(q * Math.PI) * s * .06 * p.d, q]; });
     const web = new Path2D(), dots = new Path2D(), big = 1 + raise * .6;
     if (solid > 0) for (const [i, j] of G.ES) { const A = sp[i], B = sp[j]; if (A[2] < 1 || B[2] < 1) continue; web.moveTo(A[0], A[1]); web.lineTo(B[0], B[1]); }
     G.S.forEach((p, i) => { const [x, y, q] = sp[i], r = (q < 1 ? s * .0022 : rOf(p)) * big; dots.moveTo(x + r, y); dots.arc(x, y, r, 0, TAU); });
-    ctx.lineWidth = lw; ctx.strokeStyle = raise > 0 ? '#ffffff' : C.acc2; ctx.globalAlpha = solid * pres * (.5 + .4 * raise); ctx.stroke(web);
-    ctx.globalAlpha = pres * .9; ctx.fillStyle = sum < 1 ? C.gold : star; ctx.fill(dots);
+    // in flight: a streak of light trails the blade from his hands
+    if (flying && flyA > 0) { const hx = pvx, hy = pvy - 20 * k, bx = swX(G.S[0]) + flyX, by = swY(G.S[0]) - flyY, gr = ctx.createLinearGradient(hx, hy, bx, by);
+      gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,244,214,.9)'); ctx.lineCap = 'round'; ctx.globalCompositeOperation = C.glow ? 'lighter' : 'source-over';
+      for (const [w, a] of [[s * .03, .25], [s * .008, .9]]) { ctx.globalAlpha = pres * flyA * a; ctx.strokeStyle = gr; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(bx, by); ctx.stroke(); }
+      ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt'; }
+    ctx.lineWidth = lw; ctx.strokeStyle = raise > 0 ? '#ffffff' : C.acc2; ctx.globalAlpha = solid * pres * (.5 + .4 * raise) * flyA; ctx.stroke(web);
+    ctx.globalAlpha = pres * .9 * flyA; ctx.fillStyle = sum < 1 ? C.gold : star; ctx.fill(dots);
     // the fists over the grip, turning with the sword: drawn after it so they sit on top, in the armour's colour
     const hp = G.H.map((p, i) => { const tx = swX(p), ty = swY(p), q = fxEase((sum - p.d * .5) / .5); if (q >= 1) return [tx, ty, 1]; const a = ((i + 900) * 2.399) % TAU, sx = c + Math.cos(a) * ringRx, sy = baseY + Math.sin(a) * ringRy; return [sx + (tx - sx) * q, sy + (ty - sy) * q, q]; });
     const hw = new Path2D(), hd = new Path2D();
