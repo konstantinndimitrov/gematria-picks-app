@@ -22,7 +22,7 @@ function missSources() {
 }
 
 const mFold = x => String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s*\(own goal\)\s*/, '').trim();
-const mPts = m => m.sc?.pts || 0;
+const mPts = m => m.str?.v ?? m.sc?.pts ?? 0; // the strength the decode itself uses (record = date and own-name boosts included)
 const mHits = m => (m.sc?.hits || []);
 const mByPts = ms => [...ms].sort((a, b) => mPts(b) - mPts(a));
 const mHitTxt = h => esc(h.t) + (h.chain?.length ? ` <span class="ms-step">${h.chain.map(esc).join(', ')}</span>` : '');

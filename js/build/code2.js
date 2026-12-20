@@ -201,23 +201,23 @@ const OFFICIAL = {
    "away": "Manchester United win"
   },
   "proj": {
-   "home": 0.375,
-   "draw": 0.352,
-   "away": 0.272
+   "home": 0.543,
+   "draw": 0.254,
+   "away": 0.202
   },
   "z": {
-   "home": 1.108,
-   "draw": 0.95,
-   "away": 0.305
+   "home": 2.1,
+   "draw": 0.205,
+   "away": -0.367
   },
-  "lean": null,
+  "lean": "home",
   "scorePick": "3-2",
   "scorer": "Youri Tielemans",
   "solid": [
    "Patrick Dorgu",
    "Joshua Zirkzee"
   ],
-  "at": "2026-12-20T00:02:03Z",
+  "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-20T16:30:00.000Z"
  },
  "bayern-munich-werder-bremen-2026-12-18": {
@@ -288,12 +288,12 @@ const OFFICIAL = {
    "away": "Philadelphia Flyers win"
   },
   "proj": {
-   "home": 0.415,
-   "away": 0.585
+   "home": 0.467,
+   "away": 0.533
   },
   "z": {
-   "home": -0.591,
-   "away": 0.266
+   "home": -0.366,
+   "away": -0.033
   },
   "lean": null,
   "scorePick": "1-2",
@@ -302,7 +302,7 @@ const OFFICIAL = {
    "Pavel Zacha",
    "Christian Dvorak"
   ],
-  "at": "2026-12-20T00:02:03Z",
+  "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-20T18:00:00.000Z"
  },
  "boston-bruins-st-louis-blues-2026-12-17": {
@@ -403,22 +403,22 @@ const OFFICIAL = {
    "away": "Ipswich Town win"
   },
   "proj": {
-   "home": 0.265,
-   "draw": 0.472,
-   "away": 0.264
+   "home": 0.268,
+   "draw": 0.489,
+   "away": 0.242
   },
   "z": {
-   "home": -0.478,
-   "draw": 0.965,
-   "away": -0.49
+   "home": -0.188,
+   "draw": 1.317,
+   "away": -0.438
   },
-  "lean": null,
+  "lean": "draw",
   "scorePick": "1-1",
   "scorer": "Diego Gomez",
   "solid": [
    "Emersonn"
   ],
-  "at": "2026-12-20T00:02:03Z",
+  "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-20T14:00:00.000Z"
  },
  "buffalo-sabres-calgary-flames-2026-12-15": {
@@ -458,21 +458,21 @@ const OFFICIAL = {
    "away": "Los Angeles Kings win"
   },
   "proj": {
-   "home": 0.538,
-   "away": 0.462
+   "home": 0.635,
+   "away": 0.365
   },
   "z": {
-   "home": 0.707,
-   "away": 0.328
+   "home": 1.088,
+   "away": -0.302
   },
-  "lean": null,
+  "lean": "home",
   "scorePick": "4-2",
   "scorer": "Josh Norris",
   "solid": [
    "Zach Benson",
    "Andre Lee"
   ],
-  "at": "2026-12-20T03:31:30Z",
+  "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-20T23:00:00.000Z"
  },
  "buffalo-sabres-montreal-canadiens-2026-12-18": {
@@ -511,12 +511,12 @@ const OFFICIAL = {
    "away": "Ottawa Senators win"
   },
   "proj": {
-   "home": 0.369,
-   "away": 0.631
+   "home": 0.226,
+   "away": 0.774
   },
   "z": {
-   "home": 0.403,
-   "away": 1.749
+   "home": -0.721,
+   "away": 2.35
   },
   "lean": "away",
   "scorePick": "1-2",
@@ -524,7 +524,7 @@ const OFFICIAL = {
   "solid": [
    "Ryan Donato"
   ],
-  "at": "2026-12-20T00:02:03Z",
+  "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-20T13:00:00.000Z"
  },
  "colorado-avalanche-carolina-hurricanes-2026-12-18": {
@@ -590,21 +590,21 @@ const OFFICIAL = {
    "away": "Seattle Kraken win"
   },
   "proj": {
-   "home": 0.499,
-   "away": 0.501
+   "home": 0.573,
+   "away": 0.427
   },
   "z": {
-   "home": -0.104,
-   "away": -0.094
+   "home": 0.651,
+   "away": -0.079
   },
   "lean": null,
-  "scorePick": "1-2",
+  "scorePick": "6-0",
   "scorer": "Martin Necas",
   "solid": [
    "Matty Beniers",
    "Nicolas Roy"
   ],
-  "at": "2026-12-20T00:02:03Z",
+  "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-21T01:00:00.000Z"
  },
  "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
@@ -749,12 +749,12 @@ const OFFICIAL = {
    "away": "Tampa Bay Lightning win"
   },
   "proj": {
-   "home": 0.288,
-   "away": 0.712
+   "home": 0.377,
+   "away": 0.623
   },
   "z": {
-   "home": -0.279,
-   "away": 1.981
+   "home": 0.722,
+   "away": 1.98
   },
   "lean": "away",
   "scorePick": "2-7",
@@ -763,7 +763,7 @@ const OFFICIAL = {
    "Lucas Raymond",
    "Anthony Cirelli"
   ],
-  "at": "2026-12-20T03:01:48Z",
+  "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-20T22:00:00.000Z"
  },
  "edmonton-oilers-anaheim-ducks-2026-12-20": {
@@ -776,20 +776,20 @@ const OFFICIAL = {
    "away": "Anaheim Ducks win"
   },
   "proj": {
-   "home": 0.573,
-   "away": 0.427
+   "home": 0.477,
+   "away": 0.523
   },
   "z": {
-   "home": 1.959,
-   "away": 1.222
+   "home": 1.162,
+   "away": 1.389
   },
-  "lean": "home",
-  "scorePick": "4-2",
+  "lean": null,
+  "scorePick": "1-7",
   "scorer": "Evan Bouchard",
   "solid": [
    "Leon Draisaitl"
   ],
-  "at": "2026-12-20T00:02:03Z",
+  "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-21T00:00:00.000Z"
  },
  "edmonton-oilers-dallas-stars-2026-12-17": {
@@ -1166,12 +1166,12 @@ const OFFICIAL = {
    "away": "Nashville Predators win"
   },
   "proj": {
-   "home": 0.592,
-   "away": 0.408
+   "home": 0.566,
+   "away": 0.434
   },
   "z": {
-   "home": 1.532,
-   "away": 0.601
+   "home": 1.839,
+   "away": 1.177
   },
   "lean": "home",
   "scorePick": "4-2",
@@ -1179,7 +1179,7 @@ const OFFICIAL = {
   "solid": [
    "Ryan O'Reilly"
   ],
-  "at": "2026-12-20T00:02:03Z",
+  "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-21T00:00:00.000Z"
  },
  "new-jersey-devils-new-york-rangers-2026-12-15": {
@@ -1246,12 +1246,12 @@ const OFFICIAL = {
    "away": "New York Rangers win"
   },
   "proj": {
-   "home": 0.653,
-   "away": 0.347
+   "home": 0.699,
+   "away": 0.301
   },
   "z": {
-   "home": 2.336,
-   "away": 0.75
+   "home": 2.076,
+   "away": -0.031
   },
   "lean": "home",
   "scorePick": "4-1",
@@ -1260,7 +1260,7 @@ const OFFICIAL = {
    "Bo Horvat",
    "Will Cuylle"
   ],
-  "at": "2026-12-20T00:02:03Z",
+  "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-21T00:00:00.000Z"
  },
  "new-york-rangers-nashville-predators-2026-12-18": {
@@ -1302,22 +1302,22 @@ const OFFICIAL = {
    "away": "Everton win"
   },
   "proj": {
-   "home": 0.477,
-   "draw": 0.261,
-   "away": 0.262
+   "home": 0.387,
+   "draw": 0.295,
+   "away": 0.319
   },
   "z": {
-   "home": 1.105,
-   "draw": -0.407,
-   "away": -0.395
+   "home": 0.323,
+   "draw": -0.358,
+   "away": -0.163
   },
-  "lean": "home",
+  "lean": null,
   "scorePick": "3-1",
   "scorer": "Igor Jesus",
   "solid": [
    "Thierno Barry"
   ],
-  "at": "2026-12-20T00:02:03Z",
+  "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-20T14:00:00.000Z"
  },
  "ottawa-senators-chicago-blackhawks-2026-12-18": {
@@ -1514,14 +1514,14 @@ const OFFICIAL = {
    "away": "Crystal Palace win"
   },
   "proj": {
-   "home": 0.508,
-   "draw": 0.23,
-   "away": 0.263
+   "home": 0.565,
+   "draw": 0.186,
+   "away": 0.249
   },
   "z": {
-   "home": 1.791,
-   "draw": -0.194,
-   "away": 0.143
+   "home": 1.842,
+   "draw": -0.939,
+   "away": -0.213
   },
   "lean": "home",
   "scorePick": "1-0",
@@ -1529,7 +1529,7 @@ const OFFICIAL = {
   "solid": [
    "Yeremy Pino"
   ],
-  "at": "2026-12-20T00:02:03Z",
+  "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-20T14:00:00.000Z"
  },
  "tampa-bay-lightning-calgary-flames-2026-12-17": {
@@ -1808,12 +1808,12 @@ const OFFICIAL = {
    "away": "Dallas Stars win"
   },
   "proj": {
-   "home": 0.723,
-   "away": 0.277
+   "home": 0.728,
+   "away": 0.272
   },
   "z": {
-   "home": 1.912,
-   "away": -0.486
+   "home": 2.092,
+   "away": -0.371
   },
   "lean": "home",
   "scorePick": "4-0",
@@ -1821,7 +1821,7 @@ const OFFICIAL = {
   "solid": [
    "Roope Hintz"
   ],
-  "at": "2026-12-20T03:01:48Z",
+  "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-20T22:00:00.000Z"
  }
 };
@@ -4219,7 +4219,7 @@ function missSources() {
 }
 
 const mFold = x => String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s*\(own goal\)\s*/, '').trim();
-const mPts = m => m.sc?.pts || 0;
+const mPts = m => m.str?.v ?? m.sc?.pts ?? 0; // the strength the decode itself uses (record = date and own-name boosts included)
 const mHits = m => (m.sc?.hits || []);
 const mByPts = ms => [...ms].sort((a, b) => mPts(b) - mPts(a));
 const mHitTxt = h => esc(h.t) + (h.chain?.length ? ` <span class="ms-step">${h.chain.map(esc).join(', ')}</span>` : '');
