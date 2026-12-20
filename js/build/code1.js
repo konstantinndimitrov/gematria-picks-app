@@ -214,7 +214,7 @@ function sky(ms) {
 ;
 /* js/engine/categories.js */
 /* ===== Gematria engine · Event groups and source categories ===== */
-const EV_GROUPS = { soc: 'Secret societies', s911: '9/11 & WTC', pap: 'Papacy & Vatican', ecl: 'Eclipses', moon: 'Moon & space', trag: 'Tragedies', hist: 'History & culture', sport: 'Sports milestones', hol: 'Holidays', mine: 'My events' };
+const EV_GROUPS = { soc: 'Secret societies', s911: '9/11 & WTC', pap: 'Papacy & Vatican', ecl: 'Eclipses', pi: 'Pi (3.14)', moon: 'Moon & space', trag: 'Tragedies', hist: 'History & culture', sport: 'Sports milestones', hol: 'Holidays', mine: 'My events' };
 const CATS = {
   team: 'Team names & cities', name: 'Player & coach names', lib: 'Phrase library', datec: 'Weekday & date', sky: 'Moon & Sun',
   phrase: 'Match phrases', num: 'Date numerology', doy: 'Day of year & month', bday: 'Birthdays', ann: 'Key dates', venue: 'Venue (neutral site)',
@@ -1149,7 +1149,7 @@ const blank = sport => { const p = SPORTS[sport] || SPORTS.epl; return { sport, 
 ;
 /* js/data/library.js */
 /* Phrase library: words and names checked in every decode */
-const LIB_DEFAULT = ['Skull and Bones', 'Skull and Crossbones', 'Jesuit Order', 'Society of Jesus', 'Jesuit', 'Freemasonry', 'Freemason', 'Scottish Rite', 'Bavarian Illuminati', 'Illuminati', 'Pope Francis', 'Pope Leo', 'Vatican', 'Knights Templar', 'Ignatius of Loyola', 'Loyola'];
+const LIB_DEFAULT = ['Pi Day', 'Three point one four', 'Skull and Bones', 'Skull and Crossbones', 'Jesuit Order', 'Society of Jesus', 'Jesuit', 'Freemasonry', 'Freemason', 'Scottish Rite', 'Bavarian Illuminati', 'Illuminati', 'Pope Francis', 'Pope Leo', 'Vatican', 'Knights Templar', 'Ignatius of Loyola', 'Loyola'];
 ;
 /* js/data/events.js */
 /* Event library: dates every decode spans to */
@@ -1166,7 +1166,9 @@ const EVENTS_DEFAULT = [
   ['Gregorian calendar adopted', '1582-10-15', 'hist'], ['Golden Gate Bridge opened', '1937-05-27', 'hist'], ['Reagan took office', '1981-01-20', 'hist'], ['Reagan died', '2004-06-05', 'hist'],
   ['Queen Elizabeth II died', '2022-09-08', 'hist'], ['Back to the Future released', '1985-07-03', 'hist'],
   ['Premier League founded', '1992-02-20', 'sport'], ['First Premier League matchday', '1992-08-15', 'sport'], ['NFL founded', '1920-09-17', 'sport'], ['NHL founded', '1917-11-26', 'sport'], ['NBA founded', '1946-06-06', 'sport'], ['Super Bowl LI in Houston', '2017-02-05', 'sport'],
-  ['Christmas', '2000-12-25', 'hol', true]
+  ['Christmas', '2000-12-25', 'hol', true],
+  ['Pi Day', '2000-03-14', 'pi', true, 'pi1'], ['Pi Approximation Day (22/7)', '2000-07-22', 'pi', true, 'pi2'],
+  ['Pi Day recognised by the US House', '2009-03-12', 'pi', false, 'pi4']
 ].map(([name, date, group, annual, id], i) => ({ id: id || 'e' + i, name, date, group, on: true, annual: !!annual }));
 ;
 /* js/data/famous.js */
@@ -1353,6 +1355,10 @@ const EVENT_TIES = {
 /* Story themes for Plot's "Player stories": each theme has key numbers, names/phrases and dates.
    A player's or coach's next milestone is checked against all of them (display only). */
 const STORY_THEMES = [
+  { id: 'pi', name: 'Pi (3.14)',
+    keys: [[314, 'Pi, 3.14'], [224, '"Three point one four" (Ordinal)'], [223, '"Two hundred and twenty three" = 314'], [322, '"Circle" (Reverse Satanic)']],
+    phrases: ['Pi', 'Pi Day', 'Three point one four', 'Circle', 'Eclipse'],
+    dates: [['Pi Day', '2026-03-14'], ['Pi Day', '2027-03-14'], ['First Pi Day celebrated', '1988-03-14'], ['Albert Einstein born', '1879-03-14'], ['Stephen Hawking died', '2018-03-14']] },
   { id: 'bones', name: 'Skull and Bones / Yale',
     keys: [[322, 'Skull and Bones number']],
     phrases: ['Skull and Bones', 'The Order', 'Brotherhood of Death', 'The Brotherhood of Death', 'Order of Death', 'The Tomb', 'Bonesmen', 'Russell Trust Association', 'Yale', 'Yale University', 'New Haven', 'William Huntington Russell', 'Alphonso Taft'],
