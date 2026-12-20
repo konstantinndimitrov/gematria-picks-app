@@ -128,8 +128,8 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.addEventLis
 /* ===== sliding markers for the Setup/Decode/Players switch and pill tab rows ===== */
 const moGlPos = {};
 function moGlide() {
-  for (const box of document.querySelectorAll('.pills[role=tablist]')) {
-    const on = box.querySelector('[aria-current=page],[aria-selected=true]'), pill = box.classList.contains('pills'), key = box.getAttribute('aria-label') || '';
+  for (const box of document.querySelectorAll('.pills[role=tablist],.webbar .seg')) {
+    const on = box.querySelector('[aria-current=page],[aria-selected=true],[aria-pressed=true]'), pill = box.classList.contains('pills'), key = box.getAttribute('aria-label') || '';
     if (!on || !on.offsetWidth) { const m0 = box.querySelector(':scope > .mo-gl'); if (m0) m0.style.opacity = '0'; continue; }
     const x = on.offsetLeft, y = pill ? 0 : on.offsetTop, w = on.offsetWidth, hgt = pill ? '' : on.offsetHeight + 'px';
     let m = box.querySelector(':scope > .mo-gl');
@@ -201,3 +201,9 @@ function mswSync() {
   });
   addEventListener('resize', () => mswSync());
 })();
+
+/* tab rows: a soft glow follows the pointer, as on the Setup / Decode / Players switch */
+document.addEventListener('pointermove', e => {
+  const box = e.target.closest && e.target.closest('.dtabs,.pills,.webbar .seg'); if (!box) return;
+  box.style.setProperty('--mx', (e.clientX - box.getBoundingClientRect().left + box.scrollLeft) + 'px');
+}, { passive: true });
