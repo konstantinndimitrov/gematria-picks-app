@@ -1479,7 +1479,7 @@ PRESETS.push({
     "l": 232,
     "o": 85,
     "t": 0,
-    "pts": ""
+    "pts": 925
    },
    {
     "side": "away",
@@ -1490,7 +1490,21 @@ PRESETS.push({
     "l": 1555,
     "o": 213,
     "t": 263,
-    "pts": ""
+    "pts": 3768
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Vegas Golden Knights",
+    "wins": 0,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "Carolina Hurricanes",
+    "wins": 1,
+    "losses": 0
    }
   ],
   "keyDates": [],

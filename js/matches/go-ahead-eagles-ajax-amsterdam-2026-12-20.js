@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "go-ahead-eagles-ajax-amsterdam-2026-12-20",
  "title": "Go Ahead Eagles vs Ajax Amsterdam · Sun 20 Dec 2026",
- "notes": "Eredivisie, Sun 20 Dec 2026 4:45pm (CET) at the De Adelaarshorst. Go Ahead Eagles 10th (20 pts, 5-5-6); last three: L 0-4 at PSV Eindhoven (28/11), W 3-2 vs FC Twente (06/12), L 0-3 at Heerenveen (12/12). Ajax Amsterdam 2nd (35 pts, 10-5-1); last three: D 1-1 at Feyenoord Rotterdam (29/11), W 4-0 vs FC Utrecht (06/12), W 2-1 vs SC Cambuur (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Go Ahead Eagles, Ajax Amsterdam (no earlier match file). Added automatically by the daily job.",
+ "notes": "Eredivisie, Sun 20 Dec 2026 4:45pm (CET) at the De Adelaarshorst. Go Ahead Eagles 10th (20 pts, 5-5-6); last three: L 0-4 at PSV Eindhoven (28/11), W 3-2 vs FC Twente (06/12), L 0-3 at Heerenveen (12/12). Ajax Amsterdam 2nd (35 pts, 10-5-1); last three: D 1-1 at Feyenoord Rotterdam (29/11), W 4-0 vs FC Utrecht (06/12), W 2-1 vs SC Cambuur (13/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for Go Ahead Eagles, Ajax Amsterdam (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "eredivisie",
   "date": "2026-12-20",
@@ -86,6 +86,24 @@ PRESETS.push({
     "l": 0,
     "o": "",
     "pts": ""
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Go Ahead Eagles",
+    "winless": 1,
+    "unbeaten": 0,
+    "wins": 0,
+    "losses": 1
+   },
+   {
+    "side": "away",
+    "who": "Ajax Amsterdam",
+    "winless": 0,
+    "unbeaten": 12,
+    "wins": 2,
+    "losses": 0
    }
   ],
   "keyDates": [],

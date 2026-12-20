@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "chelsea-aston-villa-2026-12-21",
  "title": "Chelsea vs Aston Villa · Mon 21 Dec 2026",
- "notes": "Premier League, Mon 21 Dec 2026 8pm at the Stamford Bridge. Chelsea 9th (23 pts, 7-2-6); last three: W 2-1 vs Crystal Palace (02/12), W 3-0 vs Liverpool (05/12), D 3-3 at Manchester City (12/12). Aston Villa 11th (22 pts, 5-7-3); last three: W 2-1 vs Everton (02/12), D 3-3 vs Crystal Palace (05/12), W 6-0 at Coventry City (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coaches carried over from each team's previous match file. Added automatically by the daily job.",
+ "notes": "Premier League, Mon 21 Dec 2026 8pm at the Stamford Bridge. Chelsea 9th (23 pts, 7-2-6); last three: W 2-1 vs Crystal Palace (02/12), W 3-0 vs Liverpool (05/12), D 3-3 at Manchester City (12/12). Aston Villa 11th (22 pts, 5-7-3); last three: W 2-1 vs Everton (02/12), D 3-3 vs Crystal Palace (05/12), W 6-0 at Coventry City (13/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. All-time Premier League records (Chelsea, Aston Villa) are Wikipedia's all-time table to the end of 2025-26 plus this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coaches carried over from each team's previous match file. Added automatically by the daily job.",
  "game": {
   "sport": "epl",
   "date": "2026-12-21",
@@ -101,6 +101,66 @@ PRESETS.push({
     "l": 1,
     "o": "",
     "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Chelsea",
+    "split": "Premier League history",
+    "w": 688,
+    "d": 325,
+    "l": 306,
+    "o": "",
+    "pts": 2389
+   },
+   {
+    "side": "away",
+    "who": "Aston Villa",
+    "split": "Premier League history",
+    "w": 435,
+    "d": 335,
+    "l": 435,
+    "o": "",
+    "pts": 1640
+   },
+   {
+    "side": "home",
+    "who": "Xabi Alonso",
+    "split": "league record at Chelsea",
+    "w": 8,
+    "d": 2,
+    "l": 7,
+    "o": "",
+    "pts": "",
+    "noPts": true
+   },
+   {
+    "side": "away",
+    "who": "Unai Emery",
+    "split": "league record at Aston Villa",
+    "w": 78,
+    "d": 36,
+    "l": 41,
+    "o": "",
+    "pts": "",
+    "noPts": true
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Chelsea",
+    "winless": 1,
+    "unbeaten": 3,
+    "wins": 0,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "Aston Villa",
+    "winless": 0,
+    "unbeaten": 11,
+    "wins": 1,
+    "losses": 0
    }
   ],
   "keyDates": [
@@ -129,6 +189,22 @@ PRESETS.push({
    {
     "label": "Aston Villa points",
     "value": 22
+   },
+   {
+    "label": "Chelsea Premier League goals all-time",
+    "value": 2240
+   },
+   {
+    "label": "Chelsea's 1320th Premier League game",
+    "value": 1320
+   },
+   {
+    "label": "Aston Villa Premier League goals all-time",
+    "value": 1533
+   },
+   {
+    "label": "Aston Villa's 1206th Premier League game",
+    "value": 1206
    }
   ]
  }

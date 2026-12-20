@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "genoa-udinese-2026-12-20",
  "title": "Genoa vs Udinese · Sun 20 Dec 2026",
- "notes": "Serie A, Sun 20 Dec 2026 6pm (CET) at the Stadio Luigi Ferraris. Genoa 13th (17 pts, 5-2-8); last three: L 0-4 at Internazionale (28/11), D 2-2 vs Torino (06/12), L 0-3 at Atalanta (14/12). Udinese 20th (9 pts, 2-3-10); last three: W 1-0 vs Fiorentina (29/11), L 0-4 at Juventus (06/12), L 2-3 vs Frosinone (11/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Genoa, Udinese (no earlier match file). Added automatically by the daily job.",
+ "notes": "Serie A, Sun 20 Dec 2026 6pm (CET) at the Stadio Luigi Ferraris. Genoa 13th (17 pts, 5-2-8); last three: L 0-4 at Internazionale (28/11), D 2-2 vs Torino (06/12), L 0-3 at Atalanta (14/12). Udinese 20th (9 pts, 2-3-10); last three: W 1-0 vs Fiorentina (29/11), L 0-4 at Juventus (06/12), L 2-3 vs Frosinone (11/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for Genoa, Udinese (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "seriea",
   "date": "2026-12-20",
@@ -86,6 +86,24 @@ PRESETS.push({
     "l": 4,
     "o": "",
     "pts": ""
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Genoa",
+    "winless": 3,
+    "unbeaten": 0,
+    "wins": 0,
+    "losses": 1
+   },
+   {
+    "side": "away",
+    "who": "Udinese",
+    "winless": 2,
+    "unbeaten": 0,
+    "wins": 0,
+    "losses": 2
    }
   ],
   "keyDates": [],

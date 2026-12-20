@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "sc-cambuur-fc-groningen-2026-12-20",
  "title": "SC Cambuur vs FC Groningen · Sun 20 Dec 2026",
- "notes": "Eredivisie, Sun 20 Dec 2026 2:30pm (CET) at the Kooi Stadium. SC Cambuur 12th (19 pts, 5-4-7); last three: D 2-2 vs Sparta Rotterdam (28/11), L 1-2 at Heerenveen (06/12), L 1-2 at Ajax Amsterdam (13/12). FC Groningen 9th (23 pts, 5-5-6); last three: D 1-1 vs Willem II (27/11), D 1-1 at Telstar (04/12), W 6-5 vs Feyenoord Rotterdam (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for SC Cambuur, FC Groningen (no earlier match file). Added automatically by the daily job.",
+ "notes": "Eredivisie, Sun 20 Dec 2026 2:30pm (CET) at the Kooi Stadium. SC Cambuur 12th (19 pts, 5-4-7); last three: D 2-2 vs Sparta Rotterdam (28/11), L 1-2 at Heerenveen (06/12), L 1-2 at Ajax Amsterdam (13/12). FC Groningen 9th (23 pts, 5-5-6); last three: D 1-1 vs Willem II (27/11), D 1-1 at Telstar (04/12), W 6-5 vs Feyenoord Rotterdam (13/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for SC Cambuur, FC Groningen (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "eredivisie",
   "date": "2026-12-20",
@@ -86,6 +86,24 @@ PRESETS.push({
     "l": 2,
     "o": "",
     "pts": ""
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "SC Cambuur",
+    "winless": 3,
+    "unbeaten": 0,
+    "wins": 0,
+    "losses": 2
+   },
+   {
+    "side": "away",
+    "who": "FC Groningen",
+    "winless": 0,
+    "unbeaten": 3,
+    "wins": 1,
+    "losses": 0
    }
   ],
   "keyDates": [],
