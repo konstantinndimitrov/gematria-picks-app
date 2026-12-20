@@ -29,24 +29,20 @@ function pkPick(p) {
   const sig = mySig(), c = pkMine[p.id]; if (c && c.sig === sig) return c.d;
   return null;
 }
-function pkDecode(p) { // like myDecode, without rounding, so the % matches the Decode page exactly
-  const g = loadGame(clone(p.game)), keep = S.game; let st;
-  S.game = g; try { st = engineSettings(); } finally { S.game = keep; }
-  const X = GE.analyze(g, st); if (X.error || !X.outs) return null;
-  const f = k => Object.fromEntries(X.outs.map(o => [o, k(X.outcomes[o])]));
-  return { outs: X.outs, labels: f(x => x.label), proj: f(x => x.proj), lean: X.lean || null };
-}
-let pkBusy = false;
+function pkDecode(p) { const { g, st } = myPrep(p); return myShape(GE.analyze(g, st), st, true); } // exact %, as on the Decode page
+let pkBusy = null, pkGen = 0;
 function pkQueue(list) {
-  if (pkBusy) return; const todo = list.filter(p => !pkPick(p)); if (!todo.length) return;
-  pkBusy = true; const sig = mySig(), idle = window.requestIdleCallback || (f => setTimeout(f, 60));
+  const sig = mySig(); if (pkBusy === sig) return; const todo = list.filter(p => !pkPick(p)); const gen = ++pkGen; pkBusy = null; if (!todo.length) return;
+  pkBusy = sig;
   const step = () => {
-    const p = todo.shift();
-    if (p) { try { const d = pkDecode(p); pkMine[p.id] = { sig, d: d || { outs: [], proj: null } }; } catch (e) { pkMine[p.id] = { sig, d: { outs: [], proj: null } }; }
-      const el = document.querySelector(`.pk-card[data-load="${CSS.escape(p.id)}"]`); if (el) { const tmp = document.createElement('div'); tmp.innerHTML = pkGridHTML([p], true); el.replaceWith(tmp.firstElementChild); } }
-    if (todo.length) idle(step, { timeout: 600 }); else pkBusy = false;
+    if (gen !== pkGen) return;
+    const p = todo.shift(); if (!p) { pkBusy = null; return; }
+    myDecodeAsync(p, true).then(d => d, () => null).then(d => { if (gen !== pkGen) return;
+      pkMine[p.id] = { sig, d: d || { outs: [], proj: null } };
+      const el = document.querySelector(`.pk-card[data-load="${CSS.escape(p.id)}"]`); if (el) { const tmp = document.createElement('div'); tmp.innerHTML = pkGridHTML([p], true); el.replaceWith(tmp.firstElementChild); }
+      step(); });
   };
-  idle(step, { timeout: 600 });
+  step();
 }
 function pkGridHTML(pl, one) {
   const by = pkDays(pl), list = one ? pl : (by.get(pkDay) || []).filter(p => (pkLg === 'all' || (p.game?.sport || 'epl') === pkLg)
@@ -179,7 +175,7 @@ function updateSteps() {
   document.querySelectorAll('[data-step]').forEach(el => { const n = el.dataset.step, ok = !!oks[n]; el.classList.toggle('ok', ok); el.textContent = ok ? '✓' : n; });
 }
 let runT = null;
-const touch = () => { dirty = true; clearTimeout(runT); runT = setTimeout(() => { persist(); run(); persist(); }, 150); };
+const touch = () => { dirty = true; clearTimeout(runT); runT = setTimeout(() => { persist(); run(); persist(); if (typeof myKick === 'function') myKick(); }, 150); };
 const num = t => t.value === '' ? '' : +t.value;
 $('setupBody').addEventListener('input', e => {
   const t = e.target, g = S.game;
