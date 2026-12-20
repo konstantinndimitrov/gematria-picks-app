@@ -46,3 +46,8 @@
 @media (prefers-reduced-motion:reduce){.hd-side *,.hd-bar *{animation:none!important}}
 @media (max-width:1099px){.hd-bar{bottom:-26px;opacity:.85}}
 @media (max-width:760px){.hd-bar{display:none}}
+/* the lights hang into empty space under the match bar, never over the summary or the switch */
+@media (min-width:761px){
+  .subbar.has-lights ~ .strip:not([hidden]) .in{padding-top:34px}
+  .subbar.has-lights ~ .strip[hidden] + .msw-row{padding-top:40px}
+}
