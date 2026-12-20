@@ -93,7 +93,24 @@ function pkCardHTML(pl) {
 }
 function pkLoad(id) {
   const pr = allPresets().find(x => x.id === id); if (!pr) return;
-  S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = true; renderSetup(); touch(); applyTheme(); renderSportSw(); toast(`Loaded ${pr.title.replace(/ · [^·]+$/, '')}`);
+  // the animation starts at once: decode first, show it, and do the page work (Setup, the hidden Decode page, saving)
+  // in the quiet moments while it fades in, so the Decode page is ready the moment it ends
+  S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = false; dirty = true;
+  const g = S.game, anim = !motionOff() && !!(g.home?.name && g.away?.name);
+  if (anim) fxPrelude(pr.title.replace(/ · [^·]+$/, ''));
+  learn(); calibrate();
+  analyzeAsync(g, engineSettings()).then(r => { if (S.game !== g) return; R = r; pkAfter(pr, anim); })
+    .catch(() => { if (S.game !== g) return; R = GE.analyze(g, engineSettings()); pkAfter(pr, anim); });
+}
+function pkAfter(pr, anim) {
+  if (anim) playAnalyzing();
+  if (FX_PRE) { const p = FX_PRE; FX_PRE = null; p.classList.add('out'); setTimeout(() => p.remove(), 360); anim = false; } // no animation after all (no decode): straight to the page
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 30)), jobs = [
+    () => { applyTheme(); renderSportSw(); renderCtx(); renderStrip(); updateSteps(); },
+    () => renderSetup(), () => renderPrediction(), () => persist(),
+    () => { if (!anim) { location.hash = '#prediction'; } toast(`Loaded ${pr.title.replace(/ · [^·]+$/, '')}`); }];
+  const next = () => { const j = jobs.shift(); if (!j) return; try { j(); } catch (e) {} if (jobs.length) idle(next, { timeout: 250 }); };
+  requestAnimationFrame(() => requestAnimationFrame(() => idle(next, { timeout: 250 })));
 }
 const pkList = () => { const g = S.game, sec = s => SECTIONS[s] ? s : 'epl'; return allPresets().filter(p => sec(p.game?.sport || 'epl') === sec(g.sport) && !p.game?.custom?.league); };
 $('setupBody').addEventListener('click', e => {

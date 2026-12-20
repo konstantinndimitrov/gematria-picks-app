@@ -75,16 +75,8 @@ document.addEventListener('click', e => {
   if (document.querySelector('.td-cover, .mb-struck')) return;
   // 0) the guardian behind the page turns his sword to this game first (motion-big.js)
   (typeof mbGuardPoint === 'function' ? mbGuardPoint : (x, f) => f())(c, () => {
-  // 1) a dark cover fades in at once, so the tap answers right away and nothing half-built shows through
-  const cover = document.createElement('div'); cover.className = 'td-cover'; document.body.appendChild(cover);
-  void cover.offsetWidth; cover.classList.add('on');
-  // 2) once the cover has painted, decode the match while we stay on Today, then start the analyzing animation on top.
-  //    The animation switches to the Decode page itself when it ends, so the page is complete before anyone sees it.
-  setTimeout(() => {
-    S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = !motionOff();
-    dirty = true; clearTimeout(runT); persist(); run(); persist(); renderSportSw();
-    if (!FX) location.hash = '#decode'; // reduced motion: straight to the decode
-    setTimeout(() => { cover.classList.remove('on'); setTimeout(() => cover.remove(), 250); }, FX ? 500 : 0);
-  }, 120);
+  // 1) the analyzing overlay opens at once and the match is decoded off the main thread (setup.js pkLoad);
+  //    the animation switches to the Decode page itself when it ends, so the page is complete before anyone sees it
+  pkLoad(pr.id);
   });
 });
