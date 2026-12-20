@@ -551,6 +551,33 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:30:00.000Z"
  },
+ "detroit-red-wings-tampa-bay-lightning-2026-12-20": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Detroit Red Wings win",
+   "away": "Tampa Bay Lightning win"
+  },
+  "proj": {
+   "home": 0.288,
+   "away": 0.712
+  },
+  "z": {
+   "home": -0.279,
+   "away": 1.981
+  },
+  "lean": "away",
+  "scorePick": "2-7",
+  "scorer": "Nikita Kucherov",
+  "solid": [
+   "Lucas Raymond",
+   "Anthony Cirelli"
+  ],
+  "at": "2026-12-20T03:01:48Z",
+  "kick": "2026-12-20T22:00:00.000Z"
+ },
  "edmonton-oilers-anaheim-ducks-2026-12-20": {
   "outs": [
    "home",
@@ -1582,5 +1609,31 @@ const OFFICIAL = {
   ],
   "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-20T00:00:00.000Z"
+ },
+ "winnipeg-jets-dallas-stars-2026-12-20": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Winnipeg Jets win",
+   "away": "Dallas Stars win"
+  },
+  "proj": {
+   "home": 0.723,
+   "away": 0.277
+  },
+  "z": {
+   "home": 1.912,
+   "away": -0.486
+  },
+  "lean": "home",
+  "scorePick": "4-0",
+  "scorer": "Mark Scheifele",
+  "solid": [
+   "Roope Hintz"
+  ],
+  "at": "2026-12-20T03:01:48Z",
+  "kick": "2026-12-20T22:00:00.000Z"
  }
 };
