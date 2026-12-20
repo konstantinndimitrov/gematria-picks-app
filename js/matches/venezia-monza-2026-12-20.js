@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "venezia-monza-2026-12-20",
  "title": "Venezia vs Monza · Sun 20 Dec 2026",
- "notes": "Serie A, Sun 20 Dec 2026 3pm (CET) at the Stadio Pier Luigi Penzo. Venezia 18th (11 pts, 3-2-10); last three: D 0-0 vs Bologna (27/11), W 2-1 vs Sassuolo (07/12), D 0-0 at Cagliari (12/12). Monza 14th (16 pts, 5-1-9); last three: L 0-4 at AS Roma (29/11), W 2-0 vs Como (05/12), W 2-1 at Juventus (14/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Venezia, Monza (no earlier match file). Added automatically by the daily job.",
+ "notes": "Serie A, Sun 20 Dec 2026 3pm (CET) at the Stadio Pier Luigi Penzo. Venezia 18th (11 pts, 3-2-10); last three: D 0-0 vs Bologna (27/11), W 2-1 vs Sassuolo (07/12), D 0-0 at Cagliari (12/12). Monza 12th (19 pts, 5-1-9); last three: L 0-4 at AS Roma (29/11), W 2-0 vs Como (05/12), W 2-1 at Juventus (14/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Venezia, Monza (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "seriea",
   "date": "2026-12-20",
@@ -96,7 +96,7 @@ PRESETS.push({
    },
    {
     "label": "Monza league position",
-    "value": 14
+    "value": 12
    },
    {
     "label": "Venezia points",
@@ -104,7 +104,7 @@ PRESETS.push({
    },
    {
     "label": "Monza points",
-    "value": 16
+    "value": 19
    }
   ]
  }

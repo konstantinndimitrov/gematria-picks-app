@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "edmonton-oilers-anaheim-ducks-2026-12-20",
  "title": "Edmonton Oilers vs Anaheim Ducks · Sun 20 Dec 2026",
- "notes": "NHL, Sun 20 Dec 2026 7pm ET at Rogers Place. Edmonton Oilers 26-8-4 (56 pts, 1st Pacific), 9-1-0 in the last 10, won 2 straight; Anaheim Ducks 17-17-3 (37 pts, 3rd Pacific), 5-3-2 in the last 10, lost 1 straight. Last meeting: Edmonton Oilers 4-5 Anaheim Ducks on 5 Nov 2026. Goalies not confirmed: listed the goalie with the most starts this season, Devon Levi (17-5-0, .905 save %) for Edmonton Oilers and Lukas Dostal (6-9-1, .847 save %) for Anaheim Ducks. Skaters are everyone each team dressed in its last three games and still has on its roster (forwards and defence); lineup changes for this game were not checked; the file is rebuilt when the NHL game sheet lists who dressed. Records, standings, schedules, rosters, birth dates and every player number (season and career goals and games, vs the opponent, at home/on the road, last goal dates) are counted from the official NHL API game logs before this game; head-to-head dates cover 2022-23 onward. Coach career games and wins carried over from the previous match file, brought up to date with this season's NHL results. Added automatically by the daily job.",
+ "notes": "NHL, Sun 20 Dec 2026 7pm ET at Rogers Place. Edmonton Oilers 26-8-4 (56 pts, 1st Pacific), 9-1-0 in the last 10, won 2 straight; Anaheim Ducks 17-17-3 (37 pts, 4th Pacific), 5-3-2 in the last 10, lost 1 straight. Last meeting: Edmonton Oilers 4-5 Anaheim Ducks on 5 Nov 2026. Goalies not confirmed: listed the goalie with the most starts this season, Devon Levi (17-5-0, .905 save %) for Edmonton Oilers and Lukas Dostal (6-9-1, .847 save %) for Anaheim Ducks. Skaters are everyone each team dressed in its last three games and still has on its roster (forwards and defence); lineup changes for this game were not checked; the file is rebuilt when the NHL game sheet lists who dressed. Records, standings, schedules, rosters, birth dates and every player number (season and career goals and games, vs the opponent, at home/on the road, last goal dates) are counted from the official NHL API game logs before this game; head-to-head dates cover 2022-23 onward. Coach career games and wins carried over from the previous match file, brought up to date with this season's NHL results. Added automatically by the daily job.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-20",
@@ -1542,7 +1542,7 @@ PRESETS.push({
     "side": "home",
     "who": "Edmonton Oilers",
     "split": "all-time",
-    "w": 1731,
+    "w": 1732,
     "d": "",
     "l": 1481,
     "o": 208,
@@ -1569,7 +1569,7 @@ PRESETS.push({
    },
    {
     "label": "Anaheim Ducks division position",
-    "value": 3
+    "value": 4
    },
    {
     "label": "Edmonton Oilers conference position",
@@ -1577,7 +1577,7 @@ PRESETS.push({
    },
    {
     "label": "Anaheim Ducks conference position",
-    "value": 10
+    "value": 11
    }
   ]
  }
