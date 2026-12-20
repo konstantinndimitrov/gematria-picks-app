@@ -117,7 +117,7 @@ jobs:
             if [ -f data/splits.json ]; then cp data/splits.json "$keep/"; fi
             if [ -f data/misses.json ]; then cp data/misses.json "$keep/"; fi
             git reset --hard origin/main
-            cp -r "$keep/matches" js/; cp "$keep/official.js" "$keep/track-results.js" js/data/
+            cp -r "$keep/matches" js/; python3 tools/merge_data.py "$keep"  # merge, never overwrite: another run may have frozen other games
             if [ -f "$keep/discord-posted.json" ]; then mkdir -p data; cp "$keep/discord-posted.json" data/; fi
             if [ -f "$keep/splits.json" ]; then mkdir -p data; cp "$keep/splits.json" data/; fi
             if [ -f "$keep/misses.json" ]; then mkdir -p data; cp "$keep/misses.json" data/; fi
