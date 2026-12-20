@@ -26,6 +26,17 @@ def section(ih, kind, tag_re, first_marker):
     s, e = tags[0].start(), tags[-1].end()
     return s, e, [l.strip() for l in ih[s:e].split('\n') if l.strip()]
 
+def matches_json(files):
+    # every match file is PRESETS.push({...}) with plain JSON inside; parse them all from one string literal
+    import json
+    objs = []
+    for f in files:
+        t = rd(f).strip(); a, b = t.index('('), t.rindex(')')
+        assert t.startswith('PRESETS.push(') and t[b + 1:].strip() in ('', ';'), f
+        objs.append(json.loads(t[a + 1:b]))
+    s = json.dumps(objs, ensure_ascii=False, separators=(',', ':'))
+    return 'PRESETS.push(...JSON.parse(' + json.dumps(s, ensure_ascii=False).replace('</', '<\\/') + '));\n'
+
 def main():
     ih = open(IDX, encoding='utf-8').read()
     # ---- scripts
@@ -49,7 +60,8 @@ def main():
     tags, n = [], {'code': 0, 'matches': 0}
     for k, files in runs:
         n[k] += 1; name = f'js/build/{k}{n[k] if k == "code" else ""}.js'
-        body = ''.join(f'/* {f} */\n{rd(f).rstrip()}\n;\n' for f in files)
+        if k == 'matches': body = matches_json(files)
+        else: body = ''.join(f'/* {f} */\n{rd(f).rstrip()}\n;\n' for f in files)
         tags.append(f'<script src="{name}?v={write(name, body)}"></script>')
     block = '<!--BUILT-JS-->\n' + '\n'.join(tags) + '\n<!--JS-SRC\n' + '\n'.join(lines) + '\nJS-SRC-->'
     ih = ih[:s] + block + ih[e:]

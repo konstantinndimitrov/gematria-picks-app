@@ -143,10 +143,7 @@ function moGlide() {
 }
 
 /* ===== page morph between sections (View Transitions where supported) ===== */
-if (document.startViewTransition) {
-  removeEventListener('hashchange', showView);
-  addEventListener('hashchange', () => { if (motionOff() || document.querySelector('body > .fx, .td-cover')) return showView(); document.documentElement.classList.add('mo-vt'); const t = document.startViewTransition(() => showView()); t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {}); { const c = () => document.documentElement.classList.remove('mo-vt'); t.finished.then(c, c); } });
-}
+// (page morph removed: a full-page View Transition snapshot made every switch stutter; .view.enter fades the new page in)
 
 /* ===== wiring ===== */
 let moQ = 0;
