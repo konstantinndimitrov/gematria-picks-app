@@ -12,10 +12,13 @@ function npHit(h) { // '"Jesuit" = 21 (Reduction)' → and “Jesuit” sums to 
   if (gm) return `and “${esc(gm[1])}” sums to <b class="num">${gm[2]}</b> in ${esc(gm[3])}`;
   const t = npDates(h.t); return `matching ${esc(t.charAt(0).toLowerCase() + t.slice(1))}`;
 }
-function npStory(x) {
-  const key = x.p.id + '|' + mySig(); if (NP_CACHE[key]) return NP_CACHE[key];
+function npStory(x) { // decoded in the background worker; a Promise of the story (cached per game and settings)
+  const key = x.p.id + '|' + mySig(); if (NP_CACHE[key]) return Promise.resolve(NP_CACHE[key]);
   const g = loadGame(clone(x.p.game)), keep = S.game; let st; S.game = g; try { st = engineSettings(); } finally { S.game = keep; }
-  const R2 = GE.analyze(g, st), o = R2.lean || R2.ranked[0], O = R2.outcomes[o]; if (!O) return null;
+  return (typeof analyzeAsync === 'function' ? analyzeAsync(g, st) : Promise.resolve().then(() => GE.analyze(g, st))).then(R2 => npBuild(R2, g, key));
+}
+function npBuild(R2, g, key) {
+  const o = R2.lean || R2.ranked[0], O = R2.outcomes[o]; if (!O) return null;
   const ms = [], used = new Set(); // the two strongest links that rest on different sources
   for (const m of mByPts(O.matches || []).filter(m => mPts(m) > 0)) { const k = mHits(m)[0]?.t || m.e.t; if (used.has(k)) continue; used.add(k); ms.push(m); if (ms.length === 2) break; }
   const h = g.home?.name || g.home, a = g.away?.name || g.away, lab = O.label.replace(/ win$/, '');
@@ -29,9 +32,9 @@ function npStory(x) {
 function npHTML() { return '<section class="np" id="npBox" hidden></section>'; }
 function npFill() {
   const box = $('npBox'), x = npChoose(); if (!box || !x) return;
-  const go = () => { let st; try { st = npStory(x); } catch (e) { st = null; } if (!st || !box.isConnected) return;
+  const go = () => npStory(x).catch(() => null).then(st => { if (!st || !box.isConnected) return;
     box.innerHTML = `<h2 class="td-h">Plot of the night</h2><div class="np-card"><svg class="np-mark" viewBox="0 0 100 100" aria-hidden="true">${[[50, 50], ...[0, 1, 2, 3, 4, 5].map(i => [50 + 16 * Math.cos(i * Math.PI / 3), 50 + 16 * Math.sin(i * Math.PI / 3)])].map(([cx, cy]) => `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="16"/>`).join('')}<circle cx="50" cy="50" r="32"/></svg><div class="np-body">${st.html}</div>
       <button type="button" class="np-open" data-today="${esc(x.p.id)}">Open the decode →</button></div>`;
-    box.hidden = false; };
+    box.hidden = false; });
   (window.requestIdleCallback || (f => setTimeout(f, 300)))(go, { timeout: 1500 });
 }

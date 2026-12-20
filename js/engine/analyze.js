@@ -221,7 +221,7 @@ function analyze(g, s) {
   for (let h = 1; h <= s.hops; h++) {
     const next = [];
     for (const x of frontier) for (const l of links(x.n, s)) next.push({ ...x, n: l.n, hop: h, chain: [...x.chain, l.t] });
-    sig.push(...next); frontier = next;
+    for (const x of next) sig.push(x); frontier = next; // a loop, not push(...next): big hop lists overflow the stack in the worker
   }
   // prime chains: 127 is the 31st prime, 31 is the 11th prime, 11 is the 5th prime... every step is checked like any other number
   const pcRaw = [];
