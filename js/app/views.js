@@ -22,6 +22,7 @@ function showView() {
   document.querySelector('[data-group="match"]')?.setAttribute('href', '#' + ({ setup: 'setup', prediction: 'decode', players: 'players' }[lastSub] || 'match'));
   $('subbar').hidden = GROUP[view] !== 'match';
   $('strip').hidden = view !== 'setup';
+  $('mswRow').hidden = GROUP[view] !== 'match'; mswSync();
   renderCtx();
   if (view === 'today') renderToday(); if (view === 'setup') renderSetup(); if (view === 'prediction') renderPrediction(); if (view === 'players') renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'misses') renderMisses(); if (view === 'feed') renderFeed(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'calc') renderCalc(); if (view === 'settings') renderSettings();
   renderStrip(); updateSteps(); renderSportSw();
