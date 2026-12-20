@@ -604,6 +604,9 @@ function analyze(g, s) {
         if (s.draws && has(r.d)) push('c', +`${nw}${nd}${nl}`, `can ${verb} to ${nw}-${nd}-${nl}`);
         if (useO) push('c', +`${nw}${nl}${ot}`, `can ${verb} to ${nw}-${nl}-${ot}`);
         push('c2', +`${nw}${nl}`, `can ${verb} to ${nw}-${nl}${s.draws || useO ? ' (wins-losses)' : ''}`);
+        // the record reads exactly as the match date (12-19 on 12/19, or 19-12): rare, so it counts like the game's strongest link
+        const [MM, DD] = md2(gt);
+        if ((nw === MM && nl === DD) || (nw === DD && nl === MM)) L[L.length - 1].mirror = `record ${nw}-${nl} = match date ${MM}/${DD}`;
       }
     });
     ents[o] = L.filter(e => e.n >= s.minNum);
@@ -680,6 +683,24 @@ function analyze(g, s) {
     matches.sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0));
     outcomes[o] = { label: label(o), entries: list, matches, echoes, score, expected: exp, edge: score - exp, raw, C: st.C, web: st.web, webSrc: st.webSrc, links: st.links, ...bl,
       matched: new Set(matches.map(m => m.e.n)).size, total: new Set(list.map(e => e.n)).size };
+  }
+  // exact record = match date (user's choice, 20 Dec 2026): that link is raised to the game's strongest link
+  {
+    const top = Math.max(0, ...outs.flatMap(o => outcomes[o].matches.map(m => m.str?.v || 0)));
+    for (const o of outs) {
+      const O = outcomes[o]; let add = 0;
+      for (const e of O.entries) {
+        if (!e.mirror) continue;
+        let m = O.matches.find(x => x.e === e);
+        if (!m) { m = { e, sc: scoreNum(e.n), str: { v: 0, k: 1, conv: 1, chains: 0 } }; O.matches.push(m); }
+        const v0 = m.str?.v || 0; if (top <= v0) continue;
+        m.str = { ...(m.str || {}), v: top, mirror: e.mirror }; add += top - v0;
+      }
+      if (!add) continue;
+      O.C += add; O.mirror = add; O.matches.sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0));
+      const v = bvals[o]; O.z = O.sd > 0 ? (O.C - O.mu) / O.sd : 0;
+      if (v && v.length) O.pct = (v.filter(x => x < O.C).length + v.filter(x => x === O.C).length / 2) / v.length;
+    }
   }
   // Peak links count in the decode (user's choice, 15 Dec 2026): the record a Peak link lands on counts again, times s.peakW
   const peaks = peakLinks({ outs, outcomes }, g), pW = s.peakW ?? 1;
