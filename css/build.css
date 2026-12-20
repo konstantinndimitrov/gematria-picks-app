@@ -828,6 +828,7 @@ button.lvc.on{border-color:var(--accent-line);color:var(--accent);background:var
 .fx-skip{position:fixed;right:20px;bottom:calc(20px + var(--bottom-h));font:500 12px/1 var(--font-ui);padding:9px 14px;border-radius:999px;background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line-2);cursor:pointer}
 .fx-skip:hover{color:var(--ink);border-color:var(--accent-line)}
 .fx-skip:focus-visible{box-shadow:var(--focus);outline:none}
+.fx:focus{outline:none}
 body.fx-open main,body.fx-open .top,body.fx-open .nav,body.fx-open #subbar,body.fx-open #strip,body.fx-open .strip,body.fx-open #mswRow,body.fx-open .mb-guard,body.fx-open footer{visibility:hidden}
 #fxBtn{display:inline-flex;align-items:center;gap:6px}
 .pc-nm em.cold{color:var(--ink-3);font-weight:500}
