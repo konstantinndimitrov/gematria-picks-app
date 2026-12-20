@@ -16,7 +16,7 @@ PRESETS.push({
   },
   "home": {
    "name": "Genoa",
-   "aliases": "Grifone, Rossoblu",
+   "aliases": "Grifone, Rossoblu, Genoa CFC",
    "city": "Genoa, Italy",
    "firstGame": "2026-08-22",
    "lastWin": "2026-11-22",
@@ -30,7 +30,7 @@ PRESETS.push({
   },
   "away": {
    "name": "Udinese",
-   "aliases": "Bianconeri, Friulani, Zebrette",
+   "aliases": "Bianconeri, Friulani, Zebrette, Udinese Calcio",
    "city": "Udine, Italy",
    "firstGame": "2026-08-22",
    "lastWin": "2026-11-29",

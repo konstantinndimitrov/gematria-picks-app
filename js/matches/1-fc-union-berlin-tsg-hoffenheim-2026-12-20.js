@@ -30,7 +30,7 @@ PRESETS.push({
   },
   "away": {
    "name": "TSG Hoffenheim",
-   "aliases": "Hoffenheim, TSG",
+   "aliases": "Hoffenheim, TSG, TSG 1899 Hoffenheim",
    "city": "Sinsheim, Germany",
    "firstGame": "2026-08-29",
    "lastWin": "2026-12-13",
