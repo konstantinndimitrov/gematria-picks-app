@@ -331,7 +331,7 @@ const OFFICIAL = {
   "scorePick": "1-2",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-20T16:21:22Z",
+  "at": "2026-12-20T17:46:07Z",
   "kick": "2026-12-21T20:00:00.000Z"
  },
  "bayern-munich-werder-bremen-2026-12-18": {
@@ -655,21 +655,21 @@ const OFFICIAL = {
    "away": "Aston Villa win"
   },
   "proj": {
-   "home": 0.363,
-   "draw": 0.389,
-   "away": 0.247
+   "home": 0.349,
+   "draw": 0.346,
+   "away": 0.305
   },
   "gap": 10,
   "z": {
-   "home": 0.753,
-   "draw": 0.928,
-   "away": -0.207
+   "home": 0.741,
+   "draw": 0.717,
+   "away": 0.402
   },
   "lean": null,
   "scorePick": "2-1",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-20T16:21:22Z",
+  "at": "2026-12-20T17:46:07Z",
   "kick": "2026-12-21T20:00:00.000Z"
  },
  "chicago-blackhawks-ottawa-senators-2026-12-20": {
@@ -1142,13 +1142,13 @@ const OFFICIAL = {
    "away": "St. Louis Blues win"
   },
   "proj": {
-   "home": 0.357,
-   "away": 0.643
+   "home": 0.361,
+   "away": 0.639
   },
   "gap": 10,
   "z": {
-   "home": 0.357,
-   "away": 1.829
+   "home": 0.438,
+   "away": 1.87
   },
   "lean": "away",
   "scorePick": "1-2",
@@ -1157,7 +1157,7 @@ const OFFICIAL = {
    "Carter Verhaeghe",
    "Sam Bennett"
   ],
-  "at": "2026-12-20T16:21:22Z",
+  "at": "2026-12-20T17:46:07Z",
   "kick": "2026-12-22T00:00:00.000Z"
  },
  "frosinone-lazio-2026-12-18": {
@@ -2164,13 +2164,13 @@ const OFFICIAL = {
    "away": "Washington Capitals win"
   },
   "proj": {
-   "home": 0.619,
-   "away": 0.381
+   "home": 0.634,
+   "away": 0.366
   },
   "gap": 10,
   "z": {
-   "home": 1.386,
-   "away": 0.173
+   "home": 1.526,
+   "away": 0.151
   },
   "lean": "home",
   "scorePick": "7-2",
@@ -2178,7 +2178,7 @@ const OFFICIAL = {
   "solid": [
    "Alex Tuch"
   ],
-  "at": "2026-12-20T16:21:22Z",
+  "at": "2026-12-20T17:46:07Z",
   "kick": "2026-12-21T19:00:00.000Z"
  },
  "utah-mammoth-carolina-hurricanes-2026-12-17": {
@@ -2272,21 +2272,22 @@ const OFFICIAL = {
    "away": "Utah Mammoth win"
   },
   "proj": {
-   "home": 0.825,
-   "away": 0.175
+   "home": 0.838,
+   "away": 0.162
   },
   "gap": 10,
   "z": {
-   "home": 2.756,
-   "away": -1.119
+   "home": 2.937,
+   "away": -1.164
   },
   "lean": "home",
-  "scorePick": "7-2",
+  "scorePick": "5-1",
   "scorer": "Anders Lee",
   "solid": [
-   "Mikhail Sergachev"
+   "Mikhail Sergachev",
+   "Clayton Keller"
   ],
-  "at": "2026-12-20T16:21:22Z",
+  "at": "2026-12-20T17:46:07Z",
   "kick": "2026-12-22T02:00:00.000Z"
  },
  "vegas-golden-knights-carolina-hurricanes-2026-12-21": {
@@ -2299,22 +2300,22 @@ const OFFICIAL = {
    "away": "Carolina Hurricanes win"
   },
   "proj": {
-   "home": 0.398,
-   "away": 0.602
+   "home": 0.389,
+   "away": 0.611
   },
   "gap": 10,
   "z": {
-   "home": 1.109,
-   "away": 2.144
+   "home": 1.182,
+   "away": 2.31
   },
   "lean": "away",
   "scorePick": "1-5",
   "scorer": "Mark Jankowski",
   "solid": [
-   "Tomas Hertl",
-   "Sebastian Aho"
+   "Sebastian Aho",
+   "Tomas Hertl"
   ],
-  "at": "2026-12-20T16:21:22Z",
+  "at": "2026-12-20T17:46:07Z",
   "kick": "2026-12-22T03:00:00.000Z"
  },
  "vegas-golden-knights-new-york-islanders-2026-12-18": {
