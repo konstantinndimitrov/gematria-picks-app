@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>misses</title>
+<!-- Reads every finished match for the Misses page in the real app and prints them as JSON (data/misses.json).
+     Reads already in data/misses.json for the same engine build and result are kept. Title becomes "MISSES OK".
+     Used by tools/build_misses.py. -->
+<script>sessionStorage.setItem('gpFxSeen', '1'); sessionStorage.setItem('gpSplash', '1');</script>
+<pre id="out">running</pre>
+<iframe id="app" src="../index.html" style="width:1200px;height:800px;border:0"></iframe>
+<script>
+const READ = `async (old) => {
+  const items = {}, keep = old && old.ver === MISS_VER ? old.items || {} : {};
+  // only the shipped results: results a browser marked itself stay in that browser
+  const src = missSources().filter(s => (typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS : []).some(r => r.id === s.id));
+  let made = 0;
+  for (const s of src) {
+    const k = missKey(s);
+    if (keep[s.id] && keep[s.id].key === k) { items[s.id] = keep[s.id]; continue; }
+    let x = null; try { x = missSlim(missAnalyze(s)); } catch (e) {}
+    if (x) { items[s.id] = { key: k, x }; made++; }
+    await new Promise(r => setTimeout(r, 0));
+  }
+  return { ver: MISS_VER, made, items };
+}`;
+const done = (o, ok) => { document.title = ok ? 'MISSES OK' : 'MISSES FAIL'; document.getElementById('out').textContent = JSON.stringify(o); };
+document.getElementById('app').addEventListener('load', () => setTimeout(async () => {
+  try {
+    const old = await fetch('../data/misses.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const out = await frames[0].eval(READ)(old);
+    if (location.search.includes('post=')) await fetch(new URLSearchParams(location.search).get('post'), { method: 'POST', body: JSON.stringify(out) });
+    done(out, true);
+  } catch (e) { done({ error: e.message }, false); }
+}, 300));
+</script>
