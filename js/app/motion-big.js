@@ -53,7 +53,7 @@ function mbGuardPoint(card, done) {
   const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg-0').trim() || '#0b0c10';
   const piv = guardFigure(g, { x: P.x, top: P.top, h: P.h, a: 0, t: 0, rot: 0, col: '0,0,0', gold: '0,0,0' }).pivot;
   let target = Math.atan2(to[1] - piv[1], to[0] - piv[0]) - Math.PI / 2; while (target > Math.PI) target -= 2 * Math.PI; while (target < -Math.PI) target += 2 * Math.PI;
-  const t0 = performance.now(), IN = 220, TURN = 380, BEAM = 380, END = IN + TURN + BEAM;
+  const t0 = performance.now(), IN = 120, TURN = 220, BEAM = 220, END = IN + TURN + BEAM; // about half a second, so the tap answers quickly
   let fin = false; const finish = () => { if (fin) return; fin = true; MBG.busy = false; cv.remove(); setTimeout(() => card.classList.remove('mb-struck'), 900); done(); };
   setTimeout(finish, END + 600); // never hold the game back if frames stall
   const step = now => {

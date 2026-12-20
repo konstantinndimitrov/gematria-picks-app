@@ -2,7 +2,33 @@
    Read-only. It re-runs the untuned decode of each finished prepared match (as the Track record does) and compares the
    outcome the decode put on top with the one that happened, and the scorer pick with the players who scored.
    It never changes weights, percentages or saved picks. */
-const MISS = { cache: new Map(), filter: 'all', sport: 'all', busy: false };
+const MISS = { cache: new Map(), filter: 'all', sport: 'all', busy: false, pre: null };
+// Each match is read once: the daily job ships the reads in data/misses.json, and any it lacks are read here and kept in
+// this browser. Reads are tied to the engine build (code1.js), so an engine change reads everything again.
+const MISS_VER = (() => { const s = document.querySelector('script[src*="build/code1.js"]'); return (s && /v=([\w]+)/.exec(s.src)?.[1]) || 'dev'; })();
+const MISS_LS = 'gp-miss';
+const missKey = s => JSON.stringify([s.h, s.a, s.res || null, s.scorers || null]);
+function missStore() { try { const d = JSON.parse(localStorage.getItem(MISS_LS) || 'null'); return d && d.ver === MISS_VER ? d : { ver: MISS_VER, items: {} }; } catch (e) { return { ver: MISS_VER, items: {} }; } }
+function missKeep(id, key, slim) { const d = missStore(); d.items[id] = { key, x: slim }; try { localStorage.setItem(MISS_LS, JSON.stringify(d)); } catch (e) {} }
+function missLoadPre() {
+  if (MISS.pre) return Promise.resolve(MISS.pre);
+  return fetch('data/misses.json?v=' + MISS_VER, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(d => (MISS.pre = d && d.ver === MISS_VER ? d : { ver: MISS_VER, items: {} }));
+}
+// a read cut down to what the page shows (the full decode of a match is megabytes)
+function missSlim(x) {
+  if (!x) return null;
+  const hit = h => ({ t: h.t, key: h.key, cat: h.cat, chain: h.chain || [] });
+  const L = m => m && m.e ? { e: { n: m.e.n, t: m.e.t, key: m.e.key }, str: { v: mPts(m) }, sc: { hits: mHits(m).slice(0, 2).map(hit), raw: {} } } : null;
+  const O = {}; for (const k of x.X.outs) { const o = x.X.outcomes[k]; O[k] = { label: o.label, proj: o.proj, matched: o.matched, total: o.total, score: o.score, best: mPts(mByPts(o.matches)[0] || {}) }; }
+  const g = x.g;
+  return { ...x, g: { date: g.date, sport: g.sport, home: { name: g.home.name }, away: { name: g.away.name } },
+    X: { outs: x.X.outs, outcomes: O, scorePick: x.X.scorePick ? { label: x.X.scorePick.label } : null },
+    topLinks: (x.topLinks || []).map(l => ({ m: L(l.m), shared: l.shared })), resLinks: (x.resLinks || []).map(L), shared: (x.shared || []).map(L),
+    unmatched: (x.unmatched || []).map(e => ({ t: e.t })), wouldLink: [],
+    scorers: x.scorers ? x.scorers.map(s => s.missing ? s : { ...s, best: L(s.best) }) : x.scorers,
+    pick: x.pick ? { ...x.pick, best: L(x.pick.best) } : x.pick };
+}
 
 // finished matches: the shipped results, then results you marked yourself on prepared matches
 function missSources() {
@@ -177,7 +203,7 @@ function missCard(x) {
   // outcomes side by side
   parts.push(`<div class="scroll"><table class="ms-tab"><thead><tr><th>Outcome</th><th class="n">Share</th><th class="n">Links matched</th><th class="n">Total points</th><th class="n">Strongest link</th></tr></thead><tbody>${
     X.outs.map(k => { const o = O[k]; const t = k === x.result ? '<span class="tag ms-ok">Result</span>' : k === x.top ? '<span class="tag ms-bad">Decode top</span>' : '';
-      return `<tr><td>${t}${esc(o.label)}</td><td class="n">${pc(o.proj)}</td><td class="n">${o.matched} of ${o.total}</td><td class="n">${mN(o.score)}</td><td class="n">${mN(mPts(mByPts(o.matches)[0] || {}))}</td></tr>`; }).join('')}</tbody></table></div>`);
+      return `<tr><td>${t}${esc(o.label)}</td><td class="n">${pc(o.proj)}</td><td class="n">${o.matched} of ${o.total}</td><td class="n">${mN(o.score)}</td><td class="n">${mN(o.best ?? mPts(mByPts(o.matches)[0] || {}))}</td></tr>`; }).join('')}</tbody></table></div>`);
   if (x.teamMiss) {
     const find = [];
     if (x.singleToResult) find.push(`The strongest single link of the match (${mN(x.bestA)}) pointed to ${esc(O[x.result].label)}, but ${esc(O[x.top].label)} won on total points.`);
@@ -231,10 +257,11 @@ function missSummary(P, list) {
 }
 function renderMisses() {
   const body = $('missBody'); if (!body) return;
-  // a settings change re-reads every match
-  const sig = JSON.stringify([S.set.hops, S.set.composites, S.set.primeChain, S.set.useEvents, S.set.evGroups, S.set.ciphers, S.set.cats, (S.set.events || []).length, (S.set.library || []).length, S.set.minNum]);
-  if (sig !== MISS.sig && !MISS.busy) { MISS.cache.clear(); MISS.sig = sig; }
+  if (!MISS.pre) { body.innerHTML = '<div class="card"><p class="muted">Loading the misses…</p></div>'; missLoadPre().then(() => { if (view === 'misses') renderMisses(); }); return; }
   const src = missSources();
+  // shipped and saved reads first (the page reads the official decode, so they hold for every browser)
+  const mine = missStore();
+  for (const s of src) { if (MISS.cache.has(s.id)) continue; const k = missKey(s), it = MISS.pre.items?.[s.id] || mine.items[s.id]; if (it && it.key === k) MISS.cache.set(s.id, it.x); }
   if (!src.length) { body.innerHTML = '<div class="card"><p class="empty">No finished matches yet. Results added to the Track record show up here.</p></div>'; return; }
   const todo = src.filter(s => !MISS.cache.has(s.id));
   if (todo.length) {
@@ -242,7 +269,8 @@ function renderMisses() {
     if (MISS.busy) return; MISS.busy = true;
     const step = () => {
       const s = todo.shift();
-      try { MISS.cache.set(s.id, missAnalyze(s)); } catch (e) { MISS.cache.set(s.id, null); }
+      let x = null; try { x = missSlim(missAnalyze(s)); } catch (e) {}
+      MISS.cache.set(s.id, x); if (x) missKeep(s.id, missKey(s), x);
       if (todo.length && view === 'misses') { const p = body.querySelector('.muted'); if (p) p.textContent = `Reading ${src.length - todo.length} of ${src.length} finished matches…`; setTimeout(step, 0); }
       else { MISS.busy = false; if (view === 'misses') renderMisses(); }
     };

@@ -2832,14 +2832,30 @@ function fxSprite(col) {
   x.putImageData(d, 0, 0); FX_SPR.set(col, im); return im;
 }
 
+/* the moment a match is picked, the overlay opens with a turning seal while the decode runs off the main thread;
+   playAnalyzing then takes the same overlay over, so the click answers at once and nothing pops in twice */
+let FX_PRE = null;
+function fxPrelude(title) {
+  if (FX || FX_PRE || motionOff()) return null;
+  const size = Math.max(260, Math.min(innerWidth - 24, innerHeight - 150, 700)), el = document.createElement('div');
+  const ring = [0, 60, 120, 180, 240, 300].map(a => `<circle cx="${(50 + 14 * Math.cos(a * Math.PI / 180)).toFixed(2)}" cy="${(50 + 14 * Math.sin(a * Math.PI / 180)).toFixed(2)}" r="14"/>`).join('');
+  el.className = 'fx fx-pre'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Analyzing the decode');
+  el.innerHTML = `<div class="fx-in"><div class="fx-top">${esc(title)}</div><div class="fx-wait" style="width:${size}px;height:${size}px"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="14"/>${ring}<circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="31"/></svg></div>
+    <div class="fx-steps">${['Scan', 'Ciphers', 'Linking'].map((s, i) => `<span data-i="${i}"${i ? '' : ' class="on"'}>${s}</span>`).join('')}</div></div>`;
+  el.addEventListener('click', () => { el.dataset.skip = '1'; });
+  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
+  return (FX_PRE = el);
+}
 function playAnalyzing() {
   if (FX || !R || !R.outs?.length || !S.game.home.name) return;
   try { sessionStorage.setItem('gpFxSeen', '1'); } catch (e) {}
-  const D = fxData(), el = document.createElement('div');
-  el.className = 'fx'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Analyzing the decode');
+  const pre = FX_PRE; FX_PRE = null;
+  if (pre?.dataset.skip) { pre.classList.add('out'); setTimeout(() => pre.remove(), 360); if (view !== 'prediction') location.hash = '#prediction'; return; }
+  const D = fxData(), el = pre || document.createElement('div');
+  el.className = 'fx' + (pre ? ' on' : ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Analyzing the decode');
   el.innerHTML = `<div class="fx-in"><div class="fx-top">${esc(D.title)}</div><canvas class="fx-cv" aria-hidden="true"></canvas>
     <div class="fx-steps">${['Scan', 'Ciphers', 'Linking'].map((s, i) => `<span data-i="${i}">${s}</span>`).join('')}</div></div><button class="fx-skip" type="button">Skip</button>`;
-  document.body.appendChild(el); setTimeout(() => { if (!el.classList.contains('out')) document.body.classList.add('fx-open'); }, 350);
+  if (!pre) document.body.appendChild(el); setTimeout(() => { if (!el.classList.contains('out')) document.body.classList.add('fx-open'); }, 350);
   const cv = el.querySelector('canvas'), ctx = cv.getContext('2d', { alpha: true, desynchronized: true }), steps = [...el.querySelectorAll('.fx-steps span')];
   let C = fxColors(), size = 0, dpr = 1, raf = 0, t0 = 0, done = false, lastSi = -1, L = {};
   // canvas pixels are capped: about 700 px wide at 1.5x density at most
@@ -3129,6 +3145,29 @@ function playAnalyzing() {
     ctx.globalAlpha = 1;
   }
 }
+
+/* ---------- the decode engine in a background thread (same engine file, same result), so a big decode never
+   freezes the page or the animation. Falls back to the main thread if workers are not available. ---------- */
+let ENG_W = null, ENG_N = 0; const ENG_Q = new Map();
+function engWorker() {
+  if (ENG_W !== null) return ENG_W;
+  try {
+    const src = document.querySelector('script[src*="build/code1.js"]')?.src; if (!src || typeof Worker === 'undefined') return (ENG_W = false);
+    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
+    ENG_W = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
+    ENG_W.onmessage = e => { const q = ENG_Q.get(e.data.id); if (!q) return; ENG_Q.delete(e.data.id); e.data.err ? q.bad(new Error(e.data.err)) : q.ok(e.data.r); };
+    ENG_W.onerror = () => { for (const q of ENG_Q.values()) q.bad(new Error('worker')); ENG_Q.clear(); ENG_W = false; };
+  } catch (e) { ENG_W = false; }
+  return ENG_W;
+}
+function analyzeAsync(g, st) {
+  const w = engWorker();
+  const local = () => GE.analyze(g, st);
+  if (!w) return Promise.resolve().then(local);
+  return new Promise((ok, bad) => { const id = ++ENG_N; ENG_Q.set(id, { ok, bad }); try { w.postMessage({ id, g, st }); } catch (e) { ENG_Q.delete(id); bad(e); } }).catch(local);
+}
+// start the worker (and load the engine file in it) once the page is idle, so the first pick is quick too
+setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => engWorker()), 1500);
 ;
 /* js/app/run.js */
 /* ---------- run the engine ---------- */
@@ -3264,7 +3303,24 @@ function pkCardHTML(pl) {
 }
 function pkLoad(id) {
   const pr = allPresets().find(x => x.id === id); if (!pr) return;
-  S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = true; renderSetup(); touch(); applyTheme(); renderSportSw(); toast(`Loaded ${pr.title.replace(/ · [^·]+$/, '')}`);
+  // the animation starts at once: decode first, show it, and do the page work (Setup, the hidden Decode page, saving)
+  // in the quiet moments while it fades in, so the Decode page is ready the moment it ends
+  S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = false; dirty = true;
+  const g = S.game, anim = !motionOff() && !!(g.home?.name && g.away?.name);
+  if (anim) fxPrelude(pr.title.replace(/ · [^·]+$/, ''));
+  learn(); calibrate();
+  analyzeAsync(g, engineSettings()).then(r => { if (S.game !== g) return; R = r; pkAfter(pr, anim); })
+    .catch(() => { if (S.game !== g) return; R = GE.analyze(g, engineSettings()); pkAfter(pr, anim); });
+}
+function pkAfter(pr, anim) {
+  if (anim) playAnalyzing();
+  if (FX_PRE) { const p = FX_PRE; FX_PRE = null; p.classList.add('out'); setTimeout(() => p.remove(), 360); anim = false; } // no animation after all (no decode): straight to the page
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 30)), jobs = [
+    () => { applyTheme(); renderSportSw(); renderCtx(); renderStrip(); updateSteps(); },
+    () => renderSetup(), () => renderPrediction(), () => persist(),
+    () => { if (!anim) { location.hash = '#prediction'; } toast(`Loaded ${pr.title.replace(/ · [^·]+$/, '')}`); }];
+  const next = () => { const j = jobs.shift(); if (!j) return; try { j(); } catch (e) {} if (jobs.length) idle(next, { timeout: 250 }); };
+  requestAnimationFrame(() => requestAnimationFrame(() => idle(next, { timeout: 250 })));
 }
 const pkList = () => { const g = S.game, sec = s => SECTIONS[s] ? s : 'epl'; return allPresets().filter(p => sec(p.game?.sport || 'epl') === sec(g.sport) && !p.game?.custom?.league); };
 $('setupBody').addEventListener('click', e => {
@@ -4932,7 +4988,33 @@ document.addEventListener('input', e => { const r = e.target.closest('[data-see]
    Read-only. It re-runs the untuned decode of each finished prepared match (as the Track record does) and compares the
    outcome the decode put on top with the one that happened, and the scorer pick with the players who scored.
    It never changes weights, percentages or saved picks. */
-const MISS = { cache: new Map(), filter: 'all', sport: 'all', busy: false };
+const MISS = { cache: new Map(), filter: 'all', sport: 'all', busy: false, pre: null };
+// Each match is read once: the daily job ships the reads in data/misses.json, and any it lacks are read here and kept in
+// this browser. Reads are tied to the engine build (code1.js), so an engine change reads everything again.
+const MISS_VER = (() => { const s = document.querySelector('script[src*="build/code1.js"]'); return (s && /v=([\w]+)/.exec(s.src)?.[1]) || 'dev'; })();
+const MISS_LS = 'gp-miss';
+const missKey = s => JSON.stringify([s.h, s.a, s.res || null, s.scorers || null]);
+function missStore() { try { const d = JSON.parse(localStorage.getItem(MISS_LS) || 'null'); return d && d.ver === MISS_VER ? d : { ver: MISS_VER, items: {} }; } catch (e) { return { ver: MISS_VER, items: {} }; } }
+function missKeep(id, key, slim) { const d = missStore(); d.items[id] = { key, x: slim }; try { localStorage.setItem(MISS_LS, JSON.stringify(d)); } catch (e) {} }
+function missLoadPre() {
+  if (MISS.pre) return Promise.resolve(MISS.pre);
+  return fetch('data/misses.json?v=' + MISS_VER, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(d => (MISS.pre = d && d.ver === MISS_VER ? d : { ver: MISS_VER, items: {} }));
+}
+// a read cut down to what the page shows (the full decode of a match is megabytes)
+function missSlim(x) {
+  if (!x) return null;
+  const hit = h => ({ t: h.t, key: h.key, cat: h.cat, chain: h.chain || [] });
+  const L = m => m && m.e ? { e: { n: m.e.n, t: m.e.t, key: m.e.key }, str: { v: mPts(m) }, sc: { hits: mHits(m).slice(0, 2).map(hit), raw: {} } } : null;
+  const O = {}; for (const k of x.X.outs) { const o = x.X.outcomes[k]; O[k] = { label: o.label, proj: o.proj, matched: o.matched, total: o.total, score: o.score, best: mPts(mByPts(o.matches)[0] || {}) }; }
+  const g = x.g;
+  return { ...x, g: { date: g.date, sport: g.sport, home: { name: g.home.name }, away: { name: g.away.name } },
+    X: { outs: x.X.outs, outcomes: O, scorePick: x.X.scorePick ? { label: x.X.scorePick.label } : null },
+    topLinks: (x.topLinks || []).map(l => ({ m: L(l.m), shared: l.shared })), resLinks: (x.resLinks || []).map(L), shared: (x.shared || []).map(L),
+    unmatched: (x.unmatched || []).map(e => ({ t: e.t })), wouldLink: [],
+    scorers: x.scorers ? x.scorers.map(s => s.missing ? s : { ...s, best: L(s.best) }) : x.scorers,
+    pick: x.pick ? { ...x.pick, best: L(x.pick.best) } : x.pick };
+}
 
 // finished matches: the shipped results, then results you marked yourself on prepared matches
 function missSources() {
@@ -5107,7 +5189,7 @@ function missCard(x) {
   // outcomes side by side
   parts.push(`<div class="scroll"><table class="ms-tab"><thead><tr><th>Outcome</th><th class="n">Share</th><th class="n">Links matched</th><th class="n">Total points</th><th class="n">Strongest link</th></tr></thead><tbody>${
     X.outs.map(k => { const o = O[k]; const t = k === x.result ? '<span class="tag ms-ok">Result</span>' : k === x.top ? '<span class="tag ms-bad">Decode top</span>' : '';
-      return `<tr><td>${t}${esc(o.label)}</td><td class="n">${pc(o.proj)}</td><td class="n">${o.matched} of ${o.total}</td><td class="n">${mN(o.score)}</td><td class="n">${mN(mPts(mByPts(o.matches)[0] || {}))}</td></tr>`; }).join('')}</tbody></table></div>`);
+      return `<tr><td>${t}${esc(o.label)}</td><td class="n">${pc(o.proj)}</td><td class="n">${o.matched} of ${o.total}</td><td class="n">${mN(o.score)}</td><td class="n">${mN(o.best ?? mPts(mByPts(o.matches)[0] || {}))}</td></tr>`; }).join('')}</tbody></table></div>`);
   if (x.teamMiss) {
     const find = [];
     if (x.singleToResult) find.push(`The strongest single link of the match (${mN(x.bestA)}) pointed to ${esc(O[x.result].label)}, but ${esc(O[x.top].label)} won on total points.`);
@@ -5161,10 +5243,11 @@ function missSummary(P, list) {
 }
 function renderMisses() {
   const body = $('missBody'); if (!body) return;
-  // a settings change re-reads every match
-  const sig = JSON.stringify([S.set.hops, S.set.composites, S.set.primeChain, S.set.useEvents, S.set.evGroups, S.set.ciphers, S.set.cats, (S.set.events || []).length, (S.set.library || []).length, S.set.minNum]);
-  if (sig !== MISS.sig && !MISS.busy) { MISS.cache.clear(); MISS.sig = sig; }
+  if (!MISS.pre) { body.innerHTML = '<div class="card"><p class="muted">Loading the misses…</p></div>'; missLoadPre().then(() => { if (view === 'misses') renderMisses(); }); return; }
   const src = missSources();
+  // shipped and saved reads first (the page reads the official decode, so they hold for every browser)
+  const mine = missStore();
+  for (const s of src) { if (MISS.cache.has(s.id)) continue; const k = missKey(s), it = MISS.pre.items?.[s.id] || mine.items[s.id]; if (it && it.key === k) MISS.cache.set(s.id, it.x); }
   if (!src.length) { body.innerHTML = '<div class="card"><p class="empty">No finished matches yet. Results added to the Track record show up here.</p></div>'; return; }
   const todo = src.filter(s => !MISS.cache.has(s.id));
   if (todo.length) {
@@ -5172,7 +5255,8 @@ function renderMisses() {
     if (MISS.busy) return; MISS.busy = true;
     const step = () => {
       const s = todo.shift();
-      try { MISS.cache.set(s.id, missAnalyze(s)); } catch (e) { MISS.cache.set(s.id, null); }
+      let x = null; try { x = missSlim(missAnalyze(s)); } catch (e) {}
+      MISS.cache.set(s.id, x); if (x) missKeep(s.id, missKey(s), x);
       if (todo.length && view === 'misses') { const p = body.querySelector('.muted'); if (p) p.textContent = `Reading ${src.length - todo.length} of ${src.length} finished matches…`; setTimeout(step, 0); }
       else { MISS.busy = false; if (view === 'misses') renderMisses(); }
     };
@@ -7126,17 +7210,9 @@ document.addEventListener('click', e => {
   if (document.querySelector('.td-cover, .mb-struck')) return;
   // 0) the guardian behind the page turns his sword to this game first (motion-big.js)
   (typeof mbGuardPoint === 'function' ? mbGuardPoint : (x, f) => f())(c, () => {
-  // 1) a dark cover fades in at once, so the tap answers right away and nothing half-built shows through
-  const cover = document.createElement('div'); cover.className = 'td-cover'; document.body.appendChild(cover);
-  void cover.offsetWidth; cover.classList.add('on');
-  // 2) once the cover has painted, decode the match while we stay on Today, then start the analyzing animation on top.
-  //    The animation switches to the Decode page itself when it ends, so the page is complete before anyone sees it.
-  setTimeout(() => {
-    S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = !motionOff();
-    dirty = true; clearTimeout(runT); persist(); run(); persist(); renderSportSw();
-    if (!FX) location.hash = '#decode'; // reduced motion: straight to the decode
-    setTimeout(() => { cover.classList.remove('on'); setTimeout(() => cover.remove(), 250); }, FX ? 500 : 0);
-  }, 120);
+  // 1) the analyzing overlay opens at once and the match is decoded off the main thread (setup.js pkLoad);
+  //    the animation switches to the Decode page itself when it ends, so the page is complete before anyone sees it
+  pkLoad(pr.id);
   });
 });
 ;
@@ -7794,7 +7870,7 @@ function mbGuardPoint(card, done) {
   const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg-0').trim() || '#0b0c10';
   const piv = guardFigure(g, { x: P.x, top: P.top, h: P.h, a: 0, t: 0, rot: 0, col: '0,0,0', gold: '0,0,0' }).pivot;
   let target = Math.atan2(to[1] - piv[1], to[0] - piv[0]) - Math.PI / 2; while (target > Math.PI) target -= 2 * Math.PI; while (target < -Math.PI) target += 2 * Math.PI;
-  const t0 = performance.now(), IN = 220, TURN = 380, BEAM = 380, END = IN + TURN + BEAM;
+  const t0 = performance.now(), IN = 120, TURN = 220, BEAM = 220, END = IN + TURN + BEAM; // about half a second, so the tap answers quickly
   let fin = false; const finish = () => { if (fin) return; fin = true; MBG.busy = false; cv.remove(); setTimeout(() => card.classList.remove('mb-struck'), 900); done(); };
   setTimeout(finish, END + 600); // never hold the game back if frames stall
   const step = now => {
