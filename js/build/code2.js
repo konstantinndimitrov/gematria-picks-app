@@ -183,6 +183,37 @@ const OFFICIAL = {
   "at": "2026-12-16T14:57:13Z",
   "kick": "2026-12-17T02:00:00.000Z"
  },
+ "arsenal-manchester-united-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Arsenal win",
+   "draw": "Draw",
+   "away": "Manchester United win"
+  },
+  "proj": {
+   "home": 0.375,
+   "draw": 0.352,
+   "away": 0.272
+  },
+  "z": {
+   "home": 1.108,
+   "draw": 0.95,
+   "away": 0.305
+  },
+  "lean": null,
+  "scorePick": "3-2",
+  "scorer": "Youri Tielemans",
+  "solid": [
+   "Patrick Dorgu",
+   "Joshua Zirkzee"
+  ],
+  "at": "2026-12-20T00:02:03Z",
+  "kick": "2026-12-20T16:30:00.000Z"
+ },
  "bayern-munich-werder-bremen-2026-12-18": {
   "outs": [
    "home",
@@ -240,6 +271,33 @@ const OFFICIAL = {
   ],
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
+ },
+ "boston-bruins-philadelphia-flyers-2026-12-20": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Boston Bruins win",
+   "away": "Philadelphia Flyers win"
+  },
+  "proj": {
+   "home": 0.415,
+   "away": 0.585
+  },
+  "z": {
+   "home": -0.591,
+   "away": 0.266
+  },
+  "lean": null,
+  "scorePick": "1-2",
+  "scorer": "Casey Mittelstadt",
+  "solid": [
+   "Pavel Zacha",
+   "Christian Dvorak"
+  ],
+  "at": "2026-12-20T00:02:03Z",
+  "kick": "2026-12-20T18:00:00.000Z"
  },
  "boston-bruins-st-louis-blues-2026-12-17": {
   "outs": [
@@ -327,6 +385,36 @@ const OFFICIAL = {
   "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T12:30:00.000Z"
  },
+ "brighton-ipswich-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Brighton & Hove Albion win",
+   "draw": "Draw",
+   "away": "Ipswich Town win"
+  },
+  "proj": {
+   "home": 0.265,
+   "draw": 0.472,
+   "away": 0.264
+  },
+  "z": {
+   "home": -0.478,
+   "draw": 0.965,
+   "away": -0.49
+  },
+  "lean": null,
+  "scorePick": "1-1",
+  "scorer": "Diego Gomez",
+  "solid": [
+   "Emersonn"
+  ],
+  "at": "2026-12-20T00:02:03Z",
+  "kick": "2026-12-20T14:00:00.000Z"
+ },
  "buffalo-sabres-calgary-flames-2026-12-15": {
   "outs": [
    "home",
@@ -380,6 +468,32 @@ const OFFICIAL = {
   "at": "2026-12-18T13:46:27Z",
   "kick": "2026-12-19T00:30:00.000Z"
  },
+ "chicago-blackhawks-ottawa-senators-2026-12-20": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Chicago Blackhawks win",
+   "away": "Ottawa Senators win"
+  },
+  "proj": {
+   "home": 0.369,
+   "away": 0.631
+  },
+  "z": {
+   "home": 0.403,
+   "away": 1.749
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": "Michael Amadio",
+  "solid": [
+   "Ryan Donato"
+  ],
+  "at": "2026-12-20T00:02:03Z",
+  "kick": "2026-12-20T13:00:00.000Z"
+ },
  "colorado-avalanche-carolina-hurricanes-2026-12-18": {
   "outs": [
    "home",
@@ -432,6 +546,33 @@ const OFFICIAL = {
   ],
   "at": "2026-12-16T14:58:26Z",
   "kick": "2026-12-17T02:00:00.000Z"
+ },
+ "colorado-avalanche-seattle-kraken-2026-12-20": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Colorado Avalanche win",
+   "away": "Seattle Kraken win"
+  },
+  "proj": {
+   "home": 0.499,
+   "away": 0.501
+  },
+  "z": {
+   "home": -0.104,
+   "away": -0.094
+  },
+  "lean": null,
+  "scorePick": "1-2",
+  "scorer": "Martin Necas",
+  "solid": [
+   "Matty Beniers",
+   "Nicolas Roy"
+  ],
+  "at": "2026-12-20T00:02:03Z",
+  "kick": "2026-12-21T01:00:00.000Z"
  },
  "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
   "outs": [
@@ -564,6 +705,32 @@ const OFFICIAL = {
   ],
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:30:00.000Z"
+ },
+ "edmonton-oilers-anaheim-ducks-2026-12-20": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Edmonton Oilers win",
+   "away": "Anaheim Ducks win"
+  },
+  "proj": {
+   "home": 0.573,
+   "away": 0.427
+  },
+  "z": {
+   "home": 1.959,
+   "away": 1.222
+  },
+  "lean": "home",
+  "scorePick": "4-2",
+  "scorer": "Evan Bouchard",
+  "solid": [
+   "Leon Draisaitl"
+  ],
+  "at": "2026-12-20T00:02:03Z",
+  "kick": "2026-12-21T00:00:00.000Z"
  },
  "edmonton-oilers-dallas-stars-2026-12-17": {
   "outs": [
@@ -929,6 +1096,32 @@ const OFFICIAL = {
   "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T17:00:00.000Z"
  },
+ "new-jersey-devils-nashville-predators-2026-12-20": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New Jersey Devils win",
+   "away": "Nashville Predators win"
+  },
+  "proj": {
+   "home": 0.592,
+   "away": 0.408
+  },
+  "z": {
+   "home": 1.532,
+   "away": 0.601
+  },
+  "lean": "home",
+  "scorePick": "4-2",
+  "scorer": "Filip Forsberg",
+  "solid": [
+   "Ryan O'Reilly"
+  ],
+  "at": "2026-12-20T00:02:03Z",
+  "kick": "2026-12-21T00:00:00.000Z"
+ },
  "new-jersey-devils-new-york-rangers-2026-12-15": {
   "outs": [
    "home",
@@ -983,6 +1176,33 @@ const OFFICIAL = {
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:30:00.000Z"
  },
+ "new-york-islanders-new-york-rangers-2026-12-20": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New York Islanders win",
+   "away": "New York Rangers win"
+  },
+  "proj": {
+   "home": 0.653,
+   "away": 0.347
+  },
+  "z": {
+   "home": 2.336,
+   "away": 0.75
+  },
+  "lean": "home",
+  "scorePick": "4-1",
+  "scorer": "J.T. Miller",
+  "solid": [
+   "Bo Horvat",
+   "Will Cuylle"
+  ],
+  "at": "2026-12-20T00:02:03Z",
+  "kick": "2026-12-21T00:00:00.000Z"
+ },
  "new-york-rangers-nashville-predators-2026-12-18": {
   "outs": [
    "home",
@@ -1009,6 +1229,36 @@ const OFFICIAL = {
   ],
   "at": "2026-12-18T13:46:27Z",
   "kick": "2026-12-19T00:00:00.000Z"
+ },
+ "nottingham-forest-everton-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Nottingham Forest win",
+   "draw": "Draw",
+   "away": "Everton win"
+  },
+  "proj": {
+   "home": 0.477,
+   "draw": 0.261,
+   "away": 0.262
+  },
+  "z": {
+   "home": 1.105,
+   "draw": -0.407,
+   "away": -0.395
+  },
+  "lean": "home",
+  "scorePick": "3-1",
+  "scorer": "Igor Jesus",
+  "solid": [
+   "Thierno Barry"
+  ],
+  "at": "2026-12-20T00:02:03Z",
+  "kick": "2026-12-20T14:00:00.000Z"
  },
  "ottawa-senators-chicago-blackhawks-2026-12-18": {
   "outs": [
@@ -1191,6 +1441,36 @@ const OFFICIAL = {
   ],
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T01:00:00.000Z"
+ },
+ "sunderland-crystal-palace-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Sunderland win",
+   "draw": "Draw",
+   "away": "Crystal Palace win"
+  },
+  "proj": {
+   "home": 0.508,
+   "draw": 0.23,
+   "away": 0.263
+  },
+  "z": {
+   "home": 1.791,
+   "draw": -0.194,
+   "away": 0.143
+  },
+  "lean": "home",
+  "scorePick": "1-0",
+  "scorer": "Eddie Nketiah",
+  "solid": [
+   "Yeremy Pino"
+  ],
+  "at": "2026-12-20T00:02:03Z",
+  "kick": "2026-12-20T14:00:00.000Z"
  },
  "tampa-bay-lightning-calgary-flames-2026-12-17": {
   "outs": [
