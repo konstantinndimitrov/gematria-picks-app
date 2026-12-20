@@ -1,21 +1,44 @@
-/* ---------- The guardian: a huge hooded figure with a sword, drawn as a constellation of connected stars ----------
-   His shape (cloak, hood, sleeves, folds, hands, sword) is sampled once into points, and each point is joined to its
-   nearest neighbours. guardDraw() runs every frame of the analyzing sequence: a rune ring of the match's numbers
-   summons him star by star, he stands behind the stages, and at the verdict he raises the sword and its light
-   sweeps to the picked team. */
-const GUARD_W = 200, GUARD_H = 440, GUARD_PIVOT = [100, 178];
-const GUARD_SIL = 'M100 6C86 10 72 20 66 36C60 52 60 68 62 84C60 96 46 104 30 114C14 124 8 140 6 170C4 230 2 300 1 360C0 388 2 402 14 410C40 418 70 418 100 418C130 418 160 418 186 410C198 402 200 388 199 360C198 300 196 230 194 170C192 140 186 124 170 114C154 104 140 96 138 84C140 68 140 52 134 36C128 20 114 10 100 6Z';
-const GUARD_FACE = 'M100 40C85 40 76 55 76 72C76 90 87 102 100 104C113 102 124 90 124 72C124 55 115 40 100 40Z';
-const GUARD_LINES = [ // [path, spacing, brightness]
-  [GUARD_SIL, 6, 1], [GUARD_FACE, 6, .9], ['M100 30C80 30 68 50 68 72C68 94 84 110 100 112C116 110 132 94 132 72C132 50 120 30 100 30', 9, .6],
-  ['M62 94C70 120 84 134 100 136C116 134 130 120 138 94', 8, .7],
-  ['M58 118C45 150 42 205 50 252C58 266 75 262 82 242C87 214 90 192 96 180', 7, .85], ['M142 118C155 150 158 205 150 252C142 266 125 262 118 242C113 214 110 192 104 180', 7, .85],
-  ['M78 190C80 260 78 340 72 406', 9, .7], ['M122 190C120 260 122 340 128 406', 9, .7], ['M60 170C54 240 48 320 40 404', 11, .5], ['M140 170C146 240 152 320 160 404', 11, .5],
-  ['M44 112C30 180 24 280 18 408', 10, .55], ['M156 112C170 180 176 280 182 408', 10, .55], ['M22 140C18 220 14 300 10 390', 13, .4], ['M178 140C182 220 186 300 190 390', 13, .4], ['M62 92C50 104 40 116 34 134', 8, .6], ['M138 92C150 104 160 116 166 134', 8, .6], ['M90 262C88 312 86 362 84 404', 13, .4], ['M110 262C112 312 114 362 116 404', 13, .4],
-  ['M10 420C10 410 50 404 100 404C150 404 190 410 190 420C190 430 150 436 100 436C50 436 10 430 10 420Z', 7, .9],
-  ['M80 176C78 164 88 158 98 160L102 186C92 192 82 188 80 176Z', 5, .9], ['M120 176C122 164 112 158 102 160L98 186C108 192 118 188 120 176Z', 5, .9]
+/* ---------- The samurai: an armoured warrior in a wide stance, katana held low in both hands, drawn as a
+   constellation of connected stars (kabuto with crescent horns, menpo mask, shoulder plates, laced chest armour,
+   tassets, shin guards). His shape is sampled once into points, each joined to its nearest neighbours.
+   guardDraw() runs every frame of the analyzing sequence: a rune ring of the match's numbers summons him star by
+   star, he stands behind the stages, and at the verdict he winds up and slashes toward the picked team (stepping
+   aside first when the team is too close to the blade). A draw: he drives the blade into the ground. */
+const GUARD_W = 200, GUARD_H = 440, GUARD_PIVOT = [100, 200], GUARD_KX = 1.14, GUARD_TIP = [106, 432], GUARD_IDLE = .55;
+// left-side paths are mirrored onto the right (every x becomes 200 - x)
+const guardMir = d => { let k = 0; return d.replace(/-?\d*\.?\d+/g, v => (d.startsWith('circle') ? v : (k++ % 2 ? v : String(200 - +v)))); };
+const GUARD_SIDE = [ // [path, spacing, brightness], drawn on both sides
+  ['M84 22C80 34 78 46 78 60', 7, .6],                                            // helmet ridge
+  ['M94 54C84 40 74 22 77 4C80 18 88 32 98 46', 5, 1],                             // crescent horn (kuwagata)
+  ['M66 62C56 70 48 82 42 96', 6, .9], ['M68 70C60 78 54 88 50 100', 7, .65], ['M70 78C64 86 60 94 58 104', 7, .55], ['M42 96C50 102 54 104 58 104', 6, .7], // neck guard (shikoro)
+  ['M70 100L40 108L30 176L66 182Z', 6, .95],                                       // shoulder plate (sode)
+  ['M38 122L68 118', 8, .5], ['M36 136L68 134', 8, .5], ['M34 150L67 150', 8, .5], ['M32 164L66 166', 8, .5],
+  ['M60 180C64 192 76 200 90 204', 6, .8], ['M70 176C76 186 84 192 92 194', 6, .7], // forearms (kote)
+  ['M90 194C86 198 88 208 96 208C100 206 100 196 96 194Z', 4, .95],               // hand on the hilt
+  ['M90 218L84 270', 9, .5],                                                       // tasset panel
+  ['M58 270C46 292 40 316 38 334C36 358 34 380 32 398', 7, .9], ['M88 270C76 294 66 316 62 334C58 356 56 378 54 398', 7, .8], // leg
+  ['M40 326C46 320 58 322 62 332', 6, .7], ['M36 352L58 356', 8, .5], ['M34 374L56 378', 8, .5], ['M54 284L82 288', 9, .45], ['M48 300L76 304', 9, .45],
+  ['M30 398C22 402 16 408 18 412L58 412C60 406 58 400 54 398Z', 5, .9]             // foot
 ];
-const GUARD_SWORD = [['circle 100 146 7', 4, 1], ['M100 152L100 188', 5, 1], ['M62 193L138 193', 5, 1], ['M94 198L100 404L106 198', 5, 1.1]];
+const GUARD_MID = [
+  ['M66 60C64 36 80 20 100 18C120 20 136 36 134 60', 5, 1], ['M100 18L100 58', 7, .7], // helmet dome
+  ['M60 60C80 54 120 54 140 60C122 66 78 66 60 60Z', 5, .9],                       // brim
+  ['M92 44C92 34 108 34 108 44C104 38 96 38 92 44Z', 3, 1],                        // crescent moon crest
+  ['M80 80C84 96 92 102 100 104C108 102 116 96 120 80', 6, .8], ['M88 90C94 86 106 86 112 90', 6, .55], // menpo mask
+  ['M84 104C92 110 108 110 116 104', 6, .7],                                       // throat guard
+  ['M74 104C70 140 72 180 78 216L122 216C128 180 130 140 126 104', 6, 1], ['M74 104C90 98 110 98 126 104', 6, .8], // chest armour (do)
+  ...[120, 134, 148, 162, 176, 190, 204].map(y => [`M75 ${y}C90 ${y + 3} 110 ${y + 3} 125 ${y}`, 9, .42]),
+  ['M76 214C90 220 110 220 124 214', 6, .8], ['M70 210L36 232', 7, .5], ['M72 216L38 238', 7, .5], // belt, scabbard
+  ['M78 216L56 270L144 270L122 216Z', 6, .85], ['M70 234L130 234', 9, .45], ['M64 252L136 252', 9, .45], // tassets (kusazuri)
+  ['M10 420C10 410 50 404 100 404C150 404 190 410 190 420C190 430 150 436 100 436C50 436 10 430 10 420Z', 7, .9] // ground
+];
+const GUARD_LINES = [...GUARD_MID, ...GUARD_SIDE, ...GUARD_SIDE.map(([d, st, b]) => [guardMir(d), st, b])];
+// the inside of the figure, filled with faint stars (the face stays dark)
+const GUARD_FILL = ['M60 60C64 30 80 16 100 16C120 16 136 30 140 60L158 104L42 104Z', 'M74 102L126 102L170 108L168 182L130 180L124 216L76 216L70 180L32 182L30 108Z', 'M78 216L122 216L144 270L56 270Z',
+  'M58 270C46 292 40 316 38 334C36 358 34 380 32 398L54 398C56 378 58 356 62 334C66 316 76 294 88 270Z'].flatMap((d, i) => i === 3 ? [d, guardMir(d)] : [d]);
+const GUARD_FACE = 'M78 62C78 60 122 60 122 62C124 80 116 98 100 102C84 98 76 80 78 62Z';
+// the katana in its own frame: pointing straight down from the hands (the pivot); hilt, guard, slightly curved blade
+const GUARD_SWORD = [['circle 100 181 2.5', 3, 1], ['M100 184L100 214', 4, 1], ['circle 100 217 5', 3, 1], ['M98 221C98 300 100 370 106 432', 5, 1.1], ['M102 221C103 300 106 366 106 432', 5, 1.1], ['M100 232C101 300 103 360 105 418', 9, .6]];
 let GUARD = null;
 
 function guardInit() {
@@ -38,12 +61,12 @@ function guardInit() {
   };
   for (const [d, st, b] of GUARD_LINES) along(d, st, b, P, false);
   for (const [d, st, b] of GUARD_SWORD) along(d, st, b, S, true);
-  // stars scattered inside the cloak (none in the dark of the hood)
+  // stars scattered inside the armour (none on the face)
   try {
-    const cx = document.createElement('canvas').getContext('2d'), sil = new Path2D(GUARD_SIL), face = new Path2D(GUARD_FACE);
+    const cx = document.createElement('canvas').getContext('2d'), sil = GUARD_FILL.map(d => new Path2D(d)), face = new Path2D(GUARD_FACE);
     const cell = new Map(), key = (x, y) => ((x / 12) | 0) + ',' + ((y / 12) | 0), near = (x, y) => { for (let gx = -1; gx <= 1; gx++) for (let gy = -1; gy <= 1; gy++) for (const p of cell.get(((x / 12 | 0) + gx) + ',' + ((y / 12 | 0) + gy)) || []) if ((p.x - x) ** 2 + (p.y - y) ** 2 < 150) return true; return false; };
     const add = p => { const k = key(p.x, p.y); (cell.get(k) || cell.set(k, []).get(k)).push(p); }; P.forEach(add);
-    for (let i = 0, n = 0; i < 6000 && n < 230; i++) { const x = r() * GUARD_W, y = r() * GUARD_H; if (!cx.isPointInPath(sil, x, y) || cx.isPointInPath(face, x, y) || near(x, y)) continue; const p = { x, y, b: .35 + r() * .3, tw: r() * 6.28, d: r(), sw: false }; P.push(p); add(p); n++; }
+    for (let i = 0, n = 0; i < 6000 && n < 200; i++) { const x = r() * GUARD_W, y = r() * GUARD_H; if (!sil.some(q => cx.isPointInPath(q, x, y)) || cx.isPointInPath(face, x, y) || near(x, y)) continue; const p = { x, y, b: .35 + r() * .3, tw: r() * 6.28, d: r(), sw: false }; P.push(p); add(p); n++; }
   } catch (e) {}
   const link = (pts, kN, maxD) => { const E = [], m2 = maxD * maxD; for (let i = 0; i < pts.length; i++) { const a = pts[i], near = []; for (let j = i + 1; j < pts.length; j++) { const dx = a.x - pts[j].x; if (dx * dx > m2) continue; const dd = dx * dx + (a.y - pts[j].y) ** 2; if (dd < m2) near.push([j, dd]); } near.sort((u, v) => u[1] - v[1]); for (let k = 0; k < Math.min(kN, near.length); k++) E.push([i, near[k][0]]); } return E; };
   GUARD = { P, S, E: link(P, 3, 24), ES: link(S, 2, 9) };
@@ -54,13 +77,34 @@ function guardInit() {
    fast path: once his body has formed it is painted into a cached layer and only the sword, eyes and a few twinkles are drawn live */
 function guardDraw(ctx, g) {
   const G = guardInit(), { s, c, t, T, C } = g, K = g.cache, TAU = Math.PI * 2;
-  const k = s * .8 / GUARD_H, kx = k * 1.32, ox = c - GUARD_W * kx / 2, oy = c - s * .46, toX = x => ox + x * kx, toY = y => oy + y * k; // drawn a third wider than tall for a broader, grander cloak
+  const k = s * .8 / GUARD_H, kx = k * GUARD_KX, ox = c - GUARD_W * kx / 2, oy = c - s * .46, toX = x => ox + x * kx, toY = y => oy + y * k;
   const baseY = toY(414), ringRx = s * .36, ringRy = s * .07;
   const sum = fxClamp((t - T.sum[0]) / (T.sum[1] - T.sum[0])), solid = fxEase((t - T.sum[1] + 1000) / 1000);
-  const raise = fxInOut((t - T.verd[0]) / 1000), pl = g.plunge || 0, ign = g.ignite || 0; // pl: the sword swings down and drives into the ring; ign: the ring flaring from the strike
+  const pl = g.plunge || 0, ign = g.ignite || 0, vt = t - T.verd[0], HIT = g.hit || 1700, SW = 380; // pl: (a draw) the blade driven into the ground; ign: the ring flaring from it
   const pres = g.k, star = C.glow ? '#eaf6ff' : C.acc;
-  const [pvx, pvy] = [toX(GUARD_PIVOT[0]), toY(GUARD_PIVOT[1])], rot = Math.PI * raise * (1 - pl), sc = 1 - .26 * raise * (1 - pl), cr = Math.cos(rot) * sc, sr = Math.sin(rot) * sc; // the raised blade tilts away from us, so it reads shorter and stays inside the frame
+  const pvx0 = toX(GUARD_PIVOT[0]), pvy = toY(GUARD_PIVOT[1]), bladeL = (GUARD_TIP[1] - GUARD_PIVOT[1]) * k;
+  // the pose: blade angle th (0 = straight down, positive = swung toward the screen's left), how far he has stepped aside, foreshortening
+  let th, shift = 0, sc = 1, raise = 0, side = 1, thAt = null;
+  if (g.target) {
+    const [tx, ty] = g.target, dx0 = tx - pvx0, dy = ty - pvy; side = dx0 >= 0 ? 1 : -1;
+    // too close to the blade? step away from the team so the slash has room
+    const need = bladeL * 1.12, hx = Math.sqrt(Math.max(0, need * need - dy * dy)), far = Math.min(s * .24, Math.max(0, hx - Math.abs(dx0)));
+    shift = -side * far * fxInOut(vt / 900);
+    // wind up over the far shoulder, then cut over the top and down to the team: the angle keeps turning one way
+    const thT = Math.atan2(-(tx - (pvx0 - side * far)), dy), thR = side * 2.75, end = thT + side * 2 * Math.PI;
+    thAt = v => { const wind = fxInOut(v / (HIT - SW - 100)), sw = fxClamp((v - (HIT - SW)) / SW), post = fxClamp((v - HIT) / 520);
+      if (v <= 0) return [GUARD_IDLE + .03 * Math.sin(t * .002), 1];
+      if (v < HIT - SW) return [GUARD_IDLE + (thR - GUARD_IDLE) * wind, 1 - .22 * wind];
+      if (v < HIT) return [thR + (end - thR) * sw * sw, 1 - .22 * (1 - sw)];
+      return [end + side * .14 * Math.sin(post * Math.PI), 1]; };
+    [th, sc] = thAt(vt); raise = fxClamp(vt / (HIT - SW));
+  } else {
+    raise = fxInOut(vt / 1000); th = (GUARD_IDLE + (Math.PI - GUARD_IDLE) * raise) * (1 - pl) + (vt <= 0 ? .03 * Math.sin(t * .002) : 0); sc = 1 - .22 * raise * (1 - pl);
+  }
+  const pvx = pvx0, cr = Math.cos(th) * sc, sr = Math.sin(th) * sc;
   const swX = p => pvx + (toX(p.x) - pvx) * cr - (toY(p.y) - pvy) * sr, swY = p => pvy + (toX(p.x) - pvx) * sr + (toY(p.y) - pvy) * cr + pl * pl * s * .11;
+  if (g.out) { g.out.tip = [swX({ x: GUARD_TIP[0], y: GUARD_TIP[1] }) + shift, swY({ x: GUARD_TIP[0], y: GUARD_TIP[1] })]; g.out.pivot = [pvx + shift, pvy]; g.out.th = th; g.out.side = side; }
+  ctx.save(); ctx.translate(shift, 0);
   const lw = Math.max(.6, s * .0012), rOf = p => s * (.0014 + .0018 * p.b);
   // a faint aura behind him
   if (pres * sum > 0) g.halo(c, toY(200), s * .42, C.acc2, .1 * pres * sum + .12 * raise, true);
@@ -90,7 +134,7 @@ function guardDraw(ctx, g) {
     if (burst > 0 && g.hubs && g.hubs.length) { const [tx, ty] = g.hubs[i % g.hubs.length], q = fxEase(burst * 1.2 - (i % 5) * .04); x = hx + (tx - hx) * q; y = hy + (ty - hy) * q; al = on * (1 - burst * burst); }
     if (al <= .01) return; ctx.globalAlpha = al; ctx.fillText(String(n), x, y);
   });
-  if (pres <= 0 || sum <= 0) { ctx.globalAlpha = 1; return; }
+  if (pres <= 0 || sum <= 0) { ctx.globalAlpha = 1; ctx.restore(); return; }
   // the body, painted once: web, then the stars in three brightness groups
   if (!K.guard) K.guard = g.layer(s, s, x => {
     x.beginPath(); for (const [i, j] of G.E) { const A = G.P[i], B = G.P[j]; x.moveTo(toX(A.x), toY(A.y)); x.lineTo(toX(B.x), toY(B.y)); }
@@ -122,18 +166,26 @@ function guardDraw(ctx, g) {
     G.S.forEach((p, i) => { const [x, y, q] = sp[i], r = (q < 1 ? s * .0022 : rOf(p)) * big; dots.moveTo(x + r, y); dots.arc(x, y, r, 0, TAU); });
     ctx.lineWidth = lw; ctx.strokeStyle = raise > 0 ? '#ffffff' : C.acc2; ctx.globalAlpha = solid * pres * (.5 + .4 * raise); ctx.stroke(web);
     ctx.globalAlpha = pres * .9; ctx.fillStyle = sum < 1 ? C.gold : star; ctx.fill(dots); }
-  // eyes under the hood
+  // the slash: a bright crescent along the path of the tip
+  if (thAt && vt > HIT - SW && vt < HIT + 320) {
+    const fade = vt < HIT ? 1 : 1 - (vt - HIT) / 320, th0 = thAt(Math.max(HIT - SW, vt - 120))[0], th1 = Math.min(vt, HIT + 60) === vt ? th : thAt(HIT + 60)[0], r = bladeL * .97 * sc;
+    const a0 = th0 + Math.PI / 2, a1 = th1 + Math.PI / 2;
+    ctx.lineCap = 'round'; ctx.globalCompositeOperation = C.glow ? 'lighter' : 'source-over';
+    for (const [w, al, col] of [[s * .05, .14, C.gold], [s * .022, .35, C.acc2], [s * .006, .95, '#ffffff']]) { ctx.globalAlpha = fade * al * pres; ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(pvx, pvy, r, a0, a1, a1 < a0); ctx.stroke(); }
+    ctx.globalCompositeOperation = 'source-over'; ctx.lineCap = 'butt';
+  }
+  // eyes under the helmet
   if (solid > 0) {
     const ey = toY(74), pulse = .55 + .45 * Math.sin(t * .0022), eyeA = solid * pres * Math.min(1, (.4 + .6 * Math.max(raise, .5 * pulse)) + ign * .6);
     for (const dx of [-9, 9]) { const x = toX(100 + dx); g.halo(x, ey, s * .016, C.gold, eyeA, true); ctx.globalAlpha = eyeA; g.dot(x, ey, s * .0026, '#fff4d6'); }
   }
-  ctx.globalAlpha = 1;
+  ctx.globalAlpha = 1; ctx.restore();
 }
 
 /* the same figure on any canvas (the Today page): o = { x: centre, top, h: height, a: alpha, t, rot: sword turn (radians),
    col: rgb string, gold: rgb string, light } -> the sword tip, for the beam */
 function guardFigure(ctx, o) {
-  const G = guardInit(), k = o.h / GUARD_H, kx = k * 1.32, ox = o.x - GUARD_W * kx / 2, toX = x => ox + x * kx, toY = y => o.top + y * k;
+  const G = guardInit(), k = o.h / GUARD_H, kx = k * GUARD_KX, ox = o.x - GUARD_W * kx / 2, toX = x => ox + x * kx, toY = y => o.top + y * k;
   const pvx = toX(GUARD_PIVOT[0]), pvy = toY(GUARD_PIVOT[1]), cr = Math.cos(o.rot || 0), sr = Math.sin(o.rot || 0);
   const sw = p => { const dx = toX(p.x) - pvx, dy = toY(p.y) - pvy; return [pvx + dx * cr - dy * sr, pvy + dx * sr + dy * cr]; };
   const PP = G.P.map(p => [toX(p.x), toY(p.y)]), SP = G.S.map(sw), C = o.col, L = o.light ? .7 : 1;
@@ -144,5 +196,5 @@ function guardFigure(ctx, o) {
   G.P.forEach((p, i) => star(PP[i][0], PP[i][1], p.b, p.tw)); G.S.forEach((p, i) => star(SP[i][0], SP[i][1], p.b, p.tw));
   const ey = toY(74), pulse = .55 + .45 * Math.sin(o.t * 1.6);
   for (const dx of [-9, 9]) { const x = toX(100 + dx), r = Math.max(6, o.h * .014), g = ctx.createRadialGradient(x, ey, 0, x, ey, r); g.addColorStop(0, `rgba(${o.gold},${o.a * (.5 + .5 * pulse)})`); g.addColorStop(1, `rgba(${o.gold},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, ey - r, r * 2, r * 2); }
-  const tip = sw({ x: 100, y: 404 }); return { tip, pivot: [pvx, pvy] };
+  const tip = sw({ x: GUARD_TIP[0], y: GUARD_TIP[1] }); return { tip, pivot: [pvx, pvy] };
 }
