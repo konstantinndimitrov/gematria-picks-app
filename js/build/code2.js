@@ -3551,7 +3551,9 @@ let dTab = 'story', arcPicked = false;
 function moveMark(animate = true) {
   const tabs = document.querySelector('#predBody .dtabs'), on = tabs?.querySelector('[aria-selected=true]'), m = tabs?.querySelector('.mark'); if (!on || !m) return;
   if (!animate) m.style.transition = 'none';
-  m.style.width = '1px'; m.style.transform = `translateX(${on.offsetLeft}px) scaleX(${on.offsetWidth})`;
+  m.style.width = on.offsetWidth + 'px'; m.style.transform = `translateX(${on.offsetLeft}px)`;
+  if (!tabs.style.getPropertyValue('--mx')) tabs.style.setProperty('--mx', on.offsetLeft + on.offsetWidth / 2 + 'px');
+  if (tabs.scrollWidth > tabs.clientWidth && (on.offsetLeft < tabs.scrollLeft || on.offsetLeft + on.offsetWidth > tabs.scrollLeft + tabs.clientWidth)) tabs.scrollTo({ left: on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2, behavior: animate ? 'smooth' : 'auto' }); // a narrow screen: keep the chosen tab in view
   if (!animate) requestAnimationFrame(() => { m.style.transition = ''; });
 }
 function setDTab(k) {
@@ -8001,8 +8003,8 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.addEventLis
 /* ===== sliding markers for the Setup/Decode/Players switch and pill tab rows ===== */
 const moGlPos = {};
 function moGlide() {
-  for (const box of document.querySelectorAll('.pills[role=tablist]')) {
-    const on = box.querySelector('[aria-current=page],[aria-selected=true]'), pill = box.classList.contains('pills'), key = box.getAttribute('aria-label') || '';
+  for (const box of document.querySelectorAll('.pills[role=tablist],.webbar .seg')) {
+    const on = box.querySelector('[aria-current=page],[aria-selected=true],[aria-pressed=true]'), pill = box.classList.contains('pills'), key = box.getAttribute('aria-label') || '';
     if (!on || !on.offsetWidth) { const m0 = box.querySelector(':scope > .mo-gl'); if (m0) m0.style.opacity = '0'; continue; }
     const x = on.offsetLeft, y = pill ? 0 : on.offsetTop, w = on.offsetWidth, hgt = pill ? '' : on.offsetHeight + 'px';
     let m = box.querySelector(':scope > .mo-gl');
@@ -8074,6 +8076,12 @@ function mswSync() {
   });
   addEventListener('resize', () => mswSync());
 })();
+
+/* tab rows: a soft glow follows the pointer, as on the Setup / Decode / Players switch */
+document.addEventListener('pointermove', e => {
+  const box = e.target.closest && e.target.closest('.dtabs,.pills,.webbar .seg'); if (!box) return;
+  box.style.setProperty('--mx', (e.clientX - box.getBoundingClientRect().left + box.scrollLeft) + 'px');
+}, { passive: true });
 ;
 /* js/app/motion-big.js */
 /* ---------- big motions: the guardian behind Today (points his sword at the game

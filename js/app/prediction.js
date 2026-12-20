@@ -23,7 +23,9 @@ let dTab = 'story', arcPicked = false;
 function moveMark(animate = true) {
   const tabs = document.querySelector('#predBody .dtabs'), on = tabs?.querySelector('[aria-selected=true]'), m = tabs?.querySelector('.mark'); if (!on || !m) return;
   if (!animate) m.style.transition = 'none';
-  m.style.width = '1px'; m.style.transform = `translateX(${on.offsetLeft}px) scaleX(${on.offsetWidth})`;
+  m.style.width = on.offsetWidth + 'px'; m.style.transform = `translateX(${on.offsetLeft}px)`;
+  if (!tabs.style.getPropertyValue('--mx')) tabs.style.setProperty('--mx', on.offsetLeft + on.offsetWidth / 2 + 'px');
+  if (tabs.scrollWidth > tabs.clientWidth && (on.offsetLeft < tabs.scrollLeft || on.offsetLeft + on.offsetWidth > tabs.scrollLeft + tabs.clientWidth)) tabs.scrollTo({ left: on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2, behavior: animate ? 'smooth' : 'auto' }); // a narrow screen: keep the chosen tab in view
   if (!animate) requestAnimationFrame(() => { m.style.transition = ''; });
 }
 function setDTab(k) {
