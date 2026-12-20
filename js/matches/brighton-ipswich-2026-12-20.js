@@ -22,9 +22,9 @@ PRESETS.push({
    "lastWin": "2026-12-13",
    "lastLoss": "2026-11-29",
    "lastDraw": "2026-12-05",
-   "lastWinVs": "",
+   "lastWinVs": "2025-01-16",
    "lastLossVs": "",
-   "lastDrawVs": "",
+   "lastDrawVs": "2024-09-14",
    "lastWinVsVenue": "",
    "lastLossVsVenue": ""
   },
@@ -37,8 +37,8 @@ PRESETS.push({
    "lastLoss": "2026-12-12",
    "lastDraw": "2026-11-28",
    "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
+   "lastLossVs": "2025-01-16",
+   "lastDrawVs": "2024-09-14",
    "lastWinVsVenue": "",
    "lastLossVsVenue": ""
   },

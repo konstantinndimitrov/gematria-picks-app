@@ -22,11 +22,11 @@ PRESETS.push({
    "lastWin": "2026-11-27",
    "lastLoss": "2026-11-21",
    "lastDraw": "2026-12-13",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
+   "lastWinVs": "2024-12-29",
+   "lastLossVs": "2025-12-30",
+   "lastDrawVs": "2023-03-05",
    "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastLossVsVenue": "2025-12-30"
   },
   "away": {
    "name": "Everton",
@@ -36,10 +36,10 @@ PRESETS.push({
    "lastWin": "2026-11-06",
    "lastLoss": "2026-12-13",
    "lastDraw": "2026-12-06",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
+   "lastWinVs": "2025-12-30",
+   "lastLossVs": "2024-12-29",
+   "lastDrawVs": "2023-03-05",
+   "lastWinVsVenue": "2025-12-30",
    "lastLossVsVenue": ""
   },
   "phrases": [
