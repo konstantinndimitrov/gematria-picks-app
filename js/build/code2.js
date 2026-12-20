@@ -2960,7 +2960,7 @@ function playAnalyzing() {
   const fxTarget = () => fxHub && size ? [size / 2 + fxHub.x * size * .4, size / 2 + fxHub.y * size * .4] : null;
   el.className = 'fx' + (pre ? ' on' : ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Analyzing the decode');
   el.innerHTML = `<div class="fx-in"><div class="fx-top">${esc(D.title)}</div><canvas class="fx-cv" aria-hidden="true"></canvas>
-    <div class="fx-steps">${['Scan', 'Ciphers', 'Linking'].map((s, i) => `<span data-i="${i}">${s}</span>`).join('')}</div></div><button class="fx-skip" type="button">Skip</button>`;
+    <div class="fx-steps">${['Scan', 'Ciphers', 'Linking'].map((s, i) => `<span data-i="${i}">${s}</span>`).join('')}</div></div>`;
   if (!pre) document.body.appendChild(el); setTimeout(() => { if (!el.classList.contains('out')) document.body.classList.add('fx-open'); }, 350);
   const cv = el.querySelector('canvas'), ctx = cv.getContext('2d', { alpha: true, desynchronized: true }), steps = [...el.querySelectorAll('.fx-steps span')];
   let C = fxColors(), size = 0, dpr = 1, raf = 0, t0 = 0, done = false, lastSi = -1, L = {};
@@ -2968,10 +2968,10 @@ function playAnalyzing() {
   const fit = () => { size = Math.max(260, Math.min(innerWidth - 24, innerHeight - 150, 700)); dpr = Math.min(1.5, devicePixelRatio || 1); cv.width = cv.height = Math.round(size * dpr); cv.style.width = cv.style.height = size + 'px'; L = {}; };
   const close = () => { if (done) return; done = true; try { if (typeof SFX !== 'undefined' && !FX.hit) SFX.scoreStop(); } catch (e) {} el.classList.add('out'); document.body.classList.remove('fx-open'); try { if (view !== 'prediction') { location.hash = '#prediction'; scrollTo(0, 0); } } catch (e) {} removeEventListener('resize', fit); removeEventListener('keydown', onKey, true); setTimeout(() => { cancelAnimationFrame(raf); el.remove(); FX = null; document.querySelector('#saveBtn, main')?.focus?.({ preventScroll: true }); }, 380); };
   const onKey = e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); close(); } };
-  el.addEventListener('click', close); addEventListener('resize', fit); addEventListener('keydown', onKey, true);
+  el.tabIndex = -1; el.addEventListener('dblclick', close); // skip: double-click anywhere (or Esc / Enter / Space) addEventListener('resize', fit); addEventListener('keydown', onKey, true);
   fit(); FX = { close };
   requestAnimationFrame(() => el.classList.add('on'));
-  el.querySelector('.fx-skip').focus({ preventScroll: true });
+  el.focus({ preventScroll: true });
   const frame = now => {
     if (!t0) { t0 = now; try { if (typeof SND !== 'undefined' && SND.on) SFX.score((FXT.verd[0] + FX_HIT) / FX_SPEED / 1000); } catch (e) {} }
     const t = (now - t0) * FX_SPEED;
@@ -3429,7 +3429,7 @@ function pkAfter(pr, anim) {
   if (anim) playAnalyzing();
   if (FX_PRE) { const p = FX_PRE; FX_PRE = null; p.classList.add('out'); setTimeout(() => p.remove(), 360); anim = false; } // no animation after all (no decode): straight to the page
   const idle = window.requestIdleCallback || (f => setTimeout(f, 30)), jobs = [() => persist(),
-    () => { if (!anim) { location.hash = '#prediction'; } toast(`Loaded ${pr.title.replace(/ · [^·]+$/, '')}`); }];
+    () => { if (!anim) { location.hash = '#prediction'; } }]; // no "Loaded" toast: the decode itself shows which match is open
   const next = () => { const j = jobs.shift(); if (!j) return; try { j(); } catch (e) {} if (jobs.length) idle(next, { timeout: 250 }); };
   requestAnimationFrame(() => requestAnimationFrame(() => idle(next, { timeout: 250 })));
 }
