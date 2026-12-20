@@ -153,7 +153,8 @@ const TRACK_RESULTS = [
   {"id": "minnesota-wild-montreal-canadiens-2026-12-19", "h": 3, "a": 4, "scorers": ["Cole Caufield", "Nick Suzuki", "Kirill Kaprizov", "Bobby Brink", "Alex Newhook", "Dylan Larkin"]},
   {"id": "toronto-maple-leafs-tampa-bay-lightning-2026-12-19", "h": 1, "a": 5, "scorers": ["Victor Hedman", "Jake Guentzel", "Darren Raddysh", "Nikita Kucherov"]},
   {"id": "washington-capitals-st-louis-blues-2026-12-19", "h": 2, "a": 5, "scorers": ["Connor McMichael", "Dylan Strome", "Robert Thomas", "Ryan Leonard", "Dylan Holloway", "Aleksanteri Kaskimaki", "Alexey Toropchenko"]},
-  {"id": "winnipeg-jets-dallas-stars-2026-12-19", "h": 4, "a": 2, "scorers": ["Wyatt Johnston", "Morgan Barron", "Kyle Connor", "Alex Iafallo", "Gabriel Vilardi"]}
+  {"id": "winnipeg-jets-dallas-stars-2026-12-19", "h": 4, "a": 2, "scorers": ["Wyatt Johnston", "Morgan Barron", "Kyle Connor", "Alex Iafallo", "Gabriel Vilardi"]},
+  {"id": "columbus-blue-jackets-los-angeles-kings-2026-12-19", "h": 6, "a": 5, "scorers": ["Alex Laferriere", "Denton Mateychuk", "Adam Fantilli", "Alex Turcotte", "Damon Severson", "Charlie Coyle", "Mikey Anderson", "Cole Sillinger"]}
 ];
 ;
 /* js/data/official.js */
@@ -445,6 +446,33 @@ const OFFICIAL = {
   ],
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
+ },
+ "buffalo-sabres-los-angeles-kings-2026-12-20": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Buffalo Sabres win",
+   "away": "Los Angeles Kings win"
+  },
+  "proj": {
+   "home": 0.538,
+   "away": 0.462
+  },
+  "z": {
+   "home": 0.707,
+   "away": 0.328
+  },
+  "lean": null,
+  "scorePick": "4-2",
+  "scorer": "Josh Norris",
+  "solid": [
+   "Zach Benson",
+   "Andre Lee"
+  ],
+  "at": "2026-12-20T03:31:30Z",
+  "kick": "2026-12-20T23:00:00.000Z"
  },
  "buffalo-sabres-montreal-canadiens-2026-12-18": {
   "outs": [

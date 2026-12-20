@@ -287,6 +287,33 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
+ "buffalo-sabres-los-angeles-kings-2026-12-20": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Buffalo Sabres win",
+   "away": "Los Angeles Kings win"
+  },
+  "proj": {
+   "home": 0.538,
+   "away": 0.462
+  },
+  "z": {
+   "home": 0.707,
+   "away": 0.328
+  },
+  "lean": null,
+  "scorePick": "4-2",
+  "scorer": "Josh Norris",
+  "solid": [
+   "Zach Benson",
+   "Andre Lee"
+  ],
+  "at": "2026-12-20T03:31:30Z",
+  "kick": "2026-12-20T23:00:00.000Z"
+ },
  "buffalo-sabres-montreal-canadiens-2026-12-18": {
   "outs": [
    "home",
