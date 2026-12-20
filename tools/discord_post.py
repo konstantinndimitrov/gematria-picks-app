@@ -26,7 +26,9 @@ def presets():
         if i and t: out[i.group(1)] = {'home': t.group(1), 'away': t.group(2), 'sport': sp.group(1) if sp else 'epl'}
     return out
 
-def top(F): return max(F['outs'], key=lambda k: F['proj'][k])
+def top(F):  # same rule as the site: a draw must lead the next result by the draw gap (default 10 points)
+    r = sorted(F['outs'], key=lambda k: -F['proj'][k])
+    return r[1] if r[0] == 'draw' and len(r) > 1 and (F['proj']['draw'] - F['proj'][r[1]]) * 100 < F.get('gap', 10) else r[0]
 
 def post(text):
     if DRY: print(text, '\n---'); return True
