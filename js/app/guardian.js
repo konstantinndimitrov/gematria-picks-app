@@ -11,8 +11,10 @@ const GUARD_SIDE = [ // [path, spacing, brightness], drawn on both sides
   ['M84 22C80 34 78 46 78 60', 7, .6],                                            // helmet ridge
   ['M94 54C84 40 74 22 77 4C80 18 88 32 98 46', 5, 1],                             // crescent horn (kuwagata)
   ['M66 62C56 70 48 82 42 96', 6, .9], ['M68 70C60 78 54 88 50 100', 7, .65], ['M70 78C64 86 60 94 58 104', 7, .55], ['M42 96C50 102 54 104 58 104', 6, .7], // neck guard (shikoro)
-  ['M70 100L40 108L30 176L66 182Z', 6, .95],                                       // shoulder plate (sode)
-  ['M38 122L68 118', 8, .5], ['M36 136L68 134', 8, .5], ['M34 150L67 150', 8, .5], ['M32 164L66 166', 8, .5],
+  ['M72 100L50 105L45 146L70 150Z', 6, .95],                                       // shoulder plate (sode), smaller
+  ['M48 117L71 114', 8, .5], ['M47 128L70 127', 8, .5], ['M46 139L70 139', 8, .5],
+  ['M50 147C50 158 54 168 56 178', 5, .85], ['M68 150C68 160 70 170 72 178', 5, .85], ['M56 178C60 183 68 183 72 178', 4, .8], // upper arm and elbow
+  ['M52 160L69 162', 7, .45],
   ['M90 218L84 270', 9, .5],                                                       // tasset panel
   ['M58 270C46 292 40 316 38 334C36 358 34 380 32 398', 7, .9], ['M88 270C76 294 66 316 62 334C58 356 56 378 54 398', 7, .8], // leg
   ['M40 326C46 320 58 322 62 332', 6, .7], ['M36 352L58 356', 8, .5], ['M34 374L56 378', 8, .5], ['M54 284L82 288', 9, .45], ['M48 300L76 304', 9, .45],
@@ -32,7 +34,7 @@ const GUARD_MID = [
 ];
 const GUARD_LINES = [...GUARD_MID, ...GUARD_SIDE, ...GUARD_SIDE.map(([d, st, b]) => [guardMir(d), st, b])];
 // the inside of the figure, filled with faint stars (the face stays dark)
-const GUARD_FILL = ['M60 60C64 30 80 16 100 16C120 16 136 30 140 60L158 104L42 104Z', 'M74 102L126 102L170 108L168 182L130 180L124 216L76 216L70 180L32 182L30 108Z', 'M78 216L122 216L144 270L56 270Z',
+const GUARD_FILL = ['M60 60C64 30 80 16 100 16C120 16 136 30 140 60L158 104L42 104Z', 'M74 102L126 102L150 105L155 146L150 178L128 180L124 216L76 216L72 180L50 178L45 146L50 105Z', 'M78 216L122 216L144 270L56 270Z',
   'M58 270C46 292 40 316 38 334C36 358 34 380 32 398L54 398C56 378 58 356 62 334C66 316 76 294 88 270Z'].flatMap((d, i) => i === 3 ? [d, guardMir(d)] : [d]);
 const GUARD_FACE = 'M78 62C78 60 122 60 122 62C124 80 116 98 100 102C84 98 76 80 78 62Z';
 // the katana in its own frame: pointing straight down from the hands (the pivot); hilt, guard, slightly curved blade
@@ -44,7 +46,7 @@ const GUARD_HANDS = [['M88 184C88 180 112 180 112 184L112 195C112 198 88 198 88 
   ['M88 185C83 187 83 194 89 196', 2.8, .95], ['M112 204C117 206 117 213 111 215', 2.8, .95]];
 // the forearms run live from each elbow to its fist (left arm to the upper fist, right arm to the lower), so the
 // arms stay on the grip at every angle of the sword: [elbow x, elbow y, fist x, fist y] in figure units
-const GUARD_ARMS = [[64, 178, 89, 190], [136, 178, 111, 209]];
+const GUARD_ARMS = [[64, 180, 89, 190], [136, 180, 111, 209]];
 let GUARD = null;
 
 function guardInit() {
@@ -175,10 +177,10 @@ function guardDraw(ctx, g) {
   // the forearms (kote): two edges and a row of stars from each elbow to its fist, live
   if (solid > 0) { const aw = new Path2D(), ad = new Path2D();
     for (const [ex, ey, fx, fy] of GUARD_ARMS) {
-      const x0 = toX(ex), y0 = toY(ey), x1 = swX({ x: fx, y: fy }), y1 = swY({ x: fx, y: fy }), L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L, ny = (x1 - x0) / L, w = 4.2 * k;
-      for (const o of [-w, w]) { aw.moveTo(x0 + nx * o, y0 + ny * o); aw.lineTo(x1 + nx * o * .8, y1 + ny * o * .8); }
+      const x0 = toX(ex), y0 = toY(ey), x1 = swX({ x: fx, y: fy }), y1 = swY({ x: fx, y: fy }), L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L, ny = (x1 - x0) / L, w = 6.8 * k;
+      for (const o of [-w, w]) { aw.moveTo(x0 + nx * o, y0 + ny * o); aw.lineTo(x1 + nx * o * .75, y1 + ny * o * .75); }
       const n = Math.max(5, Math.round(L / (3.6 * k))); for (let i = 0; i <= n; i++) { const u = i / n, cx2 = x0 + (x1 - x0) * u, cy2 = y0 + (y1 - y0) * u, r = s * .0032;
-        for (const o of [-w, w]) { const x = cx2 + nx * o * (1 - .2 * u), y = cy2 + ny * o * (1 - .2 * u); ad.moveTo(x + r, y); ad.arc(x, y, r, 0, TAU); } }
+        for (const o of [-w, w]) { const x = cx2 + nx * o * (1 - .25 * u), y = cy2 + ny * o * (1 - .25 * u); ad.moveTo(x + r, y); ad.arc(x, y, r, 0, TAU); } }
     }
     ctx.lineWidth = lw * 1.6; ctx.strokeStyle = star; ctx.globalAlpha = solid * pres * .85; ctx.stroke(aw);
     ctx.globalAlpha = solid * pres; ctx.fillStyle = star; ctx.fill(ad); }
@@ -229,7 +231,7 @@ function guardFigure(ctx, o) {
   ctx.beginPath(); for (const [i, j] of G.ES) { ctx.moveTo(SP[i][0], SP[i][1]); ctx.lineTo(SP[j][0], SP[j][1]); } ctx.strokeStyle = `rgba(${C},${.45 * o.a * L})`; ctx.stroke();
   const star = (x, y, b, tw) => { ctx.fillStyle = `rgba(${C},${o.a * L * (.3 + .6 * b) * (.65 + .35 * Math.sin(o.t * 2 + tw))})`; ctx.beginPath(); ctx.arc(x, y, .8 + 1.3 * b, 0, 6.283); ctx.fill(); };
   G.P.forEach((p, i) => star(PP[i][0], PP[i][1], p.b, p.tw)); G.S.forEach((p, i) => star(SP[i][0], SP[i][1], p.b, p.tw));
-  ctx.beginPath(); for (const [ex, ey, fx, fy] of GUARD_ARMS) { const [x1, y1] = sw({ x: fx, y: fy }), x0 = toX(ex), y0 = toY(ey), L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L * 4 * k, ny = (x1 - x0) / L * 4 * k;
+  ctx.beginPath(); for (const [ex, ey, fx, fy] of GUARD_ARMS) { const [x1, y1] = sw({ x: fx, y: fy }), x0 = toX(ex), y0 = toY(ey), L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L * 6.5 * k, ny = (x1 - x0) / L * 6.5 * k;
     for (const q of [-1, 1]) { ctx.moveTo(x0 + nx * q, y0 + ny * q); ctx.lineTo(x1 + nx * q * .8, y1 + ny * q * .8); } } ctx.strokeStyle = `rgba(${C},${.55 * o.a * L})`; ctx.stroke(); // forearms to the fists
   const HP = G.H.map(sw); ctx.beginPath(); for (const [i, j] of G.EH) { ctx.moveTo(HP[i][0], HP[i][1]); ctx.lineTo(HP[j][0], HP[j][1]); } ctx.strokeStyle = `rgba(${C},${.6 * o.a * L})`; ctx.stroke();
   G.H.forEach((p, i) => star(HP[i][0], HP[i][1], p.b, p.tw)); // the fists on the grip
