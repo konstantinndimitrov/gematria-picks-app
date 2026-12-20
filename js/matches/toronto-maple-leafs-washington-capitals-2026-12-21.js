@@ -1547,7 +1547,7 @@ PRESETS.push({
     "l": 2978,
     "o": 226,
     "t": 783,
-    "pts": ""
+    "pts": 7501
    },
    {
     "side": "away",
@@ -1558,7 +1558,21 @@ PRESETS.push({
     "l": 1628,
     "o": 214,
     "t": 303,
-    "pts": ""
+    "pts": 4379
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Toronto Maple Leafs",
+    "wins": 0,
+    "losses": 2
+   },
+   {
+    "side": "away",
+    "who": "Washington Capitals",
+    "wins": 0,
+    "losses": 2
    }
   ],
   "keyDates": [],

@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "brighton-ipswich-2026-12-20",
  "title": "Brighton & Hove Albion vs Ipswich Town · Sun 20 Dec 2026",
- "notes": "Premier League, Sun 20 Dec 2026 2pm at the American Express Stadium. Brighton & Hove Albion 3rd (30 pts, 8-3-4); last three: D 0-0 at AFC Bournemouth (02/12), D 0-0 at Nottingham Forest (05/12), W 2-1 vs Everton (13/12). Ipswich Town 19th (12 pts, 3-3-9); last three: L 0-2 at Coventry City (01/12), L 1-2 at Leeds United (05/12), L 0-3 vs Newcastle United (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coaches carried over from each team's previous match file. Added automatically by the daily job.",
+ "notes": "Premier League, Sun 20 Dec 2026 2pm at the American Express Stadium. Brighton & Hove Albion 3rd (30 pts, 8-3-4); last three: D 0-0 at AFC Bournemouth (02/12), D 0-0 at Nottingham Forest (05/12), W 2-1 vs Everton (13/12). Ipswich Town 19th (12 pts, 3-3-9); last three: L 0-2 at Coventry City (01/12), L 1-2 at Leeds United (05/12), L 0-3 vs Newcastle United (12/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. All-time Premier League records (Ipswich Town) are Wikipedia's all-time table to the end of 2025-26 plus this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coaches carried over from each team's previous match file. Added automatically by the daily job.",
  "game": {
   "sport": "epl",
   "date": "2026-12-20",
@@ -101,6 +101,45 @@ PRESETS.push({
     "l": 6,
     "o": "",
     "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Ipswich Town",
+    "split": "Premier League history",
+    "w": 64,
+    "d": 66,
+    "l": 125,
+    "o": "",
+    "pts": 258
+   },
+   {
+    "side": "home",
+    "who": "Fabian Hurzeler",
+    "split": "league record at Brighton & Hove Albion",
+    "w": 38,
+    "d": 27,
+    "l": 26,
+    "o": "",
+    "pts": "",
+    "noPts": true
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Brighton & Hove Albion",
+    "winless": 0,
+    "unbeaten": 3,
+    "wins": 1,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "Ipswich Town",
+    "winless": 9,
+    "unbeaten": 0,
+    "wins": 0,
+    "losses": 3
    }
   ],
   "keyDates": [
@@ -129,6 +168,14 @@ PRESETS.push({
    {
     "label": "Ipswich Town points",
     "value": 12
+   },
+   {
+    "label": "Ipswich Town Premier League goals all-time",
+    "value": 273
+   },
+   {
+    "label": "Ipswich Town's 256th Premier League game",
+    "value": 256
    }
   ]
  }
