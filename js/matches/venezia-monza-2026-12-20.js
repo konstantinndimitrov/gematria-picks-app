@@ -16,7 +16,7 @@ PRESETS.push({
   },
   "home": {
    "name": "Venezia",
-   "aliases": "Lagunari, Arancioneroverdi",
+   "aliases": "Lagunari, Arancioneroverdi, Venezia FC",
    "city": "Venice, Italy",
    "firstGame": "2026-08-23",
    "lastWin": "2026-12-07",
@@ -30,7 +30,7 @@ PRESETS.push({
   },
   "away": {
    "name": "Monza",
-   "aliases": "Brianzoli",
+   "aliases": "Brianzoli, AC Monza",
    "city": "Monza, Italy",
    "firstGame": "2026-08-22",
    "lastWin": "2026-12-14",

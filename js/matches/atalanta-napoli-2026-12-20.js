@@ -16,7 +16,7 @@ PRESETS.push({
   },
   "home": {
    "name": "Atalanta",
-   "aliases": "La Dea, Nerazzurri",
+   "aliases": "La Dea, Nerazzurri, Atalanta BC",
    "city": "Bergamo, Italy",
    "firstGame": "2026-08-23",
    "lastWin": "2026-12-14",
@@ -30,7 +30,7 @@ PRESETS.push({
   },
   "away": {
    "name": "Napoli",
-   "aliases": "Partenopei, Azzurri",
+   "aliases": "Partenopei, Azzurri, SSC Napoli",
    "city": "Naples, Italy",
    "firstGame": "2026-08-22",
    "lastWin": "2026-11-21",

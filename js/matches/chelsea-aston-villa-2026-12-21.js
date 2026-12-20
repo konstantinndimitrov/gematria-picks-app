@@ -16,7 +16,7 @@ PRESETS.push({
   },
   "home": {
    "name": "Chelsea",
-   "aliases": "Blues",
+   "aliases": "Blues, Chelsea FC",
    "city": "London, England",
    "firstGame": "2026-08-24",
    "lastWin": "2026-12-05",
@@ -30,7 +30,7 @@ PRESETS.push({
   },
   "away": {
    "name": "Aston Villa",
-   "aliases": "Villa, Villans",
+   "aliases": "Villa, Villans, Aston Villa FC",
    "city": "Birmingham, England",
    "firstGame": "2026-08-23",
    "lastWin": "2026-12-13",

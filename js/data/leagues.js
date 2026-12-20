@@ -7,9 +7,10 @@ for (const sp of ['nhl', 'mlb']) {
   for (const n of Object.keys(LEAGUES[sp].teams)) if (!CLUBS_DEFAULT[n]) CLUBS_DEFAULT[n] = leagueClub(sp, n);
   const ss = SEASON_STARTS[sp]; if (!ss.includes(LEAGUES[sp].start)) ss.push(LEAGUES[sp].start);
 }
-// settings saved before these leagues existed get the new teams and season dates (football data is not touched)
+// settings saved before these leagues existed get the new teams and season dates (clubs you edited are not touched)
 function addLeagueDefaults(st) {
   if (st.clubs) for (const sp of ['nhl', 'mlb']) for (const n of Object.keys(LEAGUES[sp].teams)) if (!st.clubs[n]) st.clubs[n] = leagueClub(sp, n);
+  if (st.clubs) for (const n of Object.keys(CLUBS_DEFAULT)) if (!st.clubs[n]) st.clubs[n] = JSON.parse(JSON.stringify(CLUBS_DEFAULT[n])); // clubs added later (European leagues)
   if (st.seasonStarts) for (const sp of Object.keys(SEASON_STARTS)) { const a = st.seasonStarts[sp] = st.seasonStarts[sp] || []; for (const d of SEASON_STARTS[sp]) if (!a.includes(d)) a.push(d); }
 }
 // team logos (ESPN's public logo images); a card falls back to the monogram if one fails to load

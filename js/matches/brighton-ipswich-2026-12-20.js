@@ -16,7 +16,7 @@ PRESETS.push({
   },
   "home": {
    "name": "Brighton & Hove Albion",
-   "aliases": "Brighton, Seagulls",
+   "aliases": "Brighton, Seagulls, Brighton & Hove Albion FC",
    "city": "Brighton, England",
    "firstGame": "2026-08-23",
    "lastWin": "2026-12-13",
@@ -30,7 +30,7 @@ PRESETS.push({
   },
   "away": {
    "name": "Ipswich Town",
-   "aliases": "Ipswich, Tractor Boys",
+   "aliases": "Ipswich, Tractor Boys, Ipswich Town FC",
    "city": "Ipswich, England",
    "firstGame": "2026-08-22",
    "lastWin": "2026-10-10",

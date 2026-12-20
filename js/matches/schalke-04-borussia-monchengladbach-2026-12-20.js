@@ -16,7 +16,7 @@ PRESETS.push({
   },
   "home": {
    "name": "Schalke 04",
-   "aliases": "Schalke, Die Knappen, Konigsblauen",
+   "aliases": "Schalke, Die Knappen, Konigsblauen, FC Schalke 04",
    "city": "Gelsenkirchen, Germany",
    "firstGame": "2026-08-30",
    "lastWin": "2026-12-11",
