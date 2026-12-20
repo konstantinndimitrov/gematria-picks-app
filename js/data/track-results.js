@@ -95,5 +95,6 @@ const TRACK_RESULTS = [
   {"id": "toronto-maple-leafs-tampa-bay-lightning-2026-12-19", "h": 1, "a": 5, "scorers": ["Victor Hedman", "Jake Guentzel", "Darren Raddysh", "Nikita Kucherov"]},
   {"id": "washington-capitals-st-louis-blues-2026-12-19", "h": 2, "a": 5, "scorers": ["Connor McMichael", "Dylan Strome", "Robert Thomas", "Ryan Leonard", "Dylan Holloway", "Aleksanteri Kaskimaki", "Alexey Toropchenko"]},
   {"id": "winnipeg-jets-dallas-stars-2026-12-19", "h": 4, "a": 2, "scorers": ["Wyatt Johnston", "Morgan Barron", "Kyle Connor", "Alex Iafallo", "Gabriel Vilardi"]},
-  {"id": "columbus-blue-jackets-los-angeles-kings-2026-12-19", "h": 6, "a": 5, "scorers": ["Alex Laferriere", "Denton Mateychuk", "Adam Fantilli", "Alex Turcotte", "Damon Severson", "Charlie Coyle", "Mikey Anderson", "Cole Sillinger"]}
+  {"id": "columbus-blue-jackets-los-angeles-kings-2026-12-19", "h": 6, "a": 5, "scorers": ["Alex Laferriere", "Denton Mateychuk", "Adam Fantilli", "Alex Turcotte", "Damon Severson", "Charlie Coyle", "Mikey Anderson", "Cole Sillinger"]},
+  {"id": "vancouver-canucks-san-jose-sharks-2026-12-19", "h": 1, "a": 2, "scorers": ["Ivar Stenberg", "Brendan Gallagher", "Cam Lund"]}
 ];
