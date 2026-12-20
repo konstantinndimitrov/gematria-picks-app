@@ -10,38 +10,80 @@ const BLANKS = {
   keyDates: () => ({ label: '', date: '' }), numbers: () => ({ label: '', value: '' }), phrases: () => ''
 };
 function stepHead(n, title, sub, ok) { return `<div class="hd"><span class="step${ok ? ' ok' : ''}" data-step="${n}">${ok ? '✓' : n}</span><div><h2>${title}</h2><div class="sub">${sub}</div></div></div>`; }
-/* prepared matches grouped by day: today and later are shown, earlier days sit behind "Show earlier matches" */
-let presetShowOld = false;
-const presetToday = p => { const tz = +(p.game?.tz ?? 0); return new Date(Date.now() + tz * 3600e3).toISOString().slice(0, 10); };
-const presetDay = d => { const x = new Date(d + 'T12:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); };
-function presetOptions(pl) {
-  const by = new Map();
-  for (const p of pl) { const d = p.game?.date || ''; if (!by.has(d)) by.set(d, []); by.get(d).push(p); }
-  const days = [...by.keys()].sort(), cur = days.filter(d => pl.some(p => p.game?.date === d && d >= presetToday(p)));
-  const shown = cur.length ? cur : days.slice(-1), old = days.filter(d => !shown.includes(d)).reverse();
-  const today = pl.length ? presetToday(pl[0]) : '';
-  // kickoff in the viewer's own time (the file keeps the local time of the game and its UTC offset)
-  const local = p => { const g = p.game || {}, m = /^(\d{1,2}):(\d{2})$/.exec(g.time || ''); if (!m || !g.date) return '';
-    const t = new Date(Date.UTC(+g.date.slice(0, 4), +g.date.slice(5, 7) - 1, +g.date.slice(8, 10), +m[1] - (+g.tz || 0), +m[2]));
-    const hm = t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), same = t.toDateString() === new Date(g.date + 'T12:00:00').toDateString();
-    return same ? hm : `${hm} (${t.toLocaleDateString('en-GB', { weekday: 'short' })})`; };
-  const opt = p => `<option value="${esc(p.id)}">${p.game?.sport && p.game.sport !== 'epl' && isFootball(p.game.sport) ? `${esc(SPORTS[p.game.sport].label)}: ` : ''}${esc(p.title.replace(/ · [^·]+$/, ''))}${local(p) ? ` · ${esc(local(p))}` : ''}</option>`;
-  const group = (d, lab) => `<optgroup label="${esc(lab)}">${by.get(d).slice().sort((a, b) => String(a.game?.time).localeCompare(String(b.game?.time))).map(opt).join('')}</optgroup>`;
-  const nOld = old.reduce((n, d) => n + by.get(d).length, 0);
-  return `<option value="">Choose…</option>${shown.map(d => group(d, `${d === today ? 'Today' : d > today ? 'Upcoming' : 'Latest'} · ${presetDay(d)} (${by.get(d).length})`)).join('')}`
-    + (nOld ? (presetShowOld ? old.map(d => group(d, `Earlier · ${presetDay(d)} (${by.get(d).length})`)).join('') + '<option value="__hideOld">▲ Hide earlier matches</option>' : `<option value="__showOld">▼ Show earlier matches (${nOld})</option>`) : '');
+/* ---------- the match picker: day tabs, league chips (football), team search, one card per game ---------- */
+let pkDay = null, pkLg = 'all', pkQ = '', pkPaste = false;
+const pkKick = p => typeof todayKick === 'function' ? todayKick(p) : NaN;
+const pkLocalDay = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function pkDays(pl) {
+  const by = new Map(); for (const p of pl) { const t = pkKick(p); if (isNaN(t)) continue; const d = pkLocalDay(t); if (!by.has(d)) by.set(d, []); by.get(d).push(p); }
+  return by;
 }
+function pkDayLabel(d) {
+  const t = new Date(d + 'T12:00:00'), n = new Date(), dd = Math.round((new Date(t.toDateString()) - new Date(n.toDateString())) / 864e5);
+  const wd = t.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  return dd === 0 ? ['Today', wd] : dd === 1 ? ['Tomorrow', wd] : dd === -1 ? ['Yesterday', wd] : [t.toLocaleDateString('en-GB', { weekday: 'short' }), t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })];
+}
+function pkGridHTML(pl) {
+  const by = pkDays(pl), list = (by.get(pkDay) || []).filter(p => (pkLg === 'all' || (p.game?.sport || 'epl') === pkLg)
+    && (!pkQ || `${p.game?.home?.name} ${p.game?.away?.name} ${p.game?.home?.aliases || ''} ${p.game?.away?.aliases || ''}`.toLowerCase().includes(pkQ.toLowerCase())))
+    .sort((a, b) => pkKick(a) - pkKick(b));
+  if (!list.length) return `<p class="pk-none">${pkQ ? 'No team matches your search.' : 'No games here.'}</p>`;
+  const g = S.game, now = Date.now();
+  return list.map(p => {
+    const G = p.game, sp = G.sport || 'epl', t = pkKick(p), F = typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null;
+    const top = F?.proj ? F.outs.slice().sort((a, b) => F.proj[b] - F.proj[a])[0] : null;
+    const res = typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS.find(r => r.id === p.id) : null, cur = G.home.name === g.home.name && G.away.name === g.away.name && G.date === g.date;
+    const live = t <= now && t > now - 2.5 * 3600e3 && !res;
+    const when = res ? `<span class="pk-ft">${res.h}–${res.a} FT</span>` : live ? '<span class="pk-live">Live</span>' : `<span>${todayTime(t)}</span>`;
+    const won = res && top ? (res.h > res.a ? 'home' : res.h < res.a ? 'away' : 'draw') === top : null;
+    const pick = top ? `<span class="pk-pick${F.lean ? ' lean' : ''}${won === true ? ' ok' : won === false ? ' no' : ''}">${won === true ? '✓ ' : won === false ? '✗ ' : ''}<i>${esc(F.labels[top].replace(/ win$/, ''))}</i><b>${Math.round(F.proj[top] * 100)}%</b></span>` : '<span class="pk-pick muted">Not decoded yet</span>';
+    const tm = side => `<span class="pk-tm">${todayLogo(sp, G[side].name, 'pk-logo')}<b>${esc(G[side].name)}</b></span>`;
+    return `<button type="button" class="pk-card${cur ? ' on' : ''}" data-load="${esc(p.id)}" aria-pressed="${cur}">
+      <span class="pk-top">${isFootball(sp) ? `<span class="pk-lg">${esc(SPORTS[sp].label)}</span>` : `<span class="pk-lg">${esc(SPORTS[sp]?.label || sp)}</span>`}${when}</span>
+      ${tm('home')}${tm('away')}
+      <span class="pk-foot">${pick}${cur ? '<span class="pk-on">Loaded</span>' : ''}</span></button>`;
+  }).join('');
+}
+function pkCardHTML(pl) {
+  const by = pkDays(pl), days = [...by.keys()].sort(), today = pkLocalDay(Date.now());
+  if (!pkDay || !by.has(pkDay)) pkDay = days.find(d => d >= today) || days[days.length - 1] || today;
+  const i0 = Math.max(0, days.indexOf(pkDay) - 3), shown = days.slice(i0, i0 + 8);
+  const dayBtn = d => { const [a, b] = pkDayLabel(d); return `<button type="button" class="pk-day" data-pk-day="${d}" aria-pressed="${d === pkDay}"><b>${a}</b><small>${b} · ${by.get(d).length}</small></button>`; };
+  const inDay = by.get(pkDay) || [], lgs = FOOTBALL.filter(k => inDay.some(p => p.game?.sport === k));
+  if (pkLg !== 'all' && !lgs.includes(pkLg)) pkLg = 'all';
+  setTimeout(() => { const w = document.querySelector('.pk-days'), on = w?.querySelector('[aria-pressed="true"]'); if (w && on) w.scrollLeft = on.offsetLeft - (w.clientWidth - on.offsetWidth) / 2; });
+  const lgBtn = (k, l, n) => `<button type="button" class="pk-chip" data-pk-lg="${k}" aria-pressed="${k === pkLg}">${esc(l)}<span>${n}</span></button>`;
+  return `<div class="card pk">
+    <div class="pk-hd"><h2>Pick a match</h2><div class="pk-tools">
+      <button type="button" class="pk-tool" data-act="upload" title="Upload a match file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M5 20h14"/></svg>Upload</button>
+      <button type="button" class="pk-tool" data-act="pastebox" aria-expanded="${pkPaste}" title="Paste match data"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/></svg>Paste</button>
+      <button type="button" class="pk-tool" data-act="new" title="Start a blank match"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Blank</button></div></div>
+    ${pkPaste ? `<div class="pk-paste"><textarea id="pasteIn" rows="4" placeholder='{"format": "gematria-picks-match", ...}' aria-label="Paste match data"></textarea><button class="pri" data-act="paste">Load</button></div>` : ''}
+    ${days.length ? `<div class="pk-days" role="tablist" aria-label="Day">${i0 > 0 ? `<button type="button" class="pk-day pk-more" data-pk-day="${days[i0 - 1]}" aria-label="Earlier days">‹</button>` : ''}${shown.map(dayBtn).join('')}${i0 + 8 < days.length ? `<button type="button" class="pk-day pk-more" data-pk-day="${days[i0 + 8]}" aria-label="Later days">›</button>` : ''}</div>
+    <div class="pk-bar">${lgs.length > 1 ? `<div class="pk-chips">${lgBtn('all', 'All', inDay.length)}${lgs.map(k => lgBtn(k, SPORTS[k].label, inDay.filter(p => p.game?.sport === k).length)).join('')}</div>` : '<span></span>'}
+      <input id="pkQ" type="search" placeholder="Search team" value="${esc(pkQ)}" aria-label="Search team"></div>
+    <div id="pkGrid" class="pk-grid">${pkGridHTML(pl)}</div>` : '<p class="pk-none">No prepared matches for this sport yet.</p>'}
+  </div>`;
+}
+function pkLoad(id) {
+  const pr = allPresets().find(x => x.id === id); if (!pr) return;
+  S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = true; renderSetup(); touch(); applyTheme(); renderSportSw(); toast(`Loaded ${pr.title.replace(/ · [^·]+$/, '')}`);
+}
+const pkList = () => { const g = S.game, sec = s => SECTIONS[s] ? s : 'epl'; return allPresets().filter(p => sec(p.game?.sport || 'epl') === sec(g.sport) && !p.game?.custom?.league); };
+$('setupBody').addEventListener('click', e => {
+  const d = e.target.closest('[data-pk-day]'), l = e.target.closest('[data-pk-lg]'), c = e.target.closest('[data-load]'), pb = e.target.closest('[data-act="pastebox"]');
+  if (d) { pkDay = d.dataset.pkDay; renderSetup(); }
+  else if (l) { pkLg = l.dataset.pkLg; renderSetup(); }
+  else if (c) pkLoad(c.dataset.load);
+  else if (pb) { pkPaste = !pkPaste; renderSetup(); if (pkPaste) $('pasteIn')?.focus(); }
+});
+$('setupBody').addEventListener('input', e => { if (e.target.id !== 'pkQ') return; pkQ = e.target.value; const gr = $('pkGrid'); if (gr) gr.innerHTML = pkGridHTML(pkList()); });
 function renderSetup() {
   const g = S.game, c = cfg(), st = c.stat;
   $('teamList').innerHTML = (SPORTS[g.sport]?.teams || []).map(([n]) => `<option value="${esc(n)}">`).join('');
   const sec = s => SECTIONS[s] ? s : 'epl'; // other football (e.g. a cup tie) sits with Football
   const pl = allPresets().filter(p => sec(p.game?.sport || 'epl') === sec(g.sport) && !p.game?.custom?.league); // only the section's own league (EPL, NHL, NFL, MLB): other competitions stay out of the list
-  const presets = `<div class="card"><div class="hd" style="margin-bottom:8px"><div><h2>Load a match</h2><div class="sub">Upload a match file or pick a saved one.</div></div></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><button class="pri" data-act="upload">Upload match file</button>
-    ${pl.length ? `<label style="flex:1 1 240px">Prepared matches<select id="presetSel">${presetOptions(pl)}</select></label>` : ''}
-    <button data-act="new">Start a blank match</button></div>
-    <details style="margin-top:10px"><summary>Or paste the match data</summary><textarea id="pasteIn" rows="5" style="width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:9px;padding:9px;font:14px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink)" placeholder='{"format": "gematria-picks-match", ...}' aria-label="Paste match data"></textarea><button data-act="paste" style="margin-top:6px">Load pasted data</button></details>
-    ${(() => { const cur = pl.find(p => p.notes && p.game?.home?.name === g.home.name && p.game?.away?.name === g.away.name && p.game?.date === g.date); return cur ? `<p class="muted small" style="margin-top:8px">${esc(cur.notes)}</p>` : ''; })()}</div>`;
+  const presets = pkCardHTML(pl);
   const people = (g.people || []).map((p, i) => `<div class="item" data-list="people" data-i="${i}"><div class="row">
       ${inp('name', 'Name', 'text', p.name, 1)}${inp('side', 'Team', 'side', p.side)}${inp('role', 'Role', 'role', p.role || (['jersey', 'gs', 'ga', 'lastGoal'].some(k => p[k] !== '' && p[k] != null) ? 'player' : 'coach'))}${inp('born', 'Birthday', 'date', p.born)}
 ${inp('jersey', 'Jersey #', 'number', p.jersey)}${st ? inp('gs', `${cap(st)} this season`, 'number', p.gs) + inp('ga', `Career ${st}`, 'number', p.ga) : ''}</div>
@@ -109,8 +151,6 @@ $('setupBody').addEventListener('input', e => {
 });
 $('setupBody').addEventListener('change', e => {
   const t = e.target, p = t.dataset.path;
-  if (t.id === 'presetSel' && (t.value === '__showOld' || t.value === '__hideOld')) { presetShowOld = t.value === '__showOld'; renderSetup(); const sel = $('presetSel'); if (sel) { sel.focus(); try { sel.showPicker(); } catch (er) {} } return; }
-  if (t.id === 'presetSel' && t.value) { const pr = allPresets().find(x => x.id === t.value); if (pr) { S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = true; renderSetup(); touch(); applyTheme(); renderSportSw(); toast(`Loaded ${pr.title}`); } return; }
   if (p === 'sport' && (SECTIONS[t.value] || isFootball(t.value)) && (SECTIONS[S.game.sport] || isFootball(S.game.sport))) { switchSport(t.value, true); return; }
   if (p === 'sport') { S.game.sport = t.value; const sp = SPORTS[t.value]; if (sp.tz != null) { S.game.tz = sp.tz; S.game.time = sp.time; } renderSetup(); touch(); }
   else if (p === 'custom.draws' || p === 'custom.stat' || p === 'custom.ptsWin') renderSetup();
@@ -130,5 +170,5 @@ $('setupBody').addEventListener('click', e => {
   if (d) { S.game[d.dataset.del].splice(+d.dataset.i, 1); const open = d.closest('details')?.open; renderSetup(); if (open) document.querySelector('#setupBody .card:last-child details')?.setAttribute('open', ''); touch(); }
   if (act?.dataset.act === 'upload') { $('fileIn').click(); return; }
   if (act?.dataset.act === 'paste') { const v = $('pasteIn').value.trim(); if (v) routeText(v); return; }
-  if (act) { S.game = blank(S.game.sport); whyTab = null; renderSetup(); touch(); toast('Blank match ready'); }
+  if (act?.dataset.act === 'new') { S.game = blank(S.game.sport); whyTab = null; renderSetup(); touch(); toast('Blank match ready'); }
 });
