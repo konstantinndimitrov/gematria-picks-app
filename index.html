@@ -20,7 +20,7 @@
 <title>Gematria Picks</title>
 <script>try{var t=localStorage.getItem('gp-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
 <!--BUILT-CSS-->
-<link rel="stylesheet" href="css/build.css?v=b01c31610a0">
+<link rel="stylesheet" href="css/build.css?v=b74706c5b6c">
 <!--CSS-SRC
 <link rel="stylesheet" href="css/fonts.css?v=142">
 <link rel="stylesheet" href="css/app.css?v=142">
@@ -77,7 +77,7 @@ CSS-SRC-->
 #splash .sp-name b span{display:inline-block;opacity:0;transform:translateY(8px);animation:spUp .5s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(1s + var(--i) * .03s)}
 #splash .sp-name i{display:block;margin-top:10px;font:500 11px/1 "Martian Mono",ui-monospace,monospace;font-style:normal;letter-spacing:.2em;color:var(--sg);opacity:0;animation:spUp .5s 1.4s ease-out forwards}
 #splash.out{opacity:0;visibility:hidden}
-#splash.out .sp-l,#splash.out .sp-g,#splash.out .sp-core,#splash.out .sp-glow,#splash.out .sp-name,#splash.out .sp-sky,#splash.out .sp-flash{animation:none;transition:transform .75s cubic-bezier(.5,0,.2,1),opacity .6s ease-in}
+#splash.out .sp-l,#splash.out .sp-g,#splash.out .sp-core,#splash.out .sp-glow,#splash.out .sp-name,#splash.out .sp-sky,#splash.out .sp-flash{animation:none;transition:transform .5s cubic-bezier(.5,0,.2,1),opacity .42s ease-in}
 #splash.out .sp-sweep,#splash.out .sp-orbs{opacity:0}
 #splash.out .c5{transform:scale(2.6);opacity:0}
 #splash.out .c4{transform:scale(2.2) rotate(20deg);opacity:0}
@@ -110,9 +110,9 @@ CSS-SRC-->
   try { if (sessionStorage.getItem('gpSplash')) { el.remove(); return; } sessionStorage.setItem('gpSplash', '1'); } catch (e) {}
   const t0 = performance.now(), quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // opens once the page has loaded and the cube has formed (1.95 s), never later than 2.8 s; the opening itself takes about 0.8 s
-  const go = () => { if (el.classList.contains('out')) return; el.classList.add('out'); setTimeout(() => el.remove(), 800); };
-  const when = () => setTimeout(go, Math.max(0, (quick ? 250 : 1950) - (performance.now() - t0)));
-  addEventListener('load', when, { once: true }); setTimeout(go, quick ? 600 : 2800);
+  const go = () => { if (el.classList.contains('out')) return; el.classList.add('out'); setTimeout(() => el.remove(), 520); };
+  const when = () => setTimeout(go, Math.max(0, (quick ? 250 : 1100) - (performance.now() - t0)));
+  addEventListener('load', when, { once: true }); setTimeout(go, quick ? 600 : 1900);
 })();
 </script>
 <header class="top"><div class="wrap bar">
@@ -239,8 +239,8 @@ CSS-SRC-->
 
 <!--BUILT-JS-->
 <script src="js/build/code1.js?v=b234c41b3da"></script>
-<script src="js/build/matches.js?v=b8d7fb2245f"></script>
-<script src="js/build/code2.js?v=bf05563bc35"></script>
+<script src="js/build/matches.js?v=b7728709086"></script>
+<script src="js/build/code2.js?v=b3928e008f7"></script>
 <!--JS-SRC
 <script src="js/engine/ciphers.js?v=142"></script>
 <script src="js/engine/numbers.js?v=142"></script>

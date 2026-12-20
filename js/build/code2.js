@@ -5916,6 +5916,12 @@ function renderCtx() {
   const el = $('ctx'); if (!el) return;
   el.innerHTML = ready() ? `<b>${esc(nm('home'))} vs ${esc(nm('away'))}</b><span>${esc(R?.dateLabel || S.game.date)}${S.game.time ? `, ${esc(S.game.time)}` : ''}${SPORTS[S.game.sport] ? `, ${esc(SPORTS[S.game.sport].label)}` : ''}</span>` : '<b>No match loaded</b><span>Load a match file or pick two teams</span>';
 }
+// Decode and Players are drawn from the decode (R), your settings and the theme: when none changed since the page was
+// last drawn, switching back just shows it again instead of rebuilding it
+const vDrawn = {};
+const vKey = () => R ? [R.__vid || Object.defineProperty(R, '__vid', { value: Math.random().toString(36).slice(2) }).__vid, mySig(), document.documentElement.dataset.theme].join('|') : '';
+// Setup edits change the page in place, so it only needs rebuilding when another match is loaded or settings/theme change
+const vKeyS = () => [S.game && (S.game.__vid || Object.defineProperty(S.game, '__vid', { value: Math.random().toString(36).slice(2) }).__vid), mySig(), document.documentElement.dataset.theme].join('|');
 function showView() {
   const h = location.hash.slice(1), prev = view;
   let v = ALIAS[h] || h;
@@ -5932,10 +5938,10 @@ function showView() {
   $('strip').hidden = view !== 'setup';
   $('mswRow').hidden = GROUP[view] !== 'match'; mswSync();
   renderCtx();
-  if (view === 'today') renderToday(); if (view === 'setup') renderSetup(); if (view === 'prediction') renderPrediction(); if (view === 'players') renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'misses') renderMisses(); if (view === 'feed') renderFeed(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'calc') renderCalc(); if (view === 'settings') renderSettings();
+  if (view === 'today') renderToday(); if (view === 'setup' && vDrawn.setup !== vKeyS()) renderSetup(); if (view === 'prediction' && vDrawn.prediction !== vKey()) renderPrediction(); if (view === 'players' && vDrawn.players !== vKey()) renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'misses') renderMisses(); if (view === 'feed') renderFeed(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'calc') renderCalc(); if (view === 'settings') renderSettings();
   renderStrip(); updateSteps(); renderSportSw();
   if (prev !== view) window.scrollTo(0, 0);
-  const vEl = $('v-' + view); if (!motionOff() && prev !== view) { vEl.classList.remove('enter'); void vEl.offsetWidth; vEl.classList.add('enter'); }
+  const vEl = $('v-' + view); if (!motionOff() && prev !== view) { vEl.classList.remove('enter'); requestAnimationFrame(() => vEl.classList.add('enter')); } // no forced layout: the fade starts on the next frame
 }
 function setTheme(t) {
   const th = t === 'light' ? 'light' : 'dark'; document.documentElement.dataset.theme = th;
@@ -7673,10 +7679,7 @@ function moGlide() {
 }
 
 /* ===== page morph between sections (View Transitions where supported) ===== */
-if (document.startViewTransition) {
-  removeEventListener('hashchange', showView);
-  addEventListener('hashchange', () => { if (motionOff() || document.querySelector('body > .fx, .td-cover')) return showView(); document.documentElement.classList.add('mo-vt'); const t = document.startViewTransition(() => showView()); t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {}); { const c = () => document.documentElement.classList.remove('mo-vt'); t.finished.then(c, c); } });
-}
+// (page morph removed: a full-page View Transition snapshot made every switch stutter; .view.enter fades the new page in)
 
 /* ===== wiring ===== */
 let moQ = 0;
@@ -7909,9 +7912,16 @@ new MutationObserver(() => setTimeout(mbgSync, 0)).observe(document.documentElem
 ;
 /* js/app/main.js */
 /* Start: decode the current match and show the page (loads last) */
+{ const rp = renderPrediction, rl = renderPlayers; // remember what each page was last drawn from (views.js vKey)
+  renderPrediction = function () { const r = rp.apply(this, arguments); vDrawn.prediction = vKey(); return r; };
+  { const rs = renderSetup; renderSetup = function () { const r = rs.apply(this, arguments); vDrawn.setup = vKeyS(); return r; }; }
+  renderPlayers = function () { const r = rl.apply(this, arguments); vDrawn.players = vKey(); return r; }; }
 for (const job of BOOT) job();
 learn(); calibrate(); R = GE.analyze(S.game, engineSettings()); showView();
 // the "Analyzing" animation: once per session when the site opens on a match; with no match open it is skipped, so a sport switch never starts it
 if (fxWant) { fxWant = false; if (ready() && view === 'prediction') playAnalyzing(); }
+// warm up the pages you are not on (first renders are the slow ones), one per idle moment
+(() => { const idle = window.requestIdleCallback || (f => setTimeout(f, 200)); const todo = [['setup', renderSetup], ['prediction', renderPrediction], ['players', renderPlayers], ['today', renderToday]].filter(([v]) => v !== view);
+  const step = () => { const t = todo.shift(); if (!t) return; if (t[0] !== view) { try { t[1](); } catch (e) {} } idle(step, { timeout: 1500 }); }; setTimeout(() => idle(step, { timeout: 1500 }), 900); })();
 setTimeout(() => { try { if (seedTrack()) { renderTracker(); run(); } } catch (e) {} }, 400);
 ;
