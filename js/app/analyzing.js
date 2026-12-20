@@ -421,4 +421,4 @@ function analyzeAsync(g, st) {
   return new Promise((ok, bad) => { const id = ++ENG_N; ENG_Q.set(id, { ok, bad }); try { w.postMessage({ id, g, st }); } catch (e) { ENG_Q.delete(id); bad(e); } }).catch(local);
 }
 // start the worker (and load the engine file in it) once the page is idle, so the first pick is quick too
-setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => engWorker()), 1500);
+setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => { engWorker(); try { guardInit(); } catch (e) {} }), 1500); // the worker and the samurai's star map are made before the first match is picked
