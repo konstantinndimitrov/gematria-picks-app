@@ -165,19 +165,19 @@ function hockeyNetSVG(xmas) {
 }
 
 /* ---- the sidebar and the match bar ---- */
-function hdSideSVG(xmas, h) {
+function hdSideSVG(xmas, h, byAt) {
   // vertical string of lights down the sidebar's right edge, a snowy bough with baubles at the bottom, and a faint geometry seal
   const W = 232, pts = []; for (let y = 120; y < h - 220; y += 140) pts.push([W - 6, y]);
   const strand = xmas && pts.length > 1 ? hdStrand(pts.map(([x, y], i) => [x - (i % 2) * 2, y]), 0, 46, .8).replace(/Q([\d.]+),([\d.]+)/g, (m, x, y) => `Q${hd1(+x - 18)},${y}`) : '';
   const bauble = (x, y, k, r, len, i) => `<g class="hd-bauble" style="--i:${i}"><path d="M${x},${y - len} L${x},${y - r}" stroke="#c9a54a" stroke-width="1"/>
       <rect x="${x - 4}" y="${y - r - 6}" width="8" height="7" rx="1.5" fill="url(#hdSock)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#hdB${k})"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#hdGlass)"/>
       <path d="M${x - r * .8},${y + r * .1} Q${x},${y + r * .45} ${x + r * .8},${y + r * .1}" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none"/></g>`;
-  const by = h - 150;
+  const by = Math.min(h - 150, byAt || Infinity);
   const bough = xmas ? `${hdSprig(`translate(-10 ${by}) rotate(8)`, 170)}${hdSprig(`translate(40 ${by + 14}) rotate(-6)`, 150)}${hdSprig(`translate(${W + 10} ${by + 4}) rotate(172)`, 160)}
       <path d="M-6 ${by - 4} Q40 ${by - 16} 90 ${by - 6} Q150 ${by - 18} ${W + 6} ${by - 4} L${W + 6} ${by + 2} L-6 ${by + 4}Z" fill="url(#hdSnow)" opacity=".95"/>
       ${bauble(52, by + 62, 'r', 15, 52, 0)}${bauble(116, by + 84, 'g', 18, 74, 1)}${bauble(182, by + 58, 'b', 14, 48, 2)}
       ${hdBerry(96, by + 6, 6)}${hdBerry(106, by + 10, 5.5)}` : '';
-  const seal = `<g class="hd-seal" transform="translate(${W / 2} ${h - 70})" fill="none" stroke="var(--accent)" stroke-width=".8" opacity="${xmas ? .18 : .3}">
+  const seal = `<g class="hd-seal" transform="translate(${W / 2} ${xmas ? by + 64 : h - 70})" fill="none" stroke="var(--accent)" stroke-width=".8" opacity="${xmas ? .18 : .3}">
       ${[[0, 0], ...[0, 1, 2, 3, 4, 5].map(k => [hd1(22 * Math.cos(k * Math.PI / 3)), hd1(22 * Math.sin(k * Math.PI / 3))])].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="22"/>`).join('')}<circle r="44"/><circle r="48"/></g>`;
   return `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}">${hdDefs()}${seal}${strand}${bough}</svg>`;
 }
@@ -189,16 +189,24 @@ function hdBarSVG(w) {
 function decorChrome(mode, xmas) {
   const top = document.querySelector('header.top'), bar = $('subbar');
   document.querySelectorAll('.hd-side,.hd-bar').forEach(e => e.remove());
+  bar?.classList.remove('has-lights');
   if (mode === 'off') return;
   const still = mode === 'still' ? ' still' : '';
   if (top && innerWidth >= 1100) {
     const el = document.createElement('div'); el.className = 'hd-side' + still; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = hdSideSVG(xmas, Math.max(560, innerHeight)); top.appendChild(el);
+    // the bough hangs just above the first button at the bottom (sound, theme), so the baubles never cover them
+    const t0 = top.getBoundingClientRect().top, b = top.querySelector('.end .iconbtn'), bt = b ? b.getBoundingClientRect().top - t0 : 0;
+    const nl = [...top.querySelectorAll('nav a')].pop(), nb = nl ? nl.getBoundingClientRect().bottom - t0 : 0;
+    // no room between the menu and the buttons: leave the bough out rather than cover either
+    el.innerHTML = hdSideSVG(xmas && (!bt || bt - 118 > nb + 6), Math.max(560, innerHeight), bt > 300 ? bt - 118 : 0); top.appendChild(el);
   }
   if (bar && xmas && bar.getBoundingClientRect().width >= 60) {
     const el = document.createElement('div'); el.className = 'hd-bar' + still; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = hdBarSVG(Math.round(bar.getBoundingClientRect().width)); bar.appendChild(el);
+    el.innerHTML = hdBarSVG(Math.round(bar.getBoundingClientRect().width)); bar.appendChild(el); bar.classList.add('has-lights');
   }
 }
 let hdT = 0;
 addEventListener('resize', () => { clearTimeout(hdT); hdT = setTimeout(() => decorChrome(decorMode(), isXmas()), 200); });
+
+// fonts and layout settle after the first draw: measure the sidebar again once they have
+addEventListener('load', () => { decorChrome(decorMode(), isXmas()); document.fonts?.ready.then(() => decorChrome(decorMode(), isXmas())); });

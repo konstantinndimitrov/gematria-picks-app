@@ -81,3 +81,23 @@ main,.strip{position:relative;z-index:1}
 .snd-vol{display:flex;flex-direction:column;gap:4px;font-size:12px;margin-top:10px}
 .snd-state{margin-top:10px}
 .snd-opt label{white-space:nowrap}.snd-opt input[type=radio]{width:16px;height:16px;min-width:0;min-height:0;margin:0;flex:none;padding:0}
+
+/* Setup / Decode / Players slider (motion.js mswSync) */
+.msw-row{display:flex;justify-content:center;padding:16px var(--s4) 2px}
+.msw-row[hidden]{display:none}
+.msw{position:relative;display:grid;grid-template-columns:repeat(3,1fr);width:min(440px,100%);padding:5px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;
+  background:radial-gradient(150px 70px at var(--mx,50%) 50%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 75%),var(--bg-1);
+  box-shadow:0 0 28px -10px color-mix(in srgb,var(--accent) 55%,transparent)}
+.msw.drag{cursor:grabbing}
+.msw>a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;text-decoration:none;
+  font-weight:600;font-size:var(--t-14);color:var(--ink-2);transition:color .25s}
+.msw>a.near{color:var(--bg-0)}
+.msw>a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.msw-thumb{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:33%;border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 85%,#fff),var(--accent));
+  box-shadow:0 0 14px color-mix(in srgb,var(--accent) 70%,transparent),0 0 36px color-mix(in srgb,var(--accent) 35%,transparent);
+  transition:transform .42s cubic-bezier(.2,.9,.25,1.12),width .42s cubic-bezier(.2,.9,.25,1)}
+.msw.drag .msw-thumb{transition:none;box-shadow:0 0 20px color-mix(in srgb,var(--accent) 85%,transparent),0 0 52px color-mix(in srgb,var(--accent) 45%,transparent)}
+@media (prefers-reduced-motion:reduce){.msw-thumb{transition:none}}
+@media (max-width:640px){.msw-row{padding-top:10px}.msw{width:100%}}
