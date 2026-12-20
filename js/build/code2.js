@@ -155,7 +155,31 @@ const TRACK_RESULTS = [
   {"id": "washington-capitals-st-louis-blues-2026-12-19", "h": 2, "a": 5, "scorers": ["Connor McMichael", "Dylan Strome", "Robert Thomas", "Ryan Leonard", "Dylan Holloway", "Aleksanteri Kaskimaki", "Alexey Toropchenko"]},
   {"id": "winnipeg-jets-dallas-stars-2026-12-19", "h": 4, "a": 2, "scorers": ["Wyatt Johnston", "Morgan Barron", "Kyle Connor", "Alex Iafallo", "Gabriel Vilardi"]},
   {"id": "columbus-blue-jackets-los-angeles-kings-2026-12-19", "h": 6, "a": 5, "scorers": ["Alex Laferriere", "Denton Mateychuk", "Adam Fantilli", "Alex Turcotte", "Damon Severson", "Charlie Coyle", "Mikey Anderson", "Cole Sillinger"]},
-  {"id": "vancouver-canucks-san-jose-sharks-2026-12-19", "h": 1, "a": 2, "scorers": ["Ivar Stenberg", "Brendan Gallagher", "Cam Lund"]}
+  {"id": "vancouver-canucks-san-jose-sharks-2026-12-19", "h": 1, "a": 2, "scorers": ["Ivar Stenberg", "Brendan Gallagher", "Cam Lund"]},
+  {"id": "1-fc-union-berlin-tsg-hoffenheim-2026-12-20", "h": 1, "a": 5, "scorers": ["Adam Daghim", "Adam Hlozek", "Vladimír Coufal", "Leopold Querfeld", "Valentin Lässig"]},
+  {"id": "alaves-elche-2026-12-20", "h": 2, "a": 0, "scorers": ["Toni Martínez", "Lucas Boyé"]},
+  {"id": "arsenal-manchester-united-2026-12-20", "h": 3, "a": 2, "scorers": ["Christos Tzolis", "Piero Hincapié", "Bruno Fernandes", "Kai Havertz"]},
+  {"id": "atalanta-napoli-2026-12-20", "h": 2, "a": 2, "scorers": ["Rasmus Højlund", "Franck Kessié", "Scott McTominay", "Nikola Krstovic"]},
+  {"id": "boston-bruins-philadelphia-flyers-2026-12-20", "h": 1, "a": 4, "scorers": ["Noah Cates", "Charlie McAvoy", "Christian Dvorak", "Michael Bunting"]},
+  {"id": "brighton-ipswich-2026-12-20", "h": 4, "a": 0, "scorers": ["Diego Gómez", "Pascal Gross", "Yankuba Minteh"]},
+  {"id": "celta-vigo-atletico-madrid-2026-12-20", "h": 0, "a": 2, "scorers": ["Marcos Llorente", "Dávid Hancko"]},
+  {"id": "chicago-blackhawks-ottawa-senators-2026-12-20", "h": 2, "a": 5, "scorers": ["Jordan Spence", "Drake Batherson", "Michael Amadio", "Sam Rinzel", "Oliver Moore", "Tim Stützle"]},
+  {"id": "deportivo-real-madrid-2026-12-20", "h": 0, "a": 3, "scorers": ["Kylian Mbappé", "Jude Bellingham"]},
+  {"id": "feyenoord-rotterdam-fc-twente-2026-12-20", "h": 1, "a": 4, "scorers": ["Gjivai Zechiël", "Daouda Weidmann", "Younes Taha", "Kristian Hlynsson"]},
+  {"id": "fiorentina-bologna-2026-12-20", "h": 1, "a": 3, "scorers": ["Mateo Pellegrino", "Matteo Darmian", "Roberto Piccoli", "Jens Odgaard"]},
+  {"id": "genoa-udinese-2026-12-20", "h": 0, "a": 2, "scorers": ["Oier Zarraga", "Idrissa Gueye"]},
+  {"id": "getafe-levante-2026-12-20", "h": 1, "a": 0, "scorers": ["Enes Ünal"]},
+  {"id": "go-ahead-eagles-ajax-amsterdam-2026-12-20", "h": 0, "a": 0, "scorers": []},
+  {"id": "nec-nijmegen-ado-den-haag-2026-12-20", "h": 3, "a": 0, "scorers": ["Dusan Tadic", "Jamiro Monteiro", "Bryan Linssen"]},
+  {"id": "nottingham-forest-everton-2026-12-20", "h": 2, "a": 1, "scorers": ["Dan Ndoye", "Liam Delap", "Harrison Armstrong"]},
+  {"id": "psv-eindhoven-pec-zwolle-2026-12-20", "h": 1, "a": 0, "scorers": ["Ricardo Pepi"]},
+  {"id": "rayo-vallecano-malaga-2026-12-20", "h": 3, "a": 2, "scorers": ["Adrián Niño", "Adrià Pedrosa", "Jorge de Frutos"]},
+  {"id": "sc-cambuur-fc-groningen-2026-12-20", "h": 1, "a": 2, "scorers": ["Sami Bouhoudane", "Tika De Jonge", "Thom Van Bergen"]},
+  {"id": "sc-freiburg-vfb-stuttgart-2026-12-20", "h": 2, "a": 1, "scorers": ["Yuito Suzuki", "Maximilian Mittelstädt", "Keisuke Goto"]},
+  {"id": "schalke-04-borussia-monchengladbach-2026-12-20", "h": 2, "a": 1, "scorers": ["Hwang Hee-Chan", "Tim Kleindienst", "Mert Can Ayhan"]},
+  {"id": "sunderland-crystal-palace-2026-12-20", "h": 2, "a": 2, "scorers": ["Darío Osorio", "Nordi Mukiele", "Kevin Danso"]},
+  {"id": "torino-cagliari-2026-12-20", "h": 1, "a": 0, "scorers": ["Rolando Mandragora"]},
+  {"id": "venezia-monza-2026-12-20", "h": 1, "a": 2, "scorers": ["Akor Adams", "Ebenezer Akinsanmiro", "Gustavo Varela"]}
 ];
 ;
 /* js/data/official.js */
