@@ -1,7 +1,7 @@
 /* ---------- views: the top sections, Match has three sub-pages ---------- */
-const VIEWS = ['today', 'setup', 'prediction', 'players', 'league', 'tracker', 'misses', 'feed', 'research', 'calc', 'tools', 'settings'];
+const VIEWS = ['today', 'live', 'setup', 'prediction', 'players', 'league', 'tracker', 'misses', 'feed', 'research', 'calc', 'tools', 'settings'];
 const ALIAS = { home: 'today', teams: 'league', decode: 'prediction', record: 'tracker', library: 'tools' };
-const GROUP = { today: 'today', setup: 'match', prediction: 'match', players: 'match', league: 'league', research: 'research', tracker: 'record', misses: 'misses', feed: 'feed', tools: 'library', calc: 'calc', settings: 'settings' };
+const GROUP = { today: 'today', live: 'live', setup: 'match', prediction: 'match', players: 'match', league: 'league', research: 'research', tracker: 'record', misses: 'misses', feed: 'feed', tools: 'library', calc: 'calc', settings: 'settings' };
 let view = 'setup', lastSub = null;
 try { lastSub = localStorage.getItem(LS + '-sub'); } catch (e) {}
 function renderCtx() {
@@ -30,7 +30,7 @@ function showView() {
   $('strip').hidden = view !== 'setup';
   $('mswRow').hidden = GROUP[view] !== 'match'; mswSync();
   renderCtx();
-  if (view === 'today') renderToday(); if (view === 'setup' && vDrawn.setup !== vKeyS()) renderSetup(); if (view === 'prediction' && vDrawn.prediction !== vKey()) renderPrediction(); if (view === 'players' && vDrawn.players !== vKey()) renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'misses') renderMisses(); if (view === 'feed') renderFeed(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'calc') renderCalc(); if (view === 'settings') renderSettings();
+  if (view === 'today') renderToday(); if (view === 'setup' && vDrawn.setup !== vKeyS()) renderSetup(); if (view === 'prediction' && vDrawn.prediction !== vKey()) renderPrediction(); if (view === 'players' && vDrawn.players !== vKey()) renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'misses') renderMisses(); if (view === 'feed') renderFeed(); if (view === 'live') renderLive(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'calc') renderCalc(); if (view === 'settings') renderSettings();
   renderStrip(); updateSteps(); renderSportSw();
   if (prev !== view) window.scrollTo(0, 0);
   const vEl = $('v-' + view); if (!motionOff() && prev !== view) { vEl.classList.remove('enter'); requestAnimationFrame(() => vEl.classList.add('enter')); } // no forced layout: the fade starts on the next frame
