@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "celta-vigo-atletico-madrid-2026-12-20",
  "title": "Celta Vigo vs Atletico Madrid · Sun 20 Dec 2026",
- "notes": "La Liga, Sun 20 Dec 2026 4:15pm (CET) at the Balaidos. Celta Vigo 16th (14 pts, 2-8-6); last three: L 1-2 vs Villarreal (29/11), L 1-4 at Barcelona (05/12), D 1-1 at Espanyol (14/12). Atletico Madrid 3rd (38 pts, 11-2-4); last three: L 1-2 at Barcelona (02/12), L 5-6 vs Real Betis (06/12), D 2-2 vs Valencia (13/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for Celta Vigo, Atletico Madrid (no earlier match file). Added automatically by the daily job.",
+ "notes": "La Liga, Sun 20 Dec 2026 4:15pm (CET) at the Balaidos. Celta Vigo 17th (14 pts, 2-8-6); last three: L 1-2 vs Villarreal (29/11), L 1-4 at Barcelona (05/12), D 1-1 at Espanyol (14/12). Atletico Madrid 3rd (38 pts, 11-2-4); last three: L 1-2 at Barcelona (02/12), L 5-6 vs Real Betis (06/12), D 2-2 vs Valencia (13/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for Celta Vigo, Atletico Madrid (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "laliga",
   "date": "2026-12-20",
@@ -22,11 +22,11 @@ PRESETS.push({
    "lastWin": "2026-10-18",
    "lastLoss": "2026-12-05",
    "lastDraw": "2026-12-14",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2026-05-09",
+   "lastLossVs": "2024-09-26",
+   "lastDrawVs": "2025-10-05",
+   "lastWinVsVenue": "2018-09-01",
+   "lastLossVsVenue": "2024-09-26"
   },
   "away": {
    "name": "Atletico Madrid",
@@ -36,11 +36,11 @@ PRESETS.push({
    "lastWin": "2026-11-28",
    "lastLoss": "2026-12-06",
    "lastDraw": "2026-12-13",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2024-09-26",
+   "lastLossVs": "2026-05-09",
+   "lastDrawVs": "2025-10-05",
+   "lastWinVsVenue": "2024-09-26",
+   "lastLossVsVenue": "2018-09-01"
   },
   "phrases": [
    "Balaidos"
@@ -110,7 +110,7 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Celta Vigo league position",
-    "value": 16
+    "value": 17
    },
    {
     "label": "Atletico Madrid league position",

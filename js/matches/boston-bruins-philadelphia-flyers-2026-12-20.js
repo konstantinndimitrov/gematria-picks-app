@@ -1547,7 +1547,7 @@ PRESETS.push({
     "l": 2542,
     "o": 237,
     "t": 791,
-    "pts": ""
+    "pts": 8030
    },
    {
     "side": "away",
@@ -1558,7 +1558,21 @@ PRESETS.push({
     "l": 1652,
     "o": 246,
     "t": 457,
-    "pts": ""
+    "pts": 5229
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Boston Bruins",
+    "wins": 0,
+    "losses": 2
+   },
+   {
+    "side": "away",
+    "who": "Philadelphia Flyers",
+    "wins": 4,
+    "losses": 0
    }
   ],
   "keyDates": [],

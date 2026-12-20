@@ -22,11 +22,11 @@ PRESETS.push({
    "lastWin": "2026-12-11",
    "lastLoss": "2026-12-06",
    "lastDraw": "2026-11-21",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2020-01-17",
+   "lastLossVs": "2021-03-20",
+   "lastDrawVs": "2023-02-04",
+   "lastWinVsVenue": "2020-01-17",
+   "lastLossVsVenue": "2021-03-20"
   },
   "away": {
    "name": "Borussia Monchengladbach",
@@ -36,11 +36,11 @@ PRESETS.push({
    "lastWin": "2026-10-23",
    "lastLoss": "2026-12-05",
    "lastDraw": "2026-12-12",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2021-03-20",
+   "lastLossVs": "2020-01-17",
+   "lastDrawVs": "2023-02-04",
+   "lastWinVsVenue": "2021-03-20",
+   "lastLossVsVenue": "2020-01-17"
   },
   "phrases": [
    "Veltins Arena"

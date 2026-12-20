@@ -1445,7 +1445,7 @@ PRESETS.push({
     "l": 1761,
     "o": 225,
     "t": 347,
-    "pts": ""
+    "pts": 4372
    },
    {
     "side": "away",
@@ -1456,7 +1456,21 @@ PRESETS.push({
     "l": 2876,
     "o": 194,
     "t": 808,
-    "pts": ""
+    "pts": 7258
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "New York Islanders",
+    "wins": 1,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "New York Rangers",
+    "wins": 0,
+    "losses": 2
    }
   ],
   "keyDates": [],

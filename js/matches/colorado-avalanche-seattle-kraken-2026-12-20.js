@@ -1479,7 +1479,7 @@ PRESETS.push({
     "l": 1449,
     "o": 183,
     "t": 261,
-    "pts": ""
+    "pts": 4016
    },
    {
     "side": "away",
@@ -1490,7 +1490,21 @@ PRESETS.push({
     "l": 203,
     "o": 50,
     "t": 0,
-    "pts": ""
+    "pts": 432
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Colorado Avalanche",
+    "wins": 0,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "Seattle Kraken",
+    "wins": 0,
+    "losses": 0
    }
   ],
   "keyDates": [],

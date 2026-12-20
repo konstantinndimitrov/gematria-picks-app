@@ -1547,7 +1547,7 @@ PRESETS.push({
     "l": 1549,
     "o": 194,
     "t": 217,
-    "pts": ""
+    "pts": 3363
    },
    {
     "side": "away",
@@ -1558,7 +1558,21 @@ PRESETS.push({
     "l": 1838,
     "o": 211,
     "t": 459,
-    "pts": ""
+    "pts": 4884
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Winnipeg Jets",
+    "wins": 2,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "Dallas Stars",
+    "wins": 0,
+    "losses": 3
    }
   ],
   "keyDates": [],

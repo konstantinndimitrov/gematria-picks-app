@@ -1547,7 +1547,7 @@ PRESETS.push({
     "l": 1481,
     "o": 208,
     "t": 262,
-    "pts": ""
+    "pts": 3934
    },
    {
     "side": "away",
@@ -1558,7 +1558,21 @@ PRESETS.push({
     "l": 1055,
     "o": 230,
     "t": 107,
-    "pts": ""
+    "pts": 2669
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Edmonton Oilers",
+    "wins": 2,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "Anaheim Ducks",
+    "wins": 0,
+    "losses": 1
    }
   ],
   "keyDates": [],

@@ -571,13 +571,13 @@ const OFFICIAL = {
    "away": "Los Angeles Kings win"
   },
   "proj": {
-   "home": 0.646,
-   "away": 0.354
+   "home": 0.677,
+   "away": 0.323
   },
   "gap": 10,
   "z": {
-   "home": 1.108,
-   "away": -0.392
+   "home": 1.199,
+   "away": -0.655
   },
   "lean": "home",
   "scorePick": "7-2",
@@ -586,7 +586,7 @@ const OFFICIAL = {
    "Zach Benson",
    "Andre Lee"
   ],
-  "at": "2026-12-20T16:18:30Z",
+  "at": "2026-12-20T19:59:38Z",
   "kick": "2026-12-20T23:00:00.000Z"
  },
  "buffalo-sabres-montreal-canadiens-2026-12-18": {
@@ -761,13 +761,13 @@ const OFFICIAL = {
    "away": "Seattle Kraken win"
   },
   "proj": {
-   "home": 0.598,
-   "away": 0.402
+   "home": 0.56,
+   "away": 0.44
   },
   "gap": 10,
   "z": {
-   "home": 0.812,
-   "away": -0.178
+   "home": 0.342,
+   "away": -0.262
   },
   "lean": null,
   "scorePick": "6-0",
@@ -776,7 +776,7 @@ const OFFICIAL = {
    "Matty Beniers",
    "Nicolas Roy"
   ],
-  "at": "2026-12-20T16:18:30Z",
+  "at": "2026-12-20T19:59:38Z",
   "kick": "2026-12-21T01:00:00.000Z"
  },
  "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
@@ -897,21 +897,21 @@ const OFFICIAL = {
    "away": "Real Madrid win"
   },
   "proj": {
-   "home": 0.255,
-   "draw": 0.359,
-   "away": 0.386
+   "home": 0.243,
+   "draw": 0.426,
+   "away": 0.331
   },
   "gap": 10,
   "z": {
-   "home": -0.564,
-   "draw": 0.288,
-   "away": 0.466
+   "home": -0.554,
+   "draw": 0.852,
+   "away": 0.215
   },
   "lean": null,
   "scorePick": "1-3",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-20T16:18:30Z",
+  "at": "2026-12-20T19:59:38Z",
   "kick": "2026-12-20T20:00:00.000Z"
  },
  "detroit-red-wings-los-angeles-kings-2026-12-15": {
@@ -950,13 +950,13 @@ const OFFICIAL = {
    "away": "Tampa Bay Lightning win"
   },
   "proj": {
-   "home": 0.381,
-   "away": 0.619
+   "home": 0.441,
+   "away": 0.559
   },
   "gap": 10,
   "z": {
-   "home": 0.762,
-   "away": 1.971
+   "home": 1.685,
+   "away": 2.283
   },
   "lean": "away",
   "scorePick": "2-7",
@@ -965,7 +965,7 @@ const OFFICIAL = {
    "Lucas Raymond",
    "Anthony Cirelli"
   ],
-  "at": "2026-12-20T16:18:30Z",
+  "at": "2026-12-20T19:59:38Z",
   "kick": "2026-12-20T22:00:00.000Z"
  },
  "edmonton-oilers-anaheim-ducks-2026-12-20": {
@@ -978,21 +978,21 @@ const OFFICIAL = {
    "away": "Anaheim Ducks win"
   },
   "proj": {
-   "home": 0.503,
-   "away": 0.497
+   "home": 0.495,
+   "away": 0.505
   },
   "gap": 10,
   "z": {
-   "home": 1.153,
-   "away": 1.123
+   "home": 0.726,
+   "away": 0.775
   },
   "lean": null,
-  "scorePick": "7-2",
+  "scorePick": "1-7",
   "scorer": "Evan Bouchard",
   "solid": [
    "Leon Draisaitl"
   ],
-  "at": "2026-12-20T16:18:30Z",
+  "at": "2026-12-20T19:59:38Z",
   "kick": "2026-12-21T00:00:00.000Z"
  },
  "edmonton-oilers-dallas-stars-2026-12-17": {
@@ -1567,21 +1567,21 @@ const OFFICIAL = {
    "away": "Nashville Predators win"
   },
   "proj": {
-   "home": 0.592,
-   "away": 0.408
+   "home": 0.606,
+   "away": 0.394
   },
   "gap": 10,
   "z": {
-   "home": 1.801,
-   "away": 0.869
+   "home": 1.909,
+   "away": 0.834
   },
   "lean": "home",
   "scorePick": "6-0",
   "scorer": "Filip Forsberg",
   "solid": [
-   "Steven Stamkos"
+   "Arseny Gritsyuk"
   ],
-  "at": "2026-12-20T16:18:30Z",
+  "at": "2026-12-20T19:59:38Z",
   "kick": "2026-12-21T00:00:00.000Z"
  },
  "new-jersey-devils-new-york-rangers-2026-12-15": {
@@ -1648,22 +1648,22 @@ const OFFICIAL = {
    "away": "New York Rangers win"
   },
   "proj": {
-   "home": 0.709,
-   "away": 0.291
+   "home": 0.779,
+   "away": 0.221
   },
   "gap": 10,
   "z": {
-   "home": 1.955,
-   "away": -0.267
+   "home": 2.102,
+   "away": -1.048
   },
   "lean": "home",
-  "scorePick": "4-1",
+  "scorePick": "6-0",
   "scorer": "J.T. Miller",
   "solid": [
    "Bo Horvat",
    "Will Cuylle"
   ],
-  "at": "2026-12-20T16:18:30Z",
+  "at": "2026-12-20T19:59:38Z",
   "kick": "2026-12-21T00:00:00.000Z"
  },
  "new-york-rangers-nashville-predators-2026-12-18": {
@@ -2488,19 +2488,19 @@ const OFFICIAL = {
    "away": "Dallas Stars win"
   },
   "proj": {
-   "home": 0.718,
-   "away": 0.282
+   "home": 0.709,
+   "away": 0.291
   },
   "gap": 10,
   "z": {
-   "home": 2.177,
-   "away": -0.161
+   "home": 2.22,
+   "away": -0.001
   },
   "lean": "home",
   "scorePick": "4-0",
   "scorer": "Roope Hintz",
   "solid": [],
-  "at": "2026-12-20T16:18:30Z",
+  "at": "2026-12-20T19:59:38Z",
   "kick": "2026-12-20T22:00:00.000Z"
  }
 };

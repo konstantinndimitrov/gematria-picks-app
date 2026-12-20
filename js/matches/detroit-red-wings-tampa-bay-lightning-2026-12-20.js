@@ -1513,7 +1513,7 @@ PRESETS.push({
     "l": 2767,
     "o": 235,
     "t": 815,
-    "pts": ""
+    "pts": 7428
    },
    {
     "side": "away",
@@ -1524,7 +1524,21 @@ PRESETS.push({
     "l": 1093,
     "o": 190,
     "t": 112,
-    "pts": ""
+    "pts": 2790
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Detroit Red Wings",
+    "wins": 0,
+    "losses": 1
+   },
+   {
+    "side": "away",
+    "who": "Tampa Bay Lightning",
+    "wins": 2,
+    "losses": 0
    }
   ],
   "keyDates": [],

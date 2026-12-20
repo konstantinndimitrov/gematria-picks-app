@@ -1479,7 +1479,7 @@ PRESETS.push({
     "l": 1788,
     "o": 201,
     "t": 328,
-    "pts": ""
+    "pts": 4053
    },
    {
     "side": "away",
@@ -1490,7 +1490,21 @@ PRESETS.push({
     "l": 836,
     "o": 208,
     "t": 60,
-    "pts": ""
+    "pts": 2412
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "New Jersey Devils",
+    "wins": 2,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "Nashville Predators",
+    "wins": 1,
+    "losses": 0
    }
   ],
   "keyDates": [],

@@ -22,11 +22,11 @@ PRESETS.push({
    "lastWin": "2026-12-14",
    "lastLoss": "2026-11-02",
    "lastDraw": "2026-12-06",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2026-02-22",
+   "lastLossVs": "2025-11-22",
+   "lastDrawVs": "2019-10-30",
+   "lastWinVsVenue": "2026-02-22",
+   "lastLossVsVenue": "2025-01-18"
   },
   "away": {
    "name": "Napoli",
@@ -36,11 +36,11 @@ PRESETS.push({
    "lastWin": "2026-11-21",
    "lastLoss": "2026-12-05",
    "lastDraw": "2026-12-13",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2025-11-22",
+   "lastLossVs": "2026-02-22",
+   "lastDrawVs": "2019-10-30",
+   "lastWinVsVenue": "2025-01-18",
+   "lastLossVsVenue": "2026-02-22"
   },
   "phrases": [
    "New Balance Arena"

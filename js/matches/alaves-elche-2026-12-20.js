@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "alaves-elche-2026-12-20",
  "title": "Alaves vs Elche · Sun 20 Dec 2026",
- "notes": "La Liga, Sun 20 Dec 2026 6:30pm (CET) at the Mendizorrotza. Alaves 10th (21 pts, 5-6-5); last three: W 2-1 at Real Madrid (28/11), D 2-2 vs Espanyol (04/12), D 3-3 at Levante (12/12). Elche 19th (12 pts, 2-6-8); last three: L 2-3 vs Atletico Madrid (28/11), L 0-2 at Osasuna (06/12), D 0-0 vs Sevilla (11/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for Alaves, Elche (no earlier match file). Added automatically by the daily job.",
+ "notes": "La Liga, Sun 20 Dec 2026 6:30pm (CET) at the Mendizorrotza. Alaves 9th (24 pts, 5-6-5); last three: W 2-1 at Real Madrid (28/11), D 2-2 vs Espanyol (04/12), D 3-3 at Levante (12/12). Elche 19th (12 pts, 2-6-8); last three: L 2-3 vs Atletico Madrid (28/11), L 0-2 at Osasuna (06/12), D 0-0 vs Sevilla (11/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for Alaves, Elche (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "laliga",
   "date": "2026-12-20",
@@ -22,11 +22,11 @@ PRESETS.push({
    "lastWin": "2026-11-28",
    "lastLoss": "2026-10-31",
    "lastDraw": "2026-12-12",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2025-10-05",
+   "lastLossVs": "2022-02-05",
+   "lastDrawVs": "2026-05-09",
+   "lastWinVsVenue": "2025-10-05",
+   "lastLossVsVenue": "2020-10-18"
   },
   "away": {
    "name": "Elche",
@@ -36,11 +36,11 @@ PRESETS.push({
    "lastWin": "2026-10-24",
    "lastLoss": "2026-12-06",
    "lastDraw": "2026-12-11",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2022-02-05",
+   "lastLossVs": "2025-10-05",
+   "lastDrawVs": "2026-05-09",
+   "lastWinVsVenue": "2020-10-18",
+   "lastLossVsVenue": "2025-10-05"
   },
   "phrases": [
    "Mendizorrotza"
@@ -110,7 +110,7 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Alaves league position",
-    "value": 10
+    "value": 9
    },
    {
     "label": "Elche league position",
@@ -118,7 +118,7 @@ PRESETS.push({
    },
    {
     "label": "Alaves points",
-    "value": 21
+    "value": 24
    },
    {
     "label": "Elche points",

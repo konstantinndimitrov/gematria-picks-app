@@ -1479,7 +1479,7 @@ PRESETS.push({
     "l": 1748,
     "o": 212,
     "t": 409,
-    "pts": ""
+    "pts": 4663
    },
    {
     "side": "away",
@@ -1490,7 +1490,21 @@ PRESETS.push({
     "l": 1976,
     "o": 229,
     "t": 424,
-    "pts": ""
+    "pts": 4625
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Buffalo Sabres",
+    "wins": 4,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "Los Angeles Kings",
+    "wins": 0,
+    "losses": 0
    }
   ],
   "keyDates": [],
