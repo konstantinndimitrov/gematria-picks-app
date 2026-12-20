@@ -93,8 +93,8 @@ function pkCardHTML(pl) {
 }
 function pkLoad(id) {
   const pr = allPresets().find(x => x.id === id); if (!pr) return;
-  // the animation starts at once: decode first, show it, and do the page work (Setup, the hidden Decode page, saving)
-  // in the quiet moments while it fades in, so the Decode page is ready the moment it ends
+  // the loading seal shows at once; the decode runs in the background thread, then the pages are drawn and the
+  // animation plays with nothing heavy left to do
   S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = false; dirty = true;
   const g = S.game, anim = !motionOff() && !!(g.home?.name && g.away?.name);
   if (anim) fxPrelude(pr.title.replace(/ · [^·]+$/, ''));
@@ -103,11 +103,14 @@ function pkLoad(id) {
     .catch(() => { if (S.game !== g) return; R = GE.analyze(g, engineSettings()); pkAfter(pr, anim); });
 }
 function pkAfter(pr, anim) {
+  // the page work comes first, while the loading seal still spins (about 0.1 s): Setup and the hidden Decode page are
+  // drawn now, so nothing heavy runs once the animation is playing and the Decode page is ready when it ends
+  try { applyTheme(); renderSportSw(); renderCtx(); renderStrip(); updateSteps(); } catch (e) {}
+  try { renderSetup(); } catch (e) {}
+  try { renderPrediction(); } catch (e) {}
   if (anim) playAnalyzing();
   if (FX_PRE) { const p = FX_PRE; FX_PRE = null; p.classList.add('out'); setTimeout(() => p.remove(), 360); anim = false; } // no animation after all (no decode): straight to the page
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 30)), jobs = [
-    () => { applyTheme(); renderSportSw(); renderCtx(); renderStrip(); updateSteps(); },
-    () => renderSetup(), () => renderPrediction(), () => persist(),
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 30)), jobs = [() => persist(),
     () => { if (!anim) { location.hash = '#prediction'; } toast(`Loaded ${pr.title.replace(/ · [^·]+$/, '')}`); }];
   const next = () => { const j = jobs.shift(); if (!j) return; try { j(); } catch (e) {} if (jobs.length) idle(next, { timeout: 250 }); };
   requestAnimationFrame(() => requestAnimationFrame(() => idle(next, { timeout: 250 })));
