@@ -22,11 +22,11 @@ PRESETS.push({
    "lastWin": "2026-12-05",
    "lastLoss": "2026-11-27",
    "lastDraw": "2026-12-12",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2026-03-04",
+   "lastLossVs": "2025-12-27",
+   "lastDrawVs": "2024-04-27",
+   "lastWinVsVenue": "2024-12-01",
+   "lastLossVsVenue": "2025-12-27"
   },
   "away": {
    "name": "Aston Villa",
@@ -36,11 +36,11 @@ PRESETS.push({
    "lastWin": "2026-12-13",
    "lastLoss": "2026-09-12",
    "lastDraw": "2026-12-05",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2025-12-27",
+   "lastLossVs": "2026-03-04",
+   "lastDrawVs": "2024-04-27",
+   "lastWinVsVenue": "2025-12-27",
+   "lastLossVsVenue": "2024-12-01"
   },
   "phrases": [
    "Stamford Bridge"

@@ -22,11 +22,11 @@ PRESETS.push({
    "lastWin": "2026-12-09",
    "lastLoss": "2026-11-20",
    "lastDraw": "2026-12-13",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2026-03-22",
+   "lastLossVs": "2024-02-25",
+   "lastDrawVs": "2025-02-02",
+   "lastWinVsVenue": "2026-03-22",
+   "lastLossVsVenue": "2023-05-04"
   },
   "away": {
    "name": "Real Betis",
@@ -36,11 +36,11 @@ PRESETS.push({
    "lastWin": "2026-12-06",
    "lastLoss": "2026-11-28",
    "lastDraw": "2026-12-12",
-   "lastWinVs": "",
-   "lastLossVs": "",
-   "lastDrawVs": "",
-   "lastWinVsVenue": "",
-   "lastLossVsVenue": ""
+   "lastWinVs": "2024-02-25",
+   "lastLossVs": "2026-03-22",
+   "lastDrawVs": "2025-02-02",
+   "lastWinVsVenue": "2023-05-04",
+   "lastLossVsVenue": "2026-03-22"
   },
   "phrases": [
    "San Mames"
