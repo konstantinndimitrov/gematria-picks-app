@@ -7745,12 +7745,12 @@ function sndTaiko(delay = 0, vol = .3) { sndTone(120, 46, .55, vol, 'sine', dela
 // a koto string: bright pluck that darkens as it fades
 function sndKoto(f, delay = 0, pan = 0, dur = 1.1, vol = .07, dest) { sndTone(f, f * .997, dur, vol, 'sawtooth', delay, { f: Math.min(4000, f * 5), q: 2, pan }, dest); sndTone(f * 2, f * 2, dur * .5, vol * .25, 'triangle', delay, { f: 5000, pan }, dest); }
 // a shakuhachi note: slow breathy swell with a little vibrato and pitch bend into the note
-function sndFlute(f, dur, vol = .05, delay = 0) {
+function sndFlute(f, dur, vol = .05, delay = 0, dest) {
   if (!sndOk()) return; const ctx = SND.ctx, t = ctx.currentTime + delay, o = ctx.createOscillator(), g = ctx.createGain(), lf = ctx.createOscillator(), lg = ctx.createGain(), bf = ctx.createBiquadFilter();
   o.type = 'triangle'; o.frequency.setValueAtTime(f * .97, t); o.frequency.exponentialRampToValueAtTime(f, t + .12); lf.frequency.value = 5; lg.gain.value = f * .008; lf.connect(lg).connect(o.frequency);
   bf.type = 'lowpass'; bf.frequency.value = 1800; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .35); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  o.connect(bf).connect(g).connect(SND.fx); o.start(t); lf.start(t); o.stop(t + dur + .05); lf.stop(t + dur + .05);
-  sndNoise(dur * .8, f * 2, f * 3, vol * .5, delay, 'bandpass');
+  o.connect(bf).connect(g).connect(dest || SND.fx); o.start(t); lf.start(t); o.stop(t + dur + .05); lf.stop(t + dur + .05);
+  sndNoise(dur * .8, f * 2, f * 3, vol * .5, delay, 'bandpass', dest);
 }
 const SFX = {
   tab: () => { sndTone(660, 990, .09, .09, 'triangle'); sndTone(1320, 1980, .07, .04, 'sine', .04); },
@@ -7766,19 +7766,23 @@ const SFX = {
     for (let i = 0; i < 6; i++) sndTaiko(.45 + i * .11, .06 + i * .025); },
   // verdict: a deep temple bell (bonsho) as he winds up
   verd: () => { [[1, .12, 3.2], [2.32, .05, 2.4], [3.86, .03, 1.6], [5.1, .015, 1.1]].forEach(([m, v, d]) => sndTone(73.4 * m, 73.4 * m * .998, d, v, 'sine', 0, { f: 2500 })); },
-  // the whole analysing run as one koto line (the Ciphers figure, D Eb G A Bb), never stopping between stages:
-  // plucks on an even beat from the start, the last bar rising, and the final chord landing on the sword's hit at `hit` seconds.
-  // It plays on its own bus so Skip can fade it out.
+  // the whole analysing run as one through-composed piece (D Eb G A Bb, the "in" scale): no figure repeats.
+  // Held shakuhachi tones overlap underneath so there is never a gap; the koto melody starts sparse and low,
+  // climbs and quickens, and the final chord lands on the sword's hit at `hit` seconds. Its own bus, so Skip can fade it.
   score: hit => {
     if (!sndOk()) return; const ctx = SND.ctx; SFX.scoreStop(); const bus = ctx.createGain(); bus.gain.value = 1; bus.connect(SND.fx); SND.score = bus;
-    const N = Math.max(8, Math.round(hit / .145)), st = hit / N, fall = [587.3, 466.2, 440, 392], rise = [392, 440, 466.2, 587.3], pans = [-.45, .45, -.2, .2];
-    for (let i = 0; i < N; i++) {
-      const last = i >= N - 4, f = last ? rise[i - (N - 4)] : fall[i % 4], grow = .7 + .6 * i / N;
-      sndKoto(f, i * st, pans[i % 4], last ? .9 : 1.1, .055 * grow, bus);
-      if (i % 4 === 0 && !last) { sndKoto(146.8, i * st, 0, 1.6, .04 * grow, bus); sndNoise(.05, 2400, 1800, .05 * grow, i * st, 'bandpass', bus); }
-      if (i % 8 === 4 && i < N - 4) sndKoto(220, i * st, 0, 1.2, .03 * grow, bus);
-    }
-    for (const [f, pan] of [[146.8, 0], [293.7, -.3], [587.3, .3], [880, 0]]) sndKoto(f, hit, pan, 2.4, .06, bus); // the chord on the hit
+    const D4 = 293.7, Eb4 = 311.1, G4 = 392, A4 = 440, Bb4 = 466.2, D5 = 587.3, Eb5 = 622.3, G5 = 784, A5 = 880;
+    // [when (share of the run), note, length s, pan]
+    const mel = [[0, D4, 1.6, 0], [.07, A4, .9, -.3], [.12, Bb4, .8, .3], [.2, A4, .9, -.2], [.25, G4, .9, .2], [.31, Eb4, .6, -.35], [.34, D4, 1.2, 0],
+      [.42, G4, .8, .3], [.47, A4, .8, -.3], [.51, D5, 1, .15], [.57, Bb4, .7, -.2], [.61, A4, .7, .3], [.66, Bb4, .7, -.3], [.7, D5, .9, .2],
+      [.74, Eb5, .7, -.25], [.77, D5, .6, .3], [.8, Bb4, .6, -.3], [.84, D5, .6, .2], [.88, Eb5, .6, -.2], [.91, G5, .6, .3], [.945, A5, .6, -.2], [.975, G5, .5, .1]];
+    mel.forEach(([w, f, d, pan], i) => sndKoto(f, w * hit, pan, d, .05 + .03 * w, bus));
+    // the breath underneath: overlapping held tones, rising with the piece
+    for (const [w0, w1, f, v] of [[0, .58, D4, .035], [.42, .9, A4 / 2, .03], [.55, 1.02, D4, .03], [.8, 1.05, A4, .025]]) sndFlute(f, (w1 - w0) * hit + .3, v, w0 * hit, bus);
+    // low strings marking the turns of the phrase (uneven on purpose)
+    for (const w of [0, .34, .51, .74]) sndKoto(146.8, w * hit, 0, 1.8, .045, bus);
+    sndNoise(.06, 2400, 1800, .05, .34 * hit, 'bandpass', bus); sndNoise(.06, 2600, 1900, .05, .74 * hit, 'bandpass', bus);
+    for (const [f, pan] of [[146.8, 0], [D4, -.3], [A4, .25], [D5, .3], [A5, 0]]) sndKoto(f, hit, pan, 2.6, .055, bus); // the chord on the hit
     setTimeout(() => { if (SND.score === bus) SND.score = null; }, (hit + 3) * 1000);
   },
   scoreStop: () => { const b = SND.score; if (!b || !SND.ctx) return; SND.score = null; const t = SND.ctx.currentTime; b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(b.gain.value, t); b.gain.linearRampToValueAtTime(0, t + .25); setTimeout(() => { try { b.disconnect(); } catch (e) {} }, 400); },
