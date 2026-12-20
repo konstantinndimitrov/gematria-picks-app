@@ -3253,18 +3253,18 @@ function engWorker() {
   if (ENG_W !== null) return ENG_W;
   try {
     const src = document.querySelector('script[src*="build/code1.js"]')?.src; if (!src || typeof Worker === 'undefined') return (ENG_W = false);
-    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
+    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); if (e.data.slim && r && r.outs) r = { outs: r.outs, lean: r.lean, error: r.error, scorerPick: r.scorerPick ? { name: r.scorerPick.name } : null, scorePick: r.scorePick ? { label: r.scorePick.label } : null, outcomes: Object.fromEntries(r.outs.map(o => [o, { label: r.outcomes[o].label, proj: r.outcomes[o].proj }])) }; } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
     ENG_W = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
     ENG_W.onmessage = e => { const q = ENG_Q.get(e.data.id); if (!q) return; ENG_Q.delete(e.data.id); e.data.err ? q.bad(new Error(e.data.err)) : q.ok(e.data.r); };
     ENG_W.onerror = () => { for (const q of ENG_Q.values()) q.bad(new Error('worker')); ENG_Q.clear(); ENG_W = false; };
   } catch (e) { ENG_W = false; }
   return ENG_W;
 }
-function analyzeAsync(g, st) {
+function analyzeAsync(g, st, slim) { // slim: only the pick comes back (a full decode is ~1.6 MB to copy back)
   const w = engWorker();
   const local = () => GE.analyze(g, st);
   if (!w) return Promise.resolve().then(local);
-  return new Promise((ok, bad) => { const id = ++ENG_N; ENG_Q.set(id, { ok, bad }); try { w.postMessage({ id, g, st }); } catch (e) { ENG_Q.delete(id); bad(e); } }).catch(local);
+  return new Promise((ok, bad) => { const id = ++ENG_N; ENG_Q.set(id, { ok, bad }); try { w.postMessage({ id, g, st, slim: !!slim }); } catch (e) { ENG_Q.delete(id); bad(e); } }).catch(local);
 }
 // start the worker (and load the engine file in it) once the page is idle, so the first pick is quick too
 setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => { engWorker(); try { guardInit(); } catch (e) {} }), 1500); // the worker and the samurai's star map are made before the first match is picked
@@ -3339,24 +3339,20 @@ function pkPick(p) {
   const sig = mySig(), c = pkMine[p.id]; if (c && c.sig === sig) return c.d;
   return null;
 }
-function pkDecode(p) { // like myDecode, without rounding, so the % matches the Decode page exactly
-  const g = loadGame(clone(p.game)), keep = S.game; let st;
-  S.game = g; try { st = engineSettings(); } finally { S.game = keep; }
-  const X = GE.analyze(g, st); if (X.error || !X.outs) return null;
-  const f = k => Object.fromEntries(X.outs.map(o => [o, k(X.outcomes[o])]));
-  return { outs: X.outs, labels: f(x => x.label), proj: f(x => x.proj), lean: X.lean || null };
-}
-let pkBusy = false;
+function pkDecode(p) { const { g, st } = myPrep(p); return myShape(GE.analyze(g, st), st, true); } // exact %, as on the Decode page
+let pkBusy = null, pkGen = 0;
 function pkQueue(list) {
-  if (pkBusy) return; const todo = list.filter(p => !pkPick(p)); if (!todo.length) return;
-  pkBusy = true; const sig = mySig(), idle = window.requestIdleCallback || (f => setTimeout(f, 60));
+  const sig = mySig(); if (pkBusy === sig) return; const todo = list.filter(p => !pkPick(p)); const gen = ++pkGen; pkBusy = null; if (!todo.length) return;
+  pkBusy = sig;
   const step = () => {
-    const p = todo.shift();
-    if (p) { try { const d = pkDecode(p); pkMine[p.id] = { sig, d: d || { outs: [], proj: null } }; } catch (e) { pkMine[p.id] = { sig, d: { outs: [], proj: null } }; }
-      const el = document.querySelector(`.pk-card[data-load="${CSS.escape(p.id)}"]`); if (el) { const tmp = document.createElement('div'); tmp.innerHTML = pkGridHTML([p], true); el.replaceWith(tmp.firstElementChild); } }
-    if (todo.length) idle(step, { timeout: 600 }); else pkBusy = false;
+    if (gen !== pkGen) return;
+    const p = todo.shift(); if (!p) { pkBusy = null; return; }
+    myDecodeAsync(p, true).then(d => d, () => null).then(d => { if (gen !== pkGen) return;
+      pkMine[p.id] = { sig, d: d || { outs: [], proj: null } };
+      const el = document.querySelector(`.pk-card[data-load="${CSS.escape(p.id)}"]`); if (el) { const tmp = document.createElement('div'); tmp.innerHTML = pkGridHTML([p], true); el.replaceWith(tmp.firstElementChild); }
+      step(); });
   };
-  idle(step, { timeout: 600 });
+  step();
 }
 function pkGridHTML(pl, one) {
   const by = pkDays(pl), list = one ? pl : (by.get(pkDay) || []).filter(p => (pkLg === 'all' || (p.game?.sport || 'epl') === pkLg)
@@ -3489,7 +3485,7 @@ function updateSteps() {
   document.querySelectorAll('[data-step]').forEach(el => { const n = el.dataset.step, ok = !!oks[n]; el.classList.toggle('ok', ok); el.textContent = ok ? '✓' : n; });
 }
 let runT = null;
-const touch = () => { dirty = true; clearTimeout(runT); runT = setTimeout(() => { persist(); run(); persist(); }, 150); };
+const touch = () => { dirty = true; clearTimeout(runT); runT = setTimeout(() => { persist(); run(); persist(); if (typeof myKick === 'function') myKick(); }, 150); };
 const num = t => t.value === '' ? '' : +t.value;
 $('setupBody').addEventListener('input', e => {
   const t = e.target, g = S.game;
@@ -7442,28 +7438,54 @@ function mySig() { // a short fingerprint of your settings and of the site's eng
   const ver = [...document.querySelectorAll('script[src*="js/build/"]')].map(x => (x.getAttribute('src') || '').split('?v=')[1] || '').join('.');
   const t = JSON.stringify(s) + ver; let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36);
 }
-function myDecode(p) {
+function myPrep(p) { // the match and your engine settings for it (cfg() reads the match's sport, so S.game is swapped briefly)
   const g = loadGame(clone(p.game)), keep = S.game; let st;
   S.game = g; try { st = engineSettings(); } finally { S.game = keep; }
-  const X = GE.analyze(g, st); if (X.error || !X.outs) return null;
-  const f = k => Object.fromEntries(X.outs.map(o => [o, k(X.outcomes[o])]));
-  return { outs: X.outs, labels: f(x => x.label), proj: f(x => +x.proj.toFixed(3)), gap: st.drawGap ?? 10, lean: X.lean || null, scorer: X.scorerPick?.name || null, scorePick: X.scorePick?.label || null };
+  return { g, st };
 }
-// decodes Today's games that haven't started and whose stored pick is missing or from other settings; one per pause
-let myBusy = false;
-function myRefresh(list, done) {
-  if (myBusy) return; const sig = mySig(), now = Date.now();
+function myShape(X, st, exact) {
+  if (!X || X.error || !X.outs) return null;
+  const f = k => Object.fromEntries(X.outs.map(o => [o, k(X.outcomes[o])]));
+  return { outs: X.outs, labels: f(x => x.label), proj: f(x => exact ? x.proj : +x.proj.toFixed(3)), gap: st.drawGap ?? 10, lean: X.lean || null, scorer: X.scorerPick?.name || null, scorePick: X.scorePick?.label || null };
+}
+function myDecode(p) { const { g, st } = myPrep(p); return myShape(GE.analyze(g, st), st); }
+// decoded in the background worker (analyzing.js), so the page never stalls; falls back to the page itself
+function myDecodeAsync(p, exact) { const { g, st } = myPrep(p); return (typeof analyzeAsync === 'function' ? analyzeAsync(g, st, true) : Promise.resolve().then(() => GE.analyze(g, st))).then(X => myShape(X, st, exact)); }
+// decodes Today's games that haven't started and whose stored pick is missing or from other settings. A settings change
+// starts a new run at once (the old one stops); the cards are redrawn as games finish
+let myBusy = null, myGen = 0;
+function myRefresh(list, done, prog) {
+  const sig = mySig(), now = Date.now(); if (myBusy === sig) return;
   // games to play: (re)decode when missing or made with other settings. Games already started: never touch a pick frozen
   // before kickoff; one that started before Today could decode it gets a late pick, shown but not counted in your record
-  const todo = list.filter(x => { const e = MY[x.p.id]; return x.t > now ? (!e || e.sig !== sig) : (!e || (e.late && e.sig !== sig)); }); if (!todo.length) return;
-  myBusy = true; let changed = false;
+  const todo = list.filter(x => { const e = MY[x.p.id]; return x.t > now ? (!e || e.sig !== sig) : (!e || (e.late && e.sig !== sig)); });
+  const gen = ++myGen; myBusy = null; if (!todo.length) { prog && prog(0, 0); return; }
+  myBusy = sig; const total = todo.length; let n = 0, last = Date.now();
   const step = () => {
+    if (gen !== myGen) return;
     const x = todo.shift();
-    if (x) { try { const d = myDecode(x.p); if (d) { MY[x.p.id] = { ...d, sig, late: x.t <= Date.now(), at: new Date().toISOString(), kick: new Date(x.t).toISOString(), sport: x.p.game.sport || 'epl', title: `${x.p.game.home?.name || x.p.game.home} vs ${x.p.game.away?.name || x.p.game.away}` }; changed = true; } } catch (e) {} }
-    if (todo.length) (window.requestIdleCallback || (f => setTimeout(f, 60)))(step, { timeout: 800 });
-    else { myBusy = false; if (changed) { mySave(); done && done(); } }
+    if (!x) { myBusy = null; mySave(); prog && prog(total, total); done && done(); return; }
+    myDecodeAsync(x.p).then(d => { if (gen !== myGen) return; if (d) MY[x.p.id] = { ...d, sig, late: x.t <= Date.now(), at: new Date().toISOString(), kick: new Date(x.t).toISOString(), sport: x.p.game.sport || 'epl', title: `${x.p.game.home?.name || x.p.game.home} vs ${x.p.game.away?.name || x.p.game.away}` }; },
+      () => {}).then(() => { if (gen !== myGen) return; n++; prog && prog(n, total);
+      if (todo.length && Date.now() - last > 700) { last = Date.now(); mySave(); done && done(); } step(); });
   };
-  (window.requestIdleCallback || (f => setTimeout(f, 60)))(step, { timeout: 800 });
+  step();
+}
+// a settings change: recalculate your picks now, wherever you are, and redraw the page's cards
+let myKickT = 0;
+function myKick() {
+  clearTimeout(myKickT);
+  myKickT = setTimeout(() => {
+    if (typeof todayGames !== 'function') return;
+    const redraw = () => { if (view === 'today') renderToday(); else if (view === 'live' && typeof renderLive === 'function') renderLive(); };
+    myRefresh(todayGames().list, redraw, (n, t) => {
+      const el = document.getElementById('myProg') || Object.assign(document.createElement('div'), { id: 'myProg', className: 'myprog' });
+      if (!el.isConnected) document.body.appendChild(el);
+      if (!t || n >= t) { el.textContent = t ? `Your picks updated · ${t} games` : 'Your picks are up to date'; el.classList.add('on', 'done'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 1800); }
+      else { el.textContent = `Recalculating your picks · ${n} of ${t}`; el.classList.add('on'); el.classList.remove('done'); clearTimeout(el._t); }
+    });
+    if (view === 'setup' && typeof renderSetup === 'function') renderSetup();
+  }, 350);
 }
 const myTop = e => pickTop(e, S.set.drawGap ?? 10); // your picks: your draw gap (older entries carry none)
 // your frozen picks with a final result: from the Track results file, or from a live final on Today
@@ -7636,10 +7658,13 @@ function npHit(h) { // '"Jesuit" = 21 (Reduction)' → and “Jesuit” sums to 
   if (gm) return `and “${esc(gm[1])}” sums to <b class="num">${gm[2]}</b> in ${esc(gm[3])}`;
   const t = npDates(h.t); return `matching ${esc(t.charAt(0).toLowerCase() + t.slice(1))}`;
 }
-function npStory(x) {
-  const key = x.p.id + '|' + mySig(); if (NP_CACHE[key]) return NP_CACHE[key];
+function npStory(x) { // decoded in the background worker; a Promise of the story (cached per game and settings)
+  const key = x.p.id + '|' + mySig(); if (NP_CACHE[key]) return Promise.resolve(NP_CACHE[key]);
   const g = loadGame(clone(x.p.game)), keep = S.game; let st; S.game = g; try { st = engineSettings(); } finally { S.game = keep; }
-  const R2 = GE.analyze(g, st), o = R2.lean || R2.ranked[0], O = R2.outcomes[o]; if (!O) return null;
+  return (typeof analyzeAsync === 'function' ? analyzeAsync(g, st) : Promise.resolve().then(() => GE.analyze(g, st))).then(R2 => npBuild(R2, g, key));
+}
+function npBuild(R2, g, key) {
+  const o = R2.lean || R2.ranked[0], O = R2.outcomes[o]; if (!O) return null;
   const ms = [], used = new Set(); // the two strongest links that rest on different sources
   for (const m of mByPts(O.matches || []).filter(m => mPts(m) > 0)) { const k = mHits(m)[0]?.t || m.e.t; if (used.has(k)) continue; used.add(k); ms.push(m); if (ms.length === 2) break; }
   const h = g.home?.name || g.home, a = g.away?.name || g.away, lab = O.label.replace(/ win$/, '');
@@ -7653,10 +7678,10 @@ function npStory(x) {
 function npHTML() { return '<section class="np" id="npBox" hidden></section>'; }
 function npFill() {
   const box = $('npBox'), x = npChoose(); if (!box || !x) return;
-  const go = () => { let st; try { st = npStory(x); } catch (e) { st = null; } if (!st || !box.isConnected) return;
+  const go = () => npStory(x).catch(() => null).then(st => { if (!st || !box.isConnected) return;
     box.innerHTML = `<h2 class="td-h">Plot of the night</h2><div class="np-card"><svg class="np-mark" viewBox="0 0 100 100" aria-hidden="true">${[[50, 50], ...[0, 1, 2, 3, 4, 5].map(i => [50 + 16 * Math.cos(i * Math.PI / 3), 50 + 16 * Math.sin(i * Math.PI / 3)])].map(([cx, cy]) => `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="16"/>`).join('')}<circle cx="50" cy="50" r="32"/></svg><div class="np-body">${st.html}</div>
       <button type="button" class="np-open" data-today="${esc(x.p.id)}">Open the decode →</button></div>`;
-    box.hidden = false; };
+    box.hidden = false; });
   (window.requestIdleCallback || (f => setTimeout(f, 300)))(go, { timeout: 1500 });
 }
 ;
