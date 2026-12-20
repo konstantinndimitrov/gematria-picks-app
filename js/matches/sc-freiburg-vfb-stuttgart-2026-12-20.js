@@ -1,0 +1,111 @@
+PRESETS.push({
+ "id": "sc-freiburg-vfb-stuttgart-2026-12-20",
+ "title": "SC Freiburg vs VfB Stuttgart · Sun 20 Dec 2026",
+ "notes": "Bundesliga, Sun 20 Dec 2026 3:30pm (CET) at the Europa-Park Stadion. SC Freiburg 4th (27 pts, 8-3-2); last three: D 2-2 vs RB Leipzig (29/11), D 1-1 vs TSG Hoffenheim (05/12), W 4-1 at Mainz (13/12). VfB Stuttgart 11th (17 pts, 5-2-6); last three: D 2-2 vs Eintracht Frankfurt (28/11), L 2-5 at SV Elversberg (06/12), W 2-1 vs 1. FC Union Berlin (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for SC Freiburg, VfB Stuttgart (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "bundesliga",
+  "date": "2026-12-20",
+  "time": "15:30",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "SC Freiburg",
+   "aliases": "Freiburg, Breisgau-Brasilianer",
+   "city": "Freiburg, Germany",
+   "firstGame": "2026-08-30",
+   "lastWin": "2026-12-13",
+   "lastLoss": "2026-10-25",
+   "lastDraw": "2026-12-05",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "VfB Stuttgart",
+   "aliases": "Stuttgart, VfB, Die Schwaben",
+   "city": "Stuttgart, Germany",
+   "firstGame": "2026-08-28",
+   "lastWin": "2026-12-12",
+   "lastLoss": "2026-12-06",
+   "lastDraw": "2026-11-28",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Europa-Park Stadion"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "SC Freiburg",
+    "split": "season",
+    "w": 8,
+    "d": 3,
+    "l": 2,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "VfB Stuttgart",
+    "split": "season",
+    "w": 5,
+    "d": 2,
+    "l": 6,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "SC Freiburg",
+    "split": "at home",
+    "w": 4,
+    "d": 2,
+    "l": 1,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "VfB Stuttgart",
+    "split": "on the road",
+    "w": 2,
+    "d": 1,
+    "l": 4,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "SC Freiburg league position",
+    "value": 4
+   },
+   {
+    "label": "VfB Stuttgart league position",
+    "value": 11
+   },
+   {
+    "label": "SC Freiburg points",
+    "value": 27
+   },
+   {
+    "label": "VfB Stuttgart points",
+    "value": 17
+   }
+  ]
+ }
+});

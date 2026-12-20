@@ -9,8 +9,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, 'data', 'discord-posted.json')
 SITE = 'https://konstantinndimitrov.github.io/gematria-picks-app/#today'
 TZ = ZoneInfo('Europe/Sofia')
-ICON = {'nhl': '🏒', 'epl': '⚽', 'nfl': '🏈', 'mlb': '⚾'}
-NAME = {'nhl': 'NHL', 'epl': 'Football', 'nfl': 'NFL', 'mlb': 'MLB'}
+ICON = {'nhl': '🏒', 'epl': '⚽', 'laliga': '⚽', 'bundesliga': '⚽', 'seriea': '⚽', 'ligue1': '⚽', 'eredivisie': '⚽', 'nfl': '🏈', 'mlb': '⚾'}
+NAME = {'nhl': 'NHL', 'epl': 'Premier League', 'laliga': 'La Liga', 'bundesliga': 'Bundesliga', 'seriea': 'Serie A', 'ligue1': 'Ligue 1', 'eredivisie': 'Eredivisie', 'nfl': 'NFL', 'mlb': 'MLB'}
 DRY = '--dry' in sys.argv
 
 def js_obj(path, a, b):
@@ -22,7 +22,7 @@ def presets():
     out = {}
     for f in glob.glob(os.path.join(ROOT, 'js', 'matches', '*.js')):
         head = open(f, encoding='utf-8').read(3000)
-        i, t, sp = re.search(r'"id": "([^"]+)"', head), re.search(r'"title": "(.+?) vs (.+?) ·', head), re.search(r'"sport": "([a-z]+)"', head)
+        i, t, sp = re.search(r'"id": "([^"]+)"', head), re.search(r'"title": "(.+?) vs (.+?) ·', head), re.search(r'"sport": "([a-z0-9]+)"', head)
         if i and t: out[i.group(1)] = {'home': t.group(1), 'away': t.group(2), 'sport': sp.group(1) if sp else 'epl'}
     return out
 

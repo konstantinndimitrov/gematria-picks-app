@@ -143,12 +143,12 @@ document.addEventListener('visibilitychange', () => { if (!SNOW.cv || decorMode(
 let decorKey = '';
 function applyTheme(force = false) {
   const sport = S.game?.sport || 'epl', mode = decorMode(), xmas = isXmas(), light = document.documentElement.dataset.theme === 'light';
-  document.documentElement.dataset.sport = sport;
+  document.documentElement.dataset.sport = sectionOf(sport);
   const key = `${sport}|${mode}|${xmas}|${light}`; if (key === decorKey && !force) return; decorKey = key;
   let el = $('decor'); if (!el) { el = document.createElement('div'); el.id = 'decor'; el.setAttribute('aria-hidden', 'true'); document.body.prepend(el); }
   snowStop(); el.className = mode === 'still' ? 'still' : ''; if (typeof decorChrome === 'function') decorChrome(mode, xmas);
   if (mode === 'off') { el.innerHTML = ''; return; }
-  el.innerHTML = (THEMES[sport] || (() => ''))(xmas); if (typeof moBg === 'function') moBg();
+  el.innerHTML = (THEMES[sectionOf(sport)] || (() => ''))(xmas); if (typeof moBg === 'function') moBg();
   if (xmas) snowStart(el, mode === 'still');
 }
 // the light/dark switch changes snow and line colours

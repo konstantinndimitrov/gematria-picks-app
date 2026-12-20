@@ -7,24 +7,29 @@ const SPORT_ICON = {
   nfl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="5.5" transform="rotate(-45 12 12)"/><path d="m9 15 6-6M10.5 11.5l2 2M12 10l2 2M9 13l2 2"/></svg>',
   mlb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 4.5q3.5 7.5 0 15M17 4.5q-3.5 7.5 0 15"/><path d="m7.6 7.5 1.4-.6M8.4 10.5l1.5-.3M8.4 13.5l1.5.3M7.6 16.5l1.4.6M16.4 7.5 15 6.9M15.6 10.5l-1.5-.3M15.6 13.5l-1.5.3M16.4 16.5 15 17.1"/></svg>'
 };
-const curSport = () => SECTIONS[S.game?.sport] ? S.game.sport : 'epl';
+const curSport = () => SECTIONS[S.game?.sport] || isFootball(S.game?.sport) ? S.game.sport : 'epl';
 
 // each sport keeps its own match: switching away stores it, switching back restores it
-function switchSport(sp) {
-  if (!SECTIONS[sp] || sp === S.game.sport) return;
+// exact: a football league chosen by name; without it the Football button returns to the last league used
+function switchSport(sp, exact = false) {
+  if (!SPORTS[sp] || (!SECTIONS[sp] && !isFootball(sp)) || sp === S.game.sport) return;
+  if (!exact && sp === 'epl' && isFootball(S.game.sport)) return;
   let st = {}; try { st = JSON.parse(localStorage.getItem(GAMES_KEY) || '{}'); } catch (e) {}
   st[S.game.sport] = S.game;
-  const pr = allPresets().find(p => (p.game?.sport || 'epl') === sp);
+  if (!exact && sp === 'epl' && isFootball(st.__foot)) sp = st.__foot;
+  if (isFootball(sp)) st.__foot = sp;
+  const pr = allPresets().filter(p => (p.game?.sport || 'epl') === sp && !p.game?.custom?.league).pop();
   S.game = st[sp] ? loadGame(st[sp]) : pr ? loadGame(clone(pr.game)) : blank(sp);
   try { localStorage.setItem(GAMES_KEY, JSON.stringify(st)); } catch (e) {}
   whyTab = null; persist(); renderAllViews(); renderSportSw();
-  toast(`${SECTIONS[sp]}: ${SPORTS[sp].label}`);
+  toast(`${SECTIONS[sectionOf(sp)]}: ${SPORTS[sp].label}`);
 }
 function renderSportSw() {
   const el = $('sportSw'); if (!el) return; const c = curSport();
-  el.innerHTML = Object.entries(SECTIONS).map(([k, l]) => `<button data-sport="${k}"${k === c ? ' aria-pressed="true"' : ' aria-pressed="false"'} title="${l} (${SPORTS[k].label})">${SPORT_ICON[k]}<span>${k === 'epl' ? 'EPL' : SPORTS[k].label}</span></button>`).join('');
+  // the Football button shows the league in use (EPL, Liga, BL, SA, L1, ERE)
+  el.innerHTML = Object.entries(SECTIONS).map(([k, l]) => { const lg = k === 'epl' && isFootball(c) ? c : k; return `<button data-sport="${k}"${k === sectionOf(c) ? ' aria-pressed="true"' : ' aria-pressed="false"'} title="${l} (${SPORTS[lg].label})">${SPORT_ICON[k]}<span>${k === 'epl' ? SPORTS[lg].short || 'EPL' : SPORTS[k].label}</span></button>`; }).join('');
 }
-document.addEventListener('click', e => { const b = e.target.closest('#sportSw [data-sport]'); if (b) switchSport(b.dataset.sport); });
+document.addEventListener('click', e => { const b = e.target.closest('#sportSw [data-sport]'); if (b) switchSport(b.dataset.sport); const l = e.target.closest('[data-league]'); if (l) switchSport(l.dataset.league, true); });
 
 // the coach of a team, added to Setup's people list once
 function addCoach(side) {
@@ -67,10 +72,10 @@ function renderLeague() {
     start && ['Season started', nice(start), daysSince(start) != null ? `${daysSince(start)} days ago` : ''],
     L?.next && ['Next season', nice(L.next), L.nextNote || ''],
     L && [`${L.champWhat} champion`, L.champ, nice(L.champDate)],
-    ['Teams', String(teams.length), L ? `${teams.filter(([n]) => L.teams[n]?.coach).length} with a ${L.coachWord.toLowerCase()} listed` : 'Premier League 2026–27']
+    ['Teams', String(teams.length), L ? `${teams.filter(([n]) => L.teams[n]?.coach).length} with a ${L.coachWord.toLowerCase()} listed` : `${SPORTS[sp].label} 2026–27`]
   ].filter(Boolean);
   $('leagueBody').innerHTML = `<section class="lhero lh-${sp}">
-      <div class="lh-txt"><p class="lh-kick">${SPORT_ICON[sp]}${SECTIONS[sp]}</p><h1>${esc(L?.name || 'Premier League')}</h1><p class="lh-sub">${esc(L?.season || '2026–27 season')} · coaches, venues and the dates that come back in every decode</p></div>
+      <div class="lh-txt"><p class="lh-kick">${SPORT_ICON[sectionOf(sp)]}${SECTIONS[sectionOf(sp)]}</p><h1>${esc(L?.name || SPORTS[sp].label)}</h1>${isFootball(sp) ? `<div class="lh-leagues" role="group" aria-label="League">${FOOTBALL.map(k => `<button type="button" data-league="${k}" aria-pressed="${k === sp}">${esc(SPORTS[k].label)}</button>`).join('')}</div>` : ''}<p class="lh-sub">${esc(L?.season || '2026–27 season')} · coaches, venues and the dates that come back in every decode</p></div>
       <dl class="lh-facts">${facts.map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('')}</dl></section>
     <div class="lbar"><input id="teamQ" type="search" placeholder="Search team, city${L ? `, ${L.coachWord.toLowerCase()}` : ''} or ${L ? L.venueWord.toLowerCase() : 'stadium'}" value="${esc(teamQ)}" aria-label="Search teams">
       <span class="muted small">${shown.length} of ${teams.length}</span></div>

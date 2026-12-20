@@ -1,3 +1,2037 @@
+/* js/matches/rayo-vallecano-malaga-2026-12-20.js */
+PRESETS.push({
+ "id": "rayo-vallecano-malaga-2026-12-20",
+ "title": "Rayo Vallecano vs Malaga · Sun 20 Dec 2026",
+ "notes": "La Liga, Sun 20 Dec 2026 2pm (CET) at the Estadio de Vallecas. Rayo Vallecano 14th (18 pts, 5-3-8); last three: W 2-1 vs Levante (05/12), L 0-5 vs Athletic Club (09/12), L 0-2 at Villarreal (12/12). Malaga 20th (5 pts, 0-5-11); last three: L 3-4 vs Athletic Club (28/11), L 1-6 at Sevilla (07/12), L 0-6 vs Barcelona (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Rayo Vallecano, Malaga (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "laliga",
+  "date": "2026-12-20",
+  "time": "14:00",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Rayo Vallecano",
+   "aliases": "Rayo, Franjirrojos",
+   "city": "Madrid, Spain",
+   "firstGame": "2026-08-15",
+   "lastWin": "2026-12-05",
+   "lastLoss": "2026-12-12",
+   "lastDraw": "2026-10-19",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "Malaga",
+   "aliases": "Malaga CF, Boquerones",
+   "city": "Malaga, Spain",
+   "firstGame": "2026-08-19",
+   "lastWin": "",
+   "lastLoss": "2026-12-12",
+   "lastDraw": "2026-10-23",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Estadio de Vallecas"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Rayo Vallecano",
+    "split": "season",
+    "w": 5,
+    "d": 3,
+    "l": 8,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Malaga",
+    "split": "season",
+    "w": 0,
+    "d": 5,
+    "l": 11,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Rayo Vallecano",
+    "split": "at home",
+    "w": 4,
+    "d": 1,
+    "l": 3,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Malaga",
+    "split": "on the road",
+    "w": 0,
+    "d": 2,
+    "l": 6,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Rayo Vallecano league position",
+    "value": 14
+   },
+   {
+    "label": "Malaga league position",
+    "value": 20
+   },
+   {
+    "label": "Rayo Vallecano points",
+    "value": 18
+   },
+   {
+    "label": "Malaga points",
+    "value": 5
+   }
+  ]
+ }
+});
+;
+/* js/matches/celta-vigo-atletico-madrid-2026-12-20.js */
+PRESETS.push({
+ "id": "celta-vigo-atletico-madrid-2026-12-20",
+ "title": "Celta Vigo vs Atletico Madrid · Sun 20 Dec 2026",
+ "notes": "La Liga, Sun 20 Dec 2026 4:15pm (CET) at the Balaidos. Celta Vigo 16th (14 pts, 2-8-6); last three: L 1-2 vs Villarreal (29/11), L 1-4 at Barcelona (05/12), D 1-1 at Espanyol (14/12). Atletico Madrid 3rd (35 pts, 11-2-4); last three: L 1-2 at Barcelona (02/12), L 5-6 vs Real Betis (06/12), D 2-2 vs Valencia (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Celta Vigo, Atletico Madrid (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "laliga",
+  "date": "2026-12-20",
+  "time": "16:15",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Celta Vigo",
+   "aliases": "Celta, Celestes",
+   "city": "Vigo, Spain",
+   "firstGame": "2026-08-22",
+   "lastWin": "2026-10-18",
+   "lastLoss": "2026-12-05",
+   "lastDraw": "2026-12-14",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "Atletico Madrid",
+   "aliases": "Atletico, Atleti, Colchoneros, Rojiblancos",
+   "city": "Madrid, Spain",
+   "firstGame": "2026-08-19",
+   "lastWin": "2026-11-28",
+   "lastLoss": "2026-12-06",
+   "lastDraw": "2026-12-13",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Balaidos"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Celta Vigo",
+    "split": "season",
+    "w": 2,
+    "d": 8,
+    "l": 6,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Atletico Madrid",
+    "split": "season",
+    "w": 11,
+    "d": 2,
+    "l": 4,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Celta Vigo",
+    "split": "at home",
+    "w": 2,
+    "d": 3,
+    "l": 3,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Atletico Madrid",
+    "split": "on the road",
+    "w": 7,
+    "d": 0,
+    "l": 2,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Celta Vigo league position",
+    "value": 16
+   },
+   {
+    "label": "Atletico Madrid league position",
+    "value": 3
+   },
+   {
+    "label": "Celta Vigo points",
+    "value": 14
+   },
+   {
+    "label": "Atletico Madrid points",
+    "value": 35
+   }
+  ]
+ }
+});
+;
+/* js/matches/alaves-elche-2026-12-20.js */
+PRESETS.push({
+ "id": "alaves-elche-2026-12-20",
+ "title": "Alaves vs Elche · Sun 20 Dec 2026",
+ "notes": "La Liga, Sun 20 Dec 2026 6:30pm (CET) at the Mendizorrotza. Alaves 10th (21 pts, 5-6-5); last three: W 2-1 at Real Madrid (28/11), D 2-2 vs Espanyol (04/12), D 3-3 at Levante (12/12). Elche 19th (12 pts, 2-6-8); last three: L 2-3 vs Atletico Madrid (28/11), L 0-2 at Osasuna (06/12), D 0-0 vs Sevilla (11/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Alaves, Elche (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "laliga",
+  "date": "2026-12-20",
+  "time": "18:30",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Alaves",
+   "aliases": "Deportivo Alaves, Babazorros, El Glorioso",
+   "city": "Vitoria-Gasteiz, Spain",
+   "firstGame": "2026-08-15",
+   "lastWin": "2026-11-28",
+   "lastLoss": "2026-10-31",
+   "lastDraw": "2026-12-12",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "Elche",
+   "aliases": "Elche CF, Franjiverdes",
+   "city": "Elche, Spain",
+   "firstGame": "2026-08-17",
+   "lastWin": "2026-10-24",
+   "lastLoss": "2026-12-06",
+   "lastDraw": "2026-12-11",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Mendizorrotza"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Alaves",
+    "split": "season",
+    "w": 5,
+    "d": 6,
+    "l": 5,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Elche",
+    "split": "season",
+    "w": 2,
+    "d": 6,
+    "l": 8,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Alaves",
+    "split": "at home",
+    "w": 4,
+    "d": 2,
+    "l": 2,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Elche",
+    "split": "on the road",
+    "w": 2,
+    "d": 4,
+    "l": 2,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Alaves league position",
+    "value": 10
+   },
+   {
+    "label": "Elche league position",
+    "value": 19
+   },
+   {
+    "label": "Alaves points",
+    "value": 21
+   },
+   {
+    "label": "Elche points",
+    "value": 12
+   }
+  ]
+ }
+});
+;
+/* js/matches/getafe-levante-2026-12-20.js */
+PRESETS.push({
+ "id": "getafe-levante-2026-12-20",
+ "title": "Getafe vs Levante · Sun 20 Dec 2026",
+ "notes": "La Liga, Sun 20 Dec 2026 6:30pm (CET) at the Estadio Coliseum. Getafe 18th (13 pts, 3-4-9); last three: D 0-0 at Espanyol (30/11), L 0-3 vs Valencia (06/12), L 0-2 at Real Sociedad (13/12). Levante 17th (13 pts, 2-7-7); last three: L 1-3 vs Racing Santander (27/11), L 1-2 at Rayo Vallecano (05/12), D 3-3 vs Alaves (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Getafe, Levante (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "laliga",
+  "date": "2026-12-20",
+  "time": "18:30",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Getafe",
+   "aliases": "Getafe CF, Azulones",
+   "city": "Getafe, Spain",
+   "firstGame": "2026-08-15",
+   "lastWin": "2026-11-01",
+   "lastLoss": "2026-12-13",
+   "lastDraw": "2026-11-30",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "Levante",
+   "aliases": "Levante UD, Granotas",
+   "city": "Valencia, Spain",
+   "firstGame": "2026-08-16",
+   "lastWin": "2026-10-21",
+   "lastLoss": "2026-12-05",
+   "lastDraw": "2026-12-12",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Estadio Coliseum"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Getafe",
+    "split": "season",
+    "w": 3,
+    "d": 4,
+    "l": 9,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Levante",
+    "split": "season",
+    "w": 2,
+    "d": 7,
+    "l": 7,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Getafe",
+    "split": "at home",
+    "w": 3,
+    "d": 3,
+    "l": 2,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Levante",
+    "split": "on the road",
+    "w": 0,
+    "d": 4,
+    "l": 4,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Getafe league position",
+    "value": 18
+   },
+   {
+    "label": "Levante league position",
+    "value": 17
+   },
+   {
+    "label": "Getafe points",
+    "value": 13
+   },
+   {
+    "label": "Levante points",
+    "value": 13
+   }
+  ]
+ }
+});
+;
+/* js/matches/deportivo-real-madrid-2026-12-20.js */
+PRESETS.push({
+ "id": "deportivo-real-madrid-2026-12-20",
+ "title": "Deportivo vs Real Madrid · Sun 20 Dec 2026",
+ "notes": "La Liga, Sun 20 Dec 2026 9pm (CET) at the Riazor. Deportivo 12th (19 pts, 4-7-5); last three: L 1-5 vs Barcelona (29/11), W 2-1 at Racing Santander (05/12), D 1-1 vs Athletic Club (13/12). Real Madrid 2nd (40 pts, 13-1-3); last three: W 4-0 at Real Sociedad (02/12), D 1-1 at Athletic Club (06/12), W 5-0 vs Osasuna (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Deportivo, Real Madrid (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "laliga",
+  "date": "2026-12-20",
+  "time": "21:00",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Deportivo",
+   "aliases": "Deportivo La Coruna, Depor, Blanquiazules",
+   "city": "A Coruna, Spain",
+   "firstGame": "2026-08-17",
+   "lastWin": "2026-12-05",
+   "lastLoss": "2026-11-29",
+   "lastDraw": "2026-12-13",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "Real Madrid",
+   "aliases": "Madrid, Los Blancos, Merengues",
+   "city": "Madrid, Spain",
+   "firstGame": "2026-08-22",
+   "lastWin": "2026-12-13",
+   "lastLoss": "2026-11-28",
+   "lastDraw": "2026-12-06",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Riazor"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Deportivo",
+    "split": "season",
+    "w": 4,
+    "d": 7,
+    "l": 5,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Real Madrid",
+    "split": "season",
+    "w": 13,
+    "d": 1,
+    "l": 3,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Deportivo",
+    "split": "at home",
+    "w": 2,
+    "d": 4,
+    "l": 2,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Real Madrid",
+    "split": "on the road",
+    "w": 6,
+    "d": 1,
+    "l": 2,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Deportivo league position",
+    "value": 12
+   },
+   {
+    "label": "Real Madrid league position",
+    "value": 2
+   },
+   {
+    "label": "Deportivo points",
+    "value": 19
+   },
+   {
+    "label": "Real Madrid points",
+    "value": 40
+   }
+  ]
+ }
+});
+;
+/* js/matches/sc-freiburg-vfb-stuttgart-2026-12-20.js */
+PRESETS.push({
+ "id": "sc-freiburg-vfb-stuttgart-2026-12-20",
+ "title": "SC Freiburg vs VfB Stuttgart · Sun 20 Dec 2026",
+ "notes": "Bundesliga, Sun 20 Dec 2026 3:30pm (CET) at the Europa-Park Stadion. SC Freiburg 4th (27 pts, 8-3-2); last three: D 2-2 vs RB Leipzig (29/11), D 1-1 vs TSG Hoffenheim (05/12), W 4-1 at Mainz (13/12). VfB Stuttgart 11th (17 pts, 5-2-6); last three: D 2-2 vs Eintracht Frankfurt (28/11), L 2-5 at SV Elversberg (06/12), W 2-1 vs 1. FC Union Berlin (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for SC Freiburg, VfB Stuttgart (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "bundesliga",
+  "date": "2026-12-20",
+  "time": "15:30",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "SC Freiburg",
+   "aliases": "Freiburg, Breisgau-Brasilianer",
+   "city": "Freiburg, Germany",
+   "firstGame": "2026-08-30",
+   "lastWin": "2026-12-13",
+   "lastLoss": "2026-10-25",
+   "lastDraw": "2026-12-05",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "VfB Stuttgart",
+   "aliases": "Stuttgart, VfB, Die Schwaben",
+   "city": "Stuttgart, Germany",
+   "firstGame": "2026-08-28",
+   "lastWin": "2026-12-12",
+   "lastLoss": "2026-12-06",
+   "lastDraw": "2026-11-28",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Europa-Park Stadion"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "SC Freiburg",
+    "split": "season",
+    "w": 8,
+    "d": 3,
+    "l": 2,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "VfB Stuttgart",
+    "split": "season",
+    "w": 5,
+    "d": 2,
+    "l": 6,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "SC Freiburg",
+    "split": "at home",
+    "w": 4,
+    "d": 2,
+    "l": 1,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "VfB Stuttgart",
+    "split": "on the road",
+    "w": 2,
+    "d": 1,
+    "l": 4,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "SC Freiburg league position",
+    "value": 4
+   },
+   {
+    "label": "VfB Stuttgart league position",
+    "value": 11
+   },
+   {
+    "label": "SC Freiburg points",
+    "value": 27
+   },
+   {
+    "label": "VfB Stuttgart points",
+    "value": 17
+   }
+  ]
+ }
+});
+;
+/* js/matches/1-fc-union-berlin-tsg-hoffenheim-2026-12-20.js */
+PRESETS.push({
+ "id": "1-fc-union-berlin-tsg-hoffenheim-2026-12-20",
+ "title": "1. FC Union Berlin vs TSG Hoffenheim · Sun 20 Dec 2026",
+ "notes": "Bundesliga, Sun 20 Dec 2026 5:30pm (CET) at the Stadion An der Alten Forsterei. 1. FC Union Berlin 17th (7 pts, 1-4-8); last three: L 1-2 at Mainz (28/11), L 1-2 vs Hamburg SV (05/12), L 1-2 at VfB Stuttgart (12/12). TSG Hoffenheim 14th (16 pts, 5-1-7); last three: L 0-4 vs FC Augsburg (29/11), D 1-1 at SC Freiburg (05/12), W 3-1 vs Bayern Munich (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for 1. FC Union Berlin, TSG Hoffenheim (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "bundesliga",
+  "date": "2026-12-20",
+  "time": "17:30",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "1. FC Union Berlin",
+   "aliases": "Union Berlin, Union, Die Eisernen",
+   "city": "Berlin, Germany",
+   "firstGame": "2026-08-29",
+   "lastWin": "2026-10-10",
+   "lastLoss": "2026-12-12",
+   "lastDraw": "2026-11-01",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "TSG Hoffenheim",
+   "aliases": "Hoffenheim, TSG",
+   "city": "Sinsheim, Germany",
+   "firstGame": "2026-08-29",
+   "lastWin": "2026-12-13",
+   "lastLoss": "2026-11-29",
+   "lastDraw": "2026-12-05",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Stadion An der Alten Forsterei"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "1. FC Union Berlin",
+    "split": "season",
+    "w": 1,
+    "d": 4,
+    "l": 8,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "TSG Hoffenheim",
+    "split": "season",
+    "w": 5,
+    "d": 1,
+    "l": 7,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "1. FC Union Berlin",
+    "split": "at home",
+    "w": 1,
+    "d": 3,
+    "l": 3,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "TSG Hoffenheim",
+    "split": "on the road",
+    "w": 1,
+    "d": 1,
+    "l": 4,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "1. FC Union Berlin league position",
+    "value": 17
+   },
+   {
+    "label": "TSG Hoffenheim league position",
+    "value": 14
+   },
+   {
+    "label": "1. FC Union Berlin points",
+    "value": 7
+   },
+   {
+    "label": "TSG Hoffenheim points",
+    "value": 16
+   }
+  ]
+ }
+});
+;
+/* js/matches/schalke-04-borussia-monchengladbach-2026-12-20.js */
+PRESETS.push({
+ "id": "schalke-04-borussia-monchengladbach-2026-12-20",
+ "title": "Schalke 04 vs Borussia Monchengladbach · Sun 20 Dec 2026",
+ "notes": "Bundesliga, Sun 20 Dec 2026 7:30pm (CET) at the Veltins Arena. Schalke 04 16th (10 pts, 2-4-7); last three: L 1-8 at SC Paderborn 07 (28/11), L 0-1 vs Borussia Dortmund (06/12), W 3-1 at Hamburg SV (11/12). Borussia Monchengladbach 18th (6 pts, 1-3-9); last three: D 3-3 at Werder Bremen (27/11), L 1-3 at Bayer Leverkusen (05/12), D 2-2 vs Eintracht Frankfurt (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Schalke 04, Borussia Monchengladbach (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "bundesliga",
+  "date": "2026-12-20",
+  "time": "19:30",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Schalke 04",
+   "aliases": "Schalke, Die Knappen, Konigsblauen",
+   "city": "Gelsenkirchen, Germany",
+   "firstGame": "2026-08-30",
+   "lastWin": "2026-12-11",
+   "lastLoss": "2026-12-06",
+   "lastDraw": "2026-11-21",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "Borussia Monchengladbach",
+   "aliases": "Gladbach, Monchengladbach, Die Fohlen",
+   "city": "Monchengladbach, Germany",
+   "firstGame": "2026-08-29",
+   "lastWin": "2026-10-23",
+   "lastLoss": "2026-12-05",
+   "lastDraw": "2026-12-12",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Veltins Arena"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Schalke 04",
+    "split": "season",
+    "w": 2,
+    "d": 4,
+    "l": 7,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Borussia Monchengladbach",
+    "split": "season",
+    "w": 1,
+    "d": 3,
+    "l": 9,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Schalke 04",
+    "split": "at home",
+    "w": 0,
+    "d": 3,
+    "l": 3,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Borussia Monchengladbach",
+    "split": "on the road",
+    "w": 1,
+    "d": 1,
+    "l": 5,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Schalke 04 league position",
+    "value": 16
+   },
+   {
+    "label": "Borussia Monchengladbach league position",
+    "value": 18
+   },
+   {
+    "label": "Schalke 04 points",
+    "value": 10
+   },
+   {
+    "label": "Borussia Monchengladbach points",
+    "value": 6
+   }
+  ]
+ }
+});
+;
+/* js/matches/fiorentina-bologna-2026-12-20.js */
+PRESETS.push({
+ "id": "fiorentina-bologna-2026-12-20",
+ "title": "Fiorentina vs Bologna · Sun 20 Dec 2026",
+ "notes": "Serie A, Sun 20 Dec 2026 12:30pm (CET) at the Stadio Artemio Franchi. Fiorentina 17th (12 pts, 3-3-9); last three: L 0-1 at Udinese (29/11), W 3-1 vs Cagliari (07/12), L 0-1 at Parma (13/12). Bologna 8th (22 pts, 6-4-5); last three: D 0-0 at Venezia (27/11), W 1-0 vs AS Roma (04/12), L 1-2 at Como (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Fiorentina, Bologna (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "seriea",
+  "date": "2026-12-20",
+  "time": "12:30",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Fiorentina",
+   "aliases": "Viola, La Viola",
+   "city": "Florence, Italy",
+   "firstGame": "2026-08-24",
+   "lastWin": "2026-12-07",
+   "lastLoss": "2026-12-13",
+   "lastDraw": "2026-11-08",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "Bologna",
+   "aliases": "Rossoblu, Felsinei",
+   "city": "Bologna, Italy",
+   "firstGame": "2026-08-24",
+   "lastWin": "2026-12-04",
+   "lastLoss": "2026-12-12",
+   "lastDraw": "2026-11-27",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Stadio Artemio Franchi"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Fiorentina",
+    "split": "season",
+    "w": 3,
+    "d": 3,
+    "l": 9,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Bologna",
+    "split": "season",
+    "w": 6,
+    "d": 4,
+    "l": 5,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Fiorentina",
+    "split": "at home",
+    "w": 1,
+    "d": 3,
+    "l": 3,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Bologna",
+    "split": "on the road",
+    "w": 4,
+    "d": 1,
+    "l": 3,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Fiorentina league position",
+    "value": 17
+   },
+   {
+    "label": "Bologna league position",
+    "value": 8
+   },
+   {
+    "label": "Fiorentina points",
+    "value": 12
+   },
+   {
+    "label": "Bologna points",
+    "value": 22
+   }
+  ]
+ }
+});
+;
+/* js/matches/torino-cagliari-2026-12-20.js */
+PRESETS.push({
+ "id": "torino-cagliari-2026-12-20",
+ "title": "Torino vs Cagliari · Sun 20 Dec 2026",
+ "notes": "Serie A, Sun 20 Dec 2026 3pm (CET) at the Stadio Olimpico Grande Torino. Torino 13th (16 pts, 4-4-7); last three: L 1-2 vs Lazio (28/11), D 2-2 at Genoa (06/12), D 3-3 at Internazionale (13/12). Cagliari 12th (17 pts, 5-2-8); last three: L 0-1 vs AC Milan (30/11), L 1-3 at Fiorentina (07/12), D 0-0 vs Venezia (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Torino, Cagliari (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "seriea",
+  "date": "2026-12-20",
+  "time": "15:00",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Torino",
+   "aliases": "Toro, Granata",
+   "city": "Turin, Italy",
+   "firstGame": "2026-08-23",
+   "lastWin": "2026-10-23",
+   "lastLoss": "2026-11-28",
+   "lastDraw": "2026-12-13",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "Cagliari",
+   "aliases": "Isolani, Rossoblu",
+   "city": "Cagliari, Italy",
+   "firstGame": "2026-08-22",
+   "lastWin": "2026-11-07",
+   "lastLoss": "2026-12-07",
+   "lastDraw": "2026-12-12",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Stadio Olimpico Grande Torino"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Torino",
+    "split": "season",
+    "w": 4,
+    "d": 4,
+    "l": 7,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Cagliari",
+    "split": "season",
+    "w": 5,
+    "d": 2,
+    "l": 8,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Torino",
+    "split": "at home",
+    "w": 2,
+    "d": 1,
+    "l": 4,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Cagliari",
+    "split": "on the road",
+    "w": 3,
+    "d": 0,
+    "l": 5,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Torino league position",
+    "value": 13
+   },
+   {
+    "label": "Cagliari league position",
+    "value": 12
+   },
+   {
+    "label": "Torino points",
+    "value": 16
+   },
+   {
+    "label": "Cagliari points",
+    "value": 17
+   }
+  ]
+ }
+});
+;
+/* js/matches/venezia-monza-2026-12-20.js */
+PRESETS.push({
+ "id": "venezia-monza-2026-12-20",
+ "title": "Venezia vs Monza · Sun 20 Dec 2026",
+ "notes": "Serie A, Sun 20 Dec 2026 3pm (CET) at the Stadio Pier Luigi Penzo. Venezia 18th (11 pts, 3-2-10); last three: D 0-0 vs Bologna (27/11), W 2-1 vs Sassuolo (07/12), D 0-0 at Cagliari (12/12). Monza 14th (16 pts, 5-1-9); last three: L 0-4 at AS Roma (29/11), W 2-0 vs Como (05/12), W 2-1 at Juventus (14/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Venezia, Monza (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "seriea",
+  "date": "2026-12-20",
+  "time": "15:00",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Venezia",
+   "aliases": "Lagunari, Arancioneroverdi",
+   "city": "Venice, Italy",
+   "firstGame": "2026-08-23",
+   "lastWin": "2026-12-07",
+   "lastLoss": "2026-11-22",
+   "lastDraw": "2026-12-12",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "Monza",
+   "aliases": "Brianzoli",
+   "city": "Monza, Italy",
+   "firstGame": "2026-08-22",
+   "lastWin": "2026-12-14",
+   "lastLoss": "2026-11-29",
+   "lastDraw": "2026-09-06",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Stadio Pier Luigi Penzo"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Venezia",
+    "split": "season",
+    "w": 3,
+    "d": 2,
+    "l": 10,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Monza",
+    "split": "season",
+    "w": 5,
+    "d": 1,
+    "l": 9,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Venezia",
+    "split": "at home",
+    "w": 3,
+    "d": 1,
+    "l": 4,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Monza",
+    "split": "on the road",
+    "w": 1,
+    "d": 1,
+    "l": 6,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Venezia league position",
+    "value": 18
+   },
+   {
+    "label": "Monza league position",
+    "value": 14
+   },
+   {
+    "label": "Venezia points",
+    "value": 11
+   },
+   {
+    "label": "Monza points",
+    "value": 16
+   }
+  ]
+ }
+});
+;
+/* js/matches/genoa-udinese-2026-12-20.js */
+PRESETS.push({
+ "id": "genoa-udinese-2026-12-20",
+ "title": "Genoa vs Udinese · Sun 20 Dec 2026",
+ "notes": "Serie A, Sun 20 Dec 2026 6pm (CET) at the Stadio Luigi Ferraris. Genoa 11th (17 pts, 5-2-8); last three: L 0-4 at Internazionale (28/11), D 2-2 vs Torino (06/12), L 0-3 at Atalanta (14/12). Udinese 20th (9 pts, 2-3-10); last three: W 1-0 vs Fiorentina (29/11), L 0-4 at Juventus (06/12), L 2-3 vs Frosinone (11/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Genoa, Udinese (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "seriea",
+  "date": "2026-12-20",
+  "time": "18:00",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Genoa",
+   "aliases": "Grifone, Rossoblu",
+   "city": "Genoa, Italy",
+   "firstGame": "2026-08-22",
+   "lastWin": "2026-11-22",
+   "lastLoss": "2026-12-14",
+   "lastDraw": "2026-12-06",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "Udinese",
+   "aliases": "Bianconeri, Friulani, Zebrette",
+   "city": "Udine, Italy",
+   "firstGame": "2026-08-22",
+   "lastWin": "2026-11-29",
+   "lastLoss": "2026-12-11",
+   "lastDraw": "2026-11-22",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Stadio Luigi Ferraris"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Genoa",
+    "split": "season",
+    "w": 5,
+    "d": 2,
+    "l": 8,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Udinese",
+    "split": "season",
+    "w": 2,
+    "d": 3,
+    "l": 10,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Genoa",
+    "split": "at home",
+    "w": 3,
+    "d": 2,
+    "l": 3,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Udinese",
+    "split": "on the road",
+    "w": 1,
+    "d": 2,
+    "l": 4,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Genoa league position",
+    "value": 11
+   },
+   {
+    "label": "Udinese league position",
+    "value": 20
+   },
+   {
+    "label": "Genoa points",
+    "value": 17
+   },
+   {
+    "label": "Udinese points",
+    "value": 9
+   }
+  ]
+ }
+});
+;
+/* js/matches/atalanta-napoli-2026-12-20.js */
+PRESETS.push({
+ "id": "atalanta-napoli-2026-12-20",
+ "title": "Atalanta vs Napoli · Sun 20 Dec 2026",
+ "notes": "Serie A, Sun 20 Dec 2026 8:45pm (CET) at the New Balance Arena. Atalanta 9th (22 pts, 6-4-5); last three: W 2-1 at Lecce (30/11), D 2-2 at Lazio (06/12), W 3-0 vs Genoa (14/12). Napoli 10th (20 pts, 5-5-5); last three: D 0-0 at Sassuolo (29/11), L 0-1 vs Lecce (05/12), D 1-1 vs AC Milan (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Atalanta, Napoli (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "seriea",
+  "date": "2026-12-20",
+  "time": "20:45",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Atalanta",
+   "aliases": "La Dea, Nerazzurri",
+   "city": "Bergamo, Italy",
+   "firstGame": "2026-08-23",
+   "lastWin": "2026-12-14",
+   "lastLoss": "2026-11-02",
+   "lastDraw": "2026-12-06",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "Napoli",
+   "aliases": "Partenopei, Azzurri",
+   "city": "Naples, Italy",
+   "firstGame": "2026-08-22",
+   "lastWin": "2026-11-21",
+   "lastLoss": "2026-12-05",
+   "lastDraw": "2026-12-13",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "New Balance Arena"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Atalanta",
+    "split": "season",
+    "w": 6,
+    "d": 4,
+    "l": 5,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Napoli",
+    "split": "season",
+    "w": 5,
+    "d": 5,
+    "l": 5,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Atalanta",
+    "split": "at home",
+    "w": 4,
+    "d": 2,
+    "l": 2,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Napoli",
+    "split": "on the road",
+    "w": 2,
+    "d": 2,
+    "l": 3,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Atalanta league position",
+    "value": 9
+   },
+   {
+    "label": "Napoli league position",
+    "value": 10
+   },
+   {
+    "label": "Atalanta points",
+    "value": 22
+   },
+   {
+    "label": "Napoli points",
+    "value": 20
+   }
+  ]
+ }
+});
+;
+/* js/matches/nec-nijmegen-ado-den-haag-2026-12-20.js */
+PRESETS.push({
+ "id": "nec-nijmegen-ado-den-haag-2026-12-20",
+ "title": "NEC Nijmegen vs ADO Den Haag · Sun 20 Dec 2026",
+ "notes": "Eredivisie, Sun 20 Dec 2026 12:15pm (CET) at the Goffertstadion. NEC Nijmegen 9th (20 pts, 5-5-6); last three: L 0-1 vs FC Twente (29/11), W 3-0 at Sparta Rotterdam (05/12), W 1-0 at AZ Alkmaar (13/12). ADO Den Haag 17th (10 pts, 2-4-9); last three: L 0-3 at Ajax Amsterdam (22/11), L 3-4 vs FC Utrecht (29/11), D 0-0 at Willem II (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for NEC Nijmegen, ADO Den Haag (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "eredivisie",
+  "date": "2026-12-20",
+  "time": "12:15",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "NEC Nijmegen",
+   "aliases": "NEC",
+   "city": "Nijmegen, Netherlands",
+   "firstGame": "2026-08-08",
+   "lastWin": "2026-12-13",
+   "lastLoss": "2026-11-29",
+   "lastDraw": "2026-10-25",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "ADO Den Haag",
+   "aliases": "ADO, Den Haag, Ooievaars",
+   "city": "The Hague, Netherlands",
+   "firstGame": "2026-08-08",
+   "lastWin": "2026-11-07",
+   "lastLoss": "2026-11-29",
+   "lastDraw": "2026-12-13",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Goffertstadion"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "NEC Nijmegen",
+    "split": "season",
+    "w": 5,
+    "d": 5,
+    "l": 6,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "ADO Den Haag",
+    "split": "season",
+    "w": 2,
+    "d": 4,
+    "l": 9,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "NEC Nijmegen",
+    "split": "at home",
+    "w": 0,
+    "d": 4,
+    "l": 4,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "ADO Den Haag",
+    "split": "on the road",
+    "w": 0,
+    "d": 3,
+    "l": 5,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "NEC Nijmegen league position",
+    "value": 9
+   },
+   {
+    "label": "ADO Den Haag league position",
+    "value": 17
+   },
+   {
+    "label": "NEC Nijmegen points",
+    "value": 20
+   },
+   {
+    "label": "ADO Den Haag points",
+    "value": 10
+   }
+  ]
+ }
+});
+;
+/* js/matches/feyenoord-rotterdam-fc-twente-2026-12-20.js */
+PRESETS.push({
+ "id": "feyenoord-rotterdam-fc-twente-2026-12-20",
+ "title": "Feyenoord Rotterdam vs FC Twente · Sun 20 Dec 2026",
+ "notes": "Eredivisie, Sun 20 Dec 2026 2:30pm (CET) at the De Kuip. Feyenoord Rotterdam 6th (26 pts, 7-5-4); last three: D 1-1 vs Ajax Amsterdam (29/11), L 0-1 at Willem II (05/12), L 5-6 at FC Groningen (13/12). FC Twente 4th (30 pts, 9-3-3); last three: W 2-1 vs Willem II (22/11), W 1-0 at NEC Nijmegen (29/11), L 2-3 at Go Ahead Eagles (06/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Feyenoord Rotterdam, FC Twente (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "eredivisie",
+  "date": "2026-12-20",
+  "time": "14:30",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Feyenoord Rotterdam",
+   "aliases": "Feyenoord",
+   "city": "Rotterdam, Netherlands",
+   "firstGame": "2026-08-09",
+   "lastWin": "2026-10-17",
+   "lastLoss": "2026-12-13",
+   "lastDraw": "2026-11-29",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "FC Twente",
+   "aliases": "Twente, Tukkers",
+   "city": "Enschede, Netherlands",
+   "firstGame": "2026-08-09",
+   "lastWin": "2026-11-29",
+   "lastLoss": "2026-12-06",
+   "lastDraw": "2026-11-08",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "De Kuip"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Feyenoord Rotterdam",
+    "split": "season",
+    "w": 7,
+    "d": 5,
+    "l": 4,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "FC Twente",
+    "split": "season",
+    "w": 9,
+    "d": 3,
+    "l": 3,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Feyenoord Rotterdam",
+    "split": "at home",
+    "w": 2,
+    "d": 4,
+    "l": 1,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "FC Twente",
+    "split": "on the road",
+    "w": 4,
+    "d": 2,
+    "l": 2,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Feyenoord Rotterdam league position",
+    "value": 6
+   },
+   {
+    "label": "FC Twente league position",
+    "value": 4
+   },
+   {
+    "label": "Feyenoord Rotterdam points",
+    "value": 26
+   },
+   {
+    "label": "FC Twente points",
+    "value": 30
+   }
+  ]
+ }
+});
+;
+/* js/matches/sc-cambuur-fc-groningen-2026-12-20.js */
+PRESETS.push({
+ "id": "sc-cambuur-fc-groningen-2026-12-20",
+ "title": "SC Cambuur vs FC Groningen · Sun 20 Dec 2026",
+ "notes": "Eredivisie, Sun 20 Dec 2026 2:30pm (CET) at the Kooi Stadium. SC Cambuur 12th (19 pts, 5-4-7); last three: D 2-2 vs Sparta Rotterdam (28/11), L 1-2 at Heerenveen (06/12), L 1-2 at Ajax Amsterdam (13/12). FC Groningen 8th (20 pts, 5-5-6); last three: D 1-1 vs Willem II (27/11), D 1-1 at Telstar (04/12), W 6-5 vs Feyenoord Rotterdam (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for SC Cambuur, FC Groningen (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "eredivisie",
+  "date": "2026-12-20",
+  "time": "14:30",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "SC Cambuur",
+   "aliases": "Cambuur",
+   "city": "Leeuwarden, Netherlands",
+   "firstGame": "2026-08-07",
+   "lastWin": "2026-11-21",
+   "lastLoss": "2026-12-13",
+   "lastDraw": "2026-11-28",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "FC Groningen",
+   "aliases": "Groningen",
+   "city": "Groningen, Netherlands",
+   "firstGame": "2026-08-09",
+   "lastWin": "2026-12-13",
+   "lastLoss": "2026-11-21",
+   "lastDraw": "2026-12-04",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Kooi Stadium"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "SC Cambuur",
+    "split": "season",
+    "w": 5,
+    "d": 4,
+    "l": 7,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "FC Groningen",
+    "split": "season",
+    "w": 5,
+    "d": 5,
+    "l": 6,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "SC Cambuur",
+    "split": "at home",
+    "w": 2,
+    "d": 2,
+    "l": 4,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "FC Groningen",
+    "split": "on the road",
+    "w": 2,
+    "d": 3,
+    "l": 2,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "SC Cambuur league position",
+    "value": 12
+   },
+   {
+    "label": "FC Groningen league position",
+    "value": 8
+   },
+   {
+    "label": "SC Cambuur points",
+    "value": 19
+   },
+   {
+    "label": "FC Groningen points",
+    "value": 20
+   }
+  ]
+ }
+});
+;
+/* js/matches/go-ahead-eagles-ajax-amsterdam-2026-12-20.js */
+PRESETS.push({
+ "id": "go-ahead-eagles-ajax-amsterdam-2026-12-20",
+ "title": "Go Ahead Eagles vs Ajax Amsterdam · Sun 20 Dec 2026",
+ "notes": "Eredivisie, Sun 20 Dec 2026 4:45pm (CET) at the De Adelaarshorst. Go Ahead Eagles 10th (20 pts, 5-5-6); last three: L 0-4 at PSV Eindhoven (28/11), W 3-2 vs FC Twente (06/12), L 0-3 at Heerenveen (12/12). Ajax Amsterdam 2nd (35 pts, 10-5-1); last three: D 1-1 at Feyenoord Rotterdam (29/11), W 4-0 vs FC Utrecht (06/12), W 2-1 vs SC Cambuur (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Go Ahead Eagles, Ajax Amsterdam (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "eredivisie",
+  "date": "2026-12-20",
+  "time": "16:45",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Go Ahead Eagles",
+   "aliases": "GAE, Eagles",
+   "city": "Deventer, Netherlands",
+   "firstGame": "2026-08-08",
+   "lastWin": "2026-12-06",
+   "lastLoss": "2026-12-12",
+   "lastDraw": "2026-10-10",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "Ajax Amsterdam",
+   "aliases": "Ajax, Godenzonen",
+   "city": "Amsterdam, Netherlands",
+   "firstGame": "2026-08-09",
+   "lastWin": "2026-12-13",
+   "lastLoss": "2026-09-05",
+   "lastDraw": "2026-11-29",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "De Adelaarshorst"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Go Ahead Eagles",
+    "split": "season",
+    "w": 5,
+    "d": 5,
+    "l": 6,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Ajax Amsterdam",
+    "split": "season",
+    "w": 10,
+    "d": 5,
+    "l": 1,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Go Ahead Eagles",
+    "split": "at home",
+    "w": 4,
+    "d": 2,
+    "l": 1,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Ajax Amsterdam",
+    "split": "on the road",
+    "w": 5,
+    "d": 2,
+    "l": 0,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Go Ahead Eagles league position",
+    "value": 10
+   },
+   {
+    "label": "Ajax Amsterdam league position",
+    "value": 2
+   },
+   {
+    "label": "Go Ahead Eagles points",
+    "value": 20
+   },
+   {
+    "label": "Ajax Amsterdam points",
+    "value": 35
+   }
+  ]
+ }
+});
+;
+/* js/matches/psv-eindhoven-pec-zwolle-2026-12-20.js */
+PRESETS.push({
+ "id": "psv-eindhoven-pec-zwolle-2026-12-20",
+ "title": "PSV Eindhoven vs PEC Zwolle · Sun 20 Dec 2026",
+ "notes": "Eredivisie, Sun 20 Dec 2026 8pm (CET) at the Philips Stadion. PSV Eindhoven 1st (38 pts, 12-2-2); last three: W 4-0 vs Go Ahead Eagles (28/11), W 2-1 at AZ Alkmaar (05/12), W 4-1 vs Telstar (13/12). PEC Zwolle 14th (17 pts, 4-5-7); last three: D 1-1 vs AZ Alkmaar (29/11), D 0-0 at Fortuna Sittard (05/12), L 0-2 vs Excelsior (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for PSV Eindhoven, PEC Zwolle (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "eredivisie",
+  "date": "2026-12-20",
+  "time": "20:00",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "PSV Eindhoven",
+   "aliases": "PSV, Boeren",
+   "city": "Eindhoven, Netherlands",
+   "firstGame": "2026-08-08",
+   "lastWin": "2026-12-13",
+   "lastLoss": "2026-10-17",
+   "lastDraw": "2026-10-25",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "PEC Zwolle",
+   "aliases": "Zwolle, Blauwvingers",
+   "city": "Zwolle, Netherlands",
+   "firstGame": "2026-08-09",
+   "lastWin": "2026-11-21",
+   "lastLoss": "2026-12-12",
+   "lastDraw": "2026-12-05",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Philips Stadion"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "PSV Eindhoven",
+    "split": "season",
+    "w": 12,
+    "d": 2,
+    "l": 2,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "PEC Zwolle",
+    "split": "season",
+    "w": 4,
+    "d": 5,
+    "l": 7,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "PSV Eindhoven",
+    "split": "at home",
+    "w": 6,
+    "d": 2,
+    "l": 0,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "PEC Zwolle",
+    "split": "on the road",
+    "w": 2,
+    "d": 4,
+    "l": 2,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "PSV Eindhoven league position",
+    "value": 1
+   },
+   {
+    "label": "PEC Zwolle league position",
+    "value": 14
+   },
+   {
+    "label": "PSV Eindhoven points",
+    "value": 38
+   },
+   {
+    "label": "PEC Zwolle points",
+    "value": 17
+   }
+  ]
+ }
+});
+;
 /* js/matches/buffalo-sabres-los-angeles-kings-2026-12-20.js */
 PRESETS.push({
  "id": "buffalo-sabres-los-angeles-kings-2026-12-20",

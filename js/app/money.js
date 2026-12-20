@@ -43,7 +43,7 @@ function moneyHTML() {
   const bar = (lab, k, m) => { const [a, b] = m.rows, sum = (a[k] + b[k]) || 1, w = a[k] / sum * 100;
     return `<div class="mn-row"><span class="mn-k">${lab}</span><span class="mn-v">${a[k]}%</span><span class="mn-bar"><i style="width:${w.toFixed(1)}%;background:${sideCol(a.sel)}"></i><i style="width:${(100 - w).toFixed(1)}%;background:${sideCol(b.sel)}"></i></span><span class="mn-v">${b[k]}%</span></div>`; };
   const ml = e.markets.find(m => m.name === 'Moneyline'), tot = e.markets.find(m => m.name === 'Total');
-  const bestML = g.sport !== 'epl' && ml ? moneyBest(ml) : null, bestT = tot ? moneyBest(tot) : null; // soccer has no draw split, so no estimate there
+  const bestML = !isFootball(g.sport) && ml ? moneyBest(ml) : null, bestT = tot ? moneyBest(tot) : null; // soccer has no draw split, so no estimate there
   const best = bestML || bestT ? `By our estimate, the sportsbook does best if ${[bestML && `${moneyShort(bestML.sel)} win${/s$/.test(moneyShort(bestML.sel)) ? '' : 's'}`, bestT && `the game goes ${/^over/i.test(bestT.sel) ? 'over' : 'under'} ${bestT.sel.replace(/^\D+/, '')}`].filter(Boolean).join(' and ')}.` : '';
   const upd = MONEY_DATA.updated ? new Date(MONEY_DATA.updated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
   return `<div id="moneyCard" class="mn">

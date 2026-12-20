@@ -162,6 +162,62 @@ const TRACK_RESULTS = [
 /* The official decode of each prepared match: default settings, frozen before kickoff by tools/check.py.
    The Track record and the Misses page use these, so every browser shows the same picks. */
 const OFFICIAL = {
+ "1-fc-union-berlin-tsg-hoffenheim-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "1. FC Union Berlin win",
+   "draw": "Draw",
+   "away": "TSG Hoffenheim win"
+  },
+  "proj": {
+   "home": 0.253,
+   "draw": 0.493,
+   "away": 0.255
+  },
+  "z": {
+   "home": -0.248,
+   "draw": 1.42,
+   "away": -0.23
+  },
+  "lean": "draw",
+  "scorePick": "1-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T16:30:00.000Z"
+ },
+ "alaves-elche-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Alaves win",
+   "draw": "Draw",
+   "away": "Elche win"
+  },
+  "proj": {
+   "home": 0.169,
+   "draw": 0.426,
+   "away": 0.405
+  },
+  "z": {
+   "home": -0.894,
+   "draw": 1.423,
+   "away": 1.298
+  },
+  "lean": null,
+  "scorePick": "1-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T17:30:00.000Z"
+ },
  "anaheim-ducks-vancouver-canucks-2026-12-16": {
   "outs": [
    "home",
@@ -219,6 +275,34 @@ const OFFICIAL = {
   ],
   "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-20T16:30:00.000Z"
+ },
+ "atalanta-napoli-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Atalanta win",
+   "draw": "Draw",
+   "away": "Napoli win"
+  },
+  "proj": {
+   "home": 0.372,
+   "draw": 0.223,
+   "away": 0.406
+  },
+  "z": {
+   "home": 0.911,
+   "draw": -0.367,
+   "away": 1.13
+  },
+  "lean": null,
+  "scorePick": "1-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T19:45:00.000Z"
  },
  "bayern-munich-werder-bremen-2026-12-18": {
   "outs": [
@@ -501,6 +585,34 @@ const OFFICIAL = {
   "at": "2026-12-18T13:46:27Z",
   "kick": "2026-12-19T00:30:00.000Z"
  },
+ "celta-vigo-atletico-madrid-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Celta Vigo win",
+   "draw": "Draw",
+   "away": "Atletico Madrid win"
+  },
+  "proj": {
+   "home": 0.327,
+   "draw": 0.335,
+   "away": 0.338
+  },
+  "z": {
+   "home": 0.126,
+   "draw": 0.187,
+   "away": 0.205
+  },
+  "lean": null,
+  "scorePick": "1-3",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T15:15:00.000Z"
+ },
  "chicago-blackhawks-ottawa-senators-2026-12-20": {
   "outs": [
    "home",
@@ -713,6 +825,34 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T02:30:00.000Z"
  },
+ "deportivo-real-madrid-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Deportivo win",
+   "draw": "Draw",
+   "away": "Real Madrid win"
+  },
+  "proj": {
+   "home": 0.275,
+   "draw": 0.353,
+   "away": 0.373
+  },
+  "z": {
+   "home": -0.444,
+   "draw": 0.183,
+   "away": 0.319
+  },
+  "lean": null,
+  "scorePick": "1-3",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T20:00:00.000Z"
+ },
  "detroit-red-wings-los-angeles-kings-2026-12-15": {
   "outs": [
    "home",
@@ -846,6 +986,62 @@ const OFFICIAL = {
   "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T20:30:00.000Z"
  },
+ "feyenoord-rotterdam-fc-twente-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Feyenoord Rotterdam win",
+   "draw": "Draw",
+   "away": "FC Twente win"
+  },
+  "proj": {
+   "home": 0.361,
+   "draw": 0.382,
+   "away": 0.257
+  },
+  "z": {
+   "home": 0.364,
+   "draw": 0.509,
+   "away": -0.482
+  },
+  "lean": null,
+  "scorePick": "2-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T13:30:00.000Z"
+ },
+ "fiorentina-bologna-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Fiorentina win",
+   "draw": "Draw",
+   "away": "Bologna win"
+  },
+  "proj": {
+   "home": 0.434,
+   "draw": 0.404,
+   "away": 0.162
+  },
+  "z": {
+   "home": 0.31,
+   "draw": 0.133,
+   "away": -2.155
+  },
+  "lean": null,
+  "scorePick": "3-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T11:30:00.000Z"
+ },
  "florida-panthers-calgary-flames-2026-12-19": {
   "outs": [
    "home",
@@ -903,6 +1099,90 @@ const OFFICIAL = {
   ],
   "at": "2026-12-18T16:03:22Z",
   "kick": "2026-12-18T17:30:00.000Z"
+ },
+ "genoa-udinese-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Genoa win",
+   "draw": "Draw",
+   "away": "Udinese win"
+  },
+  "proj": {
+   "home": 0.477,
+   "draw": 0.281,
+   "away": 0.242
+  },
+  "z": {
+   "home": 1.635,
+   "draw": 0.307,
+   "away": -0.062
+  },
+  "lean": "home",
+  "scorePick": "2-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T17:00:00.000Z"
+ },
+ "getafe-levante-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Getafe win",
+   "draw": "Draw",
+   "away": "Levante win"
+  },
+  "proj": {
+   "home": 0.261,
+   "draw": 0.387,
+   "away": 0.352
+  },
+  "z": {
+   "home": 0.911,
+   "draw": 1.898,
+   "away": 1.655
+  },
+  "lean": null,
+  "scorePick": "1-3",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T17:30:00.000Z"
+ },
+ "go-ahead-eagles-ajax-amsterdam-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Go Ahead Eagles win",
+   "draw": "Draw",
+   "away": "Ajax Amsterdam win"
+  },
+  "proj": {
+   "home": 0.323,
+   "draw": 0.256,
+   "away": 0.421
+  },
+  "z": {
+   "home": 1.137,
+   "draw": 0.548,
+   "away": 1.794
+  },
+  "lean": null,
+  "scorePick": "1-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T15:45:00.000Z"
  },
  "lecce-internazionale-2026-12-18": {
   "outs": [
@@ -1131,6 +1411,34 @@ const OFFICIAL = {
   ],
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T01:00:00.000Z"
+ },
+ "nec-nijmegen-ado-den-haag-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "NEC Nijmegen win",
+   "draw": "Draw",
+   "away": "ADO Den Haag win"
+  },
+  "proj": {
+   "home": 0.274,
+   "draw": 0.432,
+   "away": 0.295
+  },
+  "z": {
+   "home": -0.191,
+   "draw": 0.948,
+   "away": -0.007
+  },
+  "lean": null,
+  "scorePick": "1-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T11:15:00.000Z"
  },
  "new-jersey-devils-boston-bruins-2026-12-19": {
   "outs": [
@@ -1475,6 +1783,146 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
+ "psv-eindhoven-pec-zwolle-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "PSV Eindhoven win",
+   "draw": "Draw",
+   "away": "PEC Zwolle win"
+  },
+  "proj": {
+   "home": 0.289,
+   "draw": 0.42,
+   "away": 0.291
+  },
+  "z": {
+   "home": -0.516,
+   "draw": 0.421,
+   "away": -0.494
+  },
+  "lean": null,
+  "scorePick": "1-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T19:00:00.000Z"
+ },
+ "rayo-vallecano-malaga-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Rayo Vallecano win",
+   "draw": "Draw",
+   "away": "Malaga win"
+  },
+  "proj": {
+   "home": 0.21,
+   "draw": 0.581,
+   "away": 0.209
+  },
+  "z": {
+   "home": 1.222,
+   "draw": 3.771,
+   "away": 1.221
+  },
+  "lean": "draw",
+  "scorePick": "1-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T13:00:00.000Z"
+ },
+ "sc-cambuur-fc-groningen-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "SC Cambuur win",
+   "draw": "Draw",
+   "away": "FC Groningen win"
+  },
+  "proj": {
+   "home": 0.307,
+   "draw": 0.206,
+   "away": 0.487
+  },
+  "z": {
+   "home": -0.142,
+   "draw": -1.134,
+   "away": 1.015
+  },
+  "lean": "away",
+  "scorePick": "1-3",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T13:30:00.000Z"
+ },
+ "sc-freiburg-vfb-stuttgart-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "SC Freiburg win",
+   "draw": "Draw",
+   "away": "VfB Stuttgart win"
+  },
+  "proj": {
+   "home": 0.258,
+   "draw": 0.541,
+   "away": 0.201
+  },
+  "z": {
+   "home": -0.102,
+   "draw": 1.753,
+   "away": -0.718
+  },
+  "lean": "draw",
+  "scorePick": "1-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T14:30:00.000Z"
+ },
+ "schalke-04-borussia-monchengladbach-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Schalke 04 win",
+   "draw": "Draw",
+   "away": "Borussia Monchengladbach win"
+  },
+  "proj": {
+   "home": 0.503,
+   "draw": 0.207,
+   "away": 0.29
+  },
+  "z": {
+   "home": 2.387,
+   "draw": 0.167,
+   "away": 1.006
+  },
+  "lean": "home",
+  "scorePick": "4-0",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T18:30:00.000Z"
+ },
  "st-louis-blues-winnipeg-jets-2026-12-15": {
   "outs": [
    "home",
@@ -1557,6 +2005,34 @@ const OFFICIAL = {
   ],
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:00:00.000Z"
+ },
+ "torino-cagliari-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Torino win",
+   "draw": "Draw",
+   "away": "Cagliari win"
+  },
+  "proj": {
+   "home": 0.298,
+   "draw": 0.343,
+   "away": 0.359
+  },
+  "z": {
+   "home": -0.244,
+   "draw": 0.105,
+   "away": 0.22
+  },
+  "lean": null,
+  "scorePick": "1-3",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T14:00:00.000Z"
  },
  "toronto-maple-leafs-tampa-bay-lightning-2026-12-19": {
   "outs": [
@@ -1718,6 +2194,34 @@ const OFFICIAL = {
   ],
   "at": "2026-12-16T14:57:13Z",
   "kick": "2026-12-17T03:00:00.000Z"
+ },
+ "venezia-monza-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Venezia win",
+   "draw": "Draw",
+   "away": "Monza win"
+  },
+  "proj": {
+   "home": 0.24,
+   "draw": 0.321,
+   "away": 0.44
+  },
+  "z": {
+   "home": -0.429,
+   "draw": 0.302,
+   "away": 1.089
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T14:00:00.000Z"
  },
  "washington-capitals-detroit-red-wings-2026-12-17": {
   "outs": [
@@ -2529,7 +3033,7 @@ function presetOptions(pl) {
     const t = new Date(Date.UTC(+g.date.slice(0, 4), +g.date.slice(5, 7) - 1, +g.date.slice(8, 10), +m[1] - (+g.tz || 0), +m[2]));
     const hm = t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), same = t.toDateString() === new Date(g.date + 'T12:00:00').toDateString();
     return same ? hm : `${hm} (${t.toLocaleDateString('en-GB', { weekday: 'short' })})`; };
-  const opt = p => `<option value="${esc(p.id)}">${esc(p.title.replace(/ · [^·]+$/, ''))}${local(p) ? ` · ${esc(local(p))}` : ''}</option>`;
+  const opt = p => `<option value="${esc(p.id)}">${p.game?.sport && p.game.sport !== 'epl' && isFootball(p.game.sport) ? `${esc(SPORTS[p.game.sport].label)}: ` : ''}${esc(p.title.replace(/ · [^·]+$/, ''))}${local(p) ? ` · ${esc(local(p))}` : ''}</option>`;
   const group = (d, lab) => `<optgroup label="${esc(lab)}">${by.get(d).slice().sort((a, b) => String(a.game?.time).localeCompare(String(b.game?.time))).map(opt).join('')}</optgroup>`;
   const nOld = old.reduce((n, d) => n + by.get(d).length, 0);
   return `<option value="">Choose…</option>${shown.map(d => group(d, `${d === today ? 'Today' : d > today ? 'Upcoming' : 'Latest'} · ${presetDay(d)} (${by.get(d).length})`)).join('')}`
@@ -2564,7 +3068,7 @@ ${inp('jersey', 'Jersey #', 'number', p.jersey)}${st ? inp('gs', `${cap(st)} thi
   const quick = ready() ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button data-quick="home">+ ${esc(nm('home'))} season record</button><button data-quick="away">+ ${esc(nm('away'))} season record</button><button data-add="records">+ Other record</button></div>` : `<button data-add="records">+ Add record</button>`;
   $('setupBody').innerHTML = presets + `
   <div class="card">${stepHead(1, 'Teams and kickoff', 'Pick the sport, both teams and when they play.', ready() && g.date)}
-    <div class="grid"><label>Sport<select data-path="sport">${Object.entries(SPORTS).map(([k, p]) => `<option value="${k}"${g.sport === k ? ' selected' : ''}>${p.label}</option>`).join('')}</select></label>
+    <div class="grid"><label>Sport<select data-path="sport">${(o => `<optgroup label="Football">${FOOTBALL.map(o).join('')}</optgroup><optgroup label="Other sports">${Object.keys(SPORTS).filter(k => !isFootball(k)).map(o).join('')}</optgroup>`)(k => `<option value="${k}"${g.sport === k ? ' selected' : ''}>${esc(SPORTS[k].label)}</option>`)}</select></label>
     ${field('home.name', 'Home team', 'text', 'list="teamList" placeholder="Start typing"')}${field('away.name', 'Away team', 'text', 'list="teamList" placeholder="Start typing"')}
     ${field('date', 'Date', 'date')}${field('time', 'Kickoff time (local)', 'time')}</div>
     <details style="margin-top:8px"><summary>More match options</summary><div class="grid" style="margin-top:8px">
@@ -2615,7 +3119,7 @@ $('setupBody').addEventListener('change', e => {
   const t = e.target, p = t.dataset.path;
   if (t.id === 'presetSel' && (t.value === '__showOld' || t.value === '__hideOld')) { presetShowOld = t.value === '__showOld'; renderSetup(); const sel = $('presetSel'); if (sel) { sel.focus(); try { sel.showPicker(); } catch (er) {} } return; }
   if (t.id === 'presetSel' && t.value) { const pr = allPresets().find(x => x.id === t.value); if (pr) { S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = true; renderSetup(); touch(); applyTheme(); renderSportSw(); toast(`Loaded ${pr.title}`); } return; }
-  if (p === 'sport' && SECTIONS[t.value] && SECTIONS[S.game.sport]) { switchSport(t.value); return; }
+  if (p === 'sport' && (SECTIONS[t.value] || isFootball(t.value)) && (SECTIONS[S.game.sport] || isFootball(S.game.sport))) { switchSport(t.value, true); return; }
   if (p === 'sport') { S.game.sport = t.value; const sp = SPORTS[t.value]; if (sp.tz != null) { S.game.tz = sp.tz; S.game.time = sp.time; } renderSetup(); touch(); }
   else if (p === 'custom.draws' || p === 'custom.stat' || p === 'custom.ptsWin') renderSetup();
   else if (t.dataset.k === 'side' && t.closest('[data-list="people"]')) { const open = [...document.querySelectorAll('#setupBody details[open]')].length; renderSetup(); }
@@ -3273,12 +3777,12 @@ $('hist').addEventListener('click', e => {
   persist(true); renderTracker(); run();
 });
 let trSport = null; // the Track record's sport filter: null follows the sport chosen in the sidebar
-const pickSport = p => p.sport || 'epl';
+const pickSport = p => sectionOf(p.sport || 'epl'); // every football league counts under Football
 function renderTracker() {
   calibrate();
   const ALL = S.picks, counts = {}; ALL.forEach(p => { const k = pickSport(p); counts[k] = (counts[k] || 0) + 1; });
   const sports = Object.keys(SECTIONS).filter(k => counts[k]);
-  let sel = trSport ?? (counts[curSport()] ? curSport() : 'all'); if (sel !== 'all' && !counts[sel]) sel = 'all';
+  let sel = trSport ?? (counts[sectionOf(curSport())] ? sectionOf(curSport()) : 'all'); if (sel !== 'all' && !counts[sel]) sel = 'all';
   const PK = sel === 'all' ? ALL : ALL.filter(p => pickSport(p) === sel);
   const sw = $('trSport'); if (sw) sw.innerHTML = sports.length > 1 ? [['all', 'All sports', ALL.length], ...sports.map(k => [k, SECTIONS[k], counts[k]])].map(([k, l, n]) => `<button type="button" role="tab" data-tr-sport="${k}" aria-selected="${sel === k}">${esc(l)} <span class="num">${n}</span></button>`).join('') : '';
   const st = learn(sel === 'all' ? undefined : PK);
@@ -5364,12 +5868,12 @@ document.addEventListener('visibilitychange', () => { if (!SNOW.cv || decorMode(
 let decorKey = '';
 function applyTheme(force = false) {
   const sport = S.game?.sport || 'epl', mode = decorMode(), xmas = isXmas(), light = document.documentElement.dataset.theme === 'light';
-  document.documentElement.dataset.sport = sport;
+  document.documentElement.dataset.sport = sectionOf(sport);
   const key = `${sport}|${mode}|${xmas}|${light}`; if (key === decorKey && !force) return; decorKey = key;
   let el = $('decor'); if (!el) { el = document.createElement('div'); el.id = 'decor'; el.setAttribute('aria-hidden', 'true'); document.body.prepend(el); }
   snowStop(); el.className = mode === 'still' ? 'still' : ''; if (typeof decorChrome === 'function') decorChrome(mode, xmas);
   if (mode === 'off') { el.innerHTML = ''; return; }
-  el.innerHTML = (THEMES[sport] || (() => ''))(xmas); if (typeof moBg === 'function') moBg();
+  el.innerHTML = (THEMES[sectionOf(sport)] || (() => ''))(xmas); if (typeof moBg === 'function') moBg();
   if (xmas) snowStart(el, mode === 'still');
 }
 // the light/dark switch changes snow and line colours
@@ -5713,24 +6217,29 @@ const SPORT_ICON = {
   nfl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="5.5" transform="rotate(-45 12 12)"/><path d="m9 15 6-6M10.5 11.5l2 2M12 10l2 2M9 13l2 2"/></svg>',
   mlb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 4.5q3.5 7.5 0 15M17 4.5q-3.5 7.5 0 15"/><path d="m7.6 7.5 1.4-.6M8.4 10.5l1.5-.3M8.4 13.5l1.5.3M7.6 16.5l1.4.6M16.4 7.5 15 6.9M15.6 10.5l-1.5-.3M15.6 13.5l-1.5.3M16.4 16.5 15 17.1"/></svg>'
 };
-const curSport = () => SECTIONS[S.game?.sport] ? S.game.sport : 'epl';
+const curSport = () => SECTIONS[S.game?.sport] || isFootball(S.game?.sport) ? S.game.sport : 'epl';
 
 // each sport keeps its own match: switching away stores it, switching back restores it
-function switchSport(sp) {
-  if (!SECTIONS[sp] || sp === S.game.sport) return;
+// exact: a football league chosen by name; without it the Football button returns to the last league used
+function switchSport(sp, exact = false) {
+  if (!SPORTS[sp] || (!SECTIONS[sp] && !isFootball(sp)) || sp === S.game.sport) return;
+  if (!exact && sp === 'epl' && isFootball(S.game.sport)) return;
   let st = {}; try { st = JSON.parse(localStorage.getItem(GAMES_KEY) || '{}'); } catch (e) {}
   st[S.game.sport] = S.game;
-  const pr = allPresets().find(p => (p.game?.sport || 'epl') === sp);
+  if (!exact && sp === 'epl' && isFootball(st.__foot)) sp = st.__foot;
+  if (isFootball(sp)) st.__foot = sp;
+  const pr = allPresets().filter(p => (p.game?.sport || 'epl') === sp && !p.game?.custom?.league).pop();
   S.game = st[sp] ? loadGame(st[sp]) : pr ? loadGame(clone(pr.game)) : blank(sp);
   try { localStorage.setItem(GAMES_KEY, JSON.stringify(st)); } catch (e) {}
   whyTab = null; persist(); renderAllViews(); renderSportSw();
-  toast(`${SECTIONS[sp]}: ${SPORTS[sp].label}`);
+  toast(`${SECTIONS[sectionOf(sp)]}: ${SPORTS[sp].label}`);
 }
 function renderSportSw() {
   const el = $('sportSw'); if (!el) return; const c = curSport();
-  el.innerHTML = Object.entries(SECTIONS).map(([k, l]) => `<button data-sport="${k}"${k === c ? ' aria-pressed="true"' : ' aria-pressed="false"'} title="${l} (${SPORTS[k].label})">${SPORT_ICON[k]}<span>${k === 'epl' ? 'EPL' : SPORTS[k].label}</span></button>`).join('');
+  // the Football button shows the league in use (EPL, Liga, BL, SA, L1, ERE)
+  el.innerHTML = Object.entries(SECTIONS).map(([k, l]) => { const lg = k === 'epl' && isFootball(c) ? c : k; return `<button data-sport="${k}"${k === sectionOf(c) ? ' aria-pressed="true"' : ' aria-pressed="false"'} title="${l} (${SPORTS[lg].label})">${SPORT_ICON[k]}<span>${k === 'epl' ? SPORTS[lg].short || 'EPL' : SPORTS[k].label}</span></button>`; }).join('');
 }
-document.addEventListener('click', e => { const b = e.target.closest('#sportSw [data-sport]'); if (b) switchSport(b.dataset.sport); });
+document.addEventListener('click', e => { const b = e.target.closest('#sportSw [data-sport]'); if (b) switchSport(b.dataset.sport); const l = e.target.closest('[data-league]'); if (l) switchSport(l.dataset.league, true); });
 
 // the coach of a team, added to Setup's people list once
 function addCoach(side) {
@@ -5773,10 +6282,10 @@ function renderLeague() {
     start && ['Season started', nice(start), daysSince(start) != null ? `${daysSince(start)} days ago` : ''],
     L?.next && ['Next season', nice(L.next), L.nextNote || ''],
     L && [`${L.champWhat} champion`, L.champ, nice(L.champDate)],
-    ['Teams', String(teams.length), L ? `${teams.filter(([n]) => L.teams[n]?.coach).length} with a ${L.coachWord.toLowerCase()} listed` : 'Premier League 2026–27']
+    ['Teams', String(teams.length), L ? `${teams.filter(([n]) => L.teams[n]?.coach).length} with a ${L.coachWord.toLowerCase()} listed` : `${SPORTS[sp].label} 2026–27`]
   ].filter(Boolean);
   $('leagueBody').innerHTML = `<section class="lhero lh-${sp}">
-      <div class="lh-txt"><p class="lh-kick">${SPORT_ICON[sp]}${SECTIONS[sp]}</p><h1>${esc(L?.name || 'Premier League')}</h1><p class="lh-sub">${esc(L?.season || '2026–27 season')} · coaches, venues and the dates that come back in every decode</p></div>
+      <div class="lh-txt"><p class="lh-kick">${SPORT_ICON[sectionOf(sp)]}${SECTIONS[sectionOf(sp)]}</p><h1>${esc(L?.name || SPORTS[sp].label)}</h1>${isFootball(sp) ? `<div class="lh-leagues" role="group" aria-label="League">${FOOTBALL.map(k => `<button type="button" data-league="${k}" aria-pressed="${k === sp}">${esc(SPORTS[k].label)}</button>`).join('')}</div>` : ''}<p class="lh-sub">${esc(L?.season || '2026–27 season')} · coaches, venues and the dates that come back in every decode</p></div>
       <dl class="lh-facts">${facts.map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('')}</dl></section>
     <div class="lbar"><input id="teamQ" type="search" placeholder="Search team, city${L ? `, ${L.coachWord.toLowerCase()}` : ''} or ${L ? L.venueWord.toLowerCase() : 'stadium'}" value="${esc(teamQ)}" aria-label="Search teams">
       <span class="muted small">${shown.length} of ${teams.length}</span></div>
@@ -6298,7 +6807,7 @@ function watchHeadline() {
 /* js/app/today.js */
 /* ---------- Today: the landing page. The next game up, then every game of the coming day with its official pick,
    then the record. Picks come from OFFICIAL (frozen with the default settings), so nothing is decoded here. ---------- */
-const TODAY_SPORT_ORDER = ['nhl', 'epl', 'nfl', 'mlb'];
+const TODAY_SPORT_ORDER = ['nhl', 'epl', 'laliga', 'bundesliga', 'seriea', 'ligue1', 'eredivisie', 'nfl', 'mlb'];
 function todayKick(p) {
   const F = typeof OFFICIAL === 'object' && OFFICIAL[p.id]; if (F?.kick) return Date.parse(F.kick);
   const g = p.game || {}, m = /^(\d{1,2}):(\d{2})$/.exec(g.time || ''); if (!g.date) return NaN;
@@ -6309,7 +6818,7 @@ const todayDay = t => { const d = new Date(t), n = new Date(), dd = Math.round((
   return dd === 0 ? 'Today' : dd === 1 ? 'Tomorrow' : dd === -1 ? 'Yesterday' : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
 function todayGames() {
   const now = Date.now();
-  const all = allPresets().filter(p => !p.game?.custom?.league && SECTIONS[p.game?.sport || 'epl']).map(p => ({ p, t: todayKick(p), F: typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null })).filter(x => !isNaN(x.t));
+  const all = allPresets().filter(p => !p.game?.custom?.league && (SECTIONS[p.game?.sport || 'epl'] || isFootball(p.game?.sport))).map(p => ({ p, t: todayKick(p), F: typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null })).filter(x => !isNaN(x.t));
   // games from 3 h ago (still being played) up to the end of the next 36 h; if none, the next day that has games
   let list = all.filter(x => x.t > now - 4 * 3600e3 && x.t < now + 36 * 3600e3); // from 4 h ago, so a finished game stays a while with its final score
   if (!list.length) { const next = all.filter(x => x.t > now).sort((a, b) => a.t - b.t)[0]; if (next) list = all.filter(x => new Date(x.t).toDateString() === new Date(next.t).toDateString()); }
@@ -6341,7 +6850,7 @@ function renderToday() {
       : '<div class="td-pick"><span class="td-k">Pick</span><b class="muted">Open to decode</b></div>';
     const extra = pk && (pk.score || pk.scorer) ? `<div class="td-extra">${pk.score ? `<span><span class="td-k">Score</span>${esc(pk.score)}</span>` : ''}${pk.scorer ? `<span><span class="td-k">Scorer</span>${esc(pk.scorer)}</span>` : ''}</div>` : '';
     return `<button type="button" class="td-card${big ? ' td-big' : ''}" data-today="${esc(x.p.id)}">
-      <div class="td-top"><span class="td-sp">${SPORT_ICON[sp] || ''}${esc(SPORTS[sp]?.label || sp.toUpperCase())}</span><span class="td-when">${when}</span></div>
+      <div class="td-top"><span class="td-sp">${SPORT_ICON[sectionOf(sp)] || ''}${esc(SPORTS[sp]?.label || sp.toUpperCase())}</span><span class="td-when">${when}</span></div>
       <div class="td-teams"><span class="td-tm">${todayLogo(sp, h, 'td-logo')}<b>${esc(h)}</b>${num(lv?.hs, 0)}</span><span class="td-vs">vs</span><span class="td-tm">${todayLogo(sp, a, 'td-logo')}<b>${esc(a)}</b>${num(lv?.as, 1)}</span></div>
       ${pickTxt}${extra}${big ? '<span class="td-open">Open the decode →</span>' : ''}</button>`;
   };
@@ -6352,10 +6861,10 @@ function renderToday() {
   const kpi = (v, l) => `<div class="td-kpi"><b>${v}</b><span>${l}</span></div>`;
   const others = list.filter(x => x !== next), bySport = TODAY_SPORT_ORDER.map(sp => [sp, others.filter(x => (x.p.game.sport || 'epl') === sp)]).filter(([, a]) => a.length);
   el.innerHTML = `
-    <header class="td-head"><div><h1>Today's picks</h1><p>Gematria decodes for every NHL, Premier League and NFL game, made with your settings. Tap a game to see why.</p></div></header>
+    <header class="td-head"><div><h1>Today's picks</h1><p>Gematria decodes for every NHL, European football and NFL game, made with your settings. Tap a game to see why.</p></div></header>
     ${typeof npHTML === 'function' ? npHTML() : ''}
     ${next ? `<section class="td-next"><h2 class="td-h">Next up</h2>${card(next, true)}</section>` : '<p class="empty">No games in the next day and a half.</p>'}
-    ${bySport.map(([sp, a]) => `<section class="td-sec"><h2 class="td-h">${SPORT_ICON[sp] || ''}${esc(SECTIONS[sp])} <span class="muted">${a.length}</span></h2><div class="td-grid">${a.map(x => card(x)).join('')}</div></section>`).join('')}
+    ${bySport.map(([sp, a]) => `<section class="td-sec"><h2 class="td-h">${SPORT_ICON[sectionOf(sp)] || ''}${esc(isFootball(sp) ? SPORTS[sp].label : SECTIONS[sp])} <span class="muted">${a.length}</span></h2><div class="td-grid">${a.map(x => card(x)).join('')}</div></section>`).join('')}
     <section class="td-sec"><h2 class="td-h">Record so far</h2><div class="td-kpis">
       ${kpi(done.length ? `${tops} of ${done.length}` : '–', 'Top pick won')}${kpi(leaned.length ? `${lh} of ${leaned.length}` : '–', 'Clear leans won')}${kpi(sc.length ? `${sh} of ${sc.length}` : '–', 'Scorer picks scored')}${(() => { const m = typeof myScored === 'function' ? myScored() : []; return m.length ? kpi(`${m.filter(x => myTop(x.e) === x.result).length} of ${m.length}`, 'Your settings: top pick won') : ''; })()}</div>
       <a class="td-more" href="#record">Full track record →</a></section>
@@ -6459,6 +6968,8 @@ function myRecordHTML(sport) {
    the page is being played. Only adds the score and status to the cards; picks and the decode never change. ---------- */
 const LIVE = {};
 const LIVE_PATHS = { nhl: ['hockey/nhl'], nfl: ['football/nfl'], mlb: ['baseball/mlb'],
+  laliga: ['soccer/esp.1', 'soccer/esp.copa_del_rey', 'soccer/uefa.champions', 'soccer/uefa.europa'], bundesliga: ['soccer/ger.1', 'soccer/ger.dfb_pokal', 'soccer/uefa.champions', 'soccer/uefa.europa'],
+  seriea: ['soccer/ita.1', 'soccer/ita.coppa_italia', 'soccer/uefa.champions', 'soccer/uefa.europa'], ligue1: ['soccer/fra.1', 'soccer/uefa.champions', 'soccer/uefa.europa'], eredivisie: ['soccer/ned.1', 'soccer/uefa.champions', 'soccer/uefa.europa'],
   epl: ['soccer/eng.1', 'soccer/eng.fa', 'soccer/eng.league_cup', 'soccer/ita.1', 'soccer/ger.1', 'soccer/esp.1', 'soccer/fra.1', 'soccer/uefa.champions', 'soccer/uefa.europa'] };
 let liveT = null, liveBusy = false;
 const liveFold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b(a?fc|cf|ac|sc)\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -6561,7 +7072,7 @@ function moneyHTML() {
   const bar = (lab, k, m) => { const [a, b] = m.rows, sum = (a[k] + b[k]) || 1, w = a[k] / sum * 100;
     return `<div class="mn-row"><span class="mn-k">${lab}</span><span class="mn-v">${a[k]}%</span><span class="mn-bar"><i style="width:${w.toFixed(1)}%;background:${sideCol(a.sel)}"></i><i style="width:${(100 - w).toFixed(1)}%;background:${sideCol(b.sel)}"></i></span><span class="mn-v">${b[k]}%</span></div>`; };
   const ml = e.markets.find(m => m.name === 'Moneyline'), tot = e.markets.find(m => m.name === 'Total');
-  const bestML = g.sport !== 'epl' && ml ? moneyBest(ml) : null, bestT = tot ? moneyBest(tot) : null; // soccer has no draw split, so no estimate there
+  const bestML = !isFootball(g.sport) && ml ? moneyBest(ml) : null, bestT = tot ? moneyBest(tot) : null; // soccer has no draw split, so no estimate there
   const best = bestML || bestT ? `By our estimate, the sportsbook does best if ${[bestML && `${moneyShort(bestML.sel)} win${/s$/.test(moneyShort(bestML.sel)) ? '' : 's'}`, bestT && `the game goes ${/^over/i.test(bestT.sel) ? 'over' : 'under'} ${bestT.sel.replace(/^\D+/, '')}`].filter(Boolean).join(' and ')}.` : '';
   const upd = MONEY_DATA.updated ? new Date(MONEY_DATA.updated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
   return `<div id="moneyCard" class="mn">
