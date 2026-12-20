@@ -927,6 +927,11 @@ html.ps-lock{overflow:hidden}
 .set-btns .warn{border-color:#e5484d;color:#e5484d}
 .set-note{margin-top:8px}
 @media (max-width:720px){.setcard .setgroup{grid-template-columns:1fr;gap:10px}.tg-grid{grid-template-columns:1fr}.setnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.setnav a{flex:none}}
+/* the overlay's first moment, while the decode runs (analyzing.js fxPrelude) */
+.fx-wait{display:grid;place-items:center}
+.fx-wait svg{width:34%;height:34%;fill:none;stroke:var(--accent);stroke-width:.7;opacity:.85;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 60%,transparent));animation:fxWait 2.4s linear infinite}
+@keyframes fxWait{from{rotate:0deg;scale:.94}50%{scale:1.04}to{rotate:360deg;scale:.94}}
+@media (prefers-reduced-motion:reduce){.fx-wait svg{animation:none}}
 /* css/theme.css */
 /* Sport themes: decorations behind the page (js/app/theme.js). They sit under the cards and never take clicks. */
 :root{--decor-line:rgba(255,255,255,.9);--pitch-ink:#ffffff;--decor-a:.5}

@@ -77,14 +77,30 @@ function fxSprite(col) {
   x.putImageData(d, 0, 0); FX_SPR.set(col, im); return im;
 }
 
+/* the moment a match is picked, the overlay opens with a turning seal while the decode runs off the main thread;
+   playAnalyzing then takes the same overlay over, so the click answers at once and nothing pops in twice */
+let FX_PRE = null;
+function fxPrelude(title) {
+  if (FX || FX_PRE || motionOff()) return null;
+  const size = Math.max(260, Math.min(innerWidth - 24, innerHeight - 150, 700)), el = document.createElement('div');
+  const ring = [0, 60, 120, 180, 240, 300].map(a => `<circle cx="${(50 + 14 * Math.cos(a * Math.PI / 180)).toFixed(2)}" cy="${(50 + 14 * Math.sin(a * Math.PI / 180)).toFixed(2)}" r="14"/>`).join('');
+  el.className = 'fx fx-pre'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Analyzing the decode');
+  el.innerHTML = `<div class="fx-in"><div class="fx-top">${esc(title)}</div><div class="fx-wait" style="width:${size}px;height:${size}px"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="14"/>${ring}<circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="31"/></svg></div>
+    <div class="fx-steps">${['Scan', 'Ciphers', 'Linking'].map((s, i) => `<span data-i="${i}"${i ? '' : ' class="on"'}>${s}</span>`).join('')}</div></div>`;
+  el.addEventListener('click', () => { el.dataset.skip = '1'; });
+  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
+  return (FX_PRE = el);
+}
 function playAnalyzing() {
   if (FX || !R || !R.outs?.length || !S.game.home.name) return;
   try { sessionStorage.setItem('gpFxSeen', '1'); } catch (e) {}
-  const D = fxData(), el = document.createElement('div');
-  el.className = 'fx'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Analyzing the decode');
+  const pre = FX_PRE; FX_PRE = null;
+  if (pre?.dataset.skip) { pre.classList.add('out'); setTimeout(() => pre.remove(), 360); if (view !== 'prediction') location.hash = '#prediction'; return; }
+  const D = fxData(), el = pre || document.createElement('div');
+  el.className = 'fx' + (pre ? ' on' : ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Analyzing the decode');
   el.innerHTML = `<div class="fx-in"><div class="fx-top">${esc(D.title)}</div><canvas class="fx-cv" aria-hidden="true"></canvas>
     <div class="fx-steps">${['Scan', 'Ciphers', 'Linking'].map((s, i) => `<span data-i="${i}">${s}</span>`).join('')}</div></div><button class="fx-skip" type="button">Skip</button>`;
-  document.body.appendChild(el); setTimeout(() => { if (!el.classList.contains('out')) document.body.classList.add('fx-open'); }, 350);
+  if (!pre) document.body.appendChild(el); setTimeout(() => { if (!el.classList.contains('out')) document.body.classList.add('fx-open'); }, 350);
   const cv = el.querySelector('canvas'), ctx = cv.getContext('2d', { alpha: true, desynchronized: true }), steps = [...el.querySelectorAll('.fx-steps span')];
   let C = fxColors(), size = 0, dpr = 1, raf = 0, t0 = 0, done = false, lastSi = -1, L = {};
   // canvas pixels are capped: about 700 px wide at 1.5x density at most
@@ -374,3 +390,26 @@ function playAnalyzing() {
     ctx.globalAlpha = 1;
   }
 }
+
+/* ---------- the decode engine in a background thread (same engine file, same result), so a big decode never
+   freezes the page or the animation. Falls back to the main thread if workers are not available. ---------- */
+let ENG_W = null, ENG_N = 0; const ENG_Q = new Map();
+function engWorker() {
+  if (ENG_W !== null) return ENG_W;
+  try {
+    const src = document.querySelector('script[src*="build/code1.js"]')?.src; if (!src || typeof Worker === 'undefined') return (ENG_W = false);
+    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
+    ENG_W = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
+    ENG_W.onmessage = e => { const q = ENG_Q.get(e.data.id); if (!q) return; ENG_Q.delete(e.data.id); e.data.err ? q.bad(new Error(e.data.err)) : q.ok(e.data.r); };
+    ENG_W.onerror = () => { for (const q of ENG_Q.values()) q.bad(new Error('worker')); ENG_Q.clear(); ENG_W = false; };
+  } catch (e) { ENG_W = false; }
+  return ENG_W;
+}
+function analyzeAsync(g, st) {
+  const w = engWorker();
+  const local = () => GE.analyze(g, st);
+  if (!w) return Promise.resolve().then(local);
+  return new Promise((ok, bad) => { const id = ++ENG_N; ENG_Q.set(id, { ok, bad }); try { w.postMessage({ id, g, st }); } catch (e) { ENG_Q.delete(id); bad(e); } }).catch(local);
+}
+// start the worker (and load the engine file in it) once the page is idle, so the first pick is quick too
+setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => engWorker()), 1500);
