@@ -584,7 +584,7 @@ function analyze(g, s) {
       const who = `${r.who || nameOf(r.side)}${r.split ? ` (${r.split})` : ''}`;
       const res = o === r.side ? 'W' : o === 'draw' ? 'D' : 'L';
       const w = +r.w, dd = +r.d, l = +r.l, ot = +r.o, ti = +r.t;
-      const push = (f, n, t, alt = 1) => L.push({ key: `${i}|${f}|${n}`, n, t: `${who} ${t}`, alt });
+      const push = (f, n, t, alt = 1) => L.push({ key: `${i}|${f}|${n}`, n, t: `${who} ${t}`, alt, side: r.side });
       const useO = s.otl && has(r.o);
       if (has(r.w)) res === 'W' ? push('w', w + 1, `can improve to ${w + 1} wins`) : push('w', w, `can stay on ${w} wins`);
       if (s.draws && has(r.d)) res === 'D' ? push('d', dd + 1, `can reach ${dd + 1} draws`) : push('d', dd, `can stay on ${dd} draws`);
@@ -634,7 +634,9 @@ function analyze(g, s) {
       let sum = 0, k = 0;
       for (const c in byCat) { const ws = byCat[c].sort((x, y) => y - x); sum += ws[0] + 0.35 * ws.slice(1).reduce((x, y) => x + y, 0); k++; }
       const conv = 1 + 0.25 * Math.min(k - 1, 4);
-      r = { base: sum * conv + chainB, k, conv, nh: sc.hits.length, chains: sc.hits.filter(h => h.chainWith).length, keys: [...keys] };
+      // owners of team-name hits (name, nickname, city): such a hit on that same team's record counts more (strength below)
+      const own = [...new Set(sc.hits.filter(h => h.cat === 'team' && h.owner).map(h => h.owner))];
+      r = { base: sum * conv + chainB, k, conv, nh: sc.hits.length, chains: sc.hits.filter(h => h.chainWith).length, keys: [...keys], own };
     }
     m.set(ck, r); return r;
   }
@@ -643,10 +645,12 @@ function analyze(g, s) {
     for (let i = 0; i < list.length; i++) {
       const e = list[i], n = nums ? nums[i] : e.n, inf = numInfo(n, win, sfn);
       if (!inf) { if (!fast) per.push(null); continue; }
-      const v = (e.share ?? 1) * inf.base;
+      // a team's own name/nickname/city landing on its own record ("Bolts" = 31, the 11th prime, on Tampa's 11 losses): ×1.5 (user's choice, 20 Dec 2026)
+      const ownT = e.side && inf.own.includes(e.side);
+      const v = (e.share ?? 1) * inf.base * (ownT ? 1.5 : 1);
       C += v; links += inf.nh;
       for (const key of inf.keys) src.set(key, (src.get(key) || 0) + 1);
-      if (!fast) per.push({ v, k: inf.k, conv: inf.conv, chains: inf.chains });
+      if (!fast) per.push({ v, k: inf.k, conv: inf.conv, chains: inf.chains, ownT });
     }
     let web = 0; const webSrc = [];
     for (const [key, cnt] of src) if (cnt > 1) { web += 0.75 * (cnt - 1); if (!fast) webSrc.push({ key, count: cnt }); }
