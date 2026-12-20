@@ -19,7 +19,7 @@ function todayGames() {
 }
 function todayPick(x) { // your settings' pick (mypicks.js) when there is one, else the official one
   const O = x.F?.proj ? x.F : null, M = typeof MY === 'object' && MY[x.p.id]?.proj ? MY[x.p.id] : null, F = M || O; if (!F) return null;
-  const tp = E => E.outs.slice().sort((a, b) => E.proj[b] - E.proj[a])[0], top = tp(F), otop = O && tp(O);
+  const top = pickTop(F, M ? S.set.drawGap ?? 10 : 10), otop = O && pickTop(O, 10);
   return { top, label: F.labels[top].replace(/ win$/, ''), share: F.proj[top], lean: F.lean, score: F.scorePick, scorer: F.scorer, F, mine: !!M,
     offLabel: M && O && otop !== top ? O.labels[otop].replace(/ win$/, '') : '' };
 }
@@ -48,7 +48,7 @@ function renderToday() {
       ${pickTxt}${extra}${big ? '<span class="td-open">Open the decode →</span>' : ''}</button>`;
   };
   // record from the track record: clear picks and all top picks
-  const done = (S.picks || []).filter(p => p.result && p.proj), tops = done.filter(p => p.outs.slice().sort((a, b) => p.proj[b] - p.proj[a])[0] === p.result).length;
+  const done = (S.picks || []).filter(p => p.result && p.proj), tops = done.filter(p => pickTop(p, 10) === p.result).length;
   const leaned = done.filter(p => p.lean), lh = leaned.filter(p => p.lean === p.result).length;
   const sc = (S.picks || []).filter(p => p.scorer && p.scored != null), sh = sc.filter(p => p.scored).length;
   const kpi = (v, l) => `<div class="td-kpi"><b>${v}</b><span>${l}</span></div>`;
