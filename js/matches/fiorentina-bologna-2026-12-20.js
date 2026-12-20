@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "fiorentina-bologna-2026-12-20",
  "title": "Fiorentina vs Bologna · Sun 20 Dec 2026",
- "notes": "Serie A, Sun 20 Dec 2026 12:30pm (CET) at the Stadio Artemio Franchi. Fiorentina 17th (12 pts, 3-3-9); last three: L 0-1 at Udinese (29/11), W 3-1 vs Cagliari (07/12), L 0-1 at Parma (13/12). Bologna 8th (22 pts, 6-4-5); last three: D 0-0 at Venezia (27/11), W 1-0 vs AS Roma (04/12), L 1-2 at Como (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Fiorentina, Bologna (no earlier match file). Added automatically by the daily job.",
+ "notes": "Serie A, Sun 20 Dec 2026 12:30pm (CET) at the Stadio Artemio Franchi. Fiorentina 17th (12 pts, 3-3-9); last three: L 0-1 at Udinese (29/11), W 3-1 vs Cagliari (07/12), L 0-1 at Parma (13/12). Bologna 8th (25 pts, 6-4-5); last three: D 0-0 at Venezia (27/11), W 1-0 vs AS Roma (04/12), L 1-2 at Como (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Fiorentina, Bologna (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "seriea",
   "date": "2026-12-20",
@@ -104,7 +104,7 @@ PRESETS.push({
    },
    {
     "label": "Bologna points",
-    "value": 22
+    "value": 25
    }
   ]
  }
