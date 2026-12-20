@@ -1479,6 +1479,35 @@ main,.strip{position:relative;z-index:1}
 .msw.drag .msw-thumb{transition:none;box-shadow:0 0 20px color-mix(in srgb,var(--accent) 85%,transparent),0 0 52px color-mix(in srgb,var(--accent) 45%,transparent)}
 @media (prefers-reduced-motion:reduce){.msw-thumb{transition:none}}
 @media (max-width:640px){.msw-row{padding-top:10px}.msw{width:100%}}
+
+/* ===== Tab rows in the site's glow style (Decode tabs, result tabs, map filters, other pill rows) ===== */
+.dtabs,.pills,.webbar .seg{--trk:color-mix(in srgb,var(--accent) 26%,var(--line));
+  background:radial-gradient(130px 60px at var(--mx,-200px) 50%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 75%),var(--bg-1)!important}
+.dtabs{display:flex;width:max-content;max-width:calc(100% - 2*var(--s3));gap:2px;margin:var(--s3) var(--s3) 0;padding:5px!important;border:1px solid var(--trk)!important;border-radius:999px;
+  overflow-x:auto;box-shadow:0 0 28px -12px color-mix(in srgb,var(--accent) 55%,transparent)}
+.dtabs button{position:relative;z-index:1;flex:none;white-space:nowrap;min-height:38px;padding:0 18px;border-radius:999px!important;font-size:var(--t-14);transition:color .25s}
+.dtabs .mark{top:5px;bottom:5px;left:0;height:auto;z-index:0;border-radius:999px;transform-origin:center;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 85%,#fff),var(--accent));
+  box-shadow:0 0 14px color-mix(in srgb,var(--accent) 70%,transparent),0 0 34px color-mix(in srgb,var(--accent) 32%,transparent);
+  transition:transform .42s cubic-bezier(.2,.9,.25,1.12),width .42s cubic-bezier(.2,.9,.25,1)}
+.dtabs button[aria-selected=true]{color:var(--bg-0)!important}
+@media (hover:hover) and (pointer:fine){.dtabs button:hover{background:transparent!important;color:var(--ink)}.dtabs button[aria-selected=true]:hover{color:var(--bg-0)}}
+.pills{display:inline-flex!important;width:auto!important;max-width:100%;gap:2px!important;padding:4px!important;border:1px solid var(--trk)!important;border-radius:999px!important;overflow-x:auto;scrollbar-width:none}
+.pills button{flex:none;white-space:nowrap;min-height:34px!important;padding:0 16px!important;border-radius:999px!important;font-size:var(--t-14);transition:color .25s}
+.pills.mo-glbox>.mo-gl,.webbar .seg.mo-glbox>.mo-gl{top:4px;bottom:4px;height:auto!important;border-radius:999px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 85%,#fff),var(--accent));
+  box-shadow:0 0 12px color-mix(in srgb,var(--accent) 65%,transparent),0 0 28px color-mix(in srgb,var(--accent) 28%,transparent)}
+.pills.mo-glbox>.mo-gl{transform:translateX(0)}
+.pills.mo-glbox button,.webbar .seg.mo-glbox button{position:relative;z-index:1;background:transparent!important}
+.pills button[aria-selected=true],.webbar .seg button[aria-pressed=true]{color:var(--bg-0)!important}
+.webbar .seg{position:relative;gap:2px;padding:4px;border:1px solid var(--trk)!important;border-radius:999px!important;overflow:visible!important}
+.webbar .seg button{min-height:32px!important;padding:0 14px!important;border-radius:999px!important;border-left:0!important;transition:color .25s}
+.webbar .seg.mo-glbox>.mo-gl{top:0}
+.webbar .wfull,.mm-fbar .seg button{border-radius:999px!important}
+.mm-fbar .seg{padding:4px;border:1px solid var(--trk);border-radius:999px;background:var(--bg-1)}
+@media (hover:hover) and (pointer:fine){.pills button:hover,.webbar .seg button:hover{color:var(--ink)}.pills button[aria-selected=true]:hover,.webbar .seg button[aria-pressed=true]:hover{color:var(--bg-0)}}
+@media (prefers-reduced-motion:reduce){.dtabs .mark{transition:none}}
+@media (max-width:640px){.dtabs{max-width:calc(100% - 2*var(--s2));margin:var(--s2) var(--s2) 0}.dtabs{scrollbar-width:none}.dtabs::-webkit-scrollbar{display:none}.dtabs button{padding:0 13px}}
 /* css/motion-big.css */
 /* ---------- big motions (js/app/motion-big.js) ---------- */
 #moBg .mb-guard{position:absolute;inset:0;width:100%;height:100%}
