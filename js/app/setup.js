@@ -23,20 +23,46 @@ function pkDayLabel(d) {
   const wd = t.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   return dd === 0 ? ['Today', wd] : dd === 1 ? ['Tomorrow', wd] : dd === -1 ? ['Yesterday', wd] : [t.toLocaleDateString('en-GB', { weekday: 'short' }), t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })];
 }
-function pkGridHTML(pl) {
-  const by = pkDays(pl), list = (by.get(pkDay) || []).filter(p => (pkLg === 'all' || (p.game?.sport || 'epl') === pkLg)
+/* each card shows the pick the Decode page gives: the game decoded with your settings (same as Today), worked out in idle time */
+const pkMine = {};
+function pkPick(p) {
+  const sig = mySig(), c = pkMine[p.id]; if (c && c.sig === sig) return c.d;
+  return null;
+}
+function pkDecode(p) { // like myDecode, without rounding, so the % matches the Decode page exactly
+  const g = loadGame(clone(p.game)), keep = S.game; let st;
+  S.game = g; try { st = engineSettings(); } finally { S.game = keep; }
+  const X = GE.analyze(g, st); if (X.error || !X.outs) return null;
+  const f = k => Object.fromEntries(X.outs.map(o => [o, k(X.outcomes[o])]));
+  return { outs: X.outs, labels: f(x => x.label), proj: f(x => x.proj), lean: X.lean || null };
+}
+let pkBusy = false;
+function pkQueue(list) {
+  if (pkBusy) return; const todo = list.filter(p => !pkPick(p)); if (!todo.length) return;
+  pkBusy = true; const sig = mySig(), idle = window.requestIdleCallback || (f => setTimeout(f, 60));
+  const step = () => {
+    const p = todo.shift();
+    if (p) { try { const d = pkDecode(p); pkMine[p.id] = { sig, d: d || { outs: [], proj: null } }; } catch (e) { pkMine[p.id] = { sig, d: { outs: [], proj: null } }; }
+      const el = document.querySelector(`.pk-card[data-load="${CSS.escape(p.id)}"]`); if (el) { const tmp = document.createElement('div'); tmp.innerHTML = pkGridHTML([p], true); el.replaceWith(tmp.firstElementChild); } }
+    if (todo.length) idle(step, { timeout: 600 }); else pkBusy = false;
+  };
+  idle(step, { timeout: 600 });
+}
+function pkGridHTML(pl, one) {
+  const by = pkDays(pl), list = one ? pl : (by.get(pkDay) || []).filter(p => (pkLg === 'all' || (p.game?.sport || 'epl') === pkLg)
     && (!pkQ || `${p.game?.home?.name} ${p.game?.away?.name} ${p.game?.home?.aliases || ''} ${p.game?.away?.aliases || ''}`.toLowerCase().includes(pkQ.toLowerCase())))
     .sort((a, b) => pkKick(a) - pkKick(b));
+  if (!one) pkQueue(list);
   if (!list.length) return `<p class="pk-none">${pkQ ? 'No team matches your search.' : 'No games here.'}</p>`;
   const g = S.game, now = Date.now();
   return list.map(p => {
-    const G = p.game, sp = G.sport || 'epl', t = pkKick(p), F = typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null;
+    const G = p.game, sp = G.sport || 'epl', t = pkKick(p), F = pkPick(p);
     const top = F?.proj ? F.outs.slice().sort((a, b) => F.proj[b] - F.proj[a])[0] : null;
     const res = typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS.find(r => r.id === p.id) : null, cur = G.home.name === g.home.name && G.away.name === g.away.name && G.date === g.date;
     const live = t <= now && t > now - 2.5 * 3600e3 && !res;
     const when = res ? `<span class="pk-ft">${res.h}–${res.a} FT</span>` : live ? '<span class="pk-live">Live</span>' : `<span>${todayTime(t)}</span>`;
     const won = res && top ? (res.h > res.a ? 'home' : res.h < res.a ? 'away' : 'draw') === top : null;
-    const pick = top ? `<span class="pk-pick${F.lean ? ' lean' : ''}${won === true ? ' ok' : won === false ? ' no' : ''}">${won === true ? '✓ ' : won === false ? '✗ ' : ''}<i>${esc(F.labels[top].replace(/ win$/, ''))}</i><b>${Math.round(F.proj[top] * 100)}%</b></span>` : '<span class="pk-pick muted">Not decoded yet</span>';
+    const pick = !F ? '<span class="pk-pick muted">Decoding…</span>' : top ? `<span class="pk-pick${F.lean ? ' lean' : ''}${won === true ? ' ok' : won === false ? ' no' : ''}">${won === true ? '✓ ' : won === false ? '✗ ' : ''}<i>${esc(F.labels[top].replace(/ win$/, ''))}</i><b>${Math.round(F.proj[top] * 100)}%</b></span>` : '<span class="pk-pick muted">Not decoded yet</span>';
     const tm = side => `<span class="pk-tm">${todayLogo(sp, G[side].name, 'pk-logo')}<b>${esc(G[side].name)}</b></span>`;
     return `<button type="button" class="pk-card${cur ? ' on' : ''}" data-load="${esc(p.id)}" aria-pressed="${cur}">
       <span class="pk-top">${isFootball(sp) ? `<span class="pk-lg">${esc(SPORTS[sp].label)}</span>` : `<span class="pk-lg">${esc(SPORTS[sp]?.label || sp)}</span>`}${when}</span>
