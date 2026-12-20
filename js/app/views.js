@@ -8,6 +8,12 @@ function renderCtx() {
   const el = $('ctx'); if (!el) return;
   el.innerHTML = ready() ? `<b>${esc(nm('home'))} vs ${esc(nm('away'))}</b><span>${esc(R?.dateLabel || S.game.date)}${S.game.time ? `, ${esc(S.game.time)}` : ''}${SPORTS[S.game.sport] ? `, ${esc(SPORTS[S.game.sport].label)}` : ''}</span>` : '<b>No match loaded</b><span>Load a match file or pick two teams</span>';
 }
+// Decode and Players are drawn from the decode (R), your settings and the theme: when none changed since the page was
+// last drawn, switching back just shows it again instead of rebuilding it
+const vDrawn = {};
+const vKey = () => R ? [R.__vid || Object.defineProperty(R, '__vid', { value: Math.random().toString(36).slice(2) }).__vid, mySig(), document.documentElement.dataset.theme].join('|') : '';
+// Setup edits change the page in place, so it only needs rebuilding when another match is loaded or settings/theme change
+const vKeyS = () => [S.game && (S.game.__vid || Object.defineProperty(S.game, '__vid', { value: Math.random().toString(36).slice(2) }).__vid), mySig(), document.documentElement.dataset.theme].join('|');
 function showView() {
   const h = location.hash.slice(1), prev = view;
   let v = ALIAS[h] || h;
@@ -24,10 +30,10 @@ function showView() {
   $('strip').hidden = view !== 'setup';
   $('mswRow').hidden = GROUP[view] !== 'match'; mswSync();
   renderCtx();
-  if (view === 'today') renderToday(); if (view === 'setup') renderSetup(); if (view === 'prediction') renderPrediction(); if (view === 'players') renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'misses') renderMisses(); if (view === 'feed') renderFeed(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'calc') renderCalc(); if (view === 'settings') renderSettings();
+  if (view === 'today') renderToday(); if (view === 'setup' && vDrawn.setup !== vKeyS()) renderSetup(); if (view === 'prediction' && vDrawn.prediction !== vKey()) renderPrediction(); if (view === 'players' && vDrawn.players !== vKey()) renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'misses') renderMisses(); if (view === 'feed') renderFeed(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'calc') renderCalc(); if (view === 'settings') renderSettings();
   renderStrip(); updateSteps(); renderSportSw();
   if (prev !== view) window.scrollTo(0, 0);
-  const vEl = $('v-' + view); if (!motionOff() && prev !== view) { vEl.classList.remove('enter'); void vEl.offsetWidth; vEl.classList.add('enter'); }
+  const vEl = $('v-' + view); if (!motionOff() && prev !== view) { vEl.classList.remove('enter'); requestAnimationFrame(() => vEl.classList.add('enter')); } // no forced layout: the fade starts on the next frame
 }
 function setTheme(t) {
   const th = t === 'light' ? 'light' : 'dark'; document.documentElement.dataset.theme = th;
