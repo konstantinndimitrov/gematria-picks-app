@@ -67,17 +67,13 @@ const SFX = {
   score: hit => {
     if (!sndOk()) return; const ctx = SND.ctx; SFX.scoreStop(); const bus = ctx.createGain(); bus.gain.value = 1; bus.connect(SND.fx); SND.score = bus;
     const D4 = 293.7, Eb4 = 311.1, G4 = 392, A4 = 440, Bb4 = 466.2, D5 = 587.3, Eb5 = 622.3, G5 = 784, A5 = 880;
-    // [when (share of the run), note, length s, pan]
-    const mel = [[0, D4, 1.6, 0], [.07, A4, .9, -.3], [.12, Bb4, .8, .3], [.2, A4, .9, -.2], [.25, G4, .9, .2], [.31, Eb4, .6, -.35], [.34, D4, 1.2, 0],
-      [.42, G4, .8, .3], [.47, A4, .8, -.3], [.51, D5, 1, .15], [.57, Bb4, .7, -.2], [.61, A4, .7, .3], [.66, Bb4, .7, -.3], [.7, D5, .9, .2],
-      [.74, Eb5, .7, -.25], [.77, D5, .6, .3], [.8, Bb4, .6, -.3], [.84, D5, .6, .2], [.88, Eb5, .6, -.2], [.91, G5, .6, .3], [.945, A5, .6, -.2], [.975, G5, .5, .1]];
-    mel.forEach(([w, f, d, pan], i) => sndKoto(f, w * hit, pan, d, .05 + .03 * w, bus));
+    // the melody you gave: D G A Bb D Eb G A Bb D Eb G A, climbing through three octaves, one note every 1/12 of the run;
+    // the first on the opening frame, the last on the sword's hit
+    const mel = [146.8, 196, 220, 233.1, D4, Eb4, G4, A4, Bb4, D5, Eb5, G5, A5];
+    mel.forEach((f, i) => sndKoto(f, i / (mel.length - 1) * hit, [-.3, .3][i % 2] * (1 - i / mel.length), i === mel.length - 1 ? 2.4 : 1.3, .05 + .025 * i / mel.length, bus));
     // the breath underneath: overlapping held tones, rising with the piece
     for (const [w0, w1, f, v] of [[0, .58, D4, .035], [.42, .9, A4 / 2, .03], [.55, 1.02, D4, .03], [.8, 1.05, A4, .025]]) sndFlute(f, (w1 - w0) * hit + .3, v, w0 * hit, bus);
-    // low strings marking the turns of the phrase (uneven on purpose)
-    for (const w of [0, .34, .51, .74]) sndKoto(146.8, w * hit, 0, 1.8, .045, bus);
-    sndNoise(.06, 2400, 1800, .05, .34 * hit, 'bandpass', bus); sndNoise(.06, 2600, 1900, .05, .74 * hit, 'bandpass', bus);
-    for (const [f, pan] of [[146.8, 0], [D4, -.3], [A4, .25], [D5, .3], [A5, 0]]) sndKoto(f, hit, pan, 2.6, .055, bus); // the chord on the hit
+    for (const [f, pan] of [[146.8, 0], [D4, -.3], [A4, .25], [D5, .3]]) sndKoto(f, hit, pan, 2.6, .045, bus); // the chord under the last note, on the hit
     setTimeout(() => { if (SND.score === bus) SND.score = null; }, (hit + 3) * 1000);
   },
   scoreStop: () => { const b = SND.score; if (!b || !SND.ctx) return; SND.score = null; const t = SND.ctx.currentTime; b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(b.gain.value, t); b.gain.linearRampToValueAtTime(0, t + .25); setTimeout(() => { try { b.disconnect(); } catch (e) {} }, 400); },
