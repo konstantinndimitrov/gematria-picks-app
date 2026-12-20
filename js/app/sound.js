@@ -38,7 +38,7 @@ function sndNoise(dur, f0, f1, vol = .08, delay = 0, type = 'bandpass', dest) {
 // a taiko drum: a pitch-dropping body and a short skin thump
 function sndTaiko(delay = 0, vol = .3) { sndTone(120, 46, .55, vol, 'sine', delay); sndTone(240, 90, .12, vol * .3, 'triangle', delay, { f: 900 }); sndNoise(.08, 700, 200, vol * .3, delay, 'lowpass'); }
 // a koto string: bright pluck that darkens as it fades
-function sndKoto(f, delay = 0, pan = 0, dur = 1.1, vol = .07) { sndTone(f, f * .997, dur, vol, 'sawtooth', delay, { f: Math.min(4000, f * 5), q: 2, pan }); sndTone(f * 2, f * 2, dur * .5, vol * .25, 'triangle', delay, { f: 5000, pan }); }
+function sndKoto(f, delay = 0, pan = 0, dur = 1.1, vol = .07, dest) { sndTone(f, f * .997, dur, vol, 'sawtooth', delay, { f: Math.min(4000, f * 5), q: 2, pan }, dest); sndTone(f * 2, f * 2, dur * .5, vol * .25, 'triangle', delay, { f: 5000, pan }, dest); }
 // a shakuhachi note: slow breathy swell with a little vibrato and pitch bend into the note
 function sndFlute(f, dur, vol = .05, delay = 0) {
   if (!sndOk()) return; const ctx = SND.ctx, t = ctx.currentTime + delay, o = ctx.createOscillator(), g = ctx.createGain(), lf = ctx.createOscillator(), lg = ctx.createGain(), bf = ctx.createBiquadFilter();
@@ -61,12 +61,28 @@ const SFX = {
     for (let i = 0; i < 6; i++) sndTaiko(.45 + i * .11, .06 + i * .025); },
   // verdict: a deep temple bell (bonsho) as he winds up
   verd: () => { [[1, .12, 3.2], [2.32, .05, 2.4], [3.86, .03, 1.6], [5.1, .015, 1.1]].forEach(([m, v, d]) => sndTone(73.4 * m, 73.4 * m * .998, d, v, 'sine', 0, { f: 2500 })); },
+  // the whole analysing run as one koto line (the Ciphers figure, D Eb G A Bb), never stopping between stages:
+  // plucks on an even beat from the start, the last bar rising, and the final chord landing on the sword's hit at `hit` seconds.
+  // It plays on its own bus so Skip can fade it out.
+  score: hit => {
+    if (!sndOk()) return; const ctx = SND.ctx; SFX.scoreStop(); const bus = ctx.createGain(); bus.gain.value = 1; bus.connect(SND.fx); SND.score = bus;
+    const N = Math.max(8, Math.round(hit / .145)), st = hit / N, fall = [587.3, 466.2, 440, 392], rise = [392, 440, 466.2, 587.3], pans = [-.45, .45, -.2, .2];
+    for (let i = 0; i < N; i++) {
+      const last = i >= N - 4, f = last ? rise[i - (N - 4)] : fall[i % 4], grow = .7 + .6 * i / N;
+      sndKoto(f, i * st, pans[i % 4], last ? .9 : 1.1, .055 * grow, bus);
+      if (i % 4 === 0 && !last) { sndKoto(146.8, i * st, 0, 1.6, .04 * grow, bus); sndNoise(.05, 2400, 1800, .05 * grow, i * st, 'bandpass', bus); }
+      if (i % 8 === 4 && i < N - 4) sndKoto(220, i * st, 0, 1.2, .03 * grow, bus);
+    }
+    for (const [f, pan] of [[146.8, 0], [293.7, -.3], [587.3, .3], [880, 0]]) sndKoto(f, hit, pan, 2.4, .06, bus); // the chord on the hit
+    setTimeout(() => { if (SND.score === bus) SND.score = null; }, (hit + 3) * 1000);
+  },
+  scoreStop: () => { const b = SND.score; if (!b || !SND.ctx) return; SND.score = null; const t = SND.ctx.currentTime; b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(b.gain.value, t); b.gain.linearRampToValueAtTime(0, t + .25); setTimeout(() => { try { b.disconnect(); } catch (e) {} }, 400); },
   // the cut: a sharp whoosh through the air
   swing: () => { sndNoise(.26, 700, 6500, .16, 0, 'bandpass'); sndNoise(.18, 3000, 9000, .05, .06, 'highpass'); },
   // the blade lands: a heavy taiko hit with a ringing steel edge (on a team) or a low thud into the ground (a draw)
   strike: team => { sndTaiko(0, .45); sndTone(196, 98, .5, .08, 'triangle', 0, { f: 700 });
     if (team) { sndTone(2637, 2610, 1.2, .04, 'sine', .01); sndTone(3729, 3700, .9, .02, 'sine', .01); sndTone(5274, 5230, .5, .01, 'sine', .01); sndNoise(.25, 5000, 10000, .04, 0, 'highpass'); }
-    else sndNoise(.4, 400, 120, .12, 0, 'lowpass'); },
+    else { sndTone(3136, 3100, 1.4, .045, 'sine', .01); sndTone(4699, 4650, 1, .022, 'sine', .01); sndNoise(.35, 6000, 12000, .06, 0, 'highpass'); sndNoise(.6, 900, 300, .07, .02, 'lowpass'); } }, // a draw: the blade pierces through, a high ring and a shatter
   shimmer: () => { for (let i = 0; i < 8; i++) sndTone(1800 + i * 260, 2200 + i * 260, .25, .025, 'sine', i * .06); sndNoise(.6, 4000, 9000, .025, 0, 'highpass'); },
   lock: () => { sndTone(90, 55, .35, .2, 'sine'); sndTone(440, 880, .12, .05, 'triangle', .02); },
 };
@@ -177,6 +193,7 @@ document.addEventListener('click', e => {
 new MutationObserver(ms => {
   if (!SND.on) return;
   for (const m of ms) { const s = m.target; if (!s.matches?.('.fx-steps span')) continue;
+    if (SND.score) continue; // the analysing run has its own continuous score
     if (s.classList.contains('on') && !s.dataset.snd) { s.dataset.snd = 1; [SFX.scan, SFX.ciph, SFX.link][+s.dataset.i]?.(); }
     if (s.dataset.i === '2' && s.classList.contains('done') && !s.dataset.sndv) { s.dataset.sndv = 1; SFX.verd(); } }
 }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
