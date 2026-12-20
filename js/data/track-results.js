@@ -90,5 +90,9 @@ const TRACK_RESULTS = [
   {"id": "liverpool-tottenham-2026-12-19", "h": 2, "a": 1, "scorers": ["Cody Gakpo", "James Maddison"]},
   {"id": "manchester-city-hull-2026-12-19", "h": 2, "a": 1, "scorers": ["Erling Haaland", "Ilyas Ansah"]},
   {"id": "new-jersey-devils-boston-bruins-2026-12-19", "h": 5, "a": 2, "scorers": ["JJ Peterka", "Arseny Gritsyuk", "Nico Hischier", "Anthony Mantha", "Luke Hughes", "Jonathan Aspirot", "Jack Hughes"]},
-  {"id": "edmonton-oilers-utah-mammoth-2026-12-19", "h": 3, "a": 2, "scorers": ["Mathieu Joseph", "Evan Bouchard", "John Marino", "Connor McDavid"]}
+  {"id": "edmonton-oilers-utah-mammoth-2026-12-19", "h": 3, "a": 2, "scorers": ["Mathieu Joseph", "Evan Bouchard", "John Marino", "Connor McDavid"]},
+  {"id": "minnesota-wild-montreal-canadiens-2026-12-19", "h": 3, "a": 4, "scorers": ["Cole Caufield", "Nick Suzuki", "Kirill Kaprizov", "Bobby Brink", "Alex Newhook", "Dylan Larkin"]},
+  {"id": "toronto-maple-leafs-tampa-bay-lightning-2026-12-19", "h": 1, "a": 5, "scorers": ["Victor Hedman", "Jake Guentzel", "Darren Raddysh", "Nikita Kucherov"]},
+  {"id": "washington-capitals-st-louis-blues-2026-12-19", "h": 2, "a": 5, "scorers": ["Connor McMichael", "Dylan Strome", "Robert Thomas", "Ryan Leonard", "Dylan Holloway", "Aleksanteri Kaskimaki", "Alexey Toropchenko"]},
+  {"id": "winnipeg-jets-dallas-stars-2026-12-19", "h": 4, "a": 2, "scorers": ["Wyatt Johnston", "Morgan Barron", "Kyle Connor", "Alex Iafallo", "Gabriel Vilardi"]}
 ];
