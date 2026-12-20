@@ -35,17 +35,38 @@ function sndNoise(dur, f0, f1, vol = .08, delay = 0, type = 'bandpass', dest) {
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .3); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   s.connect(bf).connect(g).connect(dest || SND.fx); s.start(t); s.stop(t + dur);
 }
+// a taiko drum: a pitch-dropping body and a short skin thump
+function sndTaiko(delay = 0, vol = .3) { sndTone(120, 46, .55, vol, 'sine', delay); sndTone(240, 90, .12, vol * .3, 'triangle', delay, { f: 900 }); sndNoise(.08, 700, 200, vol * .3, delay, 'lowpass'); }
+// a koto string: bright pluck that darkens as it fades
+function sndKoto(f, delay = 0, pan = 0, dur = 1.1, vol = .07) { sndTone(f, f * .997, dur, vol, 'sawtooth', delay, { f: Math.min(4000, f * 5), q: 2, pan }); sndTone(f * 2, f * 2, dur * .5, vol * .25, 'triangle', delay, { f: 5000, pan }); }
+// a shakuhachi note: slow breathy swell with a little vibrato and pitch bend into the note
+function sndFlute(f, dur, vol = .05, delay = 0) {
+  if (!sndOk()) return; const ctx = SND.ctx, t = ctx.currentTime + delay, o = ctx.createOscillator(), g = ctx.createGain(), lf = ctx.createOscillator(), lg = ctx.createGain(), bf = ctx.createBiquadFilter();
+  o.type = 'triangle'; o.frequency.setValueAtTime(f * .97, t); o.frequency.exponentialRampToValueAtTime(f, t + .12); lf.frequency.value = 5; lg.gain.value = f * .008; lf.connect(lg).connect(o.frequency);
+  bf.type = 'lowpass'; bf.frequency.value = 1800; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + dur * .35); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(bf).connect(g).connect(SND.fx); o.start(t); lf.start(t); o.stop(t + dur + .05); lf.stop(t + dur + .05);
+  sndNoise(dur * .8, f * 2, f * 3, vol * .5, delay, 'bandpass');
+}
 const SFX = {
   tab: () => { sndTone(660, 990, .09, .09, 'triangle'); sndTone(1320, 1980, .07, .04, 'sine', .04); },
-  // Scan: a soft radar sweep rising under three sonar pings, as the numbers fly into the cube
-  scan: () => { sndTone(280, 1100, 1.3, .07, 'sine'); sndTone(560, 2200, 1.3, .025, 'triangle', .02, { f: 3000 });
-    [0, .42, .84].forEach((d, i) => { sndTone(1320, 1240, .32, .07, 'sine', .1 + d, { f: 4000, pan: i === 1 ? .5 : -.4 }); sndTone(2640, 2480, .18, .02, 'sine', .1 + d); });
-    sndNoise(1.2, 600, 3200, .03, 0, 'bandpass'); },
-  // Ciphers: four glass bells, one for each cipher orb as it lights, over a warm low note
-  ciph: () => { [880, 1108.7, 1318.5, 1760].forEach((f, i) => { const d = .12 + i * .14; sndTone(f, f, .9, .06, 'sine', d, { f: 5000, pan: [-.5, .5, -.25, .25][i] }); sndTone(f * 2, f * 2, .45, .018, 'sine', d); });
-    sndTone(220, 220, 1.1, .05, 'triangle', .05, { f: 900 }); },
-  link: () => { sndTone(220, 660, 1.1, .08, 'sawtooth', 0, { f: 1400, q: 4 }); sndTone(330, 990, 1.1, .05, 'triangle', .05); },
-  verd: () => { [261.6, 329.6, 392, 523.3].forEach((f, i) => sndTone(f, f, 1.8, .07, 'triangle', i * .05)); sndTone(65.4, 65.4, 1.2, .14, 'sine'); },
+  // the analyzing stages, in a Japanese voice to go with the samurai (the "in" scale: D Eb G A Bb)
+  // Scan: a taiko hit, then a breathy shakuhachi phrase rising while the numbers fly in
+  scan: () => { sndTaiko(0, .3); sndTaiko(.42, .16);
+    [[293.7, .1, .55], [392, .5, .5], [440, .86, .9]].forEach(([f, d, dur]) => sndFlute(f, dur, .055, d)); },
+  // Ciphers: four koto plucks, one per cipher orb as it lights, over a soft wood clack
+  ciph: () => { [587.3, 466.2, 440, 392].forEach((f, i) => sndKoto(f, .12 + i * .14, [-.45, .45, -.2, .2][i]));
+    sndNoise(.05, 2400, 1800, .07, .02, 'bandpass'); sndKoto(146.8, .05, 0, 1.6, .05); },
+  // Linking: the katana drawn from its scabbard, then a building taiko roll
+  link: () => { sndNoise(.55, 1800, 7000, .045, 0, 'highpass'); sndTone(2349, 2330, .9, .022, 'sine', .3); sndTone(3322, 3300, .7, .012, 'sine', .32);
+    for (let i = 0; i < 6; i++) sndTaiko(.45 + i * .11, .06 + i * .025); },
+  // verdict: a deep temple bell (bonsho) as he winds up
+  verd: () => { [[1, .12, 3.2], [2.32, .05, 2.4], [3.86, .03, 1.6], [5.1, .015, 1.1]].forEach(([m, v, d]) => sndTone(73.4 * m, 73.4 * m * .998, d, v, 'sine', 0, { f: 2500 })); },
+  // the cut: a sharp whoosh through the air
+  swing: () => { sndNoise(.26, 700, 6500, .16, 0, 'bandpass'); sndNoise(.18, 3000, 9000, .05, .06, 'highpass'); },
+  // the blade lands: a heavy taiko hit with a ringing steel edge (on a team) or a low thud into the ground (a draw)
+  strike: team => { sndTaiko(0, .45); sndTone(196, 98, .5, .08, 'triangle', 0, { f: 700 });
+    if (team) { sndTone(2637, 2610, 1.2, .04, 'sine', .01); sndTone(3729, 3700, .9, .02, 'sine', .01); sndTone(5274, 5230, .5, .01, 'sine', .01); sndNoise(.25, 5000, 10000, .04, 0, 'highpass'); }
+    else sndNoise(.4, 400, 120, .12, 0, 'lowpass'); },
   shimmer: () => { for (let i = 0; i < 8; i++) sndTone(1800 + i * 260, 2200 + i * 260, .25, .025, 'sine', i * .06); sndNoise(.6, 4000, 9000, .025, 0, 'highpass'); },
   lock: () => { sndTone(90, 55, .35, .2, 'sine'); sndTone(440, 880, .12, .05, 'triangle', .02); },
 };
