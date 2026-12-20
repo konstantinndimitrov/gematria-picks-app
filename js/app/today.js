@@ -1,6 +1,6 @@
 /* ---------- Today: the landing page. The next game up, then every game of the coming day with its official pick,
    then the record. Picks come from OFFICIAL (frozen with the default settings), so nothing is decoded here. ---------- */
-const TODAY_SPORT_ORDER = ['nhl', 'epl', 'nfl', 'mlb'];
+const TODAY_SPORT_ORDER = ['nhl', 'epl', 'laliga', 'bundesliga', 'seriea', 'ligue1', 'eredivisie', 'nfl', 'mlb'];
 function todayKick(p) {
   const F = typeof OFFICIAL === 'object' && OFFICIAL[p.id]; if (F?.kick) return Date.parse(F.kick);
   const g = p.game || {}, m = /^(\d{1,2}):(\d{2})$/.exec(g.time || ''); if (!g.date) return NaN;
@@ -11,7 +11,7 @@ const todayDay = t => { const d = new Date(t), n = new Date(), dd = Math.round((
   return dd === 0 ? 'Today' : dd === 1 ? 'Tomorrow' : dd === -1 ? 'Yesterday' : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); };
 function todayGames() {
   const now = Date.now();
-  const all = allPresets().filter(p => !p.game?.custom?.league && SECTIONS[p.game?.sport || 'epl']).map(p => ({ p, t: todayKick(p), F: typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null })).filter(x => !isNaN(x.t));
+  const all = allPresets().filter(p => !p.game?.custom?.league && (SECTIONS[p.game?.sport || 'epl'] || isFootball(p.game?.sport))).map(p => ({ p, t: todayKick(p), F: typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null })).filter(x => !isNaN(x.t));
   // games from 3 h ago (still being played) up to the end of the next 36 h; if none, the next day that has games
   let list = all.filter(x => x.t > now - 4 * 3600e3 && x.t < now + 36 * 3600e3); // from 4 h ago, so a finished game stays a while with its final score
   if (!list.length) { const next = all.filter(x => x.t > now).sort((a, b) => a.t - b.t)[0]; if (next) list = all.filter(x => new Date(x.t).toDateString() === new Date(next.t).toDateString()); }
@@ -43,7 +43,7 @@ function renderToday() {
       : '<div class="td-pick"><span class="td-k">Pick</span><b class="muted">Open to decode</b></div>';
     const extra = pk && (pk.score || pk.scorer) ? `<div class="td-extra">${pk.score ? `<span><span class="td-k">Score</span>${esc(pk.score)}</span>` : ''}${pk.scorer ? `<span><span class="td-k">Scorer</span>${esc(pk.scorer)}</span>` : ''}</div>` : '';
     return `<button type="button" class="td-card${big ? ' td-big' : ''}" data-today="${esc(x.p.id)}">
-      <div class="td-top"><span class="td-sp">${SPORT_ICON[sp] || ''}${esc(SPORTS[sp]?.label || sp.toUpperCase())}</span><span class="td-when">${when}</span></div>
+      <div class="td-top"><span class="td-sp">${SPORT_ICON[sectionOf(sp)] || ''}${esc(SPORTS[sp]?.label || sp.toUpperCase())}</span><span class="td-when">${when}</span></div>
       <div class="td-teams"><span class="td-tm">${todayLogo(sp, h, 'td-logo')}<b>${esc(h)}</b>${num(lv?.hs, 0)}</span><span class="td-vs">vs</span><span class="td-tm">${todayLogo(sp, a, 'td-logo')}<b>${esc(a)}</b>${num(lv?.as, 1)}</span></div>
       ${pickTxt}${extra}${big ? '<span class="td-open">Open the decode →</span>' : ''}</button>`;
   };
@@ -54,10 +54,10 @@ function renderToday() {
   const kpi = (v, l) => `<div class="td-kpi"><b>${v}</b><span>${l}</span></div>`;
   const others = list.filter(x => x !== next), bySport = TODAY_SPORT_ORDER.map(sp => [sp, others.filter(x => (x.p.game.sport || 'epl') === sp)]).filter(([, a]) => a.length);
   el.innerHTML = `
-    <header class="td-head"><div><h1>Today's picks</h1><p>Gematria decodes for every NHL, Premier League and NFL game, made with your settings. Tap a game to see why.</p></div></header>
+    <header class="td-head"><div><h1>Today's picks</h1><p>Gematria decodes for every NHL, European football and NFL game, made with your settings. Tap a game to see why.</p></div></header>
     ${typeof npHTML === 'function' ? npHTML() : ''}
     ${next ? `<section class="td-next"><h2 class="td-h">Next up</h2>${card(next, true)}</section>` : '<p class="empty">No games in the next day and a half.</p>'}
-    ${bySport.map(([sp, a]) => `<section class="td-sec"><h2 class="td-h">${SPORT_ICON[sp] || ''}${esc(SECTIONS[sp])} <span class="muted">${a.length}</span></h2><div class="td-grid">${a.map(x => card(x)).join('')}</div></section>`).join('')}
+    ${bySport.map(([sp, a]) => `<section class="td-sec"><h2 class="td-h">${SPORT_ICON[sectionOf(sp)] || ''}${esc(isFootball(sp) ? SPORTS[sp].label : SECTIONS[sp])} <span class="muted">${a.length}</span></h2><div class="td-grid">${a.map(x => card(x)).join('')}</div></section>`).join('')}
     <section class="td-sec"><h2 class="td-h">Record so far</h2><div class="td-kpis">
       ${kpi(done.length ? `${tops} of ${done.length}` : '–', 'Top pick won')}${kpi(leaned.length ? `${lh} of ${leaned.length}` : '–', 'Clear leans won')}${kpi(sc.length ? `${sh} of ${sc.length}` : '–', 'Scorer picks scored')}${(() => { const m = typeof myScored === 'function' ? myScored() : []; return m.length ? kpi(`${m.filter(x => myTop(x.e) === x.result).length} of ${m.length}`, 'Your settings: top pick won') : ''; })()}</div>
       <a class="td-more" href="#record">Full track record →</a></section>

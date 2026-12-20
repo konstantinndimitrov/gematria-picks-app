@@ -6,7 +6,7 @@ import json, re, subprocess, sys, unicodedata, os, glob
 from datetime import datetime, timedelta, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, 'js', 'data', 'track-results.js')
-SOCCER = ['eng.1', 'ita.1', 'ger.1', 'esp.1', 'fra.1', 'uefa.champions', 'uefa.europa', 'eng.fa', 'eng.league_cup']
+SOCCER = ['eng.1', 'ita.1', 'ger.1', 'esp.1', 'fra.1', 'ned.1', 'uefa.champions', 'uefa.europa', 'eng.fa', 'eng.league_cup']
 
 def get(url):
     # curl, not urllib: the NHL feed refuses Python's default client
@@ -27,7 +27,7 @@ def presets():
     out = []
     for f in glob.glob(os.path.join(ROOT, 'js', 'matches', '*.js')):
         head = open(f, encoding='utf-8').read(3000)
-        i, t, sp = re.search(r'"id": "([^"]+)"', head), re.search(r'"title": "(.+?) vs (.+?) ·', head), re.search(r'"sport": "([a-z]+)"', head)
+        i, t, sp = re.search(r'"id": "([^"]+)"', head), re.search(r'"title": "(.+?) vs (.+?) ·', head), re.search(r'"sport": "([a-z0-9]+)"', head)
         if i and t and sp: out.append({'id': i.group(1), 'home': t.group(1), 'away': t.group(2), 'sport': sp.group(1), 'date': i.group(1)[-10:]})
     return out
 
@@ -66,7 +66,7 @@ def main():
     src = open(RES, encoding='utf-8').read()
     have = set(re.findall(r'"id": "([^"]+)"', src))
     today = (datetime.now(timezone.utc) + timedelta(hours=2)).strftime('%Y-%m-%d')  # Sofia
-    todo = [p for p in presets() if p['id'] not in have and p['date'] < today and p['sport'] in ('nhl', 'epl')]
+    todo = [p for p in presets() if p['id'] not in have and p['date'] < today and p['sport'] in ('nhl', 'epl', 'laliga', 'bundesliga', 'seriea', 'ligue1', 'eredivisie')]
     cache, new, wait = {}, [], []
     for p in sorted(todo, key=lambda p: (p['date'], p['id'])):
         r = nhl(p, cache) if p['sport'] == 'nhl' else soccer(p, cache)

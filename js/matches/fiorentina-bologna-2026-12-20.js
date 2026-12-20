@@ -1,0 +1,111 @@
+PRESETS.push({
+ "id": "fiorentina-bologna-2026-12-20",
+ "title": "Fiorentina vs Bologna · Sun 20 Dec 2026",
+ "notes": "Serie A, Sun 20 Dec 2026 12:30pm (CET) at the Stadio Artemio Franchi. Fiorentina 17th (12 pts, 3-3-9); last three: L 0-1 at Udinese (29/11), W 3-1 vs Cagliari (07/12), L 0-1 at Parma (13/12). Bologna 8th (22 pts, 6-4-5); last three: D 0-0 at Venezia (27/11), W 1-0 vs AS Roma (04/12), L 1-2 at Como (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Fiorentina, Bologna (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "seriea",
+  "date": "2026-12-20",
+  "time": "12:30",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Fiorentina",
+   "aliases": "Viola, La Viola",
+   "city": "Florence, Italy",
+   "firstGame": "2026-08-24",
+   "lastWin": "2026-12-07",
+   "lastLoss": "2026-12-13",
+   "lastDraw": "2026-11-08",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "Bologna",
+   "aliases": "Rossoblu, Felsinei",
+   "city": "Bologna, Italy",
+   "firstGame": "2026-08-24",
+   "lastWin": "2026-12-04",
+   "lastLoss": "2026-12-12",
+   "lastDraw": "2026-11-27",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "Stadio Artemio Franchi"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Fiorentina",
+    "split": "season",
+    "w": 3,
+    "d": 3,
+    "l": 9,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Bologna",
+    "split": "season",
+    "w": 6,
+    "d": 4,
+    "l": 5,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Fiorentina",
+    "split": "at home",
+    "w": 1,
+    "d": 3,
+    "l": 3,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Bologna",
+    "split": "on the road",
+    "w": 4,
+    "d": 1,
+    "l": 3,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Fiorentina league position",
+    "value": 17
+   },
+   {
+    "label": "Bologna league position",
+    "value": 8
+   },
+   {
+    "label": "Fiorentina points",
+    "value": 12
+   },
+   {
+    "label": "Bologna points",
+    "value": 22
+   }
+  ]
+ }
+});
