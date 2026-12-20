@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "alaves-elche-2026-12-20",
  "title": "Alaves vs Elche · Sun 20 Dec 2026",
- "notes": "La Liga, Sun 20 Dec 2026 6:30pm (CET) at the Mendizorrotza. Alaves 10th (21 pts, 5-6-5); last three: W 2-1 at Real Madrid (28/11), D 2-2 vs Espanyol (04/12), D 3-3 at Levante (12/12). Elche 19th (12 pts, 2-6-8); last three: L 2-3 vs Atletico Madrid (28/11), L 0-2 at Osasuna (06/12), D 0-0 vs Sevilla (11/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Alaves, Elche (no earlier match file). Added automatically by the daily job.",
+ "notes": "La Liga, Sun 20 Dec 2026 6:30pm (CET) at the Mendizorrotza. Alaves 10th (21 pts, 5-6-5); last three: W 2-1 at Real Madrid (28/11), D 2-2 vs Espanyol (04/12), D 3-3 at Levante (12/12). Elche 19th (12 pts, 2-6-8); last three: L 2-3 vs Atletico Madrid (28/11), L 0-2 at Osasuna (06/12), D 0-0 vs Sevilla (11/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for Alaves, Elche (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "laliga",
   "date": "2026-12-20",
@@ -86,6 +86,24 @@ PRESETS.push({
     "l": 2,
     "o": "",
     "pts": ""
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Alaves",
+    "winless": 2,
+    "unbeaten": 5,
+    "wins": 0,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "Elche",
+    "winless": 6,
+    "unbeaten": 1,
+    "wins": 0,
+    "losses": 0
    }
   ],
   "keyDates": [],

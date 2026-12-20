@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "celta-vigo-atletico-madrid-2026-12-20",
  "title": "Celta Vigo vs Atletico Madrid · Sun 20 Dec 2026",
- "notes": "La Liga, Sun 20 Dec 2026 4:15pm (CET) at the Balaidos. Celta Vigo 16th (14 pts, 2-8-6); last three: L 1-2 vs Villarreal (29/11), L 1-4 at Barcelona (05/12), D 1-1 at Espanyol (14/12). Atletico Madrid 3rd (35 pts, 11-2-4); last three: L 1-2 at Barcelona (02/12), L 5-6 vs Real Betis (06/12), D 2-2 vs Valencia (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Celta Vigo, Atletico Madrid (no earlier match file). Added automatically by the daily job.",
+ "notes": "La Liga, Sun 20 Dec 2026 4:15pm (CET) at the Balaidos. Celta Vigo 16th (14 pts, 2-8-6); last three: L 1-2 vs Villarreal (29/11), L 1-4 at Barcelona (05/12), D 1-1 at Espanyol (14/12). Atletico Madrid 3rd (38 pts, 11-2-4); last three: L 1-2 at Barcelona (02/12), L 5-6 vs Real Betis (06/12), D 2-2 vs Valencia (13/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for Celta Vigo, Atletico Madrid (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "laliga",
   "date": "2026-12-20",
@@ -88,6 +88,24 @@ PRESETS.push({
     "pts": ""
    }
   ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Celta Vigo",
+    "winless": 7,
+    "unbeaten": 1,
+    "wins": 0,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "Atletico Madrid",
+    "winless": 3,
+    "unbeaten": 1,
+    "wins": 0,
+    "losses": 0
+   }
+  ],
   "keyDates": [],
   "numbers": [
    {
@@ -104,7 +122,7 @@ PRESETS.push({
    },
    {
     "label": "Atletico Madrid points",
-    "value": 35
+    "value": 38
    }
   ]
  }

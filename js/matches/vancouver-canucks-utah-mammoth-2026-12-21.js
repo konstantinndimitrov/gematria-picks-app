@@ -1547,7 +1547,7 @@ PRESETS.push({
     "l": 1944,
     "o": 211,
     "t": 391,
-    "pts": ""
+    "pts": 4296
    },
    {
     "side": "away",
@@ -1558,7 +1558,21 @@ PRESETS.push({
     "l": 77,
     "o": 24,
     "t": 0,
-    "pts": ""
+    "pts": 226
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Vancouver Canucks",
+    "wins": 0,
+    "losses": 3
+   },
+   {
+    "side": "away",
+    "who": "Utah Mammoth",
+    "wins": 0,
+    "losses": 0
    }
   ],
   "keyDates": [],

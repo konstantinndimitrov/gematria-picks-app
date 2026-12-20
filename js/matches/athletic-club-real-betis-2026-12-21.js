@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "athletic-club-real-betis-2026-12-21",
  "title": "Athletic Club vs Real Betis · Mon 21 Dec 2026",
- "notes": "La Liga, Mon 21 Dec 2026 9pm (CET) at the San Mames. Athletic Club 8th (24 pts, 6-6-4); last three: D 1-1 vs Real Madrid (06/12), W 5-0 at Rayo Vallecano (09/12), D 1-1 at Deportivo (13/12). Real Betis 4th (31 pts, 9-4-3); last three: L 0-1 vs Rayo Vallecano (28/11), W 6-5 at Atletico Madrid (06/12), D 1-1 vs Racing Santander (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Athletic Club, Real Betis (no earlier match file). Added automatically by the daily job.",
+ "notes": "La Liga, Mon 21 Dec 2026 9pm (CET) at the San Mames. Athletic Club 8th (24 pts, 6-6-4); last three: D 1-1 vs Real Madrid (06/12), W 5-0 at Rayo Vallecano (09/12), D 1-1 at Deportivo (13/12). Real Betis 4th (31 pts, 9-4-3); last three: L 0-1 vs Rayo Vallecano (28/11), W 6-5 at Atletico Madrid (06/12), D 1-1 vs Racing Santander (12/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for Athletic Club, Real Betis (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "laliga",
   "date": "2026-12-21",
@@ -86,6 +86,24 @@ PRESETS.push({
     "l": 1,
     "o": "",
     "pts": ""
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Athletic Club",
+    "winless": 1,
+    "unbeaten": 4,
+    "wins": 0,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "Real Betis",
+    "winless": 1,
+    "unbeaten": 2,
+    "wins": 0,
+    "losses": 0
    }
   ],
   "keyDates": [],

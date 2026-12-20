@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "arsenal-manchester-united-2026-12-20",
  "title": "Arsenal vs Manchester United · Sun 20 Dec 2026",
- "notes": "Premier League, Sun 20 Dec 2026 4:30pm at the Emirates Stadium. Arsenal 1st (34 pts, 10-4-1); last three: D 1-1 at Brentford (02/12), D 1-1 at Tottenham Hotspur (06/12), W 4-1 vs AFC Bournemouth (13/12). Manchester United 20th (11 pts, 2-5-8); last three: L 1-2 at Newcastle United (02/12), W 3-1 vs Coventry City (05/12), L 1-2 at Crystal Palace (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coaches carried over from each team's previous match file. Added automatically by the daily job.",
+ "notes": "Premier League, Sun 20 Dec 2026 4:30pm at the Emirates Stadium. Arsenal 1st (34 pts, 10-4-1); last three: D 1-1 at Brentford (02/12), D 1-1 at Tottenham Hotspur (06/12), W 4-1 vs AFC Bournemouth (13/12). Manchester United 20th (11 pts, 2-5-8); last three: L 1-2 at Newcastle United (02/12), W 3-1 vs Coventry City (05/12), L 1-2 at Crystal Palace (13/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. All-time Premier League records (Arsenal, Manchester United) are Wikipedia's all-time table to the end of 2025-26 plus this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coaches carried over from each team's previous match file. Added automatically by the daily job.",
  "game": {
   "sport": "epl",
   "date": "2026-12-20",
@@ -101,6 +101,66 @@ PRESETS.push({
     "l": 5,
     "o": "",
     "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Arsenal",
+    "split": "Premier League history",
+    "w": 729,
+    "d": 320,
+    "l": 270,
+    "o": "",
+    "pts": 2507
+   },
+   {
+    "side": "away",
+    "who": "Manchester United",
+    "split": "Premier League history",
+    "w": 777,
+    "d": 294,
+    "l": 248,
+    "o": "",
+    "pts": 2625
+   },
+   {
+    "side": "home",
+    "who": "Mikel Arteta",
+    "split": "league record at Arsenal",
+    "w": 159,
+    "d": 53,
+    "l": 52,
+    "o": "",
+    "pts": "",
+    "noPts": true
+   },
+   {
+    "side": "away",
+    "who": "Mauricio Pochettino",
+    "split": "league record at Manchester United",
+    "w": 1,
+    "d": 0,
+    "l": 4,
+    "o": "",
+    "pts": "",
+    "noPts": true
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Arsenal",
+    "winless": 0,
+    "unbeaten": 10,
+    "wins": 1,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "Manchester United",
+    "winless": 1,
+    "unbeaten": 0,
+    "wins": 0,
+    "losses": 1
    }
   ],
   "keyDates": [
@@ -129,6 +189,22 @@ PRESETS.push({
    {
     "label": "Manchester United points",
     "value": 11
+   },
+   {
+    "label": "Arsenal Premier League goals all-time",
+    "value": 2361
+   },
+   {
+    "label": "Arsenal's 1320th Premier League game",
+    "value": 1320
+   },
+   {
+    "label": "Manchester United Premier League goals all-time",
+    "value": 2432
+   },
+   {
+    "label": "Manchester United's 1320th Premier League game",
+    "value": 1320
    }
   ]
  }

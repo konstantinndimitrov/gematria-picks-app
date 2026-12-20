@@ -55,8 +55,8 @@ def nhl_franchise(abbrev):
             rows = []
         by = {}
         for r in rows:
-            f = by.setdefault(r['franchiseId'], {'wins': 0, 'losses': 0, 'otl': 0, 'ties': 0, 'codes': set()})
-            f['wins'] += r.get('wins') or 0; f['losses'] += r.get('losses') or 0; f['otl'] += r.get('overtimeLosses') or 0; f['ties'] += r.get('ties') or 0
+            f = by.setdefault(r['franchiseId'], {'wins': 0, 'losses': 0, 'otl': 0, 'ties': 0, 'points': 0, 'codes': set()})
+            f['wins'] += r.get('wins') or 0; f['losses'] += r.get('losses') or 0; f['otl'] += r.get('overtimeLosses') or 0; f['ties'] += r.get('ties') or 0; f['points'] += r.get('points') or 0
             if r.get('lastSeasonId') is None: f['codes'].add(r.get('triCode'))
         _FT = {c: f for f in by.values() for c in f['codes']}
     return _FT.get(abbrev)
@@ -358,7 +358,7 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
         for sd, t, who in (('home', h, hn), ('away', a, an)):  # franchise all-time regular-season record, as published before the game
             ft = nhl_franchise(t)
             if ft:
-                recs.append({**rec(sd, who, 'all-time', ft['wins'], ft['losses'], ft['otl'], ''), 't': ft['ties']})
+                recs.append({**rec(sd, who, 'all-time', ft['wins'], ft['losses'], ft['otl'], ft['points'] or ''), 't': ft['ties']})
         nums = [{'label': f'{hn} division position', 'value': hs['divisionSequence']}, {'label': f'{an} division position', 'value': as_['divisionSequence']},
                 {'label': f'{hn} conference position', 'value': hs['conferenceSequence']}, {'label': f'{an} conference position', 'value': as_['conferenceSequence']}]
         h2h = [x for x in gh if res(x, h)[1] == a]; lm = h2h[-1] if h2h else None
@@ -387,8 +387,10 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
                  + " Added automatically by the daily job.")
         pid = re.sub(r'[^a-z0-9]+', '-', f'{hn} {an}'.lower()).strip('-') + '-' + DATE
         old = existing('nhl', DATE, hn, an); pid = old['id'] if old else pid
+        runs = [{'side': sd, 'who': who, 'wins': s['streakCount'] if s.get('streakCode') == 'W' else 0, 'losses': s['streakCount'] if s.get('streakCode') == 'L' else 0}
+                for sd, who, s in (('home', hn, hs), ('away', an, as_))]
         game = {'sport': 'nhl', 'date': DATE, 'time': tm, 'tz': tz, 'moonOverride': '', 'custom': {'draws': False, 'ptsWin': 2, 'ptsDraw': 0, 'stat': 'goals'},
-                'home': team(h, gh, a), 'away': team(a, ga, h), 'phrases': [venue], 'people': people, 'records': recs, 'keyDates': [], 'numbers': nums}
+                'home': team(h, gh, a), 'away': team(a, ga, h), 'phrases': [venue], 'people': people, 'records': recs, 'streaks': runs, 'keyDates': [], 'numbers': nums}
         write(pid, f'{hn} vs {an} · {dayname(DATE)}', notes, game)
         made.append(pid)
     return made
@@ -410,6 +412,60 @@ def short(n):
     if not n.startswith('Manchester'):
         n = re.sub(r' (City|Hotspur|Town|United)$', '', n)
     return re.sub(r'[^a-z0-9]+', '-', fold(n).lower()).strip('-')
+
+
+ALLTIME = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'alltime.json'), encoding='utf-8'))
+
+
+def at_norm(x):
+    return ' '.join(w for w in re.sub(r'[^a-z0-9]+', ' ', fold(x).lower()).split() if w not in ('fc', 'afc'))
+
+
+def alltime_row(sp, name, aliases=''):
+    # the club's row in the all-time table (to the end of last season), matched on its name or one of its aliases
+    T = ALLTIME.get(sp)
+    if not T:
+        return None
+    want = {at_norm(n) for n in [name, *str(aliases or '').split(',')] if n.strip()}
+    for r in T['clubs']:
+        if at_norm(r[0]) in want:
+            return r
+    return None
+
+
+def streaks(L):
+    # current runs from the season's results, oldest first: games without a win, without a loss, wins and losses in a row
+    def run(ok):
+        n = 0
+        for x in reversed(L):
+            if not ok(x['r']):
+                break
+            n += 1
+        return n
+    return {'winless': run(lambda r: r != 'W'), 'unbeaten': run(lambda r: r != 'L'), 'wins': run(lambda r: r == 'W'), 'losses': run(lambda r: r == 'L')}
+
+
+def coach_at_club(sp, tid, signed, DATE, cur):
+    # a coach's league record at his current club since he was appointed: earlier seasons from ESPN, this one from cur
+    if not signed:
+        return None
+    ESPN = f'{ESPN_SOCCER}/{FOOTBALL[sp][0]}'
+    y0, y1 = int(signed[:4]) - (1 if int(signed[5:7]) < 7 else 0), int(DATE[:4]) - (1 if int(DATE[5:7]) < 7 else 0)
+    w = d = l = 0
+    for y in range(y0, y1):
+        for x in get(f'{ESPN}/teams/{tid}/schedule?season={y}').get('events', []):
+            c = x['competitions'][0]
+            if not c['status']['type']['completed'] or x['date'][:10] < signed:
+                continue
+            sc = lambda q: float(q['score']['value'] if isinstance(q.get('score'), dict) else q.get('score'))
+            me = [q for q in c['competitors'] if q['team']['id'] == tid]; op = [q for q in c['competitors'] if q['team']['id'] != tid]
+            if not me or not op:
+                continue
+            a, b = sc(me[0]), sc(op[0]); w += a > b; d += a == b; l += a < b
+    for x in cur:
+        if x['date'] >= signed:
+            w += x['r'] == 'W'; d += x['r'] == 'D'; l += x['r'] == 'L'
+    return (w, d, l) if w + d + l else None
 
 
 def epl_day(DATE, force, no_new=False, sp='epl'):
@@ -469,6 +525,23 @@ def epl_game(DATE, e, S, comp, confirmed, old, sp='epl'):
             dict(zip(('side', 'who', 'split', 'w', 'd', 'l', 'o', 'pts'), ('home', hn, 'at home', *rec([x for x in H if x['ha'] == 'home']), '', ''))),
             dict(zip(('side', 'who', 'split', 'w', 'd', 'l', 'o', 'pts'), ('away', an, 'on the road', *rec([x for x in A if x['ha'] == 'away']), '', '')))]
     nums = [{'label': f'{hn} league position', 'value': pos(hn)}, {'label': f'{an} league position', 'value': pos(an)}, {'label': f'{hn} points', 'value': pts(hn)}, {'label': f'{an} points', 'value': pts(an)}]
+    gf = lambda L: sum(int(x['score'].split('-')[0]) for x in L)
+    hist = []
+    for sd, n, L in (('home', hn, H), ('away', an, A)):  # all-time league record: the table to the end of last season plus this season
+        r = alltime_row(sp, n, team_info(sp, n)['aliases'])
+        if not r:
+            continue
+        w, dd, ll = rec(L); tw_, td, tl = r[2] + w, r[3] + dd, r[4] + ll
+        recs.append({'side': sd, 'who': n, 'split': f"{LNAME} history", 'w': tw_, 'd': td, 'l': tl, 'o': '', 'pts': r[7] + 3 * w + dd})
+        nums.append({'label': f"{n} {LNAME} goals all-time", 'value': r[5] + gf(L)})
+        nums.append({'label': f"{n}'s {ordn(r[1] + len(L) + 1)} {LNAME} game", 'value': r[1] + len(L) + 1})
+        hist.append(n)
+    for c in people:  # each coach's league record at his club since he was appointed
+        tid = hid if c['side'] == 'home' else aid
+        cr = coach_at_club(sp, tid, c.get('signed', ''), DATE, res[tid])
+        if cr and cr != rec(res[tid]):  # a coach appointed this season has the team's own record: not counted twice
+            recs.append({'side': c['side'], 'who': c['name'], 'split': f"league record at {NAME[tid]}", 'w': cr[0], 'd': cr[1], 'l': cr[2], 'o': '', 'pts': '', 'noPts': True})
+    runs = [{'side': sd, 'who': n, **streaks(L)} for sd, n, L in (('home', hn, H), ('away', an, A))]
 
     def team(n, L):
         ti = team_info(sp, n)
@@ -480,11 +553,13 @@ def epl_game(DATE, e, S, comp, confirmed, old, sp='epl'):
     sq = 'No players: football games are built from team data only. '
     notes = (f"{LNAME}, {dayname(DATE)} {clock(tm)}{(' (UK)' if tz else '') if ZONE == 'uk' else ' (CET)'} at the {venue}. {hn} {ordn(pos(hn))} ({pts(hn)} pts, {hw}-{hd}-{hl}); last three: {form(H)}. "
              f"{an} {ordn(pos(an))} ({pts(an)} pts, {aw}-{ad}-{al}); last three: {form(A)}. " + sq +
-             "Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. "
+             "Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. "
+             + (f"All-time {LNAME} records ({', '.join(hist)}) are Wikipedia's all-time table to the end of 2025-26 plus this season. " if hist else '')
+             + "Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. "
              + (f"Coach not filled for {', '.join(cnote)} (no earlier match file). " if cnote else "Coaches carried over from each team's previous match file. ")
              + "Added automatically by the daily job.")
     game = {'sport': sp, 'date': DATE, 'time': tm, 'tz': tz, 'moonOverride': '', 'custom': {'draws': True, 'ptsWin': 3, 'ptsDraw': 1, 'stat': 'goals'},
-            'home': team(hn, H), 'away': team(an, A), 'phrases': [venue] if venue else [], 'people': people, 'records': recs,
+            'home': team(hn, H), 'away': team(an, A), 'phrases': [venue] if venue else [], 'people': people, 'records': recs, 'streaks': runs,
             'keyDates': [{'label': f"{c['name']} appointed at {NAME[hid] if c['side'] == 'home' else NAME[aid]}", 'date': c['signed']} for c in people if c['role'] == 'coach' and c.get('signed')],
             'numbers': nums}
     pid = old['id'] if old else f'{short(hn)}-{short(an)}-{DATE}'

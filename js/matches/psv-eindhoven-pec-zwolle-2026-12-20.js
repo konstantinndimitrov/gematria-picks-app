@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "psv-eindhoven-pec-zwolle-2026-12-20",
  "title": "PSV Eindhoven vs PEC Zwolle · Sun 20 Dec 2026",
- "notes": "Eredivisie, Sun 20 Dec 2026 8pm (CET) at the Philips Stadion. PSV Eindhoven 1st (38 pts, 12-2-2); last three: W 4-0 vs Go Ahead Eagles (28/11), W 2-1 at AZ Alkmaar (05/12), W 4-1 vs Telstar (13/12). PEC Zwolle 14th (17 pts, 4-5-7); last three: D 1-1 vs AZ Alkmaar (29/11), D 0-0 at Fortuna Sittard (05/12), L 0-2 vs Excelsior (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for PSV Eindhoven, PEC Zwolle (no earlier match file). Added automatically by the daily job.",
+ "notes": "Eredivisie, Sun 20 Dec 2026 8pm (CET) at the Philips Stadion. PSV Eindhoven 1st (38 pts, 12-2-2); last three: W 4-0 vs Go Ahead Eagles (28/11), W 2-1 at AZ Alkmaar (05/12), W 4-1 vs Telstar (13/12). PEC Zwolle 14th (17 pts, 4-5-7); last three: D 1-1 vs AZ Alkmaar (29/11), D 0-0 at Fortuna Sittard (05/12), L 0-2 vs Excelsior (12/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for PSV Eindhoven, PEC Zwolle (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "eredivisie",
   "date": "2026-12-20",
@@ -86,6 +86,24 @@ PRESETS.push({
     "l": 2,
     "o": "",
     "pts": ""
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "PSV Eindhoven",
+    "winless": 0,
+    "unbeaten": 7,
+    "wins": 6,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "PEC Zwolle",
+    "winless": 3,
+    "unbeaten": 0,
+    "wins": 0,
+    "losses": 1
    }
   ],
   "keyDates": [],
