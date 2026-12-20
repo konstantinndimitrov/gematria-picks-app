@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "deportivo-real-madrid-2026-12-20",
  "title": "Deportivo vs Real Madrid · Sun 20 Dec 2026",
- "notes": "La Liga, Sun 20 Dec 2026 9pm (CET) at the Riazor. Deportivo 12th (19 pts, 4-7-5); last three: L 1-5 vs Barcelona (29/11), W 2-1 at Racing Santander (05/12), D 1-1 vs Athletic Club (13/12). Real Madrid 2nd (40 pts, 13-1-3); last three: W 4-0 at Real Sociedad (02/12), D 1-1 at Athletic Club (06/12), W 5-0 vs Osasuna (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Deportivo, Real Madrid (no earlier match file). Added automatically by the daily job.",
+ "notes": "La Liga, Sun 20 Dec 2026 9pm (CET) at the Riazor. Deportivo 13th (19 pts, 4-7-5); last three: L 1-5 vs Barcelona (29/11), W 2-1 at Racing Santander (05/12), D 1-1 vs Athletic Club (13/12). Real Madrid 2nd (40 pts, 13-1-3); last three: W 4-0 at Real Sociedad (02/12), D 1-1 at Athletic Club (06/12), W 5-0 vs Osasuna (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Deportivo, Real Madrid (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "laliga",
   "date": "2026-12-20",
@@ -92,7 +92,7 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Deportivo league position",
-    "value": 12
+    "value": 13
    },
    {
     "label": "Real Madrid league position",

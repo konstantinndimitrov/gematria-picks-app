@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "torino-cagliari-2026-12-20",
  "title": "Torino vs Cagliari · Sun 20 Dec 2026",
- "notes": "Serie A, Sun 20 Dec 2026 3pm (CET) at the Stadio Olimpico Grande Torino. Torino 13th (16 pts, 4-4-7); last three: L 1-2 vs Lazio (28/11), D 2-2 at Genoa (06/12), D 3-3 at Internazionale (13/12). Cagliari 12th (17 pts, 5-2-8); last three: L 0-1 vs AC Milan (30/11), L 1-3 at Fiorentina (07/12), D 0-0 vs Venezia (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Torino, Cagliari (no earlier match file). Added automatically by the daily job.",
+ "notes": "Serie A, Sun 20 Dec 2026 3pm (CET) at the Stadio Olimpico Grande Torino. Torino 11th (19 pts, 4-4-7); last three: L 1-2 vs Lazio (28/11), D 2-2 at Genoa (06/12), D 3-3 at Internazionale (13/12). Cagliari 14th (17 pts, 5-2-8); last three: L 0-1 vs AC Milan (30/11), L 1-3 at Fiorentina (07/12), D 0-0 vs Venezia (12/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Torino, Cagliari (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "seriea",
   "date": "2026-12-20",
@@ -92,15 +92,15 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Torino league position",
-    "value": 13
+    "value": 11
    },
    {
     "label": "Cagliari league position",
-    "value": 12
+    "value": 14
    },
    {
     "label": "Torino points",
-    "value": 16
+    "value": 19
    },
    {
     "label": "Cagliari points",
