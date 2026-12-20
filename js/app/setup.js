@@ -57,7 +57,7 @@ function pkGridHTML(pl, one) {
   const g = S.game, now = Date.now();
   return list.map(p => {
     const G = p.game, sp = G.sport || 'epl', t = pkKick(p), F = pkPick(p);
-    const top = F?.proj ? F.outs.slice().sort((a, b) => F.proj[b] - F.proj[a])[0] : null;
+    const top = F?.proj ? pickTop(F, S.set.drawGap ?? 10) : null; // same rule as the Decode page
     const res = typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS.find(r => r.id === p.id) : null, cur = G.home.name === g.home.name && G.away.name === g.away.name && G.date === g.date;
     const live = t <= now && t > now - 2.5 * 3600e3 && !res;
     const when = res ? `<span class="pk-ft">${res.h}–${res.a} FT</span>` : live ? '<span class="pk-live">Live</span>' : `<span>${todayTime(t)}</span>`;

@@ -95,7 +95,7 @@ function missAnalyze(src) {
   const res = src.res || (src.h == null ? null : src.h > src.a ? 'home' : src.h < src.a ? 'away' : 'draw');
   // a draw that the sport can't end in (NHL overtime) is already folded into home/away by the score
   const result = X.outs.includes(res) ? res : null;
-  const top = X.outs.reduce((a, b) => X.outcomes[b].proj > X.outcomes[a].proj ? b : a);
+  const top = X.ranked[0]; // the pick as the Decode page shows it (a draw needs its lead)
   const O = X.outcomes, out = { id: src.id, g, X, result, top, lean: X.lean, score: src.h == null ? null : `${src.h}-${src.a}` };
   out.teamMiss = !!result && top !== result;
 

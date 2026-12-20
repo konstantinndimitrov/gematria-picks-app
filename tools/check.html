@@ -21,13 +21,13 @@ const CHECK = `(ids, date) => {
       const keep = S.set; S.set = clone(DEF_SET); let r; try { r = GE.analyze(S.game, engineSettings()); } finally { S.set = keep; }
       if (!r.outs?.length) throw new Error('no results');
       const pct = o => Math.round(r.outcomes[o].proj * 100);
-      const top = r.outs.reduce((a, b) => r.outcomes[b].proj > r.outcomes[a].proj ? b : a);
+      const top = r.ranked[0];
       res[p.id] = { title: p.title, shares: r.outs.map(o => r.outcomes[o].label + ' ' + pct(o) + '%').join(' / '),
         pick: r.lean ? r.outcomes[r.lean]?.label || r.lean : 'no lean (' + r.outcomes[top].label + ' top)',
         flag: noClearRead(r) || '', score: r.scorePick?.label || '', scorer: r.scorerPick?.name || '',
         solid: r.scorers.filter(s => s.solid && s !== r.scorerPick).map(s => s.name).join(', '), players: r.scorers.length,
         kick: new Date(Date.parse(S.game.date + 'T' + (S.game.time || '12:00') + ':00Z') - (+S.game.tz || 0) * 3600000).toISOString(),
-        off: { outs: r.outs, labels: Object.fromEntries(r.outs.map(o => [o, r.outcomes[o].label])), proj: Object.fromEntries(r.outs.map(o => [o, +r.outcomes[o].proj.toFixed(3)])),
+        off: { outs: r.outs, labels: Object.fromEntries(r.outs.map(o => [o, r.outcomes[o].label])), proj: Object.fromEntries(r.outs.map(o => [o, +r.outcomes[o].proj.toFixed(3)])), gap: DEF_SET.drawGap ?? 10,
           z: Object.fromEntries(r.outs.map(o => [o, +r.outcomes[o].z.toFixed(3)])), lean: r.lean || null, scorePick: r.scorePick?.label || null, scorer: r.scorerPick?.name || null,
           solid: r.scorers.filter(s => s.solid && s !== r.scorerPick).map(s => s.name) } };
     } catch (e) { ok = false; res[p.id] = 'ERROR ' + e.message; }

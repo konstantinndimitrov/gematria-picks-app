@@ -3347,7 +3347,7 @@ function pkGridHTML(pl, one) {
   const g = S.game, now = Date.now();
   return list.map(p => {
     const G = p.game, sp = G.sport || 'epl', t = pkKick(p), F = pkPick(p);
-    const top = F?.proj ? F.outs.slice().sort((a, b) => F.proj[b] - F.proj[a])[0] : null;
+    const top = F?.proj ? pickTop(F, S.set.drawGap ?? 10) : null; // same rule as the Decode page
     const res = typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS.find(r => r.id === p.id) : null, cur = G.home.name === g.home.name && G.away.name === g.away.name && G.date === g.date;
     const live = t <= now && t > now - 2.5 * 3600e3 && !res;
     const when = res ? `<span class="pk-ft">${res.h}–${res.a} FT</span>` : live ? '<span class="pk-live">Live</span>' : `<span>${todayTime(t)}</span>`;
@@ -5164,7 +5164,7 @@ function missAnalyze(src) {
   const res = src.res || (src.h == null ? null : src.h > src.a ? 'home' : src.h < src.a ? 'away' : 'draw');
   // a draw that the sport can't end in (NHL overtime) is already folded into home/away by the score
   const result = X.outs.includes(res) ? res : null;
-  const top = X.outs.reduce((a, b) => X.outcomes[b].proj > X.outcomes[a].proj ? b : a);
+  const top = X.ranked[0]; // the pick as the Decode page shows it (a draw needs its lead)
   const O = X.outcomes, out = { id: src.id, g, X, result, top, lean: X.lean, score: src.h == null ? null : `${src.h}-${src.a}` };
   out.teamMiss = !!result && top !== result;
 
@@ -7347,7 +7347,7 @@ function todayGames() {
 }
 function todayPick(x) { // your settings' pick (mypicks.js) when there is one, else the official one
   const O = x.F?.proj ? x.F : null, M = typeof MY === 'object' && MY[x.p.id]?.proj ? MY[x.p.id] : null, F = M || O; if (!F) return null;
-  const tp = E => E.outs.slice().sort((a, b) => E.proj[b] - E.proj[a])[0], top = tp(F), otop = O && tp(O);
+  const top = pickTop(F, M ? S.set.drawGap ?? 10 : 10), otop = O && pickTop(O, 10);
   return { top, label: F.labels[top].replace(/ win$/, ''), share: F.proj[top], lean: F.lean, score: F.scorePick, scorer: F.scorer, F, mine: !!M,
     offLabel: M && O && otop !== top ? O.labels[otop].replace(/ win$/, '') : '' };
 }
@@ -7376,7 +7376,7 @@ function renderToday() {
       ${pickTxt}${extra}${big ? '<span class="td-open">Open the decode →</span>' : ''}</button>`;
   };
   // record from the track record: clear picks and all top picks
-  const done = (S.picks || []).filter(p => p.result && p.proj), tops = done.filter(p => p.outs.slice().sort((a, b) => p.proj[b] - p.proj[a])[0] === p.result).length;
+  const done = (S.picks || []).filter(p => p.result && p.proj), tops = done.filter(p => pickTop(p, 10) === p.result).length;
   const leaned = done.filter(p => p.lean), lh = leaned.filter(p => p.lean === p.result).length;
   const sc = (S.picks || []).filter(p => p.scorer && p.scored != null), sh = sc.filter(p => p.scored).length;
   const kpi = (v, l) => `<div class="td-kpi"><b>${v}</b><span>${l}</span></div>`;
@@ -7416,16 +7416,18 @@ document.addEventListener('click', e => {
 const MY_KEY = 'gp-my-picks';
 let MY = (() => { try { return JSON.parse(localStorage.getItem(MY_KEY) || '{}'); } catch (e) { return {}; } })();
 const mySave = () => { try { localStorage.setItem(MY_KEY, JSON.stringify(MY)); } catch (e) {} };
-function mySig() { // a short fingerprint of your settings: a change means games still to play are decoded again
+function mySig() { // a short fingerprint of your settings and of the site's engine and match data: a change in either
+  // means games still to play are decoded again (games already started keep the pick frozen before kickoff)
   const s = {}; for (const [k, v] of Object.entries(S.set || {})) if (!/^seeded/.test(k)) s[k] = v;
-  const t = JSON.stringify(s); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36);
+  const ver = [...document.querySelectorAll('script[src*="js/build/"]')].map(x => (x.getAttribute('src') || '').split('?v=')[1] || '').join('.');
+  const t = JSON.stringify(s) + ver; let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36);
 }
 function myDecode(p) {
   const g = loadGame(clone(p.game)), keep = S.game; let st;
   S.game = g; try { st = engineSettings(); } finally { S.game = keep; }
   const X = GE.analyze(g, st); if (X.error || !X.outs) return null;
   const f = k => Object.fromEntries(X.outs.map(o => [o, k(X.outcomes[o])]));
-  return { outs: X.outs, labels: f(x => x.label), proj: f(x => +x.proj.toFixed(3)), lean: X.lean || null, scorer: X.scorerPick?.name || null, scorePick: X.scorePick?.label || null };
+  return { outs: X.outs, labels: f(x => x.label), proj: f(x => +x.proj.toFixed(3)), gap: st.drawGap ?? 10, lean: X.lean || null, scorer: X.scorerPick?.name || null, scorePick: X.scorePick?.label || null };
 }
 // decodes Today's games that haven't started and whose stored pick is missing or from other settings; one per pause
 let myBusy = false;
@@ -7443,7 +7445,7 @@ function myRefresh(list, done) {
   };
   (window.requestIdleCallback || (f => setTimeout(f, 60)))(step, { timeout: 800 });
 }
-const myTop = e => e.outs.slice().sort((a, b) => e.proj[b] - e.proj[a])[0];
+const myTop = e => pickTop(e, S.set.drawGap ?? 10); // your picks: your draw gap (older entries carry none)
 // your frozen picks with a final result: from the Track results file, or from a live final on Today
 function myScored() {
   const fold = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -7456,7 +7458,7 @@ function myScored() {
     let result = r.h > r.a ? 'home' : r.a > r.h ? 'away' : 'draw'; if (!e.outs.includes(result)) result = r.h > r.a ? 'home' : 'away';
     const F = typeof OFFICIAL === 'object' ? OFFICIAL[id] : null;
     out.push({ id, e, result, score: `${r.h}-${r.a}`, scored: e.scorer && r.scorers ? r.scorers.some(x => fold(x) === fold(e.scorer)) : null,
-      off: F?.proj ? { top: myTop(F), lean: F.lean, scorer: F.scorer, scored: F.scorer && r.scorers ? r.scorers.some(x => fold(x) === fold(F.scorer)) : null } : null });
+      off: F?.proj ? { top: pickTop(F, 10), lean: F.lean, scorer: F.scorer, scored: F.scorer && r.scorers ? r.scorers.some(x => fold(x) === fold(F.scorer)) : null } : null });
   }
   return out.sort((a, b) => b.e.kick.localeCompare(a.e.kick));
 }
