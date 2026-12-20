@@ -932,6 +932,12 @@ html.ps-lock{overflow:hidden}
 .fx-wait svg{width:34%;height:34%;fill:none;stroke:var(--accent);stroke-width:.7;opacity:.85;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 60%,transparent));animation:fxWait 2.4s linear infinite}
 @keyframes fxWait{from{rotate:0deg;scale:.94}50%{scale:1.04}to{rotate:360deg;scale:.94}}
 @media (prefers-reduced-motion:reduce){.fx-wait svg{animation:none}}
+
+/* your picks being recalculated after a settings change */
+.myprog{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);z-index:60;padding:8px 14px;border-radius:999px;font-size:13px;
+  background:var(--panel,#15171f);color:var(--text,#e8e8ee);border:1px solid var(--accent);box-shadow:0 6px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.myprog.on{opacity:1;transform:translate(-50%,0)}
+.myprog.done{border-color:var(--line2,#333)}
 /* css/theme.css */
 /* Sport themes: decorations behind the page (js/app/theme.js). They sit under the cards and never take clicks. */
 :root{--decor-line:rgba(255,255,255,.9);--pitch-ink:#ffffff;--decor-a:.5}
