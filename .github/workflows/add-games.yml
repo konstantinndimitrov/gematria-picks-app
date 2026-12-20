@@ -27,7 +27,7 @@ on:
       leagues:
         description: 'Leagues'
         required: false
-        default: 'nhl,epl'
+        default: 'nhl,epl,laliga,bundesliga,seriea,ligue1,eredivisie'
       force:
         description: 'Rebuild games that already have a file'
         type: boolean
@@ -66,7 +66,7 @@ jobs:
           if [ "${{ github.event_name }}" = schedule ] && [ "$now" -lt 0540 ]; then
             extra="--refresh-only"; echo "$now in Sofia, before 05:40: line-ups only"
           fi
-          python3 tools/add_games.py --github $extra --date "${{ inputs.date }}" --leagues "${{ inputs.leagues || 'nhl,epl' }}" ${{ inputs.force && '--force' || '' }}
+          python3 tools/add_games.py --github $extra --date "${{ inputs.date }}" --leagues "${{ inputs.leagues || 'nhl,epl,laliga,bundesliga,seriea,ligue1,eredivisie' }}" ${{ inputs.force && '--force' || '' }}
 
       - name: Decode them (nothing is published if one fails)
         if: steps.build.outputs.added != ''

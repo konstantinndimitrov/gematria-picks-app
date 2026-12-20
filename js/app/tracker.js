@@ -10,12 +10,12 @@ $('hist').addEventListener('click', e => {
   persist(true); renderTracker(); run();
 });
 let trSport = null; // the Track record's sport filter: null follows the sport chosen in the sidebar
-const pickSport = p => p.sport || 'epl';
+const pickSport = p => sectionOf(p.sport || 'epl'); // every football league counts under Football
 function renderTracker() {
   calibrate();
   const ALL = S.picks, counts = {}; ALL.forEach(p => { const k = pickSport(p); counts[k] = (counts[k] || 0) + 1; });
   const sports = Object.keys(SECTIONS).filter(k => counts[k]);
-  let sel = trSport ?? (counts[curSport()] ? curSport() : 'all'); if (sel !== 'all' && !counts[sel]) sel = 'all';
+  let sel = trSport ?? (counts[sectionOf(curSport())] ? sectionOf(curSport()) : 'all'); if (sel !== 'all' && !counts[sel]) sel = 'all';
   const PK = sel === 'all' ? ALL : ALL.filter(p => pickSport(p) === sel);
   const sw = $('trSport'); if (sw) sw.innerHTML = sports.length > 1 ? [['all', 'All sports', ALL.length], ...sports.map(k => [k, SECTIONS[k], counts[k]])].map(([k, l, n]) => `<button type="button" role="tab" data-tr-sport="${k}" aria-selected="${sel === k}">${esc(l)} <span class="num">${n}</span></button>`).join('') : '';
   const st = learn(sel === 'all' ? undefined : PK);

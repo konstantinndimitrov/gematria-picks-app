@@ -1060,6 +1060,11 @@ html.ps-lock{overflow:hidden}
 .tc-mono.has-logo{background:radial-gradient(circle at 50% 35%,#ffffff,#e9edf3);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 4px 12px hsl(var(--h) 50% 20% / .3);padding:5px;width:52px;height:52px}
 .tc-mono.has-logo i{display:none}
 .tc-mono img{width:100%;height:100%;object-fit:contain;display:block}
+/* football: one chip per league on the Teams page (league.js) */
+.lh-leagues{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.lh-leagues button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.lh-leagues button:hover{color:var(--ink);border-color:var(--ink-3)}
+.lh-leagues button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg-0)}
 /* css/plot.css */
 /* Plot: a drop-down card under the result, separate from the decode tabs (js/app/plot.js) */
 .plot{margin:var(--s5) 0;border:1px solid var(--line);border-radius:16px;background:var(--bg-1);overflow:hidden}

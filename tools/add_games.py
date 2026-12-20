@@ -5,8 +5,8 @@
     python tools/add_games.py --date 2026-12-14 --leagues epl
 
 - Skips a game that already has a match file.
-- Rebuilds a Premier League file that was made from last-match squads once the
-  confirmed line-ups are out (run it again about an hour before kick-off).
+
+
 - Adds the new files to index.html and bumps the ?v= cache number.
 - Prints the ids it wrote; with --github also hands them to the workflow.
 
@@ -76,14 +76,14 @@ def sunday(y, m, n):  # n-th Sunday of the month, n=-1 for the last
 
 
 def local(utc, zone):
-    """UTC datetime -> (local datetime, offset) for 'et' (US Eastern) or 'uk'."""
+    """UTC datetime -> (local datetime, offset) for 'et' (US Eastern), 'uk' or 'cet' (central Europe)."""
     y = utc.year
     if zone == 'et':
         on = dt.datetime.combine(sunday(y, 3, 2), dt.time(7)) <= utc < dt.datetime.combine(sunday(y, 11, 1), dt.time(6))
         off = -4 if on else -5
     else:
         on = dt.datetime.combine(sunday(y, 3, -1), dt.time(1)) <= utc < dt.datetime.combine(sunday(y, 10, -1), dt.time(1))
-        off = 1 if on else 0
+        off = (2 if on else 1) if zone == 'cet' else (1 if on else 0)
     return utc + dt.timedelta(hours=off), off
 
 
@@ -395,7 +395,11 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
 
 
 # ---------- Premier League ----------
-ESPN = 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1'
+ESPN_SOCCER = 'https://site.api.espn.com/apis/site/v2/sports/soccer'
+# football leagues: site key -> (ESPN league, name, local time zone)
+FOOTBALL = {'epl': ('eng.1', 'Premier League', 'uk'), 'laliga': ('esp.1', 'La Liga', 'cet'), 'bundesliga': ('ger.1', 'Bundesliga', 'cet'),
+            'seriea': ('ita.1', 'Serie A', 'cet'), 'ligue1': ('fra.1', 'Ligue 1', 'cet'), 'eredivisie': ('ned.1', 'Eredivisie', 'cet')}
+ESPN = f'{ESPN_SOCCER}/eng.1'
 PENDING = 'Line-ups not announced yet'
 SHORT = {'Brighton & Hove Albion': 'brighton', 'AFC Bournemouth': 'bournemouth', 'Wolverhampton Wanderers': 'wolves', 'West Ham United': 'west-ham'}
 
@@ -408,24 +412,23 @@ def short(n):
     return re.sub(r'[^a-z0-9]+', '-', fold(n).lower()).strip('-')
 
 
-def epl_day(DATE, force, no_new=False):
+def epl_day(DATE, force, no_new=False, sp='epl'):
+    ESPN = f'{ESPN_SOCCER}/{FOOTBALL[sp][0]}'
     evs = [e for e in get(f"{ESPN}/scoreboard?dates={DATE.replace('-', '')}").get('events', []) if e['date'][:10] == DATE]
     made = []
     for e in evs:
         comp = {c['homeAway']: c['team'] for c in e['competitions'][0]['competitors']}
         hn, an = fold(comp['home']['displayName']), fold(comp['away']['displayName'])
-        old = existing('epl', DATE, hn, an)
+        old = existing(sp, DATE, hn, an)
+        if (old and not force) or (not old and no_new):  # football files carry no players, so there are no line-ups to swap in
+            continue
         S = get(f"{ESPN}/summary?event={e['id']}")
-        confirmed = any(r.get('roster') for r in S.get('rosters', []))
-        if old and not force and not (confirmed and PENDING in old.get('notes', '')):
-            continue
-        if not old and no_new:
-            continue
-        made.append(epl_game(DATE, e, S, comp, confirmed, old))
+        made.append(epl_game(DATE, e, S, comp, False, old, sp))
     return made
 
 
-def epl_game(DATE, e, S, comp, confirmed, old):
+def epl_game(DATE, e, S, comp, confirmed, old, sp='epl'):
+    LG, LNAME, ZONE = FOOTBALL[sp]; ESPN = f'{ESPN_SOCCER}/{LG}'
     TID = {comp['home']['id']: 'home', comp['away']['id']: 'away'}
     NAME = {comp['home']['id']: fold(comp['home']['displayName']), comp['away']['id']: fold(comp['away']['displayName'])}
     hid, aid = comp['home']['id'], comp['away']['id']
@@ -438,29 +441,6 @@ def epl_game(DATE, e, S, comp, confirmed, old):
                 sc = lambda y: y.get('score', {}).get('value') if isinstance(y.get('score'), dict) else y.get('score')
                 evs.append({'id': x['id'], 'date': x['date'], 'comp': [(y['team']['id'], y['team']['displayName'], y['homeAway'], sc(y)) for y in c['competitors']]})
         teams[tid] = sorted(evs, key=lambda x: x['date'])
-    ids = sorted({x['id'] for v in teams.values() for x in v})
-
-    def ev(i):
-        d = get(f'{ESPN}/summary?event={i}', keep=True)
-        g = [(p['athlete']['id'], k.get('team', {}).get('id')) for k in d.get('keyEvents', [])
-             if k.get('scoringPlay') and 'own goal' not in k.get('type', {}).get('text', '').lower() for p in k.get('participants', [])[:1]]
-        ro = {r['team']['id']: [{'id': p['athlete']['id'], 'name': p['athlete']['displayName'], 'jersey': p.get('jersey')} for p in r.get('roster', [])] for r in d.get('rosters', [])}
-        return i, {'goals': g, 'rosters': ro}
-    EV = dict(pmap(ev, ids))
-    if confirmed:
-        squads = {r['team']['id']: [{'id': p['athlete']['id'], 'name': p['athlete']['displayName'], 'jersey': p.get('jersey')} for p in r['roster']] for r in S['rosters']}
-        src = {}
-    else:
-        squads, src = {}, {}
-        for tid in (hid, aid):
-            # everyone in the team's match-day squads of its last three league matches (one squad alone misses a player who was rested)
-            squads[tid], seen = [], set()
-            for last in reversed(teams[tid][-3:]):
-                for p in EV[last['id']]['rosters'].get(tid, []):
-                    if p['id'] not in seen:
-                        seen.add(p['id']); squads[tid].append(p)
-            src[tid] = teams[tid][-3]['date'][:10] if len(teams[tid]) >= 3 else teams[tid][0]['date'][:10]
-    ATH = dict(pmap(lambda i: (i, (lambda a: {k: a.get(k) for k in ('fullName', 'dateOfBirth')})(get(f'https://sports.core.api.espn.com/v2/sports/soccer/leagues/eng.1/athletes/{i}'))), [p['id'] for v in squads.values() for p in v]))
     res = {}
     for tid, L in teams.items():
         out = []
@@ -469,32 +449,13 @@ def epl_game(DATE, e, S, comp, confirmed, old):
             a, b = float(me[3]), float(op[3])
             out.append({'id': x['id'], 'date': x['date'][:10], 'r': 'W' if a > b else 'D' if a == b else 'L', 'ha': me[2], 'opp': fold(op[1]), 'score': f'{int(a)}-{int(b)}'})
         res[tid] = out
-    goals = {}
-    for tid, L in res.items():
-        for x in L:
-            for ath, t in EV[x['id']]['goals']:
-                if t == tid:
-                    goals.setdefault(ath, []).append((x['date'], x['ha']))
-    oldp = {}
-    for p in PRESETS:
-        if p['game'].get('sport') == 'epl':
-            for q in p['game']['people']:
-                oldp[key(q['name'])] = q
     people, cnote = [], []
     for tid in (hid, aid):
-        c, _ = last_coach('epl', NAME[tid])
+        c, _ = last_coach(sp, NAME[tid])
         if c:
             people.append({'name': c['name'], 'role': 'coach', 'side': TID[tid], 'born': c.get('born', ''), 'signed': c.get('signed', '')})
         else:
             cnote.append(NAME[tid])
-    for tid in (hid, aid):
-        for p in squads[tid]:
-            A = ATH.get(p['id'], {}); nm = fold(p['name']); o = oldp.get(key(nm)) or {}
-            nm = o.get('name') or nm
-            g = sorted(goals.get(p['id'], [])); full = fold(A.get('fullName') or '')
-            people.append({'name': nm, 'role': 'player', 'side': TID[tid], 'jersey': int(p['jersey']) if p.get('jersey') else '', 'born': (A.get('dateOfBirth') or '')[:10], 'gs': len(g),
-                           'lastGoal': g[-1][0] if g else '', 'lastHome': ([d for d, h in g if h == 'home'] or [''])[-1], 'lastAway': ([d for d, h in g if h == 'away'] or [''])[-1],
-                           'aliases': o.get('aliases') or (full if full and key(full) != key(nm) else ''), 'signed': o.get('signed', '')})
     st = {}
     for grp in S.get('standings', {}).get('groups', []):
         for x in grp['standings']['entries']:
@@ -510,21 +471,19 @@ def epl_game(DATE, e, S, comp, confirmed, old):
     nums = [{'label': f'{hn} league position', 'value': pos(hn)}, {'label': f'{an} league position', 'value': pos(an)}, {'label': f'{hn} points', 'value': pts(hn)}, {'label': f'{an} points', 'value': pts(an)}]
 
     def team(n, L):
-        ti = team_info('epl', n)
+        ti = team_info(sp, n)
         return {'name': n, 'aliases': ti['aliases'], 'city': ti['city'], 'firstGame': L[0]['date'] if L else '', 'lastWin': lastr(L, 'W'), 'lastLoss': lastr(L, 'L'), 'lastDraw': lastr(L, 'D'),
                 'lastWinVs': '', 'lastLossVs': '', 'lastDrawVs': '', 'lastWinVsVenue': '', 'lastLossVsVenue': ''}
     form = lambda L: ', '.join(f"{x['r']} {x['score']} {'vs' if x['ha'] == 'home' else 'at'} {x['opp']} ({x['date'][8:]}/{x['date'][5:7]})" for x in L[-3:])
-    lt, tz = local(utc_of(e['date']), 'uk'); tm = lt.strftime('%H:%M')
+    lt, tz = local(utc_of(e['date']), ZONE); tm = lt.strftime('%H:%M')
     venue = re.sub(r'^The ', '', fold(S.get('gameInfo', {}).get('venue', {}).get('fullName') or ''))
-    sq = ('Players are both confirmed match-day squads (starting XI and substitutes, ESPN). ' if confirmed else
-          f"{PENDING}: players are everyone in each team's match-day squads (starting XI and substitutes, ESPN) of its last three league matches, {hn} since {dayname(src[hid])[4:-5]} and {an} since {dayname(src[aid])[4:-5]}; the file is rebuilt once the line-ups are out. ")
-    notes = (f"Premier League, {dayname(DATE)} {clock(tm)}{' (UK)' if tz else ''} at the {venue}. {hn} {ordn(pos(hn))} ({pts(hn)} pts, {hw}-{hd}-{hl}); last three: {form(H)}. "
+    sq = 'No players: football games are built from team data only. '
+    notes = (f"{LNAME}, {dayname(DATE)} {clock(tm)}{(' (UK)' if tz else '') if ZONE == 'uk' else ' (CET)'} at the {venue}. {hn} {ordn(pos(hn))} ({pts(hn)} pts, {hw}-{hd}-{hl}); last three: {form(H)}. "
              f"{an} {ordn(pos(an))} ({pts(an)} pts, {aw}-{ad}-{al}); last three: {form(A)}. " + sq +
-             "Records, positions, last win/draw/loss dates and every player's season league goals and last goal dates are counted from ESPN's results and match events this season (own goals not counted). "
-             "Birth dates from ESPN; join dates and aliases carried over from earlier match files where the player appeared. Head-to-head dates not filled. "
+             "Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. "
              + (f"Coach not filled for {', '.join(cnote)} (no earlier match file). " if cnote else "Coaches carried over from each team's previous match file. ")
              + "Added automatically by the daily job.")
-    game = {'sport': 'epl', 'date': DATE, 'time': tm, 'tz': tz, 'moonOverride': '', 'custom': {'draws': True, 'ptsWin': 3, 'ptsDraw': 1, 'stat': 'goals'},
+    game = {'sport': sp, 'date': DATE, 'time': tm, 'tz': tz, 'moonOverride': '', 'custom': {'draws': True, 'ptsWin': 3, 'ptsDraw': 1, 'stat': 'goals'},
             'home': team(hn, H), 'away': team(an, A), 'phrases': [venue] if venue else [], 'people': people, 'records': recs,
             'keyDates': [{'label': f"{c['name']} appointed at {NAME[hid] if c['side'] == 'home' else NAME[aid]}", 'date': c['signed']} for c in people if c['role'] == 'coach' and c.get('signed')],
             'numbers': nums}
@@ -536,7 +495,7 @@ def epl_game(DATE, e, S, comp, confirmed, old):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--date', default='', help='YYYY-MM-DD, default today (UTC)')
-    ap.add_argument('--leagues', default='nhl,epl')
+    ap.add_argument('--leagues', default='nhl,' + ','.join(FOOTBALL))
     ap.add_argument('--force', action='store_true', help='rebuild games that already have a file')
     ap.add_argument('--github', action='store_true', help='write the ids to $GITHUB_OUTPUT')
     ap.add_argument('--refresh-only', action='store_true', help='only swap in line-ups, add no new games')
@@ -547,7 +506,7 @@ def main():
     for lg in a.leagues.split(','):
         try:
             hand = {k.strip(): [int(x) for x in v.split(',')] for k, v in (p.split('=') for p in a.lineup.split(';') if '=' in p)}
-            made += nhl_day(DATE, a.force, a.refresh_only, hand) if lg == 'nhl' else epl_day(DATE, a.force, a.refresh_only)
+            made += nhl_day(DATE, a.force, a.refresh_only, hand) if lg == 'nhl' else epl_day(DATE, a.force, a.refresh_only, lg) if lg in FOOTBALL else []
             if lg == 'nhl' and not a.date:  # games after midnight UTC belong to yesterday's NHL date
                 made += nhl_day((dt.date.fromisoformat(DATE) - dt.timedelta(1)).isoformat(), False, True)
         except Exception as e:  # one league failing must not block the other

@@ -230,5 +230,391 @@
    "aliases": "Wolves",
    "city": "Wolverhampton, England"
   }
+ },
+ "laliga": {
+  "Alaves": {
+   "aliases": "Deportivo Alaves, Babazorros, El Glorioso",
+   "city": "Vitoria-Gasteiz, Spain"
+  },
+  "Athletic Club": {
+   "aliases": "Athletic Bilbao, Athletic, Lions",
+   "city": "Bilbao, Spain"
+  },
+  "Atletico Madrid": {
+   "aliases": "Atletico, Atleti, Colchoneros, Rojiblancos",
+   "city": "Madrid, Spain"
+  },
+  "Barcelona": {
+   "aliases": "Barca, FC Barcelona, Blaugrana, Cules",
+   "city": "Barcelona, Spain"
+  },
+  "Celta Vigo": {
+   "aliases": "Celta, Celestes",
+   "city": "Vigo, Spain"
+  },
+  "Deportivo": {
+   "aliases": "Deportivo La Coruna, Depor, Blanquiazules",
+   "city": "A Coruna, Spain"
+  },
+  "Elche": {
+   "aliases": "Elche CF, Franjiverdes",
+   "city": "Elche, Spain"
+  },
+  "Espanyol": {
+   "aliases": "RCD Espanyol, Periquitos, Pericos",
+   "city": "Barcelona, Spain"
+  },
+  "Getafe": {
+   "aliases": "Getafe CF, Azulones",
+   "city": "Getafe, Spain"
+  },
+  "Levante": {
+   "aliases": "Levante UD, Granotas",
+   "city": "Valencia, Spain"
+  },
+  "Malaga": {
+   "aliases": "Malaga CF, Boquerones",
+   "city": "Malaga, Spain"
+  },
+  "Osasuna": {
+   "aliases": "CA Osasuna, Rojillos",
+   "city": "Pamplona, Spain"
+  },
+  "Racing Santander": {
+   "aliases": "Racing, Racinguistas",
+   "city": "Santander, Spain"
+  },
+  "Rayo Vallecano": {
+   "aliases": "Rayo, Franjirrojos",
+   "city": "Madrid, Spain"
+  },
+  "Real Betis": {
+   "aliases": "Betis, Verdiblancos",
+   "city": "Seville, Spain"
+  },
+  "Real Madrid": {
+   "aliases": "Madrid, Los Blancos, Merengues",
+   "city": "Madrid, Spain"
+  },
+  "Real Sociedad": {
+   "aliases": "La Real, Txuri-Urdin",
+   "city": "San Sebastian, Spain"
+  },
+  "Sevilla": {
+   "aliases": "Sevilla FC, Sevillistas",
+   "city": "Seville, Spain"
+  },
+  "Valencia": {
+   "aliases": "Valencia CF, Los Che",
+   "city": "Valencia, Spain"
+  },
+  "Villarreal": {
+   "aliases": "Villarreal CF, Yellow Submarine, Submarino Amarillo",
+   "city": "Villarreal, Spain"
+  }
+ },
+ "bundesliga": {
+  "1. FC Union Berlin": {
+   "aliases": "Union Berlin, Union, Die Eisernen",
+   "city": "Berlin, Germany"
+  },
+  "Bayer Leverkusen": {
+   "aliases": "Leverkusen, Bayer 04, Werkself",
+   "city": "Leverkusen, Germany"
+  },
+  "Bayern Munich": {
+   "aliases": "Bayern, FC Bayern, Bayern Munchen, Die Roten",
+   "city": "Munich, Germany"
+  },
+  "Borussia Dortmund": {
+   "aliases": "Dortmund, BVB, Die Schwarzgelben",
+   "city": "Dortmund, Germany"
+  },
+  "Borussia Monchengladbach": {
+   "aliases": "Gladbach, Monchengladbach, Die Fohlen",
+   "city": "Monchengladbach, Germany"
+  },
+  "Eintracht Frankfurt": {
+   "aliases": "Frankfurt, Eintracht, Die Adler",
+   "city": "Frankfurt, Germany"
+  },
+  "FC Augsburg": {
+   "aliases": "Augsburg, Fuggerstadter",
+   "city": "Augsburg, Germany"
+  },
+  "FC Cologne": {
+   "aliases": "Koln, FC Koln, 1. FC Koln, Cologne, Billy Goats",
+   "city": "Cologne, Germany"
+  },
+  "Hamburg SV": {
+   "aliases": "Hamburg, HSV, Hamburger SV, Die Rothosen",
+   "city": "Hamburg, Germany"
+  },
+  "Mainz": {
+   "aliases": "Mainz 05, FSV Mainz, Die Nullfunfer",
+   "city": "Mainz, Germany"
+  },
+  "RB Leipzig": {
+   "aliases": "Leipzig, Die Roten Bullen",
+   "city": "Leipzig, Germany"
+  },
+  "SC Freiburg": {
+   "aliases": "Freiburg, Breisgau-Brasilianer",
+   "city": "Freiburg, Germany"
+  },
+  "SC Paderborn 07": {
+   "aliases": "Paderborn, SC Paderborn",
+   "city": "Paderborn, Germany"
+  },
+  "SV Elversberg": {
+   "aliases": "Elversberg",
+   "city": "Spiesen-Elversberg, Germany"
+  },
+  "Schalke 04": {
+   "aliases": "Schalke, Die Knappen, Konigsblauen",
+   "city": "Gelsenkirchen, Germany"
+  },
+  "TSG Hoffenheim": {
+   "aliases": "Hoffenheim, TSG",
+   "city": "Sinsheim, Germany"
+  },
+  "VfB Stuttgart": {
+   "aliases": "Stuttgart, VfB, Die Schwaben",
+   "city": "Stuttgart, Germany"
+  },
+  "Werder Bremen": {
+   "aliases": "Bremen, Werder",
+   "city": "Bremen, Germany"
+  }
+ },
+ "seriea": {
+  "AC Milan": {
+   "aliases": "Milan, Rossoneri, Diavolo",
+   "city": "Milan, Italy"
+  },
+  "AS Roma": {
+   "aliases": "Roma, Giallorossi, Lupi",
+   "city": "Rome, Italy"
+  },
+  "Atalanta": {
+   "aliases": "La Dea, Nerazzurri",
+   "city": "Bergamo, Italy"
+  },
+  "Bologna": {
+   "aliases": "Rossoblu, Felsinei",
+   "city": "Bologna, Italy"
+  },
+  "Cagliari": {
+   "aliases": "Isolani, Rossoblu",
+   "city": "Cagliari, Italy"
+  },
+  "Como": {
+   "aliases": "Lariani",
+   "city": "Como, Italy"
+  },
+  "Fiorentina": {
+   "aliases": "Viola, La Viola",
+   "city": "Florence, Italy"
+  },
+  "Frosinone": {
+   "aliases": "Ciociari, Canarini",
+   "city": "Frosinone, Italy"
+  },
+  "Genoa": {
+   "aliases": "Grifone, Rossoblu",
+   "city": "Genoa, Italy"
+  },
+  "Internazionale": {
+   "aliases": "Inter, Inter Milan, Nerazzurri",
+   "city": "Milan, Italy"
+  },
+  "Juventus": {
+   "aliases": "Juve, Bianconeri, Old Lady",
+   "city": "Turin, Italy"
+  },
+  "Lazio": {
+   "aliases": "Biancocelesti, Aquile",
+   "city": "Rome, Italy"
+  },
+  "Lecce": {
+   "aliases": "Giallorossi, Lupi",
+   "city": "Lecce, Italy"
+  },
+  "Monza": {
+   "aliases": "Brianzoli",
+   "city": "Monza, Italy"
+  },
+  "Napoli": {
+   "aliases": "Partenopei, Azzurri",
+   "city": "Naples, Italy"
+  },
+  "Parma": {
+   "aliases": "Crociati, Ducali",
+   "city": "Parma, Italy"
+  },
+  "Sassuolo": {
+   "aliases": "Neroverdi",
+   "city": "Sassuolo, Italy"
+  },
+  "Torino": {
+   "aliases": "Toro, Granata",
+   "city": "Turin, Italy"
+  },
+  "Udinese": {
+   "aliases": "Bianconeri, Friulani, Zebrette",
+   "city": "Udine, Italy"
+  },
+  "Venezia": {
+   "aliases": "Lagunari, Arancioneroverdi",
+   "city": "Venice, Italy"
+  }
+ },
+ "ligue1": {
+  "AJ Auxerre": {
+   "aliases": "Auxerre, AJA",
+   "city": "Auxerre, France"
+  },
+  "AS Monaco": {
+   "aliases": "Monaco, Les Monegasques",
+   "city": "Monaco, Monaco"
+  },
+  "Angers": {
+   "aliases": "Angers SCO, SCO",
+   "city": "Angers, France"
+  },
+  "Brest": {
+   "aliases": "Stade Brestois, Les Pirates",
+   "city": "Brest, France"
+  },
+  "Le Havre AC": {
+   "aliases": "Le Havre, HAC",
+   "city": "Le Havre, France"
+  },
+  "Le Mans": {
+   "aliases": "Le Mans FC",
+   "city": "Le Mans, France"
+  },
+  "Lens": {
+   "aliases": "RC Lens, Sang et Or",
+   "city": "Lens, France"
+  },
+  "Lille": {
+   "aliases": "LOSC, Les Dogues",
+   "city": "Lille, France"
+  },
+  "Lorient": {
+   "aliases": "FC Lorient, Les Merlus",
+   "city": "Lorient, France"
+  },
+  "Lyon": {
+   "aliases": "Olympique Lyonnais, OL, Les Gones",
+   "city": "Lyon, France"
+  },
+  "Marseille": {
+   "aliases": "Olympique de Marseille, OM, Les Phoceens",
+   "city": "Marseille, France"
+  },
+  "Nice": {
+   "aliases": "OGC Nice, Les Aiglons",
+   "city": "Nice, France"
+  },
+  "Paris FC": {
+   "aliases": "PFC",
+   "city": "Paris, France"
+  },
+  "Paris Saint-Germain": {
+   "aliases": "PSG, Paris, Les Parisiens",
+   "city": "Paris, France"
+  },
+  "Stade Rennais": {
+   "aliases": "Rennes, Les Rouge et Noir",
+   "city": "Rennes, France"
+  },
+  "Strasbourg": {
+   "aliases": "RC Strasbourg, Racing",
+   "city": "Strasbourg, France"
+  },
+  "Toulouse": {
+   "aliases": "TFC, Les Violets",
+   "city": "Toulouse, France"
+  },
+  "Troyes": {
+   "aliases": "ESTAC",
+   "city": "Troyes, France"
+  }
+ },
+ "eredivisie": {
+  "ADO Den Haag": {
+   "aliases": "ADO, Den Haag, Ooievaars",
+   "city": "The Hague, Netherlands"
+  },
+  "AZ Alkmaar": {
+   "aliases": "AZ, Alkmaarders",
+   "city": "Alkmaar, Netherlands"
+  },
+  "Ajax Amsterdam": {
+   "aliases": "Ajax, Godenzonen",
+   "city": "Amsterdam, Netherlands"
+  },
+  "Excelsior": {
+   "aliases": "Excelsior Rotterdam",
+   "city": "Rotterdam, Netherlands"
+  },
+  "FC Groningen": {
+   "aliases": "Groningen",
+   "city": "Groningen, Netherlands"
+  },
+  "FC Twente": {
+   "aliases": "Twente, Tukkers",
+   "city": "Enschede, Netherlands"
+  },
+  "FC Utrecht": {
+   "aliases": "Utrecht",
+   "city": "Utrecht, Netherlands"
+  },
+  "Feyenoord Rotterdam": {
+   "aliases": "Feyenoord",
+   "city": "Rotterdam, Netherlands"
+  },
+  "Fortuna Sittard": {
+   "aliases": "Fortuna",
+   "city": "Sittard, Netherlands"
+  },
+  "Go Ahead Eagles": {
+   "aliases": "GAE, Eagles",
+   "city": "Deventer, Netherlands"
+  },
+  "Heerenveen": {
+   "aliases": "SC Heerenveen, Superfriezen",
+   "city": "Heerenveen, Netherlands"
+  },
+  "NEC Nijmegen": {
+   "aliases": "NEC",
+   "city": "Nijmegen, Netherlands"
+  },
+  "PEC Zwolle": {
+   "aliases": "Zwolle, Blauwvingers",
+   "city": "Zwolle, Netherlands"
+  },
+  "PSV Eindhoven": {
+   "aliases": "PSV, Boeren",
+   "city": "Eindhoven, Netherlands"
+  },
+  "SC Cambuur": {
+   "aliases": "Cambuur",
+   "city": "Leeuwarden, Netherlands"
+  },
+  "Sparta Rotterdam": {
+   "aliases": "Sparta",
+   "city": "Rotterdam, Netherlands"
+  },
+  "Telstar": {
+   "aliases": "Witte Leeuwen",
+   "city": "Velsen, Netherlands"
+  },
+  "Willem II": {
+   "aliases": "Tricolores",
+   "city": "Tilburg, Netherlands"
+  }
  }
 }
