@@ -1,5 +1,19 @@
 [
  {
+  "file": "nhl-2023-24.json",
+  "name": "NHL 2023-24",
+  "sport": "nhl",
+  "games": 1312,
+  "lab": "nhl-2023-24.lab.json"
+ },
+ {
+  "file": "nhl-2024-25.json",
+  "name": "NHL 2024-25",
+  "sport": "nhl",
+  "games": 1312,
+  "lab": "nhl-2024-25.lab.json"
+ },
+ {
   "file": "nhl-2025-26.json",
   "name": "NHL 2025-26",
   "sport": "nhl",
