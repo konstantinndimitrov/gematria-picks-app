@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "atalanta-napoli-2026-12-20",
  "title": "Atalanta vs Napoli · Sun 20 Dec 2026",
- "notes": "Serie A, Sun 20 Dec 2026 8:45pm (CET) at the New Balance Arena. Atalanta 9th (22 pts, 6-4-5); last three: W 2-1 at Lecce (30/11), D 2-2 at Lazio (06/12), W 3-0 vs Genoa (14/12). Napoli 10th (20 pts, 5-5-5); last three: D 0-0 at Sassuolo (29/11), L 0-1 vs Lecce (05/12), D 1-1 vs AC Milan (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Atalanta, Napoli (no earlier match file). Added automatically by the daily job.",
+ "notes": "Serie A, Sun 20 Dec 2026 8:45pm (CET) at the New Balance Arena. Atalanta 9th (22 pts, 6-4-5); last three: W 2-1 at Lecce (30/11), D 2-2 at Lazio (06/12), W 3-0 vs Genoa (14/12). Napoli 10th (20 pts, 5-5-5); last three: D 0-0 at Sassuolo (29/11), L 0-1 vs Lecce (05/12), D 1-1 vs AC Milan (13/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coach not filled for Atalanta, Napoli (no earlier match file). Added automatically by the daily job.",
  "game": {
   "sport": "seriea",
   "date": "2026-12-20",
@@ -86,6 +86,24 @@ PRESETS.push({
     "l": 3,
     "o": "",
     "pts": ""
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Atalanta",
+    "winless": 0,
+    "unbeaten": 5,
+    "wins": 1,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "Napoli",
+    "winless": 3,
+    "unbeaten": 1,
+    "wins": 0,
+    "losses": 0
    }
   ],
   "keyDates": [],

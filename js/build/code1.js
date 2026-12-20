@@ -592,7 +592,7 @@ function analyze(g, s) {
       if (useO) res === 'L' ? push('o', ot + 1, `can reach ${ot + 1} OT losses (if it goes to overtime)`, 0.5) : push('o', ot, `can stay on ${ot} OT losses`);
       const h2h = /\bvs\b|all-time|h2h|head/i.test(r.split || '');
       const pts0 = has(r.pts) ? +r.pts : (!h2h && s.ptsWin && has(r.w) && (!s.draws || has(r.d)) ? s.ptsWin * w + (s.draws ? s.ptsDraw * dd : 0) + (useO ? (s.ptsOtl || 0) * ot : 0) + (has(r.t) ? (s.ptsTie || 0) * ti : 0) : null);
-      if (pts0 != null && (s.ptsWin || has(r.pts))) {
+      if (pts0 != null && !r.noPts && (s.ptsWin || has(r.pts))) {
         const pw = s.ptsWin || 2, pdw = s.ptsDraw || 1;
         const p = pts0 + (res === 'W' ? pw : res === 'D' ? pdw : 0);
         push('p', p, res === 'L' ? `can stay on ${p} points` : `can move to ${p} points`);
@@ -609,6 +609,31 @@ function analyze(g, s) {
         if ((nw === MM && nl === DD) || (nw === DD && nl === MM)) L[L.length - 1].mirror = `record ${nw}-${nl} = match date ${MM}/${DD}`;
       }
     });
+    // runs: games without a win / without a loss, wins / losses in a row (from the season's results)
+    for (const [i, r] of (g.streaks || []).entries()) {
+      if (r.side !== 'home' && r.side !== 'away') continue;
+      const who = r.who || nameOf(r.side), res = o === r.side ? 'W' : o === 'draw' ? 'D' : 'L';
+      const push = (f, n, t) => { if (n >= 2) L.push({ key: `run${i}|${f}|${n}`, n, t: `${who} ${t}`, alt: 1, side: r.side }); };
+      const wl = +r.winless || 0, ub = +r.unbeaten || 0, ws = +r.wins || 0, ls = +r.losses || 0;
+      if (has(r.winless)) res === 'W' ? push('wl', wl, `can end a ${wl}-game winless run`) : push('wl', wl + 1, `can go ${wl + 1} games without a win`);
+      if (has(r.unbeaten)) res === 'L' ? push('ub', ub, `can end a ${ub}-game unbeaten run`) : push('ub', ub + 1, `can go ${ub + 1} games unbeaten`);
+      if (has(r.wins)) res === 'W' ? push('ws', ws + 1, `can win ${ws + 1} in a row`) : push('ws', ws, `can end a ${ws}-game winning run`);
+      if (has(r.losses)) res === 'L' ? push('ls', ls + 1, `can lose ${ls + 1} in a row`) : push('ls', ls, `can end a ${ls}-game losing run`);
+    }
+    // both teams on the same season record after this result (Forest 4-6-6 with a win, Everton 4-6-6 with a loss)
+    {
+      const sr = side => (g.records || []).find(r => r.side === side && /^season$/i.test(r.split || '') && has(r.w) && has(r.l));
+      const H = sr('home'), A = sr('away');
+      if (H && A) {
+        const after = (r, side) => { const res = o === side ? 'W' : o === 'draw' ? 'D' : 'L'; const useD = s.draws && has(r.d), useO = !s.draws && s.otl && has(r.o);
+          return [+r.w + (res === 'W'), ...(useD ? [+r.d + (res === 'D')] : []), +r.l + (res === 'L'), ...(useO ? [+r.o] : [])]; };
+        const x = after(H, 'home'), y = after(A, 'away');
+        if (x.join('-') === y.join('-')) {
+          const how = side => o === side ? 'a win' : o === 'draw' ? 'a draw' : 'a loss';
+          L.push({ key: `same|${x.join('-')}`, n: +x.join(''), t: `${nameOf('home')} (with ${how('home')}) and ${nameOf('away')} (with ${how('away')}) can both sit on ${x.join('-')}`, alt: 1, side: 'home' });
+        }
+      }
+    }
     ents[o] = L.filter(e => e.n >= s.minNum);
   }
   const cnt = new Map();

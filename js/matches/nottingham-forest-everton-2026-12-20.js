@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "nottingham-forest-everton-2026-12-20",
  "title": "Nottingham Forest vs Everton · Sun 20 Dec 2026",
- "notes": "Premier League, Sun 20 Dec 2026 2pm at the City Ground. Nottingham Forest 13th (18 pts, 3-6-6); last three: D 1-1 at Hull City (02/12), D 0-0 vs Brighton & Hove Albion (05/12), D 2-2 at Sunderland (13/12). Everton 14th (18 pts, 4-6-5); last three: L 1-2 at Aston Villa (02/12), D 2-2 vs Fulham (06/12), L 1-2 at Brighton & Hove Albion (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coaches carried over from each team's previous match file. Added automatically by the daily job.",
+ "notes": "Premier League, Sun 20 Dec 2026 2pm at the City Ground. Nottingham Forest 13th (18 pts, 3-6-6); last three: D 1-1 at Hull City (02/12), D 0-0 vs Brighton & Hove Albion (05/12), D 2-2 at Sunderland (13/12). Everton 14th (18 pts, 4-6-5); last three: L 1-2 at Aston Villa (02/12), D 2-2 vs Fulham (06/12), L 1-2 at Brighton & Hove Albion (13/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. All-time Premier League records (Nottingham Forest, Everton) are Wikipedia's all-time table to the end of 2025-26 plus this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coaches carried over from each team's previous match file. Added automatically by the daily job.",
  "game": {
   "sport": "epl",
   "date": "2026-12-20",
@@ -101,6 +101,55 @@ PRESETS.push({
     "l": 4,
     "o": "",
     "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Nottingham Forest",
+    "split": "Premier League history",
+    "w": 111,
+    "d": 104,
+    "l": 150,
+    "o": "",
+    "pts": 433
+   },
+   {
+    "side": "away",
+    "who": "Everton",
+    "split": "Premier League history",
+    "w": 467,
+    "d": 372,
+    "l": 480,
+    "o": "",
+    "pts": 1765
+   },
+   {
+    "side": "away",
+    "who": "David Moyes",
+    "split": "league record at Everton",
+    "w": 25,
+    "d": 23,
+    "l": 24,
+    "o": "",
+    "pts": "",
+    "noPts": true
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Nottingham Forest",
+    "winless": 3,
+    "unbeaten": 4,
+    "wins": 0,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "Everton",
+    "winless": 5,
+    "unbeaten": 0,
+    "wins": 0,
+    "losses": 1
    }
   ],
   "keyDates": [
@@ -129,6 +178,22 @@ PRESETS.push({
    {
     "label": "Everton points",
     "value": 18
+   },
+   {
+    "label": "Nottingham Forest Premier League goals all-time",
+    "value": 437
+   },
+   {
+    "label": "Nottingham Forest's 366th Premier League game",
+    "value": 366
+   },
+   {
+    "label": "Everton Premier League goals all-time",
+    "value": 1671
+   },
+   {
+    "label": "Everton's 1320th Premier League game",
+    "value": 1320
    }
   ]
  }

@@ -1479,7 +1479,7 @@ PRESETS.push({
     "l": 1023,
     "o": 241,
     "t": 142,
-    "pts": ""
+    "pts": 2681
    },
    {
     "side": "away",
@@ -1490,7 +1490,21 @@ PRESETS.push({
     "l": 1815,
     "o": 215,
     "t": 432,
-    "pts": ""
+    "pts": 4963
+   }
+  ],
+  "streaks": [
+   {
+    "side": "home",
+    "who": "Florida Panthers",
+    "wins": 1,
+    "losses": 0
+   },
+   {
+    "side": "away",
+    "who": "St. Louis Blues",
+    "wins": 2,
+    "losses": 0
    }
   ],
   "keyDates": [],
