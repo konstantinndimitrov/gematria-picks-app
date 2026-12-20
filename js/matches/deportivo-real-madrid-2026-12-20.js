@@ -16,7 +16,7 @@ PRESETS.push({
   },
   "home": {
    "name": "Deportivo",
-   "aliases": "Deportivo La Coruna, Depor, Blanquiazules",
+   "aliases": "Deportivo La Coruna, Depor, Blanquiazules, Deportivo de A Coruna",
    "city": "A Coruna, Spain",
    "firstGame": "2026-08-17",
    "lastWin": "2026-12-05",
@@ -30,7 +30,7 @@ PRESETS.push({
   },
   "away": {
    "name": "Real Madrid",
-   "aliases": "Madrid, Los Blancos, Merengues",
+   "aliases": "Madrid, Los Blancos, Merengues, Real Madrid CF",
    "city": "Madrid, Spain",
    "firstGame": "2026-08-22",
    "lastWin": "2026-12-13",

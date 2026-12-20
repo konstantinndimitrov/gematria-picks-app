@@ -16,7 +16,7 @@ PRESETS.push({
   },
   "home": {
    "name": "Nottingham Forest",
-   "aliases": "Forest, Nottm Forest",
+   "aliases": "Forest, Nottm Forest, Nottingham Forest FC",
    "city": "Nottingham, England",
    "firstGame": "2026-08-22",
    "lastWin": "2026-11-27",
@@ -30,7 +30,7 @@ PRESETS.push({
   },
   "away": {
    "name": "Everton",
-   "aliases": "Toffees",
+   "aliases": "Toffees, Everton FC",
    "city": "Liverpool, England",
    "firstGame": "2026-08-22",
    "lastWin": "2026-11-06",
