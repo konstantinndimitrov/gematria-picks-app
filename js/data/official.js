@@ -1,6 +1,62 @@
 /* The official decode of each prepared match: default settings, frozen before kickoff by tools/check.py.
    The Track record and the Misses page use these, so every browser shows the same picks. */
 const OFFICIAL = {
+ "1-fc-union-berlin-tsg-hoffenheim-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "1. FC Union Berlin win",
+   "draw": "Draw",
+   "away": "TSG Hoffenheim win"
+  },
+  "proj": {
+   "home": 0.253,
+   "draw": 0.493,
+   "away": 0.255
+  },
+  "z": {
+   "home": -0.248,
+   "draw": 1.42,
+   "away": -0.23
+  },
+  "lean": "draw",
+  "scorePick": "1-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T16:30:00.000Z"
+ },
+ "alaves-elche-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Alaves win",
+   "draw": "Draw",
+   "away": "Elche win"
+  },
+  "proj": {
+   "home": 0.169,
+   "draw": 0.426,
+   "away": 0.405
+  },
+  "z": {
+   "home": -0.894,
+   "draw": 1.423,
+   "away": 1.298
+  },
+  "lean": null,
+  "scorePick": "1-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T17:30:00.000Z"
+ },
  "anaheim-ducks-vancouver-canucks-2026-12-16": {
   "outs": [
    "home",
@@ -58,6 +114,34 @@ const OFFICIAL = {
   ],
   "at": "2026-12-20T07:21:44Z",
   "kick": "2026-12-20T16:30:00.000Z"
+ },
+ "atalanta-napoli-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Atalanta win",
+   "draw": "Draw",
+   "away": "Napoli win"
+  },
+  "proj": {
+   "home": 0.372,
+   "draw": 0.223,
+   "away": 0.406
+  },
+  "z": {
+   "home": 0.911,
+   "draw": -0.367,
+   "away": 1.13
+  },
+  "lean": null,
+  "scorePick": "1-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T19:45:00.000Z"
  },
  "bayern-munich-werder-bremen-2026-12-18": {
   "outs": [
@@ -340,6 +424,34 @@ const OFFICIAL = {
   "at": "2026-12-18T13:46:27Z",
   "kick": "2026-12-19T00:30:00.000Z"
  },
+ "celta-vigo-atletico-madrid-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Celta Vigo win",
+   "draw": "Draw",
+   "away": "Atletico Madrid win"
+  },
+  "proj": {
+   "home": 0.327,
+   "draw": 0.335,
+   "away": 0.338
+  },
+  "z": {
+   "home": 0.126,
+   "draw": 0.187,
+   "away": 0.205
+  },
+  "lean": null,
+  "scorePick": "1-3",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T15:15:00.000Z"
+ },
  "chicago-blackhawks-ottawa-senators-2026-12-20": {
   "outs": [
    "home",
@@ -552,6 +664,34 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T02:30:00.000Z"
  },
+ "deportivo-real-madrid-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Deportivo win",
+   "draw": "Draw",
+   "away": "Real Madrid win"
+  },
+  "proj": {
+   "home": 0.275,
+   "draw": 0.353,
+   "away": 0.373
+  },
+  "z": {
+   "home": -0.444,
+   "draw": 0.183,
+   "away": 0.319
+  },
+  "lean": null,
+  "scorePick": "1-3",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T20:00:00.000Z"
+ },
  "detroit-red-wings-los-angeles-kings-2026-12-15": {
   "outs": [
    "home",
@@ -685,6 +825,62 @@ const OFFICIAL = {
   "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T20:30:00.000Z"
  },
+ "feyenoord-rotterdam-fc-twente-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Feyenoord Rotterdam win",
+   "draw": "Draw",
+   "away": "FC Twente win"
+  },
+  "proj": {
+   "home": 0.361,
+   "draw": 0.382,
+   "away": 0.257
+  },
+  "z": {
+   "home": 0.364,
+   "draw": 0.509,
+   "away": -0.482
+  },
+  "lean": null,
+  "scorePick": "2-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T13:30:00.000Z"
+ },
+ "fiorentina-bologna-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Fiorentina win",
+   "draw": "Draw",
+   "away": "Bologna win"
+  },
+  "proj": {
+   "home": 0.434,
+   "draw": 0.404,
+   "away": 0.162
+  },
+  "z": {
+   "home": 0.31,
+   "draw": 0.133,
+   "away": -2.155
+  },
+  "lean": null,
+  "scorePick": "3-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T11:30:00.000Z"
+ },
  "florida-panthers-calgary-flames-2026-12-19": {
   "outs": [
    "home",
@@ -742,6 +938,90 @@ const OFFICIAL = {
   ],
   "at": "2026-12-18T16:03:22Z",
   "kick": "2026-12-18T17:30:00.000Z"
+ },
+ "genoa-udinese-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Genoa win",
+   "draw": "Draw",
+   "away": "Udinese win"
+  },
+  "proj": {
+   "home": 0.477,
+   "draw": 0.281,
+   "away": 0.242
+  },
+  "z": {
+   "home": 1.635,
+   "draw": 0.307,
+   "away": -0.062
+  },
+  "lean": "home",
+  "scorePick": "2-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T17:00:00.000Z"
+ },
+ "getafe-levante-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Getafe win",
+   "draw": "Draw",
+   "away": "Levante win"
+  },
+  "proj": {
+   "home": 0.261,
+   "draw": 0.387,
+   "away": 0.352
+  },
+  "z": {
+   "home": 0.911,
+   "draw": 1.898,
+   "away": 1.655
+  },
+  "lean": null,
+  "scorePick": "1-3",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T17:30:00.000Z"
+ },
+ "go-ahead-eagles-ajax-amsterdam-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Go Ahead Eagles win",
+   "draw": "Draw",
+   "away": "Ajax Amsterdam win"
+  },
+  "proj": {
+   "home": 0.323,
+   "draw": 0.256,
+   "away": 0.421
+  },
+  "z": {
+   "home": 1.137,
+   "draw": 0.548,
+   "away": 1.794
+  },
+  "lean": null,
+  "scorePick": "1-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T15:45:00.000Z"
  },
  "lecce-internazionale-2026-12-18": {
   "outs": [
@@ -970,6 +1250,34 @@ const OFFICIAL = {
   ],
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T01:00:00.000Z"
+ },
+ "nec-nijmegen-ado-den-haag-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "NEC Nijmegen win",
+   "draw": "Draw",
+   "away": "ADO Den Haag win"
+  },
+  "proj": {
+   "home": 0.274,
+   "draw": 0.432,
+   "away": 0.295
+  },
+  "z": {
+   "home": -0.191,
+   "draw": 0.948,
+   "away": -0.007
+  },
+  "lean": null,
+  "scorePick": "1-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T11:15:00.000Z"
  },
  "new-jersey-devils-boston-bruins-2026-12-19": {
   "outs": [
@@ -1314,6 +1622,146 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
+ "psv-eindhoven-pec-zwolle-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "PSV Eindhoven win",
+   "draw": "Draw",
+   "away": "PEC Zwolle win"
+  },
+  "proj": {
+   "home": 0.289,
+   "draw": 0.42,
+   "away": 0.291
+  },
+  "z": {
+   "home": -0.516,
+   "draw": 0.421,
+   "away": -0.494
+  },
+  "lean": null,
+  "scorePick": "1-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T19:00:00.000Z"
+ },
+ "rayo-vallecano-malaga-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Rayo Vallecano win",
+   "draw": "Draw",
+   "away": "Malaga win"
+  },
+  "proj": {
+   "home": 0.21,
+   "draw": 0.581,
+   "away": 0.209
+  },
+  "z": {
+   "home": 1.222,
+   "draw": 3.771,
+   "away": 1.221
+  },
+  "lean": "draw",
+  "scorePick": "1-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T13:00:00.000Z"
+ },
+ "sc-cambuur-fc-groningen-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "SC Cambuur win",
+   "draw": "Draw",
+   "away": "FC Groningen win"
+  },
+  "proj": {
+   "home": 0.307,
+   "draw": 0.206,
+   "away": 0.487
+  },
+  "z": {
+   "home": -0.142,
+   "draw": -1.134,
+   "away": 1.015
+  },
+  "lean": "away",
+  "scorePick": "1-3",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T13:30:00.000Z"
+ },
+ "sc-freiburg-vfb-stuttgart-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "SC Freiburg win",
+   "draw": "Draw",
+   "away": "VfB Stuttgart win"
+  },
+  "proj": {
+   "home": 0.258,
+   "draw": 0.541,
+   "away": 0.201
+  },
+  "z": {
+   "home": -0.102,
+   "draw": 1.753,
+   "away": -0.718
+  },
+  "lean": "draw",
+  "scorePick": "1-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T14:30:00.000Z"
+ },
+ "schalke-04-borussia-monchengladbach-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Schalke 04 win",
+   "draw": "Draw",
+   "away": "Borussia Monchengladbach win"
+  },
+  "proj": {
+   "home": 0.503,
+   "draw": 0.207,
+   "away": 0.29
+  },
+  "z": {
+   "home": 2.387,
+   "draw": 0.167,
+   "away": 1.006
+  },
+  "lean": "home",
+  "scorePick": "4-0",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T18:30:00.000Z"
+ },
  "st-louis-blues-winnipeg-jets-2026-12-15": {
   "outs": [
    "home",
@@ -1396,6 +1844,34 @@ const OFFICIAL = {
   ],
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:00:00.000Z"
+ },
+ "torino-cagliari-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Torino win",
+   "draw": "Draw",
+   "away": "Cagliari win"
+  },
+  "proj": {
+   "home": 0.298,
+   "draw": 0.343,
+   "away": 0.359
+  },
+  "z": {
+   "home": -0.244,
+   "draw": 0.105,
+   "away": 0.22
+  },
+  "lean": null,
+  "scorePick": "1-3",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T14:00:00.000Z"
  },
  "toronto-maple-leafs-tampa-bay-lightning-2026-12-19": {
   "outs": [
@@ -1557,6 +2033,34 @@ const OFFICIAL = {
   ],
   "at": "2026-12-16T14:57:13Z",
   "kick": "2026-12-17T03:00:00.000Z"
+ },
+ "venezia-monza-2026-12-20": {
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Venezia win",
+   "draw": "Draw",
+   "away": "Monza win"
+  },
+  "proj": {
+   "home": 0.24,
+   "draw": 0.321,
+   "away": 0.44
+  },
+  "z": {
+   "home": -0.429,
+   "draw": 0.302,
+   "away": 1.089
+  },
+  "lean": "away",
+  "scorePick": "1-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-20T09:21:55Z",
+  "kick": "2026-12-20T14:00:00.000Z"
  },
  "washington-capitals-detroit-red-wings-2026-12-17": {
   "outs": [

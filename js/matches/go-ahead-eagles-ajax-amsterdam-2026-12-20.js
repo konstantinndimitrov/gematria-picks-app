@@ -1,0 +1,111 @@
+PRESETS.push({
+ "id": "go-ahead-eagles-ajax-amsterdam-2026-12-20",
+ "title": "Go Ahead Eagles vs Ajax Amsterdam · Sun 20 Dec 2026",
+ "notes": "Eredivisie, Sun 20 Dec 2026 4:45pm (CET) at the De Adelaarshorst. Go Ahead Eagles 10th (20 pts, 5-5-6); last three: L 0-4 at PSV Eindhoven (28/11), W 3-2 vs FC Twente (06/12), L 0-3 at Heerenveen (12/12). Ajax Amsterdam 2nd (35 pts, 10-5-1); last three: D 1-1 at Feyenoord Rotterdam (29/11), W 4-0 vs FC Utrecht (06/12), W 2-1 vs SC Cambuur (13/12). No players: football games are built from team data only. Records, positions and last win/draw/loss dates are counted from ESPN's results this season. Head-to-head dates not filled. Coach not filled for Go Ahead Eagles, Ajax Amsterdam (no earlier match file). Added automatically by the daily job.",
+ "game": {
+  "sport": "eredivisie",
+  "date": "2026-12-20",
+  "time": "16:45",
+  "tz": 1,
+  "moonOverride": "",
+  "custom": {
+   "draws": true,
+   "ptsWin": 3,
+   "ptsDraw": 1,
+   "stat": "goals"
+  },
+  "home": {
+   "name": "Go Ahead Eagles",
+   "aliases": "GAE, Eagles",
+   "city": "Deventer, Netherlands",
+   "firstGame": "2026-08-08",
+   "lastWin": "2026-12-06",
+   "lastLoss": "2026-12-12",
+   "lastDraw": "2026-10-10",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "away": {
+   "name": "Ajax Amsterdam",
+   "aliases": "Ajax, Godenzonen",
+   "city": "Amsterdam, Netherlands",
+   "firstGame": "2026-08-09",
+   "lastWin": "2026-12-13",
+   "lastLoss": "2026-09-05",
+   "lastDraw": "2026-11-29",
+   "lastWinVs": "",
+   "lastLossVs": "",
+   "lastDrawVs": "",
+   "lastWinVsVenue": "",
+   "lastLossVsVenue": ""
+  },
+  "phrases": [
+   "De Adelaarshorst"
+  ],
+  "people": [],
+  "records": [
+   {
+    "side": "home",
+    "who": "Go Ahead Eagles",
+    "split": "season",
+    "w": 5,
+    "d": 5,
+    "l": 6,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Ajax Amsterdam",
+    "split": "season",
+    "w": 10,
+    "d": 5,
+    "l": 1,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "home",
+    "who": "Go Ahead Eagles",
+    "split": "at home",
+    "w": 4,
+    "d": 2,
+    "l": 1,
+    "o": "",
+    "pts": ""
+   },
+   {
+    "side": "away",
+    "who": "Ajax Amsterdam",
+    "split": "on the road",
+    "w": 5,
+    "d": 2,
+    "l": 0,
+    "o": "",
+    "pts": ""
+   }
+  ],
+  "keyDates": [],
+  "numbers": [
+   {
+    "label": "Go Ahead Eagles league position",
+    "value": 10
+   },
+   {
+    "label": "Ajax Amsterdam league position",
+    "value": 2
+   },
+   {
+    "label": "Go Ahead Eagles points",
+    "value": 20
+   },
+   {
+    "label": "Ajax Amsterdam points",
+    "value": 35
+   }
+  ]
+ }
+});

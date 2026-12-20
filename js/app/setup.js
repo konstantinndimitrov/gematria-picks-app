@@ -25,7 +25,7 @@ function presetOptions(pl) {
     const t = new Date(Date.UTC(+g.date.slice(0, 4), +g.date.slice(5, 7) - 1, +g.date.slice(8, 10), +m[1] - (+g.tz || 0), +m[2]));
     const hm = t.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }), same = t.toDateString() === new Date(g.date + 'T12:00:00').toDateString();
     return same ? hm : `${hm} (${t.toLocaleDateString('en-GB', { weekday: 'short' })})`; };
-  const opt = p => `<option value="${esc(p.id)}">${esc(p.title.replace(/ · [^·]+$/, ''))}${local(p) ? ` · ${esc(local(p))}` : ''}</option>`;
+  const opt = p => `<option value="${esc(p.id)}">${p.game?.sport && p.game.sport !== 'epl' && isFootball(p.game.sport) ? `${esc(SPORTS[p.game.sport].label)}: ` : ''}${esc(p.title.replace(/ · [^·]+$/, ''))}${local(p) ? ` · ${esc(local(p))}` : ''}</option>`;
   const group = (d, lab) => `<optgroup label="${esc(lab)}">${by.get(d).slice().sort((a, b) => String(a.game?.time).localeCompare(String(b.game?.time))).map(opt).join('')}</optgroup>`;
   const nOld = old.reduce((n, d) => n + by.get(d).length, 0);
   return `<option value="">Choose…</option>${shown.map(d => group(d, `${d === today ? 'Today' : d > today ? 'Upcoming' : 'Latest'} · ${presetDay(d)} (${by.get(d).length})`)).join('')}`
@@ -60,7 +60,7 @@ ${inp('jersey', 'Jersey #', 'number', p.jersey)}${st ? inp('gs', `${cap(st)} thi
   const quick = ready() ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button data-quick="home">+ ${esc(nm('home'))} season record</button><button data-quick="away">+ ${esc(nm('away'))} season record</button><button data-add="records">+ Other record</button></div>` : `<button data-add="records">+ Add record</button>`;
   $('setupBody').innerHTML = presets + `
   <div class="card">${stepHead(1, 'Teams and kickoff', 'Pick the sport, both teams and when they play.', ready() && g.date)}
-    <div class="grid"><label>Sport<select data-path="sport">${Object.entries(SPORTS).map(([k, p]) => `<option value="${k}"${g.sport === k ? ' selected' : ''}>${p.label}</option>`).join('')}</select></label>
+    <div class="grid"><label>Sport<select data-path="sport">${(o => `<optgroup label="Football">${FOOTBALL.map(o).join('')}</optgroup><optgroup label="Other sports">${Object.keys(SPORTS).filter(k => !isFootball(k)).map(o).join('')}</optgroup>`)(k => `<option value="${k}"${g.sport === k ? ' selected' : ''}>${esc(SPORTS[k].label)}</option>`)}</select></label>
     ${field('home.name', 'Home team', 'text', 'list="teamList" placeholder="Start typing"')}${field('away.name', 'Away team', 'text', 'list="teamList" placeholder="Start typing"')}
     ${field('date', 'Date', 'date')}${field('time', 'Kickoff time (local)', 'time')}</div>
     <details style="margin-top:8px"><summary>More match options</summary><div class="grid" style="margin-top:8px">
@@ -111,7 +111,7 @@ $('setupBody').addEventListener('change', e => {
   const t = e.target, p = t.dataset.path;
   if (t.id === 'presetSel' && (t.value === '__showOld' || t.value === '__hideOld')) { presetShowOld = t.value === '__showOld'; renderSetup(); const sel = $('presetSel'); if (sel) { sel.focus(); try { sel.showPicker(); } catch (er) {} } return; }
   if (t.id === 'presetSel' && t.value) { const pr = allPresets().find(x => x.id === t.value); if (pr) { S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = true; renderSetup(); touch(); applyTheme(); renderSportSw(); toast(`Loaded ${pr.title}`); } return; }
-  if (p === 'sport' && SECTIONS[t.value] && SECTIONS[S.game.sport]) { switchSport(t.value); return; }
+  if (p === 'sport' && (SECTIONS[t.value] || isFootball(t.value)) && (SECTIONS[S.game.sport] || isFootball(S.game.sport))) { switchSport(t.value, true); return; }
   if (p === 'sport') { S.game.sport = t.value; const sp = SPORTS[t.value]; if (sp.tz != null) { S.game.tz = sp.tz; S.game.time = sp.time; } renderSetup(); touch(); }
   else if (p === 'custom.draws' || p === 'custom.stat' || p === 'custom.ptsWin') renderSetup();
   else if (t.dataset.k === 'side' && t.closest('[data-list="people"]')) { const open = [...document.querySelectorAll('#setupBody details[open]')].length; renderSetup(); }
