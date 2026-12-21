@@ -185,7 +185,8 @@ const TRACK_RESULTS = [
   {"id": "buffalo-sabres-los-angeles-kings-2026-12-20", "h": 5, "a": 2, "scorers": ["Josh Doan", "Mats Zuccarello", "Rasmus Dahlin", "Zach Benson", "Kevin Fiala"]},
   {"id": "edmonton-oilers-anaheim-ducks-2026-12-20", "h": 3, "a": 2, "scorers": ["Leon Draisaitl", "Mikael Granlund", "Connor McDavid", "Kasperi Kapanen", "Judd Caulfield"]},
   {"id": "new-jersey-devils-nashville-predators-2026-12-20", "h": 2, "a": 3, "scorers": ["Timo Meier", "Adam Wilsby", "Nils Hoglander", "Shane Wright"]},
-  {"id": "new-york-islanders-new-york-rangers-2026-12-20", "h": 4, "a": 3, "scorers": ["Gabe Perreault", "Alexis Lafrenière", "Matthew Schaefer", "Quinn Finley", "Jean-Gabriel Pageau"]}
+  {"id": "new-york-islanders-new-york-rangers-2026-12-20", "h": 4, "a": 3, "scorers": ["Gabe Perreault", "Alexis Lafrenière", "Matthew Schaefer", "Quinn Finley", "Jean-Gabriel Pageau"]},
+  {"id": "colorado-avalanche-seattle-kraken-2026-12-20", "h": 5, "a": 4, "scorers": ["Nathan MacKinnon", "Matthew Wood", "Brandon Montour", "Zachary L'Heureux", "Sam Malinski", "Jared McCann", "Matty Beniers", "Nazem Kadri"]}
 ];
 ;
 /* js/data/official.js */
