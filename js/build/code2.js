@@ -182,7 +182,10 @@ const TRACK_RESULTS = [
   {"id": "venezia-monza-2026-12-20", "h": 1, "a": 2, "scorers": ["Akor Adams", "Ebenezer Akinsanmiro", "Gustavo Varela"]},
   {"id": "detroit-red-wings-tampa-bay-lightning-2026-12-20", "h": 4, "a": 1, "scorers": ["Nikita Kucherov", "Justin Faulk", "Simon Edvinsson", "J.T. Compher", "Alex DeBrincat"]},
   {"id": "winnipeg-jets-dallas-stars-2026-12-20", "h": 3, "a": 5, "scorers": ["Jamie Benn", "Sam Steel", "Colin Blackwell", "Cole Perfetti", "Viggo Björck", "Wyatt Johnston", "Adam Lowry"]},
-  {"id": "buffalo-sabres-los-angeles-kings-2026-12-20", "h": 5, "a": 2, "scorers": ["Josh Doan", "Mats Zuccarello", "Rasmus Dahlin", "Zach Benson", "Kevin Fiala"]}
+  {"id": "buffalo-sabres-los-angeles-kings-2026-12-20", "h": 5, "a": 2, "scorers": ["Josh Doan", "Mats Zuccarello", "Rasmus Dahlin", "Zach Benson", "Kevin Fiala"]},
+  {"id": "edmonton-oilers-anaheim-ducks-2026-12-20", "h": 3, "a": 2, "scorers": ["Leon Draisaitl", "Mikael Granlund", "Connor McDavid", "Kasperi Kapanen", "Judd Caulfield"]},
+  {"id": "new-jersey-devils-nashville-predators-2026-12-20", "h": 2, "a": 3, "scorers": ["Timo Meier", "Adam Wilsby", "Nils Hoglander", "Shane Wright"]},
+  {"id": "new-york-islanders-new-york-rangers-2026-12-20", "h": 4, "a": 3, "scorers": ["Gabe Perreault", "Alexis Lafrenière", "Matthew Schaefer", "Quinn Finley", "Jean-Gabriel Pageau"]}
 ];
 ;
 /* js/data/official.js */
