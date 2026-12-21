@@ -6030,6 +6030,11 @@ const CX = (() => {
   const d = { tab: 'gem', ciphers: ['ord', 'red', 'rev', 'rred'], focus: 'ord', hist: [], pin: null, only: false, chart: false, custom: null, dA: '', dB: '', incl: false, word: '' };
   try { return { ...d, ...JSON.parse(localStorage.getItem(CX_KEY) || '{}') }; } catch (e) { return d; }
 })();
+// what the calculator shows (the View menu): panels, and where "Same value" looks for words
+const CX_PARTS = [['cards', 'Cipher values'], ['breakdown', 'Letter breakdown'], ['same', 'Same value'], ['other', 'Other ciphers in Same value'], ['hist', 'History'], ['hint', 'Tips line']];
+const CX_SRCS = ['History', 'Phrase', 'Team', 'City', 'Player', 'Coach', 'Event', 'Famous'];
+CX.show = { ...Object.fromEntries(CX_PARTS.map(([k]) => [k, true])), ...(CX.show || {}) };
+CX.srcs = { ...Object.fromEntries(CX_SRCS.map(k => [k, true])), ...(CX.srcs || {}) };
 const cxSave = () => { try { localStorage.setItem(CX_KEY, JSON.stringify(CX)); } catch (e) {} };
 const CX_ORDER = Object.keys(GE.CIPHERS);
 const cxAll = () => [...CX_ORDER, ...(CX.custom ? ['cus'] : [])];
@@ -6068,8 +6073,8 @@ function cxIndex() {
 const cxIv = (x, k) => x.v[k] ?? (x.v[k] = cxVal(x.t, k));
 function cxMatches(n, keys, skip) {
   const out = [], seen = new Set();
-  for (const h of CX.hist) for (const k of keys) if (h.toLowerCase() !== skip && cxVal(h, k) === n) { out.push({ t: h, src: 'History', k }); seen.add(h.toLowerCase()); break; }
-  for (const x of cxIndex()) { if (seen.has(x.t.toLowerCase()) || x.t.toLowerCase() === skip) continue; for (const k of keys) if (cxIv(x, k) === n) { out.push({ ...x, k }); break; } }
+  if (CX.srcs.History !== false) for (const h of CX.hist) for (const k of keys) if (h.toLowerCase() !== skip && cxVal(h, k) === n) { out.push({ t: h, src: 'History', k }); seen.add(h.toLowerCase()); break; }
+  for (const x of cxIndex()) { if (CX.srcs[x.src] === false || seen.has(x.t.toLowerCase()) || x.t.toLowerCase() === skip) continue; for (const k of keys) if (cxIv(x, k) === n) { out.push({ ...x, k }); break; } }
   return out;
 }
 
@@ -6085,10 +6090,17 @@ function renderGem() {
   const p = $('cxPane'), w = CX.word;
   p.innerHTML = `<div class="cx-in"><input id="cxWord" value="${esc(w)}" placeholder="Word, phrase or number" aria-label="Word, phrase or number" autocomplete="off" spellcheck="false">
       <button class="pri" id="cxAdd">Add</button></div>
-    <div class="cx-bar"><button class="cx-cbtn" id="cxPick" aria-expanded="false">Ciphers · ${cxOn().length}</button><span class="cx-hint">Enter adds to history · click a value to match it · right-click or hold an entry for Find Matches</span></div>
-    <div class="cx-pick" id="cxPickBox" hidden></div>
+    <div class="cx-bar"><button class="cx-cbtn" id="cxPick" aria-expanded="false">Ciphers · ${cxOn().length}</button><button class="cx-cbtn" id="cxView" aria-expanded="false">View</button>${CX.show.hint ? '<span class="cx-hint">Enter adds to history · click a value to match it · right-click or hold an entry for Find Matches</span>' : ''}</div>
+    <div class="cx-pick" id="cxPickBox" hidden></div><div class="cx-pick" id="cxViewBox" hidden></div>
     <div id="cxOut"></div>`;
-  cxPickBox(); cxOut();
+  cxPickBox(); cxViewBox(); cxOut();
+}
+function cxViewBox() {
+  const box = $('cxViewBox'); if (!box) return;
+  const chip = (attr, k, l, on) => `<button class="cx-chip" ${attr}="${k}" aria-pressed="${on}">${esc(l)}</button>`;
+  box.innerHTML = `<h4 class="cx-vh">Show</h4><div class="cx-chips">${CX_PARTS.map(([k, l]) => chip('data-cxshow', k, l, CX.show[k])).join('')}</div>
+    <h4 class="cx-vh">Same value looks in</h4><div class="cx-chips">${CX_SRCS.map(k => chip('data-cxsrc', k, k === 'Phrase' ? 'Phrases' : k === 'City' ? 'Cities' : k === 'Coach' ? 'Coaches' : k === 'History' ? 'History' : k === 'Famous' ? 'Famous people' : k + 's', CX.srcs[k])).join('')}</div>
+    <div class="cx-pacts"><button class="link" data-cxview="all">Show everything</button></div>`;
 }
 function cxPickBox() {
   const box = $('cxPickBox'); if (!box) return;
@@ -6111,7 +6123,7 @@ function cxOut() {
   else if (cxNumOnly(w)) html = cxNumbers(w.split(/[\s,]+/).filter(Boolean).map(Number));
   else if (!keys.length) html = '<p class="cx-note">Pick at least one cipher.</p>';
   else html = cxWordView(w, keys);
-  o.innerHTML = html + cxHist(keys);
+  o.innerHTML = html + (CX.show.hist ? cxHist(keys) : '');
 }
 function cxSigil() {
   const c = [[0, 0]]; for (let i = 0; i < 6; i++) c.push([Math.cos(i * Math.PI / 3) * 20, Math.sin(i * Math.PI / 3) * 20]);
@@ -6125,18 +6137,19 @@ function cxWordView(w, keys) {
   const chart = CX.chart ? `<div class="cx-chart">${'abcdefghijklmnopqrstuvwxyz'.split('').map(l => `<span class="${used.has(l) ? 'u' : ''}"><i>${l}</i><em>${cxLetters(l, f)[0]?.[1] ?? ''}</em></span>`).join('')}</div>` : '';
   const ms = cxMatches(total, [f], w.toLowerCase()), any = cxMatches(total, keys.filter(k => k !== f), w.toLowerCase()).filter(x => !ms.some(y => y.t === x.t));
   const list = a => a.slice(0, 40).map(x => `<li><button class="cx-mt" data-cxload="${esc(x.t)}">${esc(x.t)}</button><span>${esc(x.src)}${x.k !== f ? ` · ${esc(cxName(x.k))}` : ''}</span></li>`).join('');
-  return `<div class="cx-cards">${cards}</div>
-    <div class="cx-grid">
+  const side = CX.show.same;
+  return `${CX.show.cards ? `<div class="cx-cards">${cards}</div>` : ''}
+    <div class="cx-grid${side ? '' : ' solo'}">
       <section class="cx-panel cx-main" style="--h:${cxHue(f)}">
         <div class="cx-hero">${cxSigil()}<div><span class="cx-eq">"${esc(w)}" =</span><b class="cx-big">${total}</b><span class="cx-cn">${esc(cxFull(f))}</span></div></div>
-        <div class="cx-bd">${bd}</div>
+        ${CX.show.breakdown ? `<div class="cx-bd">${bd}</div>` : ''}
         <div class="cx-foot"><span>${words.length} word${words.length === 1 ? '' : 's'} · ${L.length} letter${L.length === 1 ? '' : 's'}</span><button class="link" id="cxChart">${CX.chart ? 'Hide' : 'Show'} cipher chart</button><button class="link" data-num="${total}">Number facts</button></div>
         ${chart}
       </section>
-      <section class="cx-panel cx-side"><h3>Same value · ${total}</h3>
+      ${side ? `<section class="cx-panel cx-side"><h3>Same value · ${total}</h3>
         ${ms.length ? `<ul class="cx-ml">${list(ms)}</ul>` : '<p class="cx-note">Nothing in ' + esc(cxName(f)) + ' yet.</p>'}
-        ${any.length ? `<h4>In your other ciphers</h4><ul class="cx-ml">${list(any)}</ul>` : ''}
-      </section>
+        ${CX.show.other && any.length ? `<h4>In your other ciphers</h4><ul class="cx-ml">${list(any)}</ul>` : ''}
+      </section>` : ''}
     </div>`;
 }
 function cxNumbers(ns) {
@@ -6280,7 +6293,11 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button,[data-cxtab]'); if (!t) return;
   if (t.dataset.cxtab) { CX.tab = t.dataset.cxtab; cxSave(); renderCalc(); return; }
   if (t.id === 'cxAdd') { cxAddHist(); $('cxWord')?.focus(); return; }
-  if (t.id === 'cxPick') { const box = $('cxPickBox'), open = box.hidden; box.hidden = !open; t.setAttribute('aria-expanded', open); return; }
+  if (t.id === 'cxView') { const box = $('cxViewBox'), open = box.hidden; box.hidden = !open; t.setAttribute('aria-expanded', open); if (open) { $('cxPickBox').hidden = true; $('cxPick').setAttribute('aria-expanded', false); } return; }
+  if (t.dataset.cxshow) { const k = t.dataset.cxshow; CX.show[k] = !CX.show[k]; t.setAttribute('aria-pressed', CX.show[k]); cxSave(); if (k === 'hint') { const h = document.querySelector('.cx-bar .cx-hint'); if (h) h.hidden = !CX.show.hint; else if (CX.show.hint) $('cxView').insertAdjacentHTML('afterend', '<span class="cx-hint">Enter adds to history · click a value to match it · right-click or hold an entry for Find Matches</span>'); } cxOut(); return; }
+  if (t.dataset.cxsrc) { const k = t.dataset.cxsrc; CX.srcs[k] = !CX.srcs[k]; t.setAttribute('aria-pressed', CX.srcs[k]); cxSave(); cxOut(); return; }
+  if (t.dataset.cxview === 'all') { CX_PARTS.forEach(([k]) => CX.show[k] = true); CX_SRCS.forEach(k => CX.srcs[k] = true); cxSave(); renderGem(); $('cxViewBox').hidden = false; $('cxView').setAttribute('aria-expanded', true); return; }
+  if (t.id === 'cxPick') { $('cxViewBox').hidden = true; $('cxView').setAttribute('aria-expanded', false); const box = $('cxPickBox'), open = box.hidden; box.hidden = !open; t.setAttribute('aria-expanded', open); return; }
   if (t.dataset.cxc) { const k = t.dataset.cxc; CX.ciphers = CX.ciphers.includes(k) ? CX.ciphers.filter(x => x !== k) : cxAll().filter(x => x === k || CX.ciphers.includes(x)); t.setAttribute('aria-pressed', CX.ciphers.includes(k)); $('cxPick').textContent = `Ciphers · ${cxOn().length}`; cxSave(); cxOut(); return; }
   if (t.dataset.cxset) { CX.ciphers = t.dataset.cxset === 'all' ? cxAll() : t.dataset.cxset === 'none' ? [] : ['ord', 'red', 'rev', 'rred']; cxSave(); cxPickBox(); $('cxPick').textContent = `Ciphers · ${cxOn().length}`; cxOut(); return; }
   if (t.id === 'cxCus') { cxCusBox(); return; }
