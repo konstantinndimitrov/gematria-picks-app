@@ -2589,25 +2589,46 @@ function seedTrack() {
   if (S.set.seededOfficial !== 1) { S.picks = S.picks.filter(p => !String(p.id).startsWith('seed-')); S.set.seededTrack = []; S.set.seededOfficial = 1; }
   const done = new Set(S.set.seededTrack || []), todo = TRACK_RESULTS.filter(r => !done.has(r.id)); if (!todo.length) return false;
   const fold = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  // games with an official pick frozen before kickoff (js/data/official.js) are added straight from it, with no decode.
+  // The rest are decoded in the background thread a few at a time (seedRest), so a first visit never freezes the page
+  const rest = []; let added = false;
   for (const r of todo) {
     const pr = PRESETS.find(p => p.id === r.id); if (!pr) continue;
-    const g = loadGame(clone(pr.game)), result = r.h > r.a ? 'home' : r.h < r.a ? 'away' : 'draw', fs = `${r.h}-${r.a}`, hit = n => r.scorers.some(x => fold(x) === fold(n));
+    const g = pr.game, result = r.h > r.a ? 'home' : r.h < r.a ? 'away' : 'draw', fs = `${r.h}-${r.a}`, hit = n => r.scorers.some(x => fold(x) === fold(n));
     const old = S.picks.find(p => p.date === g.date && p.home === g.home.name && p.away === g.away.name);
-    if (old) { if (!old.result && old.outs.includes(result)) old.result = result; if (!old.finalScore) old.finalScore = fs; if (old.scorer && old.scored == null) old.scored = hit(old.scorer); done.add(r.id); continue; }
+    if (old) { if (!old.result && old.outs.includes(result)) old.result = result; if (!old.finalScore) old.finalScore = fs; if (old.scorer && old.scored == null) old.scored = hit(old.scorer); done.add(r.id); added = true; continue; }
+    const F = typeof OFFICIAL === 'object' && OFFICIAL[r.id];
+    if (F?.outs && F.proj) {
+      S.picks.push({ v: 2, id: 'seed-' + r.id, sport: g.sport, date: g.date, home: g.home.name, away: g.away.name, outs: F.outs, labels: F.labels, z: F.z, proj: F.proj, lean: F.lean,
+        scorer: F.scorer || null, scorePick: F.scorePick || null, chain: null, frozen: F.at, finalScore: fs, result: F.outs.includes(result) ? result : null, scored: F.scorer ? hit(F.scorer) : null, actualScorers: r.scorers });
+      done.add(r.id); added = true;
+    } else rest.push(r);
+  }
+  S.set.seededTrack = [...done];
+  if (added) { S.picks.sort((a, b) => String(b.date).localeCompare(String(a.date))); persist(true); }
+  if (rest.length) seedRest(rest, fold);
+  return added;
+}
+let seedBusy = false;
+async function seedRest(rest, fold) {
+  if (seedBusy) return; seedBusy = true; let n = 0;
+  const wait = () => new Promise(r => (window.requestIdleCallback || (f => setTimeout(f, 60)))(r, { timeout: 800 }));
+  for (const r of rest) {
+    const pr = PRESETS.find(p => p.id === r.id); if (!pr || (S.set.seededTrack || []).includes(r.id)) continue;
+    await wait();
     try {
-      const X = GE.analyze(g, officialSettings(g, 300, [])); if (X.error || !X.outs) continue;
-      const o = X.outcomes, f = k => Object.fromEntries(X.outs.map(x => [x, k(o[x])])), scorer = X.scorerPick?.name || null;
-      S.picks.push({ v: 2, id: 'seed-' + r.id, sport: g.sport, date: g.date, home: g.home.name, away: g.away.name, outs: X.outs, labels: f(x => x.label), scores: f(x => +x.score.toFixed(2)), edges: f(x => +x.edge.toFixed(2)),
-        raw: f(x => x.raw), z: f(x => +x.z.toFixed(3)), proj: f(x => +x.proj.toFixed(3)), lean: X.lean, scorer, scorePick: X.scorePick?.label || null, chain: null,
-        finalScore: fs, result: X.outs.includes(result) ? result : null, scored: scorer ? hit(scorer) : null, actualScorers: r.scorers });
-      // the official decode frozen before kickoff (js/data/official.js) wins over today's re-run when there is one
-      const F = typeof OFFICIAL === 'object' && OFFICIAL[r.id], P = S.picks[S.picks.length - 1];
-      if (F && F.outs?.join() === X.outs.join()) { Object.assign(P, { proj: F.proj, z: F.z, lean: F.lean, scorer: F.scorer, scorePick: F.scorePick, frozen: F.at }); P.scored = F.scorer ? hit(F.scorer) : null; }
-      done.add(r.id);
+      const g = loadGame(clone(pr.game)), result = r.h > r.a ? 'home' : r.h < r.a ? 'away' : 'draw', hit = x => r.scorers.some(y => fold(y) === fold(x));
+      const X = await analyzeAsync(g, officialSettings(g, 300, []), true); if (!X || X.error || !X.outs) continue;
+      const f = k => Object.fromEntries(X.outs.map(o => [o, k(X.outcomes[o])])), scorer = X.scorerPick?.name || null;
+      S.picks.push({ v: 2, id: 'seed-' + r.id, sport: g.sport, date: g.date, home: g.home.name, away: g.away.name, outs: X.outs, labels: f(x => x.label),
+        z: f(x => +(x.z ?? 0).toFixed(3)), proj: f(x => +x.proj.toFixed(3)), lean: X.lean, scorer, scorePick: X.scorePick?.label || null, chain: null,
+        finalScore: `${r.h}-${r.a}`, result: X.outs.includes(result) ? result : null, scored: scorer ? hit(scorer) : null, actualScorers: r.scorers });
+      S.set.seededTrack = [...(S.set.seededTrack || []), r.id]; n++;
+      if (n % 8 === 0) { S.picks.sort((a, b) => String(b.date).localeCompare(String(a.date))); persist(true); }
     } catch (e) {}
   }
-  S.set.seededTrack = [...done]; S.picks.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-  persist(true); return true;
+  seedBusy = false;
+  if (n) { S.picks.sort((a, b) => String(b.date).localeCompare(String(a.date))); persist(true); try { renderTracker(); } catch (e) {} }
 }
 ;
 /* js/app/helpers.js */
@@ -3330,7 +3351,7 @@ function engWorker() {
   if (ENG_W !== null) return ENG_W;
   try {
     const src = document.querySelector('script[src*="build/code1.js"]')?.src; if (!src || typeof Worker === 'undefined') return (ENG_W = false);
-    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); if (e.data.slim && r && r.outs) r = { outs: r.outs, lean: r.lean, error: r.error, scorerPick: r.scorerPick ? { name: r.scorerPick.name } : null, scorePick: r.scorePick ? { label: r.scorePick.label } : null, outcomes: Object.fromEntries(r.outs.map(o => [o, { label: r.outcomes[o].label, proj: r.outcomes[o].proj }])) }; } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
+    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); if (e.data.slim && r && r.outs) r = { outs: r.outs, lean: r.lean, error: r.error, scorerPick: r.scorerPick ? { name: r.scorerPick.name } : null, scorePick: r.scorePick ? { label: r.scorePick.label } : null, outcomes: Object.fromEntries(r.outs.map(o => [o, { label: r.outcomes[o].label, proj: r.outcomes[o].proj, z: r.outcomes[o].z }])) }; } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
     ENG_W = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
     ENG_W.onmessage = e => { const q = ENG_Q.get(e.data.id); if (!q) return; ENG_Q.delete(e.data.id); e.data.err ? q.bad(new Error(e.data.err)) : q.ok(e.data.r); };
     ENG_W.onerror = () => { for (const q of ENG_Q.values()) q.bad(new Error('worker')); ENG_Q.clear(); ENG_W = false; };
