@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "chelsea-aston-villa-2026-12-21",
  "title": "Chelsea vs Aston Villa · Mon 21 Dec 2026",
- "notes": "Premier League, Mon 21 Dec 2026 8pm at the Stamford Bridge. Chelsea 9th (23 pts, 7-2-6); last three: W 2-1 vs Crystal Palace (02/12), W 3-0 vs Liverpool (05/12), D 3-3 at Manchester City (12/12). Aston Villa 11th (22 pts, 5-7-3); last three: W 2-1 vs Everton (02/12), D 3-3 vs Crystal Palace (05/12), W 6-0 at Coventry City (13/12). No players: football games are built from team data only. Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. All-time Premier League records (Chelsea, Aston Villa) are Wikipedia's all-time table to the end of 2025-26 plus this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coaches carried over from each team's previous match file. Added automatically by the daily job.",
+ "notes": "Premier League, Mon 21 Dec 2026 8pm at the Stamford Bridge. Chelsea 9th (23 pts, 7-2-6); last three: W 2-1 vs Crystal Palace (02/12), W 3-0 vs Liverpool (05/12), D 3-3 at Manchester City (12/12). Aston Villa 11th (22 pts, 5-7-3); last three: W 2-1 vs Everton (02/12), D 3-3 vs Crystal Palace (05/12), W 6-0 at Coventry City (13/12). No players: football games are built from team data only, except Morgan Rogers (Chelsea), added by hand on 21 Dec from ESPN (birth date, shirt, goals) and Wikipedia (joined Chelsea 21 July 2026). Records, positions, runs and last win/draw/loss dates are counted from ESPN's results this season. All-time Premier League records (Chelsea, Aston Villa) are Wikipedia's all-time table to the end of 2025-26 plus this season. Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. Coaches carried over from each team's previous match file. Added automatically by the daily job.",
  "game": {
   "sport": "epl",
   "date": "2026-12-21",
@@ -59,6 +59,21 @@ PRESETS.push({
     "side": "away",
     "born": "1971-11-03",
     "signed": "2022-10-24"
+   },
+   {
+    "name": "Morgan Rogers",
+    "role": "player",
+    "side": "home",
+    "jersey": 17,
+    "born": "2002-07-26",
+    "gs": 6,
+    "gp": 15,
+    "lastGoal": "2026-12-12",
+    "lastHome": "2026-10-31",
+    "lastAway": "2026-12-12",
+    "aliases": "Morgan Elliot Rogers",
+    "signed": "2026-07-21",
+    "firstGoal": "2026-08-24"
    }
   ],
   "records": [
