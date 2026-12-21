@@ -122,5 +122,6 @@ const TRACK_RESULTS = [
   {"id": "torino-cagliari-2026-12-20", "h": 1, "a": 0, "scorers": ["Rolando Mandragora"]},
   {"id": "venezia-monza-2026-12-20", "h": 1, "a": 2, "scorers": ["Akor Adams", "Ebenezer Akinsanmiro", "Gustavo Varela"]},
   {"id": "detroit-red-wings-tampa-bay-lightning-2026-12-20", "h": 4, "a": 1, "scorers": ["Nikita Kucherov", "Justin Faulk", "Simon Edvinsson", "J.T. Compher", "Alex DeBrincat"]},
-  {"id": "winnipeg-jets-dallas-stars-2026-12-20", "h": 3, "a": 5, "scorers": ["Jamie Benn", "Sam Steel", "Colin Blackwell", "Cole Perfetti", "Viggo Björck", "Wyatt Johnston", "Adam Lowry"]}
+  {"id": "winnipeg-jets-dallas-stars-2026-12-20", "h": 3, "a": 5, "scorers": ["Jamie Benn", "Sam Steel", "Colin Blackwell", "Cole Perfetti", "Viggo Björck", "Wyatt Johnston", "Adam Lowry"]},
+  {"id": "buffalo-sabres-los-angeles-kings-2026-12-20", "h": 5, "a": 2, "scorers": ["Josh Doan", "Mats Zuccarello", "Rasmus Dahlin", "Zach Benson", "Kevin Fiala"]}
 ];
