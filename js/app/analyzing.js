@@ -114,7 +114,14 @@ function playAnalyzing() {
   fit(); FX = { close };
   requestAnimationFrame(() => el.classList.add('on'));
   el.focus({ preventScroll: true });
+  // the clock (and the music) start only once the page has settled: three smooth frames in a row, or 0.9 s at most.
+  // Until then the opening frame holds, so a busy moment right after the click never skips the Scan stage
+  let w0 = 0, wl = 0, smooth = 0;
   const frame = now => {
+    if (!t0) {
+      if (!w0) w0 = now; smooth = wl && now - wl < 34 ? smooth + 1 : 0; wl = now;
+      if (smooth < 3 && now - w0 < 900) { if (!done) { draw(0); raf = requestAnimationFrame(frame); } return; }
+    }
     if (!t0) { t0 = now; try { if (typeof SND !== 'undefined' && SND.on) SFX.score((FXT.verd[0] + FX_HIT) / FX_SPEED / 1000); } catch (e) {} }
     const t = (now - t0) * FX_SPEED;
     if (!FX.sw && t >= FXT.verd[0] + FX_HIT - 380) { FX.sw = 1; try { if (typeof SND !== 'undefined' && SND.on) SFX.swing(); } catch (e) {} }
