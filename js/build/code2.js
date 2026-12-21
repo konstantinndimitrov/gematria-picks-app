@@ -188,7 +188,8 @@ const TRACK_RESULTS = [
   {"id": "new-york-islanders-new-york-rangers-2026-12-20", "h": 4, "a": 3, "scorers": ["Gabe Perreault", "Alexis Lafrenière", "Matthew Schaefer", "Quinn Finley", "Jean-Gabriel Pageau"]},
   {"id": "colorado-avalanche-seattle-kraken-2026-12-20", "h": 5, "a": 4, "scorers": ["Nathan MacKinnon", "Matthew Wood", "Brandon Montour", "Zachary L'Heureux", "Sam Malinski", "Jared McCann", "Matty Beniers", "Nazem Kadri"]},
   {"id": "chelsea-aston-villa-2026-12-21", "h": 0, "a": 2, "scorers": ["Alysson"]},
-  {"id": "toronto-maple-leafs-washington-capitals-2026-12-21", "h": 0, "a": 3, "scorers": ["Ryan Leonard", "Justin Sourdif", "Ilya Protas"]}
+  {"id": "toronto-maple-leafs-washington-capitals-2026-12-21", "h": 0, "a": 3, "scorers": ["Ryan Leonard", "Justin Sourdif", "Ilya Protas"]},
+  {"id": "athletic-club-real-betis-2026-12-21", "h": 2, "a": 1, "scorers": ["Nelson Deossa", "Robert Navarro", "Nico Williams"]}
 ];
 ;
 /* js/data/official.js */
