@@ -18,10 +18,10 @@ function datePicks() {
 }
 function dateCard(w) {
   const v = S.dc[w], t = GE.pd(v);
-  return `<div class="big">${isNaN(t) ? 'Pick a date' : esc(GE.fmt(t))}</div><label>Date<input type="date" data-dc="${w}" value="${esc(v)}"></label>
+  return `<span class="dc-k">${w === 'a' ? 'From' : 'To'}</span><div class="big">${isNaN(t) ? 'Pick a date' : esc(GE.fmt(t))}</div><label>Date<input type="date" data-dc="${w}" value="${esc(v)}"></label>
     <label>Or fill from<select data-pick="${w}"><option value="">Choose…</option>${datePicks().map(([l, d]) => `<option value="${esc(d)}">${esc(l)} · ${esc(d)}</option>`).join('')}</select></label>`;
 }
-const numTable = t => `<div><h3 style="margin-bottom:6px">${esc(GE.fmt(t))}</h3><table class="ntab">${GE.dateNums(t).map(r => `<tr class="${r.kind || ''}"><td>${esc(r.t)}</td><td class="n">${nb(r.n)}</td></tr>`).join('')}</table></div>`;
+const numTable = t => `<div><h3 class="dn-h">${esc(GE.fmt(t))}</h3><table class="ntab">${GE.dateNums(t).map(r => `<tr class="${r.kind || ''}"><td>${esc(r.t)}</td><td class="n">${nb(r.n)}</td></tr>`).join('')}</table></div>`;
 function renderDates() {
   // until you pick a date yourself, the first follows the open match and the second follows today (so a new day moves it on)
   const dc = S.dc; if (dc.aMine === undefined) dc.aMine = !!dc.a && dc.a !== S.game.date; // older saves: a first date other than the match's was picked by you
@@ -36,7 +36,7 @@ function renderDates() {
   $('dRes').innerHTML = `<div class="muted">Time between</div><div class="span">${main}</div>${bd.rest ? `<div class="muted small">plus ${bd.rest} day${bd.rest === 1 ? '' : 's'}</div>` : ''}
     <div class="units">${[['y', 'Years'], ['m', 'Months'], ['w', 'Weeks'], ['d', 'Days']].map(([k, l]) => `<label><input type="checkbox" data-unit="${k}"${dc.units[k] ? ' checked' : ''}>${l}</label>`).join('')}<label><input type="checkbox" id="dcIncl"${dc.incl ? ' checked' : ''}>Include end date</label></div>
     <div class="vars">${[v([[D.y, 'Year'], [D.yd, 'Day']]), v([[D.y, 'Year'], [D.ym, 'Month'], [D.ymd, 'Day']]), v([[D.y, 'Year'], [Math.floor(D.yd / 7), 'Week'], [D.yd % 7, 'Day']]), v([[D.m, 'Month'], [D.md, 'Day']]), v([[D.w, 'Week'], [D.wd, 'Day']]), v([[D.days, 'Day']])].map(x => `<div>${x}</div>`).join('')}</div>
-    <button style="margin-top:10px" id="dcSwap">Swap dates</button>`;
+    <button class="dc-swap" id="dcSwap"><span aria-hidden="true">⇄</span> Swap dates</button>`;
   $('dTabs').innerHTML = numTable(a) + numTable(b);
 }
 $('tool-dates').addEventListener('change', e => {
