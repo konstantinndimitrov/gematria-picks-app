@@ -2025,6 +2025,10 @@ html[data-theme=light] .td-mixed,html[data-theme=light] .dx-flag.mixed{color:#9A
 @media (hover:hover) and (pointer:fine){.cx-menu button:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}}
 @keyframes cxMenuIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cx-menu{animation:none}}
+/* View menu */
+.cx-vh{margin:0 0 8px;font-size:var(--t-12,12px);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.cx-chips+.cx-vh{margin-top:var(--s4)}
+.cx-grid.solo{grid-template-columns:1fr}
 /* css/story.css */
 /* ===== Story tab: the decode as an article ===== */
 .story{max-width:860px;margin:0 auto;padding:var(--s2) 0 var(--s5)}
