@@ -4927,10 +4927,8 @@ function renderDates() {
   const [lo, hi] = a <= b ? [a, b] : [b, a], bd = GE.breakdown(lo, hi, dc.units, dc.incl), D = GE.durations(lo, hi, dc.incl);
   const part = (n, u) => `${nb(n)}<small>${u}${n === 1 ? '' : 's'}</small>`;
   const main = [bd.y != null && part(bd.y, 'Year'), bd.m != null && part(bd.m, 'Month'), bd.w != null && part(bd.w, 'Week'), bd.d != null && part(bd.d, 'Day')].filter(Boolean).join(' ');
-  const v = a2 => a2.map(([n, u]) => `<b>${nb(n)}</b> ${u}${n === 1 ? '' : 's'}`).join(', ');
-  $('dRes').innerHTML = `<div class="muted">Time between</div><div class="span">${main}</div>${bd.rest ? `<div class="muted small">plus ${bd.rest} day${bd.rest === 1 ? '' : 's'}</div>` : ''}
+  $('dRes').innerHTML = `<div class="muted">Time between</div><div class="span" data-n="${[bd.y, bd.m, bd.w, bd.d].filter(x => x != null).length}">${main || '–'}</div>${bd.rest ? `<div class="muted small">plus ${bd.rest} day${bd.rest === 1 ? '' : 's'}</div>` : ''}
     <div class="units">${[['y', 'Years'], ['m', 'Months'], ['w', 'Weeks'], ['d', 'Days']].map(([k, l]) => `<label><input type="checkbox" data-unit="${k}"${dc.units[k] ? ' checked' : ''}>${l}</label>`).join('')}<label><input type="checkbox" id="dcIncl"${dc.incl ? ' checked' : ''}>Include end date</label></div>
-    <div class="vars">${[v([[D.y, 'Year'], [D.yd, 'Day']]), v([[D.y, 'Year'], [D.ym, 'Month'], [D.ymd, 'Day']]), v([[D.y, 'Year'], [Math.floor(D.yd / 7), 'Week'], [D.yd % 7, 'Day']]), v([[D.m, 'Month'], [D.md, 'Day']]), v([[D.w, 'Week'], [D.wd, 'Day']]), v([[D.days, 'Day']])].map(x => `<div>${x}</div>`).join('')}</div>
     <button class="dc-swap" id="dcSwap"><span aria-hidden="true">⇄</span> Swap dates</button>`;
   $('dTabs').innerHTML = numTable(a) + numTable(b);
 }

@@ -2194,13 +2194,16 @@ html[data-theme=light] .pane{--glass:color-mix(in srgb,#fff 82%,transparent)}
 #tool-dates .dnums>div{padding:var(--s4) var(--s4) var(--s3)}
 #tool-dates .dn-h{display:flex;align-items:center;gap:8px;margin:0 0 var(--s3);font:500 11px/1.2 "Martian Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 #tool-dates .dn-h::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-#tool-dates .ntab{border-collapse:separate;border-spacing:0 3px}
-#tool-dates .ntab td{border:0!important;padding:7px 10px;background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink-2);font-size:13px}
+#tool-dates .ntab{border-collapse:collapse}
+#tool-dates .ntab td{border:0!important;padding:7px 10px;background:transparent;color:var(--ink-2);font-size:13px}
 #tool-dates .ntab td{border-radius:0}
 #tool-dates .ntab td.n{text-align:right;width:1%}
-#tool-dates .ntab td.n .nb{display:inline-grid;place-items:center;min-width:34px;padding:3px 9px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink);
-  border:1px solid color-mix(in srgb,var(--c,var(--accent)) 40%,transparent);background:color-mix(in srgb,var(--c,var(--accent)) 14%,transparent);transition:box-shadow .2s,transform .15s}
+#tool-dates .ntab td.n .nb{font-size:15px;font-weight:600;color:var(--ink)}
 #tool-dates .ntab tr.doy td.n{--c:var(--warn)}#tool-dates .ntab tr.prod td.n{--c:var(--home)}
 #tool-dates .ntab tr.doy td.n .nb,#tool-dates .ntab tr.prod td.n .nb{color:var(--c)}
-@media (hover:hover) and (pointer:fine){#tool-dates .ntab tr:hover td{background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--ink)}#tool-dates .ntab td.n .nb:hover{box-shadow:0 0 16px -4px var(--c,var(--accent));transform:scale(1.05)}}
-@media (prefers-reduced-motion:reduce){#tool-dates .ntab td.n .nb,#tool-dates .dc-swap{transition:none}}
+#tool-dates .ntab tr+tr td{border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)!important}
+@media (hover:hover) and (pointer:fine){#tool-dates .ntab tr:hover td{color:var(--ink)}#tool-dates .ntab td.n .nb:hover{color:var(--accent)}}
+@media (prefers-reduced-motion:reduce){#tool-dates .dc-swap{transition:none}}
+/* the span: one line, two at most when all four units are on */
+#tool-dates .dres .span{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.25em}
+#tool-dates .dres .span[data-n="3"]{font-size:clamp(28px,3.6vw,38px)}#tool-dates .dres .span[data-n="4"]{font-size:clamp(26px,3.2vw,34px)}
