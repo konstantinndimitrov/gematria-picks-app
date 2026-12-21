@@ -1426,6 +1426,12 @@ let PRESETS = []; // filled by the files in js/matches/, newest first (see index
 let R = null, dirty = false, LW = {}, CAL = { T: 2.5, n: 0 };
 // the pick from stored shares, by the same rule as the Decode page: the biggest share, except that a draw needs to lead
 // the next result by the draw gap (settings, default 10 points); otherwise the next result is the pick
+// "Mixed": the decode does not separate the results: top two within 10 points, or the leader no better than chance (z < 0).
+// On our 128 decoded games with results (Nov-Dec 2026) these went 50% against 57% for the rest
+const MIX_GAP = 10, MIX_Z = 0;
+const mixedOf = E => { if (!E?.proj || !E.outs || E.outs.length < 2) return false; const r = E.outs.slice().sort((a, b) => E.proj[b] - E.proj[a]), z = E.z?.[r[0]];
+  return (E.proj[r[0]] - E.proj[r[1]]) * 100 < MIX_GAP || (z != null && z < MIX_Z); };
+const MIXED_TAG = '<span class="td-mixed">Mixed</span>';
 const pickTop = (E, gap) => { const r = E.outs.slice().sort((a, b) => E.proj[b] - E.proj[a]), gp = E.gap ?? gap ?? 10;
   return r[0] === 'draw' && r.length > 1 && (E.proj.draw - E.proj[r[1]]) * 100 < gp ? r[1] : r[0]; };
 ;

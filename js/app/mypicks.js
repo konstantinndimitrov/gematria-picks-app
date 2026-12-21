@@ -18,7 +18,7 @@ function myPrep(p) { // the match and your engine settings for it (cfg() reads t
 function myShape(X, st, exact) {
   if (!X || X.error || !X.outs) return null;
   const f = k => Object.fromEntries(X.outs.map(o => [o, k(X.outcomes[o])]));
-  return { outs: X.outs, labels: f(x => x.label), proj: f(x => exact ? x.proj : +x.proj.toFixed(3)), gap: st.drawGap ?? 10, lean: X.lean || null, scorer: X.scorerPick?.name || null, scorePick: X.scorePick?.label || null };
+  return { outs: X.outs, labels: f(x => x.label), proj: f(x => exact ? x.proj : +x.proj.toFixed(3)), gap: st.drawGap ?? 10, z: f(x => +x.z.toFixed(2)), lean: X.lean || null, scorer: X.scorerPick?.name || null, scorePick: X.scorePick?.label || null };
 }
 function myDecode(p) { const { g, st } = myPrep(p); return myShape(GE.analyze(g, st), st); }
 // decoded in the background worker (analyzing.js), so the page never stalls; falls back to the page itself
