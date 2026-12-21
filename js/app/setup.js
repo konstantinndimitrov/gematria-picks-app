@@ -110,7 +110,9 @@ function pkAfter(pr, anim) {
   const idle = window.requestIdleCallback || (f => setTimeout(f, 30)), jobs = [() => persist(),
     () => { if (!anim) { location.hash = '#prediction'; } }]; // no "Loaded" toast: the decode itself shows which match is open
   const next = () => { const j = jobs.shift(); if (!j) return; try { j(); } catch (e) {} if (jobs.length) idle(next, { timeout: 250 }); };
-  requestAnimationFrame(() => requestAnimationFrame(() => idle(next, { timeout: 250 })));
+  // saving waits until the animation has finished, so it never stalls a frame of it
+  const after = () => document.querySelector('.fx:not(.out)') ? setTimeout(after, 300) : idle(next, { timeout: 250 });
+  requestAnimationFrame(() => requestAnimationFrame(after));
 }
 const pkList = () => { const g = S.game, sec = s => SECTIONS[s] ? s : 'epl'; return allPresets().filter(p => sec(p.game?.sport || 'epl') === sec(g.sport) && !p.game?.custom?.league); };
 $('setupBody').addEventListener('click', e => {
