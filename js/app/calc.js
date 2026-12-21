@@ -59,7 +59,7 @@ function renderGem() {
   const p = $('cxPane'), w = CX.word;
   p.innerHTML = `<div class="cx-in"><input id="cxWord" value="${esc(w)}" placeholder="Word, phrase or number" aria-label="Word, phrase or number" autocomplete="off" spellcheck="false">
       <button class="pri" id="cxAdd">Add</button></div>
-    <div class="cx-bar"><button class="cx-cbtn" id="cxPick" aria-expanded="false">Ciphers · ${cxOn().length}</button><span class="cx-hint">Enter adds to history · click a value to match it</span></div>
+    <div class="cx-bar"><button class="cx-cbtn" id="cxPick" aria-expanded="false">Ciphers · ${cxOn().length}</button><span class="cx-hint">Enter adds to history · click a value to match it · right-click or hold an entry for Find Matches</span></div>
     <div class="cx-pick" id="cxPickBox" hidden></div>
     <div id="cxOut"></div>`;
   cxPickBox(); cxOut();
@@ -128,12 +128,17 @@ function cxNumbers(ns) {
 function cxHist(keys) {
   if (!CX.hist.length || !keys.length) return '';
   const vals = CX.hist.map(h => keys.map(k => cxVal(h, k)));
-  const rows = CX.hist.map((h, i) => ({ h, i, v: vals[i] })).filter(r => !CX.only || CX.pin == null || r.v.includes(CX.pin));
+  // Find Matches (right-click or long-press an entry): only the entries that share a value with it in the same cipher
+  const fi = CX.fm != null ? CX.hist.findIndex(h => h.toLowerCase() === CX.fm.toLowerCase()) : -1; if (fi < 0) CX.fm = null;
+  const fv = fi >= 0 ? vals[fi] : null, hitAt = (r, j) => fv && r.i !== fi && r.v[j] === fv[j];
+  let rows = CX.hist.map((h, i) => ({ h, i, v: vals[i] })).filter(r => !CX.only || CX.pin == null || r.v.includes(CX.pin));
+  if (fv) rows = [rows.find(r => r.i === fi) || { h: CX.hist[fi], i: fi, v: fv }, ...rows.filter(r => r.i !== fi && r.v.some((v, j) => v === fv[j]))];
+  const fmBar = fv ? `<div class="cx-fm"><span>Matches for <b>${esc(CX.hist[fi])}</b> · ${rows.length - 1}</span><button class="link" id="cxFmOff">Show all</button></div>` : '';
   return `<section class="cx-panel cx-hist"><div class="cx-hh"><h3>History</h3>
       <label class="cx-tg"><input type="checkbox" id="cxOnly" ${CX.only ? 'checked' : ''}> Only rows with ${CX.pin != null ? CX.pin : 'the picked value'}</label>
-      ${CX.pin != null ? `<button class="link" id="cxUnpin">Clear ${CX.pin}</button>` : ''}<button class="link" id="cxClear">Clear history</button></div>
+      ${CX.pin != null ? `<button class="link" id="cxUnpin">Clear ${CX.pin}</button>` : ''}<button class="link" id="cxClear">Clear history</button></div>${fmBar}
     <div class="scroll"><table class="cx-t"><thead><tr><th>Entry</th>${keys.map(k => `<th style="--h:${cxHue(k)}">${esc(cxName(k))}</th>`).join('')}<th></th></tr></thead>
-    <tbody>${rows.map(r => `<tr><td><button class="cx-mt" data-cxload="${esc(r.h)}">${esc(r.h)}</button></td>${r.v.map((v, j) => `<td><button class="cx-v${CX.pin === v ? ' pin' : ''}" style="--h:${cxHue(keys[j])}" data-cxpin="${v}">${v}</button></td>`).join('')}<td><button class="cx-x" data-cxdel="${r.i}" aria-label="Remove ${esc(r.h)}">×</button></td></tr>`).join('')}</tbody></table></div></section>`;
+    <tbody>${rows.map(r => `<tr${fv && r.i === fi ? ' class="cx-fmsrc"' : ''}><td><button class="cx-mt" data-cxload="${esc(r.h)}" data-cxi="${r.i}">${esc(r.h)}</button></td>${r.v.map((v, j) => `<td><button class="cx-v${CX.pin === v ? ' pin' : ''}${hitAt(r, j) || (fv && r.i === fi && rows.some(o => o.i !== fi && o.v[j] === v)) ? ' fm' : ''}" style="--h:${cxHue(keys[j])}" data-cxpin="${v}">${v}</button></td>`).join('')}<td><button class="cx-x" data-cxdel="${r.i}" aria-label="Remove ${esc(r.h)}">×</button></td></tr>`).join('')}</tbody></table></div></section>`;
 }
 function cxAddHist() {
   const w = CX.word.trim(); if (!w || cxNumOnly(w)) return;
@@ -211,6 +216,38 @@ function cxAstroOut() {
   o.innerHTML = span + cxDay(a, 'Date') + (!isNaN(b) && a !== b ? cxDay(b, 'Compare with') : '');
 }
 
+/* ---------- entry menu: right-click (or long-press) a history entry ---------- */
+function cxMenuClose() { document.querySelector('.cx-menu')?.remove(); }
+function cxMenu(i, x, y) {
+  cxMenuClose(); const h = CX.hist[i]; if (h == null) return;
+  const m = document.createElement('div'); m.className = 'cx-menu'; m.setAttribute('role', 'menu');
+  m.innerHTML = `<button role="menuitem" data-cxm="find" data-i="${i}">Find Matches</button><button role="menuitem" data-cxm="load" data-i="${i}">Open in calculator</button>
+    <button role="menuitem" data-cxm="del" data-i="${i}">Remove</button><button role="menuitem" data-cxm="below" data-i="${i}">Remove All Below</button>`;
+  document.body.appendChild(m);
+  const r = m.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px'; m.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
+  m.querySelector('button').focus({ preventScroll: true });
+}
+document.addEventListener('contextmenu', e => {
+  const b = e.target.closest?.('#v-calc .cx-hist .cx-mt'); if (!b) return;
+  e.preventDefault(); cxMenu(+b.dataset.cxi, e.clientX, e.clientY);
+});
+document.addEventListener('click', e => {
+  const it = e.target.closest?.('.cx-menu [data-cxm]');
+  if (!it) { if (!e.target.closest?.('.cx-menu')) cxMenuClose(); return; }
+  const i = +it.dataset.i, h = CX.hist[i], a = it.dataset.cxm; cxMenuClose(); if (h == null) return;
+  if (a === 'find') { CX.fm = h; cxOut(); document.querySelector('#v-calc .cx-hist')?.scrollIntoView({ block: 'start', behavior: motionOff() ? 'auto' : 'smooth' }); }
+  if (a === 'load') { CX.word = h; cxSave(); const w = $('cxWord'); if (w) w.value = h; cxOut(); window.scrollTo({ top: 0, behavior: motionOff() ? 'auto' : 'smooth' }); }
+  if (a === 'del') { CX.hist.splice(i, 1); cxSave(); cxOut(); }
+  if (a === 'below') { CX.hist = CX.hist.slice(0, i + 1); cxSave(); cxOut(); }
+}, true);
+// touch: hold an entry for half a second (iPhone has no contextmenu event)
+let cxHold = 0, cxHeld = false;
+document.addEventListener('touchstart', e => { const b = e.target.closest?.('#v-calc .cx-hist .cx-mt'); if (!b) return; cxHeld = false; const t = e.touches[0];
+  clearTimeout(cxHold); cxHold = setTimeout(() => { cxHeld = true; cxMenu(+b.dataset.cxi, t.clientX, t.clientY); }, 500); }, { passive: true });
+['touchend', 'touchmove', 'touchcancel'].forEach(k => document.addEventListener(k, () => clearTimeout(cxHold), { passive: true }));
+document.addEventListener('click', e => { if (cxHeld && e.target.closest?.('#v-calc .cx-mt')) { cxHeld = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('.cx-menu')) { e.stopPropagation(); cxMenuClose(); } }, true);
+addEventListener('scroll', cxMenuClose, { passive: true });
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   if (!e.target.closest('#v-calc')) return;
@@ -228,6 +265,7 @@ document.addEventListener('click', e => {
   if (t.dataset.cxload != null) { CX.word = t.dataset.cxload; cxSave(); const i = $('cxWord'); if (i) i.value = CX.word; cxOut(); window.scrollTo({ top: 0, behavior: motionOff() ? 'auto' : 'smooth' }); return; }
   if (t.dataset.cxdel) { CX.hist.splice(+t.dataset.cxdel, 1); cxSave(); cxOut(); return; }
   if (t.id === 'cxClear') { CX.hist = []; CX.pin = null; cxSave(); cxOut(); return; }
+  if (t.id === 'cxFmOff') { CX.fm = null; cxOut(); return; }
   if (t.id === 'cxUnpin') { CX.pin = null; cxSave(); cxOut(); return; }
   if (t.id === 'cxChart') { CX.chart = !CX.chart; cxSave(); cxOut(); return; }
 });
