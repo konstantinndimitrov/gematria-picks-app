@@ -2196,8 +2196,8 @@ html[data-theme=light] .pane{--glass:color-mix(in srgb,#fff 82%,transparent)}
 #tool-dates .dn-h::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
 #tool-dates .ntab{border-collapse:separate;border-spacing:0 3px}
 #tool-dates .ntab td{border:0!important;padding:7px 10px;background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink-2);font-size:13px}
-#tool-dates .ntab td:first-child{border-radius:10px 0 0 10px}
-#tool-dates .ntab td.n{border-radius:0 10px 10px 0;text-align:right;width:1%}
+#tool-dates .ntab td{border-radius:0}
+#tool-dates .ntab td.n{text-align:right;width:1%}
 #tool-dates .ntab td.n .nb{display:inline-grid;place-items:center;min-width:34px;padding:3px 9px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink);
   border:1px solid color-mix(in srgb,var(--c,var(--accent)) 40%,transparent);background:color-mix(in srgb,var(--c,var(--accent)) 14%,transparent);transition:box-shadow .2s,transform .15s}
 #tool-dates .ntab tr.doy td.n{--c:var(--warn)}#tool-dates .ntab tr.prod td.n{--c:var(--home)}
