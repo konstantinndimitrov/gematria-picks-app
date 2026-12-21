@@ -3030,7 +3030,14 @@ function playAnalyzing() {
   fit(); FX = { close };
   requestAnimationFrame(() => el.classList.add('on'));
   el.focus({ preventScroll: true });
+  // the clock (and the music) start only once the page has settled: three smooth frames in a row, or 0.9 s at most.
+  // Until then the opening frame holds, so a busy moment right after the click never skips the Scan stage
+  let w0 = 0, wl = 0, smooth = 0;
   const frame = now => {
+    if (!t0) {
+      if (!w0) w0 = now; smooth = wl && now - wl < 34 ? smooth + 1 : 0; wl = now;
+      if (smooth < 3 && now - w0 < 900) { if (!done) { draw(0); raf = requestAnimationFrame(frame); } return; }
+    }
     if (!t0) { t0 = now; try { if (typeof SND !== 'undefined' && SND.on) SFX.score((FXT.verd[0] + FX_HIT) / FX_SPEED / 1000); } catch (e) {} }
     const t = (now - t0) * FX_SPEED;
     if (!FX.sw && t >= FXT.verd[0] + FX_HIT - 380) { FX.sw = 1; try { if (typeof SND !== 'undefined' && SND.on) SFX.swing(); } catch (e) {} }
@@ -3490,7 +3497,9 @@ function pkAfter(pr, anim) {
   const idle = window.requestIdleCallback || (f => setTimeout(f, 30)), jobs = [() => persist(),
     () => { if (!anim) { location.hash = '#prediction'; } }]; // no "Loaded" toast: the decode itself shows which match is open
   const next = () => { const j = jobs.shift(); if (!j) return; try { j(); } catch (e) {} if (jobs.length) idle(next, { timeout: 250 }); };
-  requestAnimationFrame(() => requestAnimationFrame(() => idle(next, { timeout: 250 })));
+  // saving waits until the animation has finished, so it never stalls a frame of it
+  const after = () => document.querySelector('.fx:not(.out)') ? setTimeout(after, 300) : idle(next, { timeout: 250 });
+  requestAnimationFrame(() => requestAnimationFrame(after));
 }
 const pkList = () => { const g = S.game, sec = s => SECTIONS[s] ? s : 'epl'; return allPresets().filter(p => sec(p.game?.sport || 'epl') === sec(g.sport) && !p.game?.custom?.league); };
 $('setupBody').addEventListener('click', e => {
