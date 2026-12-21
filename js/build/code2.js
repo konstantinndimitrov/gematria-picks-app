@@ -4918,7 +4918,9 @@ function dateCard(w) {
 }
 const numTable = t => `<div><h3 style="margin-bottom:6px">${esc(GE.fmt(t))}</h3><table class="ntab">${GE.dateNums(t).map(r => `<tr class="${r.kind || ''}"><td>${esc(r.t)}</td><td class="n">${nb(r.n)}</td></tr>`).join('')}</table></div>`;
 function renderDates() {
-  const dc = S.dc; if (!dc.a) dc.a = S.game.date || today(); if (!dc.b) dc.b = today();
+  // until you pick a date yourself, the first follows the open match and the second follows today (so a new day moves it on)
+  const dc = S.dc; if (dc.aMine === undefined) dc.aMine = !!dc.a && dc.a !== S.game.date; // older saves: a first date other than the match's was picked by you
+  if (!dc.aMine || !dc.a) { dc.a = S.game.date || today(); dc.aMine = false; } if (!dc.bMine || !dc.b) { dc.b = today(); dc.bMine = false; }
   $('dcA').innerHTML = dateCard('a'); $('dcB').innerHTML = dateCard('b');
   const a = GE.pd(dc.a), b = GE.pd(dc.b);
   if (isNaN(a) || isNaN(b)) { $('dRes').innerHTML = '<p class="empty">Pick two dates.</p>'; $('dTabs').innerHTML = ''; return; }
@@ -4934,11 +4936,14 @@ function renderDates() {
 }
 $('tool-dates').addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset.dc) S.dc[t.dataset.dc] = t.value; else if (t.dataset.pick && t.value) S.dc[t.dataset.pick] = t.value;
+  if (t.dataset.dc) { S.dc[t.dataset.dc] = t.value; S.dc[t.dataset.dc + 'Mine'] = !!t.value; } else if (t.dataset.pick && t.value) { S.dc[t.dataset.pick] = t.value; S.dc[t.dataset.pick + 'Mine'] = true; }
   else if (t.dataset.unit) S.dc.units[t.dataset.unit] = t.checked; else if (t.id === 'dcIncl') S.dc.incl = t.checked; else return;
   renderDates(); persist();
 });
-$('tool-dates').addEventListener('click', e => { if (e.target.id === 'dcSwap') { [S.dc.a, S.dc.b] = [S.dc.b, S.dc.a]; renderDates(); persist(); } });
+// a page left open past midnight: the second date moves on to the new day when you come back to it
+let dcDay = today(); const dcRoll = () => { if (dcDay === today()) return; dcDay = today(); const el = $('tool-dates'); if (el && !el.hidden && el.offsetParent) renderDates(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) dcRoll(); }); setInterval(dcRoll, 60e3);
+$('tool-dates').addEventListener('click', e => { if (e.target.id === 'dcSwap') { [S.dc.a, S.dc.b] = [S.dc.b, S.dc.a]; S.dc.aMine = S.dc.bMine = true; renderDates(); persist(); } });
 function renderLib() {
   $('libUse').checked = !!S.set.useLib;
   const cs = onCiphers(), f = $('libFind').value.trim(), fn = f === '' ? null : +f;
