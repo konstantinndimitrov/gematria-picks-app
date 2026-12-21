@@ -6,13 +6,19 @@ const LV_LEAGUES = [ // our sport key, ESPN path
   ['ligue1', 'soccer/fra.1'], ['eredivisie', 'soccer/ned.1'], ['nfl', 'football/nfl'], ['mlb', 'baseball/mlb']];
 const LV = { day: 0, lg: 'all', data: {}, at: {}, t: null, busy: false };
 try { LV.lg = localStorage.getItem('gp-live-lg') || 'all'; } catch (e) {}
-const lvEspnDay = off => { const d = new Date(Date.now() - 5 * 3600e3 + off * 864e5); return d.toISOString().slice(0, 10).replace(/-/g, ''); }; // ESPN files games by US Eastern date
+// days are your local calendar days: Today runs from your midnight to the next, so at midnight Today becomes Yesterday
+const lvDayStart = off => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + off); return d.getTime(); };
+const lvEspnDay = off => { const d = new Date(lvDayStart(off)); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`; }; // key of your local day
+// ESPN files games by US Eastern date, so one local day spans two of its dates: ask for both, keep the ones that start on your day
+const lvEspnRange = off => { const e = t => new Date(t - 5 * 3600e3).toISOString().slice(0, 10).replace(/-/g, ''), s = lvDayStart(off), z = lvDayStart(off + 1) - 1, a = e(s), b = e(z); return a === b ? [a] : [a, b]; };
 const lvDayName = off => off === 0 ? 'Today' : off === 1 ? 'Tomorrow' : 'Yesterday';
 async function lvFetch(force) {
-  const d = lvEspnDay(LV.day); if (LV.busy) return; if (!force && LV.at[d] && Date.now() - LV.at[d] < 25e3) return;
+  const d = lvEspnDay(LV.day), rg = lvEspnRange(LV.day), lo = lvDayStart(LV.day), hi = lvDayStart(LV.day + 1); if (LV.busy) return; if (!force && LV.at[d] && Date.now() - LV.at[d] < 25e3) return;
   LV.busy = true;
-  const rows = await Promise.all(LV_LEAGUES.map(([sp, path]) => fetch(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard?dates=${d}`)
-    .then(r => r.ok ? r.json() : null).then(j => (j?.events || []).map(e => lvRow(sp, e)).filter(Boolean)).catch(() => null)));
+  const one = (sp, path, dt) => fetch(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard?dates=${dt}`).then(r => r.ok ? r.json() : null)
+    .then(j => j ? (j.events || []).map(e => lvRow(sp, e)).filter(r => r && r.t >= lo && r.t < hi) : null).catch(() => null);
+  const rows = await Promise.all(LV_LEAGUES.map(([sp, path]) => Promise.all(rg.map(dt => one(sp, path, dt))).then(rs => {
+    if (rs.every(x => x === null)) return null; const seen = new Set(); return rs.flat().filter(r => r && !seen.has(r.id) && seen.add(r.id)); })));
   const all = [], failed = rows.every(r => r === null);
   rows.forEach(r => r && all.push(...r));
   if (!failed) { LV.data[d] = all; LV.at[d] = Date.now(); }
@@ -68,18 +74,20 @@ function lvBody() {
 }
 function renderLive() {
   const el = $('liveBody'); if (!el) return;
-  const days = [-1, 0, 1].map(o => `<button type="button" class="pk-day" data-lv-day="${o}" aria-pressed="${LV.day === o}"><b>${lvDayName(o)}</b><small>${new Date(Date.now() + o * 864e5).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</small></button>`).join('');
+  const days = [-1, 0, 1].map(o => `<button type="button" class="pk-day" data-lv-day="${o}" aria-pressed="${LV.day === o}"><b>${lvDayName(o)}</b><small>${new Date(lvDayStart(o)).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</small></button>`).join('');
+  LV.rendered = lvEspnDay(0);
   el.innerHTML = `<div class="pk-days lv-days">${days}</div><div id="lvList">${lvBody()}</div><p class="muted small lv-src">Scores from ESPN, updated every 30 seconds while games are on. Tap a decoded game to open its decode.</p>`;
   lvTick(true);
 }
 function lvPaint() { const l = $('lvList'); if (l && view === 'live') l.innerHTML = lvBody(); }
 async function lvTick(force) {
   clearTimeout(LV.t); if (view !== 'live' || document.hidden) return;
+  if (LV.rendered && LV.rendered !== lvEspnDay(0)) return renderLive(); // past midnight: the day buttons move on (Today → Yesterday)
   const failed = await lvFetch(force);
   if (failed && !LV.data[lvEspnDay(LV.day)]) { const l = $('lvList'); if (l) l.innerHTML = '<p class="empty">Couldn\'t reach the scores. Trying again in a moment.</p>'; }
   else lvPaint();
   const on = (LV.data[lvEspnDay(LV.day)] || []).some(r => r.state === 'in');
-  LV.t = setTimeout(() => lvTick(), on ? 30e3 : 120e3);
+  LV.t = setTimeout(() => lvTick(), Math.min(on ? 30e3 : 120e3, lvDayStart(1) - Date.now() + 1e3));
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && view === 'live') lvTick(true); });
 document.addEventListener('click', e => {
