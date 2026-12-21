@@ -1769,6 +1769,33 @@ const OFFICIAL = {
   "at": "2026-12-18T13:46:27Z",
   "kick": "2026-12-18T18:00:00.000Z"
  },
+ "philadelphia-flyers-columbus-blue-jackets-2026-12-21": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Philadelphia Flyers win",
+   "away": "Columbus Blue Jackets win"
+  },
+  "proj": {
+   "home": 0.475,
+   "away": 0.525
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.207,
+   "away": 0.04
+  },
+  "lean": null,
+  "scorePick": "1-5",
+  "scorer": "Charlie Coyle",
+  "solid": [
+   "Travis Konecny"
+  ],
+  "at": "2026-12-21T00:01:47Z",
+  "kick": "2026-12-22T00:00:00.000Z"
+ },
  "philadelphia-flyers-detroit-red-wings-2026-12-18": {
   "outs": [
    "home",
