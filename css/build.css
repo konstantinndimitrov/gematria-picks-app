@@ -348,7 +348,8 @@ td.n,th.n{text-align:right;white-space:nowrap;font-size:var(--t-13)}
 
 /* ===== library / tools ===== */
 .dc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:var(--s4);align-items:start}
-.dcard{border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);display:grid;gap:var(--s3);background:var(--bg-0)}
+.dcard{border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);display:grid;gap:var(--s3);background:color-mix(in srgb,var(--bg-0) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dres{border-radius:var(--r2);background:color-mix(in srgb,var(--bg-0) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .dcard .big{font-size:var(--t-20);font-weight:500;color:var(--accent)}
 .dres{text-align:center;padding:var(--s3)}
 .dres .span{font-size:clamp(32px,5vw,var(--t-44));font-weight:400;line-height:1.1;color:var(--ink);letter-spacing:-.04em}
@@ -357,7 +358,9 @@ td.n,th.n{text-align:right;white-space:nowrap;font-size:var(--t-13)}
 .units label,.checks label{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:var(--t-14);min-height:36px}
 .vars{display:grid;gap:3px;font-size:var(--t-14)}
 .vars b{font-size:var(--t-16);font-weight:500;color:var(--accent)}
-.dtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--s4);margin-top:var(--s4)}
+.dnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--s4);margin-top:var(--s4)}
+.dnums>div{border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4);background:color-mix(in srgb,var(--bg-0) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dnums .ntab{width:100%}
 .ntab td{padding:6px 10px}
 .ntab td.n{font-size:var(--t-16);font-weight:500}
 .ntab tr.doy td.n{color:var(--warn)}.ntab tr.prod td.n{color:var(--home)}
