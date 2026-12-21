@@ -3439,11 +3439,12 @@ function pkGridHTML(pl, one) {
     const when = res ? `<span class="pk-ft">${res.h}–${res.a} FT</span>` : live ? '<span class="pk-live">Live</span>' : `<span>${todayTime(t)}</span>`;
     const won = res && top ? (res.h > res.a ? 'home' : res.h < res.a ? 'away' : 'draw') === top : null;
     const pick = !F ? '<span class="pk-pick muted">Decoding…</span>' : top ? `<span class="pk-pick${F.lean ? ' lean' : ''}${won === true ? ' ok' : won === false ? ' no' : ''}">${won === true ? '✓ ' : won === false ? '✗ ' : ''}<i>${esc(F.labels[top].replace(/ win$/, ''))}</i><b>${Math.round(F.proj[top] * 100)}%</b></span>` : '<span class="pk-pick muted">Not decoded yet</span>';
+    const mixTag = F && top && mixedOf(F) ? MIXED_TAG : '';
     const tm = side => `<span class="pk-tm">${todayLogo(sp, G[side].name, 'pk-logo')}<b>${esc(G[side].name)}</b></span>`;
     return `<button type="button" class="pk-card${cur ? ' on' : ''}" data-load="${esc(p.id)}" aria-pressed="${cur}">
       <span class="pk-top">${isFootball(sp) ? `<span class="pk-lg">${esc(SPORTS[sp].label)}</span>` : `<span class="pk-lg">${esc(SPORTS[sp]?.label || sp)}</span>`}${when}</span>
       ${tm('home')}${tm('away')}
-      <span class="pk-foot">${pick}${cur ? '<span class="pk-on">Loaded</span>' : ''}</span></button>`;
+      <span class="pk-foot">${pick}${mixTag}${cur ? '<span class="pk-on">Loaded</span>' : ''}</span></button>`;
   }).join('');
 }
 function pkCardHTML(pl) {
@@ -5569,7 +5570,7 @@ function lvCard(r) {
   let state = '';
   if (pk && !pre) state = fin ? (now === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>')
     : `<span class="lv-trk ${now === pk.top ? 'ok' : 'no'}">${now === pk.top ? 'On track' : 'Not yet'}</span>`;
-  const pick = pk ? `<div class="lv-pick"><span class="td-k">Pick</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${state}</div>` : '';
+  const pick = pk ? `<div class="lv-pick"><span class="td-k">Pick</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${mixedOf(pk.F) ? MIXED_TAG : ''}${state}</div>` : '';
   const num = (v, lead) => pre ? '' : `<b class="lv-num${lead ? ' lead' : ''}">${v}</b>`;
   const tag = x ? 'button type="button"' : 'div', end = x ? 'button' : 'div';
   return `<${tag} class="lv-card${on ? ' is-on' : ''}${fin ? ' is-ft' : ''}${x ? ' is-dec' : ''}"${x ? ` data-lv-open="${esc(x.p.id)}"` : ''}>
@@ -5880,7 +5881,8 @@ function dxHeadHTML(R, g) {
 // verdict: the pick, one bar split by share, then score, scorer and the actions
 function dxVerdictHTML(R, c) {
   const top = R.outcomes[R.ranked[0]], lead = R.lean ? R.outcomes[R.lean] : null, sp = R.scorerPick, ncr = noClearRead();
-  const flags = [!lead ? `<span class="dx-flag">No clear lean${R.outcomes.draw && R.outcomes.draw.proj > top.proj ? ` · draw needs a ${S.set.drawGap ?? 10}-point lead` : ''}</span>` : '',
+  const E = { outs: R.outs, proj: Object.fromEntries(R.outs.map(o => [o, R.outcomes[o].proj])), z: Object.fromEntries(R.outs.map(o => [o, R.outcomes[o].z])) };
+  const flags = [mixedOf(E) ? '<span class="dx-flag mixed">Mixed: the decode is split, no side stands out</span>' : '', !lead ? `<span class="dx-flag">No clear lean${R.outcomes.draw && R.outcomes.draw.proj > top.proj ? ` · draw needs a ${S.set.drawGap ?? 10}-point lead` : ''}</span>` : '',
     ncr ? `<span class="dx-flag warn ncr" title="Display only: the pick itself is unchanged">No clear read: ${esc(ncr)}</span>` : '', ...dxSwapFlags(R), keyFlag(R)].join('');
   const order = R.outs.slice().sort((a, b) => ({ home: 0, draw: 1, away: 2 })[a] - ({ home: 0, draw: 1, away: 2 })[b]);
   const seg = order.map(o => { const x = R.outcomes[o]; return `<button class="dx-seg${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]};--w:${Math.max(x.proj, 0.06).toFixed(3)}" data-why="${o}" aria-pressed="${whyTab === o}" aria-label="${esc(x.label)}: ${pc(x.proj)}">
@@ -7458,7 +7460,7 @@ function renderToday() {
     const live = x.t <= now && x.t > now - 3 * 3600e3, when = lv ? lv.when : live && !res ? '<span class="td-live">Live</span>' : `${todayDay(x.t)} · ${todayTime(x.t)}`;
     const hit = res && pk ? (res.result === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : lv?.hit || '';
     const num = (v, i) => `<b class="td-num${lv && (i ? lv.as > lv.hs : lv.hs > lv.as) ? ' lead' : ''}"${lv ? '' : ' hidden'}>${lv ? v : ''}</b>`;
-    const pickTxt = pk ? `<div class="td-pick"><span class="td-k">Pick</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${pk.lean ? '<span class="td-lean">Clear lean</span>' : ''}${hit}${pk.offLabel ? `<span class="td-off">Official: ${esc(pk.offLabel)}</span>` : ''}</div>${todayBar(pk.F)}`
+    const pickTxt = pk ? `<div class="td-pick"><span class="td-k">Pick</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${mixedOf(pk.F) ? MIXED_TAG : pk.lean ? '<span class="td-lean">Clear lean</span>' : ''}${hit}${pk.offLabel ? `<span class="td-off">Official: ${esc(pk.offLabel)}</span>` : ''}</div>${todayBar(pk.F)}`
       : '<div class="td-pick"><span class="td-k">Pick</span><b class="muted">Open to decode</b></div>';
     const extra = pk && (pk.score || pk.scorer) ? `<div class="td-extra">${pk.score ? `<span><span class="td-k">Score</span>${esc(pk.score)}</span>` : ''}${pk.scorer ? `<span><span class="td-k">Scorer</span>${esc(pk.scorer)}</span>` : ''}</div>` : '';
     return `<button type="button" class="td-card${big ? ' td-big' : ''}" data-today="${esc(x.p.id)}">
@@ -7521,7 +7523,7 @@ function myPrep(p) { // the match and your engine settings for it (cfg() reads t
 function myShape(X, st, exact) {
   if (!X || X.error || !X.outs) return null;
   const f = k => Object.fromEntries(X.outs.map(o => [o, k(X.outcomes[o])]));
-  return { outs: X.outs, labels: f(x => x.label), proj: f(x => exact ? x.proj : +x.proj.toFixed(3)), gap: st.drawGap ?? 10, lean: X.lean || null, scorer: X.scorerPick?.name || null, scorePick: X.scorePick?.label || null };
+  return { outs: X.outs, labels: f(x => x.label), proj: f(x => exact ? x.proj : +x.proj.toFixed(3)), gap: st.drawGap ?? 10, z: f(x => +x.z.toFixed(2)), lean: X.lean || null, scorer: X.scorerPick?.name || null, scorePick: X.scorePick?.label || null };
 }
 function myDecode(p) { const { g, st } = myPrep(p); return myShape(GE.analyze(g, st), st); }
 // decoded in the background worker (analyzing.js), so the page never stalls; falls back to the page itself

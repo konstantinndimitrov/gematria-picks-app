@@ -1693,6 +1693,11 @@ main,.strip{position:relative;z-index:1}
 .pk-none{margin:4px 0;color:var(--ink-3);font-size:13px}
 @media (max-width:640px){.pk-grid{grid-template-columns:1fr 1fr}.pk-tool{padding:7px 10px}#pkQ{flex:1 1 100%}}
 @media (max-width:420px){.pk-grid{grid-template-columns:1fr}}
+/* Mixed: the decode does not separate the results */
+.td-mixed{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;color:#F2C46D;background:color-mix(in srgb,#F2C46D 14%,transparent);border:1px solid color-mix(in srgb,#F2C46D 35%,transparent)}
+.pk-foot .td-mixed{margin-left:6px}
+.dx-flag.mixed{color:#F2C46D;border-color:color-mix(in srgb,#F2C46D 40%,transparent);background:color-mix(in srgb,#F2C46D 10%,transparent)}
+html[data-theme=light] .td-mixed,html[data-theme=light] .dx-flag.mixed{color:#9A6A12}
 /* css/decode.css */
 /* ---------- Decode page (js/app/decode-ui.js): header, verdict, past seasons, links ---------- */
 .hero2.dx{gap:var(--s5);padding:var(--s5) var(--s6) var(--s6)}
