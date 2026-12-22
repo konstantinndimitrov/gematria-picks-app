@@ -86,6 +86,34 @@ const OFFICIAL = {
   "at": "2026-12-16T14:57:13Z",
   "kick": "2026-12-17T02:00:00.000Z"
  },
+ "anaheim-ducks-vegas-golden-knights-2026-12-22": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Anaheim Ducks win",
+   "away": "Vegas Golden Knights win"
+  },
+  "proj": {
+   "home": 0.416,
+   "away": 0.584
+  },
+  "gap": 10,
+  "z": {
+   "home": -1.375,
+   "away": -0.523
+  },
+  "lean": null,
+  "scorePick": "1-2",
+  "scorer": "Tomas Hertl",
+  "solid": [
+   "William Karlsson",
+   "Mark Stone"
+  ],
+  "at": "2026-12-22T06:01:18Z",
+  "kick": "2026-12-23T02:30:00.000Z"
+ },
  "arsenal-manchester-united-2026-12-20": {
   "outs": [
    "home",
