@@ -26,7 +26,7 @@ function gcDay(g) {
   return gcUniq([{ ph: wd, what: 'weekday' }, { ph: { Sunday: 'Sun', Monday: 'Moon', Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' }[wd], what: `ruler of ${wd}` },
     { ph: `${mo} ${GE.ord(n)}`, what: 'match date' }, { ph: `${mo} ${n}`, what: 'match date' }, { ph: (g.phrases || [])[0], what: 'venue' }]);
 }
-const gcLib = () => gcUniq([...LIB_DEFAULT.map(ph => ({ ph, what: 'library' })), ...STORY_THEMES.flatMap(T => T.phrases.map(ph => ({ ph, what: T.name.split(' /')[0] })))]);
+const gcLib = () => gcUniq([...LIB_DEFAULT.map(ph => ({ ph, what: 'library' })), ...STORY_THEMES.flatMap(T => T.phrases.map(ph => ({ ph, what: T.name.split(/ \/| \(/)[0] })))]);
 const gcPairs = (A, B, ks) => { const out = []; for (const a of A) for (const b of B) { if (gcFold(a.ph).includes(gcFold(b.ph)) || gcFold(b.ph).includes(gcFold(a.ph))) continue; const s = gcShared(a.ph, b.ph, ks); if (s.n >= 2) out.push({ a, b, ...s }); } const top = p => Math.max(...p.hit.map(k => gcG(p.a.ph, k))); return out.sort((x, y) => y.n - x.n || top(y) - top(x)); };
 // double matches per team: its names against the match day, the venue, the officials and the library
 function doubleMatches(g, ks, off = []) {
@@ -130,7 +130,7 @@ function themeHTML() {
 }
 function doublesHTML() {
   const g = S.game, ks = storyCiphers(), D = doubleMatches(g, ks, matchOfficials(g)); if (!D.home.length && !D.away.length) return '';
-  return `<h3 class="pl-h">Double matches</h3><ul class="pl-list">${['home', 'away'].filter(sd => D[sd].length).map(sd => `<li class="pk-dbl"><span class="pl-k">Double</span><div><b>${esc(nm(sd))}</b>${gcSub(D[sd].slice(0, 5).map(p => `"${p.a.ph}" and "${p.b.ph}"${p.b.what && p.b.what !== 'library' ? ` (${p.b.what})` : ''} are both ${p.hit.map(k => `${gcG(p.a.ph, k)} (${cn(k)})`).join(' and ')}`))}</div></li>`).join('')}</ul>`;
+  return `<h3 class="pl-h">Double matches</h3><ul class="pl-list">${['home', 'away'].filter(sd => D[sd].length).map(sd => `<li class="pk-dbl"><span class="pl-k">Double</span><div><b>${esc(nm(sd))}</b>${gcSub(D[sd].slice(0, 5).map(gcSay))}</div></li>`).join('')}</ul>`;
 }
 function officialsHTML() {
   const g = S.game, ks = storyCiphers(), O = matchOfficials(g).map(o => ({ o, L: officialLinks(g, o, ks) })).sort((a, b) => b.L.reduce((s, l) => s + l.w, 0) - a.L.reduce((s, l) => s + l.w, 0)); if (!O.length) return '';

@@ -1111,7 +1111,7 @@ html.ps-lock{overflow:hidden}
 .pl-list b{display:block;font-weight:650}
 .pl-l{display:block;margin-top:2px;color:var(--ink-2);font-size:14px}
 .pl-list small{display:block;margin-top:4px;color:var(--ink-3);font-size:12px}
-@media (max-width:560px){.plot>summary{padding:12px 14px}.pl-list li{grid-template-columns:1fr;gap:6px}.pl-k{justify-self:start;padding:2px 8px}}
+@media (max-width:560px){.plot>summary{padding:12px 44px 12px 14px}.pl-list li{grid-template-columns:1fr;gap:6px}.pl-k{justify-self:start;padding:2px 8px}}
 .pl-h{margin:16px 0 8px!important;font-size:var(--t-14);color:var(--ink)!important;text-transform:uppercase;letter-spacing:.06em}
 .pl-body>.pl-h:first-child{margin-top:4px!important}
 .pk-story .pl-k{color:#f5c76b;background:rgba(245,199,107,.13);font-size:10px;line-height:1.2;padding:4px 2px}
@@ -1130,6 +1130,11 @@ html.ps-lock{overflow:hidden}
 :root[data-theme=light] .pk-ot .pl-k{color:#1f5f99}
 .pk-theme .pl-k,.pk-dbl .pl-k,.pk-off .pl-k{color:#B3BFE8;background:rgba(151,167,222,.14);font-size:10px;line-height:1.2;padding:4px 2px}
 :root[data-theme=light] :is(.pk-theme,.pk-dbl,.pk-off) .pl-k{color:#2f4594}
+.pl-tabs{display:flex;gap:4px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:4px;margin:12px 0 4px;border:1px solid var(--line);border-radius:999px;background:var(--bg-0)}
+.pl-tabs::-webkit-scrollbar{display:none}
+.pl-tabs button{flex:none;border:0;background:none;box-shadow:none;color:var(--ink-2);font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;min-height:36px}
+.pl-tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:560px){.pl-tabs{width:auto;flex-wrap:wrap;border-radius:16px}.pl-tabs button{border-radius:12px}}
 /* css/mind.css */
 /* Mind map tab */
 .mm-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 10px}
@@ -1268,6 +1273,17 @@ html.ps-lock{overflow:hidden}
 .feed-in input{padding-left:10px}
 .feed-empty p{color:var(--ink-2)}
 @media (max-width:720px){.feed-grid{grid-template-columns:1fr}}
+/* post check (post-check.js) */
+.pc-card{display:grid;gap:12px;margin-bottom:var(--s4)}
+.pc-card textarea{width:100%;resize:vertical;min-height:110px;font:inherit}
+.pc-card>button{justify-self:start}
+.pc-out:empty{display:none}
+.pc-sum{margin:0 0 10px;color:var(--ink-2)}
+.pc-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pc-list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.pc-list i{font-style:normal;font-weight:700;color:var(--ink-3)}.pc-list .ok i{color:#3fb27f}.pc-list .no i,.pc-list .bad{color:#e5736b}
+.pc-list b{display:block;overflow-wrap:anywhere}.pc-list span,.pc-list small{display:block;font-size:13px;color:var(--ink-2);margin-top:3px}.pc-list small{color:var(--ink-3)}
+:root[data-theme=light] .pc-list .ok i{color:#1d7a43}:root[data-theme=light] :is(.pc-list .no i,.pc-list .bad){color:#b3261e}
 /* css/live.css */
 /* Live page (js/app/livepage.js) */
 .lv-days{margin:0 0 var(--s3)}
@@ -1712,6 +1728,15 @@ html[data-theme=light] .tired{color:#8A5F10}
 .td-sw .td-k{color:var(--accent);font-weight:600}
 #swRec .my-t .num{white-space:nowrap}
 @media (max-width:600px){#swRec .my-t{width:100%;min-width:0}#swRec .my-t th,#swRec .my-t td{padding-left:0;padding-right:10px}#swRec .my-t th:last-child,#swRec .my-t td:last-child{padding-right:0}}
+/* number of the day (codes-more.js) */
+.gm-day{margin-bottom:var(--s5)}
+.gm-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s4) var(--s5);align-items:center;padding:var(--s4) var(--s5);border:1px solid var(--line);border-radius:var(--r3);background:var(--bg-1)}
+.gm-big{display:grid;gap:4px;max-width:190px}.gm-big .nb{font-size:56px;line-height:1;font-weight:700;color:var(--accent);text-align:left;border:0;padding:0;background:none}
+.gm-big span{font-size:13px;color:var(--ink-2)}
+.gm-who{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 18px}
+.gm-who b{display:block;font-size:14px}.gm-who span{font-size:13px;color:var(--ink-2)}
+.gm-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+@media (max-width:620px){.gm-card{grid-template-columns:1fr}.gm-big{max-width:none}}
 /* css/decode.css */
 /* ---------- Decode page (js/app/decode-ui.js): header, verdict, past seasons, links ---------- */
 .hero2.dx{gap:var(--s5);padding:var(--s5) var(--s6) var(--s6)}

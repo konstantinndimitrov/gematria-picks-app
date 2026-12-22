@@ -48,7 +48,7 @@ function plotLinks() {
   }
   return out;
 }
-let plotOpen = false;
+let plotOpen = false, plTab = 'teams';
 function plotHTML() {
   const ready = !!R.__plotP; if (!ready) plotWarm();
   const L = ready ? plotLinks() : [], K = { event: 'Event', coach: 'Coach', name: 'Name' }, order = { event: 0, coach: 1, name: 2 };
@@ -58,13 +58,17 @@ function plotHTML() {
     <summary><span class="pl-t">Plot</span><span class="pl-c">${!ready ? '<i>reading…</i>' : (n => `<i>${n ? `${n} link${n > 1 ? 's' : ''}` : 'none found'}</i>`)(L.length + pk + ot)}</span></summary>
     <div class="pl-body">${plotOpen && ready ? plotBodyHTML(L, by, K) : ''}</div></details>`;
 }
-// the body (theme, team stories, double matches and officials, then player stories and first scorer) is only built when the box is opened
+// the body (in tabs: teams, players, the people around the match, numbers and, once it is played, the result) is only built when the box is opened
 function plotBodyHTML(L, by, K) {
-  return `${peakHTML()}${otHTML()}${themeHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
+  const teams = () => `${themeHTML()}${peakHTML()}${otHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
     ${by.map(({ o, rows }) => `<h3 style="--c:${OC[o]}">If ${esc(R.outcomes[o].label)}</h3><ul class="pl-list">${rows.map(x => `<li class="pk-${x.kind}">
       <span class="pl-k">${K[x.kind]}</span><div><b>${esc(x.rec)}</b><span class="pl-l">${esc(x.link)}</span><small>${esc(x.why)}</small></div></li>`).join('')}</ul>`).join('') || '<p class="muted">No story links for this match yet.</p>'}
-    ${doublesHTML()}${officialsHTML()}${storiesHTML()}${firstHTML()}`;
+    ${doublesHTML()}`;
+  const after = gmAfterHTML(), tabs = [['teams', 'Teams', teams], ['players', 'Players', () => storiesHTML() + firstHTML()], ['people', 'People', gmPeopleHTML], ['numbers', 'Numbers', gmNumbersHTML], ...(after ? [['after', 'After the match', () => after]] : [])];
+  const on = tabs.find(t => t[0] === plTab) || tabs[0];
+  return `<div class="pl-tabs" role="tablist" aria-label="Plot">${tabs.map(t => `<button type="button" role="tab" data-pltab="${t[0]}" aria-selected="${t === on}">${t[1]}</button>`).join('')}</div><div role="tabpanel">${on[2]()}</div>`;
 }
+document.addEventListener('click', e => { const b = e.target.closest('[data-pltab]'); if (!b) return; plTab = b.dataset.pltab; const box = $('plotBox'), tmp = document.createElement('div'); tmp.innerHTML = plotHTML(); box.replaceWith(tmp.firstElementChild); $('plotBox').querySelector(`[data-pltab="${plTab}"]`)?.focus({ preventScroll: true }); });
 document.addEventListener('toggle', e => { if (e.target.id !== 'plotBox') return; plotOpen = e.target.open; const b = e.target.querySelector('.pl-body');
   if (plotOpen && b && !b.childElementCount && R?.__plotP) { const tmp = document.createElement('div'); tmp.innerHTML = plotHTML(); e.target.replaceWith(tmp.firstElementChild); } }, true);
 

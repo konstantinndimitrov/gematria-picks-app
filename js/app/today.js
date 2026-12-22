@@ -56,6 +56,7 @@ function renderToday() {
   el.innerHTML = `
     <header class="td-head"><div><h1>Today's picks</h1><p>Gematria decodes for every NHL, European football and NFL game, made with your settings. Tap a game to see why.</p></div></header>
     ${typeof npHTML === 'function' ? npHTML() : ''}
+    ${gmDayHTML(list)}
     ${next ? `<section class="td-next"><h2 class="td-h">Next up</h2>${card(next, true)}</section>` : '<p class="empty">No games in the next day and a half.</p>'}
     ${bySport.map(([sp, a]) => `<section class="td-sec"><h2 class="td-h">${SPORT_ICON[sectionOf(sp)] || ''}${esc(isFootball(sp) ? SPORTS[sp].label : SECTIONS[sp])} <span class="muted">${a.length}</span></h2><div class="td-grid">${a.map(x => card(x)).join('')}</div></section>`).join('')}
     <section class="td-sec"><h2 class="td-h">Record so far</h2><div class="td-kpis">

@@ -19,6 +19,7 @@ function propsHTML(n) {
   const fac = p.factors.length ? p.factors.map(([b, e]) => e > 1 ? `${b}<sup>${e}</sup>` : b).join(' × ') : String(n);
   return `<div class="bign">${n}</div>${tag ? `<div class="ptag">${tag}</div>` : ''}${isL.length ? `<div class="muted">${isL.join(' · ')}</div>` : ''}
     <h3>Words equal to ${n}</h3>${eq.length ? `<ul>${eq.join('')}</ul>` : '<p class="muted small">None in this match or your library.</p>'}
+    ${gmDossierHTML(n)}
     ${inMatch.length ? `<h3>In this match</h3><ul>${inMatch.join('')}</ul>` : ''}
     <h3>Links</h3><ul>${GE.links(n, {}).map(l => `<li>${esc(l.t)} → ${nb(l.n)}</li>`).join('')}</ul>
     <h3>The ${GE.ord(n)}…</h3><table>${Object.entries(p.nth).filter(([, v]) => v != null).map(([k, v]) => `<tr><td>${k.replace(' #', '')}</td><td class="n">${nb(v)}</td></tr>`).join('')}</table>
