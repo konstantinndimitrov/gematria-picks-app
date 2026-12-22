@@ -173,7 +173,7 @@ CSS-SRC-->
    <div class="kpis" id="kpis"></div></div>
   <div id="myRec"></div>
   <div class="card"><h2 class="sec-title">Your picks</h2><div class="scroll"><table><thead><tr><th>Date</th><th>Match</th><th>Pick</th><th>Scorer pick</th><th>Score pick</th><th>Result</th><th>Scored?</th><th></th></tr></thead><tbody id="hist"></tbody></table></div></div>
-  <div class="card"><h2 class="sec-title">Which rules work</h2><p class="muted small">How often the result each rule type favoured actually happened. The dashed line is guessing.</p><div class="bars" id="bars"></div></div>
+  <div class="card"><h2 class="sec-title">Which rules work</h2><p class="muted small">How often the result each rule type favoured actually happened. The dashed line is guessing. From 20 graded matches the record sets the rule’s weight in the decode.</p><div class="bars" id="bars"></div></div>
  </section>
 
  <section class="view" id="v-misses" hidden><header class="pagehead"><h1>Misses</h1></header><div id="missBody"></div></section>
@@ -187,7 +187,7 @@ CSS-SRC-->
   <div id="tool-library" class="card" hidden>
    <h2>Phrases</h2>
    <p class="muted small">These phrases are checked in every match.</p>
-   <div class="checks"><label><input type="checkbox" id="libUse">Use the phrase library in decodes</label></div>
+   <div class="checks"><label><input type="checkbox" id="libUse">Use the phrase library in decodes</label><label><input type="checkbox" id="libGen">Skip generic phrases <span class="muted small" id="libGenNote"></span></label></div>
    <div class="grid" style="margin:12px 0"><input id="libNew" placeholder="Add a phrase" aria-label="New phrase"><div style="display:flex;gap:8px"><button id="libAdd" class="pri">Add phrase</button><button id="libReset">Reset list</button></div></div>
    <input id="libFind" type="number" inputmode="numeric" placeholder="Show only phrases equal to…" aria-label="Filter by number" style="max-width:320px">
    <div class="scroll" style="margin-top:12px"><table id="libTable"></table></div>
@@ -242,9 +242,9 @@ CSS-SRC-->
 <input type="file" id="fileIn" accept=".json,application/json,text/plain" hidden>
 
 <!--BUILT-JS-->
-<script src="js/build/code1.js?v=ba9ff305eae"></script>
+<script src="js/build/code1.js?v=b590d133bcf"></script>
 <script src="js/build/matches.js?v=b92ae982910"></script>
-<script src="js/build/code2.js?v=b90381cc939"></script>
+<script src="js/build/code2.js?v=bc48fa28611"></script>
 <!--JS-SRC
 <script src="js/engine/ciphers.js?v=157"></script>
 <script src="js/engine/numbers.js?v=157"></script>
@@ -260,6 +260,7 @@ CSS-SRC-->
 <script src="js/app/util.js?v=157"></script>
 <script src="js/app/sports.js?v=157"></script>
 <script src="js/data/library.js?v=157"></script>
+<script src="js/data/rule-fav.js"></script>
 <script src="js/data/events.js?v=157"></script>
 <script src="js/data/famous.js?v=157"></script>
 <script src="js/data/clubs.js?v=157"></script>

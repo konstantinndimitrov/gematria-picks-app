@@ -85,7 +85,7 @@ function renderPrediction() {
   if (!whyTab || !R.outs.includes(whyTab)) whyTab = R.lean || R.ranked[0];
   const readout = !hasRec
     ? `<div class="lbl">Strongest connection</div><h2>Add records first</h2><p class="small muted">The decode needs records (wins, draws, losses) to turn each result into numbers. Add them in Setup, step 3.</p><div class="acts"><a href="#setup" tabindex="-1"><button class="pri">Open Setup</button></a></div>`
-    : `<div class="lbl">Strongest connection</div><h2>${R.lean ? `<em>${esc(top.label)}</em>` : 'No clear lean'}</h2>
+    : `<div class="lbl">Strongest connection</div><h2>${R.lean ? `<em>${esc(top.label)}</em>` : 'Pass'}</h2>
 
        ${honest}
        `;
