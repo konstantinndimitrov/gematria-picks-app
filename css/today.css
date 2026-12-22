@@ -149,3 +149,5 @@ html[data-theme=light] .td-mixed,html[data-theme=light] .dx-flag.mixed{color:#9A
 html[data-theme=light] .tired{color:#8A5F10}
 .dx-nm .tired{font-size:13px;margin-top:6px}
 .td-sw .td-k{color:var(--accent);font-weight:600}
+#swRec .my-t .num{white-space:nowrap}
+@media (max-width:600px){#swRec .my-t{width:100%;min-width:0}#swRec .my-t th,#swRec .my-t td{padding-left:0;padding-right:10px}#swRec .my-t th:last-child,#swRec .my-t td:last-child{padding-right:0}}
