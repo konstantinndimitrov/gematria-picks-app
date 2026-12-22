@@ -1474,12 +1474,12 @@ PRESETS.push({
     "side": "home",
     "who": "Columbus Blue Jackets",
     "split": "all-time",
-    "w": 863,
+    "w": 864,
     "d": "",
     "l": 907,
     "o": 209,
     "t": 33,
-    "pts": 1968
+    "pts": 1970
    },
    {
     "side": "away",
