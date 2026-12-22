@@ -130,5 +130,7 @@ const TRACK_RESULTS = [
   {"id": "colorado-avalanche-seattle-kraken-2026-12-20", "h": 5, "a": 4, "scorers": ["Nathan MacKinnon", "Matthew Wood", "Brandon Montour", "Zachary L'Heureux", "Sam Malinski", "Jared McCann", "Matty Beniers", "Nazem Kadri"]},
   {"id": "chelsea-aston-villa-2026-12-21", "h": 0, "a": 2, "scorers": ["Alysson"]},
   {"id": "toronto-maple-leafs-washington-capitals-2026-12-21", "h": 0, "a": 3, "scorers": ["Ryan Leonard", "Justin Sourdif", "Ilya Protas"]},
-  {"id": "athletic-club-real-betis-2026-12-21", "h": 2, "a": 1, "scorers": ["Nelson Deossa", "Robert Navarro", "Nico Williams"]}
+  {"id": "athletic-club-real-betis-2026-12-21", "h": 2, "a": 1, "scorers": ["Nelson Deossa", "Robert Navarro", "Nico Williams"]},
+  {"id": "florida-panthers-st-louis-blues-2026-12-21", "h": 5, "a": 7, "scorers": ["Pavel Buchnevich", "Matthew Tkachuk", "Gustav Forsling", "Dylan Holloway", "Jake Neighbours", "Jimmy Snuggerud", "Sam Reinhart", "Aleksander Barkov", "Carter Verhaeghe", "Robert Thomas", "Connor McMichael", "Colton Parayko"]},
+  {"id": "philadelphia-flyers-columbus-blue-jackets-2026-12-21", "h": 3, "a": 4, "scorers": ["Christian Dvorak", "Cole Knuble", "Adam Fantilli", "Travis Konecny", "Kent Johnson", "Sean Monahan"]}
 ];

@@ -189,7 +189,9 @@ const TRACK_RESULTS = [
   {"id": "colorado-avalanche-seattle-kraken-2026-12-20", "h": 5, "a": 4, "scorers": ["Nathan MacKinnon", "Matthew Wood", "Brandon Montour", "Zachary L'Heureux", "Sam Malinski", "Jared McCann", "Matty Beniers", "Nazem Kadri"]},
   {"id": "chelsea-aston-villa-2026-12-21", "h": 0, "a": 2, "scorers": ["Alysson"]},
   {"id": "toronto-maple-leafs-washington-capitals-2026-12-21", "h": 0, "a": 3, "scorers": ["Ryan Leonard", "Justin Sourdif", "Ilya Protas"]},
-  {"id": "athletic-club-real-betis-2026-12-21", "h": 2, "a": 1, "scorers": ["Nelson Deossa", "Robert Navarro", "Nico Williams"]}
+  {"id": "athletic-club-real-betis-2026-12-21", "h": 2, "a": 1, "scorers": ["Nelson Deossa", "Robert Navarro", "Nico Williams"]},
+  {"id": "florida-panthers-st-louis-blues-2026-12-21", "h": 5, "a": 7, "scorers": ["Pavel Buchnevich", "Matthew Tkachuk", "Gustav Forsling", "Dylan Holloway", "Jake Neighbours", "Jimmy Snuggerud", "Sam Reinhart", "Aleksander Barkov", "Carter Verhaeghe", "Robert Thomas", "Connor McMichael", "Colton Parayko"]},
+  {"id": "philadelphia-flyers-columbus-blue-jackets-2026-12-21", "h": 3, "a": 4, "scorers": ["Christian Dvorak", "Cole Knuble", "Adam Fantilli", "Travis Konecny", "Kent Johnson", "Sean Monahan"]}
 ];
 ;
 /* js/data/official.js */
@@ -866,6 +868,34 @@ const OFFICIAL = {
   ],
   "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-20T00:00:00.000Z"
+ },
+ "columbus-blue-jackets-montreal-canadiens-2026-12-22": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Columbus Blue Jackets win",
+   "away": "Montreal Canadiens win"
+  },
+  "proj": {
+   "home": 0.496,
+   "away": 0.504
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.005,
+   "away": 0.042
+  },
+  "lean": null,
+  "scorePick": "1-5",
+  "scorer": "Charlie Coyle",
+  "solid": [
+   "Zach Werenski",
+   "Matthew Knies"
+  ],
+  "at": "2026-12-22T03:01:02Z",
+  "kick": "2026-12-23T00:00:00.000Z"
  },
  "columbus-blue-jackets-seattle-kraken-2026-12-17": {
   "outs": [
@@ -2379,6 +2409,33 @@ const OFFICIAL = {
   ],
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:00:00.000Z"
+ },
+ "tampa-bay-lightning-st-louis-blues-2026-12-22": {
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Tampa Bay Lightning win",
+   "away": "St. Louis Blues win"
+  },
+  "proj": {
+   "home": 0.464,
+   "away": 0.536
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.841,
+   "away": 1.204
+  },
+  "lean": null,
+  "scorePick": "1-2",
+  "scorer": "Brayden Point",
+  "solid": [
+   "Nikita Kucherov"
+  ],
+  "at": "2026-12-22T03:01:02Z",
+  "kick": "2026-12-23T00:00:00.000Z"
  },
  "torino-cagliari-2026-12-20": {
   "outs": [
