@@ -20,11 +20,6 @@
 @keyframes mbWave{0%{opacity:.9;transform:scale(.8)}100%{opacity:0;transform:scale(3.2)}}
 @keyframes mbCrack{to{stroke-dashoffset:0}}
 
-/* calculator: cards wait for their number, then flash as it lands */
-.cx-card.mb-wait b{opacity:0}
-.cx-card.mb-hit{animation:mbHit .7s cubic-bezier(.2,.7,.2,1)}
-@keyframes mbHit{0%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 2px hsl(var(--h,200) 80% 65%),0 0 34px hsl(var(--h,200) 80% 60% / .5);transform:scale(1.04)}100%{box-shadow:0 0 0 0 transparent;transform:none}}
-
 /* the eye of providence on Misses */
 #v-misses .pagehead{position:relative}
 .mb-eye{display:block;width:92px;height:92px;flex:none;margin-bottom:-6px;color:var(--accent)}

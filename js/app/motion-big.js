@@ -1,5 +1,5 @@
 /* ---------- big motions: the guardian behind Today (points his sword at the game
-   you open), hit/miss seals on the Track record, the number storm in the Calculator, the eye on Misses.
+   you open), hit/miss seals on the Track record, the eye on Misses.
    Drawing only: nothing here changes a decode. All of it stays still with reduced motion or Decorations "Off". ---------- */
 const mbOn = () => !motionOff() && (typeof decorMode !== 'function' || decorMode() !== 'off');
 const mbRgb = () => (typeof MO !== 'undefined' && MO.col) || '124,196,255';
@@ -95,51 +95,6 @@ function mbSeal(p) {
 function mbSealsWatch() {
   if (!mbSealIO || !mbOn()) return;
   document.querySelectorAll('#hist .mb-seal:not(.mb-w)').forEach(el => { el.classList.add('mb-w'); if (!mbSealSeen.has(el.dataset.seal)) { el.classList.add('mb-pre'); mbSealIO.observe(el); } });
-}
-
-/* ===== number storm in the Calculator: the letters spin into a vortex that collapses into the cipher totals ===== */
-let mbStormT = 0, mbStormW = '';
-document.addEventListener('input', e => {
-  if (e.target.id !== 'cxWord') return; clearTimeout(mbStormT);
-  mbStormT = setTimeout(() => { const w = e.target.value.trim(); if (!w || w === mbStormW || /^[\d\s,]+$/.test(w) || !mbOn() || document.querySelector('.mb-storm')) return; mbStormW = w; mbStorm(e.target, w); }, 550);
-});
-function mbStorm(input, word) {
-  const cards = [...document.querySelectorAll('#cxOut .cx-card')]; if (!cards.length) return;
-  const ir = input.getBoundingClientRect(), box = document.querySelector('#cxOut .cx-cards').getBoundingClientRect();
-  const [cv, g] = mbCanvas('mb-storm', 230), W = innerWidth, H = innerHeight, C = mbRgb(), cx = box.left + box.width / 2, cy = box.top + box.height / 2;
-  const letters = [...word.replace(/\s/g, '').toUpperCase()].slice(0, 28).map((ch, i, a) => ({ ch, x0: ir.left + 18 + (ir.width - 36) * (a.length > 1 ? i / (a.length - 1) : .5), y0: ir.top + ir.height / 2, ph: Math.random() * 6.283 }));
-  const tots = cards.map(c => { const b = c.querySelector('b'), r = b.getBoundingClientRect(); return { n: b.textContent, x: r.left + r.width / 2, y: r.top + r.height / 2, h: getComputedStyle(c).getPropertyValue('--h').trim(), el: c }; });
-  cards.forEach(c => c.classList.add('mb-wait'));
-  const T = 1500, t0 = performance.now(); let flashed = false;
-  const step = now => {
-    const p = Math.min(1, (now - t0) / T); g.clearRect(0, 0, W, H);
-    // 0 – 0.55: letters leave the box and spiral in
-    const u = Math.min(1, p / .55), ease = u * u * (3 - 2 * u), R = Math.max(box.width, 160) * .42 * (1 - ease);
-    if (p < .62) {
-      g.font = '700 18px "Instrument Sans",system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      letters.forEach((l, i) => {
-        const ang = l.ph + ease * 9 + i * .4, vx = cx + Math.cos(ang) * R, vy = cy + Math.sin(ang) * R * .55, k = Math.min(1, u * 1.6);
-        const x = l.x0 + (vx - l.x0) * k, y = l.y0 + (vy - l.y0) * k; g.globalAlpha = 1 - Math.max(0, (p - .5) / .12);
-        g.shadowColor = `rgb(${C})`; g.shadowBlur = 12; g.fillStyle = '#fff'; g.fillText(l.ch, x, y);
-      });
-      g.shadowBlur = 0;
-      g.globalAlpha = Math.sin(Math.min(1, p / .6) * Math.PI) * .5; g.strokeStyle = `rgba(${C},.9)`; g.lineWidth = 1.2;
-      for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(cx, cy, R * (1 + k * .25) + 4, (R * (1 + k * .25) + 4) * .55, ease * 3 + k, 0, 4.2); g.stroke(); }
-    }
-    // 0.5 – 0.62: collapse flash
-    const f = (p - .5) / .14; if (f > 0 && f < 1) { const rr = 10 + 120 * f, gr = g.createRadialGradient(cx, cy, 0, cx, cy, rr); gr.addColorStop(0, `rgba(255,255,255,${.9 * (1 - f)})`); gr.addColorStop(.4, `rgba(${C},${.5 * (1 - f)})`); gr.addColorStop(1, `rgba(${C},0)`); g.globalAlpha = 1; g.fillStyle = gr; g.fillRect(cx - rr, cy - rr, rr * 2, rr * 2); }
-    // 0.58 – 1: the totals fly out to their cards
-    const v = (p - .58) / .36;
-    if (v > 0) {
-      g.font = '650 26px "Instrument Sans",system-ui,sans-serif';
-      tots.forEach((o, i) => { const q = Math.min(1, Math.max(0, v - i * .06) / .8), e2 = 1 - Math.pow(1 - q, 3), x = cx + (o.x - cx) * e2, y = cy + (o.y - cy) * e2 - Math.sin(q * Math.PI) * 40;
-        if (q <= 0) return; g.globalAlpha = q < 1 ? 1 : 0; g.shadowColor = `rgb(${C})`; g.shadowBlur = 16; g.fillStyle = '#fff'; g.fillText(o.n, x, y); g.shadowBlur = 0;
-        if (q >= 1 && !o.done) { o.done = true; o.el.classList.remove('mb-wait'); o.el.classList.add('mb-hit'); setTimeout(() => o.el.classList.remove('mb-hit'), 700); } });
-    }
-    g.globalAlpha = 1;
-    if (p < 1) requestAnimationFrame(step); else { cv.remove(); cards.forEach(c => c.classList.remove('mb-wait')); }
-  };
-  requestAnimationFrame(step);
 }
 
 /* ===== the eye of providence on Misses: opens, scans the page, settles ===== */
