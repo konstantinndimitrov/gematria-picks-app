@@ -6,11 +6,11 @@ function addNewDefaults(st) {
   st.events = st.events || []; for (const e of EVENTS_DEFAULT) if (/^(ig|pi)\d$/.test(e.id) && !st.events.some(x => x.id === e.id)) st.events.push({ ...e });
   st.library = st.library || []; for (const w of ['Ignatius of Loyola', 'Loyola', 'Pi Day', 'Three point one four']) if (!st.library.some(x => x.toLowerCase() === w.toLowerCase())) st.library.push(w);
 }
-const engineSettings = () => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.tune === true ? LW : {}, temp: st.tune === true ? CAL.T : 2.5, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: (st.seasonStarts || {})[S.game.sport] || [],
+const engineSettings = official => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, library: libUsed(st), draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.ruleConf !== false ? ruleWeights(S.game.date, official === true) : {}, temp: st.tune === true ? CAL.T : 2.5, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: (st.seasonStarts || {})[S.game.sport] || [],
   events: st.useEvents ? (st.events || []).filter(e => e.on !== false && (st.evGroups || {})[e.group] !== false) : [] }; };
 const ready = () => S.game.home.name && S.game.away.name;
 function run() {
-  learn(); calibrate();
+  LW = ruleWeightsOf(learn()); calibrate();
   R = GE.analyze(S.game, engineSettings());
   applyTheme(); renderStrip(); renderCtx();
   if (view === 'prediction') renderPrediction();

@@ -59,7 +59,7 @@ function pkGridHTML(pl, one) {
     const when = res ? `<span class="pk-ft">${res.h}–${res.a} FT</span>` : live ? '<span class="pk-live">Live</span>' : `<span>${todayTime(t)}</span>`;
     const won = res && top ? (res.h > res.a ? 'home' : res.h < res.a ? 'away' : 'draw') === top : null;
     const pick = !F ? '<span class="pk-pick muted">Decoding…</span>' : top ? `<span class="pk-pick${F.lean ? ' lean' : ''}${won === true ? ' ok' : won === false ? ' no' : ''}">${won === true ? '✓ ' : won === false ? '✗ ' : ''}<i>${esc(F.labels[top].replace(/ win$/, ''))}</i><b>${Math.round(F.proj[top] * 100)}%</b></span>` : '<span class="pk-pick muted">Not decoded yet</span>';
-    const mixTag = F && top && mixedOf(F) ? MIXED_TAG : '';
+    const mixTag = F && top && mixedOf(F) ? passTag(F) : '';
     const tm = side => `<span class="pk-tm">${todayLogo(sp, G[side].name, 'pk-logo')}<b>${esc(G[side].name)}</b></span>`;
     return `<button type="button" class="pk-card${cur ? ' on' : ''}" data-load="${esc(p.id)}" aria-pressed="${cur}">
       <span class="pk-top">${isFootball(sp) ? `<span class="pk-lg">${esc(SPORTS[sp].label)}</span>` : `<span class="pk-lg">${esc(SPORTS[sp]?.label || sp)}</span>`}${when}</span>
@@ -95,7 +95,7 @@ function pkLoad(id) {
   S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = false; dirty = true;
   const g = S.game, anim = !motionOff() && !!(g.home?.name && g.away?.name);
   if (anim) fxPrelude(pr.title.replace(/ · [^·]+$/, ''));
-  learn(); calibrate();
+  LW = ruleWeightsOf(learn()); calibrate();
   analyzeAsync(g, engineSettings()).then(r => { if (S.game !== g) return; R = r; pkAfter(pr, anim); })
     .catch(() => { if (S.game !== g) return; R = GE.analyze(g, engineSettings()); pkAfter(pr, anim); });
 }

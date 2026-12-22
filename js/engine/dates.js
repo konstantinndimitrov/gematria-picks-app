@@ -17,8 +17,10 @@ function anniv(orig, game) { // last occurrence <= game, next > game
   let next = at(y); if (next <= game) next = at(y + 1);
   return { last, next, yearsLast: new Date(last).getUTCFullYear() - o.getUTCFullYear(), yearsNext: new Date(next).getUTCFullYear() - o.getUTCFullYear() };
 }
+// "count the end day" moves the end of the span one day on, once, for every form (days, weeks, months, years, lunar), like durations()
 function spans(a, b, inclusive) { // a < b
-  const days = diff(a, b) + (inclusive ? 1 : 0);
+  if (inclusive) b += DAY;
+  const days = diff(a, b);
   const [m, d] = md(a, b), w = Math.floor(days / 7), wd = days % 7;
   const out = [{ n: days, t: `${days} days`, form: 'd' }];
   if (m > 0 && d > 0) out.push({ n: +(`${m}${d}`), t: `${m} month${m>1?'s':''}, ${d} day${d>1?'s':''}`, form: 'md' });
@@ -29,7 +31,8 @@ function spans(a, b, inclusive) { // a < b
 }
 // longer spans: also years+days, years-months-days, exact lunar and sidereal months
 function spansX(a, b, inclusive) {
-  const out = spans(a, b, inclusive), days = diff(a, b) + (inclusive ? 1 : 0), [m, d] = md(a, b), y = Math.floor(m / 12);
+  if (inclusive) b += DAY;
+  const out = spans(a, b), days = diff(a, b), [m, d] = md(a, b), y = Math.floor(m / 12);
   const pl = (n, u) => `${n} ${u}${n === 1 ? '' : 's'}`;
   if (y > 0) {
     const yd = diff(addM(a, 12 * y), b);
@@ -46,6 +49,10 @@ function spansX(a, b, inclusive) {
   const sm = Math.round(days / 27.321661); if (sm >= 1 && Math.abs(days - sm * 27.321661) < 0.5) out.push({ n: sm, t: `exactly ${sm} sidereal months`, form: 'sm' });
   return out;
 }
+// span tiers: exact day counts and lunar cycles first, then exact weeks / years, weeks + days, then month counts
+const SPAN_TIER = { d: 1.25, lm: 1.25, sm: 1.25, w: 0.9, wd: 0.9, y: 0.9, yd: 0.9, m: 0.75, md: 0.75, ymd: 0.75, ywd: 0.75 };
+// event age: full extra weight within 90 days of the match, then fading to half (about 1.0 at 90 days, 0.68 after a further year)
+const EV_NEAR = 90, evAge = days => days <= EV_NEAR ? 1.5 : 0.5 + 0.5 * Math.exp(-(days - EV_NEAR) / 365);
 function dateNums(t) {
   const d = new Date(t), M = d.getUTCMonth() + 1, D = d.getUTCDate(), Y = d.getUTCFullYear(), cc = Math.floor(Y / 100), yy = Y % 100;
   const dg = x => [...String(x)].map(Number), sum = a => a.reduce((x, y) => x + y, 0), j = a => a.join('+');

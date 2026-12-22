@@ -16,7 +16,7 @@ function seedTrack() {
     if (old) { if (!old.result && old.outs.includes(result)) old.result = result; if (!old.finalScore) old.finalScore = fs; if (old.scorer && old.scored == null) old.scored = hit(old.scorer); done.add(r.id); added = true; continue; }
     const F = typeof OFFICIAL === 'object' && OFFICIAL[r.id];
     if (F?.outs && F.proj) {
-      S.picks.push({ v: 2, id: 'seed-' + r.id, sport: g.sport, date: g.date, home: g.home.name, away: g.away.name, outs: F.outs, labels: F.labels, z: F.z, proj: F.proj, lean: F.lean,
+      S.picks.push({ v: 2, id: 'seed-' + r.id, sport: g.sport, date: g.date, home: g.home.name, away: g.away.name, outs: F.outs, labels: F.labels, z: F.z, proj: F.proj, lean: F.lean, ...(typeof F.pass === 'boolean' ? { pass: F.pass } : {}),
         scorer: F.scorer || null, scorePick: F.scorePick || null, chain: null, frozen: F.at, finalScore: fs, result: F.outs.includes(result) ? result : null, scored: F.scorer ? hit(F.scorer) : null, actualScorers: r.scorers });
       done.add(r.id); added = true;
     } else rest.push(r);
@@ -38,7 +38,7 @@ async function seedRest(rest, fold) {
       const X = await analyzeAsync(g, officialSettings(g, 300, []), true); if (!X || X.error || !X.outs) continue;
       const f = k => Object.fromEntries(X.outs.map(o => [o, k(X.outcomes[o])])), scorer = X.scorerPick?.name || null;
       S.picks.push({ v: 2, id: 'seed-' + r.id, sport: g.sport, date: g.date, home: g.home.name, away: g.away.name, outs: X.outs, labels: f(x => x.label),
-        z: f(x => +(x.z ?? 0).toFixed(3)), proj: f(x => +x.proj.toFixed(3)), lean: X.lean, scorer, scorePick: X.scorePick?.label || null, chain: null,
+        z: f(x => +(x.z ?? 0).toFixed(3)), proj: f(x => +x.proj.toFixed(3)), lean: X.lean, pass: !!X.pass, raw: f(x => x.raw), scorer, scorePick: X.scorePick?.label || null, chain: null,
         finalScore: `${r.h}-${r.a}`, result: X.outs.includes(result) ? result : null, scored: scorer ? hit(scorer) : null, actualScorers: r.scorers });
       S.set.seededTrack = [...(S.set.seededTrack || []), r.id]; n++;
       if (n % 8 === 0) { S.picks.sort((a, b) => String(b.date).localeCompare(String(a.date))); persist(true); }

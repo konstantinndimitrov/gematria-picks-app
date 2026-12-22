@@ -2909,7 +2909,7 @@ function seedTrack() {
     if (old) { if (!old.result && old.outs.includes(result)) old.result = result; if (!old.finalScore) old.finalScore = fs; if (old.scorer && old.scored == null) old.scored = hit(old.scorer); done.add(r.id); added = true; continue; }
     const F = typeof OFFICIAL === 'object' && OFFICIAL[r.id];
     if (F?.outs && F.proj) {
-      S.picks.push({ v: 2, id: 'seed-' + r.id, sport: g.sport, date: g.date, home: g.home.name, away: g.away.name, outs: F.outs, labels: F.labels, z: F.z, proj: F.proj, lean: F.lean,
+      S.picks.push({ v: 2, id: 'seed-' + r.id, sport: g.sport, date: g.date, home: g.home.name, away: g.away.name, outs: F.outs, labels: F.labels, z: F.z, proj: F.proj, lean: F.lean, ...(typeof F.pass === 'boolean' ? { pass: F.pass } : {}),
         scorer: F.scorer || null, scorePick: F.scorePick || null, chain: null, frozen: F.at, finalScore: fs, result: F.outs.includes(result) ? result : null, scored: F.scorer ? hit(F.scorer) : null, actualScorers: r.scorers });
       done.add(r.id); added = true;
     } else rest.push(r);
@@ -2931,7 +2931,7 @@ async function seedRest(rest, fold) {
       const X = await analyzeAsync(g, officialSettings(g, 300, []), true); if (!X || X.error || !X.outs) continue;
       const f = k => Object.fromEntries(X.outs.map(o => [o, k(X.outcomes[o])])), scorer = X.scorerPick?.name || null;
       S.picks.push({ v: 2, id: 'seed-' + r.id, sport: g.sport, date: g.date, home: g.home.name, away: g.away.name, outs: X.outs, labels: f(x => x.label),
-        z: f(x => +(x.z ?? 0).toFixed(3)), proj: f(x => +x.proj.toFixed(3)), lean: X.lean, scorer, scorePick: X.scorePick?.label || null, chain: null,
+        z: f(x => +(x.z ?? 0).toFixed(3)), proj: f(x => +x.proj.toFixed(3)), lean: X.lean, pass: !!X.pass, raw: f(x => x.raw), scorer, scorePick: X.scorePick?.label || null, chain: null,
         finalScore: `${r.h}-${r.a}`, result: X.outs.includes(result) ? result : null, scored: scorer ? hit(scorer) : null, actualScorers: r.scorers });
       S.set.seededTrack = [...(S.set.seededTrack || []), r.id]; n++;
       if (n % 8 === 0) { S.picks.sort((a, b) => String(b.date).localeCompare(String(a.date))); persist(true); }
@@ -2976,19 +2976,53 @@ let toolTab = 'library', whyTab = null;
 ;
 /* js/app/learning.js */
 /* ---------- learned weights + projection calibration from the tracker ---------- */
+// Rule record: for every graded match, which result each rule type favoured (the one with the most points from it).
+// A rule type needs RULE_MIN graded matches; then its hit rate against guessing sets its weight in the decode:
+// above guessing it counts more, below it counts less. Small samples are pulled towards x1 and the weight stays 0.5-1.5.
+const RULE_MIN = 20, RULE_PULL = 20, RULE_LOW = 0.5, RULE_HIGH = 1.5;
+// {home: [rule types], away: [...]} from the rule points of one decode (ties favour nobody)
+function favOfRaw(raw, outs) {
+  const f = {};
+  for (const c of Object.keys(GE.CATS)) {
+    const vals = outs.map(o => raw[o]?.[c] || 0), mx = Math.max(...vals);
+    if (mx > 0 && vals.filter(v => v === mx).length === 1) (f[outs[vals.indexOf(mx)]] ||= []).push(c);
+  }
+  return f;
+}
+const favById = id => (typeof OFFICIAL === 'object' && OFFICIAL[id]?.fav) || (typeof RULE_FAV === 'object' && RULE_FAV[id]) || null;
+let FAV_IDS = null; // "date|home|away" -> match id, for picks saved by hand
+function favOfPick(p) {
+  if (p.raw) return favOfRaw(p.raw, p.outs);
+  if (String(p.id).startsWith('seed-')) return favById(String(p.id).slice(5));
+  if (!FAV_IDS || FAV_IDS.n !== PRESETS.length) { FAV_IDS = { n: PRESETS.length, m: new Map(PRESETS.map(x => [`${x.game.date}|${x.game.home?.name}|${x.game.away?.name}`, x.id])) }; }
+  return favById(FAV_IDS.m.get(`${p.date}|${p.home}|${p.away}`));
+}
+function ruleStats(rows, st = {}) { // rows: { outs, result, fav }
+  for (const p of rows) {
+    if (!p.result || !p.fav || !p.outs.includes(p.result)) continue;
+    for (const o of p.outs) for (const c of p.fav[o] || []) { st[c] = st[c] || { n: 0, w: 0, base: 0 }; st[c].n++; st[c].base += 1 / p.outs.length; if (o === p.result) st[c].w++; }
+  }
+  return st;
+}
+function ruleWeightsOf(st) {
+  const W = {};
+  for (const c in st) { const { n, w, base } = st[c], g = base / n; if (n >= RULE_MIN) W[c] = Math.min(RULE_HIGH, Math.max(RULE_LOW, (w + RULE_PULL * g) / (n + RULE_PULL) / g)); }
+  return W;
+}
 function learn(list) { // list: only these picks (Track record by sport); none = every pick, plus the back-test
   const st = {}, bt = !list && S.set.useBt && S.set.bt;
   if (bt?.cats) for (const c in bt.cats) st[c] = { ...bt.cats[c] };
-  for (const p of (list || S.picks)) {
-    if (!p.result || !p.raw) continue;
-    for (const c of Object.keys(GE.CATS)) {
-      const vals = p.outs.map(o => p.raw[o]?.[c] || 0), mx = Math.max(...vals);
-      if (mx <= 0 || vals.filter(v => v === mx).length > 1) continue;
-      st[c] = st[c] || { n: 0, w: 0, base: 0 }; st[c].n++; st[c].base += 1 / p.outs.length; if (p.outs[vals.indexOf(mx)] === p.result) st[c].w++;
-    }
-  }
-  LW = {}; for (const c in st) LW[c] = Math.min(2, Math.max(0.25, (st[c].w + 3) / (st[c].base + 3)));
-  return st;
+  return ruleStats((list || S.picks).filter(p => p.result && p.outs).map(p => ({ outs: p.outs, result: p.result, fav: favOfPick(p) })), st);
+}
+// the weights a decode uses: only matches played before its own date, so a result never helps to decode itself.
+// official = the frozen picks everybody sees: read from the site's own results, not from this browser's picks
+function ruleWeights(before, official) {
+  const old = d => !before || String(d) < String(before);
+  if (!official) return ruleWeightsOf(ruleStats(S.picks.filter(p => p.result && p.outs && old(p.date)).map(p => ({ outs: p.outs, result: p.result, fav: favOfPick(p) }))));
+  return ruleWeightsOf(ruleStats(TRACK_RESULTS.filter(r => old(r.id.slice(-10))).map(r => {
+    const fav = favById(r.id), sp = PRESETS.find(p => p.id === r.id)?.game.sport; if (!fav || !sp) return {};
+    return { outs: SPORTS[sp]?.draws ? ['home', 'draw', 'away'] : ['home', 'away'], result: r.h > r.a ? 'home' : r.h < r.a ? 'away' : 'draw', fav };
+  })));
 }
 function calibrate() {
   const ps = S.picks.filter(p => p.result && p.z && p.outs.every(o => Number.isFinite(p.z[o])));
@@ -3661,7 +3695,7 @@ function engWorker() {
   if (ENG_W !== null) return ENG_W;
   try {
     const src = document.querySelector('script[src*="build/code1.js"]')?.src; if (!src || typeof Worker === 'undefined') return (ENG_W = false);
-    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); if (e.data.slim && r && r.outs) r = { outs: r.outs, lean: r.lean, error: r.error, scorerPick: r.scorerPick ? { name: r.scorerPick.name } : null, scorePick: r.scorePick ? { label: r.scorePick.label } : null, outcomes: Object.fromEntries(r.outs.map(o => [o, { label: r.outcomes[o].label, proj: r.outcomes[o].proj, z: r.outcomes[o].z }])) }; } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
+    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); if (e.data.slim && r && r.outs) r = { outs: r.outs, lean: r.lean, pass: r.pass, error: r.error, scorerPick: r.scorerPick ? { name: r.scorerPick.name } : null, scorePick: r.scorePick ? { label: r.scorePick.label } : null, outcomes: Object.fromEntries(r.outs.map(o => [o, { label: r.outcomes[o].label, proj: r.outcomes[o].proj, z: r.outcomes[o].z, raw: r.outcomes[o].raw }])) }; } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
     ENG_W = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
     ENG_W.onmessage = e => { const q = ENG_Q.get(e.data.id); if (!q) return; ENG_Q.delete(e.data.id); e.data.err ? q.bad(new Error(e.data.err)) : q.ok(e.data.r); };
     ENG_W.onerror = () => { for (const q of ENG_Q.values()) q.bad(new Error('worker')); ENG_Q.clear(); ENG_W = false; };
@@ -3686,11 +3720,11 @@ function addNewDefaults(st) {
   st.events = st.events || []; for (const e of EVENTS_DEFAULT) if (/^(ig|pi)\d$/.test(e.id) && !st.events.some(x => x.id === e.id)) st.events.push({ ...e });
   st.library = st.library || []; for (const w of ['Ignatius of Loyola', 'Loyola', 'Pi Day', 'Three point one four']) if (!st.library.some(x => x.toLowerCase() === w.toLowerCase())) st.library.push(w);
 }
-const engineSettings = () => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.tune === true ? LW : {}, temp: st.tune === true ? CAL.T : 2.5, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: (st.seasonStarts || {})[S.game.sport] || [],
+const engineSettings = official => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, library: libUsed(st), draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.ruleConf !== false ? ruleWeights(S.game.date, official === true) : {}, temp: st.tune === true ? CAL.T : 2.5, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: (st.seasonStarts || {})[S.game.sport] || [],
   events: st.useEvents ? (st.events || []).filter(e => e.on !== false && (st.evGroups || {})[e.group] !== false) : [] }; };
 const ready = () => S.game.home.name && S.game.away.name;
 function run() {
-  learn(); calibrate();
+  LW = ruleWeightsOf(learn()); calibrate();
   R = GE.analyze(S.game, engineSettings());
   applyTheme(); renderStrip(); renderCtx();
   if (view === 'prediction') renderPrediction();
@@ -3710,7 +3744,7 @@ function renderStrip() {
   el.innerHTML = `<span class="who">${esc(nm('home'))} vs ${esc(nm('away'))}</span>
     <div class="pbar" aria-hidden="true">${R.outs.map(o => `<span data-w="${(R.outcomes[o].proj * 100).toFixed(1)}" data-wk="strip-${o}" style="background:${OC[o]}"></span>`).join('')}</div>
     <div class="legend">${R.outs.map(o => `<span><i class="dot" style="background:${OC[o]}"></i>${esc(shortLbl(o))} <b data-count="${R.outcomes[o].proj.toFixed(4)}" data-ck="strip-${o}">${pc(R.outcomes[o].proj)}</b></span>`).join('')}</div>
-    <span><b>${R.lean ? `Leans: ${esc(top.label)}` : 'No clear lean'}</b>${typeof noClearRead === 'function' && noClearRead() ? ' <span class="ncr" title="' + esc(noClearRead()) + '">⚠ No clear read</span>' : ''}</span>
+    <span><b>${R.lean ? `Leans: ${esc(top.label)}` : 'Pass'}</b>${typeof noClearRead === 'function' && noClearRead() ? ' <span class="ncr" title="' + esc(noClearRead()) + '">⚠ No clear read</span>' : ''}</span>
     <a href="#decode" tabindex="-1"><button>Open decode</button></a>`;
   animateIn(el);
 }
@@ -3777,7 +3811,7 @@ function pkGridHTML(pl, one) {
     const when = res ? `<span class="pk-ft">${res.h}–${res.a} FT</span>` : live ? '<span class="pk-live">Live</span>' : `<span>${todayTime(t)}</span>`;
     const won = res && top ? (res.h > res.a ? 'home' : res.h < res.a ? 'away' : 'draw') === top : null;
     const pick = !F ? '<span class="pk-pick muted">Decoding…</span>' : top ? `<span class="pk-pick${F.lean ? ' lean' : ''}${won === true ? ' ok' : won === false ? ' no' : ''}">${won === true ? '✓ ' : won === false ? '✗ ' : ''}<i>${esc(F.labels[top].replace(/ win$/, ''))}</i><b>${Math.round(F.proj[top] * 100)}%</b></span>` : '<span class="pk-pick muted">Not decoded yet</span>';
-    const mixTag = F && top && mixedOf(F) ? MIXED_TAG : '';
+    const mixTag = F && top && mixedOf(F) ? passTag(F) : '';
     const tm = side => `<span class="pk-tm">${todayLogo(sp, G[side].name, 'pk-logo')}<b>${esc(G[side].name)}</b></span>`;
     return `<button type="button" class="pk-card${cur ? ' on' : ''}" data-load="${esc(p.id)}" aria-pressed="${cur}">
       <span class="pk-top">${isFootball(sp) ? `<span class="pk-lg">${esc(SPORTS[sp].label)}</span>` : `<span class="pk-lg">${esc(SPORTS[sp]?.label || sp)}</span>`}${when}</span>
@@ -3813,7 +3847,7 @@ function pkLoad(id) {
   S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = false; dirty = true;
   const g = S.game, anim = !motionOff() && !!(g.home?.name && g.away?.name);
   if (anim) fxPrelude(pr.title.replace(/ · [^·]+$/, ''));
-  learn(); calibrate();
+  LW = ruleWeightsOf(learn()); calibrate();
   analyzeAsync(g, engineSettings()).then(r => { if (S.game !== g) return; R = r; pkAfter(pr, anim); })
     .catch(() => { if (S.game !== g) return; R = GE.analyze(g, engineSettings()); pkAfter(pr, anim); });
 }
@@ -4065,7 +4099,7 @@ function renderPrediction() {
   if (!whyTab || !R.outs.includes(whyTab)) whyTab = R.lean || R.ranked[0];
   const readout = !hasRec
     ? `<div class="lbl">Strongest connection</div><h2>Add records first</h2><p class="small muted">The decode needs records (wins, draws, losses) to turn each result into numbers. Add them in Setup, step 3.</p><div class="acts"><a href="#setup" tabindex="-1"><button class="pri">Open Setup</button></a></div>`
-    : `<div class="lbl">Strongest connection</div><h2>${R.lean ? `<em>${esc(top.label)}</em>` : 'No clear lean'}</h2>
+    : `<div class="lbl">Strongest connection</div><h2>${R.lean ? `<em>${esc(top.label)}</em>` : 'Pass'}</h2>
 
        ${honest}
        `;
@@ -4550,12 +4584,12 @@ function savePick() {
   if (!R || R.error || !ready()) return toast('Pick both teams first');
   const o = R.outcomes, f = k => Object.fromEntries(R.outs.map(x => [x, k(o[x])]));
   S.picks.unshift({ v: 2, id: Date.now().toString(36), sport: S.game.sport, date: S.game.date, home: nm('home'), away: nm('away'), outs: R.outs, labels: f(x => x.label), scores: f(x => +x.score.toFixed(2)), edges: f(x => +x.edge.toFixed(2)),
-    raw: f(x => x.raw), z: f(x => +x.z.toFixed(3)), proj: f(x => +x.proj.toFixed(3)), lean: R.lean, scorer: R.scorerPick?.name || null, scorePick: R.scorePick?.label || null, chain: CHAIN.data && !CHAIN.busy ? CHAIN.data.best : null, finalScore: '', result: null, scored: null });
+    raw: f(x => x.raw), z: f(x => +x.z.toFixed(3)), proj: f(x => +x.proj.toFixed(3)), lean: R.lean, pass: !!R.pass, scorer: R.scorerPick?.name || null, scorePick: R.scorePick?.label || null, chain: CHAIN.data && !CHAIN.busy ? CHAIN.data.best : null, finalScore: '', result: null, scored: null });
   persist(true); renderTracker(); toast('Saved. Mark the result in Tracker after the match');
 }
 function writeup() {
   const top = R.outcomes[R.ranked[0]];
-  const L = [`${R.dateLabel}: ${nm('home')} vs ${nm('away')}`, `${R.weekday} · Moon in ${S.game.moonOverride || R.sky.moon} · Sun in ${R.sky.sun}`, R.lean ? `Strongest connection: ${top.label} (${pc(top.proj)} of the connection strength)` : 'No clear lean', R.outs.map(o => `${R.outcomes[o].label} ${pc(R.outcomes[o].proj)}`).join(' · '), ''];
+  const L = [`${R.dateLabel}: ${nm('home')} vs ${nm('away')}`, `${R.weekday} · Moon in ${S.game.moonOverride || R.sky.moon} · Sun in ${R.sky.sun}`, R.lean ? `Strongest connection: ${top.label} (${pc(top.proj)} of the connection strength)` : `Pass: ${(R.passWhy || []).join(', ')}`, R.outs.map(o => `${R.outcomes[o].label} ${pc(R.outcomes[o].proj)}`).join(' · '), ''];
   for (const o of R.outs) { const x = R.outcomes[o]; L.push(`${x.label}: ${pc(x.proj)}, ${sword(x.z)[0].toLowerCase()}`); for (const m of x.matches.slice(0, 6)) { L.push(`• ${m.e.t}`); for (const h of m.sc.hits.slice(0, 3)) L.push(`   ${h.t}${h.chain.length ? ' → ' + h.chain.join(' → ') : ''}`); } L.push(''); }
   if (R.scorePick) L.push(`Score pick: ${R.scorePick.label}`, '');
   if (R.findings.length) { L.push('Key findings:'); for (const f of R.findings.slice(0, 6)) L.push(`• ${f.text}`); L.push(''); }
@@ -4585,7 +4619,8 @@ function renderTracker() {
   let sel = trSport ?? (counts[sectionOf(curSport())] ? sectionOf(curSport()) : 'all'); if (sel !== 'all' && !counts[sel]) sel = 'all';
   const PK = sel === 'all' ? ALL : ALL.filter(p => pickSport(p) === sel);
   const sw = $('trSport'); if (sw) sw.innerHTML = sports.length > 1 ? [['all', 'All sports', ALL.length], ...sports.map(k => [k, SECTIONS[k], counts[k]])].map(([k, l, n]) => `<button type="button" role="tab" data-tr-sport="${k}" aria-selected="${sel === k}">${esc(l)} <span class="num">${n}</span></button>`).join('') : '';
-  const st = learn(sel === 'all' ? undefined : PK);
+  LW = ruleWeightsOf(learn()); // the weights in use: every sport together
+  const st = learn(sel === 'all' ? undefined : PK), conf = S.set.ruleConf !== false;
   const mr = $('myRec'); if (mr && typeof myRecordHTML === 'function') mr.innerHTML = myRecordHTML(sel);
   const done = PK.filter(p => p.result), leaned = done.filter(p => p.lean), hits = leaned.filter(p => p.lean === p.result).length;
   const chanceHits = leaned.reduce((t, p) => t + 1 / p.outs.length, 0);
@@ -4593,11 +4628,11 @@ function renderTracker() {
   $('kpis').innerHTML = [[leaned.length ? `${hits} of ${leaned.length}` : '–', leaned.length ? `Picks correct (guessing would get about ${chanceHits.toFixed(1)})` : 'Picks correct'],
     [sp.length ? `${sh} of ${sp.length}` : '–', 'Scorer picks that scored'], (() => { const ss = PK.filter(p => p.scorePick && /^\d+\s*-\s*\d+$/.test(p.finalScore || '')); const hit = ss.filter(p => p.finalScore.replace(/\s/g, '') === p.scorePick).length; return [ss.length ? `${hit} of ${ss.length}` : '–', 'Score picks exactly right']; })(), [PK.length - done.length, 'Waiting for a result'],
     (() => { const cp = PK.filter(p => p.chain && p.result); return [cp.length ? `${cp.filter(p => p.chain === p.result).length} of ${cp.length}` : '–', 'Next-match check right']; })(),
-    S.set.tune !== true ? ['Off', 'Tuning is off: rule weights and percentages come from the decode alone (switch it on in Settings)'] : [CAL.cal ? 'Tuned' : `${CAL.n} of 15`, CAL.cal ? (CAL.gain > 0.5 ? 'Percentages are tuned to your results' : 'So far connections have barely predicted results, so percentages stay close to even') : 'Results needed before percentages are tuned']]
+    S.set.tune !== true ? ['Off', 'Percentages come from the decode alone (Settings, Picks, to fit them to your results)'] : [CAL.cal ? 'Tuned' : `${CAL.n} of 15`, CAL.cal ? (CAL.gain > 0.5 ? 'Percentages are tuned to your results' : 'So far connections have barely predicted results, so percentages stay close to even') : 'Results needed before percentages are tuned']]
     .map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
   const ks = Object.keys(st).sort((a, b) => st[b].n - st[a].n);
-  $('bars').innerHTML = ks.length ? ks.map(k => { const c = st[k], r = c.w / c.n; return `<div class="bar"><span>${esc(GE.CATS[k] || k)}</span><div class="tr"><div class="fl" style="width:${(r * 100).toFixed(1)}%"></div><div class="mid" style="left:${(c.base / c.n * 100).toFixed(1)}%"></div></div><span class="vv">${c.w} of ${c.n} · weight ×${(S.set.tune === true ? LW[k] || 1 : 1).toFixed(2)}</span></div>`; }).join('')
-    : '<p class="empty">Mark some results and each rule type shows how often it was right. It takes 50 or more matches before this means much.</p>';
+  $('bars').innerHTML = ks.length ? ks.map(k => { const c = st[k], r = c.w / c.n; return `<div class="bar"><span>${esc(GE.CATS[k] || k)}</span><div class="tr"><div class="fl" style="width:${(r * 100).toFixed(1)}%"></div><div class="mid" style="left:${(c.base / c.n * 100).toFixed(1)}%"></div></div><span class="vv">${c.w} of ${c.n} · ${!conf ? 'weight ×1.00' : LW[k] ? `weight ×${LW[k].toFixed(2)}` : `needs ${RULE_MIN}`}</span></div>`; }).join('')
+    : '<p class="empty">Mark some results and each rule type shows how often it was right. From 20 graded matches a rule type’s record changes its weight.</p>';
   const short3 = { home: 'Home', draw: 'Draw', away: 'Away' };
   $('hist').innerHTML = PK.map(p => `<tr><td style="white-space:nowrap">${esc(p.date)}</td><td>${esc(p.home)} vs ${esc(p.away)}</td><td>${typeof mbSeal === 'function' ? mbSeal(p) : ''}${p.lean ? esc(p.labels[p.lean]) + (p.proj ? ` <span class="muted small">${pc(p.proj[p.lean])}</span>` : '') : '<span class="muted">No pick</span>'}</td><td>${esc(p.scorer || '–')}</td><td style="white-space:nowrap">${esc(p.scorePick || '–')}${p.scorePick ? `<input data-final="${esc(p.id)}" value="${esc(p.finalScore || '')}" placeholder="Final" aria-label="Final score" style="width:72px;min-height:36px;margin-left:6px;padding:4px 6px">` : ''}</td>
     <td class="res">${p.outs.map(o => `<button data-pick="${esc(p.id)}" data-r="${o}" class="${p.result === o ? 'on' : ''}" title="${esc(p.labels[o])}">${short3[o]}</button>`).join('')}</td>
@@ -4760,7 +4795,7 @@ function cfgFor(g) {
 }
 function btSettings(g, trials, tuned, starts) {
   const c = cfgFor(g), st = S.set;
-  return { ...st, bt: null, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: [...((st.seasonStarts || {})[g.sport] || []), ...(starts || [])], draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: tuned ? LW : {}, temp: tuned ? CAL.T : 2.5, trials,
+  return { ...st, library: libUsed(st), bt: null, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: [...((st.seasonStarts || {})[g.sport] || []), ...(starts || [])], draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: tuned ? ruleWeights(g.date) : {}, temp: tuned ? CAL.T : 2.5, trials,
     events: st.useEvents ? (st.events || []).filter(e => e.on !== false && (st.evGroups || {})[e.group] !== false) : [] };
 }
 function btRow(m, R) {
@@ -5253,11 +5288,15 @@ let dcDay = today(); const dcRoll = () => { if (dcDay === today()) return; dcDay
 document.addEventListener('visibilitychange', () => { if (!document.hidden) dcRoll(); }); setInterval(dcRoll, 60e3);
 $('tool-dates').addEventListener('click', e => { if (e.target.id === 'dcSwap') { [S.dc.a, S.dc.b] = [S.dc.b, S.dc.a]; S.dc.aMine = S.dc.bMine = true; renderDates(); persist(); } });
 function renderLib() {
-  $('libUse').checked = !!S.set.useLib;
+  $('libUse').checked = !!S.set.useLib; $('libGen').checked = S.set.skipGeneric !== false;
+  { const g = (S.set.library || []).filter(genericPhrase), k = g.filter(p => libSkips(S.set, p)).length; $('libGenNote').textContent = g.length ? `${g.length} generic, ${k} skipped` : 'none in your list'; }
+  const gen = p => { const why = genericPhrase(p); return why && S.set.skipGeneric !== false ? ` <span class="muted small">${why}</span> <button class="link" data-libkeep="${esc(p)}">${libSkips(S.set, p) ? 'Skipped · use anyway' : 'Used · skip'}</button>` : ''; };
   const cs = onCiphers(), f = $('libFind').value.trim(), fn = f === '' ? null : +f;
   const rows = (S.set.library || []).map((p, i) => [p, i, cs.map(([k]) => GE.gem(p, k))]).filter(([, , v]) => fn == null || v.includes(fn));
-  $('libTable').innerHTML = `<thead><tr><th>Phrase</th>${cs.map(([, x]) => `<th class="n">${esc(x.short)}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map(([p, i, vals]) => `<tr><td>${esc(p)}</td>${vals.map(v => `<td class="n"${fn === v ? ' style="font-weight:700;color:var(--pri)"' : ''}>${nb(v)}</td>`).join('')}<td><button class="link" data-libdel="${i}">Remove</button></td></tr>`).join('') || `<tr><td colspan="${cs.length + 2}" class="empty">${fn == null ? 'The library is empty.' : `No phrase equals ${fn}.`}</td></tr>`}</tbody>`;
+  $('libTable').innerHTML = `<thead><tr><th>Phrase</th>${cs.map(([, x]) => `<th class="n">${esc(x.short)}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map(([p, i, vals]) => `<tr><td>${esc(p)}${gen(p)}</td>${vals.map(v => `<td class="n"${fn === v ? ' style="font-weight:700;color:var(--pri)"' : ''}>${nb(v)}</td>`).join('')}<td><button class="link" data-libdel="${i}">Remove</button></td></tr>`).join('') || `<tr><td colspan="${cs.length + 2}" class="empty">${fn == null ? 'The library is empty.' : `No phrase equals ${fn}.`}</td></tr>`}</tbody>`;
 }
+$('libGen').addEventListener('change', e => { S.set.skipGeneric = e.target.checked; renderLib(); touch(); });
+$('libTable').addEventListener('click', e => { const b = e.target.closest('[data-libkeep]'); if (!b) return; const k = b.dataset.libkeep.toLowerCase(), l = S.set.libKeep || []; S.set.libKeep = l.includes(k) ? l.filter(x => x !== k) : [...l, k]; renderLib(); touch(); });
 $('libUse').addEventListener('change', e => { S.set.useLib = e.target.checked; touch(); });
 const libAdd = () => { const v = $('libNew').value.trim(); if (!v) return; S.set.library = S.set.library || []; if (!S.set.library.some(x => x.toLowerCase() === v.toLowerCase())) S.set.library.push(v); $('libNew').value = ''; renderLib(); touch(); };
 $('libAdd').addEventListener('click', libAdd);
@@ -5401,7 +5440,7 @@ function renderSettings() {
   const sel = (key, label, opts, cur) => `<label class="fld"><span>${label}</span><select data-set="${key}">${opts.map(([v, l]) => `<option value="${v}"${cur == v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
   const num = (key, label, val, step = 1, min) => `<label class="fld"><span>${label}</span><input type="number" step="${step}"${min != null ? ` min="${min}"` : ''} data-set="${key}" value="${val}"></label>`;
   const group = (id, title, text, inner) => `<section class="setgroup" id="set-${id}"><header><h3>${title}</h3><p>${text}</p></header><div>${inner}</div></section>`;
-  const nav = [['display', 'Display'], ['ciphers', 'Ciphers'], ['players', 'Players'], ['linking', 'Linking'], ['picks', 'Picks'], ['sources', 'Result sources'], ['sound', 'Sound'], ['data', 'Data']];
+  const nav = [['display', 'Display'], ['ciphers', 'Ciphers'], ['players', 'Players'], ['linking', 'Linking'], ['scoring', 'Scoring'], ['picks', 'Picks'], ['sources', 'Result sources'], ['sound', 'Sound'], ['data', 'Data']];
   $('setBody').innerHTML = `<div class="card setcard"><div class="hd"><div><h2>Settings</h2><div class="sub">Defaults work. Change only to tune.</div></div></div>
   <nav class="setnav" aria-label="Settings sections">${nav.map(([id, l]) => `<a href="#settings" data-jump="${id === 'sound' ? 'sndGroup' : 'set-' + id}">${l}</a>`).join('')}</nav>
   ${group('display', 'Display', 'What the match page shows.', flags([['mindMap', 'Mind map tab', 'Show it on the match page']]))}
@@ -5434,9 +5473,16 @@ function renderSettings() {
     ['dropZeros', 'Drop zeros', '602 → 62'],
     ['digitSum', 'Digit sums', '54 → 9'],
     ['inclusive', 'Count the end day', 'Day spans include the match day']])}`)}
+  ${group('scoring', 'Scoring', 'How much each link counts.', flags([
+    ['ruleConf', 'Rule record', 'From 20 graded matches, rules that beat guessing count more, the rest less'],
+    ['rarity', 'Rare numbers', 'Common two-digit numbers count less, long ones more'],
+    ['spanTiers', 'Span tiers', 'Days and lunar cycles, then weeks, then months'],
+    ['evDecay', 'Event age', 'Events within 90 days or on their exact anniversary count more'],
+    ['twoCiphers', 'Two ciphers', 'A pick needs one number hit by two words in two ciphers']]))}
   ${group('picks', 'Picks', 'When a lean, score or scorer is named.', `<div class="fld-row">
       ${num('leanGap', 'Lean: lead over next (pts)', st.leanGap)}
       ${num('drawGap', 'Draw: lead needed (pts)', st.drawGap ?? 10, 1, 0)}
+      ${num('passMargin', 'Lean: weighted total ahead by (%)', st.passMargin ?? 10, 1, 0)}
       ${num('minZ', 'Lean: min strength', st.minZ, 0.25)}
       ${num('scorerZ', 'Scorer: min strength', st.scorerZ, 0.25)}
       ${num('formDays', 'Scorer: goal within (days, 0 off)', st.formDays ?? 45, 1, 0)}
@@ -5444,13 +5490,13 @@ function renderSettings() {
     ${flags([
     ['scoresOn', 'Score decode', 'Read a final score'],
     ['affinity', 'Own-name bonus', 'A team’s names count more for itself'],
-    ['tune', 'Tune from track record', 'Off keeps the decode untuned']])}`)}
+    ['tune', 'Fit percentages', 'Spread the shares to match your results']])}`)}
   ${group('sources', 'Result sources', 'What feeds the match result.', `${flags([
     ['teamUsesCoaches', 'Coaches', 'Names and dates'],
     ['teamUsesPlayers', 'Players', 'Names and dates'],
     ['useLib', 'Phrase library', 'Your saved phrases'],
     ['useEvents', 'Event library', 'Anniversaries and spans']])}
-    <details class="setmore"><summary>Rule types</summary><div class="tg-grid">${Object.entries(GE.CATS).map(([k, l]) => tg(`data-cat="${k}"`, st.cats[k] !== false, l + (st.tune === true && LW[k] ? ` <span class="muted small num">×${LW[k].toFixed(2)}</span>` : ''), '')).join('')}</div></details>`)}
+    <details class="setmore"><summary>Rule types</summary><div class="tg-grid">${Object.entries(GE.CATS).map(([k, l]) => tg(`data-cat="${k}"`, st.cats[k] !== false, l + (st.ruleConf !== false && LW[k] ? ` <span class="muted small num">×${LW[k].toFixed(2)}</span>` : ''), '')).join('')}</div></details>`)}
   ${typeof sndSettingsHTML === 'function' ? sndSettingsHTML() : ''}
   ${group('data', 'Data', 'Look, backups and reset.', `<div class="fld-row">
       <label class="fld"><span>Theme</span><select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label>
@@ -5472,7 +5518,7 @@ $('setBody').addEventListener('click', e => {
   } else if (b.dataset.sact === 'restore') { $('restoreFile').click();
   } else if (b.dataset.sact === 'reset') {
     if (!resetArmed) { resetArmed = true; renderSettings(); clearTimeout(resetT); resetT = setTimeout(() => { resetArmed = false; if (view === 'settings') renderSettings(); }, 4000); return; }
-    resetArmed = false; const keep = { library: S.set.library, events: S.set.events, famous: S.set.famous, clubs: S.set.clubs, myThemes: S.set.myThemes, seasonStarts: S.set.seasonStarts, rules: S.set.rules, bt: S.set.bt, useBt: S.set.useBt };
+    resetArmed = false; const keep = { library: S.set.library, libKeep: S.set.libKeep || [], events: S.set.events, famous: S.set.famous, clubs: S.set.clubs, myThemes: S.set.myThemes, seasonStarts: S.set.seasonStarts, rules: S.set.rules, bt: S.set.bt, useBt: S.set.useBt };
     S.set = { ...clone(DEF_SET), ...keep }; persist(); run(); renderSettings(); toast('Settings reset');
   }
 });
@@ -5919,7 +5965,7 @@ function lvCard(r) {
   let state = '';
   if (pk && !pre) state = fin ? (now === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>')
     : `<span class="lv-trk ${now === pk.top ? 'ok' : 'no'}">${now === pk.top ? 'On track' : 'Not yet'}</span>`;
-  const pick = pk ? `<div class="lv-pick"><span class="td-k">Pick</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${mixedOf(pk.F) ? MIXED_TAG : ''}${state}</div>` : '';
+  const pick = pk ? `<div class="lv-pick"><span class="td-k">${pickWord(pk.F)}</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${mixedOf(pk.F) ? passTag(pk.F) : ''}${state}</div>` : '';
   const num = (v, lead) => pre ? '' : `<b class="lv-num${lead ? ' lead' : ''}">${v}</b>`;
   const tag = x ? 'button type="button"' : 'div', end = x ? 'button' : 'div';
   return `<${tag} class="lv-card${on ? ' is-on' : ''}${fin ? ' is-ft' : ''}${x ? ' is-dec' : ''}"${x ? ` data-lv-open="${esc(x.p.id)}"` : ''}>
@@ -6232,27 +6278,32 @@ function dxHeadHTML(R, g) {
 // verdict: the pick, one bar split by share, then score, scorer and the actions
 function dxVerdictHTML(R, c) {
   const top = R.outcomes[R.ranked[0]], lead = R.lean ? R.outcomes[R.lean] : null, sp = R.scorerPick, ncr = noClearRead();
-  const E = { outs: R.outs, proj: Object.fromEntries(R.outs.map(o => [o, R.outcomes[o].proj])), z: Object.fromEntries(R.outs.map(o => [o, R.outcomes[o].z])) };
-  const flags = [mixedOf(E) ? '<span class="dx-flag mixed">Mixed: the decode is split, no side stands out</span>' : '', !lead ? `<span class="dx-flag">No clear lean${R.outcomes.draw && R.outcomes.draw.proj > top.proj ? ` · draw needs a ${S.set.drawGap ?? 10}-point lead` : ''}</span>` : '',
-    ncr ? `<span class="dx-flag warn ncr" title="Display only: the pick itself is unchanged">No clear read: ${esc(ncr)}</span>` : '', ...dxSwapFlags(R), keyFlag(R)].join('');
+  const flags = [!lead ? `<span class="dx-flag mixed">Pass: ${esc((R.passWhy || []).join(', ') || 'too close')}</span>` : '', !lead && R.outcomes.draw && R.outcomes.draw.proj > top.proj ? `<span class="dx-flag">Draw needs a ${S.set.drawGap ?? 10}-point lead</span>` : '',
+    ncr && lead ? `<span class="dx-flag warn ncr" title="Display only: the pick itself is unchanged">No clear read: ${esc(ncr)}</span>` : '', ...dxSwapFlags(R), keyFlag(R)].join('');
   const order = R.outs.slice().sort((a, b) => ({ home: 0, draw: 1, away: 2 })[a] - ({ home: 0, draw: 1, away: 2 })[b]);
   const seg = order.map(o => { const x = R.outcomes[o]; return `<button class="dx-seg${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]};--w:${Math.max(x.proj, 0.06).toFixed(3)}" data-why="${o}" aria-pressed="${whyTab === o}" aria-label="${esc(x.label)}: ${pc(x.proj)}">
       <b class="num" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b></button>`; }).join('');
   const leg = order.map(o => `<span class="dx-lg" style="--c:${OC[o]}"><i></i>${esc(R.outcomes[o].label)}</span>`).join('');
   return `<div class="dx-verdict">
-    <div class="h-stat dx-pick"><span class="dx-k">${lead ? GEO.yantra(OC[R.lean]) : ''}Pick</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
+    <div class="h-stat dx-pick"><span class="dx-k">${lead ? GEO.yantra(OC[R.lean]) : ''}${lead ? 'Pick' : 'Closest'}</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
     <div class="dx-bar" role="group" aria-label="Share of the decode">${seg}</div>
     <div class="dx-legend">${leg}</div>
   </div>`;
 }
 /* ---------- Why this pick: three short lines at the top (the two strongest links, then how far ahead it is).
    The full lists stay in the tabs below. Static: no motion near the pick. ---------- */
+// each result's own weighted total against its own chance level (what the pass margin compares)
+function dxTotalsHTML(R) {
+  if (!(R.outcomes[R.ranked[0]].lift > 0)) return '';
+  const pct = x => { const v = Math.round((x - 1) * 100); return `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}%`; }, c = R.outcomes[R.ranked[0]].confluence;
+  return `<li><span class="dw-n num">${pct(R.outcomes[R.ranked[0]].lift)}</span><span>Weighted totals against chance: ${R.ranked.map(o => { const x = R.outcomes[o]; return `<b>${esc(x.label.replace(/ win$/, ''))}</b> ${Math.round(x.wsum)} (${pct(x.lift)})`; }).join(', ')}.</span></li>${c ? `<li><span class="dw-n num">${nb(c.n)}</span><span>Confirmed by two ciphers: ${esc(c.a)} and ${esc(c.b)}.</span></li>` : ''}`;
+}
 function dxWhyHTML(R) {
   const o = R.lean || R.ranked[0], x = R.outcomes[o], rest = R.ranked.filter(k => k !== o), nx = rest.length ? R.outcomes[rest[0]] : null;
   const ms = mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 2); if (!ms.length) return '';
   const line = m => { const h = mHits(m)[0]; return `<li><span class="dw-n num">${nb(m.e.n)}</span><span><b>${esc(m.e.t)}</b>${h ? ` <span class="dw-eq">meets</span> ${dxHit(h)}` : ''}</span></li>`; };
-  const gap = nx ? `<li><span class="dw-n num">${pc(x.proj)}</span><span>${R.lean ? `Ahead of ${esc(nx.label)} (${pc(nx.proj)})` : `Too close to ${esc(nx.label)} (${pc(nx.proj)}) for a clear lean`}: ${x.matched} of ${x.total} of its numbers linked, ${nx.matched} of ${nx.total} for the other.</span></li>` : '';
-  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}${gap}</ol><button type="button" class="dw-more" data-dtab-go="why">All links →</button></section>`;
+  const gap = nx ? `<li><span class="dw-n num">${pc(x.proj)}</span><span>${R.lean ? `Ahead of ${esc(nx.label)} (${pc(nx.proj)})` : `Too close to ${esc(nx.label)} (${pc(nx.proj)}) to recommend`}: ${x.matched} of ${x.total} of its numbers linked, ${nx.matched} of ${nx.total} for the other.</span></li>` : '';
+  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}${gap}${dxTotalsHTML(R)}</ol><button type="button" class="dw-more" data-dtab-go="why">All links →</button></section>`;
 }
 /* ---------- Swap check: two markers, never change the shares ----------
    Flip: the decode's top result is also the side with 60%+ of the public money, so the other side is marked.
@@ -7866,7 +7917,7 @@ function renderToday() {
     const live = x.t <= now && x.t > now - 3 * 3600e3, when = lv ? lv.when : live && !res ? '<span class="td-live">Live</span>' : `${todayDay(x.t)} · ${todayTime(x.t)}`;
     const hit = res && pk ? (res.result === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : lv?.hit || '';
     const num = (v, i) => `<b class="td-num${lv && (i ? lv.as > lv.hs : lv.hs > lv.as) ? ' lead' : ''}"${lv ? '' : ' hidden'}>${lv ? v : ''}</b>`;
-    const pickTxt = pk ? `<div class="td-pick"><span class="td-k">Pick</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${mixedOf(pk.F) ? MIXED_TAG : pk.lean ? '<span class="td-lean">Clear lean</span>' : ''}${hit}${pk.offLabel ? `<span class="td-off">Official: ${esc(pk.offLabel)}</span>` : ''}</div>${todayBar(pk.F)}`
+    const pickTxt = pk ? `<div class="td-pick"><span class="td-k">${pickWord(pk.F)}</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${mixedOf(pk.F) ? passTag(pk.F) : pk.lean ? '<span class="td-lean">Clear lean</span>' : ''}${hit}${pk.offLabel ? `<span class="td-off">Official: ${esc(pk.offLabel)}</span>` : ''}</div>${todayBar(pk.F)}`
       : '<div class="td-pick"><span class="td-k">Pick</span><b class="muted">Open to decode</b></div>';
     const extra = pk && (pk.score || pk.scorer) ? `<div class="td-extra">${pk.score ? `<span><span class="td-k">Score</span>${esc(pk.score)}</span>` : ''}${pk.scorer ? `<span><span class="td-k">Scorer</span>${esc(pk.scorer)}</span>` : ''}</div>` : '';
     return `<button type="button" class="td-card${big ? ' td-big' : ''}" data-today="${esc(x.p.id)}">
@@ -7929,7 +7980,7 @@ function myPrep(p) { // the match and your engine settings for it (cfg() reads t
 function myShape(X, st, exact) {
   if (!X || X.error || !X.outs) return null;
   const f = k => Object.fromEntries(X.outs.map(o => [o, k(X.outcomes[o])]));
-  return { outs: X.outs, labels: f(x => x.label), proj: f(x => exact ? x.proj : +x.proj.toFixed(3)), gap: st.drawGap ?? 10, z: f(x => +x.z.toFixed(2)), lean: X.lean || null, scorer: X.scorerPick?.name || null, scorePick: X.scorePick?.label || null };
+  return { outs: X.outs, labels: f(x => x.label), proj: f(x => exact ? x.proj : +x.proj.toFixed(3)), gap: st.drawGap ?? 10, z: f(x => +x.z.toFixed(2)), lean: X.lean || null, pass: !!X.pass, scorer: X.scorerPick?.name || null, scorePick: X.scorePick?.label || null };
 }
 function myDecode(p) { const { g, st } = myPrep(p); return myShape(GE.analyze(g, st), st); }
 // decoded in the background worker (analyzing.js), so the page never stalls; falls back to the page itself
@@ -8760,7 +8811,7 @@ new MutationObserver(() => setTimeout(mbgSync, 0)).observe(document.documentElem
   { const rs = renderSetup; renderSetup = function () { const r = rs.apply(this, arguments); vDrawn.setup = vKeyS(); return r; }; }
   renderPlayers = function () { const r = rl.apply(this, arguments); vDrawn.players = vKey(); return r; }; }
 for (const job of BOOT) job();
-learn(); calibrate(); R = GE.analyze(S.game, engineSettings()); showView();
+LW = ruleWeightsOf(learn()); calibrate(); R = GE.analyze(S.game, engineSettings()); showView();
 // the "Analyzing" animation: once per session when the site opens on a match; with no match open it is skipped, so a sport switch never starts it
 if (fxWant) { fxWant = false; if (ready() && view === 'prediction') playAnalyzing(); }
 // warm up the pages you are not on (first renders are the slow ones), one per idle moment

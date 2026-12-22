@@ -8,7 +8,7 @@ function renderSettings() {
   const sel = (key, label, opts, cur) => `<label class="fld"><span>${label}</span><select data-set="${key}">${opts.map(([v, l]) => `<option value="${v}"${cur == v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
   const num = (key, label, val, step = 1, min) => `<label class="fld"><span>${label}</span><input type="number" step="${step}"${min != null ? ` min="${min}"` : ''} data-set="${key}" value="${val}"></label>`;
   const group = (id, title, text, inner) => `<section class="setgroup" id="set-${id}"><header><h3>${title}</h3><p>${text}</p></header><div>${inner}</div></section>`;
-  const nav = [['display', 'Display'], ['ciphers', 'Ciphers'], ['players', 'Players'], ['linking', 'Linking'], ['picks', 'Picks'], ['sources', 'Result sources'], ['sound', 'Sound'], ['data', 'Data']];
+  const nav = [['display', 'Display'], ['ciphers', 'Ciphers'], ['players', 'Players'], ['linking', 'Linking'], ['scoring', 'Scoring'], ['picks', 'Picks'], ['sources', 'Result sources'], ['sound', 'Sound'], ['data', 'Data']];
   $('setBody').innerHTML = `<div class="card setcard"><div class="hd"><div><h2>Settings</h2><div class="sub">Defaults work. Change only to tune.</div></div></div>
   <nav class="setnav" aria-label="Settings sections">${nav.map(([id, l]) => `<a href="#settings" data-jump="${id === 'sound' ? 'sndGroup' : 'set-' + id}">${l}</a>`).join('')}</nav>
   ${group('display', 'Display', 'What the match page shows.', flags([['mindMap', 'Mind map tab', 'Show it on the match page']]))}
@@ -41,9 +41,16 @@ function renderSettings() {
     ['dropZeros', 'Drop zeros', '602 → 62'],
     ['digitSum', 'Digit sums', '54 → 9'],
     ['inclusive', 'Count the end day', 'Day spans include the match day']])}`)}
+  ${group('scoring', 'Scoring', 'How much each link counts.', flags([
+    ['ruleConf', 'Rule record', 'From 20 graded matches, rules that beat guessing count more, the rest less'],
+    ['rarity', 'Rare numbers', 'Common two-digit numbers count less, long ones more'],
+    ['spanTiers', 'Span tiers', 'Days and lunar cycles, then weeks, then months'],
+    ['evDecay', 'Event age', 'Events within 90 days or on their exact anniversary count more'],
+    ['twoCiphers', 'Two ciphers', 'A pick needs one number hit by two words in two ciphers']]))}
   ${group('picks', 'Picks', 'When a lean, score or scorer is named.', `<div class="fld-row">
       ${num('leanGap', 'Lean: lead over next (pts)', st.leanGap)}
       ${num('drawGap', 'Draw: lead needed (pts)', st.drawGap ?? 10, 1, 0)}
+      ${num('passMargin', 'Lean: weighted total ahead by (%)', st.passMargin ?? 10, 1, 0)}
       ${num('minZ', 'Lean: min strength', st.minZ, 0.25)}
       ${num('scorerZ', 'Scorer: min strength', st.scorerZ, 0.25)}
       ${num('formDays', 'Scorer: goal within (days, 0 off)', st.formDays ?? 45, 1, 0)}
@@ -51,13 +58,13 @@ function renderSettings() {
     ${flags([
     ['scoresOn', 'Score decode', 'Read a final score'],
     ['affinity', 'Own-name bonus', 'A team’s names count more for itself'],
-    ['tune', 'Tune from track record', 'Off keeps the decode untuned']])}`)}
+    ['tune', 'Fit percentages', 'Spread the shares to match your results']])}`)}
   ${group('sources', 'Result sources', 'What feeds the match result.', `${flags([
     ['teamUsesCoaches', 'Coaches', 'Names and dates'],
     ['teamUsesPlayers', 'Players', 'Names and dates'],
     ['useLib', 'Phrase library', 'Your saved phrases'],
     ['useEvents', 'Event library', 'Anniversaries and spans']])}
-    <details class="setmore"><summary>Rule types</summary><div class="tg-grid">${Object.entries(GE.CATS).map(([k, l]) => tg(`data-cat="${k}"`, st.cats[k] !== false, l + (st.tune === true && LW[k] ? ` <span class="muted small num">×${LW[k].toFixed(2)}</span>` : ''), '')).join('')}</div></details>`)}
+    <details class="setmore"><summary>Rule types</summary><div class="tg-grid">${Object.entries(GE.CATS).map(([k, l]) => tg(`data-cat="${k}"`, st.cats[k] !== false, l + (st.ruleConf !== false && LW[k] ? ` <span class="muted small num">×${LW[k].toFixed(2)}</span>` : ''), '')).join('')}</div></details>`)}
   ${typeof sndSettingsHTML === 'function' ? sndSettingsHTML() : ''}
   ${group('data', 'Data', 'Look, backups and reset.', `<div class="fld-row">
       <label class="fld"><span>Theme</span><select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label>
@@ -79,7 +86,7 @@ $('setBody').addEventListener('click', e => {
   } else if (b.dataset.sact === 'restore') { $('restoreFile').click();
   } else if (b.dataset.sact === 'reset') {
     if (!resetArmed) { resetArmed = true; renderSettings(); clearTimeout(resetT); resetT = setTimeout(() => { resetArmed = false; if (view === 'settings') renderSettings(); }, 4000); return; }
-    resetArmed = false; const keep = { library: S.set.library, events: S.set.events, famous: S.set.famous, clubs: S.set.clubs, myThemes: S.set.myThemes, seasonStarts: S.set.seasonStarts, rules: S.set.rules, bt: S.set.bt, useBt: S.set.useBt };
+    resetArmed = false; const keep = { library: S.set.library, libKeep: S.set.libKeep || [], events: S.set.events, famous: S.set.famous, clubs: S.set.clubs, myThemes: S.set.myThemes, seasonStarts: S.set.seasonStarts, rules: S.set.rules, bt: S.set.bt, useBt: S.set.useBt };
     S.set = { ...clone(DEF_SET), ...keep }; persist(); run(); renderSettings(); toast('Settings reset');
   }
 });

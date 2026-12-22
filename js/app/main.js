@@ -4,7 +4,7 @@
   { const rs = renderSetup; renderSetup = function () { const r = rs.apply(this, arguments); vDrawn.setup = vKeyS(); return r; }; }
   renderPlayers = function () { const r = rl.apply(this, arguments); vDrawn.players = vKey(); return r; }; }
 for (const job of BOOT) job();
-learn(); calibrate(); R = GE.analyze(S.game, engineSettings()); showView();
+LW = ruleWeightsOf(learn()); calibrate(); R = GE.analyze(S.game, engineSettings()); showView();
 // the "Analyzing" animation: once per session when the site opens on a match; with no match open it is skipped, so a sport switch never starts it
 if (fxWant) { fxWant = false; if (ready() && view === 'prediction') playAnalyzing(); }
 // warm up the pages you are not on (first renders are the slow ones), one per idle moment
