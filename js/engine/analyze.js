@@ -15,10 +15,10 @@ function analyze(g, s) {
   const stat = s.stat || '', W1 = word(stat), w1 = W1.toLowerCase();
   const base = [], fams = new Map();
   let famId = 0;
-  let curPerson = null, curRole = null;
+  let curPerson = null, curRole = null, curEw = 1; // curEw: age weight of the event being read (evAge)
   const add = (n, t, cat, owner = null, key = t, fam = null, form = null, meta = null) => {
     if (!Number.isInteger(n) || n < 1 || s.cats[cat] === false) return; // exact whole numbers only, nothing rounded
-    const x = { n, t, cat, owner, key, fam, form, person: curPerson, role: curPerson ? curRole : null, ...(meta || {}) };
+    const x = { n, t, cat, owner, key, fam, form, person: curPerson, role: curPerson ? curRole : null, ...(curEw !== 1 ? { ew: curEw } : {}), ...(meta || {}) };
     base.push(x); if (fam != null) fams.get(fam).members.push(x);
   };
   const satOK = (k, v) => (k !== 'sat' && k !== 'rsat') || v >= (s.satMin ?? 300);
@@ -139,6 +139,11 @@ function analyze(g, s) {
   const dated = [...(g.keyDates || []).filter(k => k.label).map(k => ({ name: k.label, date: k.date, cat: 'ann' })), ...(s.events || []).map(e => ({ name: e.name, date: e.date, cat: 'ev_' + (e.group || 'mine'), annual: e.annual })), ...((VEN && VEN.dates) || []).map(x => ({ name: x.label, date: x.date, cat: 'venue' }))];
   for (const e of dated) {
     const et = pd(e.date); if (isNaN(et)) continue;
+    // Events library: near events weigh more, old ones less; a match exactly on the anniversary keeps the top weight
+    if (s.evDecay !== false && e.cat.startsWith('ev_')) {
+      const an = anniv(et, gt), on = an.last === gt && (e.annual || an.yearsLast >= 1);
+      curEw = on ? 1.5 : evAge(e.annual ? Math.min(diff(an.last, gt), diff(gt, an.next)) : Math.abs(diff(et, gt)));
+    }
     if (!e.annual) {
       if (et < gt) spanFam(et, gt, `since ${e.name} (${fmt(et)} → ${fmt(gt)})`, e.cat, null, true);
       else if (et > gt) spanFam(gt, et, `before ${e.name} (${fmt(gt)} → ${fmt(et)})`, e.cat, null, true);
@@ -154,6 +159,7 @@ function analyze(g, s) {
     add(eDoy, `${e.name} fell on day ${eDoy} of the year`, e.cat); add(eLeft, `${e.name} fell with ${eLeft} days left in the year`, e.cat);
     dateAsNum(et, e.name, e.cat);
     if (!e.annual) add(new Date(et).getUTCFullYear(), `${e.name} in ${new Date(et).getUTCFullYear()}`, e.cat);
+    curEw = 1;
   }
   // club history: founded, stadium, trophies and other club dates (from the Clubs library)
   const clubDate = (label, ds, cat, owner, person) => {
@@ -204,6 +210,7 @@ function analyze(g, s) {
   const forced = (f, x) => {
     if (x.form !== 'd' || f.to !== gt) return false;
     const fd = new Date(f.from), lastOfPrev = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 0);
+    if (s.inclusive) return (fd.getUTCDate() === 1 && fd.getUTCMonth() === d.getUTCMonth() && fd.getUTCFullYear() === d.getUTCFullYear() && x.n === dn) || (f.from === Date.UTC(d.getUTCFullYear(), 0, 1) && x.n === dy);
     return (f.from === lastOfPrev && x.n === dn) || (fd.getUTCMonth() === 11 && fd.getUTCDate() === 31 && fd.getUTCFullYear() === d.getUTCFullYear() - 1 && x.n === dy);
   };
   const PRIMARY = new Set(['d', 'md', 'wd', 'w', 'm', 'yd', 'ymd']);
@@ -247,21 +254,31 @@ function analyze(g, s) {
   const lwOf = c => s.learn ? (lw[c] ?? 1) : 1;
   // date calculator rows (num/doy with dw) share one learned factor, so the top rows always outweigh "Days left in year" and below
   const lwDate = (lwOf('num') + lwOf('doy')) / 2, srcW = h => h.dw ? h.dw * lwDate : lwOf(h.cat);
-  const makeScore = (filter) => { const cache = new Map(); return function scoreNum(n) {
+  const teamSource = h => !h.nw && !h.pOnly && (!h.person || (h.role === 'coach' ? s.teamUsesCoaches !== false : s.teamUsesPlayers === true));
+  /* rarity: how crowded the numbers around n are with this match's own direct sources. 1 at 100; crowded two-digit numbers go
+     down to 0.6, thin three- and four-digit ones up to 1.6. Read from the 15 numbers around n, not from n itself, so a number
+     where many sources meet is not punished for it. */
+  const rarC = new Map(), crowd = n => { let c = 0, k = 0; for (let q = Math.max(1, n - 7); q <= n + 7; q++) { k++; c += new Set((byNum.get(q) || []).filter(h => h.hop === 0 && teamSource(h)).map(h => h.t)).size; } return c / k; };
+  const crowd100 = crowd(100);
+  const rar = n => { if (s.rarity === false || !crowd100) return 1; if (!rarC.has(n)) { const c = crowd(n); rarC.set(n, c ? Math.min(1.6, Math.max(0.6, (crowd100 / c) ** 0.3)) : 1.6); } return rarC.get(n); };
+  /* THE WEIGHT OF ONE LINK (results and scores):
+     step (direct 3, then x linkWeight per step) x rule record (Track record) x event age x span tier x rarity of the number.
+     plain = the player decode: step and date rows only, as before */
+  const makeScore = (filter, plain) => { const cache = new Map(); return function scoreNum(n) {
     if (cache.has(n)) return cache.get(n);
     const hits = (byNum.get(n) || []).filter(h => !filter || filter(h)), direct = new Set(hits.filter(h => h.hop === 0).map(h => h.t)), seen = new Set();
     const out = { pts: 0, raw: {}, hits: [] };
     for (const h of hits.slice().sort((a, b) => a.hop - b.hop)) {
       if (h.hop > 0 && direct.has(h.t)) continue;
       const key = h.t + '|' + h.hop; if (seen.has(key)) continue; seen.add(key);
-      const wt = W[h.hop] * srcW(h), ch = chainOf(h);
+      const wt = plain ? W[h.hop] * (h.dw || 1) : W[h.hop] * srcW(h) * (h.ew || 1) * (s.spanTiers !== false && h.fam != null ? SPAN_TIER[h.form] || 1 : 1) * rar(n), ch = chainOf(h);
+      const cw = ch ? 1.5 * (plain ? 1 : lwOf('chain')) : 0;
       out.pts += wt; out.raw[h.cat] = (out.raw[h.cat] || 0) + W[h.hop];
-      if (ch) { const cw = 1.5 * lwOf('chain'); out.pts += cw; out.raw.chain = (out.raw.chain || 0) + 1.5; }
-      out.hits.push({ ...h, wt, chainWith: ch });
+      if (ch) { out.pts += cw; out.raw.chain = (out.raw.chain || 0) + 1.5; }
+      out.hits.push({ ...h, wt, cw, chainWith: ch });
     }
     cache.set(n, out); return out;
   }; };
-  const teamSource = h => !h.nw && !h.pOnly && (!h.person || (h.role === 'coach' ? s.teamUsesCoaches !== false : s.teamUsesPlayers === true));
   const scoreNum = makeScore(teamSource);
   const chance = n => { let t = 0, c = 0; for (let k = Math.max(1, n - 15); k <= n + 15; k++) { if (k === n) continue; c++; t += scoreNum(k).pts; } return c ? t / c : 0; };
 
@@ -363,7 +380,7 @@ function analyze(g, s) {
       for (const h of sc.hits) {
         const al = s.affinity && h.owner && win && win !== 'draw' ? (h.owner === win ? 1.25 : 0.9) : 1;
         (byCat[h.cat] = byCat[h.cat] || []).push(h.wt * al);
-        if (h.chainWith) chainB += 1.5 * lwOf('chain');
+        if (h.chainWith) chainB += h.cw;
         keys.add(h.key);
       }
       let sum = 0, k = 0;
@@ -468,7 +485,29 @@ function analyze(g, s) {
   if (ranked[0] === 'draw' && ranked.length > 1 && (outcomes.draw.proj - outcomes[ranked[1]].proj) * 100 < (s.drawGap ?? 10)) ranked.splice(0, 2, ranked[1], 'draw');
   const gap = ranked.length > 1 ? (outcomes[ranked[0]].proj - outcomes[ranked[1]].proj) * 100 : 0;
   const topO = outcomes[ranked[0]];
-  const lean = topO?.entries.length && topO.z >= (s.minZ ?? 1) && gap >= (s.leanGap ?? 10) ? ranked[0] : null;
+  /* differential scoring: every result has its own weighted total (C) and its own chance level (mu, the same records with random
+     nearby numbers), so home, draw and away compare fairly although they hold different numbers of records. A result is
+     recommended only when it is ahead on every count; anything else is a pass, with the reasons. */
+  for (const o of outs) {
+    const O = outcomes[o]; O.wsum = O.C; O.lift = O.mu > 0 ? O.C / O.mu : 1;
+    // two ciphers: a number only this result creates, hit directly by two different words in two different ciphers
+    O.confluence = null;
+    for (const e of O.entries) {
+      if (cnt.get(e.key) !== 1) continue;
+      const hs = scoreNum(e.n).hits.filter(h => h.hop === 0 && h.ck && h.ph);
+      for (const a of hs) { const b = hs.find(x => x.ck !== a.ck && x.ph.toLowerCase() !== a.ph.toLowerCase()); if (b) { O.confluence = { n: e.n, a: a.t, b: b.t }; break; } }
+      if (O.confluence) break;
+    }
+  }
+  const nextLift = Math.max(...outs.filter(o => o !== ranked[0]).map(o => outcomes[o].lift)), margin = topO && nextLift > 0 ? (topO.lift / nextLift - 1) * 100 : 0;
+  const passWhy = [];
+  if (topO?.entries.length) {
+    if (gap < (s.leanGap ?? 10)) passWhy.push(`share lead under ${s.leanGap ?? 10} points`);
+    if (topO.z < (s.minZ ?? 1)) passWhy.push('links no stronger than chance');
+    if (margin < (s.passMargin ?? 10)) passWhy.push(`weighted total less than ${s.passMargin ?? 10}% ahead`);
+    if (s.twoCiphers !== false && !topO.confluence) passWhy.push('no number confirmed by two ciphers');
+  }
+  const lean = topO?.entries.length && !passWhy.length ? ranked[0] : null, pass = !!topO?.entries.length && !lean;
 
   // scorelines: each score read as a number (winner first, and home first), judged like the results
   let scores = [], scorePick = null;
@@ -500,10 +539,10 @@ function analyze(g, s) {
   if (s.twins !== false) for (const f of s.famous || []) {
     const bt = pd(f.born); if (!f.name || isNaN(bt) || bt >= gt) continue;
     const an = anniv(bt, gt), after = diff(an.last, gt), before = diff(gt, an.next);
-    famous.push({ name: f.name, born: f.born, after, before, vals: nameVals(nameForms(f.name).filter(x => x.form === 'full' || x.form === 'surname')) });
+    famous.push({ name: f.name, born: f.born, after: after + (s.inclusive ? 1 : 0), before: before + (s.inclusive ? 1 : 0), vals: nameVals(nameForms(f.name).filter(x => x.form === 'full' || x.form === 'surname')) });
   }
   // goalscorers: decoded in js/engine/players.js
-  const { scorers, scorerPick } = decodePlayers({ PRIMARY, W1, base, baseline, d, dayWords, ents, facts, famous, g, gt, jerseys, label, left, lwOf, makeScore, nameOf, nameVals, outs, phrase, ranked, rd, s, stat, strength, w1 });
+  const { scorers, scorerPick } = decodePlayers({ PRIMARY, W1, base, baseline, d, dayWords, ents, facts, famous, g, gt, jerseys, label, left, lwOf: () => 1, makeScore: f => makeScore(f, true), nameOf, nameVals, outs, phrase, ranked, rd, s, stat, strength, w1 });
 
   // key findings, written as sentences: chains first, then the strongest exact matches
   const findings = [];
@@ -571,7 +610,7 @@ function analyze(g, s) {
   }
   keyNums.sort((x, y) => y.w - x.w || x.n - y.n);
   for (const o of outs) outcomes[o].keys = keyNums.filter(k => k.outs.length === 1 && k.outs[0] === o).length;
-  return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, gap, peaks, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
+  return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, pass, passWhy, margin, gap, peaks, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
     sky: sk, moonSign, ruler, weekday: wd, dateLabel: fmt(gt), doy: dy, left, bln: bln(ms) };
 }
 
