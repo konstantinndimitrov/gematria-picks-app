@@ -4458,12 +4458,11 @@ function renderPrediction() {
   const tabs = [['story', 'Story'], ['why', 'Links'], ['map', 'Map'], ['mind', 'Mind map'], ['scores', 'Scores'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext) && (k !== 'mind' || S.set.mindMap !== false));
   if (!tabs.some(([k]) => k === dTab)) dTab = tabs[0][0];
   const pane = (k, inner) => `<div class="pane" data-pane="${k}" role="tabpanel"${dTab === k ? '' : ' hidden'}>${inner}</div>`;
-  const narrowNote = typeof missNarrow === 'function' && missNarrow().length ? `<p class="dx-note">Your settings are narrower than the official decode · <a href="#settings">Settings</a></p>` : '';
+  const checks = hasRec ? dxChecks(R) : [];
   body.innerHTML = `<section class="hero2 dx">
     ${dxHeadHTML(R, g)}
     ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}${dxWhyHTML(R)}${typeof moneyHTML === 'function' ? moneyHTML() : ''}
-      ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}
-      ${narrowNote}</div>
+      ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}</div>
       <div class="dx-right">${dxPastHTML(R)}${dxScoreHTML(R, c)}</div></div>` : `<div class="dx-left">${readout}</div>`}
   </section>
     ${hasRec ? plotHTML() : ''}
@@ -4475,6 +4474,7 @@ function renderPrediction() {
     ${hasRec && hasNext ? pane('chain', '<div id="chainBox"></div>') : ''}
     ${hasRec ? pane('scores', R.scoresAll?.length ? scoreMap() : '<p class="muted">No scores decoded.</p>') : ''}
     ${pane('more', `<div class="dx-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    ${checks.length ? more('Checks on this pick', checks.length, dxChecksHTML(checks)) : ''}
     ${why.length ? more('Key findings, as sentences', why.length, why.map(fRow).join('')) : ''}
     ${c.stat && R.scorers.length ? more('Goalscorers', null, R.scorers.slice(0, 5).map(p => { const [w, cl] = sword(p.z); return `<div class="p"><div><b>${esc(p.name)}</b> <span class="muted small">${esc(nm(p.side))}</span></div><span class="sw ${cl}">${w}</span></div>`; }).join('') + '<a href="#players" class="link">All players</a>') : ''}
     ${R.teamLinks?.length ? more('Team names, one link away', R.teamLinks.length, R.teamLinks.map(fRow).join('')) : ''}
@@ -6525,6 +6525,7 @@ const stTheme = h => (ST_THEMES.find(([, f]) => f(h)) || ['Other notes'])[0];
 const stN = n => `<button type="button" class="st-n" data-num="${+n}">${+n}</button>`;
 const stLine = h => cap1(h.hop ? `${h.t}, and ${h.chain.join(' → ')}` : h.t);
 
+const stMore = (L, html) => L.length ? `<details class="st-more"><summary>${L.length} more</summary>${html(L)}</details>` : '';
 function storyHTML(R) {
   if (!R || R.error || !R.outs) return '<p class="muted">No decode yet.</p>';
   const pick = R.lean || R.ranked[0], P = R.outcomes[pick], others = R.outs.filter(o => o !== pick);
@@ -6536,9 +6537,9 @@ function storyHTML(R) {
   const dek = lead ? `${lead.n} is reached ${lead.kinds.length} ways (${lead.kinds.join(', ').toLowerCase()}) and lands on "${leadFeed.t}".`
     : top ? `The strongest link lands on "${top.e.t}".` : '';
   const keyBlock = k => {
-    const fd = k.feeds.filter(f => f.o === pick).slice(0, 3);
+    const fd = k.feeds.filter(f => f.o === pick && f !== leadFeed).slice(0, 3), src = x => `<li><em>${esc(x.kind)}</em>${esc(cap1(x.hop ? `${x.t} (${x.chain.join(' → ')})` : x.t))}</li>`;
     return `<div class="st-key"><div class="st-kn">${stN(k.n)}<span>${k.kinds.length} kinds</span></div><div class="st-kb">
-      <ul>${k.srcs.slice(0, 8).map(x => `<li><em>${esc(x.kind)}</em>${esc(cap1(x.hop ? `${x.t} (${x.chain.join(' → ')})` : x.t))}</li>`).join('')}</ul>
+      <ul>${k.srcs.slice(0, 4).map(src).join('')}</ul>${stMore(k.srcs.slice(4, 12), L => `<ul>${L.map(src).join('')}</ul>`)}
       ${fd.length ? `<p class="st-feed">${fd.map(f => `→ ${esc(f.t)}`).join('<br>')}</p>` : ''}</div></div>`;
   };
   // themed sections from the pick's links, strongest first
@@ -6548,15 +6549,18 @@ function storyHTML(R) {
     const th = stTheme(h); if (!sec.has(th)) sec.set(th, { w: 0, rows: [] });
     const x = sec.get(th); x.w += h.wt * (m.e.share ?? 1); x.rows.push({ n: m.e.n, line, rec: m.e.t, w: h.wt * (m.str?.conv || 1) * (m.e.share ?? 1) });
   }
-  const order = [...sec.entries()].sort((a, b) => b[1].w - a[1].w), main = order.slice(0, 5), rest = order.slice(5).flatMap(([, x]) => x.rows);
-  const rows = L => `<ul class="st-rows">${L.sort((a, b) => b.w - a.w).slice(0, 6).map(r => `<li>${stN(r.n)}<div><p>${esc(r.line)}</p><small>→ ${esc(r.rec)}</small></div></li>`).join('')}</ul>`;
+  const order = [...sec.entries()].sort((a, b) => b[1].w - a[1].w), main = order.slice(0, 3), late = order.slice(3, 5), rest = order.slice(5).flatMap(([, x]) => x.rows);
+  const list = L => `<ul class="st-rows">${L.map(r => `<li>${stN(r.n)}<div><p>${esc(r.line)}</p><small>→ ${esc(r.rec)}</small></div></li>`).join('')}</ul>`;
+  // three rows, each landing on a different result line; nine more open on a click (Links has them all)
+  const rows = L => { const s = L.sort((a, b) => b.w - a.w), had = new Set(), first = s.filter(r => { const k = r.n + '|' + r.rec; if (had.has(k)) return false; had.add(k); return true; }).slice(0, 3); return list(first) + stMore(s.filter(r => !first.includes(r)).slice(0, 9), list); };
+  const sect = ([t, x]) => `<section class="st-sec"><h3>${esc(t)}</h3>${rows(x.rows)}</section>`;
   const other = others.map(o => { const O = R.outcomes[o], k = (R.keyNums || []).find(x => x.outs.length === 1 && x.outs[0] === o), m = O.matches[0];
     return `<li><b style="color:${OC[o]}">${esc(O.label)}</b> · ${k ? `key number ${stN(k.n)} (${k.kinds.length} kinds)` : 'no key number'}${m ? ` · strongest: ${esc(m.e.t)}` : ''}</li>`; }).join('');
   return `<article class="story" style="--c:${OC[pick]}">
-    <header class="st-h"><span class="st-kick">Story · ${esc(R.dateLabel)}</span><h2>${esc(head)}</h2>${dek ? `<p class="st-dek">${esc(dek)}</p>` : ''}</header>
+    <header class="st-h"><h2>${esc(head)}</h2>${dek ? `<p class="st-dek">${esc(dek)}</p>` : ''}</header>
     ${own.length || keys.length ? `<section class="st-sec"><h3>Key numbers</h3>${(own.length ? own : keys).slice(0, 3).map(keyBlock).join('')}</section>` : ''}
-    ${main.map(([t, x]) => `<section class="st-sec"><h3>${esc(t)}</h3>${rows(x.rows)}</section>`).join('')}
-    ${rest.length ? `<section class="st-sec"><h3>Other notes</h3>${rows(rest)}</section>` : ''}
+    ${main.map(sect).join('')}
+    ${late.length || rest.length ? `<details class="st-more st-late"><summary>More themes</summary>${late.map(sect).join('')}${rest.length ? sect(['Other notes', { rows: rest }]) : ''}</details>` : ''}
     ${other ? `<section class="st-sec st-oth"><h3>The other side</h3><ul>${other}</ul></section>` : ''}
   </article>`;
 }
@@ -6564,7 +6568,7 @@ function storyHTML(R) {
 function keyFlag(R) {
   if (!R?.keyNums) return '';
   const parts = R.outs.filter(o => R.outcomes[o].keys).map(o => `${o === 'draw' ? 'Draw' : nm(o)} ${R.outcomes[o].keys}`);
-  return parts.length ? `<span class="dx-flag key">Key numbers · ${esc(parts.join(' · '))}</span>` : '';
+  return parts.length ? esc(parts.join(', ')) : '';
 }
 ;
 /* js/app/geometry.js */
@@ -6620,11 +6624,11 @@ function dxHeadHTML(R, g) {
     <h1 class="dx-teams">${tm('home')}<span class="dx-vs">vs</span>${tm('away')}</h1></header>`;
 }
 
-// verdict: the pick, one bar split by share, then score, scorer and the actions
+// verdict: the pick and one bar split by share
 function dxVerdictHTML(R, c) {
   const top = R.outcomes[R.ranked[0]], lead = R.lean ? R.outcomes[R.lean] : null, sp = R.scorerPick, ncr = noClearRead();
-  const flags = [!lead ? `<span class="dx-flag mixed">Pass: ${esc((R.passWhy || []).join(', ') || 'too close')}</span>` : '', !lead && R.outcomes.draw && R.outcomes.draw.proj > top.proj ? `<span class="dx-flag">Draw needs a ${S.set.drawGap ?? 10}-point lead</span>` : '',
-    ncr && lead ? `<span class="dx-flag warn ncr" title="Display only: the pick itself is unchanged">No clear read: ${esc(ncr)}</span>` : '', ...dxSwapFlags(R), keyFlag(R)].join('');
+  // one short mark at most; the reasons and the other checks are under More
+  const flags = !lead ? '<span class="dx-flag mixed">Pass</span>' : ncr ? '<span class="dx-flag warn ncr">No clear read</span>' : '';
   const order = R.outs.slice().sort((a, b) => ({ home: 0, draw: 1, away: 2 })[a] - ({ home: 0, draw: 1, away: 2 })[b]);
   const seg = order.map(o => { const x = R.outcomes[o]; return `<button class="dx-seg${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]};--w:${Math.max(x.proj, 0.06).toFixed(3)}" data-why="${o}" aria-pressed="${whyTab === o}" aria-label="${esc(x.label)}: ${pc(x.proj)}">
       <b class="num" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b></button>`; }).join('');
@@ -6635,21 +6639,31 @@ function dxVerdictHTML(R, c) {
     <div class="dx-legend">${leg}</div>
   </div>`;
 }
-/* ---------- Why this pick: three short lines at the top (the two strongest links, then how far ahead it is).
-   The full lists stay in the tabs below. Static: no motion near the pick. ---------- */
-// each result's own weighted total against its own chance level (what the pass margin compares)
-function dxTotalsHTML(R) {
-  if (!(R.outcomes[R.ranked[0]].lift > 0)) return '';
-  const pct = x => { const v = Math.round((x - 1) * 100); return `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}%`; }, c = R.outcomes[R.ranked[0]].confluence;
-  return `<li><span class="dw-n num">${pct(R.outcomes[R.ranked[0]].lift)}</span><span>Weighted totals against chance: ${R.ranked.map(o => { const x = R.outcomes[o]; return `<b>${esc(x.label.replace(/ win$/, ''))}</b> ${Math.round(x.wsum)} (${pct(x.lift)})`; }).join(', ')}.</span></li>${c ? `<li><span class="dw-n num">${nb(c.n)}</span><span>Confirmed by two ciphers: ${esc(c.a)} and ${esc(c.b)}.</span></li>` : ''}`;
-}
+/* ---------- Why this pick: the two strongest links. The full lists stay in the tabs below. Static: no motion near the pick. ---------- */
 function dxWhyHTML(R) {
-  const o = R.lean || R.ranked[0], x = R.outcomes[o], rest = R.ranked.filter(k => k !== o), nx = rest.length ? R.outcomes[rest[0]] : null;
+  const o = R.lean || R.ranked[0], x = R.outcomes[o];
   const ms = mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 2); if (!ms.length) return '';
-  const line = m => { const h = mHits(m)[0]; return `<li><span class="dw-n num">${nb(m.e.n)}</span><span><b>${esc(m.e.t)}</b>${h ? ` <span class="dw-eq">meets</span> ${dxHit(h)}` : ''}</span></li>`; };
-  const gap = nx ? `<li><span class="dw-n num">${pc(x.proj)}</span><span>${R.lean ? `Ahead of ${esc(nx.label)} (${pc(nx.proj)})` : `Too close to ${esc(nx.label)} (${pc(nx.proj)}) to recommend`}: ${x.matched} of ${x.total} of its numbers linked, ${nx.matched} of ${nx.total} for the other.</span></li>` : '';
-  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}${gap}${dxTotalsHTML(R)}</ol><button type="button" class="dw-more" data-dtab-go="why">All links →</button></section>`;
+  const line = m => { const h = mHits(m)[0]; return `<li><span class="dw-n num">${nb(m.e.n)}</span><span><b>${esc(m.e.t)}</b>${h ? `<small>${dxHit(h)}</small>` : ''}</span></li>`; };
+  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}</ol><button type="button" class="dw-more" data-dtab-go="why">All links →</button></section>`;
 }
+/* ---------- Checks on the pick (More tab): why it is a pass, how far ahead, weighted totals, ciphers, swaps, key numbers ---------- */
+function dxChecks(R) {
+  const top = R.outcomes[R.ranked[0]], x = R.outcomes[R.lean || R.ranked[0]], nx = R.outcomes[R.outs.length > 1 ? R.ranked.find(k => R.outcomes[k] !== x) : R.ranked[0]], ncr = noClearRead(), out = [], add = (k, v) => out.push([k, v]);
+  if (!R.lean) add('Pass', esc((R.passWhy || []).join(', ') || 'too close'));
+  if (!R.lean && R.outcomes.draw && R.outcomes.draw.proj > top.proj) add('Draw', `needs a ${S.set.drawGap ?? 10}-point lead`);
+  if (ncr && R.lean) add('No clear read', `${esc(ncr)}. The pick itself is unchanged`);
+  if (nx && nx !== x) add('Numbers linked', `${esc(x.label)} ${x.matched} of ${x.total}, ${esc(nx.label)} ${nx.matched} of ${nx.total}`);
+  if (top.lift > 0) {
+    const pct = v => { const d = Math.round((v - 1) * 100); return `${d > 0 ? '+' : d < 0 ? '−' : ''}${Math.abs(d)}%`; };
+    add('Weighted totals against chance', R.ranked.map(o => { const y = R.outcomes[o]; return `${esc(y.label.replace(/ win$/, ''))} ${Math.round(y.wsum)} (${pct(y.lift)})`; }).join(', '));
+    if (top.confluence) add('Two ciphers', `${esc(top.confluence.a)} and ${esc(top.confluence.b)}`);
+  }
+  for (const [k, v] of dxSwapFlags(R)) add(k, v);
+  const keys = keyFlag(R); if (keys) add('Key numbers', keys);
+  if (typeof missNarrow === 'function' && missNarrow().length) add('Settings', 'yours are narrower than the official decode');
+  return out;
+}
+const dxChecksHTML = L => `<dl class="dx-checks">${L.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 /* ---------- Swap check: two markers, never change the shares ----------
    Flip: the decode's top result is also the side with 60%+ of the public money, so the other side is marked.
    Name swap: the decode re-read with each team's names credited to the other picks the other result. */
@@ -6664,10 +6678,10 @@ function dxSwapFlags(R) {
   const g = S.game, out = [], top = R.ranked[0];
   if (!R.outs || R.outs.includes('draw')) return out;
   const sp = dxSplit(g), oth = top === 'home' ? 'away' : 'home';
-  if (sp) { const m = sp.money[top === 'home' ? 0 : 1]; if (m >= SWAP_MONEY) out.push(`<span class="dx-flag swap">Flip → ${esc(nm(oth))} · ${m}% of money on ${esc(nm(top))}</span>`); }
+  if (sp) { const m = sp.money[top === 'home' ? 0 : 1]; if (m >= SWAP_MONEY) out.push(['Flip', `to ${esc(nm(oth))}: ${m}% of money is on ${esc(nm(top))}`]); }
   if (dxSw.R !== R) { let X = null; try { X = GE.analyze(g, { ...engineSettings(), nameSwap: true, trials: 150 }); } catch (e) {} dxSw = { R, X }; }
   const X = dxSw.X;
-  if (X?.ranked && X.ranked[0] !== top) out.push(`<span class="dx-flag swap">Name swap → ${esc(nm(X.ranked[0]))} ${pc(X.outcomes[X.ranked[0]].proj)}</span>`);
+  if (X?.ranked && X.ranked[0] !== top) out.push(['Name swap', `to ${esc(nm(X.ranked[0]))} ${pc(X.outcomes[X.ranked[0]].proj)}`]);
   return out;
 }
 // right column, under similar past games: score and scorer
@@ -7757,10 +7771,9 @@ function plotHTML() {
   const ready = !!R.__plotP; if (!ready) plotWarm();
   const L = ready ? plotLinks() : [], K = { event: 'Event', coach: 'Coach', name: 'Name' }, order = { event: 0, coach: 1, name: 2 };
   const by = R.ranked.map(o => ({ o, rows: L.filter(x => x.o === o).sort((a, b) => order[a.kind] - order[b.kind]) })).filter(x => x.rows.length);
-  const counts = Object.keys(K).map(k => [k, L.filter(x => x.kind === k).length]).filter(([, n]) => n), pk = (() => { try { return peakLinks().length; } catch (e) { return 0; } })(); const ot = (() => { try { return otPoints().length; } catch (e) { return 0; } })();
+  const pk = (() => { try { return peakLinks().length; } catch (e) { return 0; } })(); const ot = (() => { try { return otPoints().length; } catch (e) { return 0; } })();
   return `<details class="plot" id="plotBox"${plotOpen ? ' open' : ''}>
-    <summary><span class="pl-t">Plot</span><span class="pl-s">Player milestones and team links</span>
-      <span class="pl-c">${pk ? `<i class="pk-peak">${pk} peak</i>` : ''}${ot ? `<i class="pk-ot">${ot} OT/SO</i>` : ''}${!ready ? '<i>reading…</i>' : ''}${counts.map(([k, n]) => `<i class="pk-${k}">${n} ${K[k].toLowerCase()}${n > 1 ? (/(ch|sh|s|x)$/.test(K[k]) ? 'es' : 's') : ''}</i>`).join('') || (pk || ot || !ready ? '' : '<i>none found</i>')}</span></summary>
+    <summary><span class="pl-t">Plot</span><span class="pl-c">${!ready ? '<i>reading…</i>' : (n => `<i>${n ? `${n} link${n > 1 ? 's' : ''}` : 'none found'}</i>`)(L.length + pk + ot)}</span></summary>
     <div class="pl-body">${plotOpen && ready ? plotBodyHTML(L, by, K) : ''}</div></details>`;
 }
 // the body (player stories, first scorer, team stories) is only built when the box is opened
@@ -8246,7 +8259,7 @@ function srCardHTML(x, pk) {
 }
 function srDecodeHTML(R, g) {
   const r = srRead(g); if (!r) return '';
-  return `<div class="h-stat sr-stat"><dt>Season record</dt><dd>${esc(r.name)} <span class="num">${Math.round(r.share * 100)}%</span></dd><small>${esc(r.homeName)} ${r.home}, ${esc(r.awayName)} ${r.away}. Records and home ice only, separate from the decode. ${srTag(r, R.lean)}</small></div>`;
+  return `<div class="h-stat sr-stat"><dt>Season record</dt><dd>${esc(r.name)} <span class="num">${Math.round(r.share * 100)}%</span></dd><small>${esc(r.homeName)} ${r.home}, ${esc(r.awayName)} ${r.away}</small>${srTag(r, R.lean)}</div>`;
 }
 // its own track record: every prepared NHL game with a final score, next to the decode's top result and always picking the home team
 function srScored() {
@@ -8537,13 +8550,6 @@ function moneyFind() {
 
 const moneyDec = o => { const n = parseFloat(String(o).replace('+', '')); return !isFinite(n) || !n ? null : n > 0 ? 1 + n / 100 : 1 + 100 / -n; };
 const moneyShort = s => String(s).replace(/^[A-Z]{2,3}\s+(?=[A-Z][a-z])/, '');
-function moneySay(m) {
-  const [a, b] = m.rows, top = a.bets >= b.bets ? a : b, mt = a.money >= b.money ? a : b, nm = r => moneyShort(r.sel);
-  let t = top.bets >= 80 ? `Almost everyone is on ${nm(top)}.` : top.bets >= 60 ? `Most bets are on ${nm(top)}.` : 'Bets are split.';
-  if (mt !== top && mt.money >= 55) t += ` The bigger money is on ${nm(mt)}: ${mt.money}% of the money from ${mt.bets}% of bets.`;
-  else if (mt.money - mt.bets >= 15) t += ` Bigger bets on ${nm(mt)}: ${mt.money}% of the money from ${mt.bets}% of bets.`;
-  return t;
-}
 // which result costs the book least: each side's payout = its share of the money × its decimal odds
 function moneyBest(m) {
   const r = m.rows.map(x => ({ x, pay: moneyDec(x.odds) == null ? null : x.money / 100 * moneyDec(x.odds) }));
@@ -8561,14 +8567,18 @@ function moneyHTML() {
   const bestML = !isFootball(g.sport) && ml ? moneyBest(ml) : null, bestT = tot ? moneyBest(tot) : null; // soccer has no draw split, so no estimate there
   const best = bestML || bestT ? `By our estimate, the sportsbook does best if ${[bestML && `${moneyShort(bestML.sel)} win${/s$/.test(moneyShort(bestML.sel)) ? '' : 's'}`, bestT && `the game goes ${/^over/i.test(bestT.sel) ? 'over' : 'under'} ${bestT.sel.replace(/^\D+/, '')}`].filter(Boolean).join(' and ')}.` : '';
   const upd = MONEY_DATA.updated ? new Date(MONEY_DATA.updated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
-  return `<div id="moneyCard" class="mn">
-    <h3>Follow the money${e.closed ? ' <small class="mn-closed">Last splits before the game</small>' : ''}</h3>
+  const lead = ml || e.markets[0], big = lead && (lead.rows[0].money >= lead.rows[1].money ? lead.rows[0] : lead.rows[1]);
+  return `<details id="moneyCard" class="mn"${moneyOpen ? ' open' : ''}>
+    <summary><b>Follow the money</b>${big ? `<span>${big.money}% on ${esc(moneyShort(big.sel))}</span>` : ''}</summary>
+    ${e.closed ? '<p class="mn-src">Last splits before the game</p>' : ''}
     ${e.markets.map(m => `<div class="mn-m"><div class="mn-h"><b>${esc(m.name)}</b><span><em style="color:${sideCol(m.rows[0].sel)}">${esc(moneyShort(m.rows[0].sel))}</em> <small>${esc(m.rows[0].odds)}</small> vs <em style="color:${sideCol(m.rows[1].sel)}">${esc(moneyShort(m.rows[1].sel))}</em> <small>${esc(m.rows[1].odds)}</small></span></div>
-      ${bar('Bets', 'bets', m)}${bar('Money', 'money', m)}<p class="mn-say">${esc(moneySay(m))}</p></div>`).join('')}
+      ${bar('Bets', 'bets', m)}${bar('Money', 'money', m)}</div>`).join('')}
     ${best ? `<p class="mn-best">${esc(best)}</p>` : ''}
     <p class="mn-src">Bets: share of bets placed. Money: share of money wagered. DraftKings${upd ? `, updated ${upd}` : ''}.${best ? ' The estimate uses the money shares and the odds, not sportsbook figures.' : ''}</p>
-  </div>`;
+  </details>`;
 }
+let moneyOpen = false; // stays as you left it when the splits refresh or you open another match
+document.addEventListener('toggle', e => { if (e.target.id === 'moneyCard') moneyOpen = e.target.open; }, true);
 BOOT.push(moneyLoad);
 setInterval(() => { if (!document.hidden) moneyLoad(); }, 10 * 60 * 1000);
 ;

@@ -22,13 +22,6 @@ function moneyFind() {
 
 const moneyDec = o => { const n = parseFloat(String(o).replace('+', '')); return !isFinite(n) || !n ? null : n > 0 ? 1 + n / 100 : 1 + 100 / -n; };
 const moneyShort = s => String(s).replace(/^[A-Z]{2,3}\s+(?=[A-Z][a-z])/, '');
-function moneySay(m) {
-  const [a, b] = m.rows, top = a.bets >= b.bets ? a : b, mt = a.money >= b.money ? a : b, nm = r => moneyShort(r.sel);
-  let t = top.bets >= 80 ? `Almost everyone is on ${nm(top)}.` : top.bets >= 60 ? `Most bets are on ${nm(top)}.` : 'Bets are split.';
-  if (mt !== top && mt.money >= 55) t += ` The bigger money is on ${nm(mt)}: ${mt.money}% of the money from ${mt.bets}% of bets.`;
-  else if (mt.money - mt.bets >= 15) t += ` Bigger bets on ${nm(mt)}: ${mt.money}% of the money from ${mt.bets}% of bets.`;
-  return t;
-}
 // which result costs the book least: each side's payout = its share of the money × its decimal odds
 function moneyBest(m) {
   const r = m.rows.map(x => ({ x, pay: moneyDec(x.odds) == null ? null : x.money / 100 * moneyDec(x.odds) }));
@@ -46,13 +39,17 @@ function moneyHTML() {
   const bestML = !isFootball(g.sport) && ml ? moneyBest(ml) : null, bestT = tot ? moneyBest(tot) : null; // soccer has no draw split, so no estimate there
   const best = bestML || bestT ? `By our estimate, the sportsbook does best if ${[bestML && `${moneyShort(bestML.sel)} win${/s$/.test(moneyShort(bestML.sel)) ? '' : 's'}`, bestT && `the game goes ${/^over/i.test(bestT.sel) ? 'over' : 'under'} ${bestT.sel.replace(/^\D+/, '')}`].filter(Boolean).join(' and ')}.` : '';
   const upd = MONEY_DATA.updated ? new Date(MONEY_DATA.updated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
-  return `<div id="moneyCard" class="mn">
-    <h3>Follow the money${e.closed ? ' <small class="mn-closed">Last splits before the game</small>' : ''}</h3>
+  const lead = ml || e.markets[0], big = lead && (lead.rows[0].money >= lead.rows[1].money ? lead.rows[0] : lead.rows[1]);
+  return `<details id="moneyCard" class="mn"${moneyOpen ? ' open' : ''}>
+    <summary><b>Follow the money</b>${big ? `<span>${big.money}% on ${esc(moneyShort(big.sel))}</span>` : ''}</summary>
+    ${e.closed ? '<p class="mn-src">Last splits before the game</p>' : ''}
     ${e.markets.map(m => `<div class="mn-m"><div class="mn-h"><b>${esc(m.name)}</b><span><em style="color:${sideCol(m.rows[0].sel)}">${esc(moneyShort(m.rows[0].sel))}</em> <small>${esc(m.rows[0].odds)}</small> vs <em style="color:${sideCol(m.rows[1].sel)}">${esc(moneyShort(m.rows[1].sel))}</em> <small>${esc(m.rows[1].odds)}</small></span></div>
-      ${bar('Bets', 'bets', m)}${bar('Money', 'money', m)}<p class="mn-say">${esc(moneySay(m))}</p></div>`).join('')}
+      ${bar('Bets', 'bets', m)}${bar('Money', 'money', m)}</div>`).join('')}
     ${best ? `<p class="mn-best">${esc(best)}</p>` : ''}
     <p class="mn-src">Bets: share of bets placed. Money: share of money wagered. DraftKings${upd ? `, updated ${upd}` : ''}.${best ? ' The estimate uses the money shares and the odds, not sportsbook figures.' : ''}</p>
-  </div>`;
+  </details>`;
 }
+let moneyOpen = false; // stays as you left it when the splits refresh or you open another match
+document.addEventListener('toggle', e => { if (e.target.id === 'moneyCard') moneyOpen = e.target.open; }, true);
 BOOT.push(moneyLoad);
 setInterval(() => { if (!document.hidden) moneyLoad(); }, 10 * 60 * 1000);

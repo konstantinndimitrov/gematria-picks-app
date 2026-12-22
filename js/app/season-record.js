@@ -22,7 +22,7 @@ function srCardHTML(x, pk) {
 }
 function srDecodeHTML(R, g) {
   const r = srRead(g); if (!r) return '';
-  return `<div class="h-stat sr-stat"><dt>Season record</dt><dd>${esc(r.name)} <span class="num">${Math.round(r.share * 100)}%</span></dd><small>${esc(r.homeName)} ${r.home}, ${esc(r.awayName)} ${r.away}. Records and home ice only, separate from the decode. ${srTag(r, R.lean)}</small></div>`;
+  return `<div class="h-stat sr-stat"><dt>Season record</dt><dd>${esc(r.name)} <span class="num">${Math.round(r.share * 100)}%</span></dd><small>${esc(r.homeName)} ${r.home}, ${esc(r.awayName)} ${r.away}</small>${srTag(r, R.lean)}</div>`;
 }
 // its own track record: every prepared NHL game with a final score, next to the decode's top result and always picking the home team
 function srScored() {

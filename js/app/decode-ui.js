@@ -16,11 +16,11 @@ function dxHeadHTML(R, g) {
     <h1 class="dx-teams">${tm('home')}<span class="dx-vs">vs</span>${tm('away')}</h1></header>`;
 }
 
-// verdict: the pick, one bar split by share, then score, scorer and the actions
+// verdict: the pick and one bar split by share
 function dxVerdictHTML(R, c) {
   const top = R.outcomes[R.ranked[0]], lead = R.lean ? R.outcomes[R.lean] : null, sp = R.scorerPick, ncr = noClearRead();
-  const flags = [!lead ? `<span class="dx-flag mixed">Pass: ${esc((R.passWhy || []).join(', ') || 'too close')}</span>` : '', !lead && R.outcomes.draw && R.outcomes.draw.proj > top.proj ? `<span class="dx-flag">Draw needs a ${S.set.drawGap ?? 10}-point lead</span>` : '',
-    ncr && lead ? `<span class="dx-flag warn ncr" title="Display only: the pick itself is unchanged">No clear read: ${esc(ncr)}</span>` : '', ...dxSwapFlags(R), keyFlag(R)].join('');
+  // one short mark at most; the reasons and the other checks are under More
+  const flags = !lead ? '<span class="dx-flag mixed">Pass</span>' : ncr ? '<span class="dx-flag warn ncr">No clear read</span>' : '';
   const order = R.outs.slice().sort((a, b) => ({ home: 0, draw: 1, away: 2 })[a] - ({ home: 0, draw: 1, away: 2 })[b]);
   const seg = order.map(o => { const x = R.outcomes[o]; return `<button class="dx-seg${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]};--w:${Math.max(x.proj, 0.06).toFixed(3)}" data-why="${o}" aria-pressed="${whyTab === o}" aria-label="${esc(x.label)}: ${pc(x.proj)}">
       <b class="num" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b></button>`; }).join('');
@@ -31,21 +31,31 @@ function dxVerdictHTML(R, c) {
     <div class="dx-legend">${leg}</div>
   </div>`;
 }
-/* ---------- Why this pick: three short lines at the top (the two strongest links, then how far ahead it is).
-   The full lists stay in the tabs below. Static: no motion near the pick. ---------- */
-// each result's own weighted total against its own chance level (what the pass margin compares)
-function dxTotalsHTML(R) {
-  if (!(R.outcomes[R.ranked[0]].lift > 0)) return '';
-  const pct = x => { const v = Math.round((x - 1) * 100); return `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}%`; }, c = R.outcomes[R.ranked[0]].confluence;
-  return `<li><span class="dw-n num">${pct(R.outcomes[R.ranked[0]].lift)}</span><span>Weighted totals against chance: ${R.ranked.map(o => { const x = R.outcomes[o]; return `<b>${esc(x.label.replace(/ win$/, ''))}</b> ${Math.round(x.wsum)} (${pct(x.lift)})`; }).join(', ')}.</span></li>${c ? `<li><span class="dw-n num">${nb(c.n)}</span><span>Confirmed by two ciphers: ${esc(c.a)} and ${esc(c.b)}.</span></li>` : ''}`;
-}
+/* ---------- Why this pick: the two strongest links. The full lists stay in the tabs below. Static: no motion near the pick. ---------- */
 function dxWhyHTML(R) {
-  const o = R.lean || R.ranked[0], x = R.outcomes[o], rest = R.ranked.filter(k => k !== o), nx = rest.length ? R.outcomes[rest[0]] : null;
+  const o = R.lean || R.ranked[0], x = R.outcomes[o];
   const ms = mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 2); if (!ms.length) return '';
-  const line = m => { const h = mHits(m)[0]; return `<li><span class="dw-n num">${nb(m.e.n)}</span><span><b>${esc(m.e.t)}</b>${h ? ` <span class="dw-eq">meets</span> ${dxHit(h)}` : ''}</span></li>`; };
-  const gap = nx ? `<li><span class="dw-n num">${pc(x.proj)}</span><span>${R.lean ? `Ahead of ${esc(nx.label)} (${pc(nx.proj)})` : `Too close to ${esc(nx.label)} (${pc(nx.proj)}) to recommend`}: ${x.matched} of ${x.total} of its numbers linked, ${nx.matched} of ${nx.total} for the other.</span></li>` : '';
-  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}${gap}${dxTotalsHTML(R)}</ol><button type="button" class="dw-more" data-dtab-go="why">All links →</button></section>`;
+  const line = m => { const h = mHits(m)[0]; return `<li><span class="dw-n num">${nb(m.e.n)}</span><span><b>${esc(m.e.t)}</b>${h ? `<small>${dxHit(h)}</small>` : ''}</span></li>`; };
+  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}</ol><button type="button" class="dw-more" data-dtab-go="why">All links →</button></section>`;
 }
+/* ---------- Checks on the pick (More tab): why it is a pass, how far ahead, weighted totals, ciphers, swaps, key numbers ---------- */
+function dxChecks(R) {
+  const top = R.outcomes[R.ranked[0]], x = R.outcomes[R.lean || R.ranked[0]], nx = R.outcomes[R.outs.length > 1 ? R.ranked.find(k => R.outcomes[k] !== x) : R.ranked[0]], ncr = noClearRead(), out = [], add = (k, v) => out.push([k, v]);
+  if (!R.lean) add('Pass', esc((R.passWhy || []).join(', ') || 'too close'));
+  if (!R.lean && R.outcomes.draw && R.outcomes.draw.proj > top.proj) add('Draw', `needs a ${S.set.drawGap ?? 10}-point lead`);
+  if (ncr && R.lean) add('No clear read', `${esc(ncr)}. The pick itself is unchanged`);
+  if (nx && nx !== x) add('Numbers linked', `${esc(x.label)} ${x.matched} of ${x.total}, ${esc(nx.label)} ${nx.matched} of ${nx.total}`);
+  if (top.lift > 0) {
+    const pct = v => { const d = Math.round((v - 1) * 100); return `${d > 0 ? '+' : d < 0 ? '−' : ''}${Math.abs(d)}%`; };
+    add('Weighted totals against chance', R.ranked.map(o => { const y = R.outcomes[o]; return `${esc(y.label.replace(/ win$/, ''))} ${Math.round(y.wsum)} (${pct(y.lift)})`; }).join(', '));
+    if (top.confluence) add('Two ciphers', `${esc(top.confluence.a)} and ${esc(top.confluence.b)}`);
+  }
+  for (const [k, v] of dxSwapFlags(R)) add(k, v);
+  const keys = keyFlag(R); if (keys) add('Key numbers', keys);
+  if (typeof missNarrow === 'function' && missNarrow().length) add('Settings', 'yours are narrower than the official decode');
+  return out;
+}
+const dxChecksHTML = L => `<dl class="dx-checks">${L.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 /* ---------- Swap check: two markers, never change the shares ----------
    Flip: the decode's top result is also the side with 60%+ of the public money, so the other side is marked.
    Name swap: the decode re-read with each team's names credited to the other picks the other result. */
@@ -60,10 +70,10 @@ function dxSwapFlags(R) {
   const g = S.game, out = [], top = R.ranked[0];
   if (!R.outs || R.outs.includes('draw')) return out;
   const sp = dxSplit(g), oth = top === 'home' ? 'away' : 'home';
-  if (sp) { const m = sp.money[top === 'home' ? 0 : 1]; if (m >= SWAP_MONEY) out.push(`<span class="dx-flag swap">Flip → ${esc(nm(oth))} · ${m}% of money on ${esc(nm(top))}</span>`); }
+  if (sp) { const m = sp.money[top === 'home' ? 0 : 1]; if (m >= SWAP_MONEY) out.push(['Flip', `to ${esc(nm(oth))}: ${m}% of money is on ${esc(nm(top))}`]); }
   if (dxSw.R !== R) { let X = null; try { X = GE.analyze(g, { ...engineSettings(), nameSwap: true, trials: 150 }); } catch (e) {} dxSw = { R, X }; }
   const X = dxSw.X;
-  if (X?.ranked && X.ranked[0] !== top) out.push(`<span class="dx-flag swap">Name swap → ${esc(nm(X.ranked[0]))} ${pc(X.outcomes[X.ranked[0]].proj)}</span>`);
+  if (X?.ranked && X.ranked[0] !== top) out.push(['Name swap', `to ${esc(nm(X.ranked[0]))} ${pc(X.outcomes[X.ranked[0]].proj)}`]);
   return out;
 }
 // right column, under similar past games: score and scorer
