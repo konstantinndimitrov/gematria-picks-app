@@ -37,3 +37,14 @@
 .feed-in input{padding-left:10px}
 .feed-empty p{color:var(--ink-2)}
 @media (max-width:720px){.feed-grid{grid-template-columns:1fr}}
+/* post check (post-check.js) */
+.pc-card{display:grid;gap:12px;margin-bottom:var(--s4)}
+.pc-card textarea{width:100%;resize:vertical;min-height:110px;font:inherit}
+.pc-card>button{justify-self:start}
+.pc-out:empty{display:none}
+.pc-sum{margin:0 0 10px;color:var(--ink-2)}
+.pc-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pc-list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.pc-list i{font-style:normal;font-weight:700;color:var(--ink-3)}.pc-list .ok i{color:#3fb27f}.pc-list .no i,.pc-list .bad{color:#e5736b}
+.pc-list b{display:block;overflow-wrap:anywhere}.pc-list span,.pc-list small{display:block;font-size:13px;color:var(--ink-2);margin-top:3px}.pc-list small{color:var(--ink-3)}
+:root[data-theme=light] .pc-list .ok i{color:#1d7a43}:root[data-theme=light] :is(.pc-list .no i,.pc-list .bad){color:#b3261e}

@@ -28,6 +28,7 @@ function feedAddPost(h, id) {
   P[acc] = [id, ...arr].sort(feedNewest); feedPut(FEED_POSTS, P); return acc;
 }
 function renderFeed() {
+  renderPostCheck();
   const list = feedList(), P = feedPosts(), el = $('feedBody'); if (!el) return;
   if (feedSel !== 'all' && !list.includes(feedSel)) feedSel = 'all';
   const dark = document.documentElement.dataset.theme !== 'light';

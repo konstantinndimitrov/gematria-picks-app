@@ -657,6 +657,136 @@ const OFFICIALS = {
 "winnipeg-jets-dallas-stars-2026-12-20": [["Corey Syvret", "Referee", 23], ["Pierre Lambert", "Referee", 25], ["Joe Mahon", "Linesman", 89], ["David Brisebois", "Linesman", 96]]
 };
 ;
+/* js/data/match-facts.js */
+/* Written by tools/match_facts.py (what each field means is explained there) */
+const MATCH_FACTS = {
+"anaheim-ducks-vancouver-canucks-2026-12-16": {"no": 549, "goals": [["1 05:43", "home", "Nikita Nesterenko", 13, 7], ["1 09:42", "away", "Luke Schenn", 2, 2], ["2 01:41", "home", "Beckett Sennecke", 45, 18], ["2 07:22", "away", "Brendan Gallagher", 7, 1], ["3 02:54", "home", "Cutter Gauthier", 61, 29], ["3 18:24", "home", "Alex Killorn", 17, 7]]},
+"anaheim-ducks-vegas-golden-knights-2026-12-22": {"no": 600},
+"boston-bruins-florida-panthers-2026-12-15": {"no": 536, "goals": [["1 02:02", "away", "Sam Reinhart", 13, 15], ["1 10:20", "home", "Matthew Poitras", 51, 7], ["1 18:58", "away", "Sandis Vilmanis", 95, 5], ["3 01:16", "away", "Brady Tkachuk", 8, 17], ["3 06:44", "home", "Charlie McAvoy", 73, 3], ["3 13:48", "home", "Jonathan Aspirot", 45, 1], ["4 04:57", "home", "JJ Peterka", 10, 10]]},
+"boston-bruins-new-jersey-devils-2026-12-12": {"no": 514, "goals": [["1 02:56", "away", "Marc McLaughlin", 21, 1], ["1 07:19", "home", "Charlie McAvoy", 73, 2], ["1 18:46", "away", "Timo Meier", 28, 13], ["2 04:59", "away", "Jack Hughes", 86, 16], ["2 05:35", "away", "Luke Hughes", 43, 13], ["2 12:46", "home", "Casey Mittelstadt", 11, 12], ["2 16:41", "away", "Timo Meier", 28, 14], ["3 03:34", "home", "Morgan Geekie", 39, 11]]},
+"boston-bruins-philadelphia-flyers-2026-12-20": {"no": 576, "goals": [["1 07:57", "away", "Noah Cates", 27, 6], ["1 12:36", "away", "Noah Cates", 27, 7], ["1 16:44", "home", "Charlie McAvoy", 73, 4], ["2 14:37", "away", "Christian Dvorak", 22, 8], ["3 15:54", "away", "Michael Bunting", 58, 3]]},
+"boston-bruins-st-louis-blues-2026-12-17": {"no": 551, "goals": [["1 02:56", "away", "Jake Neighbours", 63, 9], ["1 04:11", "away", "Mason McTavish", 83, 11], ["1 08:20", "away", "Alexey Toropchenko", 13, 1], ["2 04:22", "home", "Marat Khusnutdinov", 92, 6], ["2 10:30", "away", "Ross Johnston", 49, 1], ["2 12:28", "away", "Mason McTavish", 83, 12], ["2 16:47", "home", "Morgan Geekie", 39, 12], ["3 14:44", "home", "Sean Kuraly", 52, 2]]},
+"buffalo-sabres-anaheim-ducks-2026-12-12": {"no": 518, "goals": [["1 12:54", "home", "Peyton Krebs", 19, 2], ["1 14:14", "away", "Cutter Gauthier", 61, 27], ["3 03:21", "away", "Ryan Poehling", 25, 5], ["3 05:53", "home", "Tage Thompson", 72, 19], ["4 00:48", "home", "Owen Power", 25, 5]]},
+"buffalo-sabres-calgary-flames-2026-12-15": {"no": 537, "goals": [["1 07:08", "home", "Jason Zucker", 17, 3], ["2 16:51", "home", "Josh Norris", 9, 9], ["3 09:23", "away", "Yegor Sharangovich", 17, 8], ["3 13:36", "home", "Jason Zucker", 17, 4], ["3 16:04", "away", "Joel Farabee", 86, 12], ["3 19:56", "away", "Aydar Suniev", 61, 5], ["4 03:04", "home", "Tage Thompson", 72, 20]]},
+"buffalo-sabres-los-angeles-kings-2026-12-20": {"no": 579, "goals": [["1 03:43", "home", "Josh Doan", 91, 6], ["1 08:17", "away", "Mats Zuccarello", 36, 6], ["2 12:45", "home", "Rasmus Dahlin", 26, 9], ["3 05:17", "home", "Zach Benson", 6, 11], ["3 05:34", "away", "Kevin Fiala", 22, 4], ["3 18:55", "home", "Zach Benson", 6, 12], ["3 19:44", "home", "Josh Doan", 91, 7]]},
+"buffalo-sabres-montreal-canadiens-2026-12-18": {"no": 559, "goals": [["2 01:08", "away", "Nick Suzuki", 14, 13], ["2 04:24", "away", "Cole Caufield", 13, 14], ["2 17:40", "home", "Jack Quinn", 22, 18], ["3 08:01", "away", "Oliver Kapanen", 91, 7], ["3 10:29", "home", "Zach Metsa", 73, 1], ["3 19:00", "home", "Tage Thompson", 72, 21], ["4 00:13", "home", "Zach Benson", 6, 10]]},
+"carolina-hurricanes-boston-bruins-2026-12-13": {"no": 527, "goals": [["1 01:45", "home", "Jordan Staal", 11, 2], ["1 15:49", "away", "Marat Khusnutdinov", 92, 5], ["2 06:03", "home", "William Carrier", 28, 3], ["2 18:17", "home", "Jackson Blake", 53, 12], ["3 11:13", "home", "Logan Stankoven", 22, 12]]},
+"carolina-hurricanes-new-york-islanders-2026-12-11": {"no": 512, "goals": [["1 01:31", "home", "Andrei Svechnikov", 37, 15], ["1 08:01", "away", "Bo Horvat", 14, 11], ["2 19:17", "away", "Ondrej Palat", 81, 5], ["3 01:28", "home", "Seth Jarvis", 24, 4], ["4 00:56", "home", "Sebastian Aho", 20, 17]]},
+"chicago-blackhawks-ottawa-senators-2026-12-20": {"no": 577, "goals": [["1 05:18", "away", "Jordan Spence", 10, 2], ["1 07:14", "away", "Drake Batherson", 19, 14], ["2 18:15", "away", "Michael Amadio", 22, 13], ["3 05:39", "away", "Drake Batherson", 19, 15], ["3 07:57", "home", "Sam Rinzel", 6, 4], ["3 17:55", "home", "Oliver Moore", 11, 6], ["3 18:53", "away", "Tim Stutzle", 18, 20]]},
+"chicago-blackhawks-utah-mammoth-2026-12-12": {"no": 522, "goals": [["1 06:10", "home", "Teuvo Teravainen", 86, 5], ["1 10:20", "away", "Dmitri Simashev", 26, 7], ["1 18:40", "away", "Lawson Crouse", 67, 6], ["2 07:45", "away", "Lawson Crouse", 67, 7], ["2 08:44", "away", "Kevin Stenlund", 82, 3], ["3 03:34", "away", "Dylan Guenther", 11, 9], ["3 07:44", "away", "Barrett Hayton", 27, 5], ["3 12:40", "away", "Vincent Trocheck", 16, 10]]},
+"colorado-avalanche-carolina-hurricanes-2026-12-18": {"no": 565, "goals": [["2 01:19", "home", "Devon Toews", 7, 12], ["2 10:34", "away", "Jordan Staal", 11, 3], ["2 16:13", "home", "T.J. Hughes", 13, 6], ["3 00:52", "away", "Sean Walker", 26, 8], ["3 03:15", "away", "Sebastian Aho", 20, 19], ["3 19:43", "home", "Cale Makar", 8, 8], ["4 04:47", "away", "Shayne Gostisbehere", 4, 5]]},
+"colorado-avalanche-new-york-islanders-2026-12-16": {"no": 548, "goals": [["1 10:29", "away", "Matias Maccelli", 63, 4], ["1 16:19", "home", "Nicolas Roy", 10, 5], ["2 09:14", "home", "Nicolas Roy", 10, 6], ["2 13:47", "home", "Parker Kelly", 17, 7], ["3 02:30", "away", "Jean-Gabriel Pageau", 44, 3], ["3 10:01", "home", "Nicolas Roy", 10, 7], ["3 13:59", "away", "Matthew Kessel", 4, 1], ["3 19:28", "home", "Artturi Lehkonen", 62, 21]]},
+"colorado-avalanche-seattle-kraken-2026-12-20": {"no": 584, "goals": [["1 10:16", "home", "Nathan MacKinnon", 29, 11], ["1 13:43", "away", "Matthew Wood", 71, 7], ["1 15:06", "away", "Brandon Montour", 62, 9], ["2 08:03", "home", "Zachary L'Heureux", 68, 1], ["2 10:42", "home", "Sam Malinski", 70, 1], ["3 00:23", "away", "Jared McCann", 19, 4], ["3 06:27", "away", "Matty Beniers", 10, 13], ["3 19:36", "home", "Nathan MacKinnon", 29, 12], ["4 02:03", "home", "Nazem Kadri", 91, 10]]},
+"colorado-avalanche-utah-mammoth-2026-12-14": {"no": 534, "goals": [["1 06:27", "away", "Dmitri Simashev", 26, 8], ["2 13:21", "away", "Dmitri Simashev", 26, 9], ["2 15:54", "home", "Devon Toews", 7, 11], ["3 14:10", "home", "Brock Nelson", 11, 13], ["4 01:39", "away", "Dylan Guenther", 11, 10]]},
+"colorado-avalanche-washington-capitals-2026-12-12": {"no": 524, "goals": [["2 03:58", "away", "Ilya Protas", 62, 5], ["3 11:35", "away", "Tom Wilson", 43, 5]]},
+"columbus-blue-jackets-carolina-hurricanes-2026-12-15": {"no": 541, "goals": [["1 03:11", "away", "Jackson Blake", 53, 13], ["1 07:02", "away", "Nikolaj Ehlers", 27, 7], ["1 08:31", "home", "Damon Severson", 78, 4], ["1 08:53", "away", "Jaccob Slavin", 74, 3], ["1 16:04", "away", "Logan Stankoven", 22, 13], ["1 17:57", "home", "Luca Del Bel Belluz", 93, 5], ["2 02:53", "away", "K'Andre Miller", 19, 2], ["2 11:53", "away", "Seth Jarvis", 24, 5], ["3 00:58", "away", "Sebastian Aho", 20, 18], ["3 19:03", "away", "Jackson Blake", 53, 14]]},
+"columbus-blue-jackets-los-angeles-kings-2026-12-19": {"no": 572, "goals": [["1 03:28", "away", "Alex Laferriere", 14, 12], ["1 10:03", "away", "Alex Laferriere", 14, 13], ["1 19:57", "home", "Denton Mateychuk", 5, 5], ["2 16:14", "away", "Alex Laferriere", 14, 14], ["3 01:46", "home", "Adam Fantilli", 19, 10], ["3 03:05", "away", "Alex Turcotte", 15, 3], ["3 03:46", "home", "Damon Severson", 78, 5], ["3 09:08", "home", "Charlie Coyle", 3, 10], ["3 13:01", "away", "Mikey Anderson", 44, 3], ["3 15:01", "home", "Cole Sillinger", 4, 7]]},
+"columbus-blue-jackets-montreal-canadiens-2026-12-12": {"no": 515, "goals": [["1 05:37", "away", "Cole Caufield", 13, 13], ["1 09:06", "home", "Matthew Knies", 89, 9], ["1 11:01", "away", "Juraj Slafkovsky", 20, 6], ["3 04:50", "away", "Zachary Bolduc", 76, 8], ["3 09:22", "away", "Dylan Larkin", 89, 5], ["3 17:16", "away", "Phillip Danault", 24, 4], ["3 19:23", "home", "Isac Lundestrom", 21, 2]]},
+"columbus-blue-jackets-montreal-canadiens-2026-12-22": {"no": 594},
+"columbus-blue-jackets-seattle-kraken-2026-12-17": {"no": 556, "goals": [["1 05:29", "home", "Luca Del Bel Belluz", 93, 6], ["1 15:11", "away", "Ryan Winterton", 26, 7], ["2 05:54", "away", "Ryan Winterton", 26, 8], ["2 09:07", "home", "Cole Sillinger", 4, 6], ["2 11:04", "home", "Zach Werenski", 8, 9], ["3 18:12", "away", "Kaapo Kakko", 84, 7], ["4 03:55", "home", "Matthew Knies", 89, 10]]},
+"dallas-stars-calgary-flames-2026-12-22": {"no": 597},
+"dallas-stars-st-louis-blues-2026-12-12": {"no": 523, "goals": [["1 04:48", "home", "Justin Hryckowian", 49, 4], ["1 05:55", "home", "Tyler Myers", 57, 1], ["1 09:38", "away", "Mason McTavish", 83, 10], ["2 05:29", "home", "Esa Lindell", 23, 1], ["2 11:16", "away", "Jake Neighbours", 63, 8], ["2 12:06", "away", "Dylan Holloway", 81, 10], ["2 13:51", "home", "Wyatt Johnston", 53, 12], ["3 06:18", "home", "Arttu Hyry", 25, 7], ["3 07:58", "home", "Mikko Rantanen", 96, 16], ["3 10:22", "home", "Jason Robertson", 21, 17], ["3 10:57", "away", "Jimmy Snuggerud", 21, 19], ["3 12:31", "home", "Wyatt Johnston", 53, 13]]},
+"dallas-stars-washington-capitals-2026-12-15": {"no": 546, "goals": [["1 12:07", "home", "Mikko Rantanen", 96, 17], ["2 02:04", "away", "Aliaksei Protas", 21, 4], ["2 09:40", "away", "Alex Ovechkin", 8, 3], ["3 08:31", "away", "Cole Hutson", 44, 14]]},
+"detroit-red-wings-florida-panthers-2026-12-12": {"no": 521, "goals": [["1 00:32", "home", "Michael Brandsegg-Nygard", 28, 5], ["1 10:12", "away", "Sam Reinhart", 13, 14], ["2 10:45", "away", "Seth Jones", 3, 5], ["2 13:25", "away", "Anton Lundell", 15, 10], ["3 04:05", "away", "Gustav Forsling", 42, 3], ["3 04:20", "home", "Carter Mazur", 34, 2], ["3 08:16", "home", "Alex DeBrincat", 93, 11], ["3 18:11", "home", "Andrew Copp", 18, 7]]},
+"detroit-red-wings-los-angeles-kings-2026-12-15": {"no": 538, "goals": [["2 06:41", "home", "Viktor Arvidsson", 33, 10], ["2 10:19", "home", "Emmitt Finnie", 58, 12], ["2 13:06", "home", "Justin Faulk", 72, 5]]},
+"detroit-red-wings-new-york-rangers-2026-12-11": {"no": 510, "goals": [["1 03:10", "away", "Adam Fox", 23, 3], ["1 12:45", "away", "Will Cuylle", 50, 11], ["1 17:49", "away", "Vladislav Gavrikov", 44, 3], ["2 08:15", "away", "Mika Zibanejad", 93, 10], ["2 08:48", "home", "Lucas Raymond", 23, 12], ["2 09:34", "home", "J.T. Compher", 37, 6], ["2 13:35", "home", "Alex DeBrincat", 93, 10], ["3 19:21", "home", "Justin Faulk", 72, 4], ["4 01:25", "away", "Will Cuylle", 50, 12]]},
+"detroit-red-wings-tampa-bay-lightning-2026-12-20": {"no": 578, "goals": [["2 09:41", "away", "Nikita Kucherov", 86, 13], ["2 11:42", "home", "Justin Faulk", 72, 6], ["2 16:37", "home", "Simon Edvinsson", 77, 1], ["3 13:46", "home", "J.T. Compher", 37, 8], ["3 18:13", "home", "Alex DeBrincat", 93, 13]]},
+"detroit-red-wings-toronto-maple-leafs-2026-12-22": {"no": 595},
+"edmonton-oilers-anaheim-ducks-2026-12-20": {"no": 583, "goals": [["2 09:52", "home", "Leon Draisaitl", 29, 32], ["2 14:10", "away", "Mikael Granlund", 64, 10], ["3 03:50", "home", "Connor McDavid", 97, 26], ["3 11:34", "home", "Kasperi Kapanen", 42, 8], ["3 19:18", "away", "Judd Caulfield", 28, 8]]},
+"edmonton-oilers-dallas-stars-2026-12-17": {"no": 557, "goals": [["1 06:41", "home", "Leon Draisaitl", 29, 30], ["1 16:25", "home", "Owen Michaels", 43, 4], ["2 00:49", "home", "Leon Draisaitl", 29, 31], ["3 02:05", "home", "Connor McDavid", 97, 23], ["3 03:54", "away", "Jason Robertson", 21, 18], ["3 16:20", "home", "Connor McDavid", 97, 24]]},
+"edmonton-oilers-utah-mammoth-2026-12-19": {"no": 569, "goals": [["1 08:25", "home", "Mathieu Joseph", 21, 7], ["2 17:16", "home", "Evan Bouchard", 2, 14], ["3 04:20", "away", "John Marino", 6, 3], ["3 12:36", "away", "John Marino", 6, 4], ["4 00:47", "home", "Connor McDavid", 97, 25]]},
+"florida-panthers-calgary-flames-2026-12-19": {"no": 568, "goals": [["1 04:18", "home", "Matthew Tkachuk", 19, 9], ["1 15:21", "home", "Carter Verhaeghe", 23, 14], ["1 17:13", "home", "Sam Reinhart", 13, 16], ["2 01:59", "away", "Matvei Gridin", 92, 7], ["2 13:17", "home", "Seth Jones", 3, 7]]},
+"florida-panthers-st-louis-blues-2026-12-21": {"no": 586, "goals": [["1 06:07", "away", "Pavel Buchnevich", 89, 8], ["1 08:13", "home", "Matthew Tkachuk", 19, 10], ["1 16:37", "home", "Gustav Forsling", 42, 4], ["1 18:05", "away", "Dylan Holloway", 81, 13], ["1 19:14", "away", "Jake Neighbours", 63, 10], ["2 08:09", "away", "Jimmy Snuggerud", 21, 21], ["2 13:13", "home", "Sam Reinhart", 13, 17], ["2 19:18", "home", "Aleksander Barkov", 16, 4], ["3 02:06", "home", "Carter Verhaeghe", 23, 15], ["3 05:01", "away", "Robert Thomas", 18, 8], ["3 15:52", "away", "Connor McMichael", 77, 5], ["3 17:56", "away", "Colton Parayko", 55, 5]]},
+"los-angeles-kings-vancouver-canucks-2026-12-12": {"no": 525, "goals": [["1 05:28", "away", "Drew O'Connor", 18, 5], ["2 00:42", "home", "Alex Laferriere", 14, 11], ["2 06:28", "away", "Elias Pettersson", 25, 4], ["2 16:59", "home", "Adrian Kempe", 9, 9], ["3 14:22", "away", "Marco Rossi", 23, 8]]},
+"minnesota-wild-anaheim-ducks-2026-12-18": {"no": 564, "goals": [["1 09:16", "away", "Leo Carlsson", 91, 10], ["1 16:36", "home", "Ryan Hartman", 38, 7], ["1 19:22", "away", "Nico Myatovic", 48, 1], ["2 10:32", "home", "Matt Boldy", 12, 17], ["3 02:56", "home", "Joel Eriksson Ek", 14, 14]]},
+"minnesota-wild-los-angeles-kings-2026-12-22": {"no": 598},
+"minnesota-wild-montreal-canadiens-2026-12-19": {"no": 573, "goals": [["1 05:24", "away", "Cole Caufield", 13, 15], ["1 13:06", "away", "Nick Suzuki", 14, 14], ["2 16:40", "home", "Kirill Kaprizov", 97, 22], ["3 05:11", "home", "Bobby Brink", 10, 8], ["3 06:33", "away", "Alex Newhook", 15, 8], ["3 08:25", "home", "Kirill Kaprizov", 97, 23], ["4 00:36", "away", "Dylan Larkin", 89, 7]]},
+"minnesota-wild-toronto-maple-leafs-2026-12-15": {"no": 544, "goals": [["1 01:23", "home", "Ryan Hartman", 38, 5], ["1 09:05", "away", "John Tavares", 91, 7], ["1 17:20", "away", "Easton Cowan", 53, 10], ["3 18:33", "home", "Ryan Hartman", 38, 6], ["4 04:18", "home", "Blake Coleman", 20, 14]]},
+"minnesota-wild-winnipeg-jets-2026-12-12": {"no": 517, "goals": [["1 02:36", "away", "Mark Scheifele", 55, 13], ["1 11:44", "home", "Maxim Shabanov", 49, 12], ["1 12:23", "home", "Joel Eriksson Ek", 14, 13], ["3 14:48", "home", "Michael McCarron", 47, 7]]},
+"montreal-canadiens-edmonton-oilers-2026-12-14": {"no": 533, "goals": [["1 10:42", "home", "Noah Dobson", 53, 2], ["1 12:43", "away", "Connor McDavid", 97, 22], ["1 14:26", "home", "Dylan Larkin", 89, 6], ["1 16:43", "home", "Juraj Slafkovsky", 20, 7], ["2 08:18", "home", "Oliver Kapanen", 91, 6]]},
+"nashville-predators-seattle-kraken-2026-12-15": {"no": 543, "goals": [["1 01:08", "home", "Ryan O'Reilly", 90, 12], ["1 02:30", "away", "Adam Larsson", 6, 1], ["1 14:51", "away", "Vince Dunn", 29, 8], ["2 01:20", "away", "Jordan Eberle", 7, 11], ["2 13:48", "away", "Jordan Eberle", 7, 12], ["2 16:21", "home", "Jonathan Marchessault", 81, 10], ["3 06:35", "away", "Bobby McMann", 74, 5], ["3 07:16", "away", "Matthew Wood", 71, 6], ["3 09:50", "away", "Matty Beniers", 10, 10], ["3 14:24", "away", "Matty Beniers", 10, 11]]},
+"nashville-predators-winnipeg-jets-2026-12-22": {"no": 596},
+"new-jersey-devils-boston-bruins-2026-12-19": {"no": 567, "goals": [["1 04:24", "away", "JJ Peterka", 10, 11], ["1 09:20", "home", "Arseny Gritsyuk", 81, 15], ["1 12:35", "home", "Nico Hischier", 13, 19], ["2 07:24", "home", "Anthony Mantha", 39, 6], ["2 16:42", "home", "Luke Hughes", 43, 14], ["3 16:39", "away", "Jonathan Aspirot", 45, 2], ["3 19:51", "home", "Jack Hughes", 86, 17]]},
+"new-jersey-devils-nashville-predators-2026-12-20": {"no": 581, "goals": [["1 04:10", "home", "Timo Meier", 28, 15], ["2 07:23", "away", "Adam Wilsby", 2, 3], ["2 11:06", "home", "Timo Meier", 28, 16], ["3 09:17", "away", "Nils Hoglander", 21, 7], ["3 12:09", "away", "Shane Wright", 15, 6]]},
+"new-jersey-devils-new-york-rangers-2026-12-15": {"no": 539, "goals": [["1 05:11", "home", "Declan Chisholm", 47, 4], ["1 06:12", "home", "Arseny Gritsyuk", 81, 14], ["3 04:26", "away", "Alexis Lafreniere", 13, 12], ["3 12:14", "away", "Tye Kartye", 24, 10], ["3 19:47", "away", "Mika Zibanejad", 93, 11]]},
+"new-jersey-devils-toronto-maple-leafs-2026-12-17": {"no": 553, "goals": [["1 03:22", "home", "Nico Hischier", 13, 18], ["2 08:57", "home", "Connor Brown", 16, 14], ["3 19:56", "away", "Kirill Marchenko", 86, 7]]},
+"new-york-islanders-boston-bruins-2026-12-22": {"no": 591},
+"new-york-islanders-new-york-rangers-2026-12-20": {"no": 582, "goals": [["1 04:11", "away", "Gabe Perreault", 94, 8], ["2 03:53", "away", "Alexis Lafreniere", 13, 15], ["2 06:06", "home", "Matthew Schaefer", 48, 10], ["2 09:24", "home", "Quinn Finley", 12, 2], ["3 00:36", "home", "Jean-Gabriel Pageau", 44, 4], ["3 18:15", "away", "Alexis Lafreniere", 13, 16], ["4 01:47", "home", "Matthew Schaefer", 48, 11]]},
+"new-york-rangers-columbus-blue-jackets-2026-12-13": {"no": 528, "goals": [["1 04:36", "away", "Luca Del Bel Belluz", 93, 4], ["2 17:13", "home", "Will Cuylle", 50, 13], ["3 13:18", "home", "Vladimir Tarasenko", 91, 1]]},
+"new-york-rangers-nashville-predators-2026-12-18": {"no": 561, "goals": [["2 06:02", "away", "Adam Wilsby", 2, 2], ["2 11:16", "home", "Mika Zibanejad", 93, 12], ["2 18:10", "away", "Filip Forsberg", 9, 13], ["3 00:27", "away", "Jack Drury", 18, 4], ["3 10:05", "away", "Mavrik Bourque", 22, 4], ["3 17:10", "away", "Steven Stamkos", 91, 19]]},
+"new-york-rangers-new-jersey-devils-2026-12-22": {"no": 592},
+"ottawa-senators-buffalo-sabres-2026-12-14": {"no": 531, "goals": [["1 06:31", "home", "Claude Giroux", 28, 7], ["1 06:46", "home", "Tim Stutzle", 18, 18], ["2 03:22", "away", "Rasmus Dahlin", 26, 8], ["2 15:46", "home", "Tim Stutzle", 18, 19], ["2 18:34", "away", "Zach Benson", 6, 9], ["3 13:02", "away", "Jack Quinn", 22, 17], ["4 02:02", "away", "Konsta Helenius", 94, 4]]},
+"ottawa-senators-chicago-blackhawks-2026-12-18": {"no": 560, "goals": [["1 15:56", "away", "Tyler Bertuzzi", 59, 8], ["3 01:30", "away", "Oliver Moore", 11, 4], ["3 11:33", "away", "Artyom Levshunov", 55, 2], ["3 12:43", "home", "Andre Burakovsky", 95, 2], ["3 17:16", "away", "Oliver Moore", 11, 5], ["3 19:59", "away", "Teuvo Teravainen", 86, 6]]},
+"ottawa-senators-edmonton-oilers-2026-12-12": {"no": 520, "goals": [["4 01:07", "away", "Ryan Nugent-Hopkins", 93, 5]]},
+"philadelphia-flyers-calgary-flames-2026-12-11": {"no": 511, "goals": [["1 05:00", "home", "Owen Tippett", 74, 6], ["1 09:19", "home", "Tyson Foerster", 71, 7], ["2 14:45", "home", "Tyson Foerster", 71, 8], ["3 07:25", "home", "Tyson Foerster", 71, 9]]},
+"philadelphia-flyers-columbus-blue-jackets-2026-12-21": {"no": 587, "goals": [["1 03:53", "home", "Christian Dvorak", 22, 9], ["2 06:09", "home", "Cole Knuble", 54, 7], ["2 08:33", "away", "Adam Fantilli", 19, 11], ["2 18:12", "home", "Travis Konecny", 11, 8], ["3 08:38", "away", "Kent Johnson", 91, 11], ["3 19:23", "away", "Sean Monahan", 23, 2], ["4 02:18", "away", "Adam Fantilli", 19, 12]]},
+"philadelphia-flyers-detroit-red-wings-2026-12-18": {"no": 562, "goals": [["1 01:57", "away", "J.T. Compher", 37, 7], ["1 17:14", "home", "Christian Dvorak", 22, 7], ["2 03:22", "home", "Denver Barkey", 86, 7], ["2 11:52", "home", "Denver Barkey", 86, 8], ["2 14:58", "away", "Keegan Kolesar", 55, 3], ["3 00:25", "home", "Tyson Foerster", 71, 10], ["3 15:55", "home", "Trevor Zegras", 46, 7]]},
+"philadelphia-flyers-florida-panthers-2026-12-14": {"no": 532, "goals": [["1 15:24", "home", "Matvei Michkov", 39, 15], ["2 03:19", "home", "Trevor Zegras", 46, 6], ["2 09:28", "home", "Owen Tippett", 74, 7], ["2 10:21", "away", "Lars Eller", 20, 5], ["3 07:51", "away", "Sam Bennett", 9, 14], ["3 10:04", "away", "Seth Jones", 3, 6]]},
+"philadelphia-flyers-new-york-rangers-2026-12-16": {"no": 547, "goals": [["1 02:22", "home", "Matvei Michkov", 39, 16], ["1 19:49", "home", "Sean Couturier", 14, 3], ["2 02:19", "home", "Denver Barkey", 86, 6], ["3 11:23", "away", "Alexis Lafreniere", 13, 13], ["3 13:06", "away", "Alexis Lafreniere", 13, 14], ["3 19:43", "home", "Christian Dvorak", 22, 6]]},
+"pittsburgh-penguins-buffalo-sabres-2026-12-22": {"no": 593},
+"pittsburgh-penguins-los-angeles-kings-2026-12-17": {"no": 554, "goals": [["1 05:04", "home", "Atley Calvert", 84, 3], ["1 12:08", "away", "Adrian Kempe", 9, 10], ["1 14:13", "home", "Sidney Crosby", 87, 11], ["3 12:59", "away", "Kevin Fiala", 22, 3], ["4 04:45", "away", "Erik Haula", 56, 6]]},
+"pittsburgh-penguins-seattle-kraken-2026-12-18": {"no": 563, "goals": [["1 02:41", "home", "Hendrix Lapierre", 22, 6], ["1 11:03", "away", "Jordan Eberle", 7, 13], ["1 14:00", "home", "Tommy Novak", 18, 13], ["2 07:23", "away", "Jordan Eberle", 7, 14], ["2 16:46", "away", "Matty Beniers", 10, 12], ["2 18:36", "home", "Rutger McGroarty", 2, 4], ["3 02:57", "away", "Jacob Melanson", 63, 3], ["3 05:07", "home", "Erik Karlsson", 65, 5], ["4 01:52", "home", "Erik Karlsson", 65, 6]]},
+"pittsburgh-penguins-tampa-bay-lightning-2026-12-15": {"no": 540, "goals": [["1 09:41", "home", "Samuel Girard", 49, 5], ["1 17:02", "home", "Bryan Rust", 17, 4], ["2 08:42", "away", "Charle-Edouard D'Astous", 51, 5], ["2 11:28", "home", "Rickard Rakell", 67, 11], ["2 17:26", "home", "Ben Kindel", 81, 7], ["3 00:52", "home", "Erik Karlsson", 65, 4], ["3 01:30", "away", "Gage Goncalves", 93, 4], ["3 16:31", "home", "Tommy Novak", 18, 12]]},
+"san-jose-sharks-los-angeles-kings-2026-12-11": {"no": 513, "goals": [["1 03:49", "home", "Sam Dickinson", 6, 2], ["1 11:06", "away", "Alex Laferriere", 14, 10], ["2 07:57", "home", "Will Smith", 2, 12], ["2 08:08", "away", "Artemi Panarin", 10, 13], ["2 19:09", "home", "Michael Misa", 77, 7], ["3 11:00", "home", "Jacob Trouba", 65, 3], ["3 18:08", "home", "Ivar Stenberg", 41, 13]]},
+"san-jose-sharks-vancouver-canucks-2026-12-14": {"no": 535, "goals": [["1 01:50", "home", "Luca Cagnoni", 42, 2], ["1 15:20", "away", "Luke Schenn", 2, 1], ["1 19:13", "home", "Will Smith", 2, 13], ["2 03:57", "home", "Ivar Stenberg", 41, 14], ["3 04:23", "home", "Will Smith", 2, 14], ["3 17:09", "away", "Elias Pettersson", 40, 7], ["3 19:20", "home", "Kiefer Sherwood", 44, 4]]},
+"seattle-kraken-nashville-predators-2026-12-12": {"no": 526, "goals": [["1 02:53", "home", "Matthew Wood", 71, 5], ["1 06:46", "away", "Mavrik Bourque", 22, 3], ["1 14:58", "home", "Bobby McMann", 74, 4], ["3 16:38", "away", "Shane Wright", 15, 5], ["4 01:10", "away", "Alexander Kerfoot", 14, 4]]},
+"seattle-kraken-san-jose-sharks-2026-12-22": {"no": 599},
+"st-louis-blues-tampa-bay-lightning-2026-12-13": {"no": 530, "goals": [["1 00:58", "away", "Jake Guentzel", 59, 16], ["1 02:25", "home", "Jimmy Snuggerud", 21, 20], ["1 08:17", "home", "Dylan Holloway", 81, 11], ["2 01:03", "away", "Brayden Point", 21, 6], ["2 01:53", "away", "John Carlson", 74, 8], ["2 07:24", "away", "Jakob Pelletier", 22, 1], ["2 19:59", "away", "Gage Goncalves", 93, 3], ["3 04:07", "away", "Brayden Point", 21, 7], ["3 09:57", "away", "Ryan McDonagh", 27, 3]]},
+"st-louis-blues-winnipeg-jets-2026-12-15": {"no": 542, "goals": [["2 08:14", "away", "Alex Iafallo", 9, 6], ["2 13:15", "home", "Jonatan Berggren", 29, 6]]},
+"tampa-bay-lightning-calgary-flames-2026-12-17": {"no": 552, "goals": [["1 17:52", "home", "Jake Guentzel", 59, 17], ["2 03:29", "away", "Mikael Backlund", 11, 5], ["2 08:17", "away", "Martin Pospisil", 76, 7], ["2 18:46", "away", "Joel Farabee", 86, 13], ["3 11:53", "home", "Sam O'Reilly", 23, 4], ["3 19:04", "home", "Anthony Cirelli", 71, 8], ["4 03:38", "home", "Zemgus Girgensons", 28, 2]]},
+"tampa-bay-lightning-pittsburgh-penguins-2026-12-12": {"no": 516, "goals": [["2 14:23", "away", "Sidney Crosby", 87, 10], ["3 10:18", "home", "Jeffrey Viel", 25, 1]]},
+"tampa-bay-lightning-st-louis-blues-2026-12-22": {"no": 590},
+"toronto-maple-leafs-anaheim-ducks-2026-12-13": {"no": 529, "goals": [["1 19:11", "home", "Auston Matthews", 34, 16], ["1 19:34", "away", "Leo Carlsson", 91, 8], ["2 00:35", "away", "Judd Caulfield", 28, 7], ["2 18:26", "away", "Cutter Gauthier", 61, 28], ["3 07:43", "home", "Gavin McKenna", 92, 9], ["3 09:35", "home", "Jack Roslovic", 96, 11], ["3 13:51", "away", "Leo Carlsson", 91, 9]]},
+"toronto-maple-leafs-tampa-bay-lightning-2026-12-19": {"no": 570, "goals": [["1 14:07", "away", "Victor Hedman", 77, 5], ["1 18:53", "away", "Jake Guentzel", 59, 18], ["2 08:10", "home", "Darren Raddysh", 43, 3], ["2 18:32", "away", "Nikita Kucherov", 86, 11], ["3 17:12", "away", "Victor Hedman", 77, 6], ["3 17:57", "away", "Nikita Kucherov", 86, 12]]},
+"toronto-maple-leafs-vegas-golden-knights-2026-12-12": {"no": 519, "goals": [["2 00:29", "home", "Colton Sissons", 15, 5], ["2 06:46", "home", "William Nylander", 88, 12], ["2 16:14", "away", "Nic Dowd", 26, 2], ["2 17:28", "away", "Mark Stone", 61, 13], ["3 06:58", "home", "Morgan Rielly", 44, 3], ["3 18:56", "away", "Rasmus Andersson", 4, 4], ["4 03:51", "home", "John Tavares", 91, 6]]},
+"toronto-maple-leafs-washington-capitals-2026-12-21": {"no": 585, "goals": [["2 07:31", "away", "Ryan Leonard", 9, 14], ["2 11:37", "away", "Justin Sourdif", 34, 5], ["3 14:01", "away", "Ilya Protas", 62, 6]]},
+"utah-mammoth-carolina-hurricanes-2026-12-17": {"no": 558, "goals": [["2 05:25", "home", "Logan Cooley", 92, 18]]},
+"utah-mammoth-new-york-islanders-2026-12-15": {"no": 545, "goals": [["1 01:24", "away", "Brayden Schenn", 10, 8], ["2 02:25", "home", "Anders Lee", 72, 7], ["2 16:50", "home", "Nick Schmaltz", 8, 11], ["3 08:56", "away", "Bo Horvat", 14, 12], ["4 03:05", "away", "Bo Horvat", 14, 13]]},
+"vancouver-canucks-san-jose-sharks-2026-12-19": {"no": 575, "goals": [["1 09:59", "away", "Ivar Stenberg", 41, 15], ["2 06:01", "home", "Brendan Gallagher", 7, 2], ["2 19:03", "away", "Cam Lund", 46, 1]]},
+"vancouver-canucks-utah-mammoth-2026-12-21": {"no": 588, "goals": [["1 07:52", "home", "Jacob Quillan", 62, 1], ["2 05:46", "home", "Brock Boeser", 6, 9], ["2 18:52", "home", "Linus Karlsson", 94, 7], ["3 04:25", "home", "Jonathan Lekkerimaki", 88, 11], ["3 06:05", "away", "Dylan Guenther", 11, 11], ["3 17:51", "home", "Marco Rossi", 23, 9]]},
+"vegas-golden-knights-carolina-hurricanes-2026-12-21": {"no": 589, "goals": [["1 02:06", "home", "Mitch Marner", 93, 8], ["1 07:59", "home", "Mark Stone", 61, 14], ["1 09:53", "home", "Braeden Bowman", 42, 6], ["3 11:06", "away", "Seth Jarvis", 24, 6], ["3 19:47", "home", "Mitch Marner", 93, 9]]},
+"vegas-golden-knights-new-york-islanders-2026-12-18": {"no": 566, "goals": [["1 11:03", "away", "Emil Heineman", 51, 5], ["3 00:22", "home", "Tomas Hertl", 48, 13], ["3 10:51", "away", "Quinn Finley", 12, 1], ["3 14:19", "home", "Mitch Marner", 93, 7], ["4 02:41", "away", "Mathew Barzal", 13, 4]]},
+"vegas-golden-knights-san-jose-sharks-2026-12-16": {"no": 550, "goals": [["1 02:08", "home", "Jeremy Lauzon", 5, 3], ["1 07:13", "away", "Will Smith", 2, 15], ["1 10:25", "home", "Trevor Connelly", 24, 11], ["2 02:56", "away", "Kiefer Sherwood", 44, 5], ["2 10:01", "home", "Shea Theodore", 27, 5], ["3 00:18", "away", "Tyler Toffoli", 73, 10]]},
+"washington-capitals-detroit-red-wings-2026-12-17": {"no": 555, "goals": [["1 01:18", "away", "Alex DeBrincat", 93, 12], ["1 03:25", "away", "Lucas Raymond", 23, 13], ["2 07:26", "home", "Jordan Kyrou", 25, 6], ["3 07:03", "away", "Michael Brandsegg-Nygard", 28, 6], ["3 16:21", "away", "Marco Kasper", 92, 2]]},
+"washington-capitals-st-louis-blues-2026-12-19": {"no": 571, "goals": [["2 02:29", "away", "Connor McMichael", 77, 4], ["2 06:59", "home", "Dylan Strome", 17, 8], ["3 00:49", "away", "Robert Thomas", 18, 7], ["3 13:08", "home", "Ryan Leonard", 9, 13], ["3 16:50", "away", "Dylan Holloway", 81, 12], ["3 18:24", "away", "Aleksanteri Kaskimaki", 41, 3], ["3 18:58", "away", "Alexey Toropchenko", 13, 2]]},
+"winnipeg-jets-dallas-stars-2026-12-19": {"no": 574, "goals": [["1 06:04", "away", "Wyatt Johnston", 53, 14], ["1 12:17", "home", "Morgan Barron", 36, 10], ["2 09:20", "home", "Kyle Connor", 81, 26], ["2 10:11", "home", "Alex Iafallo", 9, 7], ["3 06:41", "away", "Wyatt Johnston", 53, 15], ["3 18:26", "home", "Gabriel Vilardi", 13, 8]]},
+"winnipeg-jets-dallas-stars-2026-12-20": {"no": 580, "goals": [["1 09:54", "away", "Jamie Benn", 14, 7], ["1 14:15", "away", "Sam Steel", 18, 2], ["2 13:25", "away", "Colin Blackwell", 15, 1], ["2 17:31", "home", "Cole Perfetti", 91, 12], ["3 04:46", "away", "Jamie Benn", 14, 8], ["3 05:47", "home", "Viggo Bjorck", 61, 3], ["3 18:08", "away", "Wyatt Johnston", 53, 16], ["3 19:09", "home", "Adam Lowry", 17, 8]]}
+};
+const CLUB_PEOPLE = {
+"Anaheim Ducks": {"captain": ["Mikael Granlund", "2026-10-02"], "gm": ["Pat Verbeek", "2022-02-03"], "retired": [[8, "Teemu Selanne"], [9, "Paul Kariya"], [27, "Scott Niedermayer"]]},
+"Boston Bruins": {"captain": ["David Pastrnak", "2026-09-29"], "gm": ["Don Sweeney", "2015-05-20"], "retired": [[2, "Eddie Shore"], [3, "Lionel Hitchman"], [4, "Bobby Orr"], [5, "Dit Clapper"], [7, "Phil Esposito"], [8, "Cam Neely"], [9, "Johnny Bucyk"], [15, "Milt Schmidt"], [16, "Rick Middleton"], [22, "Willie O’Ree"], [24, "Terry O’Reilly"], [33, "Zdeno Chara"], [37, "Patrice Bergeron"], [77, "Ray Bourque"]]},
+"Buffalo Sabres": {"captain": ["Rasmus Dahlin", "2024-12-20"], "gm": ["Jarmo Kekalainen", "2025-12-15"], "retired": [[2, "Tim Horton"], [7, "Rick Martin"], [11, "Gilbert Perreault"], [14, "Rene Robert"], [16, "Pat LaFontaine"], [18, "Danny Gare"], [30, "Ryan Miller"], [39, "Dominik Hasek"]]},
+"Calgary Flames": {"captain": ["Mikael Backlund", "2023-10-11"], "gm": ["Craig Conroy", "2023-05-23"], "retired": [[9, "Lanny McDonald"], [12, "Jarome Iginla"], [30, "Mike Vernon"], [34, "Miikka Kiprusoff"], [2, "Al MacInnis"], [25, "Joe Nieuwendyk"]]},
+"Carolina Hurricanes": {"captain": ["Jordan Staal", "2019-10-03"], "gm": ["Eric Tulsky", "2024-05-24"], "retired": [[2, "Glen Wesley"], [10, "Ron Francis"], [12, "Eric Staal"], [17, "Rod Brind’Amour"], [2, "Rick Ley"], [9, "Gordie Howe"], [19, "John McKenzie"]]},
+"Chicago Blackhawks": {"captain": ["Connor Bedard", "2026-09-29"], "gm": ["Kyle Davidson", "2021-10-26"], "retired": [[1, "Glenn Hall"], [3, "Pierre Pilote"], [3, "Keith Magnuson"], [7, "Chris Chelios"], [9, "Bobby Hull"], [18, "Denis Savard"], [21, "Stan Mikita"], [35, "Tony Esposito"], [81, "Marian Hossa"]]},
+"Colorado Avalanche": {"captain": ["Gabriel Landeskog", "2013-01-19"], "gm": ["Joe Sakic", "2026-06-02"], "retired": [[3, "J.C. Tremblay"], [8, "Marc Tardif"], [16, "Michel Goulet"], [19, "Joe Sakic"], [21, "Peter Forsberg"], [23, "Milan Hejduk"], [26, "Peter Stastny"], [33, "Patrick Roy"], [52, "Adam Foote"], [77, "Ray Bourque"]]},
+"Columbus Blue Jackets": {"captain": null, "gm": ["Don Waddell", "2024-05-28"], "retired": [[61, "Rick Nash"]]},
+"Dallas Stars": {"captain": ["Jamie Benn", "2013-10-03"], "gm": ["Jim Nill", "2013-04-29"], "retired": [[7, "Neal Broten"], [8, "Bill Goldsworthy"], [9, "Mike Modano"], [19, "Bill Masterton"], [26, "Jere Lehtinen"], [56, "Sergei Zubov"]]},
+"Detroit Red Wings": {"captain": null, "gm": ["Shawn Horcoff", "2026-09-15"], "retired": [[1, "Terry Sawchuk"], [4, "Red Kelly"], [5, "Nicklas Lidstrom"], [7, "Ted Lindsay"], [9, "Gordie Howe"], [10, "Alex Delvecchio"], [12, "Sid Abel"], [19, "Steve Yzerman"], [91, "Sergei Fedorov"]]},
+"Edmonton Oilers": {"captain": ["Connor McDavid", "2016-10-12"], "gm": ["Stan Bowman", "2024-07-24"], "retired": [[3, "Al Hamilton"], [4, "Kevin Lowe"], [7, "Paul Coffey"], [9, "Glenn Anderson"], [11, "Mark Messier"], [17, "Jari Kurri"], [31, "Grant Fuhr"], [99, "Wayne Gretzky"]]},
+"Florida Panthers": {"captain": ["Aleksander Barkov", "2018-10-06"], "gm": ["Bill Zito", "2020-09-02"], "retired": [[1, "Roberto Luongo"], [37, "H. Wayne Huizenga"], [93, "William A. Torrey"]]},
+"Los Angeles Kings": {"captain": ["Drew Doughty", "2026-09-30"], "gm": ["Ken Holland", "2025-05-14"], "retired": [[4, "Rob Blake"], [16, "Marcel Dionne"], [18, "Dave Taylor"], [20, "Luc Robitaille"], [23, "Dustin Brown"], [30, "Rogie Vachon"], [99, "Wayne Gretzky"]]},
+"Minnesota Wild": {"captain": ["Jared Spurgeon", "2021-01-14"], "gm": ["Bill Guerin", "2019-08-21"], "retired": [[9, "Mikko Koivu"]]},
+"Montreal Canadiens": {"captain": ["Nick Suzuki", "2022-10-12"], "gm": ["Kent Hughes", "2022-01-18"], "retired": [[1, "Jacques Plante"], [2, "Doug Harvey"], [3, "Butch Bouchard"], [4, "Jean Beliveau"], [5, "Bernie Geoffrion"], [5, "Guy Lapointe"], [7, "Howie Morenz"], [9, "Maurice Richard"], [10, "Guy Lafleur"], [12, "Dickie Moore"], [12, "Yvan Cournoyer"], [16, "Elmer Lach"], [16, "Henri Richard"], [18, "Serge Savard"], [19, "Larry Robinson"], [23, "Bob Gainey"], [29, "Ken Dryden"], [33, "Patrick Roy"]]},
+"Nashville Predators": {"captain": ["Roman Josi", "2017-10-05"], "gm": ["Chris MacFarland", "2026-06-02"], "retired": [[35, "Pekka Rinne"]]},
+"New Jersey Devils": {"captain": ["Nico Hischier", "2021-02-20"], "gm": ["Sunny Mehta", "2026-04-16"], "retired": [[3, "Ken Daneyko"], [4, "Scott Stevens"], [26, "Patrik Elias"], [27, "Scott Niedermayer"], [30, "Martin Brodeur"]]},
+"New York Islanders": {"captain": ["Bo Horvat", "2026-09-30"], "gm": ["Mathieu Darche", "2025-05-23"], "retired": [[5, "Denis Potvin"], [9, "Clark Gillies"], [19, "Bryan Trottier"], [22, "Mike Bossy"], [23, "Bobby Nystrom"], [27, "John Tonelli"], [31, "Billy Smith"], [91, "Butch Goring"]]},
+"New York Rangers": {"captain": ["J.T. Miller", "2025-10-07"], "gm": ["Chris Drury", "2021-05-05"], "retired": [[1, "Ed Giacomin"], [2, "Brian Leetch"], [3, "Harry Howell"], [7, "Rod Gilbert"], [9, "Andy Bathgate"], [9, "Adam Graves"], [11, "Vic Hadfield"], [11, "Mark Messier"], [19, "Jean Ratelle"], [30, "Henrik Lundqvist"], [35, "Mike Richter"]]},
+"Ottawa Senators": {"captain": ["Thomas Chabot", "2026-10-03"], "gm": ["Steve Staios", "2023-11-01"], "retired": [[4, "Chris Phillips"], [8, "Frank Finnigan"], [11, "Daniel Alfredsson"], [25, "Chris Neil"]]},
+"Philadelphia Flyers": {"captain": ["Sean Couturier", "2024-02-15"], "gm": ["Daniel Briere", "2023-03-10"], "retired": [[1, "Bernie Parent"], [2, "Mark Howe"], [4, "Barry Ashbee"], [7, "Bill Barber"], [16, "Bobby Clarke"], [88, "Eric Lindros"]]},
+"Pittsburgh Penguins": {"captain": ["Sidney Crosby", "2007-10-05"], "gm": ["Kyle Dubas", "2023-06-01"], "retired": [[21, "Michel Briere"], [66, "Mario Lemieux"], [68, "Jaromir Jagr"]]},
+"San Jose Sharks": {"captain": ["Macklin Celebrini", "2026-10-01"], "gm": ["Mike Grier", "2022-07-05"], "retired": [[12, "Patrick Marleau"], [19, "Joe Thornton"]]},
+"Seattle Kraken": {"captain": ["Jordan Eberle", "2024-10-08"], "gm": ["Jason Botterill", "2025-04-22"], "retired": []},
+"St. Louis Blues": {"captain": ["Robert Thomas", "2026-10-02"], "gm": ["Alexander Steen", "2026-06-30"], "retired": [[2, "Al MacInnis"], [3, "Bob Gassoff"], [5, "Bob Plager"], [8, "Barclay Plager"], [11, "Brian Sutter"], [16, "Brett Hull"], [24, "Bernie Federko"], [44, "Chris Pronger"]]},
+"Tampa Bay Lightning": {"captain": ["Victor Hedman", "2024-10-11"], "gm": ["Julien BriseBois", "2018-09-11"], "retired": [[4, "Vincent Lecavalier"], [26, "Martin St. Louis"]]},
+"Toronto Maple Leafs": {"captain": ["Auston Matthews", "2024-10-09"], "gm": ["John Chayka", "2026-05-03"], "retired": [[1, "Turk Broda"], [1, "Johnny Bower"], [4, "Hap Day"], [4, "Red Kelly"], [5, "Bill Barilko"], [6, "Ace Bailey"], [7, "King Clancy"], [7, "Tim Horton"], [9, "Charlie Conacher"], [9, "Ted Kennedy"], [10, "Syl Apps"], [10, "George Armstrong"], [13, "Mats Sundin"], [14, "Dave Keon"], [17, "Wendel Clark"], [21, "Borje Salming"], [27, "Frank Mahovlich"], [27, "Darryl Sittler"], [93, "Doug Gilmour"]]},
+"Utah Mammoth": {"captain": ["Clayton Keller", "2024-10-08"], "gm": ["Bill Armstrong", "2024-06-13"], "retired": []},
+"Vancouver Canucks": {"captain": null, "gm": ["Ryan Johnson", "2026-05-14"], "retired": [[10, "Pavel Bure"], [12, "Stan Smyl"], [16, "Trevor Linden"], [19, "Markus Naslund"], [22, "Daniel Sedin"], [33, "Henrik Sedin"]]},
+"Vegas Golden Knights": {"captain": ["Mark Stone", "2021-01-14"], "gm": ["Kelly McCrimmon", "2019-09-01"], "retired": []},
+"Washington Capitals": {"captain": ["Alex Ovechkin", "2010-01-05"], "gm": ["Chris Patrick", "2024-07-08"], "retired": [[5, "Rod Langway"], [7, "Yvon Labre"], [11, "Mike Gartner"], [32, "Dale Hunter"]]},
+"Winnipeg Jets": {"captain": ["Adam Lowry", "2023-10-11"], "gm": ["Kevin Cheveldayoff", "2011-06-08"], "retired": []}
+};
+;
 /* js/data/official.js */
 /* The official decode of each prepared match: default settings, frozen before kickoff by tools/check.py.
    The Track record and the Misses page use these, so every browser shows the same picks. */
@@ -5469,6 +5599,7 @@ function propsHTML(n) {
   const fac = p.factors.length ? p.factors.map(([b, e]) => e > 1 ? `${b}<sup>${e}</sup>` : b).join(' × ') : String(n);
   return `<div class="bign">${n}</div>${tag ? `<div class="ptag">${tag}</div>` : ''}${isL.length ? `<div class="muted">${isL.join(' · ')}</div>` : ''}
     <h3>Words equal to ${n}</h3>${eq.length ? `<ul>${eq.join('')}</ul>` : '<p class="muted small">None in this match or your library.</p>'}
+    ${gmDossierHTML(n)}
     ${inMatch.length ? `<h3>In this match</h3><ul>${inMatch.join('')}</ul>` : ''}
     <h3>Links</h3><ul>${GE.links(n, {}).map(l => `<li>${esc(l.t)} → ${nb(l.n)}</li>`).join('')}</ul>
     <h3>The ${GE.ord(n)}…</h3><table>${Object.entries(p.nth).filter(([, v]) => v != null).map(([k, v]) => `<tr><td>${k.replace(' #', '')}</td><td class="n">${nb(v)}</td></tr>`).join('')}</table>
@@ -6684,6 +6815,7 @@ function feedAddPost(h, id) {
   P[acc] = [id, ...arr].sort(feedNewest); feedPut(FEED_POSTS, P); return acc;
 }
 function renderFeed() {
+  renderPostCheck();
   const list = feedList(), P = feedPosts(), el = $('feedBody'); if (!el) return;
   if (feedSel !== 'all' && !list.includes(feedSel)) feedSel = 'all';
   const dark = document.documentElement.dataset.theme !== 'light';
@@ -8206,7 +8338,7 @@ function gcDay(g) {
   return gcUniq([{ ph: wd, what: 'weekday' }, { ph: { Sunday: 'Sun', Monday: 'Moon', Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' }[wd], what: `ruler of ${wd}` },
     { ph: `${mo} ${GE.ord(n)}`, what: 'match date' }, { ph: `${mo} ${n}`, what: 'match date' }, { ph: (g.phrases || [])[0], what: 'venue' }]);
 }
-const gcLib = () => gcUniq([...LIB_DEFAULT.map(ph => ({ ph, what: 'library' })), ...STORY_THEMES.flatMap(T => T.phrases.map(ph => ({ ph, what: T.name.split(' /')[0] })))]);
+const gcLib = () => gcUniq([...LIB_DEFAULT.map(ph => ({ ph, what: 'library' })), ...STORY_THEMES.flatMap(T => T.phrases.map(ph => ({ ph, what: T.name.split(/ \/| \(/)[0] })))]);
 const gcPairs = (A, B, ks) => { const out = []; for (const a of A) for (const b of B) { if (gcFold(a.ph).includes(gcFold(b.ph)) || gcFold(b.ph).includes(gcFold(a.ph))) continue; const s = gcShared(a.ph, b.ph, ks); if (s.n >= 2) out.push({ a, b, ...s }); } const top = p => Math.max(...p.hit.map(k => gcG(p.a.ph, k))); return out.sort((x, y) => y.n - x.n || top(y) - top(x)); };
 // double matches per team: its names against the match day, the venue, the officials and the library
 function doubleMatches(g, ks, off = []) {
@@ -8310,12 +8442,245 @@ function themeHTML() {
 }
 function doublesHTML() {
   const g = S.game, ks = storyCiphers(), D = doubleMatches(g, ks, matchOfficials(g)); if (!D.home.length && !D.away.length) return '';
-  return `<h3 class="pl-h">Double matches</h3><ul class="pl-list">${['home', 'away'].filter(sd => D[sd].length).map(sd => `<li class="pk-dbl"><span class="pl-k">Double</span><div><b>${esc(nm(sd))}</b>${gcSub(D[sd].slice(0, 5).map(p => `"${p.a.ph}" and "${p.b.ph}"${p.b.what && p.b.what !== 'library' ? ` (${p.b.what})` : ''} are both ${p.hit.map(k => `${gcG(p.a.ph, k)} (${cn(k)})`).join(' and ')}`))}</div></li>`).join('')}</ul>`;
+  return `<h3 class="pl-h">Double matches</h3><ul class="pl-list">${['home', 'away'].filter(sd => D[sd].length).map(sd => `<li class="pk-dbl"><span class="pl-k">Double</span><div><b>${esc(nm(sd))}</b>${gcSub(D[sd].slice(0, 5).map(gcSay))}</div></li>`).join('')}</ul>`;
 }
 function officialsHTML() {
   const g = S.game, ks = storyCiphers(), O = matchOfficials(g).map(o => ({ o, L: officialLinks(g, o, ks) })).sort((a, b) => b.L.reduce((s, l) => s + l.w, 0) - a.L.reduce((s, l) => s + l.w, 0)); if (!O.length) return '';
   return `<h3 class="pl-h">Officials</h3><ul class="pl-list">${O.map(({ o, L }) => `<li class="pk-off"><span class="pl-k">${esc(o.role)}</span><div><b>${esc(o.name)}${o.no ? `, no. ${+o.no}` : ''}</b>${L.length ? gcSub(L.slice(0, 4).map(l => (l.sd ? nm(l.sd) + ': ' : 'Match day: ') + l.t)) : '<span class="pl-l">No link</span>'}</div></li>`).join('')}</ul>`;
 }
+;
+/* js/app/codes-more.js */
+/* ---------- More number readings (display only, never change the pick) ----------
+   Plot: codes carried over from the last match day, the league's game number, spans between two people, captains, general
+   managers and retired numbers, and the read after the match. Elsewhere: number dossier (drawer), number of the day (Today),
+   post check (Feed). Data: js/data/match-facts.js (tools/match_facts.py) and officials.js. Every hit is an exact number. */
+const gmPre = g => PRESETS.find(p => p.game?.date === g.date && p.game.home?.name === g.home?.name && p.game.away?.name === g.away?.name);
+const gmFacts = g => { const p = gmPre(g); return (p && typeof MATCH_FACTS === 'object' && MATCH_FACTS[p.id]) || {}; };
+let gmResMap = null;
+const gmResult = id => { gmResMap = gmResMap || new Map((typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS : []).map(r => [r.id, r])); return gmResMap.get(id); };
+// numbers of the match day: the five date numerologies, its place in the year, the day and the date read as a number
+function gmDay(date) {
+  const t = GE.pd(date), d = new Date(t), M = d.getUTCMonth() + 1, D = d.getUTCDate(), N = new Map(), put = (n, l) => { if (!N.has(n)) N.set(n, l); };
+  GE.dateNums(t).forEach((x, i) => { if (x.kind === 'doy') put(x.n, /left/.test(x.t) ? `${x.n} days left in the year` : `day ${x.n} of the year`); else if (i < 5) put(x.n, `the date adds up to ${x.n}`); });
+  put(D, `the ${GE.ord(D)} of the month`); put(+`${M}${D}`, `the date ${M}/${D}`); put(+`${D}${M}`, `the date ${D}/${M}`); return N;
+}
+// the numbers a win gives a team: wins, record and points
+function gmWins(g, sd) {
+  const out = [], put = (n, t) => { if (n >= 10) out.push({ n, t }); }, has = v => v !== '' && v != null, P = SPORTS[g.sport]?.ptsWin || (g.sport === 'nhl' ? 2 : 3);
+  for (const r of (g.records || []).filter(r => r.side === sd && has(r.w))) {
+    const sp = r.split && r.split !== 'season' ? ` ${r.split}` : '', w = +r.w + 1;
+    put(w, `number ${w}${sp}`); if (has(r.l) && !/all-time/.test(r.split || '')) put(+`${w}${+r.l}`, `${w}-${+r.l}${sp}`); if (has(r.pts) && r.split === 'season') put(+r.pts + P, `${+r.pts + P} points`);
+  }
+  return out;
+}
+const gmVals = (words, ks) => words.flatMap(w => ks.map(k => ({ n: gcG(w.ph, k), t: `"${w.ph}" = ${gcG(w.ph, k)} (${cn(k)})` })));
+// where a number lands in a match: each team's names, the numbers a win gives it, and the day
+function gmLand(g, ks) {
+  const day = gmDay(g.date), V = {}, W = {};
+  for (const sd of ['home', 'away']) { V[sd] = gmVals(gcTeam(g, sd), ks); W[sd] = gmWins(g, sd); }
+  return n => { const o = []; for (const sd of ['home', 'away']) { for (const w of W[sd]) if (w.n === n) o.push({ sd, t: `a win is ${w.t}` }); if (n >= 20) for (const v of V[sd]) if (v.n === n) o.push({ sd, t: v.t }); } if (day.has(n)) o.push({ sd: null, t: day.get(n) }); return o; };
+}
+const gmWho = (g, h) => h.sd ? `${g[h.sd].name}: ${h.t}` : cap1(h.t);
+
+/* ---- codes carried over: numbers that came true for last match day's winners and stand on a team again ---- */
+function gmCameTrue(g, h, a, ks) {
+  if (h === a) return []; const w = h > a ? 'home' : 'away', day = gmDay(g.date), V = gmVals([...gcTeam(g, w), ...gcTeam(g, w === 'home' ? 'away' : 'home'), ...gcDay(g)], ks).filter(v => v.n >= 20), out = [];
+  for (const x of gmWins(g, w)) { const src = day.get(x.n) || V.find(v => v.n === x.n)?.t; if (src) out.push({ n: x.n, rec: x.t, src, team: g[w].name }); }
+  return out;
+}
+function gmCarried(L, g, ks) { // L: the earlier matches as { g, h, a }
+  const by = new Map(); for (const x of L) for (const c of gmCameTrue(x.g, x.h, x.a, ks)) { if (!by.has(c.n)) by.set(c.n, []); by.get(c.n).push(c); }
+  const day = gmDay(g.date), V = gmVals([...gcTeam(g, 'home'), ...gcTeam(g, 'away'), ...gcDay(g)], ks).filter(v => v.n >= 20);
+  return Object.fromEntries(['home', 'away'].map(sd => [sd, gmWins(g, sd).filter(x => by.has(x.n)).map(x => ({ ...x, then: by.get(x.n), src: day.get(x.n) || V.find(v => v.n === x.n)?.t || '' })).sort((p, q) => !!q.src - !!p.src || q.then.length - p.then.length || q.n - p.n)]));
+}
+function gmLastDay(g) {
+  const L = PRESETS.filter(p => p.game?.sport === g.sport && p.game.date < g.date && Date.parse(g.date) - Date.parse(p.game.date) <= 8 * 864e5 && gmResult(p.id)); if (!L.length) return { L: [] };
+  const date = L.map(p => p.game.date).sort().pop(); return { date, L: L.filter(p => p.game.date === date).map(p => ({ g: p.game, h: gmResult(p.id).h, a: gmResult(p.id).a })) };
+}
+/* ---- the league's own game number ---- */
+function gmLeague(g, no, ks) {
+  const land = gmLand(g, ks), out = land(no).map(h => gmWho(g, h));
+  for (const l of GE.links(no, { composites: S.set.composites })) if (l.n >= 10) for (const h of land(l.n)) out.push(`${l.t}. ${gmWho(g, h)}`);
+  return [...new Set(out)];
+}
+/* ---- spans between two people: coach and coach, each team's top scorer and the other goalie ---- */
+function gmPairs(g, ks) {
+  const P = (g.people || []).filter(p => p.name && /^\d{4}-\d\d-\d\d$/.test(p.born || '')), goalie = sd => P.find(p => p.side === sd && p.role === 'player' && p.gw != null && p.gw !== ''), coach = sd => P.find(p => p.side === sd && p.role === 'coach');
+  const top = sd => P.filter(p => p.side === sd && p.role === 'player' && !(p.gw != null && p.gw !== '')).sort((a, b) => (+b.gs || 0) - (+a.gs || 0))[0], land = gmLand(g, ks);
+  return [[coach('home'), coach('away'), 'the two coaches'], [top('home'), goalie('away'), 'top scorer and goalie'], [top('away'), goalie('home'), 'top scorer and goalie']].filter(([a, b]) => a && b && a.born !== b.born).map(([a, b, what]) => {
+    const [o, y] = a.born < b.born ? [a, b] : [b, a], hits = [], seen = new Set();
+    for (const s of GE.spansX(GE.pd(o.born), GE.pd(y.born))) if (s.n >= 10) for (const h of land(s.n)) { const t = `${s.t.replace(/^exactly /, '')} apart. ${gmWho(g, h)}`; if (!seen.has(t)) { seen.add(t); hits.push({ sd: h.sd, t }); } }
+    return { a: o, b: y, what, hits };
+  });
+}
+/* ---- captain, general manager and retired numbers ---- */
+function gmClub(g, sd, ks) {
+  const C = g.sport === 'nhl' && typeof CLUB_PEOPLE === 'object' ? CLUB_PEOPLE[g[sd]?.name] : null; if (!C) return [];
+  const land = gmLand(g, ks), ctx = gcUniq([...gcDay(g), ...gcTeam(g, sd === 'home' ? 'away' : 'home'), ...gcLib()]), day = gmDay(g.date), out = [];
+  for (const [k, role] of [['captain', 'Captain'], ['gm', 'General manager']]) {
+    if (!C[k]) continue; const [name, since] = C[k], L = [], t = GE.pd(g.date), s0 = GE.pd(since);
+    for (const p of gcPairs(gcUniq(gcNames(name)), ctx, ks).slice(0, 3)) L.push(gcSay(p));
+    if (s0 < t) for (const s of GE.spansX(s0, t)) if (s.n >= 10) for (const h of land(s.n)) L.push(`${s.t} in the post. ${gmWho(g, h)}`);
+    out.push({ role, name, L: [...new Set(L)] });
+  }
+  const W = gmWins(g, sd), R0 = [], small = new Map((g.records || []).filter(r => r.side === sd && r.w !== '' && r.w != null).map(r => [+r.w + 1, `number ${+r.w + 1}${r.split && r.split !== 'season' ? ` ${r.split}` : ''}`]));
+  for (const [n, name] of C.retired) { const w = small.get(n) || W.find(x => x.n === n)?.t; if (w) R0.push(`${n}, ${name}: a win is ${w}`); if (n >= 5 && day.has(n)) R0.push(`${n}, ${name}: ${day.get(n)}`); }
+  if (R0.length) out.push({ role: 'Retired', name: 'Retired numbers', L: R0 });
+  return out;
+}
+
+/* ---- after the match: which numbers the result, the first goal and its scorer landed on ---- */
+function gmAfter(g, ks) {
+  const p = gmPre(g), r = p && gmResult(p.id); if (!r) return null;
+  const f = gmFacts(g), rows = [], sc = `${r.h}-${r.a}`;
+  const nums = [[+`${r.h}${r.a}`, sc], [+`${r.a}${r.h}`, `${r.a}-${r.h}`], ...(r.h + r.a >= 10 ? [[r.h + r.a, `${r.h + r.a} goals`]] : [])].filter(([n]) => n >= 10);
+  const day = gmDay(g.date), names = gmVals([...gcTeam(g, 'home'), ...gcTeam(g, 'away')], ks), hit = n => [day.get(n), n >= 20 && names.find(v => v.n === n)?.t].filter(Boolean);
+  rows.push({ k: 'Score', b: `${g.home.name} ${sc} ${g.away.name}`, L: [...new Set(nums.flatMap(([n, l]) => hit(n).map(t => `${l} reads ${n}: ${t}`)))] });
+  if (r.h !== r.a) { const w = r.h > r.a ? 'home' : 'away', C = gmCameTrue(g, r.h, r.a, ks); rows.push({ k: 'Winner', b: g[w].name, L: [...new Map(C.map(c => [c.n + c.src, `The win was ${c.rec}: ${c.src}`])).values()].slice(0, 5) }); }
+  const G = (f.goals || [])[0];
+  if (G) {
+    const [at, sd, name, no, gn] = G, own = /own goal/.test(name), who = name.replace(/ \(own goal\)/, ''), m = /^(\d) (\d+):(\d+)$/.exec(at), L = [];
+    const min = m ? (m[1] - 1) * 20 + +m[2] + 1 : parseInt(at, 10), clock = m ? `${+m[2]}:${m[3]} of period ${m[1]}` : `minute ${at}`;
+    if (min >= 5) for (const t of hit(min)) L.push(`Minute ${min}: ${t}`);
+    if (m && +m[2] > 0) for (const t of hit(+`${+m[2]}${m[3]}`)) L.push(`${+m[2]}:${m[3]} on the clock: ${t}`);
+    if (no >= 5) for (const t of hit(no)) L.push(`He wears ${no}: ${t}`);
+    if (gn >= 5) for (const t of hit(gn)) L.push(`His goal number ${gn} of the season: ${t}`);
+    for (const q of gcPairs(gcUniq(gcNames(who)), gcUniq([...gcTeam(g, 'home'), ...gcTeam(g, 'away'), ...gcDay(g), ...gcLib()]), ks).slice(0, 3)) L.push(gcSay(q));
+    rows.push({ k: 'First goal', b: `${who}${own ? ' (own goal)' : ''}, ${g[sd].name}, ${clock}`, L: [...new Set(L)], who });
+  }
+  return { r, rows };
+}
+function gmAfterHTML() {
+  const g = S.game, A = gmAfter(g, storyCiphers()); if (!A) return '';
+  const o = A.r.h > A.r.a ? 'home' : A.r.h < A.r.a ? 'away' : 'draw', O = R.outcomes?.[o], m = O && mByPts(O.matches || []).filter(m => mPts(m) > 0)[0], fg = A.rows.find(x => x.who), i = fg ? R.scorers.findIndex(x => mFold(x.name) === mFold(fg.who)) : -1, L = [];
+  if (O) L.push(`The decode ranked this result ${R.ranked.indexOf(o) + 1} of ${R.ranked.length}, with ${pc(O.proj)}`);
+  if (m) L.push(`Its strongest link: ${m.e.t}${mHits(m)[0] ? `, ${mHits(m)[0].t}` : ''}`);
+  if (fg && R.scorers.length) L.push(i >= 0 ? `${fg.who} was ranked ${i + 1} of ${R.scorers.length} players` : `${fg.who} was not in the player list`);
+  return `<h3 class="pl-h">What the result landed on</h3><ul class="pl-list">${A.rows.map(x => gmLi(x.k, x.b, x.L, 6)).join('')}${gmLi('Before', 'In the decode before the match', L, 4)}</ul>`;
+}
+const gcSay = p => `"${p.a.ph}" and "${p.b.ph}"${p.b.what && p.b.what !== 'library' ? ` (${p.b.what})` : ''} are both ${p.hit.map(k => `${gcG(p.a.ph, k)} (${cn(k)})`).join(' and ')}`;
+const gmLi = (k, b, L, max = 4) => `<li class="pk-dbl"><span class="pl-k">${esc(k)}</span><div><b>${esc(b)}</b>${L.length ? gcSub(L.slice(0, max)) : '<span class="pl-l">No link</span>'}</div></li>`;
+function gmNumbersHTML() {
+  const g = S.game, ks = storyCiphers(), last = gmLastDay(g), no = gmFacts(g).no, out = [];
+  if (last.L.length) {
+    const C = gmCarried(last.L, g, ks), when = GE.fmt(GE.pd(last.date)).replace(/ \d{4}$/, '');
+    out.push(`<h3 class="pl-h">Codes carried over from ${esc(when)}</h3><ul class="pl-list">${['home', 'away'].map(sd => gmLi('Code', nm(sd), C[sd].map(x => { const T = [...new Map(x.then.map(c => [c.team, c])).values()]; return `${x.n}: ${T.slice(0, 2).map(c => `${c.team} won with it (${c.rec})`).join(', ')}${T.length > 2 ? ` and ${T.length - 2} more` : ''}. Now a win is ${x.t}${x.src ? `, and ${x.src}` : ''}`; }), 5)).join('')}</ul>`);
+  }
+  if (no) out.push(`<h3 class="pl-h">League game number</h3><ul class="pl-list">${gmLi('Game', `Game ${no} of the NHL season`, gmLeague(g, no, ks), 6)}</ul>`);
+  return out.join('') || '<p class="muted">No finished match day before this one yet.</p>';
+}
+function gmPeopleHTML() {
+  const g = S.game, ks = storyCiphers(), P = gmPairs(g, ks).filter(x => x.hits.length), club = ['home', 'away'].map(sd => [sd, gmClub(g, sd, ks).filter(x => x.L.length)]).filter(([, L]) => L.length);
+  return `${officialsHTML()}${club.map(([sd, L]) => `<h3 class="pl-h">${esc(nm(sd))}: captain, manager, retired numbers</h3><ul class="pl-list">${L.map(x => gmLi(x.role === 'General manager' ? 'GM' : x.role, x.name, x.L, 5)).join('')}</ul>`).join('')}
+    ${P.length ? `<h3 class="pl-h">Between two people</h3><ul class="pl-list">${P.map(x => gmLi('Span', `${x.a.name} and ${x.b.name}, ${x.what}`, x.hits.map(h => h.t), 5)).join('')}</ul>` : ''}` .trim() || '<p class="muted">No links for the people around this match yet.</p>';
+}
+
+/* ---- number dossier: the number across the whole site (shown in the number drawer) ---- */
+let gmAll = null;
+function gmIndex() {
+  if (gmAll) return gmAll; const T = new Map(), P = new Map();
+  for (const p of PRESETS) { const g = p.game; if (!g) continue;
+    for (const sd of ['home', 'away']) if (g[sd]?.name) T.set(g[sd].name, gcUniq([{ ph: g[sd].name }, ...String(g[sd].aliases || '').split(',').map(a => ({ ph: a.trim() }))]).map(x => x.ph));
+    for (const x of g.people || []) if (x.name) { const o = P.get(x.name); if (!o || o.date < g.date) P.set(x.name, { date: g.date, team: g[x.side]?.name || '', role: x.role, no: +x.jersey || 0 }); } }
+  return gmAll = { T, P };
+}
+function gmDossierHTML(n) {
+  const { T, P } = gmIndex(), ks = onCiphers().map(([k]) => k), ck = ph => ks.filter(k => gcG(ph, k) === n).map(cn).join(', '), sec = (h, L) => L.length ? `<h3>${h}</h3><ul>${L.slice(0, 8).join('')}</ul>${L.length > 8 ? `<details class="st-more"><summary>${L.length - 8} more</summary><ul>${L.slice(8, 60).join('')}</ul></details>` : ''}` : '';
+  const li = (b, m) => `<li><b>${esc(b)}</b>${m ? ` <span class="muted">${esc(m)}</span>` : ''}</li>`;
+  const teams = [...T].flatMap(([t, W]) => W.filter(ck).map(w => li(w === t ? t : `${w} (${t})`, ck(w))));
+  const ppl = [...P].flatMap(([p, x]) => { const a = ck(p), last = p.split(/\s+/).pop(), b = last !== p && ck(last); return a ? [li(p, `${a}, ${x.team}`)] : b ? [li(p, `"${last}" ${b}, ${x.team}`)] : []; });
+  const wear = [...P].filter(([, x]) => x.no === n).map(([p, x]) => li(p, x.team));
+  const ret = typeof CLUB_PEOPLE === 'object' ? Object.entries(CLUB_PEOPLE).flatMap(([t, c]) => c.retired.filter(([k]) => k === n).map(([, p]) => li(p, t))) : [];
+  const off = typeof OFFICIALS === 'object' ? [...new Map(Object.values(OFFICIALS).flat().filter(([p, , no]) => +no === n || ck(p)).map(([p, r, no]) => [p, li(p, +no === n ? `${r}, no. ${n}` : `${r}, ${ck(p)}`)])).values()] : [];
+  const ev = EVENTS_DEFAULT.map(e => Array.isArray(e) ? { name: e[0], date: e[1] } : e).filter(e => { const [, m, d] = e.date.split('-').map(Number); return +`${m}${d}` === n || +`${d}${m}` === n; }).map(e => li(e.name, e.date));
+  let up = 0, won = 0; const past = [];
+  for (const p of PRESETS) { const r = gmResult(p.id); if (!r || !p.game || r.h === r.a) continue; for (const sd of ['home', 'away']) { const w = gmWins(p.game, sd).find(x => x.n === n); if (!w) continue; up++; const ok = (r.h > r.a) === (sd === 'home'); won += ok; past.push([p.game.date, li(p.game[sd].name, `${p.game.date}, a win was ${w.t}: ${ok ? 'won' : 'lost'}`)]); } }
+  past.sort((a, b) => a[0] < b[0] ? 1 : -1);
+  return [sec('Teams', teams), sec('Players and coaches', ppl), sec(`Wears ${n}`, wear), sec(`Retired ${n}`, ret), sec('Officials', off), sec(`Events on ${n}`, ev), past.length ? `${sec(`On a win's number: won ${won} of ${up}`, past.map(x => x[1]))}` : ''].join('') || '<p class="muted small">Nothing on the site carries this number.</p>';
+}
+
+/* ---- number of the day (Today) ---- */
+function gmDayHTML(list) {
+  const date = list.find(x => x.t > Date.now())?.p.game.date || list[0]?.p.game.date; if (!date) return '';
+  const G = list.filter(x => x.p.game.date === date).map(x => x.p.game), ks = storyCiphers(), rows = [];
+  for (const [n, l] of gmDay(date)) { if (n < 10) continue; const who = new Map();
+    for (const g of G) for (const sd of ['home', 'away']) { const w = gmWins(g, sd).find(x => x.n === n), v = n >= 20 && gmVals(gcTeam(g, sd), ks).find(x => x.n === n); if (w) who.set(g[sd].name, `a win is ${w.t}`); else if (v) who.set(g[sd].name, v.t); }
+    rows.push({ n, l, who: [...who] }); }
+  rows.sort((a, b) => b.who.length - a.who.length || b.n - a.n); const x = rows[0]; if (!x?.who.length) return '';
+  const th = dayTheme(date, ks), rest = rows.slice(1).filter(r => r.who.length);
+  return `<section class="gm-day"><h2 class="td-h">Number of the day</h2><div class="gm-card"><div class="gm-big">${nb(x.n)}<span>${esc(cap1(x.l))}</span></div>
+    <ul class="gm-who">${x.who.slice(0, 6).map(([t, s]) => `<li><b>${esc(t)}</b><span>${esc(s)}</span></li>`).join('')}</ul>
+    <div class="gm-foot">${th ? `<span>Theme: <b>${esc(th.T.name)}</b></span>` : ''}${rest.slice(0, 4).map(r => `<span>${nb(r.n)} ${esc(r.who.slice(0, 3).map(w => w[0]).join(', '))}</span>`).join('')}</div></div></section>`;
+}
+;
+/* js/app/post-check.js */
+/* ---------- Post check (Feed): paste a decode and every claim in it is worked out again ----------
+   "A = 74", "A = 74 = B", "A = B", "7/26 = 726" and "Aug 24, 2026 to Dec 21, 2026 = 17 weeks" are checked in all ciphers;
+   other lines are left to the reader. Then every number is looked up in our own decode of the same match. Stays in this browser. */
+const pcMON = 'january february march april may june july august september october november december'.split(' ');
+const pcClean = s => s.replace(/[“”„"«»]/g, '').replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').replace(/^[\s\-–—•*:>]+|[\s:;,.!]+$/g, '').trim();
+const pcNum = s => /^#?\d{1,3}(,\d{3})+$|^#?\d+$/.test(s) ? +s.replace(/[#,]/g, '') : null;
+const pcCiph = (ph, n) => Object.keys(GE.CIPHERS).filter(k => GE.gem(ph, k) === n);
+const pcNames = ks => ks.slice(0, 3).map(k => GE.CIPHERS[k].name).join(', ') + (ks.length > 3 ? ` and ${ks.length - 3} more` : '');
+function pcDates(s, md) { // full dates in a line, in order; a day without a year takes the year before the match day
+  const out = [], add = (i, y, m, d) => { if (m >= 1 && m <= 12 && d >= 1 && d <= 31) { if (!y) { y = +md.slice(0, 4); if (`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}` > md) y--; } out.push({ i, t: Date.UTC(+y, m - 1, d) }); } };
+  for (const x of s.matchAll(/\b([A-Za-z]{3,9})\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (\d{4}))?\b/g)) { const m = pcMON.findIndex(k => k.startsWith(x[1].toLowerCase())); if (m >= 0) add(x.index, x[3], m + 1, +x[2]); }
+  for (const x of s.matchAll(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/g)) add(x.index, x[3], +x[1], +x[2]);
+  for (const x of s.matchAll(/\b(\d{4})-(\d\d)-(\d\d)\b/g)) add(x.index, x[1], +x[2], +x[3]);
+  return out.sort((a, b) => a.i - b.i).map(x => x.t);
+}
+function pcSpan(s, md) {
+  const u = /\b(\d[\d,]*)\s*(days?|weeks?|wks?|months?|years?|yrs?)\b/i.exec(s); if (!u) return null;
+  const D = pcDates(s, md); if (!D.length) return null; if (D.length === 1) D.push(GE.pd(md));
+  const n = +u[1].replace(/,/g, ''), f = u[2][0].toLowerCase(), [a, b] = D[0] < D[1] ? D : [D[1], D[0]]; if (a === b) return null;
+  const read = t => { const L = GE.spansX(a, t), x = L.find(x => x.form === f); return x ? x.n : null; }, days = GE.diff(a, b), from = `${GE.fmt(a)} to ${GE.fmt(b)}`;
+  if (read(b) === n) return { ok: true, t: `${from} is exactly ${n} ${u[2]}` };
+  if (read(b + GE.DAY) === n) return { ok: true, t: `${from} is ${n} ${u[2]} when the end day is counted` };
+  return { ok: false, t: `${from} is ${days} days${days % 7 ? `, ${Math.floor(days / 7)} weeks and ${days % 7} days` : `, exactly ${days / 7} weeks`}` };
+}
+function pcLine(line, md) {
+  const span = pcSpan(line, md); if (span) return [span];
+  const parts = line.split(/\s*(?:=|≠|→|<->|↔)\s*/).map(pcClean).filter(Boolean); if (parts.length < 2) return [];
+  const nums = [], phr = [];
+  for (const p of parts) { const L = p.split(/\s*(?:,|&|\/|\band\b)\s*/).map(pcNum); if (pcNum(p) != null) nums.push(pcNum(p)); else if (!/\d\/\d/.test(p) && L.length > 1 && L.every(n => n != null)) nums.push(...L); else phr.push(p.replace(/\s+(both|all|also)$/i, '').replace(/\s*\((?:[^)]*(?:ordinal|reduction|reverse|cipher)[^)]*)\)$/i, '')); }
+  const out = [], one = (ph, n) => {
+    const ks = pcCiph(ph, n); if (ks.length) return { ok: true, t: `"${ph}" = ${n} (${pcNames(ks)})` };
+    const d = /\b(\d{1,2})[\/-](\d{1,2})(?:-(\d{1,2}))?\b/.exec(ph); if (d && (+[d[1], d[2], d[3]].filter(Boolean).join('') === n || +`${d[2]}${d[1]}` === n)) return { ok: true, t: `${d[0]} reads ${n}` };
+    const L = ph.split(/\s*(?:,|&|\band\b)\s*/).filter(Boolean); if (L.length > 1 && L.every(x => pcCiph(x, n).length)) return { ok: true, t: L.map(x => `"${x}" = ${n} (${pcNames(pcCiph(x, n))})`).join('; ') };
+    const near = ['ord', 'red', 'rev', 'rred'].map(k => `${GE.gem(ph, k)} (${GE.CIPHERS[k].short})`).join(', '); return { ok: false, t: `"${ph}" is not ${n} in any of the ${Object.keys(GE.CIPHERS).length} ciphers. It is ${near}` };
+  };
+  if (nums.length) for (const p of phr) for (const n of nums) out.push(one(p, n));
+  else for (const b of phr.slice(1)) { const a = phr[0], ks = Object.keys(GE.CIPHERS).filter(k => GE.gem(a, k) > 0 && GE.gem(a, k) === GE.gem(b, k)); out.push(ks.length ? { ok: true, t: `"${a}" and "${b}" are both ${ks.slice(0, 3).map(k => `${GE.gem(a, k)} (${GE.CIPHERS[k].name})`).join(' and ')}` } : { ok: false, t: `"${a}" and "${b}" do not share a value in one cipher` }); }
+  return out;
+}
+// the match a post is about: both teams named, else one of them; the latest such match, else the one open now
+function pcMatch(txt) {
+  const T = ` ${txt.toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `, on = t => [t?.name, ...String(t?.aliases || '').split(',')].some(w => { w = String(w || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); return w.length > 3 && T.includes(` ${w} `); });
+  const L = PRESETS.filter(p => p.game).map(p => ({ p, n: on(p.game.home) + on(p.game.away) })).filter(x => x.n).sort((a, b) => b.n - a.n || (a.p.game.date < b.p.game.date ? 1 : -1)); return L[0]?.p || gmPre(S.game) || null;
+}
+function pcRun(txt) {
+  const p = pcMatch(txt), md = p?.game.date || S.game.date, lines = txt.split(/\n+/).map(s => s.trim()).filter(s => /[a-z0-9]/i.test(s)).slice(0, 80);
+  // in a line with a date span only the length of the span is looked up, not the days and years of its dates
+  return { p, rows: lines.map(l => ({ l, C: pcLine(l, md), N: pcSpan(l, md) ? [+/\b(\d[\d,]*)\s*(?:days?|weeks?|wks?|months?|years?|yrs?)\b/i.exec(l)[1].replace(/,/g, '')].filter(n => n >= 10) : [...new Set([...(l.match(/\d+(?:-\d+)+/g) || []).map(x => +x.replace(/-/g, '')), ...(l.match(/\b\d{1,2}\/\d{1,2}\b(?!\/)/g) || []).map(x => +x.replace('/', '')), ...(l.replace(/\d+(?:[-\/]\d+)+/g, ' ').match(/\d+/g) || []).map(Number)])].filter(n => n >= 10 && n < 100000) })) };
+}
+function pcHTML(X, D) {
+  const all = X.rows.flatMap(r => r.C), ok = all.filter(c => c.ok).length, g = X.p?.game;
+  const ours = n => { if (!D) return ''; const e = D.outs.flatMap(o => D.outcomes[o].entries.filter(e => e.n === n).map(e => e.t))[0], b = D.base.find(b => b.n === n); return e || b?.t || ''; };
+  return `<p class="pc-sum">${all.length ? `<b>${ok} of ${all.length}</b> claims are right` : 'No line has a claim to work out, such as "Name = 74"'}${g ? `. Match: ${esc(g.home.name)} vs ${esc(g.away.name)}, ${esc(g.date)}` : ''}</p>
+    <ul class="pc-list">${X.rows.map(r => { const o = r.N.map(n => [n, ours(n)]).filter(([, t]) => t).slice(0, 3), st = !r.C.length ? 'na' : r.C.every(c => c.ok) ? 'ok' : 'no';
+      return `<li class="${st}"><i aria-hidden="true">${st === 'ok' ? '✓' : st === 'no' ? '✗' : '·'}</i><div><b>${esc(r.l)}</b>${r.C.map(c => `<span${c.ok ? '' : ' class="bad"'}>${esc(c.t)}</span>`).join('')}${o.map(([n, t]) => `<small>${nb(n)} in our decode: ${esc(t)}</small>`).join('')}</div></li>`; }).join('')}</ul>`;
+}
+let pcSeq = 0;
+function renderPostCheck() {
+  const el = $('postCheck'); if (!el || el.childElementCount) return;
+  el.innerHTML = '<form class="card pc-card" data-postcheck><label class="fld"><span>Check a post</span><textarea name="t" rows="5" maxlength="8000" placeholder="Paste the text of a decode, one claim per line"></textarea></label><button type="submit">Check the numbers</button><div class="pc-out" aria-live="polite"></div></form>';
+}
+document.addEventListener('submit', e => {
+  const f = e.target.closest('[data-postcheck]'); if (!f) return; e.preventDefault(); const txt = f.t.value.trim(), out = f.querySelector('.pc-out'); if (!txt) { toast('Paste the text of a post first'); return; }
+  const X = pcRun(txt), id = ++pcSeq; out.innerHTML = pcHTML(X, null); if (!X.p) return;
+  const g = loadGame(clone(X.p.game)), keep = S.game; let st; S.game = g; try { st = engineSettings(); } finally { S.game = keep; }
+  analyzeAsync(g, st).then(D => { if (id === pcSeq && D?.outs) out.innerHTML = pcHTML(X, D); }).catch(() => {});
+});
 ;
 /* js/app/plot.js */
 /* ---------- Plot: story links that are tied to the teams (shown on its own; never changes the pick) ---------- */
@@ -8368,7 +8733,7 @@ function plotLinks() {
   }
   return out;
 }
-let plotOpen = false;
+let plotOpen = false, plTab = 'teams';
 function plotHTML() {
   const ready = !!R.__plotP; if (!ready) plotWarm();
   const L = ready ? plotLinks() : [], K = { event: 'Event', coach: 'Coach', name: 'Name' }, order = { event: 0, coach: 1, name: 2 };
@@ -8378,13 +8743,17 @@ function plotHTML() {
     <summary><span class="pl-t">Plot</span><span class="pl-c">${!ready ? '<i>reading…</i>' : (n => `<i>${n ? `${n} link${n > 1 ? 's' : ''}` : 'none found'}</i>`)(L.length + pk + ot)}</span></summary>
     <div class="pl-body">${plotOpen && ready ? plotBodyHTML(L, by, K) : ''}</div></details>`;
 }
-// the body (theme, team stories, double matches and officials, then player stories and first scorer) is only built when the box is opened
+// the body (in tabs: teams, players, the people around the match, numbers and, once it is played, the result) is only built when the box is opened
 function plotBodyHTML(L, by, K) {
-  return `${peakHTML()}${otHTML()}${themeHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
+  const teams = () => `${themeHTML()}${peakHTML()}${otHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
     ${by.map(({ o, rows }) => `<h3 style="--c:${OC[o]}">If ${esc(R.outcomes[o].label)}</h3><ul class="pl-list">${rows.map(x => `<li class="pk-${x.kind}">
       <span class="pl-k">${K[x.kind]}</span><div><b>${esc(x.rec)}</b><span class="pl-l">${esc(x.link)}</span><small>${esc(x.why)}</small></div></li>`).join('')}</ul>`).join('') || '<p class="muted">No story links for this match yet.</p>'}
-    ${doublesHTML()}${officialsHTML()}${storiesHTML()}${firstHTML()}`;
+    ${doublesHTML()}`;
+  const after = gmAfterHTML(), tabs = [['teams', 'Teams', teams], ['players', 'Players', () => storiesHTML() + firstHTML()], ['people', 'People', gmPeopleHTML], ['numbers', 'Numbers', gmNumbersHTML], ...(after ? [['after', 'After the match', () => after]] : [])];
+  const on = tabs.find(t => t[0] === plTab) || tabs[0];
+  return `<div class="pl-tabs" role="tablist" aria-label="Plot">${tabs.map(t => `<button type="button" role="tab" data-pltab="${t[0]}" aria-selected="${t === on}">${t[1]}</button>`).join('')}</div><div role="tabpanel">${on[2]()}</div>`;
 }
+document.addEventListener('click', e => { const b = e.target.closest('[data-pltab]'); if (!b) return; plTab = b.dataset.pltab; const box = $('plotBox'), tmp = document.createElement('div'); tmp.innerHTML = plotHTML(); box.replaceWith(tmp.firstElementChild); $('plotBox').querySelector(`[data-pltab="${plTab}"]`)?.focus({ preventScroll: true }); });
 document.addEventListener('toggle', e => { if (e.target.id !== 'plotBox') return; plotOpen = e.target.open; const b = e.target.querySelector('.pl-body');
   if (plotOpen && b && !b.childElementCount && R?.__plotP) { const tmp = document.createElement('div'); tmp.innerHTML = plotHTML(); e.target.replaceWith(tmp.firstElementChild); } }, true);
 
@@ -8936,6 +9305,7 @@ function renderToday() {
   el.innerHTML = `
     <header class="td-head"><div><h1>Today's picks</h1><p>Gematria decodes for every NHL, European football and NFL game, made with your settings. Tap a game to see why.</p></div></header>
     ${typeof npHTML === 'function' ? npHTML() : ''}
+    ${gmDayHTML(list)}
     ${next ? `<section class="td-next"><h2 class="td-h">Next up</h2>${card(next, true)}</section>` : '<p class="empty">No games in the next day and a half.</p>'}
     ${bySport.map(([sp, a]) => `<section class="td-sec"><h2 class="td-h">${SPORT_ICON[sectionOf(sp)] || ''}${esc(isFootball(sp) ? SPORTS[sp].label : SECTIONS[sp])} <span class="muted">${a.length}</span></h2><div class="td-grid">${a.map(x => card(x)).join('')}</div></section>`).join('')}
     <section class="td-sec"><h2 class="td-h">Record so far</h2><div class="td-kpis">
