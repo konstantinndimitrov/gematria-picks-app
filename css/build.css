@@ -1701,6 +1701,15 @@ main,.strip{position:relative;z-index:1}
 .pk-foot .td-mixed{margin-left:6px}
 .dx-flag.mixed{color:#F2C46D;border-color:color-mix(in srgb,#F2C46D 40%,transparent);background:color-mix(in srgb,#F2C46D 10%,transparent)}
 html[data-theme=light] .td-mixed,html[data-theme=light] .dx-flag.mixed{color:#9A6A12}
+/* Season record (NHL): a plain reading under the decode's pick, quieter than the pick itself */
+.td-sr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding-top:12px;border-top:1px solid var(--line)}
+.td-sr b{font-size:15px;font-weight:600;color:var(--ink)}
+.sr-tag{font-size:12px;color:var(--ink-2)}
+.dx-stats .sr-stat{grid-column:1/-1}
+.dx-stats .sr-stat dd .num{color:var(--ink-2);font-weight:500}
+.dx-stats .sr-stat small{line-height:1.5}
+#srRec{margin-top:var(--s4)}
+#srRec:empty{display:none}
 /* css/decode.css */
 /* ---------- Decode page (js/app/decode-ui.js): header, verdict, past seasons, links ---------- */
 .hero2.dx{gap:var(--s5);padding:var(--s5) var(--s6) var(--s6)}
