@@ -45,7 +45,7 @@ function renderToday() {
     return `<button type="button" class="td-card${big ? ' td-big' : ''}" data-today="${esc(x.p.id)}">
       <div class="td-top"><span class="td-sp">${SPORT_ICON[sectionOf(sp)] || ''}${esc(SPORTS[sp]?.label || sp.toUpperCase())}</span><span class="td-when">${when}</span></div>
       <div class="td-teams"><span class="td-tm">${todayLogo(sp, h, 'td-logo')}<b>${esc(h)}${tiredMark(g, 'home')}</b>${num(lv?.hs, 0)}</span><span class="td-vs">vs</span><span class="td-tm">${todayLogo(sp, a, 'td-logo')}<b>${esc(a)}${tiredMark(g, 'away')}</b>${num(lv?.as, 1)}</span></div>
-      ${pickTxt}${srCardHTML(x, pk)}${extra}${big ? '<span class="td-open">Open the decode →</span>' : ''}</button>`;
+      ${pickTxt}${swCardHTML(x, pk)}${extra}${big ? '<span class="td-open">Open the decode →</span>' : ''}</button>`;
   };
   // record from the track record: clear picks and all top picks
   const done = (S.picks || []).filter(p => p.result && p.proj), tops = done.filter(p => pickTop(p, 10) === p.result).length;

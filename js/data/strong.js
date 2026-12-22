@@ -1,0 +1,374 @@
+/* Strong winner (NHL), written by tools/strong.py: p = the home team's share, at = when it was saved (null: worked out later). */
+const SW_DATA = {
+ "season": {
+  "n": 77,
+  "k": 59,
+  "games": 589
+ },
+ "games": {
+  "anaheim-ducks-vancouver-canucks-2026-12-16": {
+   "p": 0.6952,
+   "at": null
+  },
+  "anaheim-ducks-vegas-golden-knights-2026-12-22": {
+   "p": 0.5437,
+   "at": "2026-12-22T14:49:49Z"
+  },
+  "boston-bruins-florida-panthers-2026-12-15": {
+   "p": 0.6059,
+   "at": null
+  },
+  "boston-bruins-new-jersey-devils-2026-12-12": {
+   "p": 0.4829,
+   "at": null
+  },
+  "boston-bruins-philadelphia-flyers-2026-12-20": {
+   "p": 0.5162,
+   "at": null
+  },
+  "boston-bruins-st-louis-blues-2026-12-17": {
+   "p": 0.5749,
+   "at": null
+  },
+  "buffalo-sabres-anaheim-ducks-2026-12-12": {
+   "p": 0.5766,
+   "at": null
+  },
+  "buffalo-sabres-calgary-flames-2026-12-15": {
+   "p": 0.5675,
+   "at": null
+  },
+  "buffalo-sabres-los-angeles-kings-2026-12-20": {
+   "p": 0.6657,
+   "at": null
+  },
+  "buffalo-sabres-montreal-canadiens-2026-12-18": {
+   "p": 0.5373,
+   "at": null
+  },
+  "carolina-hurricanes-boston-bruins-2026-12-13": {
+   "p": 0.721,
+   "at": null
+  },
+  "carolina-hurricanes-new-york-islanders-2026-12-11": {
+   "p": 0.7665,
+   "at": null
+  },
+  "chicago-blackhawks-ottawa-senators-2026-12-20": {
+   "p": 0.3558,
+   "at": null
+  },
+  "chicago-blackhawks-utah-mammoth-2026-12-12": {
+   "p": 0.4086,
+   "at": null
+  },
+  "colorado-avalanche-carolina-hurricanes-2026-12-18": {
+   "p": 0.5629,
+   "at": null
+  },
+  "colorado-avalanche-new-york-islanders-2026-12-16": {
+   "p": 0.734,
+   "at": null
+  },
+  "colorado-avalanche-seattle-kraken-2026-12-20": {
+   "p": 0.7039,
+   "at": null
+  },
+  "colorado-avalanche-utah-mammoth-2026-12-14": {
+   "p": 0.6559,
+   "at": null
+  },
+  "colorado-avalanche-washington-capitals-2026-12-12": {
+   "p": 0.635,
+   "at": null
+  },
+  "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
+   "p": 0.3416,
+   "at": null
+  },
+  "columbus-blue-jackets-los-angeles-kings-2026-12-19": {
+   "p": 0.536,
+   "at": null
+  },
+  "columbus-blue-jackets-montreal-canadiens-2026-12-12": {
+   "p": 0.517,
+   "at": null
+  },
+  "columbus-blue-jackets-montreal-canadiens-2026-12-22": {
+   "p": 0.4173,
+   "at": "2026-12-22T14:49:49Z"
+  },
+  "columbus-blue-jackets-seattle-kraken-2026-12-17": {
+   "p": 0.5502,
+   "at": null
+  },
+  "dallas-stars-calgary-flames-2026-12-22": {
+   "p": 0.6944,
+   "at": "2026-12-22T14:49:49Z"
+  },
+  "dallas-stars-st-louis-blues-2026-12-12": {
+   "p": 0.5917,
+   "at": null
+  },
+  "dallas-stars-washington-capitals-2026-12-15": {
+   "p": 0.5802,
+   "at": null
+  },
+  "detroit-red-wings-florida-panthers-2026-12-12": {
+   "p": 0.3594,
+   "at": null
+  },
+  "detroit-red-wings-los-angeles-kings-2026-12-15": {
+   "p": 0.495,
+   "at": null
+  },
+  "detroit-red-wings-new-york-rangers-2026-12-11": {
+   "p": 0.499,
+   "at": null
+  },
+  "detroit-red-wings-tampa-bay-lightning-2026-12-20": {
+   "p": 0.4979,
+   "at": null
+  },
+  "detroit-red-wings-toronto-maple-leafs-2026-12-22": {
+   "p": 0.6403,
+   "at": "2026-12-22T14:49:49Z"
+  },
+  "edmonton-oilers-anaheim-ducks-2026-12-20": {
+   "p": 0.5842,
+   "at": null
+  },
+  "edmonton-oilers-dallas-stars-2026-12-17": {
+   "p": 0.5395,
+   "at": null
+  },
+  "edmonton-oilers-utah-mammoth-2026-12-19": {
+   "p": 0.6174,
+   "at": null
+  },
+  "florida-panthers-calgary-flames-2026-12-19": {
+   "p": 0.6576,
+   "at": null
+  },
+  "florida-panthers-st-louis-blues-2026-12-21": {
+   "p": 0.562,
+   "at": null
+  },
+  "los-angeles-kings-vancouver-canucks-2026-12-12": {
+   "p": 0.635,
+   "at": null
+  },
+  "minnesota-wild-anaheim-ducks-2026-12-18": {
+   "p": 0.65,
+   "at": null
+  },
+  "minnesota-wild-los-angeles-kings-2026-12-22": {
+   "p": 0.6623,
+   "at": "2026-12-22T14:49:49Z"
+  },
+  "minnesota-wild-montreal-canadiens-2026-12-19": {
+   "p": 0.6131,
+   "at": null
+  },
+  "minnesota-wild-toronto-maple-leafs-2026-12-15": {
+   "p": 0.6804,
+   "at": null
+  },
+  "minnesota-wild-winnipeg-jets-2026-12-12": {
+   "p": 0.6236,
+   "at": null
+  },
+  "montreal-canadiens-edmonton-oilers-2026-12-14": {
+   "p": 0.4549,
+   "at": null
+  },
+  "nashville-predators-seattle-kraken-2026-12-15": {
+   "p": 0.6069,
+   "at": null
+  },
+  "nashville-predators-winnipeg-jets-2026-12-22": {
+   "p": 0.5509,
+   "at": "2026-12-22T14:49:49Z"
+  },
+  "new-jersey-devils-boston-bruins-2026-12-19": {
+   "p": 0.6059,
+   "at": null
+  },
+  "new-jersey-devils-nashville-predators-2026-12-20": {
+   "p": 0.5619,
+   "at": null
+  },
+  "new-jersey-devils-new-york-rangers-2026-12-15": {
+   "p": 0.6537,
+   "at": null
+  },
+  "new-jersey-devils-toronto-maple-leafs-2026-12-17": {
+   "p": 0.6912,
+   "at": null
+  },
+  "new-york-islanders-boston-bruins-2026-12-22": {
+   "p": 0.5061,
+   "at": "2026-12-22T14:49:49Z"
+  },
+  "new-york-islanders-new-york-rangers-2026-12-20": {
+   "p": 0.5451,
+   "at": null
+  },
+  "new-york-rangers-columbus-blue-jackets-2026-12-13": {
+   "p": 0.6122,
+   "at": null
+  },
+  "new-york-rangers-nashville-predators-2026-12-18": {
+   "p": 0.5209,
+   "at": null
+  },
+  "new-york-rangers-new-jersey-devils-2026-12-22": {
+   "p": 0.4021,
+   "at": "2026-12-22T14:49:49Z"
+  },
+  "ottawa-senators-buffalo-sabres-2026-12-14": {
+   "p": 0.5941,
+   "at": null
+  },
+  "ottawa-senators-chicago-blackhawks-2026-12-18": {
+   "p": 0.7281,
+   "at": null
+  },
+  "ottawa-senators-edmonton-oilers-2026-12-12": {
+   "p": 0.5247,
+   "at": null
+  },
+  "philadelphia-flyers-calgary-flames-2026-12-11": {
+   "p": 0.628,
+   "at": null
+  },
+  "philadelphia-flyers-columbus-blue-jackets-2026-12-21": {
+   "p": 0.4666,
+   "at": null
+  },
+  "philadelphia-flyers-detroit-red-wings-2026-12-18": {
+   "p": 0.6202,
+   "at": null
+  },
+  "philadelphia-flyers-florida-panthers-2026-12-14": {
+   "p": 0.4435,
+   "at": null
+  },
+  "philadelphia-flyers-new-york-rangers-2026-12-16": {
+   "p": 0.5771,
+   "at": null
+  },
+  "pittsburgh-penguins-buffalo-sabres-2026-12-22": {
+   "p": 0.4767,
+   "at": "2026-12-22T14:49:49Z"
+  },
+  "pittsburgh-penguins-los-angeles-kings-2026-12-17": {
+   "p": 0.546,
+   "at": null
+  },
+  "pittsburgh-penguins-seattle-kraken-2026-12-18": {
+   "p": 0.5589,
+   "at": null
+  },
+  "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": {
+   "p": 0.4446,
+   "at": null
+  },
+  "san-jose-sharks-los-angeles-kings-2026-12-11": {
+   "p": 0.4387,
+   "at": null
+  },
+  "san-jose-sharks-vancouver-canucks-2026-12-14": {
+   "p": 0.625,
+   "at": null
+  },
+  "seattle-kraken-nashville-predators-2026-12-12": {
+   "p": 0.471,
+   "at": null
+  },
+  "seattle-kraken-san-jose-sharks-2026-12-22": {
+   "p": 0.5619,
+   "at": "2026-12-22T14:49:49Z"
+  },
+  "st-louis-blues-tampa-bay-lightning-2026-12-13": {
+   "p": 0.5056,
+   "at": null
+  },
+  "st-louis-blues-winnipeg-jets-2026-12-15": {
+   "p": 0.5471,
+   "at": null
+  },
+  "tampa-bay-lightning-calgary-flames-2026-12-17": {
+   "p": 0.6645,
+   "at": null
+  },
+  "tampa-bay-lightning-pittsburgh-penguins-2026-12-12": {
+   "p": 0.6247,
+   "at": null
+  },
+  "tampa-bay-lightning-st-louis-blues-2026-12-22": {
+   "p": 0.6343,
+   "at": "2026-12-22T14:49:49Z"
+  },
+  "toronto-maple-leafs-anaheim-ducks-2026-12-13": {
+   "p": 0.5118,
+   "at": null
+  },
+  "toronto-maple-leafs-tampa-bay-lightning-2026-12-19": {
+   "p": 0.4233,
+   "at": null
+  },
+  "toronto-maple-leafs-vegas-golden-knights-2026-12-12": {
+   "p": 0.43,
+   "at": null
+  },
+  "toronto-maple-leafs-washington-capitals-2026-12-21": {
+   "p": 0.4303,
+   "at": null
+  },
+  "utah-mammoth-carolina-hurricanes-2026-12-17": {
+   "p": 0.3633,
+   "at": null
+  },
+  "utah-mammoth-new-york-islanders-2026-12-15": {
+   "p": 0.4938,
+   "at": null
+  },
+  "vancouver-canucks-san-jose-sharks-2026-12-19": {
+   "p": 0.4238,
+   "at": null
+  },
+  "vancouver-canucks-utah-mammoth-2026-12-21": {
+   "p": 0.3315,
+   "at": null
+  },
+  "vegas-golden-knights-carolina-hurricanes-2026-12-21": {
+   "p": 0.3873,
+   "at": null
+  },
+  "vegas-golden-knights-new-york-islanders-2026-12-18": {
+   "p": 0.5909,
+   "at": null
+  },
+  "vegas-golden-knights-san-jose-sharks-2026-12-16": {
+   "p": 0.6641,
+   "at": null
+  },
+  "washington-capitals-detroit-red-wings-2026-12-17": {
+   "p": 0.6423,
+   "at": null
+  },
+  "washington-capitals-st-louis-blues-2026-12-19": {
+   "p": 0.5706,
+   "at": null
+  },
+  "winnipeg-jets-dallas-stars-2026-12-19": {
+   "p": 0.4611,
+   "at": null
+  },
+  "winnipeg-jets-dallas-stars-2026-12-20": {
+   "p": 0.474,
+   "at": null
+  }
+ }
+};
