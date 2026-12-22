@@ -82,7 +82,7 @@ function dxScoreHTML(R, c) {
   return `<dl class="dx-stats">
     <div class="h-stat"><dt>Score</dt><dd class="num">${R.scorePick ? esc(R.scorePick.label) : '–'}</dd></div>
     ${c.stat ? `<div class="h-stat"><dt>Scorer</dt><dd>${sp ? `<a href="#players" style="color:${OC[sp.side] || 'var(--ink)'}">${esc(sp.name)}</a>` : '–'}</dd>${solid.length ? `<small>Also solid: ${solid.map(x => esc(x.name)).join(', ')}</small>` : ''}</div>` : ''}
-    ${srDecodeHTML(R, S.game)}
+    ${swDecodeHTML(R, S.game)}
   </dl>`;
 }
 
