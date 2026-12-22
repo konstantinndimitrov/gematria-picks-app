@@ -1,7 +1,6 @@
 /* ===== Story tab: the decode as an article ===== */
 .story{max-width:860px;margin:0 auto;padding:var(--s2) 0 var(--s5)}
 .st-h{padding-bottom:var(--s5);margin-bottom:var(--s5);border-bottom:1px solid var(--line)}
-.st-kick{font-size:var(--t-12);font-weight:600;color:var(--c);letter-spacing:.01em}
 .st-h h2{font-size:clamp(26px,3.6vw,40px);line-height:1.1;letter-spacing:-.02em;margin:6px 0 var(--s2);font-weight:700}
 .st-dek{font-size:var(--t-16);color:var(--ink-2);margin:0;max-width:62ch}
 .st-sec{margin-bottom:var(--s6)}
@@ -25,5 +24,4 @@
 .st-feed{margin:var(--s3) 0 0;font-size:var(--t-13);font-weight:600;color:var(--ink-2)}
 .st-oth ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2);font-size:var(--t-14);color:var(--ink-2)}
 .st-oth .st-n{--c:var(--ink-2)}
-.dx-flag.key{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
 @media (max-width:700px){.st-key{flex-direction:column;gap:var(--s3)}.st-kn{grid-auto-flow:column;align-items:center;justify-content:start}.st-kn .st-n{min-width:60px;height:44px;font-size:22px}}

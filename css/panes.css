@@ -16,15 +16,14 @@
 /* ---- Story ---- */
 .st-h{border-bottom:0!important;position:relative;padding:var(--s5) var(--s5) var(--s5)!important;margin-bottom:var(--s5)!important;border-radius:var(--r3);
   background:radial-gradient(420px 160px at 0% 0%,color-mix(in srgb,var(--c,var(--accent)) 16%,transparent),transparent 70%),var(--glass);border:1px solid var(--edge)}
-.st-kick{font:500 11px/1 "Martian Mono",ui-monospace,monospace!important;letter-spacing:.14em;text-transform:uppercase}
 .st-h h2{background:linear-gradient(180deg,var(--ink),color-mix(in srgb,var(--ink) 70%,var(--c,var(--accent))));-webkit-background-clip:text;background-clip:text;color:transparent}
 .st-key{border:1px solid var(--edge)!important;background:var(--glass)!important;backdrop-filter:blur(6px);transition:border-color .25s,box-shadow .25s}
 @media (hover:hover) and (pointer:fine){.st-key:hover{border-color:color-mix(in srgb,var(--c,var(--accent)) 45%,var(--line))!important;box-shadow:0 10px 34px -18px color-mix(in srgb,var(--c,var(--accent)) 70%,transparent)}}
 .st-kn .st-n{width:72px!important;height:72px!important;min-width:0!important;border-radius:50%!important;font-size:26px!important}
 .st-kn span{font:500 10px/1 "Martian Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
 .st-kb ul{gap:4px!important}
-.st-kb li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--bg-2) 55%,transparent)}
-.st-kb em{display:inline-block;margin:0!important;padding:2px 8px;border-radius:999px;text-align:center;font-size:11px!important;background:color-mix(in srgb,var(--c,var(--accent)) 14%,transparent);border:1px solid color-mix(in srgb,var(--c,var(--accent)) 30%,transparent)}
+.st-kb li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:baseline;padding:4px 0}
+.st-kb em{margin:0!important;font-weight:500!important;color:var(--ink-3)!important}
 .st-feed{margin:10px 0 0!important;padding:8px 12px;border-radius:10px;font-weight:600;background:color-mix(in srgb,var(--c,var(--accent)) 10%,transparent);border-left:3px solid var(--c,var(--accent))}
 .st-oth ul{gap:8px!important}
 .st-oth li{padding:10px 14px;border-radius:12px;background:var(--glass);border:1px solid var(--line)}

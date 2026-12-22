@@ -100,12 +100,11 @@ function renderPrediction() {
   const tabs = [['story', 'Story'], ['why', 'Links'], ['map', 'Map'], ['mind', 'Mind map'], ['scores', 'Scores'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext) && (k !== 'mind' || S.set.mindMap !== false));
   if (!tabs.some(([k]) => k === dTab)) dTab = tabs[0][0];
   const pane = (k, inner) => `<div class="pane" data-pane="${k}" role="tabpanel"${dTab === k ? '' : ' hidden'}>${inner}</div>`;
-  const narrowNote = typeof missNarrow === 'function' && missNarrow().length ? `<p class="dx-note">Your settings are narrower than the official decode · <a href="#settings">Settings</a></p>` : '';
+  const checks = hasRec ? dxChecks(R) : [];
   body.innerHTML = `<section class="hero2 dx">
     ${dxHeadHTML(R, g)}
     ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}${dxWhyHTML(R)}${typeof moneyHTML === 'function' ? moneyHTML() : ''}
-      ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}
-      ${narrowNote}</div>
+      ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}</div>
       <div class="dx-right">${dxPastHTML(R)}${dxScoreHTML(R, c)}</div></div>` : `<div class="dx-left">${readout}</div>`}
   </section>
     ${hasRec ? plotHTML() : ''}
@@ -117,6 +116,7 @@ function renderPrediction() {
     ${hasRec && hasNext ? pane('chain', '<div id="chainBox"></div>') : ''}
     ${hasRec ? pane('scores', R.scoresAll?.length ? scoreMap() : '<p class="muted">No scores decoded.</p>') : ''}
     ${pane('more', `<div class="dx-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    ${checks.length ? more('Checks on this pick', checks.length, dxChecksHTML(checks)) : ''}
     ${why.length ? more('Key findings, as sentences', why.length, why.map(fRow).join('')) : ''}
     ${c.stat && R.scorers.length ? more('Goalscorers', null, R.scorers.slice(0, 5).map(p => { const [w, cl] = sword(p.z); return `<div class="p"><div><b>${esc(p.name)}</b> <span class="muted small">${esc(nm(p.side))}</span></div><span class="sw ${cl}">${w}</span></div>`; }).join('') + '<a href="#players" class="link">All players</a>') : ''}
     ${R.teamLinks?.length ? more('Team names, one link away', R.teamLinks.length, R.teamLinks.map(fRow).join('')) : ''}
