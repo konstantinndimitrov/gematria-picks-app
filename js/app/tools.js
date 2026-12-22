@@ -48,11 +48,15 @@ let dcDay = today(); const dcRoll = () => { if (dcDay === today()) return; dcDay
 document.addEventListener('visibilitychange', () => { if (!document.hidden) dcRoll(); }); setInterval(dcRoll, 60e3);
 $('tool-dates').addEventListener('click', e => { if (e.target.id === 'dcSwap') { [S.dc.a, S.dc.b] = [S.dc.b, S.dc.a]; S.dc.aMine = S.dc.bMine = true; renderDates(); persist(); } });
 function renderLib() {
-  $('libUse').checked = !!S.set.useLib;
+  $('libUse').checked = !!S.set.useLib; $('libGen').checked = S.set.skipGeneric !== false;
+  { const g = (S.set.library || []).filter(genericPhrase), k = g.filter(p => libSkips(S.set, p)).length; $('libGenNote').textContent = g.length ? `${g.length} generic, ${k} skipped` : 'none in your list'; }
+  const gen = p => { const why = genericPhrase(p); return why && S.set.skipGeneric !== false ? ` <span class="muted small">${why}</span> <button class="link" data-libkeep="${esc(p)}">${libSkips(S.set, p) ? 'Skipped · use anyway' : 'Used · skip'}</button>` : ''; };
   const cs = onCiphers(), f = $('libFind').value.trim(), fn = f === '' ? null : +f;
   const rows = (S.set.library || []).map((p, i) => [p, i, cs.map(([k]) => GE.gem(p, k))]).filter(([, , v]) => fn == null || v.includes(fn));
-  $('libTable').innerHTML = `<thead><tr><th>Phrase</th>${cs.map(([, x]) => `<th class="n">${esc(x.short)}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map(([p, i, vals]) => `<tr><td>${esc(p)}</td>${vals.map(v => `<td class="n"${fn === v ? ' style="font-weight:700;color:var(--pri)"' : ''}>${nb(v)}</td>`).join('')}<td><button class="link" data-libdel="${i}">Remove</button></td></tr>`).join('') || `<tr><td colspan="${cs.length + 2}" class="empty">${fn == null ? 'The library is empty.' : `No phrase equals ${fn}.`}</td></tr>`}</tbody>`;
+  $('libTable').innerHTML = `<thead><tr><th>Phrase</th>${cs.map(([, x]) => `<th class="n">${esc(x.short)}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map(([p, i, vals]) => `<tr><td>${esc(p)}${gen(p)}</td>${vals.map(v => `<td class="n"${fn === v ? ' style="font-weight:700;color:var(--pri)"' : ''}>${nb(v)}</td>`).join('')}<td><button class="link" data-libdel="${i}">Remove</button></td></tr>`).join('') || `<tr><td colspan="${cs.length + 2}" class="empty">${fn == null ? 'The library is empty.' : `No phrase equals ${fn}.`}</td></tr>`}</tbody>`;
 }
+$('libGen').addEventListener('change', e => { S.set.skipGeneric = e.target.checked; renderLib(); touch(); });
+$('libTable').addEventListener('click', e => { const b = e.target.closest('[data-libkeep]'); if (!b) return; const k = b.dataset.libkeep.toLowerCase(), l = S.set.libKeep || []; S.set.libKeep = l.includes(k) ? l.filter(x => x !== k) : [...l, k]; renderLib(); touch(); });
 $('libUse').addEventListener('change', e => { S.set.useLib = e.target.checked; touch(); });
 const libAdd = () => { const v = $('libNew').value.trim(); if (!v) return; S.set.library = S.set.library || []; if (!S.set.library.some(x => x.toLowerCase() === v.toLowerCase())) S.set.library.push(v); $('libNew').value = ''; renderLib(); touch(); };
 $('libAdd').addEventListener('click', libAdd);

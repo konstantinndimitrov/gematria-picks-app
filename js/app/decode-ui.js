@@ -19,27 +19,32 @@ function dxHeadHTML(R, g) {
 // verdict: the pick, one bar split by share, then score, scorer and the actions
 function dxVerdictHTML(R, c) {
   const top = R.outcomes[R.ranked[0]], lead = R.lean ? R.outcomes[R.lean] : null, sp = R.scorerPick, ncr = noClearRead();
-  const E = { outs: R.outs, proj: Object.fromEntries(R.outs.map(o => [o, R.outcomes[o].proj])), z: Object.fromEntries(R.outs.map(o => [o, R.outcomes[o].z])) };
-  const flags = [mixedOf(E) ? '<span class="dx-flag mixed">Mixed: the decode is split, no side stands out</span>' : '', !lead ? `<span class="dx-flag">No clear lean${R.outcomes.draw && R.outcomes.draw.proj > top.proj ? ` · draw needs a ${S.set.drawGap ?? 10}-point lead` : ''}</span>` : '',
-    ncr ? `<span class="dx-flag warn ncr" title="Display only: the pick itself is unchanged">No clear read: ${esc(ncr)}</span>` : '', ...dxSwapFlags(R), keyFlag(R)].join('');
+  const flags = [!lead ? `<span class="dx-flag mixed">Pass: ${esc((R.passWhy || []).join(', ') || 'too close')}</span>` : '', !lead && R.outcomes.draw && R.outcomes.draw.proj > top.proj ? `<span class="dx-flag">Draw needs a ${S.set.drawGap ?? 10}-point lead</span>` : '',
+    ncr && lead ? `<span class="dx-flag warn ncr" title="Display only: the pick itself is unchanged">No clear read: ${esc(ncr)}</span>` : '', ...dxSwapFlags(R), keyFlag(R)].join('');
   const order = R.outs.slice().sort((a, b) => ({ home: 0, draw: 1, away: 2 })[a] - ({ home: 0, draw: 1, away: 2 })[b]);
   const seg = order.map(o => { const x = R.outcomes[o]; return `<button class="dx-seg${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]};--w:${Math.max(x.proj, 0.06).toFixed(3)}" data-why="${o}" aria-pressed="${whyTab === o}" aria-label="${esc(x.label)}: ${pc(x.proj)}">
       <b class="num" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b></button>`; }).join('');
   const leg = order.map(o => `<span class="dx-lg" style="--c:${OC[o]}"><i></i>${esc(R.outcomes[o].label)}</span>`).join('');
   return `<div class="dx-verdict">
-    <div class="h-stat dx-pick"><span class="dx-k">${lead ? GEO.yantra(OC[R.lean]) : ''}Pick</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
+    <div class="h-stat dx-pick"><span class="dx-k">${lead ? GEO.yantra(OC[R.lean]) : ''}${lead ? 'Pick' : 'Closest'}</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
     <div class="dx-bar" role="group" aria-label="Share of the decode">${seg}</div>
     <div class="dx-legend">${leg}</div>
   </div>`;
 }
 /* ---------- Why this pick: three short lines at the top (the two strongest links, then how far ahead it is).
    The full lists stay in the tabs below. Static: no motion near the pick. ---------- */
+// each result's own weighted total against its own chance level (what the pass margin compares)
+function dxTotalsHTML(R) {
+  if (!(R.outcomes[R.ranked[0]].lift > 0)) return '';
+  const pct = x => { const v = Math.round((x - 1) * 100); return `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}%`; }, c = R.outcomes[R.ranked[0]].confluence;
+  return `<li><span class="dw-n num">${pct(R.outcomes[R.ranked[0]].lift)}</span><span>Weighted totals against chance: ${R.ranked.map(o => { const x = R.outcomes[o]; return `<b>${esc(x.label.replace(/ win$/, ''))}</b> ${Math.round(x.wsum)} (${pct(x.lift)})`; }).join(', ')}.</span></li>${c ? `<li><span class="dw-n num">${nb(c.n)}</span><span>Confirmed by two ciphers: ${esc(c.a)} and ${esc(c.b)}.</span></li>` : ''}`;
+}
 function dxWhyHTML(R) {
   const o = R.lean || R.ranked[0], x = R.outcomes[o], rest = R.ranked.filter(k => k !== o), nx = rest.length ? R.outcomes[rest[0]] : null;
   const ms = mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 2); if (!ms.length) return '';
   const line = m => { const h = mHits(m)[0]; return `<li><span class="dw-n num">${nb(m.e.n)}</span><span><b>${esc(m.e.t)}</b>${h ? ` <span class="dw-eq">meets</span> ${dxHit(h)}` : ''}</span></li>`; };
-  const gap = nx ? `<li><span class="dw-n num">${pc(x.proj)}</span><span>${R.lean ? `Ahead of ${esc(nx.label)} (${pc(nx.proj)})` : `Too close to ${esc(nx.label)} (${pc(nx.proj)}) for a clear lean`}: ${x.matched} of ${x.total} of its numbers linked, ${nx.matched} of ${nx.total} for the other.</span></li>` : '';
-  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}${gap}</ol><button type="button" class="dw-more" data-dtab-go="why">All links →</button></section>`;
+  const gap = nx ? `<li><span class="dw-n num">${pc(x.proj)}</span><span>${R.lean ? `Ahead of ${esc(nx.label)} (${pc(nx.proj)})` : `Too close to ${esc(nx.label)} (${pc(nx.proj)}) to recommend`}: ${x.matched} of ${x.total} of its numbers linked, ${nx.matched} of ${nx.total} for the other.</span></li>` : '';
+  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}${gap}${dxTotalsHTML(R)}</ol><button type="button" class="dw-more" data-dtab-go="why">All links →</button></section>`;
 }
 /* ---------- Swap check: two markers, never change the shares ----------
    Flip: the decode's top result is also the side with 60%+ of the public money, so the other side is marked.
