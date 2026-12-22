@@ -40,3 +40,5 @@
 
 .pk-ot .pl-k{color:#8fc7ff;background:rgba(143,199,255,.14);font-size:10px}
 :root[data-theme=light] .pk-ot .pl-k{color:#1f5f99}
+.pk-theme .pl-k,.pk-dbl .pl-k,.pk-off .pl-k{color:#B3BFE8;background:rgba(151,167,222,.14);font-size:10px;line-height:1.2;padding:4px 2px}
+:root[data-theme=light] :is(.pk-theme,.pk-dbl,.pk-off) .pl-k{color:#2f4594}
