@@ -8,6 +8,13 @@
 // a person is a coach or a player; files can say so, otherwise anyone with no playing stats is a coach
 const PLAYER_KEYS = ['careerDebut', 'careerFirstGoal', 'cg', 'debut', 'signed', 'firstGoal', 'gpClub', 'gsClub', 'jersey', 'gs', 'ga', 'gsVs', 'gaVs', 'gsVenue', 'gaVenue', 'lastGoal', 'lastVs', 'lastHome', 'lastAway', 'lastOther', 'tallies', 'gpVs'];
 const roleOf = p => p.role === 'coach' || p.role === 'player' ? p.role : PLAYER_KEYS.some(k => p[k] !== '' && p[k] != null) ? 'player' : 'coach';
+// NHL: which teams played the day before this match (from their last win and last loss)
+function playedYesterday(g) {
+  const out = { home: false, away: false }; if (g?.sport !== 'nhl' || !/^\d{4}-\d\d-\d\d$/.test(g.date || '')) return out;
+  const y = new Date(Date.parse(g.date + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10);
+  for (const sd of ['home', 'away']) out[sd] = g[sd]?.lastWin === y || g[sd]?.lastLoss === y;
+  return out;
+}
 function analyze(g, s) {
   const cips = Object.keys(CIPHERS).filter(k => s.ciphers[k]);
   const gt = pd(g.date);
@@ -506,6 +513,9 @@ function analyze(g, s) {
     if (topO.z < (s.minZ ?? 1)) passWhy.push('links no stronger than chance');
     if (margin < (s.passMargin ?? 10)) passWhy.push(`weighted total less than ${s.passMargin ?? 10}% ahead`);
     if (s.twoCiphers !== false && !topO.confluence) passWhy.push('no number confirmed by two ciphers');
+    // tired team: over three NHL seasons the decode's top result was right 43% of the time when only that team had played the day before, 50% otherwise
+    const ty = s.tiredPass !== false ? playedYesterday(g) : null, tp = ranked[0], op = tp === 'home' ? 'away' : 'home';
+    if (ty && ty[tp] && !ty[op]) passWhy.push(`${g[tp].name} played yesterday and ${g[op].name} didn't`);
   }
   const lean = topO?.entries.length && !passWhy.length ? ranked[0] : null, pass = !!topO?.entries.length && !lean;
 

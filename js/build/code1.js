@@ -307,6 +307,13 @@ const bln = t => 953 + Math.floor((t - BLN0) / (SYN * DAY));
 // a person is a coach or a player; files can say so, otherwise anyone with no playing stats is a coach
 const PLAYER_KEYS = ['careerDebut', 'careerFirstGoal', 'cg', 'debut', 'signed', 'firstGoal', 'gpClub', 'gsClub', 'jersey', 'gs', 'ga', 'gsVs', 'gaVs', 'gsVenue', 'gaVenue', 'lastGoal', 'lastVs', 'lastHome', 'lastAway', 'lastOther', 'tallies', 'gpVs'];
 const roleOf = p => p.role === 'coach' || p.role === 'player' ? p.role : PLAYER_KEYS.some(k => p[k] !== '' && p[k] != null) ? 'player' : 'coach';
+// NHL: which teams played the day before this match (from their last win and last loss)
+function playedYesterday(g) {
+  const out = { home: false, away: false }; if (g?.sport !== 'nhl' || !/^\d{4}-\d\d-\d\d$/.test(g.date || '')) return out;
+  const y = new Date(Date.parse(g.date + 'T00:00:00Z') - 864e5).toISOString().slice(0, 10);
+  for (const sd of ['home', 'away']) out[sd] = g[sd]?.lastWin === y || g[sd]?.lastLoss === y;
+  return out;
+}
 function analyze(g, s) {
   const cips = Object.keys(CIPHERS).filter(k => s.ciphers[k]);
   const gt = pd(g.date);
@@ -805,6 +812,9 @@ function analyze(g, s) {
     if (topO.z < (s.minZ ?? 1)) passWhy.push('links no stronger than chance');
     if (margin < (s.passMargin ?? 10)) passWhy.push(`weighted total less than ${s.passMargin ?? 10}% ahead`);
     if (s.twoCiphers !== false && !topO.confluence) passWhy.push('no number confirmed by two ciphers');
+    // tired team: over three NHL seasons the decode's top result was right 43% of the time when only that team had played the day before, 50% otherwise
+    const ty = s.tiredPass !== false ? playedYesterday(g) : null, tp = ranked[0], op = tp === 'home' ? 'away' : 'home';
+    if (ty && ty[tp] && !ty[op]) passWhy.push(`${g[tp].name} played yesterday and ${g[op].name} didn't`);
   }
   const lean = topO?.entries.length && !passWhy.length ? ranked[0] : null, pass = !!topO?.entries.length && !lean;
 
@@ -1182,7 +1192,7 @@ const lc1 = t => t.charAt(0).toLowerCase() + t.slice(1);
 ;
 /* js/engine/index.js */
 /* ===== Gematria engine: the public API the app uses ===== */
-const GE = { peakLinks, EV_GROUPS, numWords, nameForms, FORM_LABEL, bln, spansX, CIPHERS, CATS, SIGNS, gem, letters, analyze, sky, links, isPrime, ord, dateNums, props, durations, breakdown, anniv, spans, pd, fmt, diff, addM, DAY, MONTHS, WD };
+const GE = { peakLinks, EV_GROUPS, numWords, nameForms, FORM_LABEL, bln, spansX, CIPHERS, CATS, SIGNS, gem, letters, analyze, playedYesterday, sky, links, isPrime, ord, dateNums, props, durations, breakdown, anniv, spans, pd, fmt, diff, addM, DAY, MONTHS, WD };
 if (typeof module !== 'undefined') module.exports = GE;
 ;
 /* js/app/util.js */
@@ -1484,7 +1494,7 @@ const FIRST_PHRASES = ['First goal', 'First goal of the game', 'First Goal Score
 /* js/app/state.js */
 /* Default settings and app state */
 const DEF_SET = { birthLinks: true, nameTrans: true, playerWide: true, playerSpans: true, mindMap: true, tune: false, strengthMix: true, composites: true, goalPhrases: true, primeChain: true, teamUsesPlayers: false, teamUsesCoaches: true, useEvents: true, events: EVENTS_DEFAULT.map(e => ({ ...e })), evGroups: {}, chains: true, scoresOn: true, figurate: false, perm: false, ciphers: { ord: true, red: true, rev: true, rred: true }, cats: {}, hops: 1, concat: true, dropZeros: true, digitSum: false, mirror: false, inclusive: false, minNum: 8, margin: 2, scorerMargin: 2, learn: true, useLib: true, affinity: true, leanGap: 10, drawGap: 10, minZ: 1, scorerZ: 1.5, library: LIB_DEFAULT.slice(), nameForms: true, nameDay: true, twins: true, stories: true, myThemes: [], linkWeight: 0.75, peakW: 1, formDays: 45, clubsOn: true, clubs: JSON.parse(JSON.stringify(CLUBS_DEFAULT)), famous: FAMOUS_DEFAULT.map(f => ({ ...f })), seasonStarts: JSON.parse(JSON.stringify(SEASON_STARTS)), satMin: 300,
-  ruleConf: true, rarity: true, twoCiphers: true, passMargin: 10, evDecay: true, spanTiers: true, skipGeneric: true, libKeep: [] };
+  ruleConf: true, rarity: true, twoCiphers: true, tiredPass: true, passMargin: 10, evDecay: true, spanTiers: true, skipGeneric: true, libKeep: [] };
 const DEF_DC = { a: '', b: '', units: { d: true }, incl: false };
 
 let S = { game: blank('epl'), set: clone(DEF_SET), picks: [], dc: clone(DEF_DC) };
