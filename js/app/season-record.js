@@ -14,6 +14,8 @@ function srRead(g) {
   const share = top === 'home' ? home : 1 - home, even = Math.round(share * 100) <= 50;
   return { top, share, even, name: even ? 'Even' : name(top), home: txt(H), away: txt(A), homeName: name('home'), awayName: name('away') };
 }
+// NHL teams that played the day before are marked by their name
+const tiredMark = (g, side) => GE.playedYesterday(g)[side] ? '<small class="tired">Played yesterday</small>' : '';
 // one line for a card or the Decode page; pick = the decode's pick, null on a pass
 const srTag = (r, pick) => pick && !r.even ? `<span class="sr-tag">${pick === r.top ? 'Same as the decode' : 'Differs from the decode'}</span>` : '';
 function srCardHTML(x, pk) {
