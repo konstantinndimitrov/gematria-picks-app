@@ -89,7 +89,7 @@ function renderPlayerDetail() {
   const fdate = d => { const x = new Date(d + 'T12:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
   const one = st === 'goals' ? 'goal' : st.replace(/s$/, '');
   const facts = [who.gs !== '' && who.gs != null && `${who.gs} ${st} this season`, who.ga !== '' && who.ga != null && `${who.ga} career`, who.lastGoal && `Last ${one} ${fdate(who.lastGoal)}`, who.born && `Born ${fdate(who.born)}`].filter(Boolean);
-  const badge = R.scorerPick === p ? '<em class="ps-tag">Scorer pick</em>' : p.solid ? '<em class="ps-tag solid">Solid</em>' : p.form === false ? `<em class="ps-tag cold">${p.gs > 0 ? `No ${one} in ${p.drought} days` : `No ${one} this season`}</em>` : '';
+  const badge = R.scorerPick === p ? '<em class="ps-tag">' + scorerWord() + ' pick</em>' : p.solid ? '<em class="ps-tag solid">Solid</em>' : p.form === false ? `<em class="ps-tag cold">${p.gs > 0 ? `No ${one} in ${p.drought} days` : `No ${one} this season`}</em>` : '';
   const R2 = 30, C = 2 * Math.PI * R2;
   const ring = `<svg class="ps-ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${R2}" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="36" cy="36" r="${R2}" fill="none" stroke="var(--c)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C * p.pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/></svg>`;
   const tile = (lab, v, note) => `<div class="ps-tile"><span>${lab}</span><b class="num">${Math.round(v * 100)}</b><i style="--v:${Math.round(v * 100)}%"></i>${note ? `<small>${note}</small>` : ''}</div>`;

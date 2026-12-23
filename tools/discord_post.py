@@ -9,8 +9,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, 'data', 'discord-posted.json')
 SITE = 'https://konstantinndimitrov.github.io/gematria-picks-app/#today'
 TZ = ZoneInfo('Europe/Sofia')
-ICON = {'nhl': '🏒', 'epl': '⚽', 'laliga': '⚽', 'bundesliga': '⚽', 'seriea': '⚽', 'ligue1': '⚽', 'eredivisie': '⚽', 'nfl': '🏈', 'mlb': '⚾'}
-NAME = {'nhl': 'NHL', 'epl': 'Premier League', 'laliga': 'La Liga', 'bundesliga': 'Bundesliga', 'seriea': 'Serie A', 'ligue1': 'Ligue 1', 'eredivisie': 'Eredivisie', 'nfl': 'NFL', 'mlb': 'MLB'}
+ICON = {'nhl': '🏒', 'nba': '🏀', 'epl': '⚽', 'laliga': '⚽', 'bundesliga': '⚽', 'seriea': '⚽', 'ligue1': '⚽', 'eredivisie': '⚽', 'nfl': '🏈', 'mlb': '⚾'}
+NAME = {'nhl': 'NHL', 'nba': 'NBA', 'epl': 'Premier League', 'laliga': 'La Liga', 'bundesliga': 'Bundesliga', 'seriea': 'Serie A', 'ligue1': 'Ligue 1', 'eredivisie': 'Eredivisie', 'nfl': 'NFL', 'mlb': 'MLB'}
 DRY = '--dry' in sys.argv
 
 def js_obj(path, a, b):

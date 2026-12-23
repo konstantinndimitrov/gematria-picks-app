@@ -94,7 +94,7 @@ function renderPrediction() {
   const why = R.findings.filter((f, i, a) => a.findIndex(x => x.n === f.n && x.o === f.o) === i);
   const sp = R.scorerPick, more = (title, n, inner) => `<details class="more"><summary>${title}</summary><div class="more-in">${inner}</div></details>`;
   const bars = hasRec ? `<div class="rbars" role="group" aria-label="Result shares">${R.outs.map(o => { const x = R.outcomes[o]; return `<button class="rbar${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]}" data-why="${o}" aria-pressed="${whyTab === o}"><span class="nm">${esc(x.label)}</span><span class="pct" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</span><span class="meter"><span data-w="${(x.proj * 100).toFixed(1)}" data-wk="oc-${o}"></span></span></button>`; }).join('')}</div>
-    <dl class="sumrow">${R.scorePick ? `<div><dt>Score</dt><dd class="num">${esc(R.scorePick.label)}</dd></div>` : ''}${c.stat ? `<div><dt>Scorer</dt><dd>${sp ? `<a href="#players">${esc(sp.name)}</a>` : '<span class="muted">none clear</span>'}</dd></div>` : ''}</dl>` : '';
+    <dl class="sumrow">${R.scorePick ? `<div><dt>Score</dt><dd class="num">${esc(R.scorePick.label)}</dd></div>` : ''}${c.stat ? `<div><dt>${scorerWord()}</dt><dd>${sp ? `<a href="#players">${esc(sp.name)}</a>` : '<span class="muted">none clear</span>'}</dd></div>` : ''}</dl>` : '';
   const lead = R.lean ? R.outcomes[R.lean] : null;
   const hasNext = ['home', 'away'].some(sd => g[sd]?.next?.date && g[sd].next.opp);
   const tabs = [['story', 'Story'], ['why', 'Links'], ['map', 'Map'], ['mind', 'Mind map'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext) && (k !== 'mind' || S.set.mindMap !== false));

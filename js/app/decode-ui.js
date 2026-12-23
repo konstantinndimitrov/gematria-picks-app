@@ -81,8 +81,8 @@ function dxSwapFlags(R) {
 function dxScoreHTML(R, c) {
   const sp = R.scorerPick;
   return `<dl class="dx-stats">
-    <div class="h-stat"><dt>Score</dt><dd class="num">${R.scorePick ? esc(R.scorePick.label) : '–'}</dd></div>
-    ${c.stat ? `<div class="h-stat"><dt>Scorer</dt><dd>${sp ? `<a href="#players" style="color:${OC[sp.side] || 'var(--ink)'}">${esc(sp.name)}</a>` : '–'}</dd></div>` : ''}
+    ${c.scoreCfg || SPORTS[S.game.sport]?.scoreCfg ? `<div class="h-stat"><dt>Score</dt><dd class="num">${R.scorePick ? esc(R.scorePick.label) : '–'}</dd></div>` : ''}
+    ${c.stat ? `<div class="h-stat"><dt>${scorerWord()}</dt><dd>${sp ? `<a href="#players" style="color:${OC[sp.side] || 'var(--ink)'}">${esc(sp.name)}</a>` : '–'}</dd></div>` : ''}
     ${swDecodeHTML(R, S.game)}
   </dl>`;
 }

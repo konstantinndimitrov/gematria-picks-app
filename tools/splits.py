@@ -8,7 +8,7 @@ import html, json, os, re, subprocess, sys, time
 from datetime import datetime, timezone
 
 BASE = 'https://dknetwork.draftkings.com/draftkings-sportsbook-betting-splits/'
-GROUPS = {'nhl': 42133, 'epl': 40253, 'nfl': 88808, 'mlb': 84240}  # DraftKings event groups
+GROUPS = {'nhl': 42133, 'nba': 42648, 'epl': 40253, 'nfl': 88808, 'mlb': 84240}  # DraftKings event groups
 OUT = 'data/splits.json'
 
 
