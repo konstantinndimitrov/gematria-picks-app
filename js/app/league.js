@@ -58,7 +58,7 @@ function teamCard(sp, [n, alias, city]) {
   const coachW = L ? L.coachWord : 'Manager';
   const coach = t.coach ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b>${esc(t.coach)}</b></span></div>` : L ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b class="muted">Vacant</b></span></div>` : '';
   const dl = [t.born && [`${coachW} born`, `${nice(t.born)}${age != null ? ` (${age})` : ''}`], t.hired && ['In charge since', `${nice(t.hired)}${days != null ? ` (${days.toLocaleString()} days)` : ''}`], t.opened && [`${L ? L.venueWord : 'Stadium'} opened`, nice(t.opened)], t.founded && ['Founded', nice(t.founded)]].filter(Boolean);
-  return `<article class="tcard${on ? ' on' : ''}" style="--h:${hueOf(n)}">
+  return `<article class="tcard${on ? ' on' : ''}" style="--h:${hueOf(n)}${lookAlt() ? `;--tc:#${lkTeam(sp, n)[0]}` : ''}">
     <header><span class="tc-mono${teamLogo(sp, n) ? ' has-logo' : ''}" aria-hidden="true">${teamLogo(sp, n) ? `<img src="${teamLogo(sp, n)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-logo');this.remove()">` : ''}<i>${esc(mono)}</i></span><div><h3>${esc(n)}</h3><p>${esc(city || '')}</p></div>${on ? `<span class="tc-tag">${on === 'home' ? 'Home' : 'Away'}</span>` : ''}</header>
     ${coach}
     ${t.venue ? `<div class="tc-row"><span class="tc-k">${L ? L.venueWord : 'Stadium'}</span><span class="tc-v"><b>${esc(t.venue)}</b></span></div>` : ''}

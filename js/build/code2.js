@@ -5274,7 +5274,7 @@ function fxPrelude(title) {
   return (FX_PRE = el);
 }
 function playAnalyzing() {
-  if (FX || !R || !R.outs?.length || !S.game.home.name) return;
+  if (lookAlt() || FX || !R || !R.outs?.length || !S.game.home.name) return;
   try { sessionStorage.setItem('gpFxSeen', '1'); } catch (e) {}
   const pre = FX_PRE; FX_PRE = null;
   if (pre?.dataset.skip) { pre.classList.add('out'); setTimeout(() => pre.remove(), 360); if (view !== 'prediction') location.hash = '#prediction'; return; }
@@ -5748,7 +5748,8 @@ function pkLoad(id) {
   // the loading seal shows at once; the decode runs in the background thread, then the pages are drawn and the
   // animation plays with nothing heavy left to do
   S.game = loadGame(clone(pr.game)); whyTab = null; setOpen = null; fxWant = false; dirty = true;
-  const g = S.game, anim = !motionOff() && !!(g.home?.name && g.away?.name);
+  const g = S.game, anim = !motionOff() && !lookAlt() && !!(g.home?.name && g.away?.name);
+  if (lookAlt() && g.home?.name && g.away?.name) lookWipe(g);
   if (anim) fxPrelude(pr.title.replace(/ · [^·]+$/, ''));
   LW = ruleWeightsOf(learn()); calibrate();
   analyzeAsync(g, engineSettings()).then(r => { if (S.game !== g) return; R = lockR(r, g); pkAfter(pr, anim); })
@@ -7358,6 +7359,7 @@ function renderSettings() {
     <div class="fld-row">${num('satMin', 'Satanic ciphers count from', st.satMin ?? 300, 1, 0)}</div>`)}
   ${typeof sndSettingsHTML === 'function' ? sndSettingsHTML() : ''}
   ${group('data', 'Data', 'Look, backups and reset.', `<div class="fld-row">
+      <label class="fld"><span>Look</span><select data-sact="look">${LOOKS.map(([k, n]) => `<option value="${k}"${k === (document.documentElement.dataset.look || 'space') ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
       <label class="fld"><span>Theme</span><select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label>
       <label class="fld"><span>Decorations</span><select data-sact="decor">${[['on', 'On (snow 1 Dec – 6 Jan)'], ['still', 'Still'], ['off', 'Off']].map(([v, l]) => `<option value="${v}"${decorMode() === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
       <label class="fld"><span>Card see-through <b class="num" data-see-v>${cardSee()}%</b></span><input type="range" min="0" max="90" step="5" data-see value="${cardSee()}"></label></div>
@@ -7435,7 +7437,7 @@ $('setBody').addEventListener('click', e => {
     S.set = { ...clone(DEF_SET), ...keep }; persist(); run(); renderSettings(); toast('Settings reset');
   }
 });
-$('setBody').addEventListener('change', e => { const t = e.target; if (t.dataset.sact === 'theme') setTheme(t.value);
+$('setBody').addEventListener('change', e => { const t = e.target; if (t.dataset.sact === 'theme') setTheme(t.value); if (t.dataset.sact === 'look') setLook(t.value);
   if (t.id === 'restoreFile' && t.files[0]) {
     t.files[0].text().then(txt => {
       const o = JSON.parse(txt); if (o.format !== 'gematria-picks-backup' || !o.set) throw new Error('not a backup');
@@ -7890,7 +7892,7 @@ function lvCard(r) {
   const pick = pk ? `<div class="lv-pick"><span class="td-k">${pickWord(pk.F)}</span><b>${esc(pk.label)}</b>${fin ? '' : `<span class="td-pc">${Math.round(pk.share * 100)}%</span>`}${mixedOf(pk.F) ? passTag(pk.F) : ''}${state}</div>` : '';
   const num = (v, lead) => pre ? '' : `<b class="lv-num${lead ? ' lead' : ''}">${v}</b>`;
   const tag = x ? 'button type="button"' : 'div', end = x ? 'button' : 'div';
-  return `<${tag} class="lv-card${on ? ' is-on' : ''}${fin ? ' is-ft' : ''}${x ? ' is-dec' : ''}"${x ? ` data-lv-open="${esc(x.p.id)}"` : ''}>
+  return `<${tag} class="lv-card${on ? ' is-on' : ''}${fin ? ' is-ft' : ''}${x ? ' is-dec' : ''}"${x ? ` data-lv-open="${esc(x.p.id)}"` : ''}${lookAttrs(r.sp, r.h.name, r.a.name, pk?.top)}>
     <div class="lv-top"><span class="lv-lg">${esc(lvLg(r.sp))}</span>${when}</div>
     <div class="lv-row">${logo(r.h)}<span class="lv-nm">${esc(r.h.name)}</span>${num(hs, hs > as)}</div>
     <div class="lv-row">${logo(r.a)}<span class="lv-nm">${esc(r.a.name)}</span>${num(as, as > hs)}</div>
@@ -8711,7 +8713,7 @@ $('navMore').addEventListener('click', e => { const b = e.currentTarget, on = b.
    Christmas touches (Santa hat, lights, snow, holly) show from 1 December to 6 January.
    Decorations sit behind the cards and never take clicks. Settings > Data > Decorations: On, Still or Off. */
 const DECOR_KEY = 'gp-decor';
-const decorMode = () => { try { return localStorage.getItem(DECOR_KEY) || 'on'; } catch (e) { return 'on'; } };
+const decorMode = () => { if (document.documentElement.dataset.look) return 'off'; try { return localStorage.getItem(DECOR_KEY) || 'on'; } catch (e) { return 'on'; } };
 const isXmas = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
 const f1 = n => +n.toFixed(1);
 
@@ -9314,7 +9316,7 @@ function teamCard(sp, [n, alias, city]) {
   const coachW = L ? L.coachWord : 'Manager';
   const coach = t.coach ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b>${esc(t.coach)}</b></span></div>` : L ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b class="muted">Vacant</b></span></div>` : '';
   const dl = [t.born && [`${coachW} born`, `${nice(t.born)}${age != null ? ` (${age})` : ''}`], t.hired && ['In charge since', `${nice(t.hired)}${days != null ? ` (${days.toLocaleString()} days)` : ''}`], t.opened && [`${L ? L.venueWord : 'Stadium'} opened`, nice(t.opened)], t.founded && ['Founded', nice(t.founded)]].filter(Boolean);
-  return `<article class="tcard${on ? ' on' : ''}" style="--h:${hueOf(n)}">
+  return `<article class="tcard${on ? ' on' : ''}" style="--h:${hueOf(n)}${lookAlt() ? `;--tc:#${lkTeam(sp, n)[0]}` : ''}">
     <header><span class="tc-mono${teamLogo(sp, n) ? ' has-logo' : ''}" aria-hidden="true">${teamLogo(sp, n) ? `<img src="${teamLogo(sp, n)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-logo');this.remove()">` : ''}<i>${esc(mono)}</i></span><div><h3>${esc(n)}</h3><p>${esc(city || '')}</p></div>${on ? `<span class="tc-tag">${on === 'home' ? 'Home' : 'Away'}</span>` : ''}</header>
     ${coach}
     ${t.venue ? `<div class="tc-row"><span class="tc-k">${L ? L.venueWord : 'Stadium'}</span><span class="tc-v"><b>${esc(t.venue)}</b></span></div>` : ''}
@@ -11452,7 +11454,7 @@ addEventListener('resize', () => { if (!moPT) moPT = requestAnimationFrame(moPro
 /* ===== once per match: bar sweep, pick glow, glitch title, logo shatter ===== */
 let moMatch = '';
 function moPlayDecode() {
-  const v = document.querySelector('#predBody .dx-verdict'), head = document.querySelector('#predBody .dx-head'); if (!v || !head || motionOff()) return;
+  const v = document.querySelector('#predBody .dx-verdict'), head = document.querySelector('#predBody .dx-head'); if (!v || !head || motionOff() || lookAlt()) return;
   const key = head.querySelector('.dx-teams')?.textContent + '|' + head.querySelector('.dx-meta')?.textContent; if (key === moMatch) return;
   if (document.querySelector('body > .fx') || $('v-prediction').hidden) return; // wait until the analyzing overlay has gone and Decode shows
   moMatch = key; if (typeof SFX !== 'undefined') { SFX.shimmer(); setTimeout(SFX.lock, 650); }
@@ -11697,6 +11699,276 @@ const mbAfterView = () => { mbgSync(); if (view === 'misses' && mbEyeFor !== loc
 addEventListener('hashchange', () => { mbEyeFor = ''; setTimeout(mbAfterView, 30); setTimeout(mbAfterView, 420); });
 BOOT.push(() => { setTimeout(() => { mbAfterView(); mbSealsWatch(); }, 0); });
 new MutationObserver(() => setTimeout(mbgSync, 0)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+;
+/* js/data/team-colors.js */
+/* Club colours (main, second) from ESPN's team lists, read once on 23 Dec 2026. Used by the Poster look only (js/app/look.js). */
+const TEAM_COLORS = {"mlb":{"Arizona Diamondbacks":["aa182c","000000"],"Athletics":["003831","efb21e"],"Atlanta Braves":["0c2340","ba0c2f"],"Baltimore Orioles":["df4601","000000"],"Boston Red Sox":["0d2b56","bd3039"],"Chicago Cubs":["0e3386","cc3433"],"Chicago White Sox":["000000","c4ced4"],"Cincinnati Reds":["c6011f","ffffff"],"Cleveland Guardians":["002b5c","e31937"],"Colorado Rockies":["33006f","000000"],"Detroit Tigers":["0a2240","ff4713"],"Houston Astros":["002d62","eb6e1f"],"Kansas City Royals":["004687","7ab2dd"],"Los Angeles Angels":["ba0021","c4ced4"],"Los Angeles Dodgers":["005a9c","ffffff"],"Miami Marlins":["00a3e0","000000"],"Milwaukee Brewers":["13294b","ffc72c"],"Minnesota Twins":["031f40","e20e32"],"New York Mets":["002d72","ff5910"],"New York Yankees":["132448","c4ced4"],"Philadelphia Phillies":["e81828","003278"],"Pittsburgh Pirates":["000000","fdb827"],"San Diego Padres":["2f241d","ffc425"],"San Francisco Giants":["000000","fd5a1e"],"Seattle Mariners":["005c5c","0c2c56"],"St. Louis Cardinals":["be0a14","001541"],"Tampa Bay Rays":["092c5c","8fbce6"],"Texas Rangers":["003278","c0111f"],"Toronto Blue Jays":["134a8e","6cace5"],"Washington Nationals":["ab0003","11225b"]},"nba":{"Atlanta Hawks":["c8102e","fdb927"],"Boston Celtics":["008348","ffffff"],"Brooklyn Nets":["000000","ffffff"],"Charlotte Hornets":["008ca8","1d1060"],"Chicago Bulls":["ce1141","000000"],"Cleveland Cavaliers":["860038","bc945c"],"Dallas Mavericks":["0064b1","bbc4ca"],"Denver Nuggets":["0e2240","fec524"],"Detroit Pistons":["1d428a","c8102e"],"Golden State Warriors":["fdb927","1d428a"],"Houston Rockets":["ce0e2d","000000"],"Indiana Pacers":["0c2340","ffd520"],"LA Clippers":["12173f","c8102e"],"Los Angeles Lakers":["552583","fdb927"],"Memphis Grizzlies":["5d76a9","12173f"],"Miami Heat":["98002e","000000"],"Milwaukee Bucks":["00471b","eee1c6"],"Minnesota Timberwolves":["266092","79bc43"],"New Orleans Pelicans":["0a2240","b4975a"],"New York Knicks":["1d428a","f58426"],"Oklahoma City Thunder":["007ac1","ef3b24"],"Orlando Magic":["0150b5","9ca0a3"],"Philadelphia 76ers":["1d428a","e01234"],"Phoenix Suns":["29127a","e56020"],"Portland Trail Blazers":["e03a3e","000000"],"Sacramento Kings":["5a2d81","6a7a82"],"San Antonio Spurs":["000000","c4ced4"],"Toronto Raptors":["d91244","000000"],"Utah Jazz":["4e008e","79a3dc"],"Washington Wizards":["e31837","002b5c"]},"nfl":{"Arizona Cardinals":["a40227","ffffff"],"Atlanta Falcons":["a71930","000000"],"Baltimore Ravens":["29126f","000000"],"Buffalo Bills":["00338d","d50a0a"],"Carolina Panthers":["0085ca","000000"],"Chicago Bears":["0b1c3a","e64100"],"Cincinnati Bengals":["fb4f14","000000"],"Cleveland Browns":["472a08","ff3c00"],"Dallas Cowboys":["002a5c","b0b7bc"],"Denver Broncos":["0a2343","fc4c02"],"Detroit Lions":["0076b6","bbbbbb"],"Green Bay Packers":["204e32","ffb612"],"Houston Texans":["021018","eb0028"],"Indianapolis Colts":["003b75","ffffff"],"Jacksonville Jaguars":["007487","d7a22a"],"Kansas City Chiefs":["e31837","ffb612"],"Las Vegas Raiders":["000000","a5acaf"],"Los Angeles Chargers":["0080c6","ffc20e"],"Los Angeles Rams":["003594","ffd100"],"Miami Dolphins":["008e97","fc4c02"],"Minnesota Vikings":["4f2683","ffc62f"],"New England Patriots":["002a5c","c60c30"],"New Orleans Saints":["d3bc8d","000000"],"New York Giants":["003c7f","c9243f"],"New York Jets":["115740","ffffff"],"Philadelphia Eagles":["06424d","000000"],"Pittsburgh Steelers":["000000","ffb612"],"San Francisco 49ers":["aa0000","b3995d"],"Seattle Seahawks":["002a5c","69be28"],"Tampa Bay Buccaneers":["bd1c36","3e3a35"],"Tennessee Titans":["4495d2","001532"],"Washington Commanders":["5a1414","ffb612"]},"nhl":{"Anaheim Ducks":["fc4c02","000000"],"Boston Bruins":["231f20","fdb71a"],"Buffalo Sabres":["00468b","fdb71a"],"Calgary Flames":["dd1a32","000000"],"Carolina Hurricanes":["e30426","000000"],"Chicago Blackhawks":["e31937","000000"],"Colorado Avalanche":["860038","005ea3"],"Columbus Blue Jackets":["002d62","e31937"],"Dallas Stars":["20864c","000000"],"Detroit Red Wings":["e30526","ffffff"],"Edmonton Oilers":["00205b","ff4c00"],"Florida Panthers":["e51937","002d62"],"Los Angeles Kings":["121212","a2aaad"],"Minnesota Wild":["124734","ae122a"],"Montreal Canadiens":["c41230","013a81"],"Nashville Predators":["fdba31","002d62"],"New Jersey Devils":["e30b2b","000000"],"New York Islanders":["00529b","f47d31"],"New York Rangers":["0056ae","e51937"],"Ottawa Senators":["dd1a32","b79257"],"Philadelphia Flyers":["fe5823","000000"],"Pittsburgh Penguins":["000000","fdb71a"],"San Jose Sharks":["00788a","070707"],"Seattle Kraken":["000d33","a3dce4"],"St. Louis Blues":["0070b9","fdb71a"],"Tampa Bay Lightning":["003e7e","ffffff"],"Toronto Maple Leafs":["003e7e","ffffff"],"Utah Mammoth":["000000","7ab2e1"],"Vancouver Canucks":["003e7e","008752"],"Vegas Golden Knights":["344043","b4975a"],"Washington Capitals":["d71830","0b1f41"],"Winnipeg Jets":["002d62","c41230"]},"fb":{"AFC Bournemouth":["f42727","b57edc"],"Arsenal":["e20520","003399"],"Aston Villa":["660e36","000000"],"Brentford":["f42727","0f1c3f"],"Brighton & Hove Albion":["0606fa","005f60"],"Chelsea":["144992","ffffff"],"Coventry City":["87cced","ffffff"],"Crystal Palace":["0202fb","000000"],"Everton":["0606fa","ffffff"],"Fulham":["ffffff","cc0000"],"Hull City":["f28800","ffffff"],"Ipswich Town":["0000fa","f5f2dc"],"Leeds United":["ffffff","ffcd00"],"Liverpool":["d11317","ffffff"],"Manchester City":["99c5ea","000000"],"Manchester United":["da020e","4169e1"],"Newcastle United":["000000","0b1b3d"],"Nottingham Forest":["c8102e","1b3624"],"Sunderland":["eb172b","ffb6c1"],"Tottenham Hotspur":["ffffff","0b1426"],"Alavés":["0000ff","ffc0cb"],"Athletic Club":["c8142f","000000"],"Atlético Madrid":["ca3624","000000"],"Barcelona":["990000","fce38a"],"Celta Vigo":["6cace4","004996"],"Deportivo":["3366cc","000000"],"Elche":["288a00","4b2b67"],"Espanyol":["3366cc","c8142f"],"Getafe":["0000ff","7f1734"],"Levante":["c8142f","000000"],"Málaga":["b9e8f0","d19ca4"],"Osasuna":["cd0000","ffffff"],"Racing Santander":["ffffff","3b6c1a"],"Rayo Vallecano":["ffffff","cd0000"],"Real Betis":["288a00","0a422d"],"Real Madrid":["ffffff","1b4d3e"],"Real Sociedad":["3366cc","000000"],"Sevilla":["ffffff","d81022"],"Valencia":["ffffff","ff6f00"],"Villarreal":["ffff00","6cace4"],"AJ Auxerre":["ffffff","1a1a1a"],"AS Monaco":["e91514","004c37"],"Angers":["1a1a1a","ffffff"],"Brest":["ef2f24","ffffff"],"Le Havre AC":["011f68","ededed"],"Le Mans":["d62b11","d62b11"],"Lens":["e91514","004c37"],"Lille":["c2051b","e2d3d7"],"Lorient":["f46100","1a1a1a"],"Lyon":["ffffff","1a1a1a"],"Marseille":["ffffff","011f68"],"Nice":["ef2f24","e2d3d7"],"Paris FC":["000000","000000"],"Paris Saint-Germain":["011f68","ffffff"],"Stade Rennais":["ef2f24","ffffff"],"Strasbourg":["0000bf","ffffff"],"Toulouse":["560080","ffff00"],"Troyes":["0000bf","fafafc"],"1. FC Union Berlin":["da0308","d4d4d4"],"Bayer Leverkusen":["da0308","f9fbfc"],"Bayern Munich":["dc052d","1a1a1a"],"Borussia Dortmund":["ffee00","272726"],"Borussia Mönchengladbach":["ffffff","03915c"],"Eintracht Frankfurt":["ffffff","272726"],"FC Augsburg":["ffffff","03915c"],"FC Cologne":["ffffff","da0308"],"Hamburg SV":["1a26af","1a1a1a"],"Mainz":["da0308","000055"],"RB Leipzig":["ffffff","740c14"],"SC Freiburg":["da0308","ffffff"],"SC Paderborn 07":["0000dd","ffffff"],"SV Elversberg":["000000","ffffff"],"Schalke 04":["0000dd","ffffff"],"TSG Hoffenheim":["003399","000055"],"VfB Stuttgart":["ffffff","da0308"],"Werder Bremen":["03915c","ffffff"],"AC Milan":["e4002b","ffffff"],"AS Roma":["990a2c","f5f3e5"],"Atalanta":["1157bf","ffffff"],"Bologna":["04043d","ffffff"],"Cagliari":["282846","ffffff"],"Como":["4169e1","ffffff"],"Fiorentina":["4c1d84","ffffff"],"Frosinone":["facf08","ffffff"],"Genoa":["08305d","ffffff"],"Internazionale":["00239c","ffffff"],"Juventus":["000000","e8a2b0"],"Lazio":["74bde7","ffffff"],"Lecce":["fced0b","08305d"],"Monza":["c8142f","ffffff"],"Napoli":["0677d2","ffffff"],"Parma":["19161d","ffdd30"],"Sassuolo":["0fa653","adaeb0"],"Torino":["9f0000","ffffff"],"Udinese":["19161d","0f1c3f"],"Venezia":["000000","ffffff"],"ADO Den Haag":["307b64","a0ffe5"],"AZ Alkmaar":["ef2f24","ffffff"],"Ajax Amsterdam":["df1b27","4d6286"],"Excelsior":["000000","b41226"],"FC Groningen":["ffffff","30565c"],"FC Twente":["f31522","9df9f7"],"FC Utrecht":["f31522","1a316b"],"Feyenoord Rotterdam":["ef2f24","000000"],"Fortuna Sittard":["fcee33","ffffff"],"Go Ahead Eagles":["f80017","8f0058"],"Heerenveen":["003eff","1a316b"],"NEC Nijmegen":["ef2f24","84aee7"],"PEC Zwolle":["0000d4","000000"],"PSV Eindhoven":["ef2f24","000000"],"SC Cambuur":["fcee33","98994e"],"Sparta Rotterdam":["f31522","84aee7"],"Telstar":["c60000","fcee33"],"Willem II":["1a316b","96c0df"]}};
+;
+/* js/app/look.js */
+/* ---------- Looks: "space" (the original) and "poster" (flat club colours on paper). Same pages, same picks: this file
+   only draws. The look sits on <html data-look>, set in index.html before the first paint; css/look-poster.css styles it. ---------- */
+const lookPoster = () => document.documentElement.dataset.look === 'poster', lookOrganic = () => document.documentElement.dataset.look === 'organic';
+const lookAlt = () => !!document.documentElement.dataset.look; // any look but space: no space scenery, no analyzing animation
+// the script in index.html's head does the switch; a reload is needed because the space look builds its canvases at start
+function setLook(l) { const u = new URL(location.href); u.searchParams.set('look', l); location.assign(u.href); }
+
+/* ---- club colours ---- */
+const lkRgb = h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
+const lkHex = c => c.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+const lkLum = h => { const [r, g, b] = lkRgb(h).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+const lkCon = (a, b) => { const x = lkLum(a), y = lkLum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const lkFar = (a, b) => { const x = lkRgb(a), y = lkRgb(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+const lkPaper = () => { const d = document.documentElement.dataset.theme === 'dark'; return lookOrganic() ? (d ? '20242e' : 'f1e7d9') : d ? '0a0a0a' : 'ffffff'; };
+let lkIdx = null;
+function lkTeam(sport, name) {
+  if (!lkIdx) { lkIdx = {}; for (const [k, t] of Object.entries(TEAM_COLORS)) for (const [n, c] of Object.entries(t)) lkIdx[k + '|' + liveFold(n)] = c; }
+  const k = TEAM_COLORS[sport] ? sport : 'fb', f = liveFold(name); if (lkIdx[k + '|' + f]) return lkIdx[k + '|' + f];
+  const hit = Object.keys(lkIdx).find(x => x.startsWith(k + '|') && liveSame(x.slice(k.length + 1), f)); return hit ? lkIdx[hit] : ['5a5a5a', '8a8a8a'];
+}
+// two fills that show on the paper and differ from each other
+function lkPair(sport, h, a) {
+  const paper = lkPaper(), ok = c => /^[0-9a-f]{6}$/.test(c) && lkCon(c, paper) >= 1.7, H = lkTeam(sport, h).filter(ok), A = lkTeam(sport, a).filter(ok);
+  const hc = H[0] || '6b6b6b', ac = A.find(c => lkFar(c, hc) > 110) || [lkLum(paper) > .5 ? '0a0a0a' : 'e8e8e8', '6b6b6b', 'c8102e'].find(c => lkFar(c, hc) > 110);
+  return [hc, ac];
+}
+const lkOn = c => lkCon(c, 'ffffff') >= 3.6 ? 'ffffff' : '0a0a0a'; // lettering on a filled half
+function lkInk(c) { // the same colour, moved toward the ink until it reads as text on the paper
+  const paper = lkPaper(), ink = lkRgb(lkLum(paper) > .5 ? '000000' : 'ffffff'); let r = c;
+  for (let i = 1; lkCon(r, paper) < 4.5 && i < 20; i++) r = lkHex(lkRgb(c).map((v, j) => v + (ink[j] - v) * i / 20)); return r;
+}
+const lkVars = (sport, h, a) => { const [x, y] = lkPair(sport, h, a); return `--h:#${x};--ht:#${lkOn(x)};--a:#${y};--at:#${lkOn(y)}`; };
+// for cards drawn by the other files: their colours and the picked side, nothing in the space look
+const lookAttrs = (sport, h, a, pk) => lookAlt() ? ` style="${lkVars(sport, h, a)}"${pk ? ` data-pk="${pk}"` : ''}` : '';
+
+/* ---- the open match lends its colours to the match pages ---- */
+function lookMatch() {
+  if (!lookAlt() || !S.game?.home?.name || !S.game?.away?.name) return;
+  const st = document.documentElement.style, [x, y] = lkPair(S.game.sport, S.game.home.name, S.game.away.name);
+  for (const [k, v] of [['--h', x], ['--ht', lkOn(x)], ['--a', y], ['--at', lkOn(y)], ['--home', lkInk(x)], ['--away', lkInk(y)]]) st.setProperty(k, '#' + v);
+  $('predBody').dataset.pk = R?.lean || '';
+}
+
+/* ---- Today: the filled half is the pick ---- */
+const lkFit = n => `--fs:${Math.min(21, 185 / Math.max(...n.split(/\s+/).map(w => w.length))).toFixed(1)}cqw`; // the longest word always fits its half
+function lkCard(x, big) {
+  const g = x.p.game, sp = g.sport || 'epl', h = g.home?.name || g.home, a = g.away?.name || g.away, pk = todayPick(x), res = todayResult(x), now = Date.now(), lv = liveBits(x, pk);
+  const live = x.t <= now && x.t > now - 3 * 3600e3, when = lv ? lv.when : live && !res ? '<span class="td-live">Live</span>' : `${todayDay(x.t)} ${todayTime(x.t)}`;
+  const hit = res && pk ? (res.result === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : lv?.hit || '', pass = pk && mixedOf(pk.F), pct = pk ? `<span class="pf-pc">${Math.round(pk.share * 100)}%</span>` : '';
+  const side = (n, k, v, lead) => `<span class="pf-side ${k}"><span class="pf-l">${todayLogo(sp, n, 'td-logo')}<b class="td-num${lead ? ' lead' : ''}"${lv ? '' : ' hidden'}>${lv ? v : ''}</b></span><b class="pf-nm" style="${lkFit(n)}">${esc(n)}</b>${pk?.top === k ? pct : ''}</span>`;
+  return `<button type="button" class="pf${big ? ' pf-big' : ''}${pass ? ' pf-pass' : ''}" data-today="${esc(x.p.id)}" data-pk="${pk?.top || ''}" style="${lkVars(sp, h, a)}">
+    <span class="pf-halves">${side(h, 'home', lv?.hs, lv?.hs > lv?.as)}${pk?.top === 'draw' ? `<span class="pf-draw"><b>Draw</b>${pct}</span>` : ''}${side(a, 'away', lv?.as, lv?.as > lv?.hs)}</span>
+    <span class="pf-foot"><span class="td-when">${when}</span><span class="td-pick">${pk ? `<span>${pickWord(pk.F)} <b>${esc(pk.label)}</b></span>${pass ? passTag(pk.F) : ''}` : '<span>Open to decode</span>'}${hit}</span>${swCardHTML(x, pk)}</span></button>`;
+}
+function lkToday() {
+  const el = $('todayBody'); if (!el) return;
+  const { list } = todayGames(), now = Date.now(), next = list.find(x => x.t > now) || list[0], rest = list.filter(x => x !== next), d = new Date();
+  const done = (S.picks || []).filter(p => p.result && p.proj), tops = done.filter(p => pickTop(p, 10) === p.result).length, leaned = done.filter(p => p.lean), lh = leaned.filter(p => p.lean === p.result).length;
+  el.innerHTML = `<header class="pf-head"><h1>${d.toLocaleDateString('en-GB', { weekday: 'long' })} <span>${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}</span></h1><p>The filled side is the pick.</p></header>
+    ${next ? lkCard(next, true) : '<p class="empty">No games in the next day and a half.</p>'}
+    <div class="pf-band">${signsTodayHTML(list)}${gmDayHTML(list)}${typeof npHTML === 'function' ? npHTML() : ''}</div>
+    ${TODAY_SPORT_ORDER.map(sp => [sp, rest.filter(x => (x.p.game.sport || 'epl') === sp)]).filter(([, l]) => l.length).map(([sp, l]) => `<section class="pf-sec"><h2>${esc(isFootball(sp) ? SPORTS[sp].label : SECTIONS[sp])}</h2><div class="pf-grid">${l.map(x => lkCard(x)).join('')}</div></section>`).join('')}
+    <section class="pf-sec"><h2>Record so far</h2><a class="pf-rec" href="#record">${done.length ? `<span><b>${tops} of ${done.length}</b>Top pick won</span>` : ''}${leaned.length ? `<span><b>${lh} of ${leaned.length}</b>Clear leans won</span>` : ''}<span class="pf-go">Full track record →</span></a></section>`;
+  liveTick(); if (typeof npFill === 'function') npFill();
+  myRefresh(list, () => { if (view === 'today') lkToday(); });
+}
+{ const base = renderToday; renderToday = function () { return lookPoster() ? lkToday() : lookOrganic() ? ogToday() : base(); }; }
+{ const base = renderPrediction; renderPrediction = function () { lookMatch(); const r = base.apply(this, arguments); if (lookOrganic()) ogDecode(); return r; }; }
+new MutationObserver(() => { if (!lookAlt()) return; lookMatch(); if (view === 'today') renderToday(); if (view === 'live') lvPaint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+/* ---- opening a match: the two halves slam shut over the page, then open on the decode ---- */
+function lookWipe(g) {
+  if (motionOff() || document.querySelector('.pw')) return;
+  if (lookOrganic()) return ogRise(g);
+  const el = document.createElement('div'), t0 = performance.now(); el.className = 'pw'; el.setAttribute('aria-hidden', 'true'); el.style.cssText = lkVars(g.sport || 'epl', g.home.name, g.away.name);
+  el.innerHTML = ['home', 'away'].map(k => `<div class="pw-${k}"><b style="${lkFit(g[k].name)}">${esc(g[k].name)}</b></div>`).join(''); document.body.appendChild(el);
+  const wait = () => { const t = performance.now() - t0; if (t < 750 || (view !== 'prediction' && t < 6000)) return setTimeout(wait, 40); el.classList.add('out'); setTimeout(() => el.remove(), 420); }; wait();
+}
+
+/* ---- the switch in the header ---- */
+const LOOKS = [['space', 'Space', 'Stars and glass'], ['poster', 'Poster', 'Flat club colours'], ['organic', 'Organic', '3D stone towers']];
+BOOT.push(() => {
+  const w = document.createElement('div'), cur = document.documentElement.dataset.look || 'space'; w.className = 'lkm';
+  w.innerHTML = `<button type="button" class="iconbtn" id="lookBtn" aria-label="Change the look" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3.5c5 0 8.5 3.3 8.5 7.6 0 3-2 4.6-4.4 4.6h-1.7c-1.4 0-1.9 1.4-1.1 2.4.8 1.1.2 2.4-1.3 2.4C7 20.5 3.5 16.7 3.5 12S7.2 3.5 12 3.5z"/><circle cx="8" cy="11" r="1.100" fill="currentColor"/><circle cx="12" cy="7.800" r="1.100" fill="currentColor"/><circle cx="16" cy="10.500" r="1.100" fill="currentColor"/></svg></button>
+    <div class="lkm-pop" role="group" aria-label="Look" hidden>${LOOKS.map(([k, n, t]) => `<button type="button" data-look-set="${k}" aria-pressed="${k === cur}"><i class="lkm-${k}"></i><span><b>${n}</b><small>${t}</small></span></button>`).join('')}</div>`;
+  $('themeBtn').before(w); const b = w.firstElementChild, p = w.lastElementChild, open = on => { p.hidden = !on; b.setAttribute('aria-expanded', on); };
+  b.addEventListener('click', () => open(p.hidden)); document.addEventListener('click', e => { if (!w.contains(e.target)) open(false); }); w.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); b.focus(); } });
+  p.addEventListener('click', e => { const x = e.target.closest('[data-look-set]'); if (x && x.dataset.lookSet !== cur) setLook(x.dataset.lookSet); else open(false); });
+});
+;
+/* js/app/bio3d.js */
+/* ---------- The Organic look's 3D: a small WebGL2 renderer for the models in models/*.glb (made by tools/build_models.py).
+   One hidden WebGL canvas draws every scene and copies it into plain <canvas data-b3='{...}'> elements, so any number of
+   them can sit on a page. Stills are drawn once, when they come near the screen; only data-live scenes and a hovered card
+   keep moving, at 30 frames a second, and nothing runs while the tab is hidden. No WebGL2: the canvases stay empty and the
+   page still reads, since every name, share and pick is ordinary text. ---------- */
+const B3 = { gl: null, cv: null, m: {}, wait: {}, live: new Set(), raf: 0, u: {}, dead: false };
+const b3Mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
+const b3Persp = (f, asp, n, z) => new Float32Array([f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, (z + n) / (n - z), -1, 0, 0, 2 * z * n / (n - z), 0]);
+const b3Norm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }, b3Cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], b3Dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const b3Look = (e, t) => { const z = b3Norm(e.map((v, i) => v - t[i])), x = b3Norm(b3Cross([0, 1, 0], z)), y = b3Cross(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -b3Dot(x, e), -b3Dot(y, e), -b3Dot(z, e), 1]); };
+const b3Place = (x, y, z, ry, s, rx = 0) => { const c = Math.cos(ry), n = Math.sin(ry), a = Math.cos(rx), b = Math.sin(rx), k = typeof s === 'number' ? [s, s, s] : s;
+  return new Float32Array([c * k[0], 0, -n * k[0], 0, n * b * k[1], a * k[1], c * b * k[1], 0, n * a * k[2], -b * k[2], c * a * k[2], 0, x, y, z, 1]); };
+// a club colour as light: brought up to full brightness, near-black and white clubs get warm light
+const b3Hex = h => { const c = [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2), m = Math.max(...c), n = Math.min(...c); return m < .03 || n / m > .75 ? [1, .55, .2] : c.map(v => v / m); };
+
+const B3_VS = `#version 300 es
+layout(location=0) in vec3 aP; layout(location=1) in float aC; layout(location=2) in vec3 aN; layout(location=3) in float aT;
+uniform mat4 uVP,uM; uniform float uS; out vec3 vO,vW,vN; out float vC; flat out float vT; out float vTs;
+void main(){ vO=aP*uS; vec4 w=uM*vec4(vO,1.); vW=w.xyz; vN=mat3(uM)*aN; vC=aC; vT=aT; vTs=aT; gl_Position=uVP*w; }`;
+const B3_FS = `#version 300 es
+precision highp float; in vec3 vO,vW,vN; in float vC; flat in float vT; in float vTs; out vec4 o;
+uniform vec3 uEye,uSun,uSunC,uSky,uGnd,uStone,uClub; uniform float uFloor,uLit,uKind,uNight; uniform vec3 uFoot[3];
+float h3(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float ns(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
+vec3 sky(vec3 d){ float t=d.y*.5+.5; vec3 hz=mix(vec3(.93,.56,.36),vec3(.30,.20,.24),uNight), up=mix(vec3(.36,.47,.64),vec3(.035,.055,.11),uNight); return mix(uGnd,mix(hz,up,smoothstep(.5,.92,t)),smoothstep(.44,.52,t))+uSunC*.55*pow(max(dot(d,uSun),0.),24.); }
+void main(){
+  if(vW.y<uFloor-.001) discard;
+  vec3 N=normalize(vN), V=normalize(uEye-vW); if(dot(N,V)<0.) N=-N;
+  float ao=1.-.86*vC; vec3 c;
+  if(uKind<.5&&vT>.75){                                   // bronze glass: floors, mullions, rooms with the lights on
+    float a=atan(vO.z,vO.x)*24./6.28318, y=vO.y/.135; vec2 g=abs(fract(vec2(a,y))-.5), w=fwidth(vec2(a,y))*.8+vec2(.035,.05);
+    float fr=max(smoothstep(.5-w.x-.02,.5-w.x+.02,g.x),smoothstep(.5-w.y-.02,.5-w.y+.02,g.y)); if(fwidth(a)>.9) fr*=.3;
+    float r=h3(vec3(floor(a*.5),floor(y),3.)); vec3 R=reflect(-V,N); float F=.09+.75*pow(1.-max(dot(N,V),0.),4.);
+    vec3 warm=vec3(1.,.50,.16), room=mix(warm,uClub,.68)*(.10+1.25*r*r)*(.45+.9*(1.-fract(y)));
+    vec3 body=vec3(.055,.035,.025)+uLit*room+(1.-uLit)*warm*.10*step(.86,r);
+    c=mix(body,sky(R)*.85,F*(1.-.25*uLit)); c=mix(c,vec3(.035,.022,.016)+sky(N)*.05,fr*.9);
+    if(vC>.02) c=vec3(.07,.075,.045)*(.6+ns(vO*40.));
+  } else {
+    float leaf=(uKind<.5&&vT>.25&&vT<=.75)?1.:0., mt=uKind>.5?max(vTs*.9,smoothstep(.35,.85,vC)):0.;
+    vec3 q=vO*(uKind>.5?11.:17.); float n1=ns(q),n2=ns(q*3.1),n3=ns(q*7.7);
+    vec3 b=vec3(ns(q*3.1+vec3(.35,0,0))-n2,ns(q*3.1+vec3(0,.35,0))-n2,ns(q*3.1+vec3(0,0,.35))-n2); N=normalize(N-b*mix(.34,1.5,leaf)*(1.-mt));
+    float pit=smoothstep(.70,.84,n3)*smoothstep(.45,.75,n1);
+    vec3 al=uStone*(.80+.16*n1+.10*n2-.42*pit); if(leaf>.5) al=mix(vec3(.045,.085,.03),vec3(.20,.27,.09),n2*n2*1.5);
+    float d=max(dot(N,uSun),0.), wr=max(dot(N,uSun)*.6+.4,0.);
+    vec3 am=mix(uGnd*.55,uSky,N.y*.5+.5);
+    if(uKind>1.5){ ao=1.; for(int i=0;i<3;i++) if(uFoot[i].z>0.){ vec2 p=vW.xz-uFoot[i].xy, s=-normalize(uSun.xz); float t=clamp(dot(p,s),0.,uFoot[i].z*1.2); ao*=mix(.40,1.,smoothstep(.36,.80+t*.25,length(p-s*t))); } }
+    c=al*(uSunC*(d*.85+wr*.18)*mix(1.,ao,.75)+am*ao*1.05);
+    if(leaf<.5&&uKind<.5) c+=al*mix(vec3(1.,.5,.16),uClub,.5)*uLit*vC*vC*1.1;     // light from the rooms on the stone around it
+    if(mt>0.){ vec3 R=reflect(-V,N); vec3 br=mix(vec3(.62,.36,.17),uClub,uLit*.7); vec3 mc=br*(sky(R)*1.5+pow(max(dot(R,uSun),0.),40.)*uSunC*2.5+.10); c=mix(c,mc*(.55+.45*ao),mt); }
+    c+=uSky*.18*pow(1.-max(dot(N,V),0.),4.)*ao;
+  }
+  c*=1.12; c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14); o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);
+}`;
+function b3Init() {
+  if (B3.gl || B3.dead) return !!B3.gl;
+  B3.cv = document.createElement('canvas'); const gl = B3.cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' }); if (!gl) { B3.dead = true; return false; }
+  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); return x; };
+  try { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, B3_VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, B3_FS)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); gl.useProgram(p);
+    for (const n of ['uVP', 'uM', 'uS', 'uEye', 'uSun', 'uSunC', 'uSky', 'uGnd', 'uStone', 'uClub', 'uFloor', 'uLit', 'uKind', 'uNight', 'uFoot']) B3.u[n] = gl.getUniformLocation(p, n);
+  } catch (e) { console.warn('3D is off:', e.message); B3.dead = true; return false; }
+  gl.enable(gl.DEPTH_TEST); B3.gl = gl;
+  B3.cv.addEventListener('webglcontextlost', e => { e.preventDefault(); B3.gl = null; B3.m = {}; B3.wait = {}; cancelAnimationFrame(B3.raf); B3.raf = 0; }); // rebuilt at the next drawing
+  return true;
+}
+function b3Load(name) {
+  return B3.wait[name] || (B3.wait[name] = fetch(`models/${name}.glb`).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(buf => {
+    const dv = new DataView(buf), jl = dv.getUint32(12, true), J = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jl))), at = 28 + jl, [v, x] = J.bufferViews; if (!b3Init()) throw Error('no 3D');
+    const gl = B3.gl, a = gl.createVertexArray(); gl.bindVertexArray(a);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(buf, at + v.byteOffset, v.byteLength), gl.STATIC_DRAW);
+    [[0, 3, gl.SHORT, 0], [1, 1, gl.SHORT, 6], [2, 3, gl.BYTE, 8], [3, 1, gl.BYTE, 11]].forEach(([i, n, t, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, t, true, 12, o); });
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(buf, at + x.byteOffset, x.byteLength), gl.STATIC_DRAW); gl.bindVertexArray(null);
+    return (B3.m[name] = { a, n: J.accessors[4].count, s: J.nodes[0].scale[0] });
+  }).catch(e => { delete B3.wait[name]; throw e; }));
+}
+const b3Night = () => document.documentElement.dataset.theme === 'dark';
+/* a scene: {t:'match', p:[home, (draw), away] shares, c:[club colours], lit:index of the pick or -1}  or  {t:'model', m:name, ...} */
+const b3Needs = d => d.t === 'match' ? ['plinth', 'tower_a', 'tower_b', ...(d.p.length > 2 ? ['pavilion'] : [])] : d.t === 'pavilion' ? ['plinth', 'pavilion'] : [d.m];
+function b3Draw(cv, d, time, grow = 1) {
+  if (!b3Init() || !b3Needs(d).every(n => B3.m[n])) return false;
+  const gl = B3.gl, u = B3.u, q = Math.min(1.75, devicePixelRatio || 1), W = Math.round(cv.clientWidth * q), H = Math.round(cv.clientHeight * q); if (W < 8 || H < 8) return false;
+  if (B3.cv.width !== W || B3.cv.height !== H) { B3.cv.width = W; B3.cv.height = H; } if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const night = b3Night(), asp = W / H, sway = Math.sin(time * .22) * .24, tan = Math.tan(.24), f = 1 / tan;
+  gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  const S = (n, v) => gl.uniform3fv(u[n], v); S('uSun', b3Norm(night ? [.5, .62, .6] : [-.62, .5, .6])); S('uSunC', night ? [.56, .50, .54] : [1.75, 1.22, .78]); S('uSky', night ? [.17, .16, .20] : [.36, .40, .52]); S('uGnd', night ? [.07, .055, .06] : [.34, .24, .18]); S('uStone', night ? [.56, .49, .43] : [.74, .63, .50]); gl.uniform1f(u.uNight, night ? 1 : 0);
+  let hw, y0, y1, ang = sway; const items = [];
+  if (d.t === 'match') {
+    const n = d.p.length, mx = Math.max(...d.p), gap = (n > 2 ? 1.36 : 1.24) * (asp > 1.45 ? 1.3 : 1.08), foot = []; let fat; fat = asp > 1.45 ? 1.3 : 1.08; hw = (n > 2 ? 2.05 : 1.42) * fat; y0 = -.1; y1 = 3.08;
+    d.p.forEach((p, i) => { const x = (i - (n - 1) / 2) * gap, draw = n > 2 && i === 1, full = draw ? 1.4 : 2.5, h = 2.5 * Math.max(.3, p / mx) * grow, z = draw ? -.35 : 0; foot.push(x, z, Math.max(.1, h)); // a lower tower stands deeper in the ground, so its windows keep their shape
+      items.push({ m: draw ? 'pavilion' : i ? 'tower_b' : 'tower_a', M: b3Place(x, .16 + (draw ? 0 : h - full), z, .4 + i * .9, draw ? [.48, Math.max(.3, h / 1.35), .48] : [fat, 1, fat]), club: d.c[i], lit: d.lit === i ? 1 : 0, top: [x, .16 + 2.5 * Math.max(.3, p / mx), z] }); });
+    while (foot.length < 9) foot.push(0, 0, 0); gl.uniform3fv(u.uFoot, new Float32Array(foot)); items.unshift({ m: 'plinth', M: b3Place(0, 0, 0, 0, [(n > 2 ? 1.5 : 1.08) * fat, 1, .82 * fat]), kind: 2 }); ang *= .8;
+  } else if (d.t === 'pavilion') {
+    hw = 1.75; y0 = -.1; y1 = 1.75; ang = sway + .5; gl.uniform3fv(u.uFoot, new Float32Array([0, 0, .9, .5, 0, .8, -.5, 0, .8])); items.push({ m: 'plinth', M: b3Place(0, 0, 0, 0, [1.12, 1, .95]), kind: 2 }, { m: 'pavilion', M: b3Place(0, .16, 0, 0, 1), club: d.c || '#F2A65A', lit: 1 });
+  } else { hw = y1 = 1.12; y0 = -1.12; ang = 0; items.push({ m: d.m, M: b3Place(0, 0, 0, (d.ry ?? .5) + (d.spin ? time * .5 : 0), 1, d.rx ?? .32), kind: 1, club: d.c || '#A8703A', lit: d.c ? 1 : 0 }); }
+  const cy = (y0 + y1) / 2, dist = Math.max((y1 - y0) / 2 / tan, hw / tan / asp) + (d.t === 'model' ? .2 : .75), eye = [Math.sin(ang) * dist, d.t === 'model' ? 0 : cy * .42 + .1, Math.cos(ang) * dist], VP = b3Mul(b3Persp(f, asp, .3, 60), b3Look(eye, [0, cy, 0]));
+  gl.uniformMatrix4fv(u.uVP, false, VP); S('uEye', eye); let top = [];
+  for (const it of items) { const m = B3.m[it.m]; gl.uniformMatrix4fv(u.uM, false, it.M); gl.uniform1f(u.uS, m.s); gl.uniform1f(u.uFloor, d.t === 'model' ? -9 : it.kind === 2 ? -1 : .155); gl.uniform1f(u.uKind, it.kind || 0); gl.uniform1f(u.uLit, it.lit || 0); S('uClub', b3Hex(it.club || '#A8703A')); gl.bindVertexArray(m.a); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0);
+    if (it.top) { const [x, y, z] = it.top, w = VP[3] * x + VP[7] * y + VP[11] * z + VP[15]; top.push([(VP[0] * x + VP[4] * y + VP[8] * z + VP[12]) / w, (VP[1] * x + VP[5] * y + VP[9] * z + VP[13]) / w]); } }
+  const c2 = cv.getContext('2d'); c2.clearRect(0, 0, W, H); c2.drawImage(B3.cv, 0, 0);
+  if (top.length && cv.parentElement && !cv._tops) { cv._tops = 1; const st = cv.parentElement.style; top.forEach(([x, y], i) => { st.setProperty('--x' + i, (x * 50 + 50).toFixed(1) + '%'); st.setProperty('--y' + i, (50 - y * 50).toFixed(1) + '%'); }); }
+  return true;
+}
+/* ---- which canvases are drawn, and when ---- */
+let b3Last = 0; const b3T0 = performance.now();
+function b3Loop(now) {
+  B3.raf = 0; for (const c of B3.live) if (!c.isConnected) B3.live.delete(c); if (!B3.live.size || document.hidden) return;
+  if (now - b3Last > 31) { b3Last = now; for (const c of B3.live) { c._g ??= now; b3Draw(c, c._d, c.dataset.live != null ? (now - b3T0) / 1000 : (now - c._g) / 1000, c.dataset.grow != null ? 1 - (1 - Math.min(1, (now - c._g) / 1100)) ** 3 : 1); } }
+  B3.raf = requestAnimationFrame(b3Loop);
+}
+const b3Run = () => { if (!B3.raf && B3.live.size && !document.hidden) B3.raf = requestAnimationFrame(b3Loop); };
+const b3IO = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => { for (const e of es) { const c = e.target; if (!e.isIntersecting) { B3.live.delete(c); continue; }
+  Promise.all(b3Needs(c._d).map(b3Load)).then(() => { if (!c.isConnected) return; if (c.dataset.live != null && !motionOff()) { B3.live.add(c); b3Run(); } else if (!c._done) c._done = b3Draw(c, c._d, 0); c.classList.add('on'); }).catch(() => {}); } }, { rootMargin: '200px' }) : null;
+function b3Scan() { if (!b3IO) return; document.querySelectorAll('canvas[data-b3]').forEach(c => { if (c._d) return; c._d = JSON.parse(c.dataset.b3); b3IO.observe(c); }); }
+const b3Redraw = () => document.querySelectorAll('canvas[data-b3]').forEach(c => { if (c._d && !B3.live.has(c)) { c._tops = 0; if (c._done) b3Draw(c, c._d, 0); } });
+const b3Tag = (d, cls = '', attr = '') => `<canvas class="b3 ${cls}" ${attr} aria-hidden="true" data-b3="${esc(JSON.stringify(d))}"></canvas>`;
+document.addEventListener('visibilitychange', b3Run);
+{ let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(b3Redraw, 200); }); }
+;
+/* js/app/organic.js */
+/* ---------- The Organic look: every game is a pair of stone towers at dusk. Tower height = share of the decode, and the
+   pick is the one with its lights on, in the club's colour. A pass has no lights. The list is one stone wall with rounded
+   openings. Uses the same picks and the club colours of look.js; the 3D is js/app/bio3d.js; styles in css/look-organic.css. ---------- */
+const OG_BALL = { nhl: 'puck', nba: 'basketball', nfl: 'football', mlb: 'baseball' };
+const ogBall = (sp, cls = 'og-ball') => b3Tag({ t: 'model', m: OG_BALL[sp] || 'soccer', spin: 1 }, cls);
+function ogScene(sp, h, a, F, top, pass, cls, attr) {
+  const [x, y] = lkPair(sp, h, a), outs = F ? (F.outs || Object.keys(F.proj)).slice().sort((p, q) => ({ home: 0, draw: 1, away: 2 })[p] - ({ home: 0, draw: 1, away: 2 })[q]) : ['home', 'away'];
+  return b3Tag({ t: 'match', p: outs.map(o => F ? +F.proj[o].toFixed(3) : .5), c: outs.map(o => '#' + (o === 'home' ? x : o === 'away' ? y : 'b08050')), lit: F && !pass ? outs.indexOf(top) : -1 }, cls, attr);
+}
+function ogCard(x, big) {
+  const g = x.p.game, sp = g.sport || 'epl', h = g.home?.name || g.home, a = g.away?.name || g.away, pk = todayPick(x), res = todayResult(x), now = Date.now(), lv = liveBits(x, pk), pass = pk && mixedOf(pk.F);
+  const live = x.t <= now && x.t > now - 3 * 3600e3, when = lv ? lv.when : live && !res ? '<span class="td-live">Live</span>' : `${todayDay(x.t)} ${todayTime(x.t)}`;
+  const hit = res && pk ? (res.result === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : lv?.hit || '';
+  const at = pk ? (pk.F.outs || []).slice().sort((p, q) => ({ home: 0, draw: 1, away: 2 })[p] - ({ home: 0, draw: 1, away: 2 })[q]).indexOf(pk.top) : -1;
+  const tm = (n, k, v, lead) => `<span class="og-tm ${k}">${todayLogo(sp, n, 'td-logo')}<b>${esc(n)}</b><b class="td-num${lead ? ' lead' : ''}"${lv ? '' : ' hidden'}>${lv ? v : ''}</b></span>`;
+  return `<button type="button" class="og-win${big ? ' og-hero' : ''}${pass ? ' og-pass' : ''}" data-today="${esc(x.p.id)}"><span class="og-in">
+    <span class="og-sky">${ogScene(sp, h, a, pk?.F, pk?.top, pass, '', big ? 'data-live data-grow' : '')}${pk ? `<span class="og-pc" style="left:var(--x${at},50%);top:var(--y${at},20%)">${Math.round(pk.share * 100)}%</span>` : ''}</span>
+    <span class="og-tms">${tm(h, 'home', lv?.hs, lv?.hs > lv?.as)}${tm(a, 'away', lv?.as, lv?.as > lv?.hs)}</span>
+    <span class="og-foot"><span class="td-when">${when}</span><span class="td-pick">${pk ? `<span>${pickWord(pk.F)} <b>${esc(pk.label)}</b></span>${pass ? passTag(pk.F) : ''}` : '<span>Open to decode</span>'}${hit}</span>${swCardHTML(x, pk)}</span></span></button>`;
+}
+function ogToday() {
+  const el = $('todayBody'); if (!el) return;
+  const { list } = todayGames(), now = Date.now(), next = list.find(x => x.t > now) || list[0], rest = list.filter(x => x !== next);
+  const done = (S.picks || []).filter(p => p.result && p.proj), tops = done.filter(p => pickTop(p, 10) === p.result).length, leaned = done.filter(p => p.lean), lh = leaned.filter(p => p.lean === p.result).length;
+  el.innerHTML = `<header class="og-head"><h1>${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</h1><p>The tower with its lights on is the pick.</p></header>
+    ${next ? ogCard(next, true) : '<p class="empty">No games in the next day and a half.</p>'}
+    ${TODAY_SPORT_ORDER.map(sp => [sp, rest.filter(x => (x.p.game.sport || 'epl') === sp)]).filter(([, l]) => l.length).map(([sp, l]) => `<section class="og-sec"><h2>${ogBall(sp)}${esc(isFootball(sp) ? SPORTS[sp].label : SECTIONS[sp])}</h2><div class="og-wall">${l.map(x => ogCard(x)).join('')}</div></section>`).join('')}
+    <div class="og-band">${signsTodayHTML(list)}${gmDayHTML(list)}${typeof npHTML === 'function' ? npHTML() : ''}</div>
+    <a class="og-rec" href="#record">${b3Tag({ t: 'model', m: 'trophy', rx: .12, spin: 1 }, 'og-cup')}<span class="og-rn">${done.length ? `<span><b>${tops} of ${done.length}</b>Top pick won</span>` : ''}${leaned.length ? `<span><b>${lh} of ${leaned.length}</b>Clear leans won</span>` : ''}</span><span class="og-go">Full track record →</span></a>`;
+  liveTick(); if (typeof npFill === 'function') npFill();
+  myRefresh(list, () => { if (view === 'today') ogToday(); });
+}
+// the open match: its towers stand above the two names
+function ogDecode() {
+  const hd = document.querySelector('#predBody .dx-head'), g = S.game; if (!hd || !R?.outs?.length || hd.querySelector('.og-sky')) return;
+  const F = { outs: R.outs, proj: Object.fromEntries(R.outs.map(o => [o, R.outcomes[o].proj])) };
+  hd.querySelector('.dx-teams')?.insertAdjacentHTML('beforebegin', `<div class="og-sky">${ogScene(g.sport, g.home.name, g.away.name, F, R.ranked[0], !R.lean)}</div>`);
+}
+// opening a match: dusk falls over the page and its towers grow out of the ground
+function ogRise(g) {
+  const pr = PRESETS.find(p => p.game?.date === g.date && p.game?.home?.name === g.home.name && p.game?.away?.name === g.away.name), pk = pr && todayPick({ p: pr, F: typeof OFFICIAL === 'object' ? OFFICIAL[pr.id] : null });
+  const el = document.createElement('div'), t0 = performance.now(); el.className = 'pw og-rise'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = `${ogScene(g.sport || 'epl', g.home.name, g.away.name, pk?.F, pk?.top, pk && mixedOf(pk.F), '', 'data-live data-grow')}<div><b>${esc(g.home.name)}</b><b>${esc(g.away.name)}</b></div>`; document.body.appendChild(el);
+  const wait = () => { const t = performance.now() - t0; if (t < 1500 || (view !== 'prediction' && t < 6000)) return setTimeout(wait, 40); el.classList.add('out'); setTimeout(() => el.remove(), 480); }; el.addEventListener('click', () => el.remove()); wait();
+}
+BOOT.push(() => {
+  if (!lookOrganic()) return;
+  const put = (sel, d, cls) => document.querySelector(sel)?.insertAdjacentHTML('beforeend', b3Tag(d, cls));
+  put('#v-tracker .pagehead', { t: 'model', m: 'trophy', rx: .12, spin: 1 }, 'og-obj'); put('#v-calc .pagehead', { t: 'model', m: 'nautilus', ry: -.35, rx: .1, spin: 1 }, 'og-obj'); put('#v-live .pagehead', { t: 'pavilion' }, 'og-obj wide');
+  $('v-league').insertAdjacentHTML('afterbegin', `<div class="og-arena">${b3Tag({ t: 'pavilion' })}</div>`);
+  let q = 0; const scan = () => { q = 0; b3Scan(); }; new MutationObserver(() => { q ||= setTimeout(scan, 30); }).observe(document.body, { childList: true, subtree: true }); b3Scan();
+  new MutationObserver(() => setTimeout(b3Redraw, 60)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  // the small objects turn while the pointer is on them
+  document.addEventListener('pointerover', e => { const h = e.target.closest?.('.og-sec h2,.og-rec,.pagehead'), c = h?.querySelector('canvas[data-b3]'); if (!c?._d?.spin || motionOff() || B3.live.has(c)) return; c._g = performance.now() - (c._t || 0); B3.live.add(c); b3Run(); h.addEventListener('pointerleave', () => { B3.live.delete(c); c._t = performance.now() - c._g; }, { once: true }); });
+});
 ;
 /* js/app/main.js */
 /* Start: decode the current match and show the page (loads last) */
