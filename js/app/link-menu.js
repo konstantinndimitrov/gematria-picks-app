@@ -1,4 +1,4 @@
-/* ---------- Link menu (hidden): Left Shift three times opens it, three times again closes it ----------
+/* ---------- Link list: one view of the tools menu (tools-menu.js) ----------
    Every link of the open match in one list, filtered by kind (points, record, wins, losses, OT/SO, runs), result, team and
    split, and sorted by strength, number or sources. It only reads the decode; nothing here changes the pick. */
 const lmKinds = [['all', 'All'], ['pts', 'Points'], ['rec', 'Record'], ['win', 'Wins'], ['loss', 'Losses'], ['draw', 'Draws'], ['ot', 'OT/SO'], ['run', 'Runs']];
@@ -29,7 +29,6 @@ function lmDraw() {
   const chips = (key, label, list) => { const L = list.map(([v, t]) => [v, t, all.filter(x => lmOk(x, key) && (v === 'all' || (key === 'kind' ? x.kinds.includes(v) : key === 'res' ? x.res.includes(v) : key === 'team' ? x.team === v || x.team === 'both' : x.split === v))).length]);
     return `<div class="lm-f"><span id="lm-${key}">${label}</span><div class="pk-chips" role="group" aria-labelledby="lm-${key}">${L.map(([v, t, n]) => `<button type="button" class="pk-chip" data-lm="${key}" data-v="${esc(v)}" aria-pressed="${LM[key] === v}">${esc(t)} <span>${n}</span></button>`).join('')}</div></div>`; };
   const f = document.activeElement?.closest?.('#lkMenu [data-lm]'), back = f && [f.dataset.lm, f.dataset.v];
-  d.querySelector('.lm-top').innerHTML = `<h2>Links</h2><p>${esc(nm('home'))} vs ${esc(nm('away'))}</p>`;
   d.querySelector('.lm-filters').innerHTML = chips('kind', 'Kind', lmKinds.filter(([v]) => v === 'all' || all.some(x => x.kinds.includes(v)))) + chips('res', 'Result', [['all', 'All'], ...R.outs.map(o => [o, R.outcomes[o].label])])
     + chips('team', 'Record of', [['all', 'Both'], ['home', nm('home')], ['away', nm('away')]]) + (splits.length > 1 ? chips('split', 'Where', [['all', 'All'], ...splits.map(s => [s, cap(s)])]) : '')
     + `<div class="lm-f"><span id="lm-sort">Sort</span><div class="pk-chips" role="group" aria-labelledby="lm-sort">${lmSorts.map(([v, t]) => `<button type="button" class="pk-chip" data-lm="sort" data-v="${v}" aria-pressed="${LM.sort === v}">${t}</button>`).join('')}<button type="button" class="pk-chip" data-lm="exact" data-v="1" aria-pressed="${LM.exact}">Exact links only</button></div></div>`;
@@ -43,31 +42,12 @@ function lmList(all = lmRows()) {
   $('lkMenu').querySelector('.lm-list').innerHTML = L.length ? L.map(row).join('') : '<li class="lm-none">No links match these filters.</li>';
   $('lkMenu').querySelector('.lm-count').textContent = `${L.length} of ${all.length} links`;
 }
-function lmToggle() {
-  let d = $('lkMenu'); if (d?.open) { d.close(); return; }
-  if ($('pSheet')?.open || document.querySelector('dialog[open]')) return;
-  if (!R || R.error || !R.outs) { toast('Open a match first'); return; }
-  if (!d) {
-    d = document.createElement('dialog'); d.id = 'lkMenu'; d.className = 'lm'; d.setAttribute('aria-label', 'Links of this match');
-    d.innerHTML = '<header class="lm-hd"><div class="lm-top"></div><button type="button" data-lm-close>Close</button></header><div class="lm-filters"></div><div class="lm-bar"><input type="search" class="lm-q" placeholder="Find a word or number" aria-label="Find a word or number"><span class="lm-count" aria-live="polite"></span></div><ul class="lm-list"></ul>';
-    document.body.appendChild(d);
-    d.addEventListener('click', e => {
-      if (e.target === d || e.target.closest('[data-lm-close]')) { d.close(); return; }
-      const b = e.target.closest('[data-lm]'); if (!b) return; const k = b.dataset.lm; if (k === 'exact') LM.exact = !LM.exact; else LM[k] = b.dataset.v; lmDraw(); d.querySelector('.lm-list').scrollTop = 0;
-    });
-    d.querySelector('.lm-q').addEventListener('input', e => { LM.q = e.target.value.trim().toLowerCase(); lmDraw(); });
-    d.addEventListener('cancel', e => { if (!$('drawer').hidden) e.preventDefault(); }); // Esc closes the number drawer first
-    d.addEventListener('close', () => { if (d.contains($('drawer'))) { $('drawer').hidden = true; $('drawer').classList.remove('on'); document.body.appendChild($('drawer')); } });
-  }
-  lmDraw(); d.showModal();
+function lmView(el) {
+  el.innerHTML = '<div class="lm-filters"></div><div class="lm-bar"><input type="search" class="lm-q" placeholder="Find a word or number" aria-label="Find a word or number"><span class="lm-count" aria-live="polite"></span></div><ul class="lm-list tm-scroll"></ul>';
+  const q = el.querySelector('.lm-q'); q.value = LM.q; q.addEventListener('input', () => { LM.q = q.value.trim().toLowerCase(); lmDraw(); });
+  lmDraw();
 }
-// Left Shift pressed and let go three times, each within 0.6 s of the last, with no other key or click in between
-{
-  let n = 0, last = 0, clean = false;
-  addEventListener('keydown', e => { if (e.code !== 'ShiftLeft') { n = 0; clean = false; } else if (!e.repeat) clean = true; }, true);
-  addEventListener('pointerdown', () => { n = 0; clean = false; }, true);
-  addEventListener('keyup', e => {
-    if (e.code !== 'ShiftLeft' || !clean) return; clean = false; const t = performance.now(); n = t - last < 600 ? n + 1 : 1; last = t;
-    if (n === 3) { n = 0; lmToggle(); }
-  }, true);
+function lmClick(e) {
+  const b = e.target.closest('[data-lm]'); if (!b) return; const k = b.dataset.lm;
+  if (k === 'exact') LM.exact = !LM.exact; else LM[k] = b.dataset.v; lmDraw(); $('lkMenu').querySelector('.lm-list').scrollTop = 0;
 }

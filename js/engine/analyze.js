@@ -29,7 +29,9 @@ function analyze(g, s) {
   let curPerson = null, curRole = null, curEw = 1; // curEw: age weight of the event being read (evAge)
   const add = (n, t, cat, owner = null, key = t, fam = null, form = null, meta = null) => {
     if (!Number.isInteger(n) || n < 1 || s.cats[cat] === false) return; // exact whole numbers only, nothing rounded
-    const x = { n, t, cat, owner, key, fam, form, person: curPerson, role: curPerson ? curRole : null, ...(curEw !== 1 ? { ew: curEw } : {}), ...(curLate || (curPerson && curRole === 'coach') ? { late: true } : {}), ...(meta || {}) };
+    const late = curLate || (!!curPerson && curRole === 'coach');
+    if ((late && s.dropLate) || (s.dropKeys && s.dropKeys.includes(key))) return; // What if (tools menu): sources switched off for one trial
+    const x = { n, t, cat, owner, key, fam, form, person: curPerson, role: curPerson ? curRole : null, ...(curEw !== 1 ? { ew: curEw } : {}), ...(late ? { late: true } : {}), ...(meta || {}) };
     base.push(x); if (fam != null) fams.get(fam).members.push(x);
   };
   const satOK = (k, v) => (k !== 'sat' && k !== 'rsat') || v >= (s.satMin ?? 300);
