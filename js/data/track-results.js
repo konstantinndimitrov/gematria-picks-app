@@ -143,5 +143,7 @@ const TRACK_RESULTS = [
   {"id": "tampa-bay-lightning-st-louis-blues-2026-12-22", "h": 1, "a": 2, "scorers": ["Pius Suter", "Jake Guentzel"]},
   {"id": "dallas-stars-calgary-flames-2026-12-22", "h": 5, "a": 2, "scorers": ["Wyatt Johnston", "Jason Robertson", "Joel Kiviranta", "Jake Middleton", "Jamie Benn", "Oskar Bäck", "Matvei Gridin"]},
   {"id": "minnesota-wild-los-angeles-kings-2026-12-22", "h": 3, "a": 9, "scorers": ["Adrian Kempe", "Quinn Hughes", "Andre Lee", "Joel Armia", "Marcus Foligno", "Alex Laferriere", "Zach Bogosian", "Quinton Byfield", "Corey Perry", "Artemi Panarin"]},
-  {"id": "nashville-predators-winnipeg-jets-2026-12-22", "h": 2, "a": 3, "scorers": ["Kyle Connor", "Morgan Barron", "Ryan O'Reilly", "Nino Niederreiter"]}
+  {"id": "nashville-predators-winnipeg-jets-2026-12-22", "h": 2, "a": 3, "scorers": ["Kyle Connor", "Morgan Barron", "Ryan O'Reilly", "Nino Niederreiter"]},
+  {"id": "anaheim-ducks-vegas-golden-knights-2026-12-22", "h": 3, "a": 1, "scorers": ["Cutter Gauthier", "Tomas Hertl", "Leo Carlsson"]},
+  {"id": "seattle-kraken-san-jose-sharks-2026-12-22", "h": 2, "a": 5, "scorers": ["Chandler Stephenson", "Jacob Trouba", "Jordan Eberle", "Macklin Celebrini", "Kiefer Sherwood", "Will Smith"]}
 ];
