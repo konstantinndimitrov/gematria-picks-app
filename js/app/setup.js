@@ -11,6 +11,7 @@ const BLANKS = {
 };
 function stepHead(n, title, sub, ok) { return `<div class="hd"><span class="step${ok ? ' ok' : ''}" data-step="${n}">${ok ? '✓' : n}</span><div><h2>${title}</h2><div class="sub">${sub}</div></div></div>`; }
 /* ---------- the match picker: day tabs, league chips (football), team search, one card per game ---------- */
+let setOpen = null; // the match details form: closed once a match is loaded, open for a blank one
 let pkDay = null, pkLg = 'all', pkQ = '', pkPaste = false;
 const pkKick = p => typeof todayKick === 'function' ? todayKick(p) : NaN;
 const pkLocalDay = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -71,11 +72,11 @@ function pkCardHTML(pl) {
   const by = pkDays(pl), days = [...by.keys()].sort(), today = pkLocalDay(Date.now());
   if (!pkDay || !by.has(pkDay)) pkDay = days.find(d => d >= today) || days[days.length - 1] || today;
   const i0 = Math.max(0, days.indexOf(pkDay) - 3), shown = days.slice(i0, i0 + 8);
-  const dayBtn = d => { const [a, b] = pkDayLabel(d); return `<button type="button" class="pk-day" data-pk-day="${d}" aria-pressed="${d === pkDay}"><b>${a}</b><small>${b} · ${by.get(d).length}</small></button>`; };
+  const dayBtn = d => { const [a, b] = pkDayLabel(d); return `<button type="button" class="pk-day" data-pk-day="${d}" aria-pressed="${d === pkDay}"><b>${a}</b><small>${b}</small></button>`; };
   const inDay = by.get(pkDay) || [], lgs = FOOTBALL.filter(k => inDay.some(p => p.game?.sport === k));
   if (pkLg !== 'all' && !lgs.includes(pkLg)) pkLg = 'all';
   setTimeout(() => { const w = document.querySelector('.pk-days'), on = w?.querySelector('[aria-pressed="true"]'); if (w && on) w.scrollLeft = on.offsetLeft - (w.clientWidth - on.offsetWidth) / 2; });
-  const lgBtn = (k, l, n) => `<button type="button" class="pk-chip" data-pk-lg="${k}" aria-pressed="${k === pkLg}">${esc(l)}<span>${n}</span></button>`;
+  const lgBtn = (k, l, n) => `<button type="button" class="pk-chip" data-pk-lg="${k}" aria-pressed="${k === pkLg}">${esc(l)}</button>`;
   return `<div class="card pk">
     <div class="pk-hd"><h2>Pick a match</h2><div class="pk-tools">
       <button type="button" class="pk-tool" data-act="upload" title="Upload a match file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M5 20h14"/></svg>Upload</button>
@@ -92,7 +93,7 @@ function pkLoad(id) {
   const pr = allPresets().find(x => x.id === id); if (!pr) return;
   // the loading seal shows at once; the decode runs in the background thread, then the pages are drawn and the
   // animation plays with nothing heavy left to do
-  S.game = loadGame(clone(pr.game)); whyTab = null; fxWant = false; dirty = true;
+  S.game = loadGame(clone(pr.game)); whyTab = null; setOpen = null; fxWant = false; dirty = true;
   const g = S.game, anim = !motionOff() && !!(g.home?.name && g.away?.name);
   if (anim) fxPrelude(pr.title.replace(/ · [^·]+$/, ''));
   LW = ruleWeightsOf(learn()); calibrate();
@@ -145,7 +146,7 @@ ${inp('jersey', 'Jersey #', 'number', p.jersey)}${st ? inp('gs', `${cap(st)} thi
     <div class="act"><span></span><button class="link" data-del="records" data-i="${i}">Remove record</button></div></div>`).join('');
   const list = (key, cols) => (g[key] || []).map((r, i) => `<div class="item" data-list="${key}" data-i="${i}"><div class="row">${cols(r)}</div><div class="act"><span></span><button class="link" data-del="${key}" data-i="${i}">Remove</button></div></div>`).join('');
   const quick = ready() ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button data-quick="home">+ ${esc(nm('home'))} season record</button><button data-quick="away">+ ${esc(nm('away'))} season record</button><button data-add="records">+ Other record</button></div>` : `<button data-add="records">+ Add record</button>`;
-  $('setupBody').innerHTML = presets + `
+  $('setupBody').innerHTML = presets + `<details class="more set-edit" id="setEdit"${setOpen ?? !ready() ? ' open' : ''}><summary>Edit match details</summary><div class="more-in">
   <div class="card">${stepHead(1, 'Teams and kickoff', 'Pick the sport, both teams and when they play.', ready() && g.date)}
     <div class="grid"><label>Sport<select data-path="sport">${(o => `<optgroup label="Football">${FOOTBALL.map(o).join('')}</optgroup><optgroup label="Other sports">${Object.keys(SPORTS).filter(k => !isFootball(k)).map(o).join('')}</optgroup>`)(k => `<option value="${k}"${g.sport === k ? ' selected' : ''}>${esc(SPORTS[k].label)}</option>`)}</select></label>
     ${field('home.name', 'Home team', 'text', 'list="teamList" placeholder="Start typing"')}${field('away.name', 'Away team', 'text', 'list="teamList" placeholder="Start typing"')}
@@ -171,8 +172,9 @@ ${inp('jersey', 'Jersey #', 'number', p.jersey)}${st ? inp('gs', `${cap(st)} thi
     ${(g.phrases || []).map((p, i) => `<div class="item" data-list="phrases" data-i="${i}"><div class="row"><label class="wide">Phrase<input type="text" data-k="_" value="${esc(p)}"></label></div><div class="act"><span></span><button class="link" data-del="phrases" data-i="${i}">Remove</button></div></div>`).join('')}<button data-add="phrases">+ Add phrase</button>
     <h3 style="margin-top:18px">Other numbers</h3><p class="muted small">Matchweek, games in charge, a streak.</p>
     ${list('numbers', r => inp('label', 'Label', 'text', r.label, 1) + inp('value', 'Number', 'number', r.value))}<button data-add="numbers">+ Add number</button>
-  </details></div>`;
+  </details></div></div></details>`;
 }
+document.addEventListener('toggle', e => { if (e.target.id === 'setEdit') { setOpen = e.target.open; $('strip').hidden = view !== 'setup' || !setOpen; } }, true);
 function updateSteps() {
   const g = S.game, oks = { 1: ready() && g.date, 2: (g.people || []).some(p => p.name), 3: (g.records || []).some(r => r.w !== '' || r.l !== '') };
   document.querySelectorAll('[data-step]').forEach(el => { const n = el.dataset.step, ok = !!oks[n]; el.classList.toggle('ok', ok); el.textContent = ok ? '✓' : n; });
@@ -212,8 +214,8 @@ $('setupBody').addEventListener('click', e => {
     const rows = document.querySelectorAll(`[data-list="${k}"]`); const last = rows[rows.length - 1];
     if (last) { last.closest('details')?.setAttribute('open', ''); if (!motionOff()) last.classList.add('rise'); last.querySelector(q ? '[data-k="w"]' : 'input')?.focus(); }
   }
-  if (d) { S.game[d.dataset.del].splice(+d.dataset.i, 1); const open = d.closest('details')?.open; renderSetup(); if (open) document.querySelector('#setupBody .card:last-child details')?.setAttribute('open', ''); touch(); }
+  if (d) { S.game[d.dataset.del].splice(+d.dataset.i, 1); const open = d.closest('.card details')?.open; renderSetup(); if (open) document.querySelector('#setupBody .card:last-child details')?.setAttribute('open', ''); touch(); }
   if (act?.dataset.act === 'upload') { $('fileIn').click(); return; }
   if (act?.dataset.act === 'paste') { const v = $('pasteIn').value.trim(); if (v) routeText(v); return; }
-  if (act?.dataset.act === 'new') { S.game = blank(S.game.sport); whyTab = null; renderSetup(); touch(); toast('Blank match ready'); }
+  if (act?.dataset.act === 'new') { S.game = blank(S.game.sport); whyTab = null; setOpen = true; renderSetup(); touch(); toast('Blank match ready'); }
 });

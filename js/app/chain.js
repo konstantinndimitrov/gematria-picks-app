@@ -92,12 +92,12 @@ function renderPrediction() {
   const fRow = f => `<div class="find"><span class="num">${nb(f.n)}</span><div><div class="o" style="color:${OC[f.o]}">${f.chain ? '<span class="tag ch">chain</span>' : ''}${f.link ? '<span class="tag jt">link</span>' : ''}${f.jersey ? '<span class="tag jt">jersey</span>' : ''}${f.own ? '<span class="tag jt">own team</span>' : ''}${esc(R.outcomes[f.o].label)}</div><div class="t">${esc(f.text)}</div></div></div>`;
   const ahead = [], seenA = new Set(); for (const o of R.outs) for (const m of R.outcomes[o].matches) for (const h of m.sc.hits) if (h.cat === 'ahead' && h.hop === 0) { const t = `${cap(h.t)} → ${m.e.t}`; if (!seenA.has(t)) { seenA.add(t); ahead.push({ o, n: m.e.n, text: t }); } }
   const why = R.findings.filter((f, i, a) => a.findIndex(x => x.n === f.n && x.o === f.o) === i);
-  const sp = R.scorerPick, more = (title, n, inner) => `<details class="more"><summary>${title}${n != null ? ` <span class="num muted">${n}</span>` : ''}</summary><div class="more-in">${inner}</div></details>`;
+  const sp = R.scorerPick, more = (title, n, inner) => `<details class="more"><summary>${title}</summary><div class="more-in">${inner}</div></details>`;
   const bars = hasRec ? `<div class="rbars" role="group" aria-label="Result shares">${R.outs.map(o => { const x = R.outcomes[o]; return `<button class="rbar${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]}" data-why="${o}" aria-pressed="${whyTab === o}"><span class="nm">${esc(x.label)}</span><span class="pct" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</span><span class="meter"><span data-w="${(x.proj * 100).toFixed(1)}" data-wk="oc-${o}"></span></span></button>`; }).join('')}</div>
     <dl class="sumrow">${R.scorePick ? `<div><dt>Score</dt><dd class="num">${esc(R.scorePick.label)}</dd></div>` : ''}${c.stat ? `<div><dt>Scorer</dt><dd>${sp ? `<a href="#players">${esc(sp.name)}</a>` : '<span class="muted">none clear</span>'}</dd></div>` : ''}</dl>` : '';
   const lead = R.lean ? R.outcomes[R.lean] : null;
   const hasNext = ['home', 'away'].some(sd => g[sd]?.next?.date && g[sd].next.opp);
-  const tabs = [['story', 'Story'], ['why', 'Links'], ['map', 'Map'], ['mind', 'Mind map'], ['scores', 'Scores'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext) && (k !== 'mind' || S.set.mindMap !== false));
+  const tabs = [['story', 'Story'], ['why', 'Links'], ['map', 'Map'], ['mind', 'Mind map'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext) && (k !== 'mind' || S.set.mindMap !== false));
   if (!tabs.some(([k]) => k === dTab)) dTab = tabs[0][0];
   const pane = (k, inner) => `<div class="pane" data-pane="${k}" role="tabpanel"${dTab === k ? '' : ' hidden'}>${inner}</div>`;
   const checks = hasRec ? dxChecks(R) : [];
@@ -114,17 +114,16 @@ function renderPrediction() {
     ${hasRec ? pane('map', '<div id="whyCard"></div>') : ''}
     ${hasRec && S.set.mindMap !== false ? pane('mind', '<div id="mindBox"></div>') : ''}
     ${hasRec && hasNext ? pane('chain', '<div id="chainBox"></div>') : ''}
-    ${hasRec ? pane('scores', R.scoresAll?.length ? scoreMap() : '<p class="muted">No scores decoded.</p>') : ''}
     ${pane('more', `<div class="dx-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('')}</div>
     ${checks.length ? more('Checks on this pick', checks.length, dxChecksHTML(checks)) : ''}
-    ${why.length ? more('Key findings, as sentences', why.length, why.map(fRow).join('')) : ''}
-    ${c.stat && R.scorers.length ? more('Goalscorers', null, R.scorers.slice(0, 5).map(p => { const [w, cl] = sword(p.z); return `<div class="p"><div><b>${esc(p.name)}</b> <span class="muted small">${esc(nm(p.side))}</span></div><span class="sw ${cl}">${w}</span></div>`; }).join('') + '<a href="#players" class="link">All players</a>') : ''}
+    ${hasRec && R.scoresAll?.length ? more('Score map', null, scoreMap()) : ''}
+    ${more('Every list and number', null, `${why.length ? more('Key findings, as sentences', why.length, why.map(fRow).join('')) : ''}
     ${R.teamLinks?.length ? more('Team names, one link away', R.teamLinks.length, R.teamLinks.map(fRow).join('')) : ''}
     ${ahead.length ? more('Next-match numbers', ahead.length, ahead.map(fRow).join('')) : ''}
     ${twins.length ? more('Same value in two ciphers', twins.length, twins.slice(0, 8).map(x => `<div class="find"><span class="num">${nb(x.n)}</span><div><div class="o">${esc(x.ph)}</div><div class="t">${[...x.cks].map(k => esc(GE.CIPHERS[k]?.name || k)).join(' and ')}</div></div></div>`).join('')) : ''}
     ${R.primeChains?.length ? more('Prime chains', R.primeChains.length, R.primeChains.slice(0, 20).map(c => `<div class="find"><span class="num">${nb(c.src.n)}</span><div><div class="o">${esc(c.src.t)}</div>${c.steps.map(st => `<div class="t">→ ${esc(st.t)}${st.srcs.length || st.feeds.length ? `. ${nb(st.n)} meets: ${[...st.srcs.map(esc), ...st.feeds.map(f => `<b style="color:${OC[f.o]}">${esc(f.t)}</b>`)].join('; ')}` : ''}</div>`).join('')}</div></div>`).join('')) : ''}
     ${more('Where words and dates meet', null, '<div id="xref"></div>')}
-    ${more('Every number in this match', R.base.length, `<div class="scroll" style="max-height:560px;overflow:auto"><table><thead><tr><th class="n">Number</th><th>Source</th><th>Type</th></tr></thead><tbody>${R.base.slice().sort((a, b) => a.n - b.n).map(b => `<tr><td class="n">${nb(b.n)}</td><td>${esc(b.t)}</td><td>${esc(GE.CATS[b.cat])}</td></tr>`).join('')}</tbody></table></div>`)}
+    ${more('Every number in this match', R.base.length, `<div class="scroll" style="max-height:560px;overflow:auto"><table><thead><tr><th class="n">Number</th><th>Source</th><th>Type</th></tr></thead><tbody>${R.base.slice().sort((a, b) => a.n - b.n).map(b => `<tr><td class="n">${nb(b.n)}</td><td>${esc(b.t)}</td><td>${esc(GE.CATS[b.cat])}</td></tr>`).join('')}</tbody></table></div>`)}`)}
     ${more('How the decode works', null, `<ol class="small" style="padding-left:20px;max-width:68ch">
       <li>Names, phrases and dates around the match become numbers (ciphers, date sums, day counts).</li>
       <li>Each result changes the records. Those new numbers are checked against everything decoded, including the next match.</li>

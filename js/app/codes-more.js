@@ -155,8 +155,8 @@ function gmDayHTML(list) {
     for (const g of G) for (const sd of ['home', 'away']) { const w = gmWins(g, sd).find(x => x.n === n), v = n >= 20 && gmVals(gcTeam(g, sd), ks).find(x => x.n === n); if (w) who.set(g[sd].name, `a win is ${w.t}`); else if (v) who.set(g[sd].name, v.t); }
     rows.push({ n, l, who: [...who] }); }
   rows.sort((a, b) => b.who.length - a.who.length || b.n - a.n); const x = rows[0]; if (!x?.who.length) return '';
-  const th = dayTheme(date, ks), rest = rows.slice(1).filter(r => r.who.length);
+  const th = dayTheme(date, ks);
   return `<section class="gm-day"><h2 class="td-h">Number of the day</h2><div class="gm-card"><div class="gm-big">${nb(x.n)}<span>${esc(cap1(x.l))}</span></div>
-    <ul class="gm-who">${x.who.slice(0, 6).map(([t, s]) => `<li><b>${esc(t)}</b><span>${esc(s)}</span></li>`).join('')}</ul>
-    <div class="gm-foot">${th ? `<span>Theme: <b>${esc(th.T.name)}</b></span>` : ''}${rest.slice(0, 4).map(r => `<span>${nb(r.n)} ${esc(r.who.slice(0, 3).map(w => w[0]).join(', '))}</span>`).join('')}</div></div></section>`;
+    <ul class="gm-who">${x.who.slice(0, 3).map(([t, s]) => `<li><b>${esc(t)}</b><span>${esc(s)}</span></li>`).join('')}</ul>
+    <div class="gm-foot">${th ? `<span>Theme: <b>${esc(th.T.name)}</b></span>` : ''}</div></div></section>`;
 }

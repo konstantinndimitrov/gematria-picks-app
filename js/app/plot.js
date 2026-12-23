@@ -55,7 +55,7 @@ function plotHTML() {
   const by = R.ranked.map(o => ({ o, rows: L.filter(x => x.o === o).sort((a, b) => order[a.kind] - order[b.kind]) })).filter(x => x.rows.length);
   const pk = (() => { try { return peakLinks().length; } catch (e) { return 0; } })(); const ot = (() => { try { return otPoints().length; } catch (e) { return 0; } })();
   return `<details class="plot" id="plotBox"${plotOpen ? ' open' : ''}>
-    <summary><span class="pl-t">Plot</span><span class="pl-c">${!ready ? '<i>reading…</i>' : (n => `<i>${n ? `${n} link${n > 1 ? 's' : ''}` : 'none found'}</i>`)(L.length + pk + ot)}</span></summary>
+    <summary><span class="pl-t">Plot</span><span class="pl-c">${!ready ? '<i>reading…</i>' : L.length + pk + ot ? '' : '<i>none found</i>'}</span></summary>
     <div class="pl-body">${plotOpen && ready ? plotBodyHTML(L, by, K) : ''}</div></details>`;
 }
 // the body (in tabs: teams, players, the people around the match, numbers and, once it is played, the result) is only built when the box is opened
@@ -153,8 +153,8 @@ function playerStories() {
 function storiesHTML() {
   let L = []; try { L = playerStories(); } catch (e) {}
   if (!L.length) return '<h3 class="pl-h">Player stories</h3><p class="muted small">No player or coach milestone ties to a story theme here yet. Stories need career totals (goals, wins) in the match file.</p>';
-  return `<h3 class="pl-h">Player stories</h3><ul class="pl-list">${L.slice(0, 8).map(s => `<li class="pk-story"><span class="pl-k">${esc(s.T.name.split(' /')[0])}</span><div>
-    <b>${esc(s.head)}</b>${s.game ? `<span class="pl-l">Span: ${esc(s.game.t.split(':')[0])} – ${esc(s.game.t.split(': ').slice(1).join(': '))}</span>` : ''}<span class="pl-l pl-goal">${s.goal.length ? `Goal # ties: ${s.goal.length}` : 'No tie to the goal number found'}</span><small>${esc(nm(s.p.side))} · ${s.links.length} links</small><ul class="pl-sub">${s.links.map(l => `<li${l.gn ? ' class="gn"' : ''}>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
+  return `<h3 class="pl-h">Player stories</h3><ul class="pl-list">${L.slice(0, 4).map(s => `<li class="pk-story"><span class="pl-k">${esc(s.T.name.split(' /')[0])}</span><div>
+    <b>${esc(s.head)}</b>${s.game ? `<span class="pl-l">Span: ${esc(s.game.t.split(':')[0])} – ${esc(s.game.t.split(': ').slice(1).join(': '))}</span>` : ''}<small>${esc(nm(s.p.side))}</small><ul class="pl-sub">${s.links.slice(0, 4).map(l => `<li${l.gn ? ' class="gn"' : ''}>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
 }
 
 /* ---------- First goalscorer: first-goal phrases checked against each player (display only) ---------- */
@@ -191,7 +191,7 @@ function firstHTML() {
   let L = []; try { L = firstScorerStories(); } catch (e) {}
   if (!L.length) return '';
   return `<h3 class="pl-h">First goalscorer</h3><ul class="pl-list">${L.slice(0, 4).map(s => `<li class="pk-first"><span class="pl-k">First goal</span><div>
-    <b>${esc(s.p.name)} to score first</b><small>${esc(nm(s.p.side))} · ${s.links.length} links</small><ul class="pl-sub">${s.links.slice(0, 10).map(l => `<li>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
+    <b>${esc(s.p.name)} to score first</b><small>${esc(nm(s.p.side))}</small><ul class="pl-sub">${s.links.slice(0, 4).map(l => `<li>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
 }
 
 /* ---------- Peak links: the rule lives in the engine (js/engine/analyze.js) and counts in the decode ---------- */

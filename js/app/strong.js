@@ -10,17 +10,16 @@ function swRead(id) {
 }
 // NHL teams that played the day before are marked by their name
 const tiredMark = (g, side) => GE.playedYesterday(g)[side] ? '<small class="tired">Played yesterday</small>' : '';
-const swTag = (r, pick) => pick ? `<span class="sr-tag">${pick === r.top ? 'Same as the decode' : 'Differs from the decode'}</span>` : '';
 // a card shows it only when there is one
 function swCardHTML(x, pk) {
   const r = swRead(x.p.id), g = x.p.game; if (!r?.sure) return '';
-  return `<div class="td-sr td-sw"><span class="td-k">Strong winner</span><b>${esc(g[r.top]?.name || g[r.top])}</b><span class="td-pc">${Math.round(r.share * 100)}%</span>${swTag(r, pk?.lean)}</div>`;
+  return `<div class="td-sr td-sw"><span class="td-k">Strong winner</span><b>${esc(g[r.top]?.name || g[r.top])}</b><span class="td-pc">${Math.round(r.share * 100)}%</span></div>`;
 }
 function swDecodeHTML(R, g) {
   if (g.sport !== 'nhl') return '';
-  const p = PRESETS.find(p => p.game?.date === g.date && p.game.home?.name === g.home?.name && p.game.away?.name === g.away?.name), r = p && swRead(p.id); if (!r) return '';
+  const p = PRESETS.find(p => p.game?.date === g.date && p.game.home?.name === g.home?.name && p.game.away?.name === g.away?.name), r = p && swRead(p.id); if (!r?.sure) return '';
   const name = esc(g[r.top].name), pct = Math.floor(r.share * 100 + (r.sure ? 0.5 : 0));
-  return `<div class="h-stat sr-stat"><dt>Strong winner</dt><dd>${r.sure ? `${name} <span class="num">${pct}%</span>` : 'None'}</dd>${r.sure ? swTag(r, R.lean) : `<small>${pct > 50 ? `Closest: ${name} ${pct}%` : 'The teams are level'}, below the 65% needed</small>`}</div>`;
+  return `<div class="h-stat sr-stat"><dt>Strong winner</dt><dd>${name} <span class="num">${pct}%</span></dd></div>`;
 }
 // its own track record: picks saved before the start, then the season so far and the three test seasons
 function swRecordHTML(sport) {
@@ -32,7 +31,7 @@ function swRecordHTML(sport) {
     if (!t || t.h === t.a) continue; n++; if ((t.h > t.a ? 'home' : 'away') === r.top) k++;
   }
   const s = SW_DATA.season, row = (l, k, n) => `<tr><td>${l}</td><td class="num"><b>${n ? `${k} of ${n}` : 'None yet'}</b></td><td class="num">${n ? Math.round(k / n * 100) + '%' : ''}</td></tr>`;
-  return `<div class="card my-rec"><h2 class="sec-title">Strong winner, NHL</h2>
+  return `<details class="more"><summary>Strong winner, NHL</summary><div class="more-in">
     <div class="scroll"><table class="my-t"><thead><tr><th>Picks at 65% or more</th><th>Right</th><th></th></tr></thead><tbody>
-      ${row('Saved before the start, from 22 Dec 2026', k, n)}${row('This season, every NHL game', s.k, s.n)}${row('Seasons 2023-24 to 2025-26', SW_TEST.k, SW_TEST.n)}</tbody></table></div></div>`;
+      ${row('Saved before the start, from 22 Dec 2026', k, n)}${row('This season, every NHL game', s.k, s.n)}${row('Seasons 2023-24 to 2025-26', SW_TEST.k, SW_TEST.n)}</tbody></table></div></div></details>`;
 }
