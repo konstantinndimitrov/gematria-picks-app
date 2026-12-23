@@ -41,6 +41,7 @@ function dxWhyHTML(R) {
 /* ---------- Checks on the pick (More tab): why it is a pass, how far ahead, weighted totals, ciphers, swaps, key numbers ---------- */
 function dxChecks(R) {
   const top = R.outcomes[R.ranked[0]], x = R.outcomes[R.lean || R.ranked[0]], nx = R.outcomes[R.outs.length > 1 ? R.ranked.find(k => R.outcomes[k] !== x) : R.ranked[0]], ncr = noClearRead(), out = [], add = (k, v) => out.push([k, v]);
+  if (R.saved) add('Saved pick', 'from before kickoff; later rule changes do not move it');
   if (!R.lean) add('Pass', esc((R.passWhy || []).join(', ') || 'too close'));
   if (!R.lean && R.outcomes.draw && R.outcomes.draw.proj > top.proj) add('Draw', `needs a ${S.set.drawGap ?? 10}-point lead`);
   if (ncr && R.lean) add('No clear read', `${esc(ncr)}. The pick itself is unchanged`);

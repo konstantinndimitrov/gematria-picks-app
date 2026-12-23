@@ -4734,7 +4734,7 @@ const engineSettings = official => { const c = cfg(), st = S.set; addNewDefaults
 const ready = () => S.game.home.name && S.game.away.name;
 function run() {
   LW = ruleWeightsOf(learn()); calibrate();
-  R = GE.analyze(S.game, engineSettings());
+  R = lockR(GE.analyze(S.game, engineSettings()), S.game);
   applyTheme(); renderStrip(); renderCtx();
   if (view === 'prediction') renderPrediction();
   if (view === 'players') renderPlayers();
@@ -4788,6 +4788,7 @@ function pkDayLabel(d) {
 /* each card shows the pick the Decode page gives: the game decoded with your settings (same as Today), worked out in idle time */
 const pkMine = {};
 function pkPick(p) {
+  const v = savedPick(p); if (v) return v; // started: the pick saved before kickoff
   const sig = mySig(), c = pkMine[p.id]; if (c && c.sig === sig) return c.d;
   return null;
 }
@@ -4858,8 +4859,8 @@ function pkLoad(id) {
   const g = S.game, anim = !motionOff() && !!(g.home?.name && g.away?.name);
   if (anim) fxPrelude(pr.title.replace(/ · [^·]+$/, ''));
   LW = ruleWeightsOf(learn()); calibrate();
-  analyzeAsync(g, engineSettings()).then(r => { if (S.game !== g) return; R = r; pkAfter(pr, anim); })
-    .catch(() => { if (S.game !== g) return; R = GE.analyze(g, engineSettings()); pkAfter(pr, anim); });
+  analyzeAsync(g, engineSettings()).then(r => { if (S.game !== g) return; R = lockR(r, g); pkAfter(pr, anim); })
+    .catch(() => { if (S.game !== g) return; R = lockR(GE.analyze(g, engineSettings()), g); pkAfter(pr, anim); });
 }
 function pkAfter(pr, anim) {
   // the page work comes first, while the loading seal still spins (about 0.1 s): Setup and the hidden Decode page are
@@ -5033,7 +5034,7 @@ function noClearRead(RR = R) {
   const O = RR.outcomes, top = RR.ranked[0], byC = [...RR.outs].sort((a, b) => O[b].C - O[a].C);
   if (!O[top].entries?.length) return null;
   const why = [];
-  if (byC[0] !== top && O[byC[0]].C > O[byC[1]].C) why.push(`raw strength favours ${O[byC[0]].label}`);
+  if (!RR.saved && byC[0] !== top && O[byC[0]].C > O[byC[1]].C) why.push(`raw strength favours ${O[byC[0]].label}`);
   if (O[top].z < 1) why.push('even the strongest result is weak');
   return why.length ? why.join('; ') : null;
 }
@@ -7330,6 +7331,7 @@ function dxWhyHTML(R) {
 /* ---------- Checks on the pick (More tab): why it is a pass, how far ahead, weighted totals, ciphers, swaps, key numbers ---------- */
 function dxChecks(R) {
   const top = R.outcomes[R.ranked[0]], x = R.outcomes[R.lean || R.ranked[0]], nx = R.outcomes[R.outs.length > 1 ? R.ranked.find(k => R.outcomes[k] !== x) : R.ranked[0]], ncr = noClearRead(), out = [], add = (k, v) => out.push([k, v]);
+  if (R.saved) add('Saved pick', 'from before kickoff; later rule changes do not move it');
   if (!R.lean) add('Pass', esc((R.passWhy || []).join(', ') || 'too close'));
   if (!R.lean && R.outcomes.draw && R.outcomes.draw.proj > top.proj) add('Draw', `needs a ${S.set.drawGap ?? 10}-point lead`);
   if (ncr && R.lean) add('No clear read', `${esc(ncr)}. The pick itself is unchanged`);
@@ -8775,12 +8777,12 @@ const TM_TOOLS = [
   ['cosmos', 'Cosmos', 'Watch how the pick is made, step by step'],
   ['board', 'Tonight’s board', 'The day’s games in one table']];
 let TM = { view: 'home', off: new Set(), day: '', lg: 'all', sort: 'time', dir: 1 }, tmGen = 0, tmMatch = null;
-const tmHas = () => !!(R && !R.error && R.outs && ready());
+const tmHas = () => !!(R && !decNow().error && decNow().outs && ready());
 const tmN = v => (Math.round(v * 10) / 10).toFixed(1), tmPlural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 /* ---- why this pick ---- */
 function tmWhy(el) {
-  const O = R.ranked.map(o => [o, R.outcomes[o]]), val = O.map(([, x]) => mByPts(x.matches || []).map(mPts).filter(v => v > 0));
+  const O = decNow().ranked.map(o => [o, decNow().outcomes[o]]), val = O.map(([, x]) => mByPts(x.matches || []).map(mPts).filter(v => v > 0));
   const sum = (a, i, j) => a.slice(i, j).reduce((p, q) => p + q, 0), cell = f => O.map(([o, x], i) => `<td class="r">${f(x, val[i], o)}</td>`).join(''), row = (t, f, c = '') => `<tr class="${c}"><th scope="row">${t}</th>${cell(f)}</tr>`;
   const mix = val.map((v, i) => sum(v, 0) + (O[i][1].web || 0) + (O[i][1].peak || 0)), k = O.map(([o]) => o);
   el.innerHTML = `<div class="tm-scroll tm-pad"><div class="tm-tw"><table class="tm-t"><thead><tr><th></th>${O.map(([o, x]) => `<th class="r" style="color:${OC[o]}">${esc(x.label)}</th>`).join('')}</tr></thead><tbody>
@@ -8788,7 +8790,7 @@ function tmWhy(el) {
     ${row('One source on several numbers', x => tmN(x.web || 0))}${O.some(([, x]) => x.peak) ? row('Peak links, counted again', x => tmN(x.peak || 0)) : ''}
     ${row('Total strength', (x, v, o) => tmN(mix[k.indexOf(o)]), 'sum')}${row('What chance alone gives', x => tmN(x.mu))}${row('Above chance', x => `${x.C >= x.mu ? '+' : ''}${x.mu > 0 ? Math.round((x.C / x.mu - 1) * 100) : 0}%`)}
     ${row('Share', x => pc(x.proj), 'sum')}</tbody></table></div>
-    <h3>${R.lean ? `Pick: ${esc(R.outcomes[R.lean].label)}` : 'Pass'}</h3><p class="tm-note">${R.lean ? 'It is ahead on every check the decode makes.' : `${esc(cap((R.passWhy || []).join(', ') || 'too close'))}.`}</p>
+    <h3>${decNow().lean ? `Pick: ${esc(decNow().outcomes[decNow().lean].label)}` : 'Pass'}</h3><p class="tm-note">${decNow().lean ? 'It is ahead on every check the decode makes.' : `${esc(cap((decNow().passWhy || []).join(', ') || 'too close'))}.`}</p>
     ${O.map(([o, x]) => `<h3 style="color:${OC[o]}">${esc(x.label)}: top 7 links</h3><div class="tm-tw"><table class="tm-t"><tbody>${mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 7).map(m => `<tr><td class="r">${tmN(mPts(m))}</td><td><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 2).map(dxHit).join('<br>')}</small></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`;
 }
 
@@ -8796,7 +8798,7 @@ function tmWhy(el) {
 const tmSplit = m => { const v = mPts(m), H = mHits(m), W = H.reduce((s, h) => s + h.wt + (h.cw || 0), 0); return v > 0 && W ? H.map(h => [h, v * (h.wt + (h.cw || 0)) / W]) : []; };
 function tmCodes() {
   const M = new Map();
-  for (const o of R.outs) for (const m of R.outcomes[o].matches || []) {
+  for (const o of decNow().outs) for (const m of decNow().outcomes[o].matches || []) {
     for (const [h, p] of tmSplit(m)) {
       const c = M.get(h.key) || M.set(h.key, { key: h.key, pts: 0, by: {}, links: new Map(), forms: new Set() }).get(h.key);
       c.pts += p; c.by[o] = (c.by[o] || 0) + p; c.forms.add(cap(h.t)); c.links.set(o + '|' + m.e.key + m.e.t, { o, t: m.e.t, p: p + (c.links.get(o + '|' + m.e.key + m.e.t)?.p || 0) });
@@ -8808,7 +8810,7 @@ function tmCodesView(el) {
   const L = tmCodes().slice(0, 30);
   el.innerHTML = `<div class="tm-scroll tm-pad"><p class="tm-note">Each link’s strength is split between the sources it stands on. A code that helps both sides about equally says little about the winner.</p>${L.map(c => {
     const top = Object.entries(c.by).sort((a, b) => b[1] - a[1])[0], lead = top[1] / c.pts, one = lead >= 0.6;
-    return `<div class="tm-code"><b>${esc(cap(c.key))}</b><span class="r num">${tmN(c.pts)}</span><span class="who">${tmPlural(c.links.size, 'link')}. ${one ? `${lead > 0.995 ? 'Only' : 'Mostly'} for <b style="color:${OC[top[0]]}">${esc(R.outcomes[top[0]].label)}</b>` : 'Split between the results'}: ${R.ranked.filter(o => c.by[o]).map(o => `${esc(R.outcomes[o].label)} ${tmN(c.by[o])}`).join(', ')}</span>
+    return `<div class="tm-code"><b>${esc(cap(c.key))}</b><span class="r num">${tmN(c.pts)}</span><span class="who">${tmPlural(c.links.size, 'link')}. ${one ? `${lead > 0.995 ? 'Only' : 'Mostly'} for <b style="color:${OC[top[0]]}">${esc(decNow().outcomes[top[0]].label)}</b>` : 'Split between the results'}: ${decNow().ranked.filter(o => c.by[o]).map(o => `${esc(decNow().outcomes[o].label)} ${tmN(c.by[o])}`).join(', ')}</span>
       <details><summary>Show the links</summary><ul>${[...c.links.values()].sort((a, b) => b.p - a.p).map(x => `<li><span style="color:${OC[x.o]}">${esc(x.t)}</span> ${tmN(x.p)}</li>`).join('')}</ul><div>${[...c.forms].slice(0, 6).map(esc).join('<br>')}</div></details>
       <button type="button" data-tm-try="${esc(c.key)}">See the pick without it</button></div>`; }).join('') || '<p class="tm-note">No code stands behind more than one link here.</p>'}</div>`;
 }
@@ -8831,7 +8833,7 @@ function tmTrial(off) { // the match and settings of one trial
   return { g, st };
 }
 function tmGroups() { // the sources and records this match has
-  const H = R.outs.flatMap(o => (R.outcomes[o].matches || []).flatMap(mHits)), hasCat = c => c === 'ev' ? H.some(h => /^ev_/.test(h.cat)) : H.some(h => h.cat === c), E = R.outs.flatMap(o => R.outcomes[o].entries);
+  const H = decNow().outs.flatMap(o => (decNow().outcomes[o].matches || []).flatMap(mHits)), hasCat = c => c === 'ev' ? H.some(h => /^ev_/.test(h.cat)) : H.some(h => h.cat === c), E = decNow().outs.flatMap(o => decNow().outcomes[o].entries);
   const src = TM_SRC.filter(([k, , c]) => k === 'late' ? H.some(h => h.late) : c.some(hasCat)), rec = TM_REC.filter(([k]) => k === 'pts' ? E.some(e => e.key.split('|')[1] === 'p') : k === 'ot' ? cfg().otl && E.some(e => e.key.split('|')[1] === 'o') : (S.game.records || []).some(r => /all-time/i.test(r.split || '')));
   return { src, rec };
 }
@@ -8843,11 +8845,11 @@ function tmWhatIf(el) {
   tmBars(null); if (TM.off.size) tmRunTrial();
 }
 function tmBars(X, busy) {
-  const el = $('lkMenu')?.querySelector('.tm-bars'); if (!el) return; const Y = X || R, top = Y.outs.slice().sort((a, b) => Y.outcomes[b].proj - Y.outcomes[a].proj)[0];
-  if (!el.children.length || el.dataset.n !== R.outs.join()) { el.dataset.n = R.outs.join(); el.innerHTML = R.outs.map(o => `<div class="tm-bar" data-o="${o}" style="--c:${OC[o]};--w:${R.outcomes[o].proj}"><span>${esc(R.outcomes[o].label)}</span><span><b></b><em></em></span><i></i></div>`).join('') + '<p></p>'; }
+  const el = $('lkMenu')?.querySelector('.tm-bars'); if (!el) return; const Y = X || decNow(), top = Y.outs.slice().sort((a, b) => Y.outcomes[b].proj - Y.outcomes[a].proj)[0];
+  if (!el.children.length || el.dataset.n !== decNow().outs.join()) { el.dataset.n = decNow().outs.join(); el.innerHTML = decNow().outs.map(o => `<div class="tm-bar" data-o="${o}" style="--c:${OC[o]};--w:${decNow().outcomes[o].proj}"><span>${esc(decNow().outcomes[o].label)}</span><span><b></b><em></em></span><i></i></div>`).join('') + '<p></p>'; }
   if (busy) { el.querySelector('p').textContent = 'Decoding again…'; return; }
-  for (const o of R.outs) { const b = el.querySelector(`[data-o="${o}"]`), was = R.outcomes[o].proj, now = Y.outcomes[o].proj, d = Math.round(now * 100) - Math.round(was * 100); b.style.setProperty('--w', now); b.querySelector('b').textContent = pc(now); b.querySelector('em').textContent = X ? (d ? `${d > 0 ? '+' : ''}${d}, was ${pc(was)}` : 'no change') : ''; }
-  el.querySelector('p').textContent = Y.lean ? `Pick: ${R.outcomes[Y.lean].label}` : `Pass, closest ${R.outcomes[top].label}: ${(Y.passWhy || []).join(', ') || 'too close'}`;
+  for (const o of decNow().outs) { const b = el.querySelector(`[data-o="${o}"]`), was = decNow().outcomes[o].proj, now = Y.outcomes[o].proj, d = Math.round(now * 100) - Math.round(was * 100); b.style.setProperty('--w', now); b.querySelector('b').textContent = pc(now); b.querySelector('em').textContent = X ? (d ? `${d > 0 ? '+' : ''}${d}, was ${pc(was)}` : 'no change') : ''; }
+  el.querySelector('p').textContent = Y.lean ? `Pick: ${decNow().outcomes[Y.lean].label}` : `Pass, closest ${decNow().outcomes[top].label}: ${(Y.passWhy || []).join(', ') || 'too close'}`;
 }
 function tmRunTrial() {
   const gen = ++tmGen, r0 = R; if (!TM.off.size) { tmBars(null); return; }
@@ -8904,7 +8906,7 @@ function tmFillBoard() { // the strongest link of each game's closest result, on
 function tmShow(v) {
   const d = $('lkMenu'), t = TM_TOOLS.find(x => x[0] === v), el = d.querySelector('.tm-body'), has = tmHas(); tmGen++; TM.view = v; d.classList.toggle('tm-full', v === 'cosmos');
   if (has && tmMatch !== S.game) { tmMatch = S.game; TM.off.clear(); } // another match: What if starts from everything on
-  d.querySelector('.lm-top').innerHTML = `<h2 tabindex="-1">${t ? t[1] : 'Tools'}</h2>${v === 'board' || !has ? '' : `<p>${esc(nm('home'))} vs ${esc(nm('away'))}</p>`}`;
+  d.querySelector('.lm-top').innerHTML = `<h2 tabindex="-1">${t ? t[1] : 'Tools'}</h2>${v === 'board' || !has ? '' : `<p>${esc(nm('home'))} vs ${esc(nm('away'))}${R.saved && ['why', 'whatif', 'cosmos'].includes(v) ? '. Worked out with today’s rules; the saved pick stays as it was' : ''}</p>`}`;
   d.querySelector('[data-tm-home]').hidden = !t;
   if (!t) el.innerHTML = `<div class="tm-scroll"><div class="tm-grid">${TM_TOOLS.map(([k, l, s]) => `<button type="button" data-tm="${k}"${has || k === 'board' ? '' : ' disabled'}><b>${l}</b><span>${has || k === 'board' ? s : 'Open a match first'}</span></button>`).join('')}</div></div>`;
   else if (v === 'links') lmView(el); else if (v === 'why') tmWhy(el); else if (v === 'whatif') tmWhatIf(el); else if (v === 'codes') tmCodesView(el); else if (v === 'cosmos') csView(el); else { tmBoard(el); tmFillBoard(); }
@@ -8969,36 +8971,36 @@ const csDust = () => csOff(480, 480, x => { const r = csRnd(77); for (let i = 0;
 
 /* the checks the leading result has to pass, in plain words */
 function csGates() {
-  const s = engineSettings(), t = R.outcomes[R.ranked[0]], f = v => (Math.round(v * 10) / 10).toFixed(1), L = [
-    ['Clear lead', R.gap >= (s.leanGap ?? 10), `${f(R.gap)} points ahead|needs ${s.leanGap ?? 10}`],
+  const s = engineSettings(), t = decNow().outcomes[decNow().ranked[0]], f = v => (Math.round(v * 10) / 10).toFixed(1), L = [
+    ['Clear lead', decNow().gap >= (s.leanGap ?? 10), `${f(decNow().gap)} points ahead|needs ${s.leanGap ?? 10}`],
     ['Beats luck', t.z >= (s.minZ ?? 1), `${f(t.z)} steps above luck|needs ${s.minZ ?? 1}`],
-    ['More light', R.margin >= (s.passMargin ?? 10), `${f(R.margin)}% more than the next|needs ${s.passMargin ?? 10}%`]];
+    ['More light', decNow().margin >= (s.passMargin ?? 10), `${f(decNow().margin)}% more than the next|needs ${s.passMargin ?? 10}%`]];
   if (s.twoCiphers !== false) L.push(['Two ciphers agree', !!t.confluence, t.confluence ? `both give ${t.confluence.n}` : 'no number found']);
-  if (s.tiredPass !== false && S.game.sport === 'nhl') { const no = (R.passWhy || []).some(w => /played yesterday/.test(w)); L.push(['Rested team', !no, no ? 'only this team played yesterday' : 'no extra tiredness']); }
+  if (s.tiredPass !== false && S.game.sport === 'nhl') { const no = (decNow().passWhy || []).some(w => /played yesterday/.test(w)); L.push(['Rested team', !no, no ? 'only this team played yesterday' : 'no extra tiredness']); }
   return L.map(([l, ok, t]) => ({ l, ok, t }));
 }
 const csTrialRows = () => { // the changes that hurt the leading result most
-  const T = csTrials.get(R), top = R.ranked[0]; if (!T) return null;
-  return T.filter(x => x.X?.outcomes).map(x => ({ l: x.l, p: x.X.outcomes[top].proj, lean: x.X.lean, lead: x.X.outs.slice().sort((a, b) => x.X.outcomes[b].proj - x.X.outcomes[a].proj)[0] })).filter(x => x.p < R.outcomes[top].proj).sort((a, b) => a.p - b.p).slice(0, 5);
+  const T = csTrials.get(R), top = decNow().ranked[0]; if (!T) return null;
+  return T.filter(x => x.X?.outcomes).map(x => ({ l: x.l, p: x.X.outcomes[top].proj, lean: x.X.lean, lead: x.X.outs.slice().sort((a, b) => x.X.outcomes[b].proj - x.X.outcomes[a].proj)[0] })).filter(x => x.p < decNow().outcomes[top].proj).sort((a, b) => a.p - b.p).slice(0, 5);
 };
 const CS_STEPS = [
-  ['Every link is a star', () => `Each star is a number in this match. It circles the result it points to. ${R.ranked.map(o => `${csName(o)} has ${CS.stars.filter(s => s.o === o).length}`).join(', ')}.`],
+  ['Every link is a star', () => `Each star is a number in this match. It circles the result it points to. ${decNow().ranked.map(o => `${csName(o)} has ${CS.stars.filter(s => s.o === o).length}`).join(', ')}.`],
   ['Big stars pull harder', () => 'The more codes hit a number, the bigger its star. These are the strongest ones for each result.'],
   ['Luck is taken away', () => 'The dust ring is what random numbers would give. Only the light that reaches past the ring counts.'],
   ['The brighter side pulls the comet', () => 'More light past the ring means more pull. The closer the comet, the higher the percentage.'],
-  ['The leader has to pass every gate', () => { const g = CS.gates.find(x => !x.ok), n = csName(R.ranked[0]); return g ? `${n} is ahead, but the comet stops at “${g.l}”. So there is no pick.` : `The comet gets through them all, so the pick is ${R.lean === 'draw' ? 'a draw' : `${n} to win`}.`; }],
-  ['What holds it up', () => { const T = csTrialRows(), n = csName(R.ranked[0]); if (!T) return 'Decoding the match again, leaving out one thing at a time.'; if (!T.length) return `Nothing here weakens ${n} when it is left out.`; const b = T.find(x => R.lean && x.lean !== R.lean); return b ? `Leave out ${b.l.toLowerCase().replace('ot/so', 'OT/SO')} and the pick is gone. These are the things ${n} leans on most.` : `These are the things ${n} leans on most.${R.lean ? ' Without any one of them it is still the pick.' : ''}`; }]];
+  ['The leader has to pass every gate', () => { const g = CS.gates.find(x => !x.ok), n = csName(decNow().ranked[0]); return g ? `${n} is ahead, but the comet stops at “${g.l}”. So there is no pick.` : `The comet gets through them all, so the pick is ${decNow().lean === 'draw' ? 'a draw' : `${n} to win`}.`; }],
+  ['What holds it up', () => { const T = csTrialRows(), n = csName(decNow().ranked[0]); if (!T) return 'Decoding the match again, leaving out one thing at a time.'; if (!T.length) return `Nothing here weakens ${n} when it is left out.`; const b = T.find(x => decNow().lean && x.lean !== decNow().lean); return b ? `Leave out ${b.l.toLowerCase().replace('ot/so', 'OT/SO')} and the pick is gone. These are the things ${n} leans on most.` : `These are the things ${n} leans on most.${decNow().lean ? ' Without any one of them it is still the pick.' : ''}`; }]];
 
 function csView(el) {
   csStop();
   el.innerHTML = `<div class="cs"><canvas class="cs-c" role="img" aria-label="The two sides as planets with their links as stars"></canvas><div class="cs-tip" hidden></div>
     <div class="cs-cap"><div class="cs-say" aria-live="polite"><h3></h3><p></p></div><div class="cs-nav"><button type="button" data-cs="-1">Back</button><div class="cs-dots">${CS_STEPS.map(([t], i) => `<button type="button" data-cs-go="${i}" aria-label="Step ${i + 1}: ${esc(t)}"></button>`).join('')}</div><button type="button" class="pri" data-cs="1">Next</button></div></div></div>`;
   const cv = el.querySelector('canvas'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const max = Math.max(1, ...R.outs.flatMap(o => (R.outcomes[o].matches || []).map(mPts)));
-  const stars = R.outs.flatMap(o => mBy(o).map((m, i, a) => { const k = lmKinds1(m)[0]; return { o, i, n: m.e.n, t: m.e.t, codes: mHits(m).length, lab: k === 'run' ? `${m.e.n}-game run` : k === 'rec' ? `${m.e.n} record` : `${m.e.n} ${CS_KIND[k]}`, size: 5 + 15 * Math.sqrt(mPts(m) / max), ph: i * 2.39996 + (o === 'away' ? 1 : 0), f: a.length > 1 ? i / (a.length - 1) : 0, x: null, y: 0, a: 0, s: 0 }; }));
-  CS = { el, cv, x: cv.getContext('2d'), still, step: 0, stars, gates: csGates(), planets: Object.fromEntries(R.outs.map(o => [o, { x: null, y: 0, r: 0, a: 0 }])), lay: CS_STEPS.map(() => 0), comet: null, tail: [], t0: 0, last: 0, raf: 0, r0: R,
-    glow: Object.fromEntries(R.outs.map(o => [o, csGlow(CS_COL[o])])), white: csGlow('#CFE0FF'), ball: Object.fromEntries(R.outs.map((o, i) => [o, csPlanet(CS_COL[o], 91 + i * 37)])), dust: csDust(), logo: {}, font: getComputedStyle(document.body).fontFamily };
-  for (const o of R.outs) if (o !== 'draw') { const u = teamLogo(S.game.sport, S.game[o].name); if (u) { const im = new Image(); im.onload = () => { if (CS?.logo && CS.r0 === R) { CS.logo[o] = im; if (still) csFrame(performance.now()); } }; im.src = u; } }
+  const max = Math.max(1, ...R.outs.flatMap(o => (decNow().outcomes[o].matches || []).map(mPts)));
+  const stars = decNow().outs.flatMap(o => mBy(o).map((m, i, a) => { const k = lmKinds1(m)[0]; return { o, i, n: m.e.n, t: m.e.t, codes: mHits(m).length, lab: k === 'run' ? `${m.e.n}-game run` : k === 'rec' ? `${m.e.n} record` : `${m.e.n} ${CS_KIND[k]}`, size: 5 + 15 * Math.sqrt(mPts(m) / max), ph: i * 2.39996 + (o === 'away' ? 1 : 0), f: a.length > 1 ? i / (a.length - 1) : 0, x: null, y: 0, a: 0, s: 0 }; }));
+  CS = { el, cv, x: cv.getContext('2d'), still, step: 0, stars, gates: csGates(), planets: Object.fromEntries(decNow().outs.map(o => [o, { x: null, y: 0, r: 0, a: 0 }])), lay: CS_STEPS.map(() => 0), comet: null, tail: [], t0: 0, last: 0, raf: 0, r0: R,
+    glow: Object.fromEntries(decNow().outs.map(o => [o, csGlow(CS_COL[o])])), white: csGlow('#CFE0FF'), ball: Object.fromEntries(decNow().outs.map((o, i) => [o, csPlanet(CS_COL[o], 91 + i * 37)])), dust: csDust(), logo: {}, font: getComputedStyle(document.body).fontFamily };
+  for (const o of decNow().outs) if (o !== 'draw') { const u = teamLogo(S.game.sport, S.game[o].name); if (u) { const im = new Image(); im.onload = () => { if (CS?.logo && CS.r0 === R) { CS.logo[o] = im; if (still) csFrame(performance.now()); } }; im.src = u; } }
   CS.ro = new ResizeObserver(() => { csSize(); if (still) csFrame(performance.now()); }); CS.ro.observe(cv);
   const at = e => { const b = cv.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top; if (!CS || CS.step > 1) return null; let best = null, bd = 18; for (const s of CS.stars) { const d = Math.hypot(s.x - px, s.y - py); if (s.a > .4 && d < Math.max(bd, 0)) { bd = d; best = s; } } return best && { s: best, px, py, b }; };
   const tip = el.querySelector('.cs-tip');
@@ -9007,7 +9009,7 @@ function csView(el) {
   cv.addEventListener('click', e => { const h = at(e); if (h) { e.stopPropagation(); openProps(h.s.n); } });
   csSize(); csGo(0); csRunTrials(); if (!still) CS.raf = requestAnimationFrame(csLoop);
 }
-const mBy = o => [...(R.outcomes[o].matches || [])].filter(m => mPts(m) > 0).sort((a, b) => mPts(b) - mPts(a));
+const mBy = o => [...(decNow().outcomes[o].matches || [])].filter(m => mPts(m) > 0).sort((a, b) => mPts(b) - mPts(a));
 function csStop() { if (!CS) return; cancelAnimationFrame(CS.raf); CS.ro?.disconnect(); CS = null; }
 function csGo(i) {
   if (!CS) return; CS.step = Math.max(0, Math.min(CS_STEPS.length - 1, i)); CS.t0 = performance.now(); csSay(); CS.el.querySelector('.cs-tip').hidden = true;
@@ -9027,7 +9029,7 @@ function csSize() {
 }
 /* where each planet sits and how big it is, per step */
 function csSpot(o) {
-  const { W, H, tall, step } = CS, n = R.outs.length, i = R.outs.indexOf(o), top = R.ranked[0], C = R.outcomes, big = Math.min(W * (n > 2 ? .075 : .095), H * .15) * Math.sqrt(C[o].C / Math.max(...R.outs.map(k => C[k].C), 1));
+  const { W, H, tall, step } = CS, n = decNow().outs.length, i = decNow().outs.indexOf(o), top = decNow().ranked[0], C = decNow().outcomes, big = Math.min(W * (n > 2 ? .075 : .095), H * .15) * Math.sqrt(C[o].C / Math.max(...R.outs.map(k => C[k].C), 1));
   const u = n > 2 ? [.18, .5, .82][i] : [.27, .73][i]; let x = W * u, y = H * .47, r = big, a = 1;
   if (tall) { x = W / 2; y = H * (n > 2 ? [.18, .5, .82][i] : [.27, .73][i]); r = Math.min(W * .14, H * .075); }
   if (step === 1) { if (tall) { x = W * .17; r *= .8; } else { y = H * .2; r = Math.min(r, H * .105); } }
@@ -9047,34 +9049,34 @@ function csFrame(t) {
   const wrap = (s, w, size, wt = 500) => { x.font = `${wt} ${size}px ${CS.font}`; const L = ['']; for (const q of s.split(' ')) { const n = L[L.length - 1]; if (n && x.measureText(n + ' ' + q).width > w) L.push(q); else L[L.length - 1] = n ? n + ' ' + q : q; } return L; };
   x.globalCompositeOperation = 'lighter'; for (const s of CS.tw) spr(CS.white, s.x, s.y, s.s * (.75 + .25 * Math.sin(sec * s.v + s.p)), .22 + .2 * Math.sin(sec * s.v + s.p));
   // planets glide to their places
-  const P = CS.planets; for (const o of R.outs) { const g = csSpot(o), p = P[o]; if (p.x == null) Object.assign(p, g, still ? {} : { r: g.r * .4, a: 0 }); to(p, 'x', g.x); to(p, 'y', g.y); to(p, 'r', g.r); to(p, 'a', g.a); }
+  const P = CS.planets; for (const o of decNow().outs) { const g = csSpot(o), p = P[o]; if (p.x == null) Object.assign(p, g, still ? {} : { r: g.r * .4, a: 0 }); to(p, 'x', g.x); to(p, 'y', g.y); to(p, 'r', g.r); to(p, 'a', g.a); }
   // step 3: light against the dust ring. The light's radius is the ring's radius times total ÷ chance
-  const ring = tall ? Math.min(W * .21, H * .1) : Math.min(W * (R.outs.length > 2 ? .095 : .125), H * .235);
-  if (lay[2] > .01) for (const o of R.outs) { const p = P[o], q = R.outcomes[o].mu > 0 ? R.outcomes[o].C / R.outcomes[o].mu : 1, rl = ring * q * (still ? 1 : .985 + .015 * Math.sin(sec * 1.4)), g = x.createRadialGradient(p.x, p.y, p.r * .6, p.x, p.y, rl); g.addColorStop(0, csHex(CS_COL[o], .5)); g.addColorStop(.8, csHex(CS_COL[o], .34)); g.addColorStop(.985, csHex(CS_COL[o], .5)); g.addColorStop(1, csHex(CS_COL[o], 0)); x.globalAlpha = lay[2] * p.a; x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, rl, 0, 7); x.fill(); }
+  const ring = tall ? Math.min(W * .21, H * .1) : Math.min(W * (decNow().outs.length > 2 ? .095 : .125), H * .235);
+  if (lay[2] > .01) for (const o of decNow().outs) { const p = P[o], q = decNow().outcomes[o].mu > 0 ? decNow().outcomes[o].C / decNow().outcomes[o].mu : 1, rl = ring * q * (still ? 1 : .985 + .015 * Math.sin(sec * 1.4)), g = x.createRadialGradient(p.x, p.y, p.r * .6, p.x, p.y, rl); g.addColorStop(0, csHex(CS_COL[o], .5)); g.addColorStop(.8, csHex(CS_COL[o], .34)); g.addColorStop(.985, csHex(CS_COL[o], .5)); g.addColorStop(1, csHex(CS_COL[o], 0)); x.globalAlpha = lay[2] * p.a; x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, rl, 0, 7); x.fill(); }
   // step 4: pull lines from the comet to each planet, thicker with a larger share
-  const ctr = { x: 0, y: 0 }; for (const o of R.outs) { const g = P[o], w = R.outcomes[o].proj; ctr.x += g.x * w; ctr.y += g.y * w; }
+  const ctr = { x: 0, y: 0 }; for (const o of decNow().outs) { const g = P[o], w = decNow().outcomes[o].proj; ctr.x += g.x * w; ctr.y += g.y * w; }
   const gN = CS.gates.length, stop = CS.gates.findIndex(g => !g.ok), gAt = i => tall ? { x: W * .2, y: H * (.06 + .74 * (i + .5) / gN) } : { x: W * (.13 + .66 * (i + .5) / gN), y: H * .42 };
-  if (lay[3] > .01) for (const o of R.outs) { const p = P[o], c = CS.comet || ctr; x.globalAlpha = lay[3] * .6; x.strokeStyle = CS_COL[o]; x.lineWidth = 1 + 9 * R.outcomes[o].proj; const g = x.createLinearGradient(p.x, p.y, c.x, c.y); g.addColorStop(0, csHex(CS_COL[o], .75)); g.addColorStop(1, csHex(CS_COL[o], .05)); x.strokeStyle = g; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(c.x, c.y); x.stroke(); }
+  if (lay[3] > .01) for (const o of decNow().outs) { const p = P[o], c = CS.comet || ctr; x.globalAlpha = lay[3] * .6; x.strokeStyle = CS_COL[o]; x.lineWidth = 1 + 9 * decNow().outcomes[o].proj; const g = x.createLinearGradient(p.x, p.y, c.x, c.y); g.addColorStop(0, csHex(CS_COL[o], .75)); g.addColorStop(1, csHex(CS_COL[o], .05)); x.strokeStyle = g; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(c.x, c.y); x.stroke(); }
   // stars: far half behind the planet, near half in front
-  const n4 = tall ? (R.outs.length > 2 ? 3 : 4) : 4, drawStars = front => { x.globalCompositeOperation = 'lighter'; for (const s of CS.stars) if (s.front === front) spr(CS.glow[s.o], s.x, s.y, s.s * 1.7, s.a); x.globalCompositeOperation = 'source-over'; };
-  const listAt = (o, i) => { const g = csSpot(o), cw = W / R.outs.length; return tall ? { x: W * .4, y: g.y - H * .1 * (R.outs.length > 2 ? .8 : 1.2) + i * Math.min(64, H * (R.outs.length > 2 ? .085 : .1)) } : { x: R.outs.indexOf(o) * cw + cw / 2 - Math.min(150, cw * .36), y: H * .46 + i * Math.min(76, H * .145) }; };
+  const n4 = tall ? (decNow().outs.length > 2 ? 3 : 4) : 4, drawStars = front => { x.globalCompositeOperation = 'lighter'; for (const s of CS.stars) if (s.front === front) spr(CS.glow[s.o], s.x, s.y, s.s * 1.7, s.a); x.globalCompositeOperation = 'source-over'; };
+  const listAt = (o, i) => { const g = csSpot(o), cw = W / decNow().outs.length; return tall ? { x: W * .4, y: g.y - H * .1 * (decNow().outs.length > 2 ? .8 : 1.2) + i * Math.min(64, H * (decNow().outs.length > 2 ? .085 : .1)) } : { x: decNow().outs.indexOf(o) * cw + cw / 2 - Math.min(150, cw * .36), y: H * .46 + i * Math.min(76, H * .145) }; };
   for (const s of CS.stars) {
-    const p = P[s.o], span = tall ? Math.min(W * .4, H * .17) : W / R.outs.length * .44, or = p.r * 1.45 + s.f * Math.max(20, span - p.r * 1.45), an = s.ph + sec * .32 / (1 + s.f * 1.6), sn = Math.sin(an);
+    const p = P[s.o], span = tall ? Math.min(W * .4, H * .17) : W / decNow().outs.length * .44, or = p.r * 1.45 + s.f * Math.max(20, span - p.r * 1.45), an = s.ph + sec * .32 / (1 + s.f * 1.6), sn = Math.sin(an);
     let tx = p.x + Math.cos(an) * or, ty = p.y + sn * or * (tall ? .5 : Math.min(.56, H * .36 / span)), a = step === 0 ? 1 : 0, sz = s.size; s.front = sn > 0;
     if (step === 1) { if (s.i < n4) { const q = listAt(s.o, s.i); tx = q.x; ty = q.y; a = 1; sz = s.size * 1.25; s.front = true; } else a = .1; }
     if (s.x == null) { s.x = still ? tx : W / 2; s.y = still ? ty : H / 2; } to(s, 'x', tx); to(s, 'y', ty); to(s, 'a', a); to(s, 's', sz);
   }
   drawStars(false);
-  for (const o of R.outs) { const p = P[o]; if (p.a < .01) continue; x.globalAlpha = p.a; const b = p.r * 1.4; x.drawImage(CS.ball[o], p.x - b, p.y - b, b * 2, b * 2); const im = CS.logo[o]; if (im) { const m = p.r * 1.25, f = m / Math.max(im.naturalWidth, im.naturalHeight); x.shadowColor = 'rgba(4,5,14,.75)'; x.shadowBlur = 14; x.drawImage(im, p.x - im.naturalWidth * f / 2, p.y - im.naturalHeight * f / 2, im.naturalWidth * f, im.naturalHeight * f); x.shadowBlur = 0; } }
+  for (const o of decNow().outs) { const p = P[o]; if (p.a < .01) continue; x.globalAlpha = p.a; const b = p.r * 1.4; x.drawImage(CS.ball[o], p.x - b, p.y - b, b * 2, b * 2); const im = CS.logo[o]; if (im) { const m = p.r * 1.25, f = m / Math.max(im.naturalWidth, im.naturalHeight); x.shadowColor = 'rgba(4,5,14,.75)'; x.shadowBlur = 14; x.drawImage(im, p.x - im.naturalWidth * f / 2, p.y - im.naturalHeight * f / 2, im.naturalWidth * f, im.naturalHeight * f); x.shadowBlur = 0; } }
   drawStars(true);
   // names (the draw's stand beside it in step 4, so the comet has room below)
-  const side = o => step === 3 && o === 'draw', nm0 = tall ? 14 : 18, below = o => P[o].y + (step === 2 ? Math.max(ring * Math.max(1, R.outcomes[o].C / (R.outcomes[o].mu || 1)), P[o].r) + 30 : step === 0 && !tall ? Math.max(P[o].r + 34, H * .36 + 26) : P[o].r + (tall ? 20 : 34));
-  for (const o of R.outs) { const p = P[o]; if (step === 1 && tall) continue; if (side(o)) { text(csName(o), p.x + p.r + 26, p.y - 12, nm0, { al: 'left', w: 700 }); continue; } text(csName(o), p.x, below(o), nm0, { a: p.a * (step === 4 && tall ? 0 : 1), w: 700 }); }
+  const side = o => step === 3 && o === 'draw', nm0 = tall ? 14 : 18, below = o => P[o].y + (step === 2 ? Math.max(ring * Math.max(1, decNow().outcomes[o].C / (decNow().outcomes[o].mu || 1)), P[o].r) + 30 : step === 0 && !tall ? Math.max(P[o].r + 34, H * .36 + 26) : P[o].r + (tall ? 20 : 34));
+  for (const o of decNow().outs) { const p = P[o]; if (step === 1 && tall) continue; if (side(o)) { text(csName(o), p.x + p.r + 26, p.y - 12, nm0, { al: 'left', w: 700 }); continue; } text(csName(o), p.x, below(o), nm0, { a: p.a * (step === 4 && tall ? 0 : 1), w: 700 }); }
   // step 2: the strongest stars by name
-  if (lay[1] > .02) for (const s of CS.stars) if (s.i < n4) { const q = listAt(s.o, s.i), wd = tall ? W * .5 : W / R.outs.length / 2 + Math.min(150, W / R.outs.length * .36) - 46; text(s.lab, q.x + 30, q.y - 3, tall ? 15 : 19, { al: 'left', w: 700, a: lay[1] }); wrap(tall ? tmPlural(s.codes, 'code') : `${s.t}, hit by ${tmPlural(s.codes, 'code')}`, wd, 13).slice(0, 2).forEach((l, i) => text(l, q.x + 30, q.y + 16 + i * 16, 13, { al: 'left', w: 500, c: CS_INK2, a: lay[1] })); }
+  if (lay[1] > .02) for (const s of CS.stars) if (s.i < n4) { const q = listAt(s.o, s.i), wd = tall ? W * .5 : W / decNow().outs.length / 2 + Math.min(150, W / decNow().outs.length * .36) - 46; text(s.lab, q.x + 30, q.y - 3, tall ? 15 : 19, { al: 'left', w: 700, a: lay[1] }); wrap(tall ? tmPlural(s.codes, 'code') : `${s.t}, hit by ${tmPlural(s.codes, 'code')}`, wd, 13).slice(0, 2).forEach((l, i) => text(l, q.x + 30, q.y + 16 + i * 16, 13, { al: 'left', w: 500, c: CS_INK2, a: lay[1] })); }
   // step 3: the ring and what is left past it
-  if (lay[2] > .01) for (const o of R.outs) { const p = P[o], q = Math.round((R.outcomes[o].C / (R.outcomes[o].mu || 1) - 1) * 100), e = ring * 1.2; x.save(); x.translate(p.x, p.y); x.rotate(sec * .05); x.globalAlpha = lay[2] * p.a; x.drawImage(CS.dust, -e, -e, e * 2, e * 2); x.restore(); text(q > 0 ? `${q}% brighter than luck` : q < 0 ? `${-q}% dimmer than luck` : 'Same as luck', p.x, below(o) + (tall ? 20 : 30), tall ? 15 : 21, { w: 700, a: lay[2] }); if (o === R.ranked[0]) text('luck', p.x, p.y - ring + (ring > 90 ? 26 : 18), 13, { c: '#E6E0CE', a: lay[2] }); }
-  if (lay[3] > .01) for (const o of R.outs) side(o) ? text(pc(R.outcomes[o].proj), P[o].x + P[o].r + 24, P[o].y + (tall ? 22 : 40), tall ? 32 : 52, { al: 'left', w: 750, a: lay[3] }) : text(pc(R.outcomes[o].proj), P[o].x, below(o) + (tall ? 36 : 58), tall ? 32 : 52, { w: 750, a: lay[3] });
+  if (lay[2] > .01) for (const o of decNow().outs) { const p = P[o], q = Math.round((decNow().outcomes[o].C / (decNow().outcomes[o].mu || 1) - 1) * 100), e = ring * 1.2; x.save(); x.translate(p.x, p.y); x.rotate(sec * .05); x.globalAlpha = lay[2] * p.a; x.drawImage(CS.dust, -e, -e, e * 2, e * 2); x.restore(); text(q > 0 ? `${q}% brighter than luck` : q < 0 ? `${-q}% dimmer than luck` : 'Same as luck', p.x, below(o) + (tall ? 20 : 30), tall ? 15 : 21, { w: 700, a: lay[2] }); if (o === decNow().ranked[0]) text('luck', p.x, p.y - ring + (ring > 90 ? 26 : 18), 13, { c: '#E6E0CE', a: lay[2] }); }
+  if (lay[3] > .01) for (const o of decNow().outs) side(o) ? text(pc(decNow().outcomes[o].proj), P[o].x + P[o].r + 24, P[o].y + (tall ? 22 : 40), tall ? 32 : 52, { al: 'left', w: 750, a: lay[3] }) : text(pc(decNow().outcomes[o].proj), P[o].x, below(o) + (tall ? 36 : 58), tall ? 32 : 52, { w: 750, a: lay[3] });
   // step 5: gates
   if (lay[4] > .01) {
     const prog = Math.min(1, Math.max(0, (age - .5) / 2.8)) * (stop < 0 ? gN : stop + .5); x.globalCompositeOperation = 'source-over';
@@ -9086,19 +9088,19 @@ function csFrame(t) {
   }
   // the comet: between the planets in step 4, through the gates in step 5
   if (step === 3 || step === 4) {
-    let g = ctr; if (step === 4) { const p = CS.goal || 0, a = gAt(p - .5), L = P[R.ranked[0]]; g = stop < 0 && p >= gN - .01 ? { x: L.x - (tall ? 0 : L.r * 1.25), y: L.y - (tall ? L.r * 1.3 : 0) } : a; }
+    let g = ctr; if (step === 4) { const p = CS.goal || 0, a = gAt(p - .5), L = P[decNow().ranked[0]]; g = stop < 0 && p >= gN - .01 ? { x: L.x - (tall ? 0 : L.r * 1.25), y: L.y - (tall ? L.r * 1.3 : 0) } : a; }
     if (!CS.comet) CS.comet = still ? { ...g } : { x: W / 2, y: H * .47 }; const kk = still ? 1 : 1 - Math.exp(-dt * (step === 4 ? 9 : 1.9)); CS.comet.x += (g.x - CS.comet.x) * kk; CS.comet.y += (g.y - CS.comet.y) * kk;
     const c = { x: CS.comet.x, y: CS.comet.y + (still || step === 4 ? 0 : Math.sin(sec * 1.7) * 4) }; CS.tail.unshift(c); CS.tail.length = Math.min(CS.tail.length, 34); x.globalCompositeOperation = 'lighter';
     CS.tail.forEach((q, i) => spr(CS.white, q.x, q.y, 25 * (1 - i / 36), .5 * (1 - i / 34))); spr(CS.white, c.x, c.y, 40, 1); x.globalCompositeOperation = 'source-over';
   } else { CS.comet = null; CS.tail = []; CS.goal = 0; }
   // step 6: what it leans on
   if (lay[5] > .01) {
-    const T = csTrialRows(), top = R.ranked[0], p = P[top], base = R.outcomes[top].proj; text(pc(base), p.x, below(top) + (tall ? 34 : 56), tall ? 30 : 50, { w: 750, a: lay[5] });
+    const T = csTrialRows(), top = decNow().ranked[0], p = P[top], base = decNow().outcomes[top].proj; text(pc(base), p.x, below(top) + (tall ? 34 : 56), tall ? 30 : 50, { w: 750, a: lay[5] });
     if (!T) text('Decoding again…', tall ? W / 2 : W * .66, H * .5, 17, { a: lay[5] * (.6 + .3 * Math.sin(sec * 3)) });
-    else T.forEach((r, i) => { const y = tall ? H * (.46 + i * .11) : H * (.5 + (i - (T.length - 1) / 2) * .155), sx = tall ? W * .12 : W * .47, lost = R.lean && r.lean !== R.lean, on = Math.min(1, Math.max(0, age * 2.4 - i * .5)), a = lay[5] * on;
+    else T.forEach((r, i) => { const y = tall ? H * (.46 + i * .11) : H * (.5 + (i - (T.length - 1) / 2) * .155), sx = tall ? W * .12 : W * .47, lost = decNow().lean && r.lean !== decNow().lean, on = Math.min(1, Math.max(0, age * 2.4 - i * .5)), a = lay[5] * on;
       const g = x.createLinearGradient(p.x, 0, sx, 0); x.globalAlpha = a * .5; g.addColorStop(0, csHex(CS_COL[top], .7)); g.addColorStop(1, csHex(CS_COL[top], .12)); x.strokeStyle = g; x.lineWidth = 1 + (base - r.p) * 40; if (!tall) { x.beginPath(); x.moveTo(p.x + p.r, p.y); x.quadraticCurveTo((p.x + p.r + sx) / 2, y, sx - 14, y); x.stroke(); }
       x.globalCompositeOperation = 'lighter'; spr(CS.glow[top], sx, y, 16 + (base - r.p) * 130, a); x.globalCompositeOperation = 'source-over';
-      text(`Without ${r.l.charAt(0).toLowerCase() + r.l.slice(1)}`.replace('oT/SO', 'OT/SO').replace('moon and Sun', 'the Moon and Sun'), sx + (tall ? 28 : 48), y - 3, tall ? 15 : 20, { al: 'left', w: 700, a }); text(`${pc(base)} drops to ${pc(r.p)}${R.lean ? (lost ? ', no longer the pick' : ', still the pick') : ''}`, sx + (tall ? 28 : 48), y + 19, tall ? 13 : 15, { al: 'left', w: 500, c: lost ? '#FFB3A8' : CS_INK2, a }); });
+      text(`Without ${r.l.charAt(0).toLowerCase() + r.l.slice(1)}`.replace('oT/SO', 'OT/SO').replace('moon and Sun', 'the Moon and Sun'), sx + (tall ? 28 : 48), y - 3, tall ? 15 : 20, { al: 'left', w: 700, a }); text(`${pc(base)} drops to ${pc(r.p)}${decNow().lean ? (lost ? ', no longer the pick' : ', still the pick') : ''}`, sx + (tall ? 28 : 48), y + 19, tall ? 13 : 15, { al: 'left', w: 500, c: lost ? '#FFB3A8' : CS_INK2, a }); });
   }
   x.globalAlpha = 1;
 }
@@ -9766,7 +9768,7 @@ function todayGames() {
   return { list: list.sort((a, b) => a.t - b.t), all };
 }
 function todayPick(x) { // your settings' pick (mypicks.js) when there is one, else the official one
-  const O = x.F?.proj ? x.F : null, M = typeof MY === 'object' && MY[x.p.id]?.proj ? MY[x.p.id] : null, F = M || O; if (!F) return null;
+  const O = x.F?.proj ? x.F : null, M = typeof MY === 'object' && MY[x.p.id]?.proj && !(O && MY[x.p.id].late) ? MY[x.p.id] : null, F = M || O; if (!F) return null;
   const top = pickTop(F, M ? S.set.drawGap ?? 10 : 10), otop = O && pickTop(O, 10);
   return { top, label: F.labels[top].replace(/ win$/, ''), share: F.proj[top], lean: F.lean, score: F.scorePick, scorer: F.scorer, F, mine: !!M,
     offLabel: M && O && otop !== top ? O.labels[otop].replace(/ win$/, '') : '' };
@@ -9918,6 +9920,29 @@ function myRecordHTML(sport) {
       ${row('Top pick won', of(top, n), of(otop, both.length))}${row('Clear leans won', of(lh, ln.length), of(olh, oln.length))}${row('Scorer pick scored', of(sh, sc.length), of(osh, osc.length))}</tbody></table></div>
     ${diff.length ? `<details class="more"><summary>Where yours differed from the official pick <span class="num muted">${diff.length}</span></summary><div class="more-in">${diff.map(x => `<div class="my-d"><span>${esc(x.e.title)} <span class="muted small">${esc(x.score)}</span></span><span>${myTop(x.e) === x.result ? '✓' : '✗'} yours ${esc(x.e.labels[myTop(x.e)].replace(/ win$/, ''))} · ${x.off.top === x.result ? '✓' : '✗'} official ${esc(x.e.labels[x.off.top].replace(/ win$/, ''))}</span></div>`).join('')}</div></details>` : ''}</div></details>`;
 }
+;
+/* js/app/saved-pick-lock.js */
+/* ---------- Finished games keep their pick ----------
+   Once a game has started, every page shows the pick saved before kickoff: yours if this browser made one in time, else the
+   official one. The links are still read with today's rules; R.now keeps today's own percentages for the tools menu. */
+function savedPick(p) {
+  if (!p || !(todayKick(p) <= Date.now())) return null;
+  const M = typeof MY === 'object' ? MY[p.id] : null, O = typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null;
+  if (M?.proj && !M.late) return { ...M, gap: M.gap ?? S.set.drawGap ?? 10 };
+  return O?.proj ? { ...O, gap: O.gap ?? 10 } : null;
+}
+const savedFor = g => savedPick(allPresets().find(p => p.game?.date === g.date && p.game.home?.name === g.home?.name && p.game.away?.name === g.away?.name));
+function lockR(X, g) { // the decode of g with its saved pick in place of a new one
+  const v = X && !X.error && X.outs ? savedFor(g) : null; if (!v || !X.outs.every(o => v.proj[o] != null)) return X;
+  const outcomes = {}; for (const o of X.outs) outcomes[o] = { ...X.outcomes[o], proj: v.proj[o], z: v.z?.[o] ?? X.outcomes[o].z };
+  const top = pickTop(v, 10), ranked = [top, ...X.outs.filter(o => o !== top).sort((a, b) => v.proj[b] - v.proj[a])];
+  const gap = ranked.length > 1 ? (v.proj[top] - v.proj[ranked[1]]) * 100 : 0, lean = v.lean || null;
+  const passWhy = lean ? [] : [gap < 10 ? 'share lead under 10 points' : 'it did not pass every check before kickoff'];
+  return { ...X, outcomes, ranked, gap, lean, pass: !lean, passWhy, saved: true, now: X,
+    scorePick: v.scorePick ? (X.scoresAll || []).find(s => s.label === v.scorePick) || { label: v.scorePick } : null,
+    scorerPick: v.scorer ? (X.scorers || []).find(s => s.name === v.scorer) || null : null };
+}
+const decNow = () => R?.now || R;
 ;
 /* js/app/live.js */
 /* ---------- Live scores on Today: ESPN's public scoreboards (open to browsers), read every minute while a game on
@@ -10626,7 +10651,7 @@ new MutationObserver(() => setTimeout(mbgSync, 0)).observe(document.documentElem
   { const rs = renderSetup; renderSetup = function () { const r = rs.apply(this, arguments); vDrawn.setup = vKeyS(); return r; }; }
   renderPlayers = function () { const r = rl.apply(this, arguments); vDrawn.players = vKey(); return r; }; }
 for (const job of BOOT) job();
-LW = ruleWeightsOf(learn()); calibrate(); R = GE.analyze(S.game, engineSettings()); showView();
+LW = ruleWeightsOf(learn()); calibrate(); R = lockR(GE.analyze(S.game, engineSettings()), S.game); showView();
 // the "Analyzing" animation: once per session when the site opens on a match; with no match open it is skipped, so a sport switch never starts it
 if (fxWant) { fxWant = false; if (ready() && view === 'prediction') playAnalyzing(); }
 // warm up the pages you are not on (first renders are the slow ones), one per idle moment

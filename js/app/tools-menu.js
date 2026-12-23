@@ -9,12 +9,12 @@ const TM_TOOLS = [
   ['cosmos', 'Cosmos', 'Watch how the pick is made, step by step'],
   ['board', 'Tonight’s board', 'The day’s games in one table']];
 let TM = { view: 'home', off: new Set(), day: '', lg: 'all', sort: 'time', dir: 1 }, tmGen = 0, tmMatch = null;
-const tmHas = () => !!(R && !R.error && R.outs && ready());
+const tmHas = () => !!(R && !decNow().error && decNow().outs && ready());
 const tmN = v => (Math.round(v * 10) / 10).toFixed(1), tmPlural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 /* ---- why this pick ---- */
 function tmWhy(el) {
-  const O = R.ranked.map(o => [o, R.outcomes[o]]), val = O.map(([, x]) => mByPts(x.matches || []).map(mPts).filter(v => v > 0));
+  const O = decNow().ranked.map(o => [o, decNow().outcomes[o]]), val = O.map(([, x]) => mByPts(x.matches || []).map(mPts).filter(v => v > 0));
   const sum = (a, i, j) => a.slice(i, j).reduce((p, q) => p + q, 0), cell = f => O.map(([o, x], i) => `<td class="r">${f(x, val[i], o)}</td>`).join(''), row = (t, f, c = '') => `<tr class="${c}"><th scope="row">${t}</th>${cell(f)}</tr>`;
   const mix = val.map((v, i) => sum(v, 0) + (O[i][1].web || 0) + (O[i][1].peak || 0)), k = O.map(([o]) => o);
   el.innerHTML = `<div class="tm-scroll tm-pad"><div class="tm-tw"><table class="tm-t"><thead><tr><th></th>${O.map(([o, x]) => `<th class="r" style="color:${OC[o]}">${esc(x.label)}</th>`).join('')}</tr></thead><tbody>
@@ -22,7 +22,7 @@ function tmWhy(el) {
     ${row('One source on several numbers', x => tmN(x.web || 0))}${O.some(([, x]) => x.peak) ? row('Peak links, counted again', x => tmN(x.peak || 0)) : ''}
     ${row('Total strength', (x, v, o) => tmN(mix[k.indexOf(o)]), 'sum')}${row('What chance alone gives', x => tmN(x.mu))}${row('Above chance', x => `${x.C >= x.mu ? '+' : ''}${x.mu > 0 ? Math.round((x.C / x.mu - 1) * 100) : 0}%`)}
     ${row('Share', x => pc(x.proj), 'sum')}</tbody></table></div>
-    <h3>${R.lean ? `Pick: ${esc(R.outcomes[R.lean].label)}` : 'Pass'}</h3><p class="tm-note">${R.lean ? 'It is ahead on every check the decode makes.' : `${esc(cap((R.passWhy || []).join(', ') || 'too close'))}.`}</p>
+    <h3>${decNow().lean ? `Pick: ${esc(decNow().outcomes[decNow().lean].label)}` : 'Pass'}</h3><p class="tm-note">${decNow().lean ? 'It is ahead on every check the decode makes.' : `${esc(cap((decNow().passWhy || []).join(', ') || 'too close'))}.`}</p>
     ${O.map(([o, x]) => `<h3 style="color:${OC[o]}">${esc(x.label)}: top 7 links</h3><div class="tm-tw"><table class="tm-t"><tbody>${mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 7).map(m => `<tr><td class="r">${tmN(mPts(m))}</td><td><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 2).map(dxHit).join('<br>')}</small></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`;
 }
 
@@ -30,7 +30,7 @@ function tmWhy(el) {
 const tmSplit = m => { const v = mPts(m), H = mHits(m), W = H.reduce((s, h) => s + h.wt + (h.cw || 0), 0); return v > 0 && W ? H.map(h => [h, v * (h.wt + (h.cw || 0)) / W]) : []; };
 function tmCodes() {
   const M = new Map();
-  for (const o of R.outs) for (const m of R.outcomes[o].matches || []) {
+  for (const o of decNow().outs) for (const m of decNow().outcomes[o].matches || []) {
     for (const [h, p] of tmSplit(m)) {
       const c = M.get(h.key) || M.set(h.key, { key: h.key, pts: 0, by: {}, links: new Map(), forms: new Set() }).get(h.key);
       c.pts += p; c.by[o] = (c.by[o] || 0) + p; c.forms.add(cap(h.t)); c.links.set(o + '|' + m.e.key + m.e.t, { o, t: m.e.t, p: p + (c.links.get(o + '|' + m.e.key + m.e.t)?.p || 0) });
@@ -42,7 +42,7 @@ function tmCodesView(el) {
   const L = tmCodes().slice(0, 30);
   el.innerHTML = `<div class="tm-scroll tm-pad"><p class="tm-note">Each link’s strength is split between the sources it stands on. A code that helps both sides about equally says little about the winner.</p>${L.map(c => {
     const top = Object.entries(c.by).sort((a, b) => b[1] - a[1])[0], lead = top[1] / c.pts, one = lead >= 0.6;
-    return `<div class="tm-code"><b>${esc(cap(c.key))}</b><span class="r num">${tmN(c.pts)}</span><span class="who">${tmPlural(c.links.size, 'link')}. ${one ? `${lead > 0.995 ? 'Only' : 'Mostly'} for <b style="color:${OC[top[0]]}">${esc(R.outcomes[top[0]].label)}</b>` : 'Split between the results'}: ${R.ranked.filter(o => c.by[o]).map(o => `${esc(R.outcomes[o].label)} ${tmN(c.by[o])}`).join(', ')}</span>
+    return `<div class="tm-code"><b>${esc(cap(c.key))}</b><span class="r num">${tmN(c.pts)}</span><span class="who">${tmPlural(c.links.size, 'link')}. ${one ? `${lead > 0.995 ? 'Only' : 'Mostly'} for <b style="color:${OC[top[0]]}">${esc(decNow().outcomes[top[0]].label)}</b>` : 'Split between the results'}: ${decNow().ranked.filter(o => c.by[o]).map(o => `${esc(decNow().outcomes[o].label)} ${tmN(c.by[o])}`).join(', ')}</span>
       <details><summary>Show the links</summary><ul>${[...c.links.values()].sort((a, b) => b.p - a.p).map(x => `<li><span style="color:${OC[x.o]}">${esc(x.t)}</span> ${tmN(x.p)}</li>`).join('')}</ul><div>${[...c.forms].slice(0, 6).map(esc).join('<br>')}</div></details>
       <button type="button" data-tm-try="${esc(c.key)}">See the pick without it</button></div>`; }).join('') || '<p class="tm-note">No code stands behind more than one link here.</p>'}</div>`;
 }
@@ -65,7 +65,7 @@ function tmTrial(off) { // the match and settings of one trial
   return { g, st };
 }
 function tmGroups() { // the sources and records this match has
-  const H = R.outs.flatMap(o => (R.outcomes[o].matches || []).flatMap(mHits)), hasCat = c => c === 'ev' ? H.some(h => /^ev_/.test(h.cat)) : H.some(h => h.cat === c), E = R.outs.flatMap(o => R.outcomes[o].entries);
+  const H = decNow().outs.flatMap(o => (decNow().outcomes[o].matches || []).flatMap(mHits)), hasCat = c => c === 'ev' ? H.some(h => /^ev_/.test(h.cat)) : H.some(h => h.cat === c), E = decNow().outs.flatMap(o => decNow().outcomes[o].entries);
   const src = TM_SRC.filter(([k, , c]) => k === 'late' ? H.some(h => h.late) : c.some(hasCat)), rec = TM_REC.filter(([k]) => k === 'pts' ? E.some(e => e.key.split('|')[1] === 'p') : k === 'ot' ? cfg().otl && E.some(e => e.key.split('|')[1] === 'o') : (S.game.records || []).some(r => /all-time/i.test(r.split || '')));
   return { src, rec };
 }
@@ -77,11 +77,11 @@ function tmWhatIf(el) {
   tmBars(null); if (TM.off.size) tmRunTrial();
 }
 function tmBars(X, busy) {
-  const el = $('lkMenu')?.querySelector('.tm-bars'); if (!el) return; const Y = X || R, top = Y.outs.slice().sort((a, b) => Y.outcomes[b].proj - Y.outcomes[a].proj)[0];
-  if (!el.children.length || el.dataset.n !== R.outs.join()) { el.dataset.n = R.outs.join(); el.innerHTML = R.outs.map(o => `<div class="tm-bar" data-o="${o}" style="--c:${OC[o]};--w:${R.outcomes[o].proj}"><span>${esc(R.outcomes[o].label)}</span><span><b></b><em></em></span><i></i></div>`).join('') + '<p></p>'; }
+  const el = $('lkMenu')?.querySelector('.tm-bars'); if (!el) return; const Y = X || decNow(), top = Y.outs.slice().sort((a, b) => Y.outcomes[b].proj - Y.outcomes[a].proj)[0];
+  if (!el.children.length || el.dataset.n !== decNow().outs.join()) { el.dataset.n = decNow().outs.join(); el.innerHTML = decNow().outs.map(o => `<div class="tm-bar" data-o="${o}" style="--c:${OC[o]};--w:${decNow().outcomes[o].proj}"><span>${esc(decNow().outcomes[o].label)}</span><span><b></b><em></em></span><i></i></div>`).join('') + '<p></p>'; }
   if (busy) { el.querySelector('p').textContent = 'Decoding again…'; return; }
-  for (const o of R.outs) { const b = el.querySelector(`[data-o="${o}"]`), was = R.outcomes[o].proj, now = Y.outcomes[o].proj, d = Math.round(now * 100) - Math.round(was * 100); b.style.setProperty('--w', now); b.querySelector('b').textContent = pc(now); b.querySelector('em').textContent = X ? (d ? `${d > 0 ? '+' : ''}${d}, was ${pc(was)}` : 'no change') : ''; }
-  el.querySelector('p').textContent = Y.lean ? `Pick: ${R.outcomes[Y.lean].label}` : `Pass, closest ${R.outcomes[top].label}: ${(Y.passWhy || []).join(', ') || 'too close'}`;
+  for (const o of decNow().outs) { const b = el.querySelector(`[data-o="${o}"]`), was = decNow().outcomes[o].proj, now = Y.outcomes[o].proj, d = Math.round(now * 100) - Math.round(was * 100); b.style.setProperty('--w', now); b.querySelector('b').textContent = pc(now); b.querySelector('em').textContent = X ? (d ? `${d > 0 ? '+' : ''}${d}, was ${pc(was)}` : 'no change') : ''; }
+  el.querySelector('p').textContent = Y.lean ? `Pick: ${decNow().outcomes[Y.lean].label}` : `Pass, closest ${decNow().outcomes[top].label}: ${(Y.passWhy || []).join(', ') || 'too close'}`;
 }
 function tmRunTrial() {
   const gen = ++tmGen, r0 = R; if (!TM.off.size) { tmBars(null); return; }
@@ -138,7 +138,7 @@ function tmFillBoard() { // the strongest link of each game's closest result, on
 function tmShow(v) {
   const d = $('lkMenu'), t = TM_TOOLS.find(x => x[0] === v), el = d.querySelector('.tm-body'), has = tmHas(); tmGen++; TM.view = v; d.classList.toggle('tm-full', v === 'cosmos');
   if (has && tmMatch !== S.game) { tmMatch = S.game; TM.off.clear(); } // another match: What if starts from everything on
-  d.querySelector('.lm-top').innerHTML = `<h2 tabindex="-1">${t ? t[1] : 'Tools'}</h2>${v === 'board' || !has ? '' : `<p>${esc(nm('home'))} vs ${esc(nm('away'))}</p>`}`;
+  d.querySelector('.lm-top').innerHTML = `<h2 tabindex="-1">${t ? t[1] : 'Tools'}</h2>${v === 'board' || !has ? '' : `<p>${esc(nm('home'))} vs ${esc(nm('away'))}${R.saved && ['why', 'whatif', 'cosmos'].includes(v) ? '. Worked out with today’s rules; the saved pick stays as it was' : ''}</p>`}`;
   d.querySelector('[data-tm-home]').hidden = !t;
   if (!t) el.innerHTML = `<div class="tm-scroll"><div class="tm-grid">${TM_TOOLS.map(([k, l, s]) => `<button type="button" data-tm="${k}"${has || k === 'board' ? '' : ' disabled'}><b>${l}</b><span>${has || k === 'board' ? s : 'Open a match first'}</span></button>`).join('')}</div></div>`;
   else if (v === 'links') lmView(el); else if (v === 'why') tmWhy(el); else if (v === 'whatif') tmWhatIf(el); else if (v === 'codes') tmCodesView(el); else if (v === 'cosmos') csView(el); else { tmBoard(el); tmFillBoard(); }
