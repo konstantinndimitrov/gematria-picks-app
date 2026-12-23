@@ -519,7 +519,7 @@ function analyze(g, s) {
     dateAsNum(nt, lab, 'ahead', side);
     spanFam(gt, nt, `until ${lab}`, 'ahead', side, false);
   }
-  for (const c of g.numbers || []) if (c.label && has(c.value)) add(+c.value, `${c.label} = ${c.value}`, 'custom');
+  for (const c of g.numbers || []) if (c.label && has(c.value) && !/ (division|conference) position$/i.test(c.label)) /* the user's rule: conference and division places are not a source */ add(+c.value, `${c.label} = ${c.value}`, 'custom');
 
   // which span forms are forced by the calendar (e.g. days since the last day of last month = today's date)
   const forced = (f, x) => {
