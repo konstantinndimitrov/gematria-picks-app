@@ -359,8 +359,6 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
             ft = nhl_franchise(t)
             if ft:
                 recs.append({**rec(sd, who, 'all-time', ft['wins'], ft['losses'], ft['otl'], ft['points'] or ''), 't': ft['ties']})
-        nums = [{'label': f'{hn} division position', 'value': hs['divisionSequence']}, {'label': f'{an} division position', 'value': as_['divisionSequence']},
-                {'label': f'{hn} conference position', 'value': hs['conferenceSequence']}, {'label': f'{an} conference position', 'value': as_['conferenceSequence']}]
         h2h = [x for x in gh if res(x, h)[1] == a]; lm = h2h[-1] if h2h else None
         if lm:
             lp = lm.get('gameOutcome', {}).get('lastPeriodType')
@@ -390,7 +388,7 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
         runs = [{'side': sd, 'who': who, 'wins': s['streakCount'] if s.get('streakCode') == 'W' else 0, 'losses': s['streakCount'] if s.get('streakCode') == 'L' else 0}
                 for sd, who, s in (('home', hn, hs), ('away', an, as_))]
         game = {'sport': 'nhl', 'date': DATE, 'time': tm, 'tz': tz, 'moonOverride': '', 'custom': {'draws': False, 'ptsWin': 2, 'ptsDraw': 0, 'stat': 'goals'},
-                'home': team(h, gh, a), 'away': team(a, ga, h), 'phrases': [venue], 'people': people, 'records': recs, 'streaks': runs, 'keyDates': [], 'numbers': nums}
+                'home': team(h, gh, a), 'away': team(a, ga, h), 'phrases': [venue], 'people': people, 'records': recs, 'streaks': runs, 'keyDates': [], 'numbers': []}
         write(pid, f'{hn} vs {an} · {dayname(DATE)}', notes, game)
         made.append(pid)
     return made
