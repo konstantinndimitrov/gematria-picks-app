@@ -1,6 +1,7 @@
 /* Referees and linesmen by match, written by tools/officials.py: [name, role, shirt number] */
 const OFFICIALS = {
 "anaheim-ducks-vancouver-canucks-2026-12-16": [["Jordan Samuels Thomas", "Referee", 37], ["Peter MacDougall", "Referee", 38], ["Ryan Gibbons", "Linesman", 58], ["Tommy Hughes", "Linesman", 65]],
+"anaheim-ducks-vegas-golden-knights-2026-12-22": [["Trevor Hanson", "Referee", 14], ["Ben Betker", "Referee", 42], ["Ryan Gibbons", "Linesman", 58], ["Brandon Gawryletz", "Linesman", 64]],
 "boston-bruins-florida-panthers-2026-12-15": [["Frederick L'Ecuyer", "Referee", 17], ["Jake Brenk", "Referee", 26], ["Jonathan Deschamps", "Linesman", 80], ["Mark Shewchyk", "Linesman", 92]],
 "boston-bruins-new-jersey-devils-2026-12-12": [["Jean Hebert", "Referee", 15], ["Riley Brace", "Referee", 49], ["Scott Cherrey", "Linesman", 50], ["Shawn Oliver", "Linesman", 66]],
 "boston-bruins-philadelphia-flyers-2026-12-20": [["Garrett Rank", "Referee", 7], ["Jordan Samuels Thomas", "Referee", 37], ["Bevan Mills", "Linesman", 53], ["Shawn Oliver", "Linesman", 66]],
