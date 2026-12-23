@@ -10079,7 +10079,7 @@ async function moneyLoad() {
 const MONEY_ALIAS = { utd: 'united', spurs: 'tottenham', wolves: 'wolverhampton', 'nott\'m': 'nottingham', forest: 'forest' };
 function moneyTokens(n) { return String(n).toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean); }
 function moneySame(dk, ours) {
-  const d = String(dk).replace(/^[A-Z]{2,3}\s+(?=[A-Z][a-z])/, ''), want = moneyTokens(d).map(w => MONEY_ALIAS[w] || w), have = moneyTokens(ours);
+  const d = String(dk).replace(/^[A-Z]{2,3}\s+(?=[A-Z][a-z])/, ''), want = moneyTokens(d).map(w => S.game.sport !== 'nba' && MONEY_ALIAS[w] || w), have = moneyTokens(ours);
   return want.length > 0 && want.every(w => have.some(h => h.startsWith(w) || w.startsWith(h) && h.length > 2));
 }
 function moneyFind() {
