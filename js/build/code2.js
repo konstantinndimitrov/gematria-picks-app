@@ -11785,7 +11785,7 @@ function lookWipe(g) {
 }
 
 /* ---- the switch in the header ---- */
-const LOOKS = [['space', 'Space', 'Stars and glass'], ['poster', 'Poster', 'Flat club colours'], ['organic', 'Organic', '3D stone towers']];
+const LOOKS = [['space', 'Space', 'Stars and glass'], ['poster', 'Poster', 'Flat club colours'], ['organic', 'Organic', 'Stone and dusk light']];
 BOOT.push(() => {
   const w = document.createElement('div'), cur = document.documentElement.dataset.look || 'space'; w.className = 'lkm';
   w.innerHTML = `<button type="button" class="iconbtn" id="lookBtn" aria-label="Change the look" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3.5c5 0 8.5 3.3 8.5 7.6 0 3-2 4.6-4.4 4.6h-1.7c-1.4 0-1.9 1.4-1.1 2.4.8 1.1.2 2.4-1.3 2.4C7 20.5 3.5 16.7 3.5 12S7.2 3.5 12 3.5z"/><circle cx="8" cy="11" r="1.100" fill="currentColor"/><circle cx="12" cy="7.800" r="1.100" fill="currentColor"/><circle cx="16" cy="10.500" r="1.100" fill="currentColor"/></svg></button>
@@ -11798,8 +11798,8 @@ BOOT.push(() => {
 /* js/app/bio3d.js */
 /* ---------- The Organic look's 3D: a small WebGL2 renderer for the models in models/*.glb (made by tools/build_models.py).
    One hidden WebGL canvas draws every scene and copies it into plain <canvas data-b3='{...}'> elements, so any number of
-   them can sit on a page. Stills are drawn once, when they come near the screen; only data-live scenes and a hovered card
-   keep moving, at 30 frames a second, and nothing runs while the tab is hidden. No WebGL2: the canvases stay empty and the
+   them can sit on a page. Stills are drawn once, when they come near the screen; only an object under the pointer
+   keeps turning, at 30 frames a second, and nothing runs while the tab is hidden. No WebGL2: the canvases stay empty and the
    page still reads, since every name, share and pick is ordinary text. ---------- */
 const B3 = { gl: null, cv: null, m: {}, wait: {}, live: new Set(), raf: 0, u: {}, dead: false };
 const b3Mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
@@ -11871,9 +11871,9 @@ function b3Load(name) {
   }).catch(e => { delete B3.wait[name]; throw e; }));
 }
 const b3Night = () => document.documentElement.dataset.theme === 'dark';
-/* a scene: {t:'match', p:[home, (draw), away] shares, c:[club colours], lit:index of the pick or -1}  or  {t:'model', m:name, ...} */
-const b3Needs = d => d.t === 'match' ? ['plinth', 'tower_a', 'tower_b', ...(d.p.length > 2 ? ['pavilion'] : [])] : d.t === 'pavilion' ? ['plinth', 'pavilion'] : [d.m];
-function b3Draw(cv, d, time, grow = 1) {
+/* a scene: {t:'pavilion'}  or  {t:'model', m:name, ...} */
+const b3Needs = d => d.t === 'pavilion' ? ['plinth', 'pavilion'] : [d.m];
+function b3Draw(cv, d, time) {
   if (!b3Init() || !b3Needs(d).every(n => B3.m[n])) return false;
   const gl = B3.gl, u = B3.u, q = Math.min(1.75, devicePixelRatio || 1), W = Math.round(cv.clientWidth * q), H = Math.round(cv.clientHeight * q); if (W < 8 || H < 8) return false;
   if (B3.cv.width !== W || B3.cv.height !== H) { B3.cv.width = W; B3.cv.height = H; } if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
@@ -11881,56 +11881,48 @@ function b3Draw(cv, d, time, grow = 1) {
   gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   const S = (n, v) => gl.uniform3fv(u[n], v); S('uSun', b3Norm(night ? [.5, .62, .6] : [-.62, .5, .6])); S('uSunC', night ? [.56, .50, .54] : [1.75, 1.22, .78]); S('uSky', night ? [.17, .16, .20] : [.36, .40, .52]); S('uGnd', night ? [.07, .055, .06] : [.34, .24, .18]); S('uStone', night ? [.56, .49, .43] : [.74, .63, .50]); gl.uniform1f(u.uNight, night ? 1 : 0);
   let hw, y0, y1, ang = sway; const items = [];
-  if (d.t === 'match') {
-    const n = d.p.length, mx = Math.max(...d.p), gap = (n > 2 ? 1.36 : 1.24) * (asp > 1.45 ? 1.3 : 1.08), foot = []; let fat; fat = asp > 1.45 ? 1.3 : 1.08; hw = (n > 2 ? 2.05 : 1.42) * fat; y0 = -.1; y1 = 3.08;
-    d.p.forEach((p, i) => { const x = (i - (n - 1) / 2) * gap, draw = n > 2 && i === 1, full = draw ? 1.4 : 2.5, h = 2.5 * Math.max(.3, p / mx) * grow, z = draw ? -.35 : 0; foot.push(x, z, Math.max(.1, h)); // a lower tower stands deeper in the ground, so its windows keep their shape
-      items.push({ m: draw ? 'pavilion' : i ? 'tower_b' : 'tower_a', M: b3Place(x, .16 + (draw ? 0 : h - full), z, .4 + i * .9, draw ? [.48, Math.max(.3, h / 1.35), .48] : [fat, 1, fat]), club: d.c[i], lit: d.lit === i ? 1 : 0, top: [x, .16 + 2.5 * Math.max(.3, p / mx), z] }); });
-    while (foot.length < 9) foot.push(0, 0, 0); gl.uniform3fv(u.uFoot, new Float32Array(foot)); items.unshift({ m: 'plinth', M: b3Place(0, 0, 0, 0, [(n > 2 ? 1.5 : 1.08) * fat, 1, .82 * fat]), kind: 2 }); ang *= .8;
-  } else if (d.t === 'pavilion') {
+  if (d.t === 'pavilion') {
     hw = 1.75; y0 = -.1; y1 = 1.75; ang = sway + .5; gl.uniform3fv(u.uFoot, new Float32Array([0, 0, .9, .5, 0, .8, -.5, 0, .8])); items.push({ m: 'plinth', M: b3Place(0, 0, 0, 0, [1.12, 1, .95]), kind: 2 }, { m: 'pavilion', M: b3Place(0, .16, 0, 0, 1), club: d.c || '#F2A65A', lit: 1 });
   } else { hw = y1 = 1.12; y0 = -1.12; ang = 0; items.push({ m: d.m, M: b3Place(0, 0, 0, (d.ry ?? .5) + (d.spin ? time * .5 : 0), 1, d.rx ?? .32), kind: 1, club: d.c || '#A8703A', lit: d.c ? 1 : 0 }); }
   const cy = (y0 + y1) / 2, dist = Math.max((y1 - y0) / 2 / tan, hw / tan / asp) + (d.t === 'model' ? .2 : .75), eye = [Math.sin(ang) * dist, d.t === 'model' ? 0 : cy * .42 + .1, Math.cos(ang) * dist], VP = b3Mul(b3Persp(f, asp, .3, 60), b3Look(eye, [0, cy, 0]));
-  gl.uniformMatrix4fv(u.uVP, false, VP); S('uEye', eye); let top = [];
-  for (const it of items) { const m = B3.m[it.m]; gl.uniformMatrix4fv(u.uM, false, it.M); gl.uniform1f(u.uS, m.s); gl.uniform1f(u.uFloor, d.t === 'model' ? -9 : it.kind === 2 ? -1 : .155); gl.uniform1f(u.uKind, it.kind || 0); gl.uniform1f(u.uLit, it.lit || 0); S('uClub', b3Hex(it.club || '#A8703A')); gl.bindVertexArray(m.a); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0);
-    if (it.top) { const [x, y, z] = it.top, w = VP[3] * x + VP[7] * y + VP[11] * z + VP[15]; top.push([(VP[0] * x + VP[4] * y + VP[8] * z + VP[12]) / w, (VP[1] * x + VP[5] * y + VP[9] * z + VP[13]) / w]); } }
+  gl.uniformMatrix4fv(u.uVP, false, VP); S('uEye', eye);
+  for (const it of items) { const m = B3.m[it.m]; gl.uniformMatrix4fv(u.uM, false, it.M); gl.uniform1f(u.uS, m.s); gl.uniform1f(u.uFloor, d.t === 'model' ? -9 : it.kind === 2 ? -1 : .155); gl.uniform1f(u.uKind, it.kind || 0); gl.uniform1f(u.uLit, it.lit || 0); S('uClub', b3Hex(it.club || '#A8703A')); gl.bindVertexArray(m.a); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0); }
   const c2 = cv.getContext('2d'); c2.clearRect(0, 0, W, H); c2.drawImage(B3.cv, 0, 0);
-  if (top.length && cv.parentElement && !cv._tops) { cv._tops = 1; const st = cv.parentElement.style; top.forEach(([x, y], i) => { st.setProperty('--x' + i, (x * 50 + 50).toFixed(1) + '%'); st.setProperty('--y' + i, (50 - y * 50).toFixed(1) + '%'); }); }
   return true;
 }
 /* ---- which canvases are drawn, and when ---- */
-let b3Last = 0; const b3T0 = performance.now();
+let b3Last = 0;
 function b3Loop(now) {
   B3.raf = 0; for (const c of B3.live) if (!c.isConnected) B3.live.delete(c); if (!B3.live.size || document.hidden) return;
-  if (now - b3Last > 31) { b3Last = now; for (const c of B3.live) { c._g ??= now; b3Draw(c, c._d, c.dataset.live != null ? (now - b3T0) / 1000 : (now - c._g) / 1000, c.dataset.grow != null ? 1 - (1 - Math.min(1, (now - c._g) / 1100)) ** 3 : 1); } }
+  if (now - b3Last > 31) { b3Last = now; for (const c of B3.live) { c._g ??= now; b3Draw(c, c._d, (now - c._g) / 1000); } }
   B3.raf = requestAnimationFrame(b3Loop);
 }
 const b3Run = () => { if (!B3.raf && B3.live.size && !document.hidden) B3.raf = requestAnimationFrame(b3Loop); };
 const b3IO = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => { for (const e of es) { const c = e.target; if (!e.isIntersecting) { B3.live.delete(c); continue; }
-  Promise.all(b3Needs(c._d).map(b3Load)).then(() => { if (!c.isConnected) return; if (c.dataset.live != null && !motionOff()) { B3.live.add(c); b3Run(); } else if (!c._done) c._done = b3Draw(c, c._d, 0); c.classList.add('on'); }).catch(() => {}); } }, { rootMargin: '200px' }) : null;
+  Promise.all(b3Needs(c._d).map(b3Load)).then(() => { if (!c.isConnected) return; if (!c._done) c._done = b3Draw(c, c._d, 0); c.classList.add('on'); }).catch(() => {}); } }, { rootMargin: '200px' }) : null;
 function b3Scan() { if (!b3IO) return; document.querySelectorAll('canvas[data-b3]').forEach(c => { if (c._d) return; c._d = JSON.parse(c.dataset.b3); b3IO.observe(c); }); }
-const b3Redraw = () => document.querySelectorAll('canvas[data-b3]').forEach(c => { if (c._d && !B3.live.has(c)) { c._tops = 0; if (c._done) b3Draw(c, c._d, 0); } });
+const b3Redraw = () => document.querySelectorAll('canvas[data-b3]').forEach(c => { if (c._d && !B3.live.has(c)) { if (c._done) b3Draw(c, c._d, 0); } });
 const b3Tag = (d, cls = '', attr = '') => `<canvas class="b3 ${cls}" ${attr} aria-hidden="true" data-b3="${esc(JSON.stringify(d))}"></canvas>`;
 document.addEventListener('visibilitychange', b3Run);
 { let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(b3Redraw, 200); }); }
 ;
 /* js/app/organic.js */
-/* ---------- The Organic look: every game is a pair of stone towers at dusk. Tower height = share of the decode, and the
-   pick is the one with its lights on, in the club's colour. A pass has no lights. The list is one stone wall with rounded
-   openings. Uses the same picks and the club colours of look.js; the 3D is js/app/bio3d.js; styles in css/look-organic.css. ---------- */
+/* ---------- The Organic look: every game is a rounded window in pale stone with the two team logos at dusk. The logo that
+   glows is the pick; a pass has no glow. Uses the same picks and the club colours of look.js; the small 3D objects (balls,
+   trophy, shell, arena) are drawn by js/app/bio3d.js; styles in css/look-organic.css. ---------- */
 const OG_BALL = { nhl: 'puck', nba: 'basketball', nfl: 'football', mlb: 'baseball' };
 const ogBall = (sp, cls = 'og-ball') => b3Tag({ t: 'model', m: OG_BALL[sp] || 'soccer', spin: 1 }, cls);
-function ogScene(sp, h, a, F, top, pass, cls, attr) {
-  const [x, y] = lkPair(sp, h, a), outs = F ? (F.outs || Object.keys(F.proj)).slice().sort((p, q) => ({ home: 0, draw: 1, away: 2 })[p] - ({ home: 0, draw: 1, away: 2 })[q]) : ['home', 'away'];
-  return b3Tag({ t: 'match', p: outs.map(o => F ? +F.proj[o].toFixed(3) : .5), c: outs.map(o => '#' + (o === 'home' ? x : o === 'away' ? y : 'b08050')), lit: F && !pass ? outs.indexOf(top) : -1 }, cls, attr);
+function ogScene(sp, h, a, F, top, pass) {
+  const one = (n, k) => `<span class="og-lg${F && !pass && top === k ? ' lit' : ''}">${todayLogo(sp, n, 'og-im')}</span>`;
+  return `<span class="og-duo">${one(h, 'home')}${one(a, 'away')}</span>`;
 }
 function ogCard(x, big) {
   const g = x.p.game, sp = g.sport || 'epl', h = g.home?.name || g.home, a = g.away?.name || g.away, pk = todayPick(x), res = todayResult(x), now = Date.now(), lv = liveBits(x, pk), pass = pk && mixedOf(pk.F);
   const live = x.t <= now && x.t > now - 3 * 3600e3, when = lv ? lv.when : live && !res ? '<span class="td-live">Live</span>' : `${todayDay(x.t)} ${todayTime(x.t)}`;
   const hit = res && pk ? (res.result === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : lv?.hit || '';
-  const at = pk ? (pk.F.outs || []).slice().sort((p, q) => ({ home: 0, draw: 1, away: 2 })[p] - ({ home: 0, draw: 1, away: 2 })[q]).indexOf(pk.top) : -1;
-  const tm = (n, k, v, lead) => `<span class="og-tm ${k}">${todayLogo(sp, n, 'td-logo')}<b>${esc(n)}</b><b class="td-num${lead ? ' lead' : ''}"${lv ? '' : ' hidden'}>${lv ? v : ''}</b></span>`;
+  const tm = (n, k, v, lead) => `<span class="og-tm ${k}"><b>${esc(n)}</b><b class="td-num${lead ? ' lead' : ''}"${lv ? '' : ' hidden'}>${lv ? v : ''}</b></span>`;
   return `<button type="button" class="og-win${big ? ' og-hero' : ''}${pass ? ' og-pass' : ''}" data-today="${esc(x.p.id)}"><span class="og-in">
-    <span class="og-sky">${ogScene(sp, h, a, pk?.F, pk?.top, pass, '', big ? 'data-live data-grow' : '')}${pk ? `<span class="og-pc" style="left:var(--x${at},50%);top:var(--y${at},20%)">${Math.round(pk.share * 100)}%</span>` : ''}</span>
+    <span class="og-sky">${ogScene(sp, h, a, pk?.F, pk?.top, pass)}${pk ? `<span class="og-pc ${pk.top}">${Math.round(pk.share * 100)}%</span>` : ''}</span>
     <span class="og-tms">${tm(h, 'home', lv?.hs, lv?.hs > lv?.as)}${tm(a, 'away', lv?.as, lv?.as > lv?.hs)}</span>
     <span class="og-foot"><span class="td-when">${when}</span><span class="td-pick">${pk ? `<span>${pickWord(pk.F)} <b>${esc(pk.label)}</b></span>${pass ? passTag(pk.F) : ''}` : '<span>Open to decode</span>'}${hit}</span>${swCardHTML(x, pk)}</span></span></button>`;
 }
@@ -11938,7 +11930,7 @@ function ogToday() {
   const el = $('todayBody'); if (!el) return;
   const { list } = todayGames(), now = Date.now(), next = list.find(x => x.t > now) || list[0], rest = list.filter(x => x !== next);
   const done = (S.picks || []).filter(p => p.result && p.proj), tops = done.filter(p => pickTop(p, 10) === p.result).length, leaned = done.filter(p => p.lean), lh = leaned.filter(p => p.lean === p.result).length;
-  el.innerHTML = `<header class="og-head"><h1>${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</h1><p>The tower with its lights on is the pick.</p></header>
+  el.innerHTML = `<header class="og-head"><h1>${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</h1><p>The glowing logo is the pick.</p></header>
     ${next ? ogCard(next, true) : '<p class="empty">No games in the next day and a half.</p>'}
     ${TODAY_SPORT_ORDER.map(sp => [sp, rest.filter(x => (x.p.game.sport || 'epl') === sp)]).filter(([, l]) => l.length).map(([sp, l]) => `<section class="og-sec"><h2>${ogBall(sp)}${esc(isFootball(sp) ? SPORTS[sp].label : SECTIONS[sp])}</h2><div class="og-wall">${l.map(x => ogCard(x)).join('')}</div></section>`).join('')}
     <div class="og-band">${signsTodayHTML(list)}${gmDayHTML(list)}${typeof npHTML === 'function' ? npHTML() : ''}</div>
@@ -11946,17 +11938,17 @@ function ogToday() {
   liveTick(); if (typeof npFill === 'function') npFill();
   myRefresh(list, () => { if (view === 'today') ogToday(); });
 }
-// the open match: its towers stand above the two names
+// the open match: the two logos stand above the names
 function ogDecode() {
   const hd = document.querySelector('#predBody .dx-head'), g = S.game; if (!hd || !R?.outs?.length || hd.querySelector('.og-sky')) return;
   const F = { outs: R.outs, proj: Object.fromEntries(R.outs.map(o => [o, R.outcomes[o].proj])) };
   hd.querySelector('.dx-teams')?.insertAdjacentHTML('beforebegin', `<div class="og-sky">${ogScene(g.sport, g.home.name, g.away.name, F, R.ranked[0], !R.lean)}</div>`);
 }
-// opening a match: dusk falls over the page and its towers grow out of the ground
+// opening a match: dusk falls over the page and the two logos rise
 function ogRise(g) {
   const pr = PRESETS.find(p => p.game?.date === g.date && p.game?.home?.name === g.home.name && p.game?.away?.name === g.away.name), pk = pr && todayPick({ p: pr, F: typeof OFFICIAL === 'object' ? OFFICIAL[pr.id] : null });
   const el = document.createElement('div'), t0 = performance.now(); el.className = 'pw og-rise'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `${ogScene(g.sport || 'epl', g.home.name, g.away.name, pk?.F, pk?.top, pk && mixedOf(pk.F), '', 'data-live data-grow')}<div><b>${esc(g.home.name)}</b><b>${esc(g.away.name)}</b></div>`; document.body.appendChild(el);
+  el.innerHTML = `${ogScene(g.sport || 'epl', g.home.name, g.away.name, pk?.F, pk?.top, pk && mixedOf(pk.F))}<div><b>${esc(g.home.name)}</b><b>${esc(g.away.name)}</b></div>`; document.body.appendChild(el);
   const wait = () => { const t = performance.now() - t0; if (t < 1500 || (view !== 'prediction' && t < 6000)) return setTimeout(wait, 40); el.classList.add('out'); setTimeout(() => el.remove(), 480); }; el.addEventListener('click', () => el.remove()); wait();
 }
 BOOT.push(() => {

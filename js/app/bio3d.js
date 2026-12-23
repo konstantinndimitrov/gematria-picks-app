@@ -1,7 +1,7 @@
 /* ---------- The Organic look's 3D: a small WebGL2 renderer for the models in models/*.glb (made by tools/build_models.py).
    One hidden WebGL canvas draws every scene and copies it into plain <canvas data-b3='{...}'> elements, so any number of
-   them can sit on a page. Stills are drawn once, when they come near the screen; only data-live scenes and a hovered card
-   keep moving, at 30 frames a second, and nothing runs while the tab is hidden. No WebGL2: the canvases stay empty and the
+   them can sit on a page. Stills are drawn once, when they come near the screen; only an object under the pointer
+   keeps turning, at 30 frames a second, and nothing runs while the tab is hidden. No WebGL2: the canvases stay empty and the
    page still reads, since every name, share and pick is ordinary text. ---------- */
 const B3 = { gl: null, cv: null, m: {}, wait: {}, live: new Set(), raf: 0, u: {}, dead: false };
 const b3Mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
@@ -73,9 +73,9 @@ function b3Load(name) {
   }).catch(e => { delete B3.wait[name]; throw e; }));
 }
 const b3Night = () => document.documentElement.dataset.theme === 'dark';
-/* a scene: {t:'match', p:[home, (draw), away] shares, c:[club colours], lit:index of the pick or -1}  or  {t:'model', m:name, ...} */
-const b3Needs = d => d.t === 'match' ? ['plinth', 'tower_a', 'tower_b', ...(d.p.length > 2 ? ['pavilion'] : [])] : d.t === 'pavilion' ? ['plinth', 'pavilion'] : [d.m];
-function b3Draw(cv, d, time, grow = 1) {
+/* a scene: {t:'pavilion'}  or  {t:'model', m:name, ...} */
+const b3Needs = d => d.t === 'pavilion' ? ['plinth', 'pavilion'] : [d.m];
+function b3Draw(cv, d, time) {
   if (!b3Init() || !b3Needs(d).every(n => B3.m[n])) return false;
   const gl = B3.gl, u = B3.u, q = Math.min(1.75, devicePixelRatio || 1), W = Math.round(cv.clientWidth * q), H = Math.round(cv.clientHeight * q); if (W < 8 || H < 8) return false;
   if (B3.cv.width !== W || B3.cv.height !== H) { B3.cv.width = W; B3.cv.height = H; } if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
@@ -83,34 +83,27 @@ function b3Draw(cv, d, time, grow = 1) {
   gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   const S = (n, v) => gl.uniform3fv(u[n], v); S('uSun', b3Norm(night ? [.5, .62, .6] : [-.62, .5, .6])); S('uSunC', night ? [.56, .50, .54] : [1.75, 1.22, .78]); S('uSky', night ? [.17, .16, .20] : [.36, .40, .52]); S('uGnd', night ? [.07, .055, .06] : [.34, .24, .18]); S('uStone', night ? [.56, .49, .43] : [.74, .63, .50]); gl.uniform1f(u.uNight, night ? 1 : 0);
   let hw, y0, y1, ang = sway; const items = [];
-  if (d.t === 'match') {
-    const n = d.p.length, mx = Math.max(...d.p), gap = (n > 2 ? 1.36 : 1.24) * (asp > 1.45 ? 1.3 : 1.08), foot = []; let fat; fat = asp > 1.45 ? 1.3 : 1.08; hw = (n > 2 ? 2.05 : 1.42) * fat; y0 = -.1; y1 = 3.08;
-    d.p.forEach((p, i) => { const x = (i - (n - 1) / 2) * gap, draw = n > 2 && i === 1, full = draw ? 1.4 : 2.5, h = 2.5 * Math.max(.3, p / mx) * grow, z = draw ? -.35 : 0; foot.push(x, z, Math.max(.1, h)); // a lower tower stands deeper in the ground, so its windows keep their shape
-      items.push({ m: draw ? 'pavilion' : i ? 'tower_b' : 'tower_a', M: b3Place(x, .16 + (draw ? 0 : h - full), z, .4 + i * .9, draw ? [.48, Math.max(.3, h / 1.35), .48] : [fat, 1, fat]), club: d.c[i], lit: d.lit === i ? 1 : 0, top: [x, .16 + 2.5 * Math.max(.3, p / mx), z] }); });
-    while (foot.length < 9) foot.push(0, 0, 0); gl.uniform3fv(u.uFoot, new Float32Array(foot)); items.unshift({ m: 'plinth', M: b3Place(0, 0, 0, 0, [(n > 2 ? 1.5 : 1.08) * fat, 1, .82 * fat]), kind: 2 }); ang *= .8;
-  } else if (d.t === 'pavilion') {
+  if (d.t === 'pavilion') {
     hw = 1.75; y0 = -.1; y1 = 1.75; ang = sway + .5; gl.uniform3fv(u.uFoot, new Float32Array([0, 0, .9, .5, 0, .8, -.5, 0, .8])); items.push({ m: 'plinth', M: b3Place(0, 0, 0, 0, [1.12, 1, .95]), kind: 2 }, { m: 'pavilion', M: b3Place(0, .16, 0, 0, 1), club: d.c || '#F2A65A', lit: 1 });
   } else { hw = y1 = 1.12; y0 = -1.12; ang = 0; items.push({ m: d.m, M: b3Place(0, 0, 0, (d.ry ?? .5) + (d.spin ? time * .5 : 0), 1, d.rx ?? .32), kind: 1, club: d.c || '#A8703A', lit: d.c ? 1 : 0 }); }
   const cy = (y0 + y1) / 2, dist = Math.max((y1 - y0) / 2 / tan, hw / tan / asp) + (d.t === 'model' ? .2 : .75), eye = [Math.sin(ang) * dist, d.t === 'model' ? 0 : cy * .42 + .1, Math.cos(ang) * dist], VP = b3Mul(b3Persp(f, asp, .3, 60), b3Look(eye, [0, cy, 0]));
-  gl.uniformMatrix4fv(u.uVP, false, VP); S('uEye', eye); let top = [];
-  for (const it of items) { const m = B3.m[it.m]; gl.uniformMatrix4fv(u.uM, false, it.M); gl.uniform1f(u.uS, m.s); gl.uniform1f(u.uFloor, d.t === 'model' ? -9 : it.kind === 2 ? -1 : .155); gl.uniform1f(u.uKind, it.kind || 0); gl.uniform1f(u.uLit, it.lit || 0); S('uClub', b3Hex(it.club || '#A8703A')); gl.bindVertexArray(m.a); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0);
-    if (it.top) { const [x, y, z] = it.top, w = VP[3] * x + VP[7] * y + VP[11] * z + VP[15]; top.push([(VP[0] * x + VP[4] * y + VP[8] * z + VP[12]) / w, (VP[1] * x + VP[5] * y + VP[9] * z + VP[13]) / w]); } }
+  gl.uniformMatrix4fv(u.uVP, false, VP); S('uEye', eye);
+  for (const it of items) { const m = B3.m[it.m]; gl.uniformMatrix4fv(u.uM, false, it.M); gl.uniform1f(u.uS, m.s); gl.uniform1f(u.uFloor, d.t === 'model' ? -9 : it.kind === 2 ? -1 : .155); gl.uniform1f(u.uKind, it.kind || 0); gl.uniform1f(u.uLit, it.lit || 0); S('uClub', b3Hex(it.club || '#A8703A')); gl.bindVertexArray(m.a); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0); }
   const c2 = cv.getContext('2d'); c2.clearRect(0, 0, W, H); c2.drawImage(B3.cv, 0, 0);
-  if (top.length && cv.parentElement && !cv._tops) { cv._tops = 1; const st = cv.parentElement.style; top.forEach(([x, y], i) => { st.setProperty('--x' + i, (x * 50 + 50).toFixed(1) + '%'); st.setProperty('--y' + i, (50 - y * 50).toFixed(1) + '%'); }); }
   return true;
 }
 /* ---- which canvases are drawn, and when ---- */
-let b3Last = 0; const b3T0 = performance.now();
+let b3Last = 0;
 function b3Loop(now) {
   B3.raf = 0; for (const c of B3.live) if (!c.isConnected) B3.live.delete(c); if (!B3.live.size || document.hidden) return;
-  if (now - b3Last > 31) { b3Last = now; for (const c of B3.live) { c._g ??= now; b3Draw(c, c._d, c.dataset.live != null ? (now - b3T0) / 1000 : (now - c._g) / 1000, c.dataset.grow != null ? 1 - (1 - Math.min(1, (now - c._g) / 1100)) ** 3 : 1); } }
+  if (now - b3Last > 31) { b3Last = now; for (const c of B3.live) { c._g ??= now; b3Draw(c, c._d, (now - c._g) / 1000); } }
   B3.raf = requestAnimationFrame(b3Loop);
 }
 const b3Run = () => { if (!B3.raf && B3.live.size && !document.hidden) B3.raf = requestAnimationFrame(b3Loop); };
 const b3IO = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => { for (const e of es) { const c = e.target; if (!e.isIntersecting) { B3.live.delete(c); continue; }
-  Promise.all(b3Needs(c._d).map(b3Load)).then(() => { if (!c.isConnected) return; if (c.dataset.live != null && !motionOff()) { B3.live.add(c); b3Run(); } else if (!c._done) c._done = b3Draw(c, c._d, 0); c.classList.add('on'); }).catch(() => {}); } }, { rootMargin: '200px' }) : null;
+  Promise.all(b3Needs(c._d).map(b3Load)).then(() => { if (!c.isConnected) return; if (!c._done) c._done = b3Draw(c, c._d, 0); c.classList.add('on'); }).catch(() => {}); } }, { rootMargin: '200px' }) : null;
 function b3Scan() { if (!b3IO) return; document.querySelectorAll('canvas[data-b3]').forEach(c => { if (c._d) return; c._d = JSON.parse(c.dataset.b3); b3IO.observe(c); }); }
-const b3Redraw = () => document.querySelectorAll('canvas[data-b3]').forEach(c => { if (c._d && !B3.live.has(c)) { c._tops = 0; if (c._done) b3Draw(c, c._d, 0); } });
+const b3Redraw = () => document.querySelectorAll('canvas[data-b3]').forEach(c => { if (c._d && !B3.live.has(c)) { if (c._done) b3Draw(c, c._d, 0); } });
 const b3Tag = (d, cls = '', attr = '') => `<canvas class="b3 ${cls}" ${attr} aria-hidden="true" data-b3="${esc(JSON.stringify(d))}"></canvas>`;
 document.addEventListener('visibilitychange', b3Run);
 { let t = 0; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(b3Redraw, 200); }); }

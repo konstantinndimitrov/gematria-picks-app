@@ -126,8 +126,6 @@ def building(seed, H, rx, rz, sq, rows, cols, bone, waist, twist, roof, h, gap=.
     def leaf(X): return (np.sqrt(((X[:, None] - B[None, :, :3]) ** 2 * [1, 1.7, 1]).sum(2)) - B[:, 3]).min(1) + bone * .28 * np.sin(X[:, 0] * 61) * np.sin(X[:, 1] * 57 + 1) * np.sin(X[:, 2] * 63)
     if plants: v, q = nets(leaf, B[:, :3].min(0) - bone * 3, B[:, :3].max(0) + bone * 3, h * 1.15); parts.append((v, q, np.clip(.75 - (v[:, 1] - np.interp(0, [0, 1], [0, 1])) * 0, 0, .35), .5))
     return join(parts)
-tower_a = lambda: building(4, 2.5, .43, .39, 2.3, 6, 6, .05, .13, 1.1, .1, .027)
-tower_b = lambda: building(19, 2.5, .41, .44, 2.6, 5, 5, .058, .17, -.9, .14, .027)
 pavilion = lambda: building(7, 1.35, 1.12, .8, 3.6, 3, 11, .085, .05, 0, .22, .036, gap=.13, plants=9)
 def plinth():  # three soft steps
     k = [(0, .16), (1.02, .16), (1.07, .13), (1.08, .11), (1.2, .105), (1.25, .08), (1.26, .06), (1.4, .055), (1.46, .03), (1.47, 0)]; ph = np.linspace(0, 2 * np.pi, 96, endpoint=False); K = np.array(k)
@@ -153,4 +151,4 @@ def stone_png(n=224):  # a seamless travertine tile for the walls of the page
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); stone_png()
     for f in (basketball, soccer, baseball, football, puck, nautilus, trophy, plinth): save(f.__name__, *f())
-    for n in ('tower_a', 'tower_b', 'pavilion'): save(n, *globals()[n]())
+    save('pavilion', *pavilion())
