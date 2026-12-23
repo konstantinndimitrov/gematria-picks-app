@@ -92,7 +92,7 @@ function fxPrelude(title) {
   return (FX_PRE = el);
 }
 function playAnalyzing() {
-  if (lookPoster() || FX || !R || !R.outs?.length || !S.game.home.name) return;
+  if (lookAlt() || FX || !R || !R.outs?.length || !S.game.home.name) return;
   try { sessionStorage.setItem('gpFxSeen', '1'); } catch (e) {}
   const pre = FX_PRE; FX_PRE = null;
   if (pre?.dataset.skip) { pre.classList.add('out'); setTimeout(() => pre.remove(), 360); if (view !== 'prediction') location.hash = '#prediction'; return; }

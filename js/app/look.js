@@ -1,6 +1,7 @@
 /* ---------- Looks: "space" (the original) and "poster" (flat club colours on paper). Same pages, same picks: this file
    only draws. The look sits on <html data-look>, set in index.html before the first paint; css/look-poster.css styles it. ---------- */
-const lookPoster = () => document.documentElement.dataset.look === 'poster';
+const lookPoster = () => document.documentElement.dataset.look === 'poster', lookOrganic = () => document.documentElement.dataset.look === 'organic';
+const lookAlt = () => !!document.documentElement.dataset.look; // any look but space: no space scenery, no analyzing animation
 // the script in index.html's head does the switch; a reload is needed because the space look builds its canvases at start
 function setLook(l) { const u = new URL(location.href); u.searchParams.set('look', l); location.assign(u.href); }
 
@@ -10,7 +11,7 @@ const lkHex = c => c.map(v => Math.round(v).toString(16).padStart(2, '0')).join(
 const lkLum = h => { const [r, g, b] = lkRgb(h).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
 const lkCon = (a, b) => { const x = lkLum(a), y = lkLum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
 const lkFar = (a, b) => { const x = lkRgb(a), y = lkRgb(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
-const lkPaper = () => document.documentElement.dataset.theme === 'dark' ? '0a0a0a' : 'ffffff';
+const lkPaper = () => { const d = document.documentElement.dataset.theme === 'dark'; return lookOrganic() ? (d ? '20242e' : 'f1e7d9') : d ? '0a0a0a' : 'ffffff'; };
 let lkIdx = null;
 function lkTeam(sport, name) {
   if (!lkIdx) { lkIdx = {}; for (const [k, t] of Object.entries(TEAM_COLORS)) for (const [n, c] of Object.entries(t)) lkIdx[k + '|' + liveFold(n)] = c; }
@@ -20,21 +21,21 @@ function lkTeam(sport, name) {
 // two fills that show on the paper and differ from each other
 function lkPair(sport, h, a) {
   const paper = lkPaper(), ok = c => /^[0-9a-f]{6}$/.test(c) && lkCon(c, paper) >= 1.7, H = lkTeam(sport, h).filter(ok), A = lkTeam(sport, a).filter(ok);
-  const hc = H[0] || '6b6b6b', ac = A.find(c => lkFar(c, hc) > 110) || [paper === 'ffffff' ? '0a0a0a' : 'e8e8e8', '6b6b6b', 'c8102e'].find(c => lkFar(c, hc) > 110);
+  const hc = H[0] || '6b6b6b', ac = A.find(c => lkFar(c, hc) > 110) || [lkLum(paper) > .5 ? '0a0a0a' : 'e8e8e8', '6b6b6b', 'c8102e'].find(c => lkFar(c, hc) > 110);
   return [hc, ac];
 }
 const lkOn = c => lkCon(c, 'ffffff') >= 3.6 ? 'ffffff' : '0a0a0a'; // lettering on a filled half
 function lkInk(c) { // the same colour, moved toward the ink until it reads as text on the paper
-  const paper = lkPaper(), ink = lkRgb(paper === 'ffffff' ? '000000' : 'ffffff'); let r = c;
+  const paper = lkPaper(), ink = lkRgb(lkLum(paper) > .5 ? '000000' : 'ffffff'); let r = c;
   for (let i = 1; lkCon(r, paper) < 4.5 && i < 20; i++) r = lkHex(lkRgb(c).map((v, j) => v + (ink[j] - v) * i / 20)); return r;
 }
 const lkVars = (sport, h, a) => { const [x, y] = lkPair(sport, h, a); return `--h:#${x};--ht:#${lkOn(x)};--a:#${y};--at:#${lkOn(y)}`; };
 // for cards drawn by the other files: their colours and the picked side, nothing in the space look
-const lookAttrs = (sport, h, a, pk) => lookPoster() ? ` style="${lkVars(sport, h, a)}"${pk ? ` data-pk="${pk}"` : ''}` : '';
+const lookAttrs = (sport, h, a, pk) => lookAlt() ? ` style="${lkVars(sport, h, a)}"${pk ? ` data-pk="${pk}"` : ''}` : '';
 
 /* ---- the open match lends its colours to the match pages ---- */
 function lookMatch() {
-  if (!lookPoster() || !S.game?.home?.name || !S.game?.away?.name) return;
+  if (!lookAlt() || !S.game?.home?.name || !S.game?.away?.name) return;
   const st = document.documentElement.style, [x, y] = lkPair(S.game.sport, S.game.home.name, S.game.away.name);
   for (const [k, v] of [['--h', x], ['--ht', lkOn(x)], ['--a', y], ['--at', lkOn(y)], ['--home', lkInk(x)], ['--away', lkInk(y)]]) st.setProperty(k, '#' + v);
   $('predBody').dataset.pk = R?.lean || '';
@@ -63,22 +64,26 @@ function lkToday() {
   liveTick(); if (typeof npFill === 'function') npFill();
   myRefresh(list, () => { if (view === 'today') lkToday(); });
 }
-{ const base = renderToday; renderToday = function () { return lookPoster() ? lkToday() : base(); }; }
-{ const base = renderPrediction; renderPrediction = function () { lookMatch(); return base.apply(this, arguments); }; }
-new MutationObserver(() => { if (!lookPoster()) return; lookMatch(); if (view === 'today') lkToday(); if (view === 'live') lvPaint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+{ const base = renderToday; renderToday = function () { return lookPoster() ? lkToday() : lookOrganic() ? ogToday() : base(); }; }
+{ const base = renderPrediction; renderPrediction = function () { lookMatch(); const r = base.apply(this, arguments); if (lookOrganic()) ogDecode(); return r; }; }
+new MutationObserver(() => { if (!lookAlt()) return; lookMatch(); if (view === 'today') renderToday(); if (view === 'live') lvPaint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 /* ---- opening a match: the two halves slam shut over the page, then open on the decode ---- */
 function lookWipe(g) {
   if (motionOff() || document.querySelector('.pw')) return;
+  if (lookOrganic()) return ogRise(g);
   const el = document.createElement('div'), t0 = performance.now(); el.className = 'pw'; el.setAttribute('aria-hidden', 'true'); el.style.cssText = lkVars(g.sport || 'epl', g.home.name, g.away.name);
   el.innerHTML = ['home', 'away'].map(k => `<div class="pw-${k}"><b style="${lkFit(g[k].name)}">${esc(g[k].name)}</b></div>`).join(''); document.body.appendChild(el);
   const wait = () => { const t = performance.now() - t0; if (t < 750 || (view !== 'prediction' && t < 6000)) return setTimeout(wait, 40); el.classList.add('out'); setTimeout(() => el.remove(), 420); }; wait();
 }
 
 /* ---- the switch in the header ---- */
+const LOOKS = [['space', 'Space', 'Stars and glass'], ['poster', 'Poster', 'Flat club colours'], ['organic', 'Organic', '3D stone towers']];
 BOOT.push(() => {
-  const b = document.createElement('button'), p = lookPoster(); b.type = 'button'; b.id = 'lookBtn'; b.className = 'iconbtn'; b.setAttribute('aria-label', p ? 'Switch to the space look' : 'Switch to the poster look');
-  b.innerHTML = p ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.6" transform="rotate(-24 12 12)"/></svg>'
-    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 4h8v16H4z" fill="currentColor"/></svg>';
-  b.addEventListener('click', () => setLook(p ? 'space' : 'poster')); $('themeBtn').before(b);
+  const w = document.createElement('div'), cur = document.documentElement.dataset.look || 'space'; w.className = 'lkm';
+  w.innerHTML = `<button type="button" class="iconbtn" id="lookBtn" aria-label="Change the look" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3.5c5 0 8.5 3.3 8.5 7.6 0 3-2 4.6-4.4 4.6h-1.7c-1.4 0-1.9 1.4-1.1 2.4.8 1.1.2 2.4-1.3 2.4C7 20.5 3.5 16.7 3.5 12S7.2 3.5 12 3.5z"/><circle cx="8" cy="11" r="1.100" fill="currentColor"/><circle cx="12" cy="7.800" r="1.100" fill="currentColor"/><circle cx="16" cy="10.500" r="1.100" fill="currentColor"/></svg></button>
+    <div class="lkm-pop" role="group" aria-label="Look" hidden>${LOOKS.map(([k, n, t]) => `<button type="button" data-look-set="${k}" aria-pressed="${k === cur}"><i class="lkm-${k}"></i><span><b>${n}</b><small>${t}</small></span></button>`).join('')}</div>`;
+  $('themeBtn').before(w); const b = w.firstElementChild, p = w.lastElementChild, open = on => { p.hidden = !on; b.setAttribute('aria-expanded', on); };
+  b.addEventListener('click', () => open(p.hidden)); document.addEventListener('click', e => { if (!w.contains(e.target)) open(false); }); w.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); b.focus(); } });
+  p.addEventListener('click', e => { const x = e.target.closest('[data-look-set]'); if (x && x.dataset.lookSet !== cur) setLook(x.dataset.lookSet); else open(false); });
 });
