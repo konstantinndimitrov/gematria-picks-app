@@ -15,6 +15,9 @@ function playedYesterday(g) {
   for (const sd of ['home', 'away']) out[sd] = g[sd]?.lastWin === y || g[sd]?.lastLoss === y;
   return out;
 }
+/* coach and arena links come after records, team names and points (user's choice, 23 Dec 2026): half weight, so a coach's name or an
+   arena date hitting directly (1.5) stays below a team name two steps away (1.69); no bonus as an extra kind of source; listed last */
+const LATE_W = 0.5, LATE_DATE = /\b(head coach|coach|manager)\b|\b(arena|stadium|centre|center|garden|park|field|place)\b.*\bopened\b/i;
 function analyze(g, s) {
   const cips = Object.keys(CIPHERS).filter(k => s.ciphers[k]);
   const gt = pd(g.date);
@@ -22,10 +25,11 @@ function analyze(g, s) {
   const stat = s.stat || '', W1 = word(stat), w1 = W1.toLowerCase();
   const base = [], fams = new Map();
   let famId = 0;
+  let curLate = false; // reading an arena or a coach date (coach and arena come after records, team names and points)
   let curPerson = null, curRole = null, curEw = 1; // curEw: age weight of the event being read (evAge)
   const add = (n, t, cat, owner = null, key = t, fam = null, form = null, meta = null) => {
     if (!Number.isInteger(n) || n < 1 || s.cats[cat] === false) return; // exact whole numbers only, nothing rounded
-    const x = { n, t, cat, owner, key, fam, form, person: curPerson, role: curPerson ? curRole : null, ...(curEw !== 1 ? { ew: curEw } : {}), ...(meta || {}) };
+    const x = { n, t, cat, owner, key, fam, form, person: curPerson, role: curPerson ? curRole : null, ...(curEw !== 1 ? { ew: curEw } : {}), ...(curLate || (curPerson && curRole === 'coach') ? { late: true } : {}), ...(meta || {}) };
     base.push(x); if (fam != null) fams.get(fam).members.push(x);
   };
   const satOK = (k, v) => (k !== 'sat' && k !== 'rsat') || v >= (s.satMin ?? 300);
@@ -55,10 +59,12 @@ function analyze(g, s) {
   // the Moon's % lit is shown with the sky info but never connected
   // the Moon's age is a fraction of days cut to a whole number, so like % lit it is shown but never connected
   add(bln(ms), `Brown Lunation #${bln(ms)}`, 'sky');
-  for (const p of g.phrases || []) phrase(p, 'phrase');
+  (g.phrases || []).forEach((p, i) => { curLate = i === 0; phrase(p, 'phrase'); }); // the first phrase is the venue
+  curLate = true;
   // a neutral-site venue (VENUES): its city, country and words, shared by both teams
   const VEN = (s.venueOn !== false && typeof VENUES !== 'undefined') ? VENUES[String((g.phrases || [])[0] || '').trim()] : null;
   if (VEN) for (const w of [VEN.city, VEN.country, ...(VEN.words || [])]) phrase(w, 'venue');
+  curLate = false;
   const facts = new Map();
   const fact = (n, label) => { if (n >= 1 && !facts.has(n)) facts.set(n, label); };
   // date calculator rows: the five numerologies and the day of year (above "Days left in year") weigh DCALC_TOP, the rest 1
@@ -145,7 +151,7 @@ function analyze(g, s) {
   // key dates and the event library
   const dated = [...(g.keyDates || []).filter(k => k.label).map(k => ({ name: k.label, date: k.date, cat: 'ann' })), ...(s.events || []).map(e => ({ name: e.name, date: e.date, cat: 'ev_' + (e.group || 'mine'), annual: e.annual })), ...((VEN && VEN.dates) || []).map(x => ({ name: x.label, date: x.date, cat: 'venue' }))];
   for (const e of dated) {
-    const et = pd(e.date); if (isNaN(et)) continue;
+    const et = pd(e.date); if (isNaN(et)) continue; curLate = e.cat === 'venue' || (e.cat === 'ann' && LATE_DATE.test(e.name));
     // Events library: near events weigh more, old ones less; a match exactly on the anniversary keeps the top weight
     if (s.evDecay !== false && e.cat.startsWith('ev_')) {
       const an = anniv(et, gt), on = an.last === gt && (e.annual || an.yearsLast >= 1);
@@ -166,7 +172,7 @@ function analyze(g, s) {
     add(eDoy, `${e.name} fell on day ${eDoy} of the year`, e.cat); add(eLeft, `${e.name} fell with ${eLeft} days left in the year`, e.cat);
     dateAsNum(et, e.name, e.cat);
     if (!e.annual) add(new Date(et).getUTCFullYear(), `${e.name} in ${new Date(et).getUTCFullYear()}`, e.cat);
-    curEw = 1;
+    curEw = 1; curLate = false;
   }
   // club history: founded, stadium, trophies and other club dates (from the Clubs library)
   const clubDate = (label, ds, cat, owner, person) => {
@@ -183,11 +189,12 @@ function analyze(g, s) {
   };
   if (s.clubsOn !== false) for (const side of ['home', 'away']) {
     const c = (s.clubs || {})[teams[side].name]; if (!c) continue; const nm0 = nameOf(side);
-    if (c.stadium) phrase(c.stadium, 'club', side);
+    curLate = true; if (c.stadium) phrase(c.stadium, 'club', side); curLate = false;
     clubDate(`${nm0} founded`, c.founded, 'club', side);
     { const fy = +String(c.founded || '').slice(0, 4); if (fy > 1000) add(fy, `${nm0} founded in ${fy}`, 'club', side); }
-    if (c.stadium) clubDate(`${c.stadium} opened`, c.opened, 'club', side);
-    for (const x of c.dates || []) if (x.label) clubDate(x.label, x.date, 'club', side);
+    curLate = true; if (c.stadium) clubDate(`${c.stadium} opened`, c.opened, 'club', side);
+    for (const x of c.dates || []) if (x.label) { curLate = LATE_DATE.test(x.label); clubDate(x.label, x.date, 'club', side); }
+    curLate = false;
   }
   // franchise founding (TEAM_FOUNDED, exact days only): for the player decode only (user's choice, 18 Dec 2026), never the team pick
   if (s.playerWide !== false && typeof TEAM_FOUNDED !== 'undefined') for (const side of ['home', 'away']) {
@@ -278,12 +285,13 @@ function analyze(g, s) {
     for (const h of hits.slice().sort((a, b) => a.hop - b.hop)) {
       if (h.hop > 0 && direct.has(h.t)) continue;
       const key = h.t + '|' + h.hop; if (seen.has(key)) continue; seen.add(key);
-      const wt = plain ? W[h.hop] * (h.dw || 1) : W[h.hop] * srcW(h) * (h.ew || 1) * (s.spanTiers !== false && h.fam != null ? SPAN_TIER[h.form] || 1 : 1) * rar(n), ch = chainOf(h);
-      const cw = ch ? 1.5 * (plain ? 1 : lwOf('chain')) : 0;
+      const wt = plain ? W[h.hop] * (h.dw || 1) : W[h.hop] * srcW(h) * (h.ew || 1) * (s.spanTiers !== false && h.fam != null ? SPAN_TIER[h.form] || 1 : 1) * rar(n) * (s.lateCA !== false && h.late ? LATE_W : 1), ch = chainOf(h);
+      const cw = ch ? 1.5 * (plain ? 1 : lwOf('chain') * (s.lateCA !== false && h.late ? LATE_W : 1)) : 0;
       out.pts += wt; out.raw[h.cat] = (out.raw[h.cat] || 0) + W[h.hop];
       if (ch) { out.pts += cw; out.raw.chain = (out.raw.chain || 0) + 1.5; }
       out.hits.push({ ...h, wt, cw, chainWith: ch });
     }
+    if (!plain && s.lateCA !== false) out.hits.sort((a, b) => !!a.late - !!b.late);
     cache.set(n, out); return out;
   }; };
   const scoreNum = makeScore(teamSource);
@@ -386,13 +394,13 @@ function analyze(g, s) {
       const byCat = {}; let chainB = 0; const keys = new Set();
       for (const h of sc.hits) {
         const al = s.affinity && h.owner && win && win !== 'draw' ? (h.owner === win ? 1.25 : 0.9) : 1;
-        (byCat[h.cat] = byCat[h.cat] || []).push(h.wt * al);
+        const kind = s.lateCA !== false && h.late ? 'late' : h.cat; (byCat[kind] = byCat[kind] || []).push(h.wt * al);
         if (h.chainWith) chainB += h.cw;
         keys.add(h.key);
       }
       let sum = 0, k = 0;
-      for (const c in byCat) { const ws = byCat[c].sort((x, y) => y - x); sum += ws[0] + 0.35 * ws.slice(1).reduce((x, y) => x + y, 0); k++; }
-      const conv = 1 + 0.25 * Math.min(k - 1, 4);
+      for (const c in byCat) { const ws = byCat[c].sort((x, y) => y - x); sum += ws[0] + 0.35 * ws.slice(1).reduce((x, y) => x + y, 0); if (c !== 'late') k++; }
+      const conv = 1 + 0.25 * Math.min(Math.max(k, 1) - 1, 4);
       // owners of team-name hits (name, nickname, city): such a hit on that same team's record counts more (strength below)
       const own = [...new Set(sc.hits.filter(h => h.cat === 'team' && h.owner).map(h => h.owner))];
       // proof kinds (user's choice, 21 Dec 2026): the match day itself (days left / day of the year) and either team's name

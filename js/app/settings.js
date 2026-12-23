@@ -57,6 +57,7 @@ function renderSettings() {
       ${sel('peakW', 'Peak links', [[0, 'Marked only'], [1, 'Count twice (default)'], [2, 'Count three times']], st.peakW ?? 1)}</div>
     ${flags([
     ['tiredPass', 'Pass on tired teams', 'NHL: no pick on a team that played yesterday against one that didn’t'],
+    ['lateCA', 'Coach and arena last', 'They count half, after records, team names and points'],
     ['scoresOn', 'Score decode', 'Read a final score'],
     ['affinity', 'Own-name bonus', 'A team’s names count more for itself'],
     ['tune', 'Fit percentages', 'Spread the shares to match your results']])}`)}

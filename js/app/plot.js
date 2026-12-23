@@ -51,7 +51,7 @@ function plotLinks() {
 let plotOpen = false, plTab = 'teams';
 function plotHTML() {
   const ready = !!R.__plotP; if (!ready) plotWarm();
-  const L = ready ? plotLinks() : [], K = { event: 'Event', coach: 'Coach', name: 'Name' }, order = { event: 0, coach: 1, name: 2 };
+  const L = ready ? plotLinks() : [], K = { event: 'Event', coach: 'Coach', name: 'Name' }, order = { event: 0, name: 1, coach: 2 };
   const by = R.ranked.map(o => ({ o, rows: L.filter(x => x.o === o).sort((a, b) => order[a.kind] - order[b.kind]) })).filter(x => x.rows.length);
   const pk = (() => { try { return peakLinks().length; } catch (e) { return 0; } })(); const ot = (() => { try { return otPoints().length; } catch (e) { return 0; } })();
   return `<details class="plot" id="plotBox"${plotOpen ? ' open' : ''}>
