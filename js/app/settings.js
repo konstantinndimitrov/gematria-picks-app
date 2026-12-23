@@ -15,6 +15,7 @@ function renderSettings() {
     <div class="fld-row">${num('satMin', 'Satanic ciphers count from', st.satMin ?? 300, 1, 0)}</div>`)}
   ${typeof sndSettingsHTML === 'function' ? sndSettingsHTML() : ''}
   ${group('data', 'Data', 'Look, backups and reset.', `<div class="fld-row">
+      <label class="fld"><span>Look</span><select data-sact="look"><option value="space"${lookPoster() ? '' : ' selected'}>Space</option><option value="poster"${lookPoster() ? ' selected' : ''}>Poster</option></select></label>
       <label class="fld"><span>Theme</span><select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label>
       <label class="fld"><span>Decorations</span><select data-sact="decor">${[['on', 'On (snow 1 Dec – 6 Jan)'], ['still', 'Still'], ['off', 'Off']].map(([v, l]) => `<option value="${v}"${decorMode() === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
       <label class="fld"><span>Card see-through <b class="num" data-see-v>${cardSee()}%</b></span><input type="range" min="0" max="90" step="5" data-see value="${cardSee()}"></label></div>
@@ -92,7 +93,7 @@ $('setBody').addEventListener('click', e => {
     S.set = { ...clone(DEF_SET), ...keep }; persist(); run(); renderSettings(); toast('Settings reset');
   }
 });
-$('setBody').addEventListener('change', e => { const t = e.target; if (t.dataset.sact === 'theme') setTheme(t.value);
+$('setBody').addEventListener('change', e => { const t = e.target; if (t.dataset.sact === 'theme') setTheme(t.value); if (t.dataset.sact === 'look') setLook(t.value);
   if (t.id === 'restoreFile' && t.files[0]) {
     t.files[0].text().then(txt => {
       const o = JSON.parse(txt); if (o.format !== 'gematria-picks-backup' || !o.set) throw new Error('not a backup');

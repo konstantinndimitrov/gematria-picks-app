@@ -5274,7 +5274,7 @@ function fxPrelude(title) {
   return (FX_PRE = el);
 }
 function playAnalyzing() {
-  if (FX || !R || !R.outs?.length || !S.game.home.name) return;
+  if (lookPoster() || FX || !R || !R.outs?.length || !S.game.home.name) return;
   try { sessionStorage.setItem('gpFxSeen', '1'); } catch (e) {}
   const pre = FX_PRE; FX_PRE = null;
   if (pre?.dataset.skip) { pre.classList.add('out'); setTimeout(() => pre.remove(), 360); if (view !== 'prediction') location.hash = '#prediction'; return; }
@@ -5748,7 +5748,8 @@ function pkLoad(id) {
   // the loading seal shows at once; the decode runs in the background thread, then the pages are drawn and the
   // animation plays with nothing heavy left to do
   S.game = loadGame(clone(pr.game)); whyTab = null; setOpen = null; fxWant = false; dirty = true;
-  const g = S.game, anim = !motionOff() && !!(g.home?.name && g.away?.name);
+  const g = S.game, anim = !motionOff() && !lookPoster() && !!(g.home?.name && g.away?.name);
+  if (lookPoster() && g.home?.name && g.away?.name) lookWipe(g);
   if (anim) fxPrelude(pr.title.replace(/ · [^·]+$/, ''));
   LW = ruleWeightsOf(learn()); calibrate();
   analyzeAsync(g, engineSettings()).then(r => { if (S.game !== g) return; R = lockR(r, g); pkAfter(pr, anim); })
@@ -7358,6 +7359,7 @@ function renderSettings() {
     <div class="fld-row">${num('satMin', 'Satanic ciphers count from', st.satMin ?? 300, 1, 0)}</div>`)}
   ${typeof sndSettingsHTML === 'function' ? sndSettingsHTML() : ''}
   ${group('data', 'Data', 'Look, backups and reset.', `<div class="fld-row">
+      <label class="fld"><span>Look</span><select data-sact="look"><option value="space"${lookPoster() ? '' : ' selected'}>Space</option><option value="poster"${lookPoster() ? ' selected' : ''}>Poster</option></select></label>
       <label class="fld"><span>Theme</span><select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label>
       <label class="fld"><span>Decorations</span><select data-sact="decor">${[['on', 'On (snow 1 Dec – 6 Jan)'], ['still', 'Still'], ['off', 'Off']].map(([v, l]) => `<option value="${v}"${decorMode() === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
       <label class="fld"><span>Card see-through <b class="num" data-see-v>${cardSee()}%</b></span><input type="range" min="0" max="90" step="5" data-see value="${cardSee()}"></label></div>
@@ -7435,7 +7437,7 @@ $('setBody').addEventListener('click', e => {
     S.set = { ...clone(DEF_SET), ...keep }; persist(); run(); renderSettings(); toast('Settings reset');
   }
 });
-$('setBody').addEventListener('change', e => { const t = e.target; if (t.dataset.sact === 'theme') setTheme(t.value);
+$('setBody').addEventListener('change', e => { const t = e.target; if (t.dataset.sact === 'theme') setTheme(t.value); if (t.dataset.sact === 'look') setLook(t.value);
   if (t.id === 'restoreFile' && t.files[0]) {
     t.files[0].text().then(txt => {
       const o = JSON.parse(txt); if (o.format !== 'gematria-picks-backup' || !o.set) throw new Error('not a backup');
@@ -7890,7 +7892,7 @@ function lvCard(r) {
   const pick = pk ? `<div class="lv-pick"><span class="td-k">${pickWord(pk.F)}</span><b>${esc(pk.label)}</b>${fin ? '' : `<span class="td-pc">${Math.round(pk.share * 100)}%</span>`}${mixedOf(pk.F) ? passTag(pk.F) : ''}${state}</div>` : '';
   const num = (v, lead) => pre ? '' : `<b class="lv-num${lead ? ' lead' : ''}">${v}</b>`;
   const tag = x ? 'button type="button"' : 'div', end = x ? 'button' : 'div';
-  return `<${tag} class="lv-card${on ? ' is-on' : ''}${fin ? ' is-ft' : ''}${x ? ' is-dec' : ''}"${x ? ` data-lv-open="${esc(x.p.id)}"` : ''}>
+  return `<${tag} class="lv-card${on ? ' is-on' : ''}${fin ? ' is-ft' : ''}${x ? ' is-dec' : ''}"${x ? ` data-lv-open="${esc(x.p.id)}"` : ''}${lookAttrs(r.sp, r.h.name, r.a.name, pk?.top)}>
     <div class="lv-top"><span class="lv-lg">${esc(lvLg(r.sp))}</span>${when}</div>
     <div class="lv-row">${logo(r.h)}<span class="lv-nm">${esc(r.h.name)}</span>${num(hs, hs > as)}</div>
     <div class="lv-row">${logo(r.a)}<span class="lv-nm">${esc(r.a.name)}</span>${num(as, as > hs)}</div>
@@ -8711,7 +8713,7 @@ $('navMore').addEventListener('click', e => { const b = e.currentTarget, on = b.
    Christmas touches (Santa hat, lights, snow, holly) show from 1 December to 6 January.
    Decorations sit behind the cards and never take clicks. Settings > Data > Decorations: On, Still or Off. */
 const DECOR_KEY = 'gp-decor';
-const decorMode = () => { try { return localStorage.getItem(DECOR_KEY) || 'on'; } catch (e) { return 'on'; } };
+const decorMode = () => { if (document.documentElement.dataset.look === 'poster') return 'off'; try { return localStorage.getItem(DECOR_KEY) || 'on'; } catch (e) { return 'on'; } };
 const isXmas = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
 const f1 = n => +n.toFixed(1);
 
@@ -9314,7 +9316,7 @@ function teamCard(sp, [n, alias, city]) {
   const coachW = L ? L.coachWord : 'Manager';
   const coach = t.coach ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b>${esc(t.coach)}</b></span></div>` : L ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b class="muted">Vacant</b></span></div>` : '';
   const dl = [t.born && [`${coachW} born`, `${nice(t.born)}${age != null ? ` (${age})` : ''}`], t.hired && ['In charge since', `${nice(t.hired)}${days != null ? ` (${days.toLocaleString()} days)` : ''}`], t.opened && [`${L ? L.venueWord : 'Stadium'} opened`, nice(t.opened)], t.founded && ['Founded', nice(t.founded)]].filter(Boolean);
-  return `<article class="tcard${on ? ' on' : ''}" style="--h:${hueOf(n)}">
+  return `<article class="tcard${on ? ' on' : ''}" style="--h:${hueOf(n)}${lookPoster() ? `;--tc:#${lkTeam(sp, n)[0]}` : ''}">
     <header><span class="tc-mono${teamLogo(sp, n) ? ' has-logo' : ''}" aria-hidden="true">${teamLogo(sp, n) ? `<img src="${teamLogo(sp, n)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-logo');this.remove()">` : ''}<i>${esc(mono)}</i></span><div><h3>${esc(n)}</h3><p>${esc(city || '')}</p></div>${on ? `<span class="tc-tag">${on === 'home' ? 'Home' : 'Away'}</span>` : ''}</header>
     ${coach}
     ${t.venue ? `<div class="tc-row"><span class="tc-k">${L ? L.venueWord : 'Stadium'}</span><span class="tc-v"><b>${esc(t.venue)}</b></span></div>` : ''}
@@ -11452,7 +11454,7 @@ addEventListener('resize', () => { if (!moPT) moPT = requestAnimationFrame(moPro
 /* ===== once per match: bar sweep, pick glow, glitch title, logo shatter ===== */
 let moMatch = '';
 function moPlayDecode() {
-  const v = document.querySelector('#predBody .dx-verdict'), head = document.querySelector('#predBody .dx-head'); if (!v || !head || motionOff()) return;
+  const v = document.querySelector('#predBody .dx-verdict'), head = document.querySelector('#predBody .dx-head'); if (!v || !head || motionOff() || lookPoster()) return;
   const key = head.querySelector('.dx-teams')?.textContent + '|' + head.querySelector('.dx-meta')?.textContent; if (key === moMatch) return;
   if (document.querySelector('body > .fx') || $('v-prediction').hidden) return; // wait until the analyzing overlay has gone and Decode shows
   moMatch = key; if (typeof SFX !== 'undefined') { SFX.shimmer(); setTimeout(SFX.lock, 650); }
@@ -11697,6 +11699,96 @@ const mbAfterView = () => { mbgSync(); if (view === 'misses' && mbEyeFor !== loc
 addEventListener('hashchange', () => { mbEyeFor = ''; setTimeout(mbAfterView, 30); setTimeout(mbAfterView, 420); });
 BOOT.push(() => { setTimeout(() => { mbAfterView(); mbSealsWatch(); }, 0); });
 new MutationObserver(() => setTimeout(mbgSync, 0)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+;
+/* js/data/team-colors.js */
+/* Club colours (main, second) from ESPN's team lists, read once on 23 Dec 2026. Used by the Poster look only (js/app/look.js). */
+const TEAM_COLORS = {"mlb":{"Arizona Diamondbacks":["aa182c","000000"],"Athletics":["003831","efb21e"],"Atlanta Braves":["0c2340","ba0c2f"],"Baltimore Orioles":["df4601","000000"],"Boston Red Sox":["0d2b56","bd3039"],"Chicago Cubs":["0e3386","cc3433"],"Chicago White Sox":["000000","c4ced4"],"Cincinnati Reds":["c6011f","ffffff"],"Cleveland Guardians":["002b5c","e31937"],"Colorado Rockies":["33006f","000000"],"Detroit Tigers":["0a2240","ff4713"],"Houston Astros":["002d62","eb6e1f"],"Kansas City Royals":["004687","7ab2dd"],"Los Angeles Angels":["ba0021","c4ced4"],"Los Angeles Dodgers":["005a9c","ffffff"],"Miami Marlins":["00a3e0","000000"],"Milwaukee Brewers":["13294b","ffc72c"],"Minnesota Twins":["031f40","e20e32"],"New York Mets":["002d72","ff5910"],"New York Yankees":["132448","c4ced4"],"Philadelphia Phillies":["e81828","003278"],"Pittsburgh Pirates":["000000","fdb827"],"San Diego Padres":["2f241d","ffc425"],"San Francisco Giants":["000000","fd5a1e"],"Seattle Mariners":["005c5c","0c2c56"],"St. Louis Cardinals":["be0a14","001541"],"Tampa Bay Rays":["092c5c","8fbce6"],"Texas Rangers":["003278","c0111f"],"Toronto Blue Jays":["134a8e","6cace5"],"Washington Nationals":["ab0003","11225b"]},"nba":{"Atlanta Hawks":["c8102e","fdb927"],"Boston Celtics":["008348","ffffff"],"Brooklyn Nets":["000000","ffffff"],"Charlotte Hornets":["008ca8","1d1060"],"Chicago Bulls":["ce1141","000000"],"Cleveland Cavaliers":["860038","bc945c"],"Dallas Mavericks":["0064b1","bbc4ca"],"Denver Nuggets":["0e2240","fec524"],"Detroit Pistons":["1d428a","c8102e"],"Golden State Warriors":["fdb927","1d428a"],"Houston Rockets":["ce0e2d","000000"],"Indiana Pacers":["0c2340","ffd520"],"LA Clippers":["12173f","c8102e"],"Los Angeles Lakers":["552583","fdb927"],"Memphis Grizzlies":["5d76a9","12173f"],"Miami Heat":["98002e","000000"],"Milwaukee Bucks":["00471b","eee1c6"],"Minnesota Timberwolves":["266092","79bc43"],"New Orleans Pelicans":["0a2240","b4975a"],"New York Knicks":["1d428a","f58426"],"Oklahoma City Thunder":["007ac1","ef3b24"],"Orlando Magic":["0150b5","9ca0a3"],"Philadelphia 76ers":["1d428a","e01234"],"Phoenix Suns":["29127a","e56020"],"Portland Trail Blazers":["e03a3e","000000"],"Sacramento Kings":["5a2d81","6a7a82"],"San Antonio Spurs":["000000","c4ced4"],"Toronto Raptors":["d91244","000000"],"Utah Jazz":["4e008e","79a3dc"],"Washington Wizards":["e31837","002b5c"]},"nfl":{"Arizona Cardinals":["a40227","ffffff"],"Atlanta Falcons":["a71930","000000"],"Baltimore Ravens":["29126f","000000"],"Buffalo Bills":["00338d","d50a0a"],"Carolina Panthers":["0085ca","000000"],"Chicago Bears":["0b1c3a","e64100"],"Cincinnati Bengals":["fb4f14","000000"],"Cleveland Browns":["472a08","ff3c00"],"Dallas Cowboys":["002a5c","b0b7bc"],"Denver Broncos":["0a2343","fc4c02"],"Detroit Lions":["0076b6","bbbbbb"],"Green Bay Packers":["204e32","ffb612"],"Houston Texans":["021018","eb0028"],"Indianapolis Colts":["003b75","ffffff"],"Jacksonville Jaguars":["007487","d7a22a"],"Kansas City Chiefs":["e31837","ffb612"],"Las Vegas Raiders":["000000","a5acaf"],"Los Angeles Chargers":["0080c6","ffc20e"],"Los Angeles Rams":["003594","ffd100"],"Miami Dolphins":["008e97","fc4c02"],"Minnesota Vikings":["4f2683","ffc62f"],"New England Patriots":["002a5c","c60c30"],"New Orleans Saints":["d3bc8d","000000"],"New York Giants":["003c7f","c9243f"],"New York Jets":["115740","ffffff"],"Philadelphia Eagles":["06424d","000000"],"Pittsburgh Steelers":["000000","ffb612"],"San Francisco 49ers":["aa0000","b3995d"],"Seattle Seahawks":["002a5c","69be28"],"Tampa Bay Buccaneers":["bd1c36","3e3a35"],"Tennessee Titans":["4495d2","001532"],"Washington Commanders":["5a1414","ffb612"]},"nhl":{"Anaheim Ducks":["fc4c02","000000"],"Boston Bruins":["231f20","fdb71a"],"Buffalo Sabres":["00468b","fdb71a"],"Calgary Flames":["dd1a32","000000"],"Carolina Hurricanes":["e30426","000000"],"Chicago Blackhawks":["e31937","000000"],"Colorado Avalanche":["860038","005ea3"],"Columbus Blue Jackets":["002d62","e31937"],"Dallas Stars":["20864c","000000"],"Detroit Red Wings":["e30526","ffffff"],"Edmonton Oilers":["00205b","ff4c00"],"Florida Panthers":["e51937","002d62"],"Los Angeles Kings":["121212","a2aaad"],"Minnesota Wild":["124734","ae122a"],"Montreal Canadiens":["c41230","013a81"],"Nashville Predators":["fdba31","002d62"],"New Jersey Devils":["e30b2b","000000"],"New York Islanders":["00529b","f47d31"],"New York Rangers":["0056ae","e51937"],"Ottawa Senators":["dd1a32","b79257"],"Philadelphia Flyers":["fe5823","000000"],"Pittsburgh Penguins":["000000","fdb71a"],"San Jose Sharks":["00788a","070707"],"Seattle Kraken":["000d33","a3dce4"],"St. Louis Blues":["0070b9","fdb71a"],"Tampa Bay Lightning":["003e7e","ffffff"],"Toronto Maple Leafs":["003e7e","ffffff"],"Utah Mammoth":["000000","7ab2e1"],"Vancouver Canucks":["003e7e","008752"],"Vegas Golden Knights":["344043","b4975a"],"Washington Capitals":["d71830","0b1f41"],"Winnipeg Jets":["002d62","c41230"]},"fb":{"AFC Bournemouth":["f42727","b57edc"],"Arsenal":["e20520","003399"],"Aston Villa":["660e36","000000"],"Brentford":["f42727","0f1c3f"],"Brighton & Hove Albion":["0606fa","005f60"],"Chelsea":["144992","ffffff"],"Coventry City":["87cced","ffffff"],"Crystal Palace":["0202fb","000000"],"Everton":["0606fa","ffffff"],"Fulham":["ffffff","cc0000"],"Hull City":["f28800","ffffff"],"Ipswich Town":["0000fa","f5f2dc"],"Leeds United":["ffffff","ffcd00"],"Liverpool":["d11317","ffffff"],"Manchester City":["99c5ea","000000"],"Manchester United":["da020e","4169e1"],"Newcastle United":["000000","0b1b3d"],"Nottingham Forest":["c8102e","1b3624"],"Sunderland":["eb172b","ffb6c1"],"Tottenham Hotspur":["ffffff","0b1426"],"Alavés":["0000ff","ffc0cb"],"Athletic Club":["c8142f","000000"],"Atlético Madrid":["ca3624","000000"],"Barcelona":["990000","fce38a"],"Celta Vigo":["6cace4","004996"],"Deportivo":["3366cc","000000"],"Elche":["288a00","4b2b67"],"Espanyol":["3366cc","c8142f"],"Getafe":["0000ff","7f1734"],"Levante":["c8142f","000000"],"Málaga":["b9e8f0","d19ca4"],"Osasuna":["cd0000","ffffff"],"Racing Santander":["ffffff","3b6c1a"],"Rayo Vallecano":["ffffff","cd0000"],"Real Betis":["288a00","0a422d"],"Real Madrid":["ffffff","1b4d3e"],"Real Sociedad":["3366cc","000000"],"Sevilla":["ffffff","d81022"],"Valencia":["ffffff","ff6f00"],"Villarreal":["ffff00","6cace4"],"AJ Auxerre":["ffffff","1a1a1a"],"AS Monaco":["e91514","004c37"],"Angers":["1a1a1a","ffffff"],"Brest":["ef2f24","ffffff"],"Le Havre AC":["011f68","ededed"],"Le Mans":["d62b11","d62b11"],"Lens":["e91514","004c37"],"Lille":["c2051b","e2d3d7"],"Lorient":["f46100","1a1a1a"],"Lyon":["ffffff","1a1a1a"],"Marseille":["ffffff","011f68"],"Nice":["ef2f24","e2d3d7"],"Paris FC":["000000","000000"],"Paris Saint-Germain":["011f68","ffffff"],"Stade Rennais":["ef2f24","ffffff"],"Strasbourg":["0000bf","ffffff"],"Toulouse":["560080","ffff00"],"Troyes":["0000bf","fafafc"],"1. FC Union Berlin":["da0308","d4d4d4"],"Bayer Leverkusen":["da0308","f9fbfc"],"Bayern Munich":["dc052d","1a1a1a"],"Borussia Dortmund":["ffee00","272726"],"Borussia Mönchengladbach":["ffffff","03915c"],"Eintracht Frankfurt":["ffffff","272726"],"FC Augsburg":["ffffff","03915c"],"FC Cologne":["ffffff","da0308"],"Hamburg SV":["1a26af","1a1a1a"],"Mainz":["da0308","000055"],"RB Leipzig":["ffffff","740c14"],"SC Freiburg":["da0308","ffffff"],"SC Paderborn 07":["0000dd","ffffff"],"SV Elversberg":["000000","ffffff"],"Schalke 04":["0000dd","ffffff"],"TSG Hoffenheim":["003399","000055"],"VfB Stuttgart":["ffffff","da0308"],"Werder Bremen":["03915c","ffffff"],"AC Milan":["e4002b","ffffff"],"AS Roma":["990a2c","f5f3e5"],"Atalanta":["1157bf","ffffff"],"Bologna":["04043d","ffffff"],"Cagliari":["282846","ffffff"],"Como":["4169e1","ffffff"],"Fiorentina":["4c1d84","ffffff"],"Frosinone":["facf08","ffffff"],"Genoa":["08305d","ffffff"],"Internazionale":["00239c","ffffff"],"Juventus":["000000","e8a2b0"],"Lazio":["74bde7","ffffff"],"Lecce":["fced0b","08305d"],"Monza":["c8142f","ffffff"],"Napoli":["0677d2","ffffff"],"Parma":["19161d","ffdd30"],"Sassuolo":["0fa653","adaeb0"],"Torino":["9f0000","ffffff"],"Udinese":["19161d","0f1c3f"],"Venezia":["000000","ffffff"],"ADO Den Haag":["307b64","a0ffe5"],"AZ Alkmaar":["ef2f24","ffffff"],"Ajax Amsterdam":["df1b27","4d6286"],"Excelsior":["000000","b41226"],"FC Groningen":["ffffff","30565c"],"FC Twente":["f31522","9df9f7"],"FC Utrecht":["f31522","1a316b"],"Feyenoord Rotterdam":["ef2f24","000000"],"Fortuna Sittard":["fcee33","ffffff"],"Go Ahead Eagles":["f80017","8f0058"],"Heerenveen":["003eff","1a316b"],"NEC Nijmegen":["ef2f24","84aee7"],"PEC Zwolle":["0000d4","000000"],"PSV Eindhoven":["ef2f24","000000"],"SC Cambuur":["fcee33","98994e"],"Sparta Rotterdam":["f31522","84aee7"],"Telstar":["c60000","fcee33"],"Willem II":["1a316b","96c0df"]}};
+;
+/* js/app/look.js */
+/* ---------- Looks: "space" (the original) and "poster" (flat club colours on paper). Same pages, same picks: this file
+   only draws. The look sits on <html data-look>, set in index.html before the first paint; css/look-poster.css styles it. ---------- */
+const lookPoster = () => document.documentElement.dataset.look === 'poster';
+// the script in index.html's head does the switch; a reload is needed because the space look builds its canvases at start
+function setLook(l) { const u = new URL(location.href); u.searchParams.set('look', l); location.assign(u.href); }
+
+/* ---- club colours ---- */
+const lkRgb = h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
+const lkHex = c => c.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+const lkLum = h => { const [r, g, b] = lkRgb(h).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+const lkCon = (a, b) => { const x = lkLum(a), y = lkLum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const lkFar = (a, b) => { const x = lkRgb(a), y = lkRgb(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+const lkPaper = () => document.documentElement.dataset.theme === 'dark' ? '0a0a0a' : 'ffffff';
+let lkIdx = null;
+function lkTeam(sport, name) {
+  if (!lkIdx) { lkIdx = {}; for (const [k, t] of Object.entries(TEAM_COLORS)) for (const [n, c] of Object.entries(t)) lkIdx[k + '|' + liveFold(n)] = c; }
+  const k = TEAM_COLORS[sport] ? sport : 'fb', f = liveFold(name); if (lkIdx[k + '|' + f]) return lkIdx[k + '|' + f];
+  const hit = Object.keys(lkIdx).find(x => x.startsWith(k + '|') && liveSame(x.slice(k.length + 1), f)); return hit ? lkIdx[hit] : ['5a5a5a', '8a8a8a'];
+}
+// two fills that show on the paper and differ from each other
+function lkPair(sport, h, a) {
+  const paper = lkPaper(), ok = c => /^[0-9a-f]{6}$/.test(c) && lkCon(c, paper) >= 1.7, H = lkTeam(sport, h).filter(ok), A = lkTeam(sport, a).filter(ok);
+  const hc = H[0] || '6b6b6b', ac = A.find(c => lkFar(c, hc) > 110) || [paper === 'ffffff' ? '0a0a0a' : 'e8e8e8', '6b6b6b', 'c8102e'].find(c => lkFar(c, hc) > 110);
+  return [hc, ac];
+}
+const lkOn = c => lkCon(c, 'ffffff') >= 3.6 ? 'ffffff' : '0a0a0a'; // lettering on a filled half
+function lkInk(c) { // the same colour, moved toward the ink until it reads as text on the paper
+  const paper = lkPaper(), ink = lkRgb(paper === 'ffffff' ? '000000' : 'ffffff'); let r = c;
+  for (let i = 1; lkCon(r, paper) < 4.5 && i < 20; i++) r = lkHex(lkRgb(c).map((v, j) => v + (ink[j] - v) * i / 20)); return r;
+}
+const lkVars = (sport, h, a) => { const [x, y] = lkPair(sport, h, a); return `--h:#${x};--ht:#${lkOn(x)};--a:#${y};--at:#${lkOn(y)}`; };
+// for cards drawn by the other files: their colours and the picked side, nothing in the space look
+const lookAttrs = (sport, h, a, pk) => lookPoster() ? ` style="${lkVars(sport, h, a)}"${pk ? ` data-pk="${pk}"` : ''}` : '';
+
+/* ---- the open match lends its colours to the match pages ---- */
+function lookMatch() {
+  if (!lookPoster() || !S.game?.home?.name || !S.game?.away?.name) return;
+  const st = document.documentElement.style, [x, y] = lkPair(S.game.sport, S.game.home.name, S.game.away.name);
+  for (const [k, v] of [['--h', x], ['--ht', lkOn(x)], ['--a', y], ['--at', lkOn(y)], ['--home', lkInk(x)], ['--away', lkInk(y)]]) st.setProperty(k, '#' + v);
+  $('predBody').dataset.pk = R?.lean || '';
+}
+
+/* ---- Today: the filled half is the pick ---- */
+const lkFit = n => `--fs:${Math.min(21, 185 / Math.max(...n.split(/\s+/).map(w => w.length))).toFixed(1)}cqw`; // the longest word always fits its half
+function lkCard(x, big) {
+  const g = x.p.game, sp = g.sport || 'epl', h = g.home?.name || g.home, a = g.away?.name || g.away, pk = todayPick(x), res = todayResult(x), now = Date.now(), lv = liveBits(x, pk);
+  const live = x.t <= now && x.t > now - 3 * 3600e3, when = lv ? lv.when : live && !res ? '<span class="td-live">Live</span>' : `${todayDay(x.t)} ${todayTime(x.t)}`;
+  const hit = res && pk ? (res.result === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : lv?.hit || '', pass = pk && mixedOf(pk.F), pct = pk ? `<span class="pf-pc">${Math.round(pk.share * 100)}%</span>` : '';
+  const side = (n, k, v, lead) => `<span class="pf-side ${k}"><span class="pf-l">${todayLogo(sp, n, 'td-logo')}<b class="td-num${lead ? ' lead' : ''}"${lv ? '' : ' hidden'}>${lv ? v : ''}</b></span><b class="pf-nm" style="${lkFit(n)}">${esc(n)}</b>${pk?.top === k ? pct : ''}</span>`;
+  return `<button type="button" class="pf${big ? ' pf-big' : ''}${pass ? ' pf-pass' : ''}" data-today="${esc(x.p.id)}" data-pk="${pk?.top || ''}" style="${lkVars(sp, h, a)}">
+    <span class="pf-halves">${side(h, 'home', lv?.hs, lv?.hs > lv?.as)}${pk?.top === 'draw' ? `<span class="pf-draw"><b>Draw</b>${pct}</span>` : ''}${side(a, 'away', lv?.as, lv?.as > lv?.hs)}</span>
+    <span class="pf-foot"><span class="td-when">${when}</span><span class="td-pick">${pk ? `<span>${pickWord(pk.F)} <b>${esc(pk.label)}</b></span>${pass ? passTag(pk.F) : ''}` : '<span>Open to decode</span>'}${hit}</span>${swCardHTML(x, pk)}</span></button>`;
+}
+function lkToday() {
+  const el = $('todayBody'); if (!el) return;
+  const { list } = todayGames(), now = Date.now(), next = list.find(x => x.t > now) || list[0], rest = list.filter(x => x !== next), d = new Date();
+  const done = (S.picks || []).filter(p => p.result && p.proj), tops = done.filter(p => pickTop(p, 10) === p.result).length, leaned = done.filter(p => p.lean), lh = leaned.filter(p => p.lean === p.result).length;
+  el.innerHTML = `<header class="pf-head"><h1>${d.toLocaleDateString('en-GB', { weekday: 'long' })} <span>${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}</span></h1><p>The filled side is the pick.</p></header>
+    ${next ? lkCard(next, true) : '<p class="empty">No games in the next day and a half.</p>'}
+    <div class="pf-band">${signsTodayHTML(list)}${gmDayHTML(list)}${typeof npHTML === 'function' ? npHTML() : ''}</div>
+    ${TODAY_SPORT_ORDER.map(sp => [sp, rest.filter(x => (x.p.game.sport || 'epl') === sp)]).filter(([, l]) => l.length).map(([sp, l]) => `<section class="pf-sec"><h2>${esc(isFootball(sp) ? SPORTS[sp].label : SECTIONS[sp])}</h2><div class="pf-grid">${l.map(x => lkCard(x)).join('')}</div></section>`).join('')}
+    <section class="pf-sec"><h2>Record so far</h2><a class="pf-rec" href="#record">${done.length ? `<span><b>${tops} of ${done.length}</b>Top pick won</span>` : ''}${leaned.length ? `<span><b>${lh} of ${leaned.length}</b>Clear leans won</span>` : ''}<span class="pf-go">Full track record →</span></a></section>`;
+  liveTick(); if (typeof npFill === 'function') npFill();
+  myRefresh(list, () => { if (view === 'today') lkToday(); });
+}
+{ const base = renderToday; renderToday = function () { return lookPoster() ? lkToday() : base(); }; }
+{ const base = renderPrediction; renderPrediction = function () { lookMatch(); return base.apply(this, arguments); }; }
+new MutationObserver(() => { if (!lookPoster()) return; lookMatch(); if (view === 'today') lkToday(); if (view === 'live') lvPaint(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+/* ---- opening a match: the two halves slam shut over the page, then open on the decode ---- */
+function lookWipe(g) {
+  if (motionOff() || document.querySelector('.pw')) return;
+  const el = document.createElement('div'), t0 = performance.now(); el.className = 'pw'; el.setAttribute('aria-hidden', 'true'); el.style.cssText = lkVars(g.sport || 'epl', g.home.name, g.away.name);
+  el.innerHTML = ['home', 'away'].map(k => `<div class="pw-${k}"><b style="${lkFit(g[k].name)}">${esc(g[k].name)}</b></div>`).join(''); document.body.appendChild(el);
+  const wait = () => { const t = performance.now() - t0; if (t < 750 || (view !== 'prediction' && t < 6000)) return setTimeout(wait, 40); el.classList.add('out'); setTimeout(() => el.remove(), 420); }; wait();
+}
+
+/* ---- the switch in the header ---- */
+BOOT.push(() => {
+  const b = document.createElement('button'), p = lookPoster(); b.type = 'button'; b.id = 'lookBtn'; b.className = 'iconbtn'; b.setAttribute('aria-label', p ? 'Switch to the space look' : 'Switch to the poster look');
+  b.innerHTML = p ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="3.6" transform="rotate(-24 12 12)"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 4h8v16H4z" fill="currentColor"/></svg>';
+  b.addEventListener('click', () => setLook(p ? 'space' : 'poster')); $('themeBtn').before(b);
+});
 ;
 /* js/app/main.js */
 /* Start: decode the current match and show the page (loads last) */

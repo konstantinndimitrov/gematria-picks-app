@@ -95,7 +95,8 @@ function pkLoad(id) {
   // the loading seal shows at once; the decode runs in the background thread, then the pages are drawn and the
   // animation plays with nothing heavy left to do
   S.game = loadGame(clone(pr.game)); whyTab = null; setOpen = null; fxWant = false; dirty = true;
-  const g = S.game, anim = !motionOff() && !!(g.home?.name && g.away?.name);
+  const g = S.game, anim = !motionOff() && !lookPoster() && !!(g.home?.name && g.away?.name);
+  if (lookPoster() && g.home?.name && g.away?.name) lookWipe(g);
   if (anim) fxPrelude(pr.title.replace(/ · [^·]+$/, ''));
   LW = ruleWeightsOf(learn()); calibrate();
   analyzeAsync(g, engineSettings()).then(r => { if (S.game !== g) return; R = lockR(r, g); pkAfter(pr, anim); })
