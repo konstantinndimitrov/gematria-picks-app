@@ -8727,11 +8727,15 @@ function lmDraw() {
   if (back) d.querySelector(`[data-lm="${back[0]}"][data-v="${CSS.escape(back[1])}"]`)?.focus({ preventScroll: true });
   lmList(all);
 }
+// Strongest lists the records first, then wins, losses and draws, then points, OT/SO and runs; strength orders each group (the user's order, display only)
+const lmGroups = [['Record', ['rec']], ['Wins, losses and draws', ['win', 'loss', 'draw']], ['Points', ['pts']], ['OT/SO', ['ot']], ['Runs', ['run']]];
+const lmGroup = x => lmGroups.findIndex(([, k]) => k.includes(x.kinds[0]));
 function lmList(all = lmRows()) {
-  const L = all.filter(x => lmOk(x)).sort((a, b) => (LM.sort === 'num' ? a.n - b.n : LM.sort === 'src' ? b.hits.length - a.hits.length : 0) || b.pts - a.pts);
+  const L = all.filter(x => lmOk(x)).sort((a, b) => (LM.sort === 'num' ? a.n - b.n : LM.sort === 'src' ? b.hits.length - a.hits.length : lmGroup(a) - lmGroup(b)) || b.pts - a.pts);
+  const heads = LM.sort === 'str' && new Set(L.map(lmGroup)).size > 1, head = i => heads && (!i || lmGroup(L[i]) !== lmGroup(L[i - 1])) ? `<li class="lm-g"><h3>${cfg().draws ? lmGroups[lmGroup(L[i])][0] : lmGroups[lmGroup(L[i])][0].replace('Wins, losses and draws', 'Wins and losses')}</h3></li>` : '';
   const row = x => { let H = LM.exact ? x.hits.filter(h => !h.hop) : x.hits; if (LM.q) H = [...H.filter(h => lmHas(h.t)), ...H.filter(h => !lmHas(h.t))]; // what you searched for comes first
     return `<li style="--c:${x.res.length === 1 ? OC[x.res[0]] : 'var(--accent)'}"><span class="lm-n num">${nb(x.n)}</span><div class="lm-b"><b>${esc(x.t)}</b><em>${x.res.map(o => esc(R.outcomes[o].label)).join(', ')}</em><small>${H.slice(0, 3).map(dxHit).join('<br>')}</small>${H.length > 3 ? `<details><summary>${H.length - 3} more</summary><small>${H.slice(3).map(dxHit).join('<br>')}</small></details>` : ''}</div><span class="lm-p num">${mN(x.pts)}<small>strength</small></span></li>`; };
-  $('lkMenu').querySelector('.lm-list').innerHTML = L.length ? L.map(row).join('') : '<li class="lm-none">No links match these filters.</li>';
+  $('lkMenu').querySelector('.lm-list').innerHTML = L.length ? L.map((x, i) => head(i) + row(x)).join('') : '<li class="lm-none">No links match these filters.</li>';
   $('lkMenu').querySelector('.lm-count').textContent = `${L.length} of ${all.length} links`;
 }
 function lmView(el) {

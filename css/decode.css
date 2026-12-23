@@ -225,3 +225,4 @@
 .tm-code button{grid-column:1/-1;justify-self:start;min-height:34px;font-size:var(--t-13);margin-top:4px}
 @media (prefers-reduced-motion:reduce){.tm-bar i::before{transition:none}}
 .tm-t .lk{min-width:210px}.tm-t tbody tr:last-child>*{border-bottom:0}
+.lm-list .lm-g{display:block;padding:18px 0 6px}.lm-list .lm-g:first-child{padding-top:8px}.lm-g h3{margin:0;color:var(--ink-2)}
