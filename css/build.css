@@ -2327,3 +2327,28 @@ html[data-theme=light] .pane{--glass:color-mix(in srgb,#fff 82%,transparent)}
 /* the span: one line, two at most when all four units are on */
 #tool-dates .dres .span{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.25em}
 #tool-dates .dres .span[data-n="3"]{font-size:clamp(28px,3.6vw,38px)}#tool-dates .dres .span[data-n="4"]{font-size:clamp(26px,3.2vw,34px)}
+
+/* ---------- calmer pages: one fold style for everything that is detail ---------- */
+.nav:not(.nav-all) .nav-x:not([aria-current=page]){display:none}
+.nav-more{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 var(--s3);border:0;background:none;color:var(--ink-3);font:inherit;font-size:var(--t-14);font-weight:550;cursor:pointer}
+.nav-more svg{width:18px;height:18px;flex:none}
+.nav-more:hover{color:var(--ink)}
+@media (max-width:900px){.nav-more{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:0 2px;font-size:10.5px}.nav-more svg{width:20px;height:20px}.nav.nav-all{overflow-x:auto}}
+.more-in{padding:0 16px 16px}
+.set-edit{margin-top:var(--s4)}
+.set-edit>.more-in{display:grid;gap:var(--s4)}
+.pteam .more{margin-top:8px}.pteam .more>.more-in{padding:0}
+.after-d{margin-top:var(--s4)}
+.pc-head{min-height:60px}
+.tc-more>summary{cursor:pointer;padding:8px 0;font-size:13px;color:var(--ink-3)}
+.kpis-l{margin-bottom:var(--s4)}
+.tr-list{margin-bottom:var(--s4)}
+.tr-hd{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+#trAll,[data-ms-all]{margin:var(--s3) 0}
+.set-adv{border-top:1px solid var(--line);margin-top:var(--s4)}
+.set-adv>summary{display:flex;align-items:baseline;gap:10px;min-height:52px;padding:14px 0;cursor:pointer}
+.set-adv>summary small{color:var(--ink-3);font-size:13px}
+.set-edit,.after-d,#v-tracker>.more,#swRec>.more,#myRec>.more,#msPat{background:var(--bg-1)}
+#swRec .more,#myRec>.more{margin-bottom:8px}
+.td-hit{white-space:nowrap}
+@media (max-width:900px){.nav.nav-all{justify-content:flex-start}.nav.nav-all>*{flex:0 0 64px}}

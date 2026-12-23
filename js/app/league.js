@@ -55,13 +55,13 @@ function teamCard(sp, [n, alias, city]) {
   const mono = (words.length > 1 ? words[0][0] + words[words.length - 1][0] : n.slice(0, 2)).toUpperCase(), age = ageOn(t.born), days = daysSince(t.hired);
   const on = g.home.name === n ? 'home' : g.away.name === n ? 'away' : '';
   const coachW = L ? L.coachWord : 'Manager';
-  const coach = t.coach ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b>${esc(t.coach)}</b><small>${t.born ? `Born ${nice(t.born)}${age != null ? ` · ${age}` : ''}` : ''}${t.hired ? `<br>Since ${nice(t.hired)}${days != null ? ` · ${days.toLocaleString()} days` : ''}` : ''}</small></span></div>`
-    : L ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b class="muted">Vacant</b></span></div>` : '';
+  const coach = t.coach ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b>${esc(t.coach)}</b></span></div>` : L ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b class="muted">Vacant</b></span></div>` : '';
+  const dl = [t.born && [`${coachW} born`, `${nice(t.born)}${age != null ? ` (${age})` : ''}`], t.hired && ['In charge since', `${nice(t.hired)}${days != null ? ` (${days.toLocaleString()} days)` : ''}`], t.opened && [`${L ? L.venueWord : 'Stadium'} opened`, nice(t.opened)], t.founded && ['Founded', nice(t.founded)]].filter(Boolean);
   return `<article class="tcard${on ? ' on' : ''}" style="--h:${hueOf(n)}">
     <header><span class="tc-mono${teamLogo(sp, n) ? ' has-logo' : ''}" aria-hidden="true">${teamLogo(sp, n) ? `<img src="${teamLogo(sp, n)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-logo');this.remove()">` : ''}<i>${esc(mono)}</i></span><div><h3>${esc(n)}</h3><p>${esc(city || '')}</p></div>${on ? `<span class="tc-tag">${on === 'home' ? 'Home' : 'Away'}</span>` : ''}</header>
     ${coach}
-    ${t.venue ? `<div class="tc-row"><span class="tc-k">${L ? L.venueWord : 'Stadium'}</span><span class="tc-v"><b>${esc(t.venue)}</b><small>${t.opened ? `Opened ${nice(t.opened)}` : ''}</small></span></div>` : ''}
-    ${t.founded ? `<div class="tc-row"><span class="tc-k">Founded</span><span class="tc-v"><b class="num">${esc(nice(t.founded))}</b></span></div>` : ''}
+    ${t.venue ? `<div class="tc-row"><span class="tc-k">${L ? L.venueWord : 'Stadium'}</span><span class="tc-v"><b>${esc(t.venue)}</b></span></div>` : ''}
+    ${dl.length ? `<details class="tc-more"><summary>Dates</summary>${dl.map(([k, v]) => `<div class="tc-row"><span class="tc-k">${k}</span><span class="tc-v"><b>${esc(v)}</b></span></div>`).join('')}</details>` : ''}
     <footer><button class="tc-btn" data-pick="home" data-team="${esc(n)}">Set as home</button><button class="tc-btn" data-pick="away" data-team="${esc(n)}">Set as away</button></footer></article>`;
 }
 function renderLeague() {
@@ -69,17 +69,15 @@ function renderLeague() {
   const q = teamQ.trim().toLowerCase(), shown = teams.filter(([n, a, c]) => !q || `${n} ${a} ${c} ${teamInfo(sp, n).coach || ''} ${teamInfo(sp, n).venue || ''}`.toLowerCase().includes(q));
   const ss = (S.set.seasonStarts || SEASON_STARTS)[sp] || [], start = L?.start || [...ss].sort().filter(d => d <= today()).pop();
   const facts = [
-    start && ['Season started', nice(start), daysSince(start) != null ? `${daysSince(start)} days ago` : ''],
+    start && ['Season started', nice(start), ''],
     L?.next && ['Next season', nice(L.next), L.nextNote || ''],
-    L && [`${L.champWhat} champion`, L.champ, nice(L.champDate)],
-    ['Teams', String(teams.length), L ? `${teams.filter(([n]) => L.teams[n]?.coach).length} with a ${L.coachWord.toLowerCase()} listed` : `${SPORTS[sp].label} 2026–27`]
+    L && [`${L.champWhat} champion`, L.champ, '']
   ].filter(Boolean);
   $('leagueBody').innerHTML = `<section class="lhero lh-${sp}">
-      <div class="lh-txt"><p class="lh-kick">${SPORT_ICON[sectionOf(sp)]}${SECTIONS[sectionOf(sp)]}</p><h1>${esc(L?.name || SPORTS[sp].label)}</h1>${isFootball(sp) ? `<div class="lh-leagues" role="group" aria-label="League">${FOOTBALL.map(k => `<button type="button" data-league="${k}" aria-pressed="${k === sp}">${esc(SPORTS[k].label)}</button>`).join('')}</div>` : ''}<p class="lh-sub">${esc(L?.season || '2026–27 season')} · coaches, venues and the dates that come back in every decode</p></div>
+      <div class="lh-txt"><p class="lh-kick">${SPORT_ICON[sectionOf(sp)]}${SECTIONS[sectionOf(sp)]}</p><h1>${esc(L?.name || SPORTS[sp].label)}</h1>${isFootball(sp) ? `<div class="lh-leagues" role="group" aria-label="League">${FOOTBALL.map(k => `<button type="button" data-league="${k}" aria-pressed="${k === sp}">${esc(SPORTS[k].label)}</button>`).join('')}</div>` : ''}<p class="lh-sub">${esc(L?.season || '2026–27 season')}</p></div>
       <dl class="lh-facts">${facts.map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd>${s ? `<small>${esc(s)}</small>` : ''}</div>`).join('')}</dl></section>
     <div class="lbar"><input id="teamQ" type="search" placeholder="Search team, city${L ? `, ${L.coachWord.toLowerCase()}` : ''} or ${L ? L.venueWord.toLowerCase() : 'stadium'}" value="${esc(teamQ)}" aria-label="Search teams">
-      <span class="muted small">${shown.length} of ${teams.length}</span></div>
-    <p class="muted small lnote">${L ? 'Wikipedia, 11 Dec 2026 · edit in Library → Clubs' : 'Edit in Library → Clubs'}</p>
+    </div>
     <div class="tgrid">${shown.map(t => teamCard(sp, t)).join('') || '<div class="empty">No team matches.</div>'}</div>`;
 }
 $('leagueBody').addEventListener('input', e => { if (e.target.id !== 'teamQ') return; teamQ = e.target.value; const pos = e.target.selectionStart; renderLeague(); const i = $('teamQ'); i.focus(); i.setSelectionRange(pos, pos); });

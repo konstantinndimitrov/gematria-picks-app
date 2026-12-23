@@ -78,10 +78,10 @@ function dxSwapFlags(R) {
 }
 // right column, under similar past games: score and scorer
 function dxScoreHTML(R, c) {
-  const sp = R.scorerPick, solid = (R.scorers || []).filter(x => x.solid && x !== sp);
+  const sp = R.scorerPick;
   return `<dl class="dx-stats">
     <div class="h-stat"><dt>Score</dt><dd class="num">${R.scorePick ? esc(R.scorePick.label) : '–'}</dd></div>
-    ${c.stat ? `<div class="h-stat"><dt>Scorer</dt><dd>${sp ? `<a href="#players" style="color:${OC[sp.side] || 'var(--ink)'}">${esc(sp.name)}</a>` : '–'}</dd>${solid.length ? `<small>Also solid: ${solid.map(x => esc(x.name)).join(', ')}</small>` : ''}</div>` : ''}
+    ${c.stat ? `<div class="h-stat"><dt>Scorer</dt><dd>${sp ? `<a href="#players" style="color:${OC[sp.side] || 'var(--ink)'}">${esc(sp.name)}</a>` : '–'}</dd></div>` : ''}
     ${swDecodeHTML(R, S.game)}
   </dl>`;
 }
@@ -113,28 +113,27 @@ function dxPastHTML(R) {
   const X = R, me = labSit(labFromX(X)), lbl = o => X.outcomes[o]?.label || o;
   // similar = same pick side, strongest link agreeing or not, clear lean or not
   const same = feats.filter(f => { const s = labSit(f); return s.side === me.side && s.split === me.split && s.lean === me.lean; });
-  const top = labRate(same, f => f.top), lk = me.split ? labRate(same, f => labSit(f).sg) : null;
+  const top = labRate(same, f => f.top);
   if (!top.n) return `<aside class="dx-past"><div class="ps-h">Similar past games</div><p class="ps-none">None yet</p></aside>`;
-  const p = r => Math.round(r.k / r.n * 100), best = lk && p(lk) > p(top) ? 'link' : 'top';
+  const p = r => Math.round(r.k / r.n * 100);
   const row = (o, r, tag, on) => `<div class="ps-big${on ? ' best' : ''}" style="--c:${OC[o]}"><b class="num">${p(r)}%</b><span><em>${esc(lbl(o))}</em><small>${tag}</small></span></div>`;
   return `<aside class="dx-past" aria-label="Similar past games">
-    <div class="ps-h">Similar past games<span class="num">${top.n.toLocaleString()} games</span></div>
-    ${row(me.side, top, 'decode pick won', best === 'top')}
-    ${lk ? row(me.sg, lk, 'strongest link won', best === 'link') : ''}
+    <div class="ps-h">Similar past games</div>
+    ${row(me.side, top, `won, in ${top.n.toLocaleString()} games like this`, true)}
     ${typeof labMarksHTML === 'function' ? labMarksHTML() : ''}
   </aside>`;
 }
 
 /* ---------- links: each result's numbers, strongest first ---------- */
-const dxHit = h => esc(cap(h.t)) + (h.chainWith ? `, same span gives ${esc(String(h.chainWith.x.n))}` : '') + (h.chain?.length ? ` <span class="ms-step">${h.chain.map(esc).join(', ')}</span>` : '');
+const dxHit = h => esc(cap(npDates(h.t))) + (h.chainWith ? `, same span gives ${esc(String(h.chainWith.x.n))}` : '') + (h.chain?.length ? ` <span class="ms-step">${h.chain.map(esc).join(', ')}</span>` : '');
 let DX_LK = {};
 function dxLinksHTML(R) {
   DX_LK = {};
   const cols = R.ranked.map(o => {
     const x = R.outcomes[o], ms = mByPts(x.matches).filter(m => mPts(m) > 0); DX_LK[o] = ms;
-    const li = (m, i) => `<li class="lk" data-o="${o}" data-mi="${i}" tabindex="0" role="button" aria-expanded="false" aria-label="Trace ${esc(m.e.t)}"><span class="lk-n num">${nb(m.e.n)}</span><div class="lk-b"><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 2).map(dxHit).join('<br>')}</small></div><span class="lk-p num" title="points">${mN(mPts(m))}</span></li>`;
-    return `<section class="lk-col" style="--c:${OC[o]}"><header><i></i><b>${esc(x.label)}</b><span class="num">${pc(x.proj)} · ${x.matched} of ${x.total} linked</span></header>
-      ${ms.length ? `<ol class="lk-list">${ms.slice(0, 6).map((m, i) => li(m, i)).join('')}</ol>${ms.length > 6 ? `<details class="lk-more"><summary>${ms.length - 6} more</summary><ol class="lk-list">${ms.slice(6).map((m, i) => li(m, i + 6)).join('')}</ol></details>` : ''}` : '<p class="muted small">No links.</p>'}</section>`;
+    const li = (m, i) => `<li class="lk" data-o="${o}" data-mi="${i}" tabindex="0" role="button" aria-expanded="false" aria-label="Trace ${esc(m.e.t)}"><span class="lk-n num">${nb(m.e.n)}</span><div class="lk-b"><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 1).map(dxHit).join('')}</small></div></li>`;
+    return `<section class="lk-col" style="--c:${OC[o]}"><header><i></i><b>${esc(x.label)}</b><span class="num">${pc(x.proj)}</span></header>
+      ${ms.length ? `<ol class="lk-list">${ms.slice(0, 5).map((m, i) => li(m, i)).join('')}</ol>${ms.length > 5 ? `<details class="lk-more"><summary>All links</summary><ol class="lk-list">${ms.slice(5).map((m, i) => li(m, i + 5)).join('')}</ol></details>` : ''}` : '<p class="muted small">No links.</p>'}</section>`;
   }).join('');
   return `<div class="lk-cols">${cols}</div>`;
 }

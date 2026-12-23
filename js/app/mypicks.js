@@ -85,9 +85,9 @@ function myRecordHTML(sport) {
   const diff = all.filter(x => x.off && myTop(x.e) !== x.off.top);
   const row = (l, a, b) => `<tr><td>${l}</td><td class="num"><b>${a}</b></td><td class="num muted">${b}</td></tr>`;
   const of = (k, m) => m ? `${k} of ${m}` : '–';
-  return `<div class="card my-rec"><h2 class="sec-title">Your settings</h2>
+  return `<details class="more"><summary>Your settings against the official picks</summary><div class="more-in">
     <p class="muted small">Today's picks made with your settings, frozen at kickoff, on ${n} finished game${n === 1 ? '' : 's'} in this browser.</p>
     <div class="scroll"><table class="my-t"><thead><tr><th></th><th>Your settings</th><th>Official</th></tr></thead><tbody>
       ${row('Top pick won', of(top, n), of(otop, both.length))}${row('Clear leans won', of(lh, ln.length), of(olh, oln.length))}${row('Scorer pick scored', of(sh, sc.length), of(osh, osc.length))}</tbody></table></div>
-    ${diff.length ? `<details class="more"><summary>Where yours differed from the official pick <span class="num muted">${diff.length}</span></summary><div class="more-in">${diff.map(x => `<div class="my-d"><span>${esc(x.e.title)} <span class="muted small">${esc(x.score)}</span></span><span>${myTop(x.e) === x.result ? '✓' : '✗'} yours ${esc(x.e.labels[myTop(x.e)].replace(/ win$/, ''))} · ${x.off.top === x.result ? '✓' : '✗'} official ${esc(x.e.labels[x.off.top].replace(/ win$/, ''))}</span></div>`).join('')}</div></details>` : ''}</div>`;
+    ${diff.length ? `<details class="more"><summary>Where yours differed from the official pick <span class="num muted">${diff.length}</span></summary><div class="more-in">${diff.map(x => `<div class="my-d"><span>${esc(x.e.title)} <span class="muted small">${esc(x.score)}</span></span><span>${myTop(x.e) === x.result ? '✓' : '✗'} yours ${esc(x.e.labels[myTop(x.e)].replace(/ win$/, ''))} · ${x.off.top === x.result ? '✓' : '✗'} official ${esc(x.e.labels[x.off.top].replace(/ win$/, ''))}</span></div>`).join('')}</div></details>` : ''}</div></details>`;
 }

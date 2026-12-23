@@ -192,13 +192,14 @@ function mCatBars(rows, max, cls) {
   if (!rows.length) return '<p class="muted small">None</p>';
   return rows.slice(0, 5).map(r => `<div class="ms-cb"><span>${esc(mCatName(r.k))}</span><div class="ms-tr"><div class="ms-fl ${cls}" style="width:${(Math.abs(r.d) / max * 100).toFixed(1)}%"></div></div><span class="ms-v">${mN(Math.abs(r.d))}</span></div>`).join('');
 }
+let msAll = false;
 function missCard(x) {
   const X = x.X, O = X.outcomes, g = x.g, head = [];
   if (x.teamMiss) head.push(`<span class="tag ms-bad">Result missed</span>`);
   if (x.scorerMiss) head.push(`<span class="tag ms-bad">Scorer missed</span>`);
   if (x.result && !x.teamMiss) head.push(`<span class="tag ms-ok">Result right</span>`);
   const sum = `<summary><span class="ms-main"><span class="ms-date">${esc(g.date)}</span><span class="ms-title">${esc(g.home.name)} vs ${esc(g.away.name)}</span>
-    <span class="ms-line">Decode: ${esc(O[x.top].label)} ${pc(O[x.top].proj)}${x.lean ? '' : ' (no lean)'}</span>
+    <span class="ms-line">Decode: ${esc(O[x.top].label)}${x.lean ? '' : ' (pass)'}</span>
     <span class="ms-line">Result: ${x.result ? esc(O[x.result].label) : 'not marked'}${x.score ? ` ${esc(x.score)}` : ''}</span></span><span class="ms-tags">${head.join('')}</span></summary>`;
   const parts = [];
   // outcomes side by side
@@ -231,19 +232,21 @@ function missCard(x) {
       <div class="scroll"><table class="ms-tab"><thead><tr><th>Scored</th><th class="n">Rank</th><th class="n">Strength</th><th class="n">Links</th><th>Best link</th></tr></thead><tbody>${rows || '<tr><td colspan="5" class="muted">No goals</td></tr>'}</tbody></table></div>
       ${x.own.length ? `<p class="muted small">Own goal${x.own.length > 1 ? 's' : ''} not counted: ${x.own.map(n => esc(n.replace(/\s*\(own goal\)/i, ''))).join(', ')}</p>` : ''}`);
   }
-  return `<details class="ms-card">${sum}<div class="ms-body">${parts.join('')}</div></details>`;
+  // first what matters: the links that carried the wrong side and the ones that pointed to the real result
+  const li = m => `<li><div class="ms-lk"><b>${esc(m.e.t)}</b></div>${mHits(m)[0] ? `<div class="ms-why">${npDates(mHitTxt(mHits(m)[0]))}</div>` : ''}</li>`;
+  const short = x.teamMiss ? `<div class="ms-two"><div><h3>What led to ${esc(O[x.top].label)}</h3><ul class="ms-links">${x.topLinks.slice(0, 3).map(l => li(l.m)).join('')}</ul></div>
+      <div><h3>What pointed to ${esc(O[x.result].label)}</h3><ul class="ms-links">${x.resLinks.slice(0, 3).map(li).join('') || '<li class="muted">Nothing</li>'}</ul></div></div>` : '';
+  const who = x.scorerMiss ? `<p class="small">Scorer pick <b>${esc(x.pick.name)}</b> did not score.${x.scorers.length ? ` Scored: ${x.scorers.map(q => esc(q.name)).join(', ')}.` : ''}</p>` : '';
+  return `<details class="ms-card">${sum}<div class="ms-body">${short}${who}<details class="more"><summary>Full analysis</summary><div class="more-in">${parts.join('')}</div></details></div></details>`;
 }
 function missSummary(P, list) {
-  const kp = [[`${P.team} of ${P.withResult}`, 'Results missed (decode top was wrong)'], [`${P.scorer} of ${list.filter(x => x.pick).length}`, 'Scorer picks that missed'],
-    [P.scoreN ? `${P.scoreMiss} of ${P.scoreN}` : '–', 'Score picks that missed']].map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
   const side = Object.entries(P.side).sort((a, b) => b[1] - a[1]).map(([k, n]) => { const [t, r] = k.split('>'), w = { home: 'home win', away: 'away win', draw: 'draw' }; return `<li>Decode top <b>${w[t]}</b>, result <b>${w[r]}</b>: ${n}</li>`; }).join('');
   const cats = Object.entries(P.cat), max = Math.max(1, ...cats.map(([, c]) => Math.max(c.pick, c.res)));
   const catRows = (key, n, cls) => cats.filter(([, c]) => c[key] > 0).sort((a, b) => b[1][key] - a[1][key]).slice(0, 6)
     .map(([k, c]) => `<div class="ms-cb"><span>${esc(mCatName(k))}</span><div class="ms-tr"><div class="ms-fl ${cls}" style="width:${(c[key] / max * 100).toFixed(1)}%"></div></div><span class="ms-v">${mN(c[key])} <span class="muted">in ${c[n]}</span></span></div>`).join('') || '<p class="muted small">None</p>';
   const b = Object.entries(P.buckets).map(([k, n]) => `<li>Rank ${k}: <b>${n}</b></li>`).join('').replace('Rank not in the list', 'Not in the list');
   const cl = o => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => `${esc(mCatName(k))} ${n}`).join(', ') || 'none';
-  return `<div class="card"><div class="kpis">${kp}</div></div>
-    ${P.team ? `<div class="card"><h2 class="sec-title">Across the missed results</h2>
+  return `${P.team ? `<div class="card"><h2 class="sec-title">Across the missed results</h2>
       <ul class="ms-find"><li>The strongest single link pointed to the real result in <b>${P.single} of ${P.team}</b>.</li>
       <li>A link counted for both the decode top and the real result in <b>${P.shared} of ${P.team}</b>.</li>
       <li>The real result matched a bigger share of its numbers in <b>${P.matchRate} of ${P.team}</b>.</li>
@@ -283,16 +286,20 @@ function renderMisses() {
   const inSport = all.filter(x => MISS.sport === 'all' || x.g.sport === MISS.sport);
   const shown = inSport.filter(x => MISS.filter === 'team' ? x.teamMiss : MISS.filter === 'scorer' ? x.scorerMiss : x.any);
   const pill = (grp, k, l) => `<button role="tab" data-ms="${grp}" data-k="${k}" aria-selected="${MISS[grp] === k}">${l}</button>`;
-  body.innerHTML = `<p class="ms-intro">Finished matches the decode got wrong, and the links behind each miss</p>
-    <div class="ms-bar"><div class="pills" role="tablist" aria-label="Which misses">${pill('filter', 'all', 'All misses')}${pill('filter', 'team', 'Result missed')}${pill('filter', 'scorer', 'Scorer missed')}</div>
+  body.innerHTML = `<div class="ms-bar"><div class="pills" role="tablist" aria-label="Which misses">${pill('filter', 'all', 'All misses')}${pill('filter', 'team', 'Result missed')}${pill('filter', 'scorer', 'Scorer missed')}</div>
     ${sports.length > 1 ? `<div class="pills" role="tablist" aria-label="Sport">${pill('sport', 'all', 'All sports')}${sports.map(s => pill('sport', s, esc(SPORTS[s]?.label || s))).join('')}</div>` : ''}</div>
     ${(() => { const n = missNarrow(); return n.length ? `<div class="card ms-warn"><h2 class="sec-title">Your Decode page checks fewer links than this page</h2><ul class="ms-find">${n.map(([, t]) => `<li>${esc(t)}</li>`).join('')}</ul><p class="small">This page always reads the official decode (the site's default settings), the same for everyone. Your own settings are narrower, so your Decode page can show other shares. Change it in <a href="#settings">Settings</a>.</p></div>` : ''; })()}
-    ${missSummary(missPatterns(inSport.filter(x => x.any)), inSport.filter(x => x.any))}
-    ${typeof labCardHTML === 'function' ? labCardHTML() : ''}
-    <h2 class="sec-title ms-list-h">${shown.length} match${shown.length === 1 ? '' : 'es'}</h2>
-    ${shown.map(missCard).join('') || '<div class="card"><p class="empty">Nothing missed here.</p></div>'}`;
+    <h2 class="sec-title ms-list-h">${shown.length} missed</h2>
+    ${(msAll ? shown : shown.slice(0, 10)).map(missCard).join('') || '<div class="card"><p class="empty">Nothing missed here.</p></div>'}
+    ${!msAll && shown.length > 10 ? '<button type="button" data-ms-all>Show all</button>' : ''}
+    <details class="more" id="msPat"${msPat ? ' open' : ''}><summary>Patterns and rule tests</summary><div class="more-in">${msPat ? msPatHTML(inSport) : ''}</div></details>`;
 }
+// the patterns across every miss and the Rule Lab: built only when opened
+let msPat = false;
+const msPatHTML = a => { const l = a.filter(x => x.any); return `${missSummary(missPatterns(l), l)}${typeof labCardHTML === 'function' ? labCardHTML() : ''}`; };
+document.addEventListener('toggle', e => { if (e.target.id !== 'msPat') return; const was = msPat; msPat = e.target.open; if (msPat && !was) renderMisses(); }, true);
 document.addEventListener('click', e => {
+  if (e.target.closest('[data-ms-all]')) { msAll = true; renderMisses(); return; }
   const b = e.target.closest('[data-ms]'); if (!b) return;
   MISS[b.dataset.ms] = b.dataset.k; renderMisses();
 });

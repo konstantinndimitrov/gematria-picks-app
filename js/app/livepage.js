@@ -48,7 +48,7 @@ function lvCard(r) {
   let state = '';
   if (pk && !pre) state = fin ? (now === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>')
     : `<span class="lv-trk ${now === pk.top ? 'ok' : 'no'}">${now === pk.top ? 'On track' : 'Not yet'}</span>`;
-  const pick = pk ? `<div class="lv-pick"><span class="td-k">${pickWord(pk.F)}</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${mixedOf(pk.F) ? passTag(pk.F) : ''}${state}</div>` : '';
+  const pick = pk ? `<div class="lv-pick"><span class="td-k">${pickWord(pk.F)}</span><b>${esc(pk.label)}</b>${fin ? '' : `<span class="td-pc">${Math.round(pk.share * 100)}%</span>`}${mixedOf(pk.F) ? passTag(pk.F) : ''}${state}</div>` : '';
   const num = (v, lead) => pre ? '' : `<b class="lv-num${lead ? ' lead' : ''}">${v}</b>`;
   const tag = x ? 'button type="button"' : 'div', end = x ? 'button' : 'div';
   return `<${tag} class="lv-card${on ? ' is-on' : ''}${fin ? ' is-ft' : ''}${x ? ' is-dec' : ''}"${x ? ` data-lv-open="${esc(x.p.id)}"` : ''}>
@@ -63,20 +63,20 @@ function lvBody() {
   const lgs = LV_LEAGUES.map(([sp]) => [sp, rows.filter(r => r.sp === sp)]).filter(([, a]) => a.length);
   if (LV.lg !== 'all' && LV.lg !== 'mine' && !lgs.some(([sp]) => sp === LV.lg)) LV.lg = 'all';
   const mine = rows.filter(r => lvPreset(r)), onN = a => a.filter(r => r.state === 'in').length;
-  const chip = (k, label, a) => `<button type="button" class="pk-chip lv-chip" data-lv-lg="${k}" aria-pressed="${LV.lg === k}">${esc(label)} <span>${a.length}</span>${onN(a) ? '<i class="lv-dot" aria-label="games live"></i>' : ''}</button>`;
+  const chip = (k, label, a) => `<button type="button" class="pk-chip lv-chip" data-lv-lg="${k}" aria-pressed="${LV.lg === k}">${esc(label)}${onN(a) ? '<i class="lv-dot" aria-label="games live"></i>' : ''}</button>`;
   const chips = `<div class="pk-chips lv-chips">${chip('all', 'All', rows)}${mine.length ? chip('mine', 'Decoded', mine) : ''}${lgs.map(([sp, a]) => chip(sp, lvLg(sp), a)).join('')}</div>`;
   let list = LV.lg === 'all' ? rows : LV.lg === 'mine' ? mine : rows.filter(r => r.sp === LV.lg);
   const rank = r => r.state === 'in' ? 0 : r.state === 'pre' ? 1 : 2;
   list = list.slice().sort((a, b) => rank(a) - rank(b) || (rank(a) === 2 ? b.t - a.t : a.t - b.t));
   const groups = [['in', 'Live now'], ['pre', 'Coming up'], ['post', 'Finished']].map(([s, h]) => [h, list.filter(r => r.state === s)]).filter(([, a]) => a.length);
   if (!rows.length) return chips + `<p class="empty">No games ${LV.day === 0 ? 'today' : LV.day === 1 ? 'tomorrow' : 'yesterday'} in the leagues we cover.</p>`;
-  return chips + groups.map(([h, a]) => `<section class="lv-sec"><h2 class="td-h">${h} <span class="muted">${a.length}</span></h2><div class="lv-grid">${a.map(lvCard).join('')}</div></section>`).join('');
+  return chips + groups.map(([h, a]) => `<section class="lv-sec"><h2 class="td-h">${h}</h2><div class="lv-grid">${a.map(lvCard).join('')}</div></section>`).join('');
 }
 function renderLive() {
   const el = $('liveBody'); if (!el) return;
   const days = [-1, 0, 1].map(o => `<button type="button" class="pk-day" data-lv-day="${o}" aria-pressed="${LV.day === o}"><b>${lvDayName(o)}</b><small>${new Date(lvDayStart(o)).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</small></button>`).join('');
   LV.rendered = lvEspnDay(0);
-  el.innerHTML = `<div class="pk-days lv-days">${days}</div><div id="lvList">${lvBody()}</div><p class="muted small lv-src">Scores from ESPN, updated every 30 seconds while games are on. Tap a decoded game to open its decode.</p>`;
+  el.innerHTML = `<div class="pk-days lv-days">${days}</div><div id="lvList">${lvBody()}</div><p class="muted small lv-src">Scores from ESPN. Tap a game to open its decode.</p>`;
   lvTick(true);
 }
 function lvPaint() { const l = $('lvList'); if (l && view === 'live') l.innerHTML = lvBody(); }

@@ -12,9 +12,9 @@ const ST_THEMES = [
 ];
 const stTheme = h => (ST_THEMES.find(([, f]) => f(h)) || ['Other notes'])[0];
 const stN = n => `<button type="button" class="st-n" data-num="${+n}">${+n}</button>`;
-const stLine = h => cap1(h.hop ? `${h.t}, and ${h.chain.join(' → ')}` : h.t);
+const stLine = h => cap1(h.hop ? `${npDates(h.t)}, and ${h.chain.join(' → ')}` : npDates(h.t));
 
-const stMore = (L, html) => L.length ? `<details class="st-more"><summary>${L.length} more</summary>${html(L)}</details>` : '';
+const stMore = (L, html) => L.length ? `<details class="st-more"><summary>Show more</summary>${html(L)}</details>` : '';
 function storyHTML(R) {
   if (!R || R.error || !R.outs) return '<p class="muted">No decode yet.</p>';
   const pick = R.lean || R.ranked[0], P = R.outcomes[pick], others = R.outs.filter(o => o !== pick);
@@ -23,12 +23,12 @@ function storyHTML(R) {
   const lead = own[0] || keys[0] || null, top = P.matches[0];
   const head = lead ? `${P.label}: the ${lead.n} code` : top ? `${P.label}: ${top.e.n} on the board` : P.label;
   const leadFeed = lead ? (lead.feeds.find(f => f.rec && f.o === pick) || lead.feeds.find(f => f.o === pick) || lead.feeds[0]) : null;
-  const dek = lead ? `${lead.n} is reached ${lead.kinds.length} ways (${lead.kinds.join(', ').toLowerCase()}) and lands on "${leadFeed.t}".`
+  const dek = lead ? `${lead.n} lands on "${leadFeed.t}".`
     : top ? `The strongest link lands on "${top.e.t}".` : '';
   const keyBlock = k => {
-    const fd = k.feeds.filter(f => f.o === pick && f !== leadFeed).slice(0, 3), src = x => `<li><em>${esc(x.kind)}</em>${esc(cap1(x.hop ? `${x.t} (${x.chain.join(' → ')})` : x.t))}</li>`;
-    return `<div class="st-key"><div class="st-kn">${stN(k.n)}<span>${k.kinds.length} kinds</span></div><div class="st-kb">
-      <ul>${k.srcs.slice(0, 4).map(src).join('')}</ul>${stMore(k.srcs.slice(4, 12), L => `<ul>${L.map(src).join('')}</ul>`)}
+    const fd = k.feeds.filter(f => f.o === pick && f !== leadFeed).slice(0, 3), src = x => `<li><em>${esc(x.kind)}</em>${esc(cap1(x.hop ? `${npDates(x.t)} (${x.chain.join(' → ')})` : npDates(x.t)))}</li>`;
+    return `<div class="st-key"><div class="st-kn">${stN(k.n)}</div><div class="st-kb">
+      <ul>${k.srcs.slice(0, 3).map(src).join('')}</ul>${stMore(k.srcs.slice(3, 12), L => `<ul>${L.map(src).join('')}</ul>`)}
       ${fd.length ? `<p class="st-feed">${fd.map(f => `→ ${esc(f.t)}`).join('<br>')}</p>` : ''}</div></div>`;
   };
   // themed sections from the pick's links, strongest first
@@ -44,13 +44,12 @@ function storyHTML(R) {
   const rows = L => { const s = L.sort((a, b) => b.w - a.w), had = new Set(), first = s.filter(r => { const k = r.n + '|' + r.rec; if (had.has(k)) return false; had.add(k); return true; }).slice(0, 3); return list(first) + stMore(s.filter(r => !first.includes(r)).slice(0, 9), list); };
   const sect = ([t, x]) => `<section class="st-sec"><h3>${esc(t)}</h3>${rows(x.rows)}</section>`;
   const other = others.map(o => { const O = R.outcomes[o], k = (R.keyNums || []).find(x => x.outs.length === 1 && x.outs[0] === o), m = O.matches[0];
-    return `<li><b style="color:${OC[o]}">${esc(O.label)}</b> · ${k ? `key number ${stN(k.n)} (${k.kinds.length} kinds)` : 'no key number'}${m ? ` · strongest: ${esc(m.e.t)}` : ''}</li>`; }).join('');
+    return `<li><b style="color:${OC[o]}">${esc(O.label)}</b> · ${k ? `key number ${stN(k.n)}` : 'no key number'}${m ? ` · strongest: ${esc(m.e.t)}` : ''}</li>`; }).join('');
   return `<article class="story" style="--c:${OC[pick]}">
     <header class="st-h"><h2>${esc(head)}</h2>${dek ? `<p class="st-dek">${esc(dek)}</p>` : ''}</header>
-    ${own.length || keys.length ? `<section class="st-sec"><h3>Key numbers</h3>${(own.length ? own : keys).slice(0, 3).map(keyBlock).join('')}</section>` : ''}
-    ${main.map(sect).join('')}
-    ${late.length || rest.length ? `<details class="st-more st-late"><summary>More themes</summary>${late.map(sect).join('')}${rest.length ? sect(['Other notes', { rows: rest }]) : ''}</details>` : ''}
-    ${other ? `<section class="st-sec st-oth"><h3>The other side</h3><ul>${other}</ul></section>` : ''}
+    ${own.length || keys.length ? `<section class="st-sec"><h3>Key numbers</h3>${(own.length ? own : keys).slice(0, 2).map(keyBlock).join('')}</section>` : ''}
+    ${main.slice(0, 1).map(sect).join('')}
+    ${main.length > 1 ? `<details class="st-more st-late"><summary>Full story</summary>${(own.length ? own : keys).slice(2, 3).map(keyBlock).join('')}${main.slice(1).concat(late).map(sect).join('')}${rest.length ? sect(['Other notes', { rows: rest }]) : ''}${other ? `<section class="st-sec st-oth"><h3>The other side</h3><ul>${other}</ul></section>` : ''}</details>` : ''}
   </article>`;
 }
 // marker under the pick: how many key numbers point to one result only
