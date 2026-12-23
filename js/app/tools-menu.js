@@ -6,7 +6,7 @@ const TM_TOOLS = [
   ['why', 'Why this pick', 'The sum behind the percentages'],
   ['whatif', 'What if', 'Switch sources off and see the pick move'],
   ['codes', 'Repeated codes', 'One code behind several links'],
-  ['charts', 'Engine charts', 'See how it reaches the pick, step by step'],
+  ['cosmos', 'Cosmos', 'Watch how the pick is made, step by step'],
   ['board', 'Tonight’s board', 'The day’s games in one table']];
 let TM = { view: 'home', off: new Set(), day: '', lg: 'all', sort: 'time', dir: 1 }, tmGen = 0, tmMatch = null;
 const tmHas = () => !!(R && !R.error && R.outs && ready());
@@ -136,18 +136,18 @@ function tmFillBoard() { // the strongest link of each game's closest result, on
 
 /* ---- the menu ---- */
 function tmShow(v) {
-  const d = $('lkMenu'), t = TM_TOOLS.find(x => x[0] === v), el = d.querySelector('.tm-body'), has = tmHas(); tmGen++; TM.view = v; d.classList.toggle('tm-full', v === 'charts');
+  const d = $('lkMenu'), t = TM_TOOLS.find(x => x[0] === v), el = d.querySelector('.tm-body'), has = tmHas(); tmGen++; TM.view = v; d.classList.toggle('tm-full', v === 'cosmos');
   if (has && tmMatch !== S.game) { tmMatch = S.game; TM.off.clear(); } // another match: What if starts from everything on
   d.querySelector('.lm-top').innerHTML = `<h2 tabindex="-1">${t ? t[1] : 'Tools'}</h2>${v === 'board' || !has ? '' : `<p>${esc(nm('home'))} vs ${esc(nm('away'))}</p>`}`;
   d.querySelector('[data-tm-home]').hidden = !t;
   if (!t) el.innerHTML = `<div class="tm-scroll"><div class="tm-grid">${TM_TOOLS.map(([k, l, s]) => `<button type="button" data-tm="${k}"${has || k === 'board' ? '' : ' disabled'}><b>${l}</b><span>${has || k === 'board' ? s : 'Open a match first'}</span></button>`).join('')}</div></div>`;
-  else if (v === 'links') lmView(el); else if (v === 'why') tmWhy(el); else if (v === 'whatif') tmWhatIf(el); else if (v === 'codes') tmCodesView(el); else if (v === 'charts') chView(el); else { tmBoard(el); tmFillBoard(); }
-  (t ? d.querySelector('.lm-top h2') : d.querySelector('.tm-grid button:not(:disabled)'))?.focus({ preventScroll: true });
+  else if (v === 'links') lmView(el); else if (v === 'why') tmWhy(el); else if (v === 'whatif') tmWhatIf(el); else if (v === 'codes') tmCodesView(el); else if (v === 'cosmos') csView(el); else { tmBoard(el); tmFillBoard(); }
+  (v === 'cosmos' ? d.querySelector('[data-cs="1"]') : t ? d.querySelector('.lm-top h2') : d.querySelector('.tm-grid button:not(:disabled)'))?.focus({ preventScroll: true });
 }
 function tmClick(e) {
   const d = $('lkMenu'), b = e.target.closest('button'); if (e.target === d || b?.hasAttribute('data-lm-close') || b?.dataset.today) { d.close(); return; }
   if (!b) return; const s = b.dataset, body = d.querySelector('.tm-body');
-  if (s.tm) tmShow(s.tm); else if (s.tmHome != null) tmShow('home'); else if (s.ch) chGo(s.ch);
+  if (s.tm) tmShow(s.tm); else if (s.tmHome != null) tmShow('home'); else if (s.cs) csNext(+s.cs); else if (s.csGo) csGo(+s.csGo);
   else if (s.tmOff) { TM.off.has(s.tmOff) ? TM.off.delete(s.tmOff) : TM.off.add(s.tmOff); b.setAttribute('aria-pressed', !TM.off.has(s.tmOff)); tmRunTrial(); }
   else if (s.tmReset != null) { TM.off.clear(); d.querySelectorAll('[data-tm-off]').forEach(x => x.setAttribute('aria-pressed', 'true')); tmRunTrial(); }
   else if (s.tmTry) { TM.off = new Set(['key:' + s.tmTry]); tmShow('whatif'); }
