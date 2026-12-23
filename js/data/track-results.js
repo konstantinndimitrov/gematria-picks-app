@@ -134,5 +134,10 @@ const TRACK_RESULTS = [
   {"id": "florida-panthers-st-louis-blues-2026-12-21", "h": 5, "a": 7, "scorers": ["Pavel Buchnevich", "Matthew Tkachuk", "Gustav Forsling", "Dylan Holloway", "Jake Neighbours", "Jimmy Snuggerud", "Sam Reinhart", "Aleksander Barkov", "Carter Verhaeghe", "Robert Thomas", "Connor McMichael", "Colton Parayko"]},
   {"id": "philadelphia-flyers-columbus-blue-jackets-2026-12-21", "h": 3, "a": 4, "scorers": ["Christian Dvorak", "Cole Knuble", "Adam Fantilli", "Travis Konecny", "Kent Johnson", "Sean Monahan"]},
   {"id": "vancouver-canucks-utah-mammoth-2026-12-21", "h": 5, "a": 1, "scorers": ["Jacob Quillan", "Brock Boeser", "Linus Karlsson", "Jonathan Lekkerimäki", "Dylan Guenther", "Marco Rossi"]},
-  {"id": "vegas-golden-knights-carolina-hurricanes-2026-12-21", "h": 4, "a": 1, "scorers": ["Mitch Marner", "Mark Stone", "Braeden Bowman", "Seth Jarvis"]}
+  {"id": "vegas-golden-knights-carolina-hurricanes-2026-12-21", "h": 4, "a": 1, "scorers": ["Mitch Marner", "Mark Stone", "Braeden Bowman", "Seth Jarvis"]},
+  {"id": "columbus-blue-jackets-montreal-canadiens-2026-12-22", "h": 4, "a": 3, "scorers": ["Dylan Larkin", "Cole Sillinger", "Jake Evans", "Ivan Provorov", "Matthew Knies", "Zachary Bolduc", "Charlie Coyle"]},
+  {"id": "detroit-red-wings-toronto-maple-leafs-2026-12-22", "h": 6, "a": 3, "scorers": ["Jack Roslovic", "Kirby Dach", "Albert Johansson", "Marco Kasper", "Andrew Copp", "Auston Matthews", "John Tavares", "Alex DeBrincat", "Lucas Raymond"]},
+  {"id": "new-york-islanders-boston-bruins-2026-12-22", "h": 5, "a": 2, "scorers": ["Matthew Schaefer", "JJ Peterka", "Kyle MacLean", "Quinn Finley", "Pavel Zacha", "Simon Holmstrom"]},
+  {"id": "new-york-rangers-new-jersey-devils-2026-12-22", "h": 3, "a": 2, "scorers": ["Vladimir Tarasenko", "Pavel Dorofeyev", "Jack Hughes", "Mika Zibanejad", "Anton Silaev"]},
+  {"id": "pittsburgh-penguins-buffalo-sabres-2026-12-22", "h": 3, "a": 4, "scorers": ["Rutger McGroarty", "Olen Zellweger", "Jason Polin", "Elmer Soderblom", "Nick Blankenburg", "Josh Doan", "Zach Benson"]}
 ];
