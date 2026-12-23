@@ -6,6 +6,7 @@ const TM_TOOLS = [
   ['why', 'Why this pick', 'The sum behind the percentages'],
   ['whatif', 'What if', 'Switch sources off and see the pick move'],
   ['codes', 'Repeated codes', 'One code behind several links'],
+  ['charts', 'Engine charts', 'See how it reaches the pick, step by step'],
   ['board', 'Tonight’s board', 'The day’s games in one table']];
 let TM = { view: 'home', off: new Set(), day: '', lg: 'all', sort: 'time', dir: 1 }, tmGen = 0, tmMatch = null;
 const tmHas = () => !!(R && !R.error && R.outs && ready());
@@ -26,12 +27,12 @@ function tmWhy(el) {
 }
 
 /* ---- repeated codes: one source (a word, a date, a span) that several links stand on. A link's strength is split between its sources ---- */
+const tmSplit = m => { const v = mPts(m), H = mHits(m), W = H.reduce((s, h) => s + h.wt + (h.cw || 0), 0); return v > 0 && W ? H.map(h => [h, v * (h.wt + (h.cw || 0)) / W]) : []; };
 function tmCodes() {
   const M = new Map();
   for (const o of R.outs) for (const m of R.outcomes[o].matches || []) {
-    const v = mPts(m), H = mHits(m), W = H.reduce((s, h) => s + h.wt + (h.cw || 0), 0); if (!(v > 0) || !W) continue;
-    for (const h of H) {
-      const c = M.get(h.key) || M.set(h.key, { key: h.key, pts: 0, by: {}, links: new Map(), forms: new Set() }).get(h.key), p = v * (h.wt + (h.cw || 0)) / W;
+    for (const [h, p] of tmSplit(m)) {
+      const c = M.get(h.key) || M.set(h.key, { key: h.key, pts: 0, by: {}, links: new Map(), forms: new Set() }).get(h.key);
       c.pts += p; c.by[o] = (c.by[o] || 0) + p; c.forms.add(cap(h.t)); c.links.set(o + '|' + m.e.key + m.e.t, { o, t: m.e.t, p: p + (c.links.get(o + '|' + m.e.key + m.e.t)?.p || 0) });
     }
   }
@@ -63,9 +64,13 @@ function tmTrial(off) { // the match and settings of one trial
   }
   return { g, st };
 }
-function tmWhatIf(el) {
+function tmGroups() { // the sources and records this match has
   const H = R.outs.flatMap(o => (R.outcomes[o].matches || []).flatMap(mHits)), hasCat = c => c === 'ev' ? H.some(h => /^ev_/.test(h.cat)) : H.some(h => h.cat === c), E = R.outs.flatMap(o => R.outcomes[o].entries);
   const src = TM_SRC.filter(([k, , c]) => k === 'late' ? H.some(h => h.late) : c.some(hasCat)), rec = TM_REC.filter(([k]) => k === 'pts' ? E.some(e => e.key.split('|')[1] === 'p') : k === 'ot' ? cfg().otl && E.some(e => e.key.split('|')[1] === 'o') : (S.game.records || []).some(r => /all-time/i.test(r.split || '')));
+  return { src, rec };
+}
+function tmWhatIf(el) {
+  const { src, rec } = tmGroups();
   const codes = [...new Set([...tmCodes().slice(0, 8).map(c => c.key), ...[...TM.off].filter(k => k.startsWith('key:')).map(k => k.slice(4))])];
   const chips = (t, L) => L.length ? `<div class="lm-f"><span>${t}</span><div class="pk-chips" role="group" aria-label="${t}">${L.map(([k, l]) => `<button type="button" class="pk-chip" data-tm-off="${esc(k)}" aria-pressed="${!TM.off.has(k)}">${esc(l)}</button>`).join('')}</div></div>` : '';
   el.innerHTML = `<div class="tm-bars" aria-live="polite"></div><div class="tm-scroll tm-pad"><p class="tm-note">Everything lit is counted. Click one to switch it off. Your settings stay as they are.</p><div class="lm-filters" style="padding:0">${chips('Sources', src)}${chips('Records', rec)}${chips('Codes', codes.map(k => ['key:' + k, cap(k)]))}</div><p style="margin:18px 0 0"><button type="button" data-tm-reset>Switch everything on</button></p></div>`;
@@ -131,18 +136,18 @@ function tmFillBoard() { // the strongest link of each game's closest result, on
 
 /* ---- the menu ---- */
 function tmShow(v) {
-  const d = $('lkMenu'), t = TM_TOOLS.find(x => x[0] === v), el = d.querySelector('.tm-body'), has = tmHas(); tmGen++; TM.view = v;
+  const d = $('lkMenu'), t = TM_TOOLS.find(x => x[0] === v), el = d.querySelector('.tm-body'), has = tmHas(); tmGen++; TM.view = v; d.classList.toggle('tm-full', v === 'charts');
   if (has && tmMatch !== S.game) { tmMatch = S.game; TM.off.clear(); } // another match: What if starts from everything on
   d.querySelector('.lm-top').innerHTML = `<h2 tabindex="-1">${t ? t[1] : 'Tools'}</h2>${v === 'board' || !has ? '' : `<p>${esc(nm('home'))} vs ${esc(nm('away'))}</p>`}`;
   d.querySelector('[data-tm-home]').hidden = !t;
   if (!t) el.innerHTML = `<div class="tm-scroll"><div class="tm-grid">${TM_TOOLS.map(([k, l, s]) => `<button type="button" data-tm="${k}"${has || k === 'board' ? '' : ' disabled'}><b>${l}</b><span>${has || k === 'board' ? s : 'Open a match first'}</span></button>`).join('')}</div></div>`;
-  else if (v === 'links') lmView(el); else if (v === 'why') tmWhy(el); else if (v === 'whatif') tmWhatIf(el); else if (v === 'codes') tmCodesView(el); else { tmBoard(el); tmFillBoard(); }
+  else if (v === 'links') lmView(el); else if (v === 'why') tmWhy(el); else if (v === 'whatif') tmWhatIf(el); else if (v === 'codes') tmCodesView(el); else if (v === 'charts') chView(el); else { tmBoard(el); tmFillBoard(); }
   (t ? d.querySelector('.lm-top h2') : d.querySelector('.tm-grid button:not(:disabled)'))?.focus({ preventScroll: true });
 }
 function tmClick(e) {
   const d = $('lkMenu'), b = e.target.closest('button'); if (e.target === d || b?.hasAttribute('data-lm-close') || b?.dataset.today) { d.close(); return; }
   if (!b) return; const s = b.dataset, body = d.querySelector('.tm-body');
-  if (s.tm) tmShow(s.tm); else if (s.tmHome != null) tmShow('home');
+  if (s.tm) tmShow(s.tm); else if (s.tmHome != null) tmShow('home'); else if (s.ch) chGo(s.ch);
   else if (s.tmOff) { TM.off.has(s.tmOff) ? TM.off.delete(s.tmOff) : TM.off.add(s.tmOff); b.setAttribute('aria-pressed', !TM.off.has(s.tmOff)); tmRunTrial(); }
   else if (s.tmReset != null) { TM.off.clear(); d.querySelectorAll('[data-tm-off]').forEach(x => x.setAttribute('aria-pressed', 'true')); tmRunTrial(); }
   else if (s.tmTry) { TM.off = new Set(['key:' + s.tmTry]); tmShow('whatif'); }

@@ -4,6 +4,11 @@
 const lmKinds = [['all', 'All'], ['pts', 'Points'], ['rec', 'Record'], ['win', 'Wins'], ['loss', 'Losses'], ['draw', 'Draws'], ['ot', 'OT/SO'], ['run', 'Runs']];
 const lmSorts = [['str', 'Strongest'], ['src', 'Most sources'], ['num', 'Number']];
 let LM = { kind: 'all', res: 'all', team: 'all', split: 'all', sort: 'str', exact: false, q: '' };
+// the kinds of one link, its main one first
+function lmKinds1(m) {
+  const [i, f] = m.e.key.split('|'); if (/^run/.test(i)) return ['run'];
+  return [({ p: 'pts', w: 'win', l: 'loss', d: 'draw', o: 'ot', c: 'rec', c2: 'rec', c3: 'rec' })[f] || 'rec', ...(f !== 'o' && / OT loss/.test(m.e.t) ? ['ot'] : [])];
+}
 // one row per record number: its kinds, team, split, the results it speaks for and its sources
 function lmRows() {
   const rows = new Map(), recs = S.game.records || [];
@@ -11,8 +16,7 @@ function lmRows() {
     const pts = mPts(m); if (!(pts > 0)) continue;
     const id = m.e.key + '|' + m.e.t, old = rows.get(id);
     if (old) { old.res.push(o); if (pts > old.pts) { old.pts = pts; old.hits = mHits(m); } continue; }
-    const [i, f] = m.e.key.split('|'), run = /^run/.test(i), r = /^\d+$/.test(i) ? recs[+i] : null, ot = f === 'o' || / OT loss/.test(m.e.t);
-    const kinds = run ? ['run'] : [({ p: 'pts', w: 'win', l: 'loss', d: 'draw', o: 'ot', c: 'rec', c2: 'rec', c3: 'rec' })[f] || 'rec', ...(ot && f !== 'o' ? ['ot'] : [])];
+    const [i] = m.e.key.split('|'), run = /^run/.test(i), r = /^\d+$/.test(i) ? recs[+i] : null, kinds = lmKinds1(m);
     rows.set(id, { n: m.e.n, t: m.e.t, pts, hits: mHits(m), res: [o], kinds, team: i === 'same' ? 'both' : m.e.side || 'both', split: run || i === 'same' ? '' : r?.split || 'season' });
   }
   return [...rows.values()];

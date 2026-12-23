@@ -758,7 +758,7 @@ function analyze(g, s) {
     const echoes = [];
     if (s.cats.echo !== false) for (const [n, es] of byN) if (new Set(es.map(x => x.key.split('|')[0])).size > 1) { echoes.push({ n, es }); raw.echo = (raw.echo || 0) + 1; }
     matches.sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0));
-    outcomes[o] = { label: label(o), entries: list, matches, echoes, score, expected: exp, edge: score - exp, raw, C: st.C, web: st.web, webSrc: st.webSrc, links: st.links, ...bl,
+    outcomes[o] = { label: label(o), entries: list, matches, echoes, score, expected: exp, edge: score - exp, raw, C: st.C, web: st.web, webSrc: st.webSrc, links: st.links, ...bl, base: bv || [],
       matched: new Set(matches.map(m => m.e.n)).size, total: new Set(list.map(e => e.n)).size };
   }
   // exact record = match date (user's choice, 20 Dec 2026): that link is raised to the game's strongest link
