@@ -78,7 +78,7 @@ function lookWipe(g) {
 }
 
 /* ---- the switch in the header ---- */
-const LOOKS = [['space', 'Space', 'Stars and glass'], ['poster', 'Poster', 'Flat club colours'], ['organic', 'Organic', '3D stone towers']];
+const LOOKS = [['space', 'Space', 'Stars and glass'], ['poster', 'Poster', 'Flat club colours'], ['organic', 'Organic', 'Stone and dusk light']];
 BOOT.push(() => {
   const w = document.createElement('div'), cur = document.documentElement.dataset.look || 'space'; w.className = 'lkm';
   w.innerHTML = `<button type="button" class="iconbtn" id="lookBtn" aria-label="Change the look" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3.5c5 0 8.5 3.3 8.5 7.6 0 3-2 4.6-4.4 4.6h-1.7c-1.4 0-1.9 1.4-1.1 2.4.8 1.1.2 2.4-1.3 2.4C7 20.5 3.5 16.7 3.5 12S7.2 3.5 12 3.5z"/><circle cx="8" cy="11" r="1.100" fill="currentColor"/><circle cx="12" cy="7.800" r="1.100" fill="currentColor"/><circle cx="16" cy="10.500" r="1.100" fill="currentColor"/></svg></button>
