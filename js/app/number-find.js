@@ -9,7 +9,8 @@ function nfFind(n) {
   for (const o of R.ranked) sec(`If ${R.outcomes[o].label}`, R.outcomes[o].entries.filter(e => e.n === n).map(e => { const m = R.outcomes[o].matches.find(m => m.e === e || m.e.n === n && m.e.t === e.t), h = m && mHits(m)[0]; return { t: e.t, c: OC[o], s: h ? cap(npDates(h.t)) : '' }; }));
   const W = matchPhrases().flatMap(([p, src]) => onCiphers().filter(([k]) => GE.gem(p, k) === n).map(([k, x]) => ({ src, t: `"${p}" = ${n} (${x.short})` })));
   sec('Teams', W.filter(x => x.src === 'team' || x.src === 'city'));
-  sec('Players and coaches', [...(g.people || []).filter(p => p.name).flatMap(p => personNumbers(p, g.sport).filter(x => x.n === n).map(x => ({ t: `${p.name}: ${x.what}` }))), ...W.filter(x => x.src === 'player')]);
+  sec('Players and coaches', [...(g.people || []).filter(p => p.name).flatMap(p => personNumbers(p, g.sport).filter(x => x.n === n).map(x => ({ t: `${p.name}: ${x.what}` }))),
+    ...(g.people || []).filter(p => p.role === 'coach' && g[p.side]).flatMap(p => sgCounts(p, g).filter(x => x.n === n && !personNumbers(p, g.sport).some(y => y.n === n)).map(x => ({ t: `${p.name}: ${x.t}${x.when === 'any' ? '' : x.when === 'win' ? ' (if his team wins)' : ' (if his team loses)'}` }))), ...W.filter(x => x.src === 'player')]);
   sec('Match day and history', R.base.filter(b => b.n === n && b.cat !== 'jersey').map(b => ({ t: cap(npDates(b.t)) })));
   sec('Words', W.filter(x => !['team', 'city', 'player'].includes(x.src)));
   return out;

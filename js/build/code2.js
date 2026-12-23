@@ -861,6 +861,72 @@ const CLUB_PEOPLE = {
 "Winnipeg Jets": {"captain": ["Adam Lowry", "2023-10-11"], "gm": ["Kevin Cheveldayoff", "2011-06-08"], "retired": []}
 };
 ;
+/* js/data/coach-counts.js */
+/* Coaches: regular-season games and wins with other teams (g0, w0) and playoff games and wins (pg, pw), up to the 2025-26 season.
+   With today's career totals from the match file these give the count with the current team and the count including playoffs.
+   Source: the coaching tables on Wikipedia, read 23 Dec 2026, each checked against our own career totals. Used by js/app/signs.js. */
+const COACH_COUNTS = {
+ "Rod Brind'Amour": {"t": "Carolina Hurricanes", "g0": 0, "w0": 0, "pg": 108, "pw": 63},
+ "Peter DeBoer": {"t": "New York Islanders", "g0": 1261, "w0": 662, "pg": 179, "pw": 97},
+ "Todd McLellan": {"t": "Detroit Red Wings", "g0": 1144, "w0": 598, "pg": 88, "pw": 42},
+ "Mike Sullivan": {"t": "New York Rangers", "g0": 917, "w0": 479, "pg": 89, "pw": 47},
+ "Rick Tocchet": {"t": "Philadelphia Flyers", "g0": 638, "w0": 286, "pg": 32, "pw": 15},
+ "Ryan Warsofsky": {"t": "San Jose Sharks", "g0": 0, "w0": 0, "pg": 0, "pw": 0},
+ "Peter Laviolette": {"t": "Los Angeles Kings", "g0": 1594, "w0": 846, "pg": 170, "pw": 88},
+ "Marco Sturm": {"t": "Boston Bruins", "g0": 0, "w0": 0, "pg": 6, "pw": 2},
+ "Sheldon Keefe": {"t": "New Jersey Devils", "g0": 349, "w0": 212, "pg": 42, "pw": 17},
+ "Lindy Ruff": {"t": "Buffalo Sabres", "g0": 609, "w0": 293, "pg": 145, "pw": 78},
+ "Joel Quenneville": {"t": "Anaheim Ducks", "g0": 1768, "w0": 969, "pg": 237, "pw": 127},
+ "André Tourigny": {"t": "Utah Mammoth", "g0": 246, "w0": 89, "pg": 6, "pw": 2},
+ "Jared Bednar": {"t": "Colorado Avalanche", "g0": 0, "w0": 0, "pg": 101, "pw": 60},
+ "Spencer Carbery": {"t": "Washington Capitals", "g0": 0, "w0": 0, "pg": 14, "pw": 5},
+ "Rick Bowness": {"t": "Columbus Blue Jackets", "g0": 803, "w0": 310, "pg": 59, "pw": 28},
+ "Martin St. Louis": {"t": "Montreal Canadiens", "g0": 0, "w0": 0, "pg": 24, "pw": 10},
+ "Glen Gulutzan": {"t": "Dallas Stars", "g0": 164, "w0": 82, "pg": 10, "pw": 2},
+ "Jim Montgomery": {"t": "St. Louis Blues", "g0": 298, "w0": 180, "pg": 40, "pw": 19},
+ "Paul Maurice": {"t": "Florida Panthers", "g0": 1685, "w0": 775, "pg": 160, "pw": 86},
+ "Manny Malhotra": {"t": "Vancouver Canucks", "g0": 0, "w0": 0, "pg": 0, "pw": 0},
+ "John Hynes": {"t": "Minnesota Wild", "g0": 602, "w0": 284, "pg": 36, "pw": 11},
+ "Scott Arniel": {"t": "Winnipeg Jets", "g0": 123, "w0": 45, "pg": 13, "pw": 6},
+ "Mike Babcock": {"t": "Edmonton Oilers", "g0": 1301, "w0": 700, "pg": 164, "pw": 90},
+ "Lane Lambert": {"t": "Seattle Kraken", "g0": 127, "w0": 61, "pg": 6, "pw": 2},
+ "Andrew Brunette": {"t": "Nashville Predators", "g0": 75, "w0": 51, "pg": 16, "pw": 6},
+ "Dan Muse": {"t": "Pittsburgh Penguins", "g0": 0, "w0": 0, "pg": 6, "pw": 2},
+ "Jim Hiller": {"t": "Toronto Maple Leafs", "g0": 175, "w0": 93, "pg": 11, "pw": 3},
+ "Ryan Craig": {"t": "Vegas Golden Knights", "g0": 0, "w0": 0, "pg": 0, "pw": 0},
+ "Quin Snyder": {"t": "Atlanta Hawks", "g0": 636, "w0": 372, "pg": 63, "pw": 25},
+ "J. B. Bickerstaff": {"t": "Detroit Pistons", "g0": 545, "w0": 255, "pg": 42, "pw": 16},
+ "Joe Mazzulla": {"t": "Boston Celtics", "g0": 0, "w0": 0, "pg": 57, "pw": 36},
+ "Micah Nori": {"t": "Portland Trail Blazers", "g0": 0, "w0": 0, "pg": 0, "pw": 0},
+ "Jordi Fernandez": {"t": "Brooklyn Nets", "g0": 0, "w0": 0, "pg": 0, "pw": 0},
+ "Mitch Johnson": {"t": "San Antonio Spurs", "g0": 0, "w0": 0, "pg": 23, "pw": 13},
+ "Tyronn Lue": {"t": "LA Clippers", "g0": 211, "w0": 128, "pg": 98, "pw": 57},
+ "Steve Kerr": {"t": "Golden State Warriors", "g0": 0, "w0": 0, "pg": 152, "pw": 104},
+ "JJ Redick": {"t": "Los Angeles Lakers", "g0": 0, "w0": 0, "pg": 15, "pw": 5},
+ "David Adelman": {"t": "Denver Nuggets", "g0": 0, "w0": 0},
+ "Tuomas Iisalo": {"t": "Memphis Grizzlies", "g0": 0, "w0": 0, "pg": 4, "pw": 0},
+ "Darko Rajakovic": {"t": "Toronto Raptors", "g0": 0, "w0": 0, "pg": 7, "pw": 3},
+ "Erik Spoelstra": {"t": "Miami Heat", "g0": 0, "w0": 0, "pg": 193, "pw": 110},
+ "Tiago Splitter": {"t": "Chicago Bulls", "g0": 81, "w0": 42, "pg": 5, "pw": 1},
+ "Taylor Jenkins": {"t": "Milwaukee Bucks", "g0": 464, "w0": 250, "pg": 23, "pw": 9},
+ "Chris Finch": {"t": "Minnesota Timberwolves", "g0": 0, "w0": 0, "pg": 54, "pw": 27},
+ "Jamahl Mosley": {"t": "New Orleans Pelicans", "g0": 410, "w0": 189, "pg": 19, "pw": 7},
+ "Mark Daigneault": {"t": "Oklahoma City Thunder", "g0": 0, "w0": 0, "pg": 48, "pw": 33},
+ "Mike Brown": {"t": "New York Knicks", "g0": 758, "w0": 454, "pg": 109, "pw": 66},
+ "Will Hardy": {"t": "Utah Jazz", "g0": 0, "w0": 0, "pg": 0, "pw": 0},
+ "Sean Sweeney": {"t": "Orlando Magic", "g0": 0, "w0": 0, "pg": 0, "pw": 0},
+ "Charles Lee": {"t": "Charlotte Hornets", "g0": 0, "w0": 0, "pg": 0, "pw": 0},
+ "Nick Nurse": {"t": "Philadelphia 76ers", "g0": 390, "w0": 227, "pg": 58, "pw": 31},
+ "Ime Udoka": {"t": "Houston Rockets", "g0": 82, "w0": 51, "pg": 37, "pw": 19},
+ "Jordan Ott": {"t": "Phoenix Suns", "g0": 0, "w0": 0, "pg": 4, "pw": 0},
+ "Rick Carlisle": {"t": "Indiana Pacers", "g0": 1197, "w0": 655, "pg": 173, "pw": 86},
+ "Mike Woodson": {"t": "Sacramento Kings", "g0": 680, "w0": 315, "pg": 46, "pw": 18},
+ "Dusty May": {"t": "Dallas Mavericks", "g0": 0, "w0": 0, "pg": 0, "pw": 0},
+ "Adam Caporn": {"t": "Washington Wizards", "g0": 0, "w0": 0, "pg": 0, "pw": 0},
+ "Kenny Atkinson": {"t": "Cleveland Cavaliers", "g0": 308, "w0": 118, "pg": 32, "pw": 14},
+ "Jon Cooper": {"t": "Tampa Bay Lightning", "g0": 0, "w0": 0, "pg": 162, "pw": 91}
+};
+;
 /* js/data/official.js */
 /* The official decode of each prepared match: default settings, frozen before kickoff by tools/check.py.
    The Track record and the Misses page use these, so every browser shows the same picks. */
@@ -5959,6 +6025,7 @@ function renderPrediction() {
       ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}</div>
       <div class="dx-right">${dxPastHTML(R)}${dxScoreHTML(R, c)}</div></div>` : `<div class="dx-left">${readout}</div>`}
   </section>
+    ${hasRec ? signsHTML() : ''}
     ${hasRec ? nfHTML() : ''}
     ${hasRec ? plotHTML() : ''}
     <section class="dash"><div class="dtabs" role="tablist" aria-label="Decode">${tabs.map(([k, l]) => `<button role="tab" data-dtab="${k}" aria-selected="${dTab === k}">${l}</button>`).join('')}<span class="mark" aria-hidden="true"></span></div>
@@ -10307,7 +10374,8 @@ function nfFind(n) {
   for (const o of R.ranked) sec(`If ${R.outcomes[o].label}`, R.outcomes[o].entries.filter(e => e.n === n).map(e => { const m = R.outcomes[o].matches.find(m => m.e === e || m.e.n === n && m.e.t === e.t), h = m && mHits(m)[0]; return { t: e.t, c: OC[o], s: h ? cap(npDates(h.t)) : '' }; }));
   const W = matchPhrases().flatMap(([p, src]) => onCiphers().filter(([k]) => GE.gem(p, k) === n).map(([k, x]) => ({ src, t: `"${p}" = ${n} (${x.short})` })));
   sec('Teams', W.filter(x => x.src === 'team' || x.src === 'city'));
-  sec('Players and coaches', [...(g.people || []).filter(p => p.name).flatMap(p => personNumbers(p, g.sport).filter(x => x.n === n).map(x => ({ t: `${p.name}: ${x.what}` }))), ...W.filter(x => x.src === 'player')]);
+  sec('Players and coaches', [...(g.people || []).filter(p => p.name).flatMap(p => personNumbers(p, g.sport).filter(x => x.n === n).map(x => ({ t: `${p.name}: ${x.what}` }))),
+    ...(g.people || []).filter(p => p.role === 'coach' && g[p.side]).flatMap(p => sgCounts(p, g).filter(x => x.n === n && !personNumbers(p, g.sport).some(y => y.n === n)).map(x => ({ t: `${p.name}: ${x.t}${x.when === 'any' ? '' : x.when === 'win' ? ' (if his team wins)' : ' (if his team loses)'}` }))), ...W.filter(x => x.src === 'player')]);
   sec('Match day and history', R.base.filter(b => b.n === n && b.cat !== 'jersey').map(b => ({ t: cap(npDates(b.t)) })));
   sec('Words', W.filter(x => !['team', 'city', 'player'].includes(x.src)));
   return out;
@@ -10325,6 +10393,76 @@ function nfHTML() {
     <div id="nfOut" aria-live="polite">${nfResultHTML()}</div></section>`;
 }
 document.addEventListener('input', e => { if (e.target.id !== 'nfIn') return; nfQ = e.target.value; $('nfOut').innerHTML = nfResultHTML(); });
+;
+/* js/app/signs.js */
+/* ---------- Rare signs (Decode and Today; display only, never changes the pick) ----------
+   A coach's career counts tonight: his game number, wins and losses, with this team and including playoffs, each as it stands
+   after a win or a loss. A count is a sign when it is a famous number, his own birthday, the exact span to a coach's birthday,
+   a number of the day, or the exact value of a name in this match. Counts of 100 and up only, and every hit is exact.
+   Shown only when it is rare: a famous number, his birthday, or two of his counts that hit for the same result. It points to a
+   team only when two or more counts agree (one count alone picked the winner in 4 of 9 finished games). */
+const SG_FAMOUS = { 322: 'Skull and Bones number', 911: '9/11' };
+const SG_WORDS = { 666: ['The Beast', 'Mark of the Beast', 'Number of the Beast'], 322: ['Skull and Bones', 'The Order'] };
+const sgFamous = n => SG_FAMOUS[n] || (/^(\d)\1\1+$/.test(n) ? n === 666 ? 'the number of the Beast' : `repeating ${String(n)[0]}s` : '');
+// every count with the results it holds for: any, win or loss (of his own team)
+function sgCounts(p, g) {
+  const cg = +p.cg, cw = +p.cw; if (p.cg == null || p.cg === '' || p.cw == null || p.cw === '') return [];
+  const K = typeof COACH_COUNTS === 'object' ? COACH_COUNTS[p.name] : null, team = g[p.side].name, x = K && K.t === team ? K : null, out = [], put = (n, when, t) => { if (n >= 100) out.push({ n, when, t }); };
+  put(cg + 1, 'any', `${ord(cg + 1)} career game`);
+  put(cw + 1, 'win', `career win ${cw + 1}`); put(cw, 'loss', `stays on ${cw} career wins`);
+  if (g.sport === 'nba') { const cl = cg - cw; put(cl, 'win', `stays on ${cl} career losses`); put(cl + 1, 'loss', `career loss ${cl + 1}`); } // hockey counts overtime losses apart
+  if (x?.pg) { put(cg + 1 + x.pg, 'any', `${ord(cg + 1 + x.pg)} game including playoffs`); put(cw + 1 + x.pw, 'win', `win ${cw + 1 + x.pw} including playoffs`); }
+  if (x?.g0) { put(cg + 1 - x.g0, 'any', `${ord(cg + 1 - x.g0)} game with ${team}`); put(cw + 1 - x.w0, 'win', `win ${cw + 1 - x.w0} with ${team}`); put(cw - x.w0, 'loss', `stays on ${cw - x.w0} wins with ${team}`); }
+  return out;
+}
+// exact spans from the match to a birthday, read as numbers: days, weeks and days, months and days
+function sgSpans(born, date) {
+  const G = stD(date), out = [], at = y => stD(`${y}${born.slice(4)}`), Y = G.getUTCFullYear(), last = at(Y) > G ? at(Y - 1) : at(Y), next = at(Y) > G ? at(Y) : at(Y + 1);
+  const months = (a, b) => { let m = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth(), c = new Date(a); c.setUTCMonth(a.getUTCMonth() + m); if (c > b) { m--; c = new Date(a); c.setUTCMonth(a.getUTCMonth() + m); } return [m, Math.round((b - c) / ST_DAY)]; };
+  for (const [a, b, w] of [[last, G, 'after'], [G, next, 'before']]) {
+    const d = Math.round((b - a) / ST_DAY), wk = Math.floor(d / 7), r = d % 7, [m, md] = months(a, b); if (!d) continue;
+    out.push({ n: d, t: `${d} days ${w}` }); if (wk && r) out.push({ n: +`${wk}${r}`, t: `${wk} weeks, ${r} day${r > 1 ? 's' : ''} ${w}` }); if (m && md) out.push({ n: +`${m}${md}`, t: `${m} month${m > 1 ? 's' : ''}, ${md} day${md > 1 ? 's' : ''} ${w}` });
+  }
+  return out;
+}
+const SG_MEMO = new Map();
+function rareSigns(g) {
+  if (!g?.home?.name || !g.date) return [];
+  const ks = storyCiphers(), P = (g.people || []).filter(p => p.role === 'coach' && p.name && g[p.side]), key = JSON.stringify([g.date, g.home.name, g.away.name, P, ks]);
+  if (SG_MEMO.has(key)) return SG_MEMO.get(key);
+  const day = gmDay(g.date), Y = +g.date.slice(0, 4), xm = Math.round((stD(g.date) - stD(`${g.date.slice(5) > '12-25' ? Y : Y - 1}-12-25`)) / ST_DAY), born = P.filter(p => /^\d{4}-\d\d-\d\d$/.test(p.born || ''));
+  const spans = born.flatMap(q => sgSpans(q.born, g.date).map(s => ({ n: s.n, t: `${s.t} ${q.name}'s birthday` }))), out = [];
+  for (const p of P) {
+    const C = sgCounts(p, g), fam = C.filter(c => sgFamous(c.n)).map(c => c.n), words = [g.home.name, g.away.name, ...P.map(q => q.name), ...fam.flatMap(n => SG_WORDS[n] || [])], V = gmVals(words.map(ph => ({ ph })), ks), L = [];
+    const [, bm, bd] = (p.born || '').split('-').map(Number);
+    for (const c of C) {
+      const H = [], f = sgFamous(c.n); let big = false;
+      if (f) { H.push(f); big = true; }
+      if (bm && (c.n === +`${bm}${bd}` || c.n === +`${bd}${bm}`)) { H.push(`he was born on ${c.n === +`${bm}${bd}` ? `${bm}/${bd}` : `${bd}/${bm}`}`); big = true; }
+      if (day.has(c.n)) H.push(day.get(c.n)); if (c.n === xm) H.push(`${xm} days after Christmas`);
+      for (const s of spans) if (s.n === c.n) H.push(s.t);
+      for (const v of V) if (v.n === c.n) H.push(v.t);
+      if (H.length) L.push({ ...c, H: [...new Set(H)], big });
+    }
+    if (!L.length) continue;
+    const w = L.filter(x => x.when === 'win').length, l = L.filter(x => x.when === 'loss').length, any = L.length - w - l, big = L.filter(x => x.big).length;
+    if (!big && Math.max(w, l) < 2) continue;
+    if (fam.includes(666)) for (const r of (g.records || []).filter(r => r.split === 'season' && r.side === p.side && !(+r.o || +r.t || +r.d))) for (const [a, b, when, t] of [[+r.w + 1, +r.l, 'win', 'improve'], [+r.w, +r.l + 1, 'loss', 'drop']]) if (a === 2 * b) L.push({ n: null, when, t: `${g[p.side].name} ${t} to ${a}-${b}`, H: ['exactly two thirds, 0.666 repeating'] });
+    const other = p.side === 'home' ? 'away' : 'home', to = w > l && w > 1 ? p.side : l > w && l > 1 ? other : null;
+    out.push({ p, to, score: big * 3 + Math.max(w, l) * 2 + any, L: L.sort((a, b) => !!b.big - !!a.big || (a.when === 'any' ? 0 : 1) - (b.when === 'any' ? 0 : 1)) });
+  }
+  out.sort((a, b) => b.score - a.score); SG_MEMO.set(key, out); return out;
+}
+const sgLine = (x, g, p) => { const me = g[p.side].name, op = g[p.side === 'home' ? 'away' : 'home'].name; return `<li>${x.n != null ? `<span class="sg-n num">${nb(x.n)}</span>` : '<span class="sg-n"></span>'}<div><b>${esc(cap(x.t))}</b><small>${x.H.slice(0, 3).map(h => esc(cap(h))).join('. ')}</small>${x.when === 'any' ? '' : `<em>Only if ${esc(x.when === 'win' ? me : op)} win</em>`}</div></li>`; };
+function signsHTML() {
+  const g = S.game, X = rareSigns(g); if (!X.length) return '';
+  return `<section class="sg" aria-label="Rare signs"><h2>Rare sign${X.length > 1 ? 's' : ''}</h2>${X.map(s => `<div class="sg-one"><h3>${esc(s.p.name)}, ${esc(g[s.p.side].name)} coach</h3><ul>${s.L.map(x => sgLine(x, g, s.p)).join('')}</ul>${s.to ? `<p class="sg-to" style="--c:${OC[s.to]}">Points to <b>${esc(g[s.to].name)}</b></p>` : ''}</div>`).join('')}</section>`;
+}
+// Today: the games of the day that carry one, strongest first
+function signsTodayHTML(list) {
+  const L = list.filter(x => x.t > Date.now()).map(x => ({ x, s: rareSigns(x.p.game)[0] })).filter(o => o.s).sort((a, b) => b.s.score - a.s.score).slice(0, 3); if (!L.length) return '';
+  return `<section class="sg-day"><h2 class="td-h">Rare signs</h2><div class="sg-list">${L.map(({ x, s }) => { const g = x.p.game, t = s.L[0]; return `<button type="button" class="sg-row" data-today="${esc(x.p.id)}"><span class="sg-n num">${t.n}</span><span><b>${esc(g.home.name)} vs ${esc(g.away.name)}</b><small>${esc(s.p.name)}: ${esc(t.t)}. ${esc(cap(t.H[0]))}.${s.to ? ` Points to ${esc(g[s.to].name)}.` : ''}</small></span></button>`; }).join('')}</div></section>`;
+}
 ;
 /* js/app/mind-map.js */
 /* ---------- Mind map: the whole decode as one picture ----------
@@ -10719,6 +10857,7 @@ function renderToday() {
   el.innerHTML = `
     <header class="td-head"><div><h1>Today's picks</h1><p>Tap a game to see why.</p></div></header>
     ${typeof npHTML === 'function' ? npHTML() : ''}
+    ${signsTodayHTML(list)}
     ${gmDayHTML(list)}
     ${next ? `<section class="td-next"><h2 class="td-h">Next up</h2>${card(next, true)}</section>` : '<p class="empty">No games in the next day and a half.</p>'}
     ${bySport.map(([sp, a]) => `<section class="td-sec"><h2 class="td-h">${SPORT_ICON[sectionOf(sp)] || ''}${esc(isFootball(sp) ? SPORTS[sp].label : SECTIONS[sp])}</h2><div class="td-grid">${a.map(x => card(x)).join('')}</div></section>`).join('')}
