@@ -139,5 +139,6 @@ const TRACK_RESULTS = [
   {"id": "detroit-red-wings-toronto-maple-leafs-2026-12-22", "h": 6, "a": 3, "scorers": ["Jack Roslovic", "Kirby Dach", "Albert Johansson", "Marco Kasper", "Andrew Copp", "Auston Matthews", "John Tavares", "Alex DeBrincat", "Lucas Raymond"]},
   {"id": "new-york-islanders-boston-bruins-2026-12-22", "h": 5, "a": 2, "scorers": ["Matthew Schaefer", "JJ Peterka", "Kyle MacLean", "Quinn Finley", "Pavel Zacha", "Simon Holmstrom"]},
   {"id": "new-york-rangers-new-jersey-devils-2026-12-22", "h": 3, "a": 2, "scorers": ["Vladimir Tarasenko", "Pavel Dorofeyev", "Jack Hughes", "Mika Zibanejad", "Anton Silaev"]},
-  {"id": "pittsburgh-penguins-buffalo-sabres-2026-12-22", "h": 3, "a": 4, "scorers": ["Rutger McGroarty", "Olen Zellweger", "Jason Polin", "Elmer Soderblom", "Nick Blankenburg", "Josh Doan", "Zach Benson"]}
+  {"id": "pittsburgh-penguins-buffalo-sabres-2026-12-22", "h": 3, "a": 4, "scorers": ["Rutger McGroarty", "Olen Zellweger", "Jason Polin", "Elmer Soderblom", "Nick Blankenburg", "Josh Doan", "Zach Benson"]},
+  {"id": "tampa-bay-lightning-st-louis-blues-2026-12-22", "h": 1, "a": 2, "scorers": ["Pius Suter", "Jake Guentzel"]}
 ];

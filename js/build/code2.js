@@ -198,7 +198,8 @@ const TRACK_RESULTS = [
   {"id": "detroit-red-wings-toronto-maple-leafs-2026-12-22", "h": 6, "a": 3, "scorers": ["Jack Roslovic", "Kirby Dach", "Albert Johansson", "Marco Kasper", "Andrew Copp", "Auston Matthews", "John Tavares", "Alex DeBrincat", "Lucas Raymond"]},
   {"id": "new-york-islanders-boston-bruins-2026-12-22", "h": 5, "a": 2, "scorers": ["Matthew Schaefer", "JJ Peterka", "Kyle MacLean", "Quinn Finley", "Pavel Zacha", "Simon Holmstrom"]},
   {"id": "new-york-rangers-new-jersey-devils-2026-12-22", "h": 3, "a": 2, "scorers": ["Vladimir Tarasenko", "Pavel Dorofeyev", "Jack Hughes", "Mika Zibanejad", "Anton Silaev"]},
-  {"id": "pittsburgh-penguins-buffalo-sabres-2026-12-22", "h": 3, "a": 4, "scorers": ["Rutger McGroarty", "Olen Zellweger", "Jason Polin", "Elmer Soderblom", "Nick Blankenburg", "Josh Doan", "Zach Benson"]}
+  {"id": "pittsburgh-penguins-buffalo-sabres-2026-12-22", "h": 3, "a": 4, "scorers": ["Rutger McGroarty", "Olen Zellweger", "Jason Polin", "Elmer Soderblom", "Nick Blankenburg", "Josh Doan", "Zach Benson"]},
+  {"id": "tampa-bay-lightning-st-louis-blues-2026-12-22", "h": 1, "a": 2, "scorers": ["Pius Suter", "Jake Guentzel"]}
 ];
 ;
 /* js/data/strong.js */
@@ -207,7 +208,7 @@ const SW_DATA = {
  "season": {
   "n": 77,
   "k": 59,
-  "games": 594
+  "games": 595
  },
  "games": {
   "anaheim-ducks-vancouver-canucks-2026-12-16": {
@@ -801,7 +802,7 @@ const MATCH_FACTS = {
 "sunderland-crystal-palace-2026-12-20": {"goals": [["18", "away", "Dario Osorio", 24, null], ["45'+3", "away", "Dario Osorio", 24, null], ["54", "home", "Nordi Mukiele", 20, null], ["90'+5", "home", "Kevin Danso", 4, null]]},
 "tampa-bay-lightning-calgary-flames-2026-12-17": {"no": 552, "goals": [["1 17:52", "home", "Jake Guentzel", 59, 17], ["2 03:29", "away", "Mikael Backlund", 11, 5], ["2 08:17", "away", "Martin Pospisil", 76, 7], ["2 18:46", "away", "Joel Farabee", 86, 13], ["3 11:53", "home", "Sam O'Reilly", 23, 4], ["3 19:04", "home", "Anthony Cirelli", 71, 8], ["4 03:38", "home", "Zemgus Girgensons", 28, 2]]},
 "tampa-bay-lightning-pittsburgh-penguins-2026-12-12": {"no": 516, "goals": [["2 14:23", "away", "Sidney Crosby", 87, 10], ["3 10:18", "home", "Jeffrey Viel", 25, 1]]},
-"tampa-bay-lightning-st-louis-blues-2026-12-22": {"no": 590},
+"tampa-bay-lightning-st-louis-blues-2026-12-22": {"no": 590, "goals": [["1 07:04", "away", "Pius Suter", 22, 8], ["3 19:09", "home", "Jake Guentzel", 59, 19]]},
 "torino-cagliari-2026-12-20": {"goals": [["31", "home", "Rolando Mandragora", 8, null]]},
 "toronto-maple-leafs-anaheim-ducks-2026-12-13": {"no": 529, "goals": [["1 19:11", "home", "Auston Matthews", 34, 16], ["1 19:34", "away", "Leo Carlsson", 91, 8], ["2 00:35", "away", "Judd Caulfield", 28, 7], ["2 18:26", "away", "Cutter Gauthier", 61, 28], ["3 07:43", "home", "Gavin McKenna", 92, 9], ["3 09:35", "home", "Jack Roslovic", 96, 11], ["3 13:51", "away", "Leo Carlsson", 91, 9]]},
 "toronto-maple-leafs-tampa-bay-lightning-2026-12-19": {"no": 570, "goals": [["1 14:07", "away", "Victor Hedman", 77, 5], ["1 18:53", "away", "Jake Guentzel", 59, 18], ["2 08:10", "home", "Darren Raddysh", 43, 3], ["2 18:32", "away", "Nikita Kucherov", 86, 11], ["3 17:12", "away", "Victor Hedman", 77, 6], ["3 17:57", "away", "Nikita Kucherov", 86, 12]]},
