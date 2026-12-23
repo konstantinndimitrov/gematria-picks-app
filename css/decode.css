@@ -240,3 +240,15 @@
 @media (max-width:760px){.cs-cap{flex-direction:column;align-items:stretch;gap:10px;padding:14px 18px 16px}.cs-say{flex:none;min-height:112px}.lm .cs-say h3{font-size:21px}.cs-say p{font-size:15px}.cs-nav{justify-content:space-between;gap:6px}.cs-nav>button{min-width:84px}.cs-dots button{width:20px}}
 @media (prefers-reduced-motion:reduce){.cs-dots button::before{transition:none}}
 .lm-top h2:focus{outline:none;box-shadow:none}
+/* find a number in this match (number-find.js) */
+.nf{margin:var(--s5) 0;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--bg-1);display:grid;grid-template-columns:auto minmax(0,260px);align-items:center;gap:10px 18px}
+.nf label{font-size:var(--t-16);font-weight:650;color:var(--ink)}
+.nf #nfIn{min-height:44px;font-size:var(--t-16);font-variant-numeric:tabular-nums}
+#nfOut{grid-column:1/-1}#nfOut:empty{display:none}
+.nf-secs{display:grid;gap:16px;padding:6px 0 10px}.nf-secs h3{margin:0 0 6px;font-size:var(--t-13);font-weight:600;color:var(--ink-2)}
+.nf-secs ul{list-style:none;margin:0;padding:0}.nf-secs li{padding:8px 0;border-top:1px solid var(--line);font-size:var(--t-14);line-height:1.5;overflow-wrap:anywhere}
+.nf-secs li[style]{position:relative;padding-left:18px}.nf-secs li[style]::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.nf-secs li small{display:block;font-size:var(--t-13);color:var(--ink-2)}
+.nf-secs summary{color:var(--accent);cursor:pointer;padding:8px 0;font-size:var(--t-13)}
+.nf-none{margin:4px 0 8px;font-size:var(--t-14);color:var(--ink-2)}.nf-none b{color:var(--ink)}
+@media (max-width:560px){.nf{grid-template-columns:1fr;padding:14px}}
