@@ -1994,8 +1994,8 @@ html[data-theme=light] .tired{color:#8A5F10}
 #nfOut{grid-column:1/-1}#nfOut:empty{display:none}
 .nf-secs{display:grid;gap:16px;padding:6px 0 10px}.nf-secs h3{margin:0 0 6px;font-size:var(--t-13);font-weight:600;color:var(--ink-2)}
 .nf-secs ul{list-style:none;margin:0;padding:0}.nf-secs li{padding:8px 0;border-top:1px solid var(--line);font-size:var(--t-14);line-height:1.5;overflow-wrap:anywhere}
-.nf-secs li[style]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:10px}
-.nf-secs li small{display:block;font-size:var(--t-13);color:var(--ink-2);padding-left:18px}
+.nf-secs li[style]{position:relative;padding-left:18px}.nf-secs li[style]::before{content:"";position:absolute;left:0;top:15px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.nf-secs li small{display:block;font-size:var(--t-13);color:var(--ink-2)}
 .nf-secs summary{color:var(--accent);cursor:pointer;padding:8px 0;font-size:var(--t-13)}
 .nf-none{margin:4px 0 8px;font-size:var(--t-14);color:var(--ink-2)}.nf-none b{color:var(--ink)}
 @media (max-width:560px){.nf{grid-template-columns:1fr;padding:14px}}
