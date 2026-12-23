@@ -645,6 +645,7 @@ const OFFICIALS = {
 "san-jose-sharks-los-angeles-kings-2026-12-11": [["Francis Charron", "Referee", 6], ["Francois St-Laurent", "Referee", 8], ["Travis Gawryletz", "Linesman", 67], ["Kiel Murchison", "Linesman", 79]],
 "san-jose-sharks-vancouver-canucks-2026-12-14": [["Wes McCauley", "Referee", 4], ["Ben Betker", "Referee", 42], ["Brandon Gawryletz", "Linesman", 64], ["Joe Mahon", "Linesman", 89]],
 "seattle-kraken-nashville-predators-2026-12-12": [["Francis Charron", "Referee", 6], ["Francois St-Laurent", "Referee", 8], ["Brandon Gawryletz", "Linesman", 64], ["Kiel Murchison", "Linesman", 79]],
+"seattle-kraken-san-jose-sharks-2026-12-22": [["Graham Skilliter", "Referee", 24], ["Graedy Hamilton", "Referee", 41], ["Trent Knorr", "Linesman", 74], ["Kiel Murchison", "Linesman", 79]],
 "st-louis-blues-tampa-bay-lightning-2026-12-13": [["Gord Dwyer", "Referee", 19], ["Brandon Blandina", "Referee", 39], ["Onni Hautamaeki", "Linesman", 62], ["Travis Toomey", "Linesman", 90]],
 "st-louis-blues-winnipeg-jets-2026-12-15": [["Chris Rooney", "Referee", 5], ["Carter Sandlak", "Referee", 29], ["Anthony Lapointe", "Linesman", 63], ["Ben O'Quinn", "Linesman", 91]],
 "tampa-bay-lightning-calgary-flames-2026-12-17": [["Thomas John Luxmore", "Referee", 21], ["Michael Markovic", "Referee", 31], ["Kyle Flemington", "Linesman", 55], ["Tyson Baker", "Linesman", 88]],
