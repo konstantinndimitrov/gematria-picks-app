@@ -8,7 +8,7 @@ function noClearRead(RR = R) {
   const O = RR.outcomes, top = RR.ranked[0], byC = [...RR.outs].sort((a, b) => O[b].C - O[a].C);
   if (!O[top].entries?.length) return null;
   const why = [];
-  if (byC[0] !== top && O[byC[0]].C > O[byC[1]].C) why.push(`raw strength favours ${O[byC[0]].label}`);
+  if (!RR.saved && byC[0] !== top && O[byC[0]].C > O[byC[1]].C) why.push(`raw strength favours ${O[byC[0]].label}`);
   if (O[top].z < 1) why.push('even the strongest result is weak');
   return why.length ? why.join('; ') : null;
 }

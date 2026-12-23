@@ -18,7 +18,7 @@ function todayGames() {
   return { list: list.sort((a, b) => a.t - b.t), all };
 }
 function todayPick(x) { // your settings' pick (mypicks.js) when there is one, else the official one
-  const O = x.F?.proj ? x.F : null, M = typeof MY === 'object' && MY[x.p.id]?.proj ? MY[x.p.id] : null, F = M || O; if (!F) return null;
+  const O = x.F?.proj ? x.F : null, M = typeof MY === 'object' && MY[x.p.id]?.proj && !(O && MY[x.p.id].late) ? MY[x.p.id] : null, F = M || O; if (!F) return null;
   const top = pickTop(F, M ? S.set.drawGap ?? 10 : 10), otop = O && pickTop(O, 10);
   return { top, label: F.labels[top].replace(/ win$/, ''), share: F.proj[top], lean: F.lean, score: F.scorePick, scorer: F.scorer, F, mine: !!M,
     offLabel: M && O && otop !== top ? O.labels[otop].replace(/ win$/, '') : '' };

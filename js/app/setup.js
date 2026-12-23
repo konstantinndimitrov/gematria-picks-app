@@ -27,6 +27,7 @@ function pkDayLabel(d) {
 /* each card shows the pick the Decode page gives: the game decoded with your settings (same as Today), worked out in idle time */
 const pkMine = {};
 function pkPick(p) {
+  const v = savedPick(p); if (v) return v; // started: the pick saved before kickoff
   const sig = mySig(), c = pkMine[p.id]; if (c && c.sig === sig) return c.d;
   return null;
 }
@@ -97,8 +98,8 @@ function pkLoad(id) {
   const g = S.game, anim = !motionOff() && !!(g.home?.name && g.away?.name);
   if (anim) fxPrelude(pr.title.replace(/ · [^·]+$/, ''));
   LW = ruleWeightsOf(learn()); calibrate();
-  analyzeAsync(g, engineSettings()).then(r => { if (S.game !== g) return; R = r; pkAfter(pr, anim); })
-    .catch(() => { if (S.game !== g) return; R = GE.analyze(g, engineSettings()); pkAfter(pr, anim); });
+  analyzeAsync(g, engineSettings()).then(r => { if (S.game !== g) return; R = lockR(r, g); pkAfter(pr, anim); })
+    .catch(() => { if (S.game !== g) return; R = lockR(GE.analyze(g, engineSettings()), g); pkAfter(pr, anim); });
 }
 function pkAfter(pr, anim) {
   // the page work comes first, while the loading seal still spins (about 0.1 s): Setup and the hidden Decode page are

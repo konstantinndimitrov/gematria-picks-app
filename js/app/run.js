@@ -11,7 +11,7 @@ const engineSettings = official => { const c = cfg(), st = S.set; addNewDefaults
 const ready = () => S.game.home.name && S.game.away.name;
 function run() {
   LW = ruleWeightsOf(learn()); calibrate();
-  R = GE.analyze(S.game, engineSettings());
+  R = lockR(GE.analyze(S.game, engineSettings()), S.game);
   applyTheme(); renderStrip(); renderCtx();
   if (view === 'prediction') renderPrediction();
   if (view === 'players') renderPlayers();
