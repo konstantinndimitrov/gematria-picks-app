@@ -236,7 +236,7 @@ function missCard(x) {
   const li = m => `<li><div class="ms-lk"><b>${esc(m.e.t)}</b></div>${mHits(m)[0] ? `<div class="ms-why">${npDates(mHitTxt(mHits(m)[0]))}</div>` : ''}</li>`;
   const short = x.teamMiss ? `<div class="ms-two"><div><h3>What led to ${esc(O[x.top].label)}</h3><ul class="ms-links">${x.topLinks.slice(0, 3).map(l => li(l.m)).join('')}</ul></div>
       <div><h3>What pointed to ${esc(O[x.result].label)}</h3><ul class="ms-links">${x.resLinks.slice(0, 3).map(li).join('') || '<li class="muted">Nothing</li>'}</ul></div></div>` : '';
-  const who = x.scorerMiss ? `<p class="small">Scorer pick <b>${esc(x.pick.name)}</b> did not score.${x.scorers.length ? ` Scored: ${x.scorers.map(q => esc(q.name)).join(', ')}.` : ''}</p>` : '';
+  const who = x.scorerMiss ? `<p class="small">Scorer pick <b>${esc(x.pick.name)}</b> ${x.pr?.game?.sport === 'nba' ? 'was not the top scorer' : 'did not score'}.${x.scorers.length ? ` Scored: ${x.scorers.map(q => esc(q.name)).join(', ')}.` : ''}</p>` : '';
   return `<details class="ms-card">${sum}<div class="ms-body">${short}${who}<details class="more"><summary>Full analysis</summary><div class="more-in">${parts.join('')}</div></details></div></details>`;
 }
 function missSummary(P, list) {

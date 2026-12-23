@@ -3974,6 +3974,8 @@ function animateIn(root) {
 function stagger(root, sel) { if (!root || motionOff()) return; root.querySelectorAll(sel).forEach((el, i) => { el.classList.remove('rise'); if (i >= 8) return; el.style.setProperty('--i', i < 3 ? i : 2 + (i - 2) * 0.8); void el.offsetWidth; el.classList.add('rise'); }); }
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const one = st => st === 'goals' ? 'goal' : st.replace(/s$/, '');
+// everyone scores in basketball, so there the scorer pick is the game's top scorer
+const scorerWord = (sport = S.game.sport) => sport === 'nba' ? 'Top scorer' : 'Scorer';
 const pc = x => `${Math.round(x * 100)}%`;
 const nm = side => S.game[side]?.name || (side === 'home' ? 'Home' : 'Away');
 const OC = { home: 'var(--home)', draw: 'var(--draw)', away: 'var(--away)' };
@@ -5120,7 +5122,7 @@ function renderPrediction() {
   const why = R.findings.filter((f, i, a) => a.findIndex(x => x.n === f.n && x.o === f.o) === i);
   const sp = R.scorerPick, more = (title, n, inner) => `<details class="more"><summary>${title}</summary><div class="more-in">${inner}</div></details>`;
   const bars = hasRec ? `<div class="rbars" role="group" aria-label="Result shares">${R.outs.map(o => { const x = R.outcomes[o]; return `<button class="rbar${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]}" data-why="${o}" aria-pressed="${whyTab === o}"><span class="nm">${esc(x.label)}</span><span class="pct" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</span><span class="meter"><span data-w="${(x.proj * 100).toFixed(1)}" data-wk="oc-${o}"></span></span></button>`; }).join('')}</div>
-    <dl class="sumrow">${R.scorePick ? `<div><dt>Score</dt><dd class="num">${esc(R.scorePick.label)}</dd></div>` : ''}${c.stat ? `<div><dt>Scorer</dt><dd>${sp ? `<a href="#players">${esc(sp.name)}</a>` : '<span class="muted">none clear</span>'}</dd></div>` : ''}</dl>` : '';
+    <dl class="sumrow">${R.scorePick ? `<div><dt>Score</dt><dd class="num">${esc(R.scorePick.label)}</dd></div>` : ''}${c.stat ? `<div><dt>${scorerWord()}</dt><dd>${sp ? `<a href="#players">${esc(sp.name)}</a>` : '<span class="muted">none clear</span>'}</dd></div>` : ''}</dl>` : '';
   const lead = R.lean ? R.outcomes[R.lean] : null;
   const hasNext = ['home', 'away'].some(sd => g[sd]?.next?.date && g[sd].next.opp);
   const tabs = [['story', 'Story'], ['why', 'Links'], ['map', 'Map'], ['mind', 'Mind map'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext) && (k !== 'mind' || S.set.mindMap !== false));
@@ -5394,10 +5396,10 @@ function renderPlayers() {
     return `<div class="pc${open ? ' open' : ''}${sp === p ? ' pick' : ''}" style="--c:${OC[p.side] || 'var(--draw)'}">
       <button class="pc-head" data-player="${esc(p.name)}" aria-haspopup="dialog">
         <span class="pc-sh num">${j !== '' && j != null ? esc(j) : '–'}</span>
-        <span class="pc-main"><span class="pc-nm">${esc(p.name)}${sp === p ? '<em>Pick</em>' : p.solid ? '<em class="solid">Solid</em>' : p.form === false ? `<em class="cold">${p.gs > 0 ? 'No recent goal' : 'No goal this season'}</em>` : ''}</span></span>
+        <span class="pc-main"><span class="pc-nm">${esc(p.name)}${sp === p ? '<em>Pick</em>' : p.solid ? '<em class="solid">Solid</em>' : p.form === false ? `<em class="cold">${p.gs > 0 ? `No recent ${one(c.stat)}` : `No ${one(c.stat)} this season`}</em>` : ''}</span></span>
         ${ring(p)}<span class="pc-chev" aria-hidden="true"></span></button></div>`; };
   const team = sd => { const tp = ps.filter(p => p.side === sd); return tp.length ? `<section class="pteam" style="--c:${OC[sd]}"><header><b>${esc(nm(sd))}</b></header>${tp.sort((a, b) => b.pct - a.pct).slice(0, 5).map(card).join('')}${tp.length > 5 ? `<details class="more"><summary>All players</summary><div class="more-in">${tp.slice(5).map(card).join('')}</div></details>` : ''}</section>` : ''; };
-  body.innerHTML = `${sp ? `<button class="pbanner" data-player="${esc(sp.name)}" style="--c:${OC[sp.side] || 'var(--draw)'}"><span class="pb-sh num">#${esc(shirt(sp) ?? '–')}</span><span class="pb-main"><span class="eyebrow">Scorer pick</span><span class="pb-nm">${esc(sp.name)}</span><span class="pb-top">${esc(npDates(pTeaser(sp.findings[0]?.text) || ''))}</span></span>${ring(sp, true)}</button>` : `<div class="pbanner none"><span class="pb-main"><span class="eyebrow">Scorer pick</span><span class="pb-nm">No clear pick</span></span></div>`}
+  body.innerHTML = `${sp ? `<button class="pbanner" data-player="${esc(sp.name)}" style="--c:${OC[sp.side] || 'var(--draw)'}"><span class="pb-sh num">#${esc(shirt(sp) ?? '–')}</span><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">${esc(sp.name)}</span><span class="pb-top">${esc(npDates(pTeaser(sp.findings[0]?.text) || ''))}</span></span>${ring(sp, true)}</button>` : `<div class="pbanner none"><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">No clear pick</span></span></div>`}
     <div class="pcols">${team('home')}${team('away')}</div>
     <details class="more after-d"${afterOpen ? ' open' : ''}><summary>Add the final score</summary><div class="more-in" id="afterBox"></div></details>`;
   renderAfter(); if ($('pSheet')?.open) renderPlayerDetail(); animateIn(body); stagger(body, '.pc');
@@ -5533,7 +5535,7 @@ function renderPlayerDetail() {
   const fdate = d => { const x = new Date(d + 'T12:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
   const one = st === 'goals' ? 'goal' : st.replace(/s$/, '');
   const facts = [who.gs !== '' && who.gs != null && `${who.gs} ${st} this season`, who.ga !== '' && who.ga != null && `${who.ga} career`, who.lastGoal && `Last ${one} ${fdate(who.lastGoal)}`, who.born && `Born ${fdate(who.born)}`].filter(Boolean);
-  const badge = R.scorerPick === p ? '<em class="ps-tag">Scorer pick</em>' : p.solid ? '<em class="ps-tag solid">Solid</em>' : p.form === false ? `<em class="ps-tag cold">${p.gs > 0 ? `No ${one} in ${p.drought} days` : `No ${one} this season`}</em>` : '';
+  const badge = R.scorerPick === p ? '<em class="ps-tag">' + scorerWord() + ' pick</em>' : p.solid ? '<em class="ps-tag solid">Solid</em>' : p.form === false ? `<em class="ps-tag cold">${p.gs > 0 ? `No ${one} in ${p.drought} days` : `No ${one} this season`}</em>` : '';
   const R2 = 30, C = 2 * Math.PI * R2;
   const ring = `<svg class="ps-ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${R2}" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="36" cy="36" r="${R2}" fill="none" stroke="var(--c)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C * p.pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/></svg>`;
   const tile = (lab, v, note) => `<div class="ps-tile"><span>${lab}</span><b class="num">${Math.round(v * 100)}</b><i style="--v:${Math.round(v * 100)}%"></i>${note ? `<small>${note}</small>` : ''}</div>`;
@@ -6805,7 +6807,7 @@ function missCard(x) {
   const li = m => `<li><div class="ms-lk"><b>${esc(m.e.t)}</b></div>${mHits(m)[0] ? `<div class="ms-why">${npDates(mHitTxt(mHits(m)[0]))}</div>` : ''}</li>`;
   const short = x.teamMiss ? `<div class="ms-two"><div><h3>What led to ${esc(O[x.top].label)}</h3><ul class="ms-links">${x.topLinks.slice(0, 3).map(l => li(l.m)).join('')}</ul></div>
       <div><h3>What pointed to ${esc(O[x.result].label)}</h3><ul class="ms-links">${x.resLinks.slice(0, 3).map(li).join('') || '<li class="muted">Nothing</li>'}</ul></div></div>` : '';
-  const who = x.scorerMiss ? `<p class="small">Scorer pick <b>${esc(x.pick.name)}</b> did not score.${x.scorers.length ? ` Scored: ${x.scorers.map(q => esc(q.name)).join(', ')}.` : ''}</p>` : '';
+  const who = x.scorerMiss ? `<p class="small">Scorer pick <b>${esc(x.pick.name)}</b> ${x.pr?.game?.sport === 'nba' ? 'was not the top scorer' : 'did not score'}.${x.scorers.length ? ` Scored: ${x.scorers.map(q => esc(q.name)).join(', ')}.` : ''}</p>` : '';
   return `<details class="ms-card">${sum}<div class="ms-body">${short}${who}<details class="more"><summary>Full analysis</summary><div class="more-in">${parts.join('')}</div></details></div></details>`;
 }
 function missSummary(P, list) {
@@ -6947,7 +6949,7 @@ document.addEventListener('click', e => {
    league chips so your game is one tap away. Games we decoded show the pick next to the score (and ✓/✗ once
    final); tapping one opens its decode. Refreshes every 30 s while a game is on, else every 2 min. ---------- */
 const LV_LEAGUES = [ // our sport key, ESPN path
-  ['nhl', 'hockey/nhl'], ['epl', 'soccer/eng.1'], ['laliga', 'soccer/esp.1'], ['bundesliga', 'soccer/ger.1'], ['seriea', 'soccer/ita.1'],
+  ['nhl', 'hockey/nhl'], ['nba', 'basketball/nba'], ['epl', 'soccer/eng.1'], ['laliga', 'soccer/esp.1'], ['bundesliga', 'soccer/ger.1'], ['seriea', 'soccer/ita.1'],
   ['ligue1', 'soccer/fra.1'], ['eredivisie', 'soccer/ned.1'], ['nfl', 'football/nfl'], ['mlb', 'baseball/mlb']];
 const LV = { day: 0, lg: 'all', data: {}, at: {}, t: null, busy: false };
 try { LV.lg = localStorage.getItem('gp-live-lg') || 'all'; } catch (e) {}
@@ -7372,7 +7374,7 @@ function dxScoreHTML(R, c) {
   const sp = R.scorerPick;
   return `<dl class="dx-stats">
     <div class="h-stat"><dt>Score</dt><dd class="num">${R.scorePick ? esc(R.scorePick.label) : '–'}</dd></div>
-    ${c.stat ? `<div class="h-stat"><dt>Scorer</dt><dd>${sp ? `<a href="#players" style="color:${OC[sp.side] || 'var(--ink)'}">${esc(sp.name)}</a>` : '–'}</dd></div>` : ''}
+    ${c.stat ? `<div class="h-stat"><dt>${scorerWord()}</dt><dd>${sp ? `<a href="#players" style="color:${OC[sp.side] || 'var(--ink)'}">${esc(sp.name)}</a>` : '–'}</dd></div>` : ''}
     ${swDecodeHTML(R, S.game)}
   </dl>`;
 }
@@ -8304,13 +8306,69 @@ addEventListener('resize', () => { clearTimeout(hdT); hdT = setTimeout(() => dec
 // fonts and layout settle after the first draw: measure the sidebar again once they have
 addEventListener('load', () => { decorChrome(decorMode(), isXmas()); document.fonts?.ready.then(() => decorChrome(decorMode(), isXmas())); });
 ;
+/* js/app/decor-nba.js */
+/* ---------- basketball decorations: court floor, hoop with net, jersey, ball (same slots as the other sports) ---------- */
+function courtSVG() {
+  const s = 'fill="none" stroke="currentColor" stroke-width="4"';
+  // one half, 10 units to the foot, basket on the left; the other half is its mirror
+  const half = `<path d="M5,30 H145 A237.5,237.5 0 0 1 145,470 H5" ${s}/><rect x="5" y="170" width="185" height="160" ${s}/><rect x="5" y="190" width="185" height="120" ${s} opacity=".6"/>
+    <path d="M190,190 A60,60 0 0 1 190,310" ${s}/><path d="M190,190 A60,60 0 0 0 190,310" ${s} stroke-dasharray="14 12"/><path d="M52,210 A40,40 0 0 1 52,290" ${s}/>
+    <path d="M40,220 V280" stroke="#ff8a3d" stroke-width="6"/><circle cx="52" cy="250" r="8" fill="none" stroke="#ff8a3d" stroke-width="5"/>
+    <path d="M280,5 V35 M280,465 V495" ${s}/>`;
+  return `<svg viewBox="0 0 940 500" preserveAspectRatio="xMidYMid meet"><rect x="5" y="5" width="930" height="490" ${s}/><path d="M470,5 V495" ${s}/>
+    <circle cx="470" cy="250" r="60" ${s}/><circle cx="470" cy="250" r="20" ${s}/>${half}<g transform="translate(940 0) scale(-1 1)">${half}</g></svg>`;
+}
+function hoopSVG(xmas) {
+  // net: cords run down from the rim to a narrower mouth, crossing into diamonds
+  const top = [...Array(9)].map((_, i) => 158 + i * 18), at = (i, t) => { const x = top[Math.max(0, Math.min(8, i))]; return `${hd1(230 + (x - 230) * (1 - .38 * t))},${hd1(212 + 92 * t)}`; };
+  let net = ''; for (let i = 0; i < 9; i++) for (const d of [1, -1]) { let p = `M${at(i, 0)}`, k = i, dd = d; for (let r = 1; r <= 4; r++) { if (k + dd < 0 || k + dd > 8) dd = -dd; k += dd; p += ` L${at(k, r / 4)}`; } net += p; }
+  return `<svg viewBox="0 0 460 350">${hdDefs()}
+    <defs><linearGradient id="nbGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfeeff" stop-opacity=".34"/><stop offset=".5" stop-color="#9fc3ee" stop-opacity=".14"/><stop offset="1" stop-color="#dfeeff" stop-opacity=".26"/></linearGradient>
+      <linearGradient id="nbRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb27a"/><stop offset=".45" stop-color="#f2641f"/><stop offset="1" stop-color="#8a2c05"/></linearGradient></defs>
+    <rect x="60" y="28" width="340" height="196" rx="10" fill="url(#nbGlass)" stroke="#eef4ff" stroke-width="7"/>
+    <path d="M86 52 L176 52 L108 200 L86 200Z M196 52 L214 52 L146 200 L128 200Z" fill="#fff" opacity=".1"/>
+    <rect x="166" y="92" width="128" height="92" fill="none" stroke="#fff" stroke-width="6"/><rect x="60" y="212" width="340" height="14" rx="6" fill="#d9e2f0"/>
+    <rect x="204" y="184" width="52" height="24" rx="4" fill="url(#nbRim)"/>
+    <ellipse cx="230" cy="208" rx="76" ry="14" fill="none" stroke="#8a2c05" stroke-width="7"/>
+    <path d="${net}" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="4"/><path d="${net}" fill="none" stroke="#f8fbff" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M154 208 A76 14 0 0 0 306 208" fill="none" stroke="url(#nbRim)" stroke-width="8" stroke-linecap="round"/><path d="M162 213 A72 12 0 0 0 298 213" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.6"/>
+    ${xmas ? `<path d="M54 32 Q68 8 90 20 Q108 2 130 16 Q152 0 176 14 Q200 -2 226 12 Q252 -2 276 14 Q300 0 324 16 Q346 4 368 18 Q392 8 406 32 L406 38 L54 38Z" fill="url(#hdSnow)" stroke="#a9bcd8" stroke-width="1"/>
+      <path d="M74 38 q2 12 -1 20 M188 38 q2 14 -2 22 M340 38 q2 12 -1 18" stroke="#e8f3ff" stroke-width="3" stroke-linecap="round" opacity=".85"/>${hdStrand([[64, 42], [230, 42], [396, 42]], 36, 30, 1)}` : ''}</svg>`;
+}
+function jerseySVG(xmas) {
+  const body = 'M62 18 C64 50 84 66 110 66 C136 66 156 50 158 18 L184 24 C184 72 194 100 210 116 L204 286 Q110 304 16 286 L10 116 C26 100 36 72 36 24Z';
+  const trim = xmas ? 'url(#nbCane)' : '#ffd9a8';
+  return `<svg viewBox="0 0 220 310"><defs><linearGradient id="nbCloth" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d1f0c"/><stop offset=".3" stop-color="#d9501c"/><stop offset=".62" stop-color="#f0702c"/><stop offset="1" stop-color="#8c270e"/></linearGradient>
+      <pattern id="nbCane" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="12" height="12" fill="#fbfbfd"/><rect width="5" height="12" fill="#e0182f"/></pattern>
+      <pattern id="nbMesh" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#000" opacity=".22"/></pattern></defs>
+    <path d="${body}" fill="url(#nbCloth)"/><path d="${body}" fill="url(#nbMesh)"/>
+    <path d="M60 90 Q52 180 58 286 M160 90 Q168 180 162 286" stroke="#000" stroke-opacity=".16" stroke-width="7" fill="none"/>
+    <path d="M62 18 C64 50 84 66 110 66 C136 66 156 50 158 18 M36 24 C36 72 26 100 10 116 M184 24 C184 72 194 100 210 116" fill="none" stroke="${trim}" stroke-width="9"/><path d="M16 280 Q110 298 204 280" fill="none" stroke="${trim}" stroke-width="9"/>
+    <text x="110" y="206" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="96" fill="#fff" stroke="#5a1605" stroke-width="5" paint-order="stroke">33</text></svg>`;
+}
+function basketballSVG(xmas) {
+  const seam = 'M100 10 V190 M10 100 H190 M36 36 C74 66 74 134 36 164 M164 36 C126 66 126 134 164 164';
+  return `<svg viewBox="-20 -60 240 270">${hdDefs()}<defs>
+      <radialGradient id="nbBall" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#ffb066"/><stop offset=".42" stop-color="#ee7a26"/><stop offset=".8" stop-color="#b54a0e"/><stop offset="1" stop-color="#5e2204"/></radialGradient>
+      <pattern id="nbDots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2" cy="2" r=".9" fill="#5e2204" opacity=".5"/></pattern><clipPath id="nbClip"><circle cx="100" cy="100" r="90"/></clipPath></defs>
+    <ellipse cx="106" cy="198" rx="84" ry="12" fill="url(#hdShadow)"/>
+    <g transform="rotate(-18 100 100)"><circle cx="100" cy="100" r="90" fill="url(#nbBall)"/><circle cx="100" cy="100" r="90" fill="url(#nbDots)"/>
+      <g clip-path="url(#nbClip)" fill="none"><path d="${seam}" stroke="#fff" stroke-opacity=".16" stroke-width="8"/><path d="${seam}" stroke="#23100a" stroke-width="5"/></g></g>
+    <ellipse cx="70" cy="58" rx="34" ry="20" fill="#fff" opacity=".18" transform="rotate(-32 70 58)"/><circle cx="100" cy="100" r="90" fill="none" stroke="#2b1006" stroke-opacity=".45" stroke-width="2"/>
+    ${xmas ? `<g transform="translate(28 14) rotate(-14 70 20) scale(.86)"><path d="M18 30 C34 -10 66 -48 112 -52 C138 -54 156 -40 160 -18 C146 -30 126 -28 114 -14 C104 -2 102 14 104 30 Z" fill="url(#hdVelvet)"/>
+      <path d="M44 -6 C64 -34 92 -46 118 -46" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/><rect x="4" y="20" width="128" height="30" rx="15" fill="url(#hdFur)" filter="url(#hdFluff)"/><circle cx="161" cy="-14" r="17" fill="url(#hdFur)" filter="url(#hdFluff)"/></g>` : ''}</svg>`;
+}
+THEMES.nba = xmas => `<div class="d-glow"></div><div class="d-pitch">${courtSVG()}</div><div class="d-item d-goal">${hoopSVG(xmas)}</div><div class="d-item d-flag d-jersey">${jerseySVG(xmas)}</div>
+    <div class="d-item d-ball">${basketballSVG(xmas)}</div>${xmas ? `<div class="d-item d-holly">${hollySVG()}</div>` : ''}`;
+;
 /* js/app/league.js */
-/* ---------- sport sections (Football, Hockey, American football, Baseball) and the Teams page ---------- */
-const SECTIONS = { epl: 'Football', nhl: 'Hockey', nfl: 'American football', mlb: 'Baseball' };
+/* ---------- sport sections (Football, Hockey, Basketball, American football, Baseball) and the Teams page ---------- */
+const SECTIONS = { epl: 'Football', nhl: 'Hockey', nba: 'Basketball', nfl: 'American football', mlb: 'Baseball' };
 const GAMES_KEY = 'gp-games';
 const SPORT_ICON = {
   epl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M16 10l4.5-1.5M14.5 14.5l2.5 4M9.5 14.5 7 18.5M8 10 3.5 8.5"/></svg>',
   nhl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3l6 13.5q.6 1.5 2.2 1.5H19"/><path d="M19 3l-6 13.5q-.6 1.5-2.2 1.5H5"/><ellipse cx="12" cy="20.5" rx="3.2" ry="1.2" fill="currentColor"/></svg>',
+  nba: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.8 5.5q4.6 6.5 0 13M18.2 5.5q-4.6 6.5 0 13"/></svg>',
   nfl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="5.5" transform="rotate(-45 12 12)"/><path d="m9 15 6-6M10.5 11.5l2 2M12 10l2 2M9 13l2 2"/></svg>',
   mlb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7 4.5q3.5 7.5 0 15M17 4.5q-3.5 7.5 0 15"/><path d="m7.6 7.5 1.4-.6M8.4 10.5l1.5-.3M8.4 13.5l1.5.3M7.6 16.5l1.4.6M16.4 7.5 15 6.9M15.6 10.5l-1.5-.3M15.6 13.5l-1.5.3M16.4 16.5 15 17.1"/></svg>'
 };
@@ -9268,12 +9326,12 @@ const cn = k => CIPHERS[k]?.short || k;
 // the numbers a person brings to the game: next milestone, current total, next season number, age, jersey
 function personNumbers(p, sport) {
   const N = [], add = (n, what, main, rec) => { n = +n; if (Number.isInteger(n) && n > 0) N.push({ n, what, main: !!main, rec: !!rec, unit }); };
-  const unit = p.role === 'coach' ? 'win' : p.gw != null && p.gw !== '' ? 'win' : sport === 'mlb' ? 'home run' : 'goal';
+  const unit = p.role === 'coach' ? 'win' : p.gw != null && p.gw !== '' ? 'win' : sport === 'mlb' ? 'home run' : sport === 'nba' ? 'point' : 'goal';
   const total = p.role === 'coach' ? p.cw : p.gw != null && p.gw !== '' ? p.gw : p.ga;
   if (total !== '' && total != null && +total >= 0 && !(p.role === 'player' && +p.ga === 0 && (p.gw == null || p.gw === ''))) {
     add(+total + 1, `next career ${unit} is his ${ord(+total + 1)}`, true, true); N[N.length - 1].goalNo = true; add(+total, `on ${total} career ${unit}s`, false, true);
   }
-  if (p.role === 'player' && +p.gs >= 0 && p.gs !== '' && p.gs != null && !(p.gw != null && p.gw !== '')) add(+p.gs + 1, `next goal is his ${ord(+p.gs + 1)} of the season`, false, true);
+  if (p.role === 'player' && +p.gs >= 0 && p.gs !== '' && p.gs != null && !(p.gw != null && p.gw !== '')) { const nba = sport === 'nba'; add(+p.gs + 1, `next ${unit} is his ${ord(+p.gs + 1)} of the season`, nba, true); if (nba) { N[N.length - 1].goalNo = true; N[N.length - 1].season = true; } }
   if (p.born) { const b = stD(p.born), g = stD(S.game.date); let a = g.getUTCFullYear() - b.getUTCFullYear(); if (g < new Date(Date.UTC(g.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate(), 12))) a--; add(a, `${a} years old`); }
   if (p.jersey) add(p.jersey, `wears ${p.jersey}`);
   // which game this is for him: career, against this opponent, at home / on the road (counts are games before this one)
@@ -9331,7 +9389,7 @@ function playerStories() {
       const score = links.reduce((s, l) => s + l.w, 0);
       if (links.some(l => l.r) && links.length >= 3 && score >= 5) { // a story must touch the record itself
         const m = nums.find(x => x.main), key = T.keys.find(([n]) => n === m.n);
-        out.push({ p, T, links: links.sort((a, b) => b.gn - a.gn || b.r - a.r || b.w - a.w), score, goal: links.filter(l => l.gn), game: links.filter(l => l.r && /\d(st|nd|rd|th) (career |home |road )?game.*: /.test(l.t) && !/↔/.test(l.t)).sort((a, b) => b.w - a.w)[0], head: `${p.name} can ${m.unit === 'win' ? 'earn' : m.unit === 'home run' ? 'hit' : 'score'} career ${m.unit} ${m.n}${key ? ` (${key[1]})` : ''}` });
+        out.push({ p, T, links: links.sort((a, b) => b.gn - a.gn || b.r - a.r || b.w - a.w), score, goal: links.filter(l => l.gn), game: links.filter(l => l.r && /\d(st|nd|rd|th) (career |home |road )?game.*: /.test(l.t) && !/↔/.test(l.t)).sort((a, b) => b.w - a.w)[0], head: `${p.name} can ${m.unit === 'win' ? 'earn' : m.unit === 'home run' ? 'hit' : 'score'} ${m.season ? 'season' : 'career'} ${m.unit} ${m.n}${key ? ` (${key[1]})` : ''}` });
       }
     }
   }
@@ -9375,6 +9433,7 @@ function firstScorerStories() {
   return out.sort((a, b) => b.score - a.score);
 }
 function firstHTML() {
+  if (S.game.sport === 'nba') return ''; // first-goal phrases are about goals
   let L = []; try { L = firstScorerStories(); } catch (e) {}
   if (!L.length) return '';
   return `<h3 class="pl-h">First goalscorer</h3><ul class="pl-list">${L.slice(0, 4).map(s => `<li class="pk-first"><span class="pl-k">First goal</span><div>
@@ -9750,7 +9809,7 @@ function swRecordHTML(sport) {
 /* js/app/today.js */
 /* ---------- Today: the landing page. The next game up, then every game of the coming day with its official pick,
    then the record. Picks come from OFFICIAL (frozen with the default settings), so nothing is decoded here. ---------- */
-const TODAY_SPORT_ORDER = ['nhl', 'epl', 'laliga', 'bundesliga', 'seriea', 'ligue1', 'eredivisie', 'nfl', 'mlb'];
+const TODAY_SPORT_ORDER = ['nhl', 'nba', 'epl', 'laliga', 'bundesliga', 'seriea', 'ligue1', 'eredivisie', 'nfl', 'mlb'];
 function todayKick(p) {
   const F = typeof OFFICIAL === 'object' && OFFICIAL[p.id]; if (F?.kick) return Date.parse(F.kick);
   const g = p.game || {}, m = /^(\d{1,2}):(\d{2})$/.exec(g.time || ''); if (!g.date) return NaN;
@@ -9948,7 +10007,7 @@ const decNow = () => R?.now || R;
 /* ---------- Live scores on Today: ESPN's public scoreboards (open to browsers), read every minute while a game on
    the page is being played. Only adds the score and status to the cards; picks and the decode never change. ---------- */
 const LIVE = {};
-const LIVE_PATHS = { nhl: ['hockey/nhl'], nfl: ['football/nfl'], mlb: ['baseball/mlb'],
+const LIVE_PATHS = { nhl: ['hockey/nhl'], nba: ['basketball/nba'], nfl: ['football/nfl'], mlb: ['baseball/mlb'],
   laliga: ['soccer/esp.1', 'soccer/esp.copa_del_rey', 'soccer/uefa.champions', 'soccer/uefa.europa'], bundesliga: ['soccer/ger.1', 'soccer/ger.dfb_pokal', 'soccer/uefa.champions', 'soccer/uefa.europa'],
   seriea: ['soccer/ita.1', 'soccer/ita.coppa_italia', 'soccer/uefa.champions', 'soccer/uefa.europa'], ligue1: ['soccer/fra.1', 'soccer/uefa.champions', 'soccer/uefa.europa'], eredivisie: ['soccer/ned.1', 'soccer/uefa.champions', 'soccer/uefa.europa'],
   epl: ['soccer/eng.1', 'soccer/eng.fa', 'soccer/eng.league_cup', 'soccer/ita.1', 'soccer/ger.1', 'soccer/esp.1', 'soccer/fra.1', 'soccer/uefa.champions', 'soccer/uefa.europa'] };

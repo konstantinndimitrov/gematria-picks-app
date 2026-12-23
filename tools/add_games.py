@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add one day's NHL and Premier League games to the site as match files.
+"""Add one day's NHL, NBA and football games to the site as match files.
 
     python tools/add_games.py                      # today (UTC), both leagues
     python tools/add_games.py --date 2026-12-14 --leagues epl
@@ -10,7 +10,7 @@
 - Adds the new files to index.html and bumps the ?v= cache number.
 - Prints the ids it wrote; with --github also hands them to the workflow.
 
-Data: NHL from api-web.nhle.com, Premier League from ESPN. Coaches, nicknames and
+Data: NHL from api-web.nhle.com, NBA and football from ESPN. Coaches, nicknames and
 cities come from the newest match file for each team, then js/data/leagues.js
 (NHL) and tools/teams.json. Finished games and past seasons are cached in .cache/.
 """
@@ -596,10 +596,134 @@ def epl_game(DATE, e, S, comp, confirmed, old, sp='epl'):
     return pid
 
 
+# ---------- NBA ----------
+ESPN_NBA = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba'
+NBA_STATS = ('https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete?region=us&lang=en&contentorigin=espn'
+             '&isqualified=false&page=1&limit=700&sort=offensive.avgPoints%3Adesc&season={}&seasontype=2')
+NBA_PLAYERS = 8  # per team: the healthy players with the highest scoring average
+
+
+def nba_day(DATE, force, no_new=False):
+    """One day's NBA games. ESPN files a game under its US Eastern date; its timestamps are UTC, so every date is converted."""
+    y = int(DATE[:4]) + (int(DATE[5:7]) >= 9)  # ESPN names a season by the year it ends in
+    et = lambda u: local(utc_of(u), 'et')[0].strftime('%Y-%m-%d')
+    day = lambda d: get(f"{ESPN_NBA}/scoreboard?dates={d.replace('-', '')}").get('events', [])
+    evs = [e for e in day(DATE) if e['season']['type'] in (2, 3) and et(e['date']) == DATE and e['competitions'][0].get('timeValid', True)]
+    sides = lambda e: {c['homeAway']: c for c in e['competitions'][0]['competitors']}
+    todo = []
+    for e in evs:
+        c = sides(e); old = existing('nba', DATE, c['home']['team']['displayName'], c['away']['team']['displayName'])
+        if (old and not force) or (not old and no_new) or e['competitions'][0]['status']['type']['state'] != 'pre':
+            continue
+        todo.append(e)
+    if not todo:
+        return []
+    prev = (dt.date.fromisoformat(DATE) - dt.timedelta(1)).isoformat()
+    busy = {c['team']['id'] for e in day(prev) if e['competitions'][0]['status']['type']['state'] in ('pre', 'in') and et(e['date']) == prev
+            and e['competitions'][0]['status']['type'].get('name') not in ('STATUS_POSTPONED', 'STATUS_CANCELED') for c in e['competitions'][0]['competitors']}
+    lg = open(os.path.join(ROOT, 'js', 'data', 'leagues.js'), encoding='utf8').read()
+    LG = json.loads(lg[lg.index('{'):lg.index(';\n')])['nba']['teams']
+    ready = []
+    for e in todo:
+        c = sides(e); late = [c[s]['team']['displayName'] for s in ('home', 'away') if c[s]['team']['id'] in busy]
+        if late:  # last night's game not final yet: its result would be missing from the records
+            print(f"{e['name']}: waiting, {', '.join(late)} still playing {prev}")
+        elif any(c[s]['team']['displayName'] not in LG for s in c):
+            print(f"{e['name']}: not two NBA teams, skipped")
+        else:
+            ready.append(e)
+    if not ready:
+        return []
+    ids = sorted({c['team']['id'] for e in ready for c in e['competitions'][0]['competitors']})
+
+    def sched(tid):  # finished regular-season games, oldest first (the NBA Cup final does not count in the standings)
+        out = []
+        for se in (y - 2, y - 1, y):
+            for x in get(f'{ESPN_NBA}/teams/{tid}/schedule?season={se}&seasontype=2', keep=se != y)['events']:
+                c = x['competitions'][0]
+                if not c['status']['type'].get('completed') or any('Cup Championship' in (n.get('headline') or '') for n in c.get('notes', [])):
+                    continue
+                me = next(q for q in c['competitors'] if q['team']['id'] == tid); op = next(q for q in c['competitors'] if q['team']['id'] != tid)
+                sc = lambda q: int(q['score']['value'])
+                if sc(me) != sc(op) and et(x['date']) < DATE:
+                    out.append({'date': et(x['date']), 'se': se, 'r': 'W' if sc(me) > sc(op) else 'L', 'ha': me['homeAway'], 'opp': op['team']['id'], 'oppName': fold(op['team']['displayName']),
+                                'score': f'{sc(me)}-{sc(op)}', 'neutral': bool(c.get('neutralSite'))})
+        return tid, sorted(out, key=lambda x: x['date'])
+    SCH = dict(pmap(sched, ids, 4))
+    ROS = dict(pmap(lambda t: (t, get(f'{ESPN_NBA}/teams/{t}/roster')['athletes']), ids, 4))
+    st = get(NBA_STATS.format(y)); names = {c['name']: c['names'] for c in st['categories']}; STAT = {}
+    for r in st['athletes']:
+        v = {k: x for c in r['categories'] for k, x in zip(names[c['name']], c['values'])}
+        STAT[r['athlete']['id']] = (int(v['points']), int(v['gamesPlayed']), v['avgPoints'])
+    AT = {r[0]: r for r in ALLTIME['nba']['clubs']}; CO = ALLTIME['nba']['coaches']
+    PK = ['name', 'role', 'aliases', 'side', 'jersey', 'born', 'gs', 'ga', 'gsVs', 'gaVs', 'gsVenue', 'gaVenue', 'gp', 'gpVs', 'tallies', 'lastGoal', 'lastVs', 'lastHome', 'lastAway', 'lastOther', 'signed', 'debut', 'firstGoal', 'gpClub', 'gsClub', 'careerDebut']
+    made = []
+    for e in ready:
+        cp = e['competitions'][0]; c = sides(e); hid, aid = c['home']['team']['id'], c['away']['team']['id']
+        NAME = {t: fold(c[s]['team']['displayName']) for s, t in (('home', hid), ('away', aid))}; hn, an = NAME[hid], NAME[aid]
+        wl = lambda L: (sum(x['r'] == 'W' for x in L), sum(x['r'] == 'L' for x in L))
+        cur = {t: [x for x in SCH[t] if x['se'] == y] for t in (hid, aid)}
+        espn = lambda sd, k: next((r['summary'] for r in c[sd].get('records', []) if r.get('type') == k), '')
+        # counted results must agree with ESPN's own standings, or the game waits for the next run
+        off = [NAME[t] for sd, t in (('home', hid), ('away', aid)) if e['season']['type'] == 2 and espn(sd, 'total') and '%d-%d' % wl(cur[t]) != espn(sd, 'total')]
+        if off:
+            print(f"{e['name']}: waiting, counted record differs from ESPN's for {', '.join(off)}")
+            continue
+        lt, tz = local(utc_of(e['date']), 'et'); tm = lt.strftime('%H:%M')
+        venue = fold(cp.get('venue', {}).get('fullName') or '') or LG[hn]['venue']
+        if key(venue) == key(LG[hn]['venue']):
+            venue = LG[hn]['venue']
+        lastd = lambda t, r, opp=None, ha=None: next((x['date'] for x in reversed(SCH[t]) if x['r'] == r and (opp is None or x['opp'] == opp) and (ha is None or (x['ha'] == ha and not x['neutral']))), '')
+        people, recs, runs, chosen = [], [], [], {}
+        for sd, t in (('home', hid), ('away', aid)):
+            li = LG[NAME[t]]; base = CO.get(li['coach']); since = [x for x in cur[t] if x['date'] >= li['hired']]
+            p = {'name': li['coach'], 'role': 'coach', 'side': sd, 'born': li['born'], 'signed': li['hired']}
+            if base:
+                p.update(cg=base[0] + len(since), cw=base[1] + wl(since)[0])
+            people.append(p)
+        for sd, t in (('home', hid), ('away', aid)):
+            out = lambda a: any((i.get('status') or '').lower() == 'out' for i in a.get('injuries', []))
+            sq = sorted([a for a in ROS[t] if a['id'] in STAT and a.get('dateOfBirth') and not out(a)], key=lambda a: -STAT[a['id']][2])[:NBA_PLAYERS]
+            chosen[sd] = sq
+            for a in sq:
+                p = {x: '' for x in PK}; pts, gp, _ = STAT[a['id']]
+                p.update(name=fold(a['displayName']), role='player', side=sd, jersey=int(a['jersey']) if str(a.get('jersey', '')).isdigit() else '', born=a['dateOfBirth'][:10], gs=pts, gp='')
+                people.append(p)
+        rec = lambda sd, who, sp, w, l: {'side': sd, 'who': who, 'split': sp, 'w': w, 'd': '', 'l': l, 'o': '', 't': '', 'pts': ''}
+        rows = (('home', hid, 'at home'), ('away', aid, 'on the road'))
+        recs = [rec(sd, NAME[t], 'season', *wl(cur[t])) for sd, t, _ in rows]
+        for sd, t, sp in rows:
+            v = espn(sd, 'home' if sd == 'home' else 'road')
+            if re.fullmatch(r'\d+-\d+', v):
+                recs.append(rec(sd, NAME[t], sp, *map(int, v.split('-'))))
+        for sd, t, _ in rows:  # franchise all-time regular-season record: the table to the end of last season plus this season
+            r = AT[NAME[t]]; w, l = wl(cur[t]); recs.append(rec(sd, NAME[t], 'all-time', r[1] + w, r[2] + l))
+        for sd, t, _ in rows:
+            k = streaks(cur[t]); runs.append({'side': sd, 'who': NAME[t], 'wins': k['wins'], 'losses': k['losses']})
+
+        def team(t, o):
+            ti = team_info('nba', NAME[t]); L = cur[t]; ha = 'home' if t == hid else 'away'
+            return {'name': NAME[t], 'aliases': ti['aliases'], 'city': ti['city'], 'firstGame': L[0]['date'] if L else '', 'lastWin': lastd(t, 'W'), 'lastLoss': lastd(t, 'L'), 'lastDraw': '',
+                    'lastWinVs': lastd(t, 'W', o), 'lastLossVs': lastd(t, 'L', o), 'lastDrawVs': '', 'lastWinVsVenue': lastd(t, 'W', o, ha), 'lastLossVsVenue': lastd(t, 'L', o, ha)}
+        form = lambda t: ', '.join(f"{x['r']} {x['score']} {'vs' if x['ha'] == 'home' else 'at'} {x['oppName']}" for x in cur[t][-3:])
+        lm = next((x for x in reversed(SCH[hid]) if x['opp'] == aid), None)
+        notes = (f"NBA, {dayname(DATE)} {clock(tm)} ET at {venue}. {hn} {'%d-%d' % wl(cur[hid])}; last three: {form(hid)}. {an} {'%d-%d' % wl(cur[aid])}; last three: {form(aid)}. "
+                 + (f"Last meeting: {hn} {'won' if lm['r'] == 'W' else 'lost'} {lm['score']} on {dayname(lm['date'])[4:]}. " if lm else f"No regular-season meeting found since {y - 3}-{(y - 2) % 100:02d}. ")
+                 + f"Players are each team's {NBA_PLAYERS} best scorers by average who are on the roster and not listed as out; the starting line-ups were not checked. "
+                 f"Season points, shirts and birthdays are from ESPN; career points are not filled. Records and result dates are counted from ESPN's regular-season results (head-to-head dates cover {y - 3}-{(y - 2) % 100:02d} onward; the NBA Cup final does not count). "
+                 "All-time franchise records and coach career records are Wikipedia's to the end of 2025-26 plus this season. Added automatically by the daily job.")
+        old = existing('nba', DATE, hn, an); pid = old['id'] if old else re.sub(r'[^a-z0-9]+', '-', f'{hn} {an}'.lower()).strip('-') + '-' + DATE
+        game = {'sport': 'nba', 'date': DATE, 'time': tm, 'tz': tz, 'moonOverride': '', 'custom': {'draws': False, 'ptsWin': 0, 'ptsDraw': 0, 'stat': 'points'},
+                'home': team(hid, aid), 'away': team(aid, hid), 'phrases': [venue], 'people': people, 'records': recs, 'streaks': runs, 'keyDates': [], 'numbers': []}
+        write(pid, f'{hn} vs {an} · {dayname(DATE)}', notes, game)
+        made.append(pid)
+    return made
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--date', default='', help='YYYY-MM-DD, default today (UTC)')
-    ap.add_argument('--leagues', default='nhl,' + ','.join(FOOTBALL))
+    ap.add_argument('--leagues', default='nhl,nba,' + ','.join(FOOTBALL))
     ap.add_argument('--force', action='store_true', help='rebuild games that already have a file')
     ap.add_argument('--github', action='store_true', help='write the ids to $GITHUB_OUTPUT')
     ap.add_argument('--refresh-only', action='store_true', help='only swap in line-ups, add no new games')
@@ -610,7 +734,7 @@ def main():
     for lg in a.leagues.split(','):
         try:
             hand = {k.strip(): [int(x) for x in v.split(',')] for k, v in (p.split('=') for p in a.lineup.split(';') if '=' in p)}
-            made += nhl_day(DATE, a.force, a.refresh_only, hand) if lg == 'nhl' else epl_day(DATE, a.force, a.refresh_only, lg) if lg in FOOTBALL else []
+            made += nhl_day(DATE, a.force, a.refresh_only, hand) if lg == 'nhl' else nba_day(DATE, a.force, a.refresh_only) if lg == 'nba' else epl_day(DATE, a.force, a.refresh_only, lg) if lg in FOOTBALL else []
             if lg == 'nhl' and not a.date:  # games after midnight UTC belong to yesterday's NHL date
                 made += nhl_day((dt.date.fromisoformat(DATE) - dt.timedelta(1)).isoformat(), False, True)
         except Exception as e:  # one league failing must not block the other

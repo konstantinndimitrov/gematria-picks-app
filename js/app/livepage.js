@@ -2,7 +2,7 @@
    league chips so your game is one tap away. Games we decoded show the pick next to the score (and ✓/✗ once
    final); tapping one opens its decode. Refreshes every 30 s while a game is on, else every 2 min. ---------- */
 const LV_LEAGUES = [ // our sport key, ESPN path
-  ['nhl', 'hockey/nhl'], ['epl', 'soccer/eng.1'], ['laliga', 'soccer/esp.1'], ['bundesliga', 'soccer/ger.1'], ['seriea', 'soccer/ita.1'],
+  ['nhl', 'hockey/nhl'], ['nba', 'basketball/nba'], ['epl', 'soccer/eng.1'], ['laliga', 'soccer/esp.1'], ['bundesliga', 'soccer/ger.1'], ['seriea', 'soccer/ita.1'],
   ['ligue1', 'soccer/fra.1'], ['eredivisie', 'soccer/ned.1'], ['nfl', 'football/nfl'], ['mlb', 'baseball/mlb']];
 const LV = { day: 0, lg: 'all', data: {}, at: {}, t: null, busy: false };
 try { LV.lg = localStorage.getItem('gp-live-lg') || 'all'; } catch (e) {}

@@ -616,5 +616,127 @@
    "aliases": "Tricolores, Willem II Tilburg",
    "city": "Tilburg, Netherlands"
   }
+ },
+ "nba": {
+  "Atlanta Hawks": {
+   "aliases": "Hawks",
+   "city": "Atlanta, Georgia"
+  },
+  "Boston Celtics": {
+   "aliases": "Celtics",
+   "city": "Boston, Massachusetts"
+  },
+  "Brooklyn Nets": {
+   "aliases": "Nets",
+   "city": "Brooklyn, New York"
+  },
+  "Charlotte Hornets": {
+   "aliases": "Hornets",
+   "city": "Charlotte, North Carolina"
+  },
+  "Chicago Bulls": {
+   "aliases": "Bulls",
+   "city": "Chicago, Illinois"
+  },
+  "Cleveland Cavaliers": {
+   "aliases": "Cavaliers, Cavs",
+   "city": "Cleveland, Ohio"
+  },
+  "Dallas Mavericks": {
+   "aliases": "Mavericks, Mavs",
+   "city": "Dallas, Texas"
+  },
+  "Denver Nuggets": {
+   "aliases": "Nuggets",
+   "city": "Denver, Colorado"
+  },
+  "Detroit Pistons": {
+   "aliases": "Pistons",
+   "city": "Detroit, Michigan"
+  },
+  "Golden State Warriors": {
+   "aliases": "Warriors, Dubs",
+   "city": "San Francisco, California"
+  },
+  "Houston Rockets": {
+   "aliases": "Rockets",
+   "city": "Houston, Texas"
+  },
+  "Indiana Pacers": {
+   "aliases": "Pacers",
+   "city": "Indianapolis, Indiana"
+  },
+  "LA Clippers": {
+   "aliases": "Clippers, Los Angeles Clippers",
+   "city": "Los Angeles, California"
+  },
+  "Los Angeles Lakers": {
+   "aliases": "Lakers",
+   "city": "Los Angeles, California"
+  },
+  "Memphis Grizzlies": {
+   "aliases": "Grizzlies, Grizz",
+   "city": "Memphis, Tennessee"
+  },
+  "Miami Heat": {
+   "aliases": "Heat",
+   "city": "Miami, Florida"
+  },
+  "Milwaukee Bucks": {
+   "aliases": "Bucks",
+   "city": "Milwaukee, Wisconsin"
+  },
+  "Minnesota Timberwolves": {
+   "aliases": "Timberwolves, Wolves",
+   "city": "Minneapolis, Minnesota"
+  },
+  "New Orleans Pelicans": {
+   "aliases": "Pelicans, Pels",
+   "city": "New Orleans, Louisiana"
+  },
+  "New York Knicks": {
+   "aliases": "Knicks, Knickerbockers",
+   "city": "New York, New York"
+  },
+  "Oklahoma City Thunder": {
+   "aliases": "Thunder, OKC",
+   "city": "Oklahoma City, Oklahoma"
+  },
+  "Orlando Magic": {
+   "aliases": "Magic",
+   "city": "Orlando, Florida"
+  },
+  "Philadelphia 76ers": {
+   "aliases": "76ers, Sixers",
+   "city": "Philadelphia, Pennsylvania"
+  },
+  "Phoenix Suns": {
+   "aliases": "Suns",
+   "city": "Phoenix, Arizona"
+  },
+  "Portland Trail Blazers": {
+   "aliases": "Trail Blazers, Blazers",
+   "city": "Portland, Oregon"
+  },
+  "Sacramento Kings": {
+   "aliases": "Kings",
+   "city": "Sacramento, California"
+  },
+  "San Antonio Spurs": {
+   "aliases": "Spurs",
+   "city": "San Antonio, Texas"
+  },
+  "Toronto Raptors": {
+   "aliases": "Raptors, Raps",
+   "city": "Toronto, Ontario"
+  },
+  "Utah Jazz": {
+   "aliases": "Jazz",
+   "city": "Salt Lake City, Utah"
+  },
+  "Washington Wizards": {
+   "aliases": "Wizards",
+   "city": "Washington, D.C."
+  }
  }
 }

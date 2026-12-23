@@ -46,6 +46,18 @@ def nhl(p, cache):
             return {'id': p['id'], 'h': g['homeTeam']['score'], 'a': g['awayTeam']['score'], 'scorers': sc}
     return None
 
+def nba(p, cache):
+    k = ('nba', p['date'])
+    if k not in cache: cache[k] = get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={p['date'].replace('-', '')}").get('events', [])
+    for e in cache[k]:
+        c = e['competitions'][0]; t = {x['homeAway']: x for x in c['competitors']}
+        if not (same(t['home']['team']['displayName'], p['home']) and same(t['away']['team']['displayName'], p['away'])): continue
+        if not c['status']['type'].get('completed') or c['status']['type'].get('state') != 'post': return None
+        # everyone scores in basketball, so the "scorer" of a game is whoever had the most points in it
+        L = [(float(x['value']), x['athlete']['displayName']) for s in t.values() for l in s.get('leaders', []) if l['name'] == 'points' for x in l['leaders']]
+        return {'id': p['id'], 'h': int(t['home']['score']), 'a': int(t['away']['score']), 'scorers': [n for v, n in L if v == max(q[0] for q in L)]}
+    return None
+
 def soccer(p, cache):
     for lg in SOCCER:
         k = (lg, p['date'])
@@ -66,10 +78,10 @@ def main():
     src = open(RES, encoding='utf-8').read()
     have = set(re.findall(r'"id": "([^"]+)"', src))
     today = (datetime.now(timezone.utc) + timedelta(hours=2)).strftime('%Y-%m-%d')  # Sofia
-    todo = [p for p in presets() if p['id'] not in have and p['date'] < today and p['sport'] in ('nhl', 'epl', 'laliga', 'bundesliga', 'seriea', 'ligue1', 'eredivisie')]
+    todo = [p for p in presets() if p['id'] not in have and p['date'] < today and p['sport'] in ('nhl', 'nba', 'epl', 'laliga', 'bundesliga', 'seriea', 'ligue1', 'eredivisie')]
     cache, new, wait = {}, [], []
     for p in sorted(todo, key=lambda p: (p['date'], p['id'])):
-        r = nhl(p, cache) if p['sport'] == 'nhl' else soccer(p, cache)
+        r = nhl(p, cache) if p['sport'] == 'nhl' else nba(p, cache) if p['sport'] == 'nba' else soccer(p, cache)
         (new if r else wait).append(r or p['id'])
     if new:
         i = src.rindex(']'); body = src[:i].rstrip()

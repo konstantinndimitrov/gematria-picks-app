@@ -21,6 +21,8 @@ function animateIn(root) {
 function stagger(root, sel) { if (!root || motionOff()) return; root.querySelectorAll(sel).forEach((el, i) => { el.classList.remove('rise'); if (i >= 8) return; el.style.setProperty('--i', i < 3 ? i : 2 + (i - 2) * 0.8); void el.offsetWidth; el.classList.add('rise'); }); }
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const one = st => st === 'goals' ? 'goal' : st.replace(/s$/, '');
+// everyone scores in basketball, so there the scorer pick is the game's top scorer
+const scorerWord = (sport = S.game.sport) => sport === 'nba' ? 'Top scorer' : 'Scorer';
 const pc = x => `${Math.round(x * 100)}%`;
 const nm = side => S.game[side]?.name || (side === 'home' ? 'Home' : 'Away');
 const OC = { home: 'var(--home)', draw: 'var(--draw)', away: 'var(--away)' };
