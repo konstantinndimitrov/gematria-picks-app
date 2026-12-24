@@ -204,7 +204,9 @@ const TRACK_RESULTS = [
   {"id": "minnesota-wild-los-angeles-kings-2026-12-22", "h": 3, "a": 9, "scorers": ["Adrian Kempe", "Quinn Hughes", "Andre Lee", "Joel Armia", "Marcus Foligno", "Alex Laferriere", "Zach Bogosian", "Quinton Byfield", "Corey Perry", "Artemi Panarin"]},
   {"id": "nashville-predators-winnipeg-jets-2026-12-22", "h": 2, "a": 3, "scorers": ["Kyle Connor", "Morgan Barron", "Ryan O'Reilly", "Nino Niederreiter"]},
   {"id": "anaheim-ducks-vegas-golden-knights-2026-12-22", "h": 3, "a": 1, "scorers": ["Cutter Gauthier", "Tomas Hertl", "Leo Carlsson"]},
-  {"id": "seattle-kraken-san-jose-sharks-2026-12-22", "h": 2, "a": 5, "scorers": ["Chandler Stephenson", "Jacob Trouba", "Jordan Eberle", "Macklin Celebrini", "Kiefer Sherwood", "Will Smith"]}
+  {"id": "seattle-kraken-san-jose-sharks-2026-12-22", "h": 2, "a": 5, "scorers": ["Chandler Stephenson", "Jacob Trouba", "Jordan Eberle", "Macklin Celebrini", "Kiefer Sherwood", "Will Smith"]},
+  {"id": "atlanta-hawks-detroit-pistons-2026-12-23", "h": 129, "a": 102, "scorers": ["Luguentz Dort"]},
+  {"id": "washington-wizards-cleveland-cavaliers-2026-12-23", "h": 112, "a": 125, "scorers": ["Kyshawn George", "James Harden"]}
 ];
 ;
 /* js/data/strong.js */
