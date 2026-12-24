@@ -100,7 +100,7 @@ function tmBoardRows() {
   const { all } = todayGames(), days = tmDays(all); if (!days.includes(TM.day)) TM.day = days.find(d => d >= tmLocal(Date.now())) || days[days.length - 1] || '';
   const L = all.filter(x => tmLocal(x.t) === TM.day), lgs = [...new Set(L.map(x => x.p.game.sport || 'epl'))]; if (TM.lg !== 'all' && !lgs.includes(TM.lg)) TM.lg = 'all';
   const sig = mySig(), rows = L.filter(x => TM.lg === 'all' || (x.p.game.sport || 'epl') === TM.lg).map(x => {
-    const g = x.p.game, pk = todayPick(x), sw = g.sport === 'nhl' && typeof swRead === 'function' ? swRead(x.p.id) : null, r = gmResult(x.p.id), won = r ? (r.h > r.a ? 'home' : r.a > r.h ? 'away' : 'draw') : null;
+    const g = x.p.game, pk = todayPick(x), sw = typeof swRead === 'function' ? swRead(x.p.id) : null, r = gmResult(x.p.id), won = r ? (r.h > r.a ? 'home' : r.a > r.h ? 'away' : 'draw') : null;
     return { x, g, pk, sw, r, won, best: tmBest.get(x.p.id + sig) };
   });
   const key = { time: a => a.x.t, match: a => a.g.home.name, pick: a => a.pk?.label || '~', share: a => -(a.pk?.share || 0), sw: a => -(a.sw?.share || 0), best: a => -(a.best?.v || 0), res: a => a.won ? (a.pk?.top === a.won ? 0 : 1) : 2 }[TM.sort];
@@ -117,7 +117,7 @@ function tmBoard(el) {
     <div class="tm-scroll tm-pad">${graded.length ? `<p class="tm-note">Closest result was right in ${hit} of ${graded.length} finished games.</p>` : ''}${rows.length ? `<div class="tm-tw"><table class="tm-t"><thead><tr>${th('time', 'Time')}${th('match', 'Match')}${th('pick', 'Pick')}${th('share', 'Share', 'r')}${rows.some(a => a.sw) ? th('sw', 'Strong winner') : ''}${th('best', 'Strongest link')}${graded.length || rows.some(a => a.r) ? th('res', 'Result') : ''}</tr></thead><tbody>${rows.map(a => `<tr>
       <td>${todayTime(a.x.t)}</td><td><button type="button" class="open" data-today="${esc(a.x.p.id)}">${esc(a.g.home.name)} vs ${esc(a.g.away.name)}</button>${a.g.sport === 'nhl' ? ['home', 'away'].filter(s => GE.playedYesterday(a.g)[s]).map(s => `<small>${esc(a.g[s].name)} played the day before</small>`).join('') : ''}</td>
       <td>${a.pk ? `${esc(a.pk.label)}<small>${a.pk.lean ? 'Pick' : 'Pass'}</small>` : 'Not decoded'}</td><td class="r">${a.pk ? pc(a.pk.share) : ''}</td>
-      ${rows.some(b => b.sw) ? `<td>${a.sw ? `${esc(a.g[a.sw.top].name)}<small>${pc(a.sw.share)}${a.sw.sure ? ', strong' : ''}</small>` : ''}</td>` : ''}
+      ${rows.some(b => b.sw) ? `<td>${a.sw ? `${esc(a.sw.top === 'draw' ? 'Draw' : a.g[a.sw.top].name)}<small>${pc(a.sw.share)}${a.sw.sure ? ', strong' : ''}</small>` : ''}</td>` : ''}
       <td class="lk">${a.best ? `${esc(a.best.t)}<small>${esc(cap(a.best.hit))}</small>` : '<small>Reading…</small>'}</td>
       ${graded.length || rows.some(b => b.r) ? `<td>${a.r ? `${a.r.h}-${a.r.a}${a.pk ? `<small class="${a.pk.top === a.won ? 'tm-ok">Right' : 'tm-no">Wrong'}</small>` : ''}` : ''}</td>` : ''}</tr>`).join('')}</tbody></table></div>` : '<p class="tm-note">No games on this day.</p>'}</div>`;
   el.querySelector('.tm-scroll').scrollTop = pos; if (f) el.querySelector(`[data-tm-sort="${f}"]`)?.focus({ preventScroll: true });

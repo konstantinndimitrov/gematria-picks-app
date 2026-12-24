@@ -25,6 +25,13 @@ for k, v in mine.items():
         main[k] = v
 open(op, 'w', encoding='utf8', newline='\n').write(head + json.dumps(dict(sorted(main.items())), ensure_ascii=False, indent=1) + ';\n')
 
+hp, kp = os.path.join(ROOT, 'data', 'pick-history.json'), os.path.join(keep, 'pick-history.json')  # earlier picks: both runs' lists
+if os.path.exists(kp):
+    hist = json.load(open(hp, encoding='utf8')) if os.path.exists(hp) else {}
+    for k, v in json.load(open(kp, encoding='utf8')).items():
+        have = {x['at'] for x in hist.get(k, [])}; hist[k] = sorted(hist.get(k, []) + [x for x in v if x['at'] not in have], key=lambda x: x['at'])
+    json.dump(dict(sorted(hist.items())), open(hp, 'w', encoding='utf8', newline='\n'), ensure_ascii=False, indent=0)
+
 tp = os.path.join(ROOT, 'js', 'data', 'track-results.js')
 head, rows = body(tp, '[', ']')
 _, mine = body(os.path.join(keep, 'track-results.js'), '[', ']')

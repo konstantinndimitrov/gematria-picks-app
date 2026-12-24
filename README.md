@@ -26,3 +26,10 @@ There is no build step. The browser loads each file directly, so a change only t
 ## Rules for scripts
 
 All scripts share one global scope (classic `<script>` tags, not modules). Code that runs straight away while a file loads may only use files loaded before it. Start-up work that needs everything loaded goes into `BOOT` (in `js/app/util.js`), and `main.js` runs it.
+
+## Changing the rules
+
+1. The picks carry a rules version (`js/data/rules.js`), so every version has its own record.
+2. A change that moves picks has to pass `tools/rule_test.py`: 4,316 past games, compared with the current version, luck and the home team. On a pull request that touches `js/engine/` GitHub runs it in about three minutes; save its `pending` file in `data/rule-tests/`.
+3. `python tools/rules.py bump "what changed"` makes it the next version. Without a clear gain, or within 14 days of the last version, it asks for a reason (`--why`).
+4. Every pull request runs `tools/site_check.py`: saved picks untouched, joined files up to date, rules unchanged or bumped, every page opens in all three looks, and cards, Setup and Decode agree. Merge only when it passes.

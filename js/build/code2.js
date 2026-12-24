@@ -598,6 +598,434 @@ const SW_DATA = {
  }
 };
 ;
+/* js/data/strong-football.js */
+/* Strong winner (football), written by tools/strong_football.py: p = home, draw and away shares, at = when it was saved (null: worked out later). */
+const SWF_DATA = {
+ "season": {
+  "n": 119,
+  "k": 95,
+  "games": 895
+ },
+ "games": {
+  "1-fc-union-berlin-tsg-hoffenheim-2026-12-20": {
+   "p": [
+    0.2875,
+    0.2764,
+    0.4361
+   ],
+   "at": null
+  },
+  "alaves-elche-2026-12-20": {
+   "p": [
+    0.5074,
+    0.266,
+    0.2266
+   ],
+   "at": null
+  },
+  "arsenal-manchester-united-2026-12-20": {
+   "p": [
+    0.6866,
+    0.2089,
+    0.1045
+   ],
+   "at": null
+  },
+  "aston-villa-crystal-palace-2026-12-05": {
+   "p": [
+    0.6259,
+    0.2324,
+    0.1417
+   ],
+   "at": null
+  },
+  "aston-villa-everton-2026-12-02": {
+   "p": [
+    0.521,
+    0.2609,
+    0.218
+   ],
+   "at": null
+  },
+  "atalanta-napoli-2026-12-20": {
+   "p": [
+    0.3694,
+    0.2807,
+    0.3498
+   ],
+   "at": null
+  },
+  "athletic-club-real-betis-2026-12-21": {
+   "p": [
+    0.3811,
+    0.2833,
+    0.3356
+   ],
+   "at": null
+  },
+  "bournemouth-brighton-2026-12-02": {
+   "p": [
+    0.4315,
+    0.2752,
+    0.2933
+   ],
+   "at": null
+  },
+  "bournemouth-coventry-2026-12-19": {
+   "p": [
+    0.6766,
+    0.2124,
+    0.111
+   ],
+   "at": null
+  },
+  "bournemouth-hull-2026-12-05": {
+   "p": [
+    0.6116,
+    0.2352,
+    0.1531
+   ],
+   "at": null
+  },
+  "brentford-arsenal-2026-12-02": {
+   "p": [
+    0.2895,
+    0.2827,
+    0.4278
+   ],
+   "at": null
+  },
+  "brentford-newcastle-2026-12-19": {
+   "p": [
+    0.5392,
+    0.2598,
+    0.201
+   ],
+   "at": null
+  },
+  "brighton-ipswich-2026-12-20": {
+   "p": [
+    0.71,
+    0.1992,
+    0.0908
+   ],
+   "at": null
+  },
+  "celta-vigo-atletico-madrid-2026-12-20": {
+   "p": [
+    0.2444,
+    0.2692,
+    0.4864
+   ],
+   "at": null
+  },
+  "chelsea-aston-villa-2026-12-21": {
+   "p": [
+    0.3716,
+    0.282,
+    0.3464
+   ],
+   "at": null
+  },
+  "chelsea-crystal-palace-2026-12-02": {
+   "p": [
+    0.5552,
+    0.255,
+    0.1898
+   ],
+   "at": null
+  },
+  "coventry-aston-villa-2026-12-13": {
+   "p": [
+    0.2122,
+    0.264,
+    0.5238
+   ],
+   "at": null
+  },
+  "coventry-ipswich-2026-12-01": {
+   "p": [
+    0.4141,
+    0.2782,
+    0.3077
+   ],
+   "at": null
+  },
+  "deportivo-real-madrid-2026-12-20": {
+   "p": [
+    0.1011,
+    0.2084,
+    0.6905
+   ],
+   "at": null
+  },
+  "everton-liverpool-2026-11-29": {
+   "p": [
+    0.2648,
+    0.2744,
+    0.4608
+   ],
+   "at": null
+  },
+  "feyenoord-rotterdam-fc-twente-2026-12-20": {
+   "p": [
+    0.4435,
+    0.2752,
+    0.2813
+   ],
+   "at": null
+  },
+  "fiorentina-bologna-2026-12-20": {
+   "p": [
+    0.3102,
+    0.2787,
+    0.4111
+   ],
+   "at": null
+  },
+  "forest-chelsea-2026-11-27": {
+   "p": [
+    0.3999,
+    0.2796,
+    0.3206
+   ],
+   "at": null
+  },
+  "fulham-brentford-2026-12-12": {
+   "p": [
+    0.3121,
+    0.2776,
+    0.4104
+   ],
+   "at": null
+  },
+  "genoa-udinese-2026-12-20": {
+   "p": [
+    0.4737,
+    0.272,
+    0.2543
+   ],
+   "at": null
+  },
+  "getafe-levante-2026-12-20": {
+   "p": [
+    0.4077,
+    0.2765,
+    0.3158
+   ],
+   "at": null
+  },
+  "go-ahead-eagles-ajax-amsterdam-2026-12-20": {
+   "p": [
+    0.1658,
+    0.2425,
+    0.5918
+   ],
+   "at": null
+  },
+  "hull-nottingham-forest-2026-12-02": {
+   "p": [
+    0.3725,
+    0.2848,
+    0.3427
+   ],
+   "at": null
+  },
+  "hull-tottenham-2026-12-14": {
+   "p": [
+    0.4064,
+    0.2805,
+    0.3131
+   ],
+   "at": null
+  },
+  "ipswich-aston-villa-2026-11-28": {
+   "p": [
+    0.2244,
+    0.2679,
+    0.5077
+   ],
+   "at": null
+  },
+  "ipswich-newcastle-2026-12-12": {
+   "p": [
+    0.2728,
+    0.2763,
+    0.451
+   ],
+   "at": null
+  },
+  "leeds-coventry-2026-11-28": {
+   "p": [
+    0.5955,
+    0.2431,
+    0.1614
+   ],
+   "at": null
+  },
+  "leeds-fulham-2026-12-19": {
+   "p": [
+    0.4854,
+    0.271,
+    0.2435
+   ],
+   "at": null
+  },
+  "leeds-ipswich-2026-12-05": {
+   "p": [
+    0.6088,
+    0.2391,
+    0.152
+   ],
+   "at": null
+  },
+  "liverpool-leeds-2026-12-12": {
+   "p": [
+    0.5514,
+    0.2523,
+    0.1962
+   ],
+   "at": null
+  },
+  "liverpool-sunderland-2026-12-02": {
+   "p": [
+    0.6776,
+    0.2129,
+    0.1095
+   ],
+   "at": null
+  },
+  "liverpool-tottenham-2026-12-19": {
+   "p": [
+    0.6079,
+    0.2365,
+    0.1556
+   ],
+   "at": null
+  },
+  "man-city-chelsea-2026-12-12": {
+   "p": [
+    0.6297,
+    0.23,
+    0.1403
+   ],
+   "at": null
+  },
+  "man-city-leeds-2026-12-02": {
+   "p": [
+    0.6267,
+    0.2292,
+    0.1441
+   ],
+   "at": null
+  },
+  "man-utd-brentford-2026-11-28": {
+   "p": [
+    0.3939,
+    0.2752,
+    0.3309
+   ],
+   "at": null
+  },
+  "manchester-city-hull-2026-12-19": {
+   "p": [
+    0.6891,
+    0.2053,
+    0.1057
+   ],
+   "at": null
+  },
+  "nec-nijmegen-ado-den-haag-2026-12-20": {
+   "p": [
+    0.6689,
+    0.2152,
+    0.1158
+   ],
+   "at": null
+  },
+  "newcastle-man-utd-2026-12-02": {
+   "p": [
+    0.4276,
+    0.28,
+    0.2924
+   ],
+   "at": null
+  },
+  "nottingham-forest-everton-2026-12-20": {
+   "p": [
+    0.4448,
+    0.2752,
+    0.2801
+   ],
+   "at": null
+  },
+  "psv-eindhoven-pec-zwolle-2026-12-20": {
+   "p": [
+    0.8222,
+    0.1391,
+    0.0388
+   ],
+   "at": null
+  },
+  "rayo-vallecano-malaga-2026-12-20": {
+   "p": [
+    0.5957,
+    0.2415,
+    0.1628
+   ],
+   "at": null
+  },
+  "sc-cambuur-fc-groningen-2026-12-20": {
+   "p": [
+    0.3312,
+    0.2808,
+    0.388
+   ],
+   "at": null
+  },
+  "sc-freiburg-vfb-stuttgart-2026-12-20": {
+   "p": [
+    0.4316,
+    0.2806,
+    0.2878
+   ],
+   "at": null
+  },
+  "schalke-04-borussia-monchengladbach-2026-12-20": {
+   "p": [
+    0.3968,
+    0.2825,
+    0.3207
+   ],
+   "at": null
+  },
+  "sunderland-crystal-palace-2026-12-20": {
+   "p": [
+    0.4539,
+    0.2748,
+    0.2713
+   ],
+   "at": null
+  },
+  "torino-cagliari-2026-12-20": {
+   "p": [
+    0.4927,
+    0.269,
+    0.2383
+   ],
+   "at": null
+  },
+  "venezia-monza-2026-12-20": {
+   "p": [
+    0.3557,
+    0.2799,
+    0.3644
+   ],
+   "at": null
+  }
+ }
+};
+;
 /* js/data/officials.js */
 /* Referees and linesmen by match, written by tools/officials.py: [name, role, shirt number] */
 const OFFICIALS = {
@@ -940,6 +1368,20 @@ const COACH_COUNTS = {
  "Adam Caporn": {"t": "Washington Wizards", "g0": 0, "w0": 0, "pg": 0, "pw": 0},
  "Kenny Atkinson": {"t": "Cleveland Cavaliers", "g0": 308, "w0": 118, "pg": 32, "pw": 14},
  "Jon Cooper": {"t": "Tampa Bay Lightning", "g0": 0, "w0": 0, "pg": 162, "pw": 91}
+};
+;
+/* js/data/rules.js */
+/* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
+   to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
+const RULES = {
+ "v": 1,
+ "log": [
+  {
+   "v": 1,
+   "date": "2026-12-24",
+   "what": "First numbered version: the rules as they stood on 24 Dec 2026"
+  }
+ ]
 };
 ;
 /* js/data/official.js */
@@ -6546,7 +6988,7 @@ function renderTracker() {
   LW = ruleWeightsOf(learn()); // the weights in use: every sport together
   const st = learn(sel === 'all' ? undefined : PK), conf = S.set.ruleConf !== false;
   const mr = $('myRec'); if (mr && typeof myRecordHTML === 'function') mr.innerHTML = myRecordHTML(sel);
-  const swBox = $('swRec'); if (swBox) swBox.innerHTML = swRecordHTML(sel);
+  const swBox = $('swRec'); if (swBox) swBox.innerHTML = swRecordHTML(sel) + rulesRecordHTML(sel);
   const done = PK.filter(p => p.result), leaned = done.filter(p => p.lean), hits = leaned.filter(p => p.lean === p.result).length;
   const sp = PK.filter(p => p.scorer && p.scored != null), sh = sp.filter(p => p.scored).length;
   $('kpis').innerHTML = [[leaned.length ? `${hits} of ${leaned.length}` : '–', 'Picks right'], [sp.length ? `${sh} of ${sp.length}` : '–', 'Scorer picks right']]
@@ -8227,7 +8669,7 @@ function dxVerdictHTML(R, c) {
       <b class="num" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b></button>`; }).join('');
   const leg = order.map(o => `<span class="dx-lg" style="--c:${OC[o]}"><i></i>${esc(R.outcomes[o].label)}</span>`).join('');
   return `<div class="dx-verdict">
-    <div class="h-stat dx-pick"><span class="dx-k">${lead ? GEO.yantra(OC[R.lean]) : ''}${lead ? 'Pick' : 'Closest'}</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
+    <div class="h-stat dx-pick"><span class="dx-k">${lead ? GEO.yantra(OC[R.lean]) : ''}${pickWord({ outs: R.outs, pass: !lead })}</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
     <div class="dx-bar" role="group" aria-label="Share of the decode">${seg}</div>
     <div class="dx-legend">${leg}</div>
   </div>`;
@@ -9835,7 +10277,7 @@ function tmBoardRows() {
   const { all } = todayGames(), days = tmDays(all); if (!days.includes(TM.day)) TM.day = days.find(d => d >= tmLocal(Date.now())) || days[days.length - 1] || '';
   const L = all.filter(x => tmLocal(x.t) === TM.day), lgs = [...new Set(L.map(x => x.p.game.sport || 'epl'))]; if (TM.lg !== 'all' && !lgs.includes(TM.lg)) TM.lg = 'all';
   const sig = mySig(), rows = L.filter(x => TM.lg === 'all' || (x.p.game.sport || 'epl') === TM.lg).map(x => {
-    const g = x.p.game, pk = todayPick(x), sw = g.sport === 'nhl' && typeof swRead === 'function' ? swRead(x.p.id) : null, r = gmResult(x.p.id), won = r ? (r.h > r.a ? 'home' : r.a > r.h ? 'away' : 'draw') : null;
+    const g = x.p.game, pk = todayPick(x), sw = typeof swRead === 'function' ? swRead(x.p.id) : null, r = gmResult(x.p.id), won = r ? (r.h > r.a ? 'home' : r.a > r.h ? 'away' : 'draw') : null;
     return { x, g, pk, sw, r, won, best: tmBest.get(x.p.id + sig) };
   });
   const key = { time: a => a.x.t, match: a => a.g.home.name, pick: a => a.pk?.label || '~', share: a => -(a.pk?.share || 0), sw: a => -(a.sw?.share || 0), best: a => -(a.best?.v || 0), res: a => a.won ? (a.pk?.top === a.won ? 0 : 1) : 2 }[TM.sort];
@@ -9852,7 +10294,7 @@ function tmBoard(el) {
     <div class="tm-scroll tm-pad">${graded.length ? `<p class="tm-note">Closest result was right in ${hit} of ${graded.length} finished games.</p>` : ''}${rows.length ? `<div class="tm-tw"><table class="tm-t"><thead><tr>${th('time', 'Time')}${th('match', 'Match')}${th('pick', 'Pick')}${th('share', 'Share', 'r')}${rows.some(a => a.sw) ? th('sw', 'Strong winner') : ''}${th('best', 'Strongest link')}${graded.length || rows.some(a => a.r) ? th('res', 'Result') : ''}</tr></thead><tbody>${rows.map(a => `<tr>
       <td>${todayTime(a.x.t)}</td><td><button type="button" class="open" data-today="${esc(a.x.p.id)}">${esc(a.g.home.name)} vs ${esc(a.g.away.name)}</button>${a.g.sport === 'nhl' ? ['home', 'away'].filter(s => GE.playedYesterday(a.g)[s]).map(s => `<small>${esc(a.g[s].name)} played the day before</small>`).join('') : ''}</td>
       <td>${a.pk ? `${esc(a.pk.label)}<small>${a.pk.lean ? 'Pick' : 'Pass'}</small>` : 'Not decoded'}</td><td class="r">${a.pk ? pc(a.pk.share) : ''}</td>
-      ${rows.some(b => b.sw) ? `<td>${a.sw ? `${esc(a.g[a.sw.top].name)}<small>${pc(a.sw.share)}${a.sw.sure ? ', strong' : ''}</small>` : ''}</td>` : ''}
+      ${rows.some(b => b.sw) ? `<td>${a.sw ? `${esc(a.sw.top === 'draw' ? 'Draw' : a.g[a.sw.top].name)}<small>${pc(a.sw.share)}${a.sw.sure ? ', strong' : ''}</small>` : ''}</td>` : ''}
       <td class="lk">${a.best ? `${esc(a.best.t)}<small>${esc(cap(a.best.hit))}</small>` : '<small>Reading…</small>'}</td>
       ${graded.length || rows.some(b => b.r) ? `<td>${a.r ? `${a.r.h}-${a.r.a}${a.pk ? `<small class="${a.pk.top === a.won ? 'tm-ok">Right' : 'tm-no">Wrong'}</small>` : ''}` : ''}</td>` : ''}</tr>`).join('')}</tbody></table></div>` : '<p class="tm-note">No games on this day.</p>'}</div>`;
   el.querySelector('.tm-scroll').scrollTop = pos; if (f) el.querySelector(`[data-tm-sort="${f}"]`)?.focus({ preventScroll: true });
@@ -10779,12 +11221,16 @@ function watchHeadline() {
 }
 ;
 /* js/app/strong.js */
-/* ---------- Strong winner (NHL): a plain reading next to the decode, with no gematria in it ----------
+/* ---------- Strong winner (NHL and football): a plain reading next to the decode, with no gematria in it ----------
    tools/strong.py rates every team from final scores (team strength, goal difference, record, who played yesterday,
    home ice) and saves the home team's share of each prepared match before the start (js/data/strong.js). A winner is
-   named only from 65%. It never touches the decode, its shares, its picks or its record. */
+   named only from 65%. It never touches the decode, its shares, its picks or its record.
+   Football works the same way from tools/strong_football.py (js/data/strong-football.js: home, draw and away shares). */
 const SW_SURE = 0.65, SW_TEST = { k: 347, n: 495 }; // 2023-24 to 2025-26, each season tested with weights learned from the other two
+const SWF_TEST = { k: 1355, n: 1863 }; // football, six leagues, 2021-22 to 2025-26, each season tested with weights learned from the other four
 function swRead(id) {
+  const f = typeof SWF_DATA === 'object' ? SWF_DATA.games[id] : null;
+  if (f) { const share = Math.max(...f.p); return { top: ['home', 'draw', 'away'][f.p.indexOf(share)], share, sure: share >= SW_SURE, saved: !!f.at }; }
   const x = typeof SW_DATA === 'object' ? SW_DATA.games[id] : null; if (!x) return null;
   const top = x.p >= 0.5 ? 'home' : 'away', share = Math.max(x.p, 1 - x.p);
   return { top, share, sure: share >= SW_SURE, saved: !!x.at };
@@ -10797,24 +11243,40 @@ function swCardHTML(x, pk) {
   return `<div class="td-sr td-sw"><span class="td-k">Strong winner</span><b>${esc(g[r.top]?.name || g[r.top])}</b><span class="td-pc">${Math.round(r.share * 100)}%</span></div>`;
 }
 function swDecodeHTML(R, g) {
-  if (g.sport !== 'nhl') return '';
+  if (g.sport !== 'nhl' && !isFootball(g.sport)) return '';
   const p = PRESETS.find(p => p.game?.date === g.date && p.game.home?.name === g.home?.name && p.game.away?.name === g.away?.name), r = p && swRead(p.id); if (!r?.sure) return '';
   const name = esc(g[r.top].name), pct = Math.floor(r.share * 100 + (r.sure ? 0.5 : 0));
   return `<div class="h-stat sr-stat"><dt>Strong winner</dt><dd>${name} <span class="num">${pct}%</span></dd></div>`;
 }
-// its own track record: picks saved before the start, then the season so far and the three test seasons
+// its own track record: picks saved before the start, then the season so far and the test seasons
 function swRecordHTML(sport) {
-  if ((sport && sport !== 'all' && sport !== 'nhl') || typeof SW_DATA !== 'object') return '';
+  const all = !sport || sport === 'all', out = [];
+  if ((all || sport === 'nhl') && typeof SW_DATA === 'object') out.push(swTable('NHL', SW_DATA, SW_TEST, '22 Dec 2026', 'Seasons 2023-24 to 2025-26'));
+  if ((all || isFootball(sport)) && typeof SWF_DATA === 'object') out.push(swTable('football', SWF_DATA, SWF_TEST, '24 Dec 2026', 'Seasons 2021-22 to 2025-26'));
+  return out.join('');
+}
+function swTable(name, data, test, from, seasons) {
   const res = new Map((typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS : []).map(r => [r.id, r])); let n = 0, k = 0;
-  for (const id of Object.keys(SW_DATA.games)) {
+  for (const id of Object.keys(data.games)) {
     const r = swRead(id); if (!r.sure || !r.saved) continue;
     let t = res.get(id); const L = typeof LIVE === 'object' && LIVE[id]; if (!t && L?.state === 'post') t = { h: L.hs, a: L.as };
-    if (!t || t.h === t.a) continue; n++; if ((t.h > t.a ? 'home' : 'away') === r.top) k++;
+    if (!t || (name === 'NHL' && t.h === t.a)) continue; n++; if ((t.h > t.a ? 'home' : t.a > t.h ? 'away' : 'draw') === r.top) k++;
   }
-  const s = SW_DATA.season, row = (l, k, n) => `<tr><td>${l}</td><td class="num"><b>${n ? `${k} of ${n}` : 'None yet'}</b></td><td class="num">${n ? Math.round(k / n * 100) + '%' : ''}</td></tr>`;
-  return `<details class="more"><summary>Strong winner, NHL</summary><div class="more-in">
+  const s = data.season, row = (l, k, n) => `<tr><td>${l}</td><td class="num"><b>${n ? `${k} of ${n}` : 'None yet'}</b></td><td class="num">${n ? Math.round(k / n * 100) + '%' : ''}</td></tr>`;
+  return `<details class="more"><summary>Strong winner, ${name}</summary><div class="more-in">
     <div class="scroll"><table class="my-t"><thead><tr><th>Picks at 65% or more</th><th>Right</th><th></th></tr></thead><tbody>
-      ${row('Saved before the start, from 22 Dec 2026', k, n)}${row('This season, every NHL game', s.k, s.n)}${row('Seasons 2023-24 to 2025-26', SW_TEST.k, SW_TEST.n)}</tbody></table></div></div></details>`;
+      ${row(`Saved before the start, from ${from}`, k, n)}${row(name === 'NHL' ? 'This season, every NHL game' : 'This season, all six leagues', s.k, s.n)}${row(seasons, test.k, test.n)}</tbody></table></div></div></details>`;
+}
+// the official picks counted apart for each set of rules (js/data/rules.js), so a rule change never hides in one total
+function rulesRecordHTML(sport) {
+  if (typeof RULES !== 'object' || typeof OFFICIAL !== 'object') return '';
+  const by = new Map(); for (const r of TRACK_RESULTS) {
+    const o = OFFICIAL[r.id], p = o?.proj && PRESETS.find(p => p.id === r.id); if (!p || (sport && sport !== 'all' && sectionOf(p.game.sport) !== sport)) continue;
+    const v = o.v || 0, x = by.get(v) || by.set(v, [0, 0]).get(v), won = r.h > r.a ? 'home' : r.a > r.h ? 'away' : 'draw'; x[1]++; x[0] += pickTop(o, 10) === won;
+  }
+  const rows = [...new Set([RULES.v, ...by.keys()])].sort((a, b) => b - a).map(v => { const [k, n] = by.get(v) || [0, 0], w = RULES.log.find(x => x.v === v);
+    return `<tr><td>${v ? `Version ${v}${w ? `, from ${new Date(w.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}` : 'Before versions, rules changed often'}</td><td class="num"><b>${n ? `${k} of ${n}` : 'None yet'}</b></td><td class="num">${n ? Math.round(k / n * 100) + '%' : ''}</td></tr>`; });
+  return `<details class="more"><summary>Official picks by rules version</summary><div class="more-in"><div class="scroll"><table class="my-t"><thead><tr><th>Rules</th><th>Top pick right</th><th></th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div></details>`;
 }
 ;
 /* js/app/today.js */

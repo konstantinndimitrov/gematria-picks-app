@@ -1,0 +1,41 @@
+# The test every rule change has to pass (tools/rule_test.py): 4,316 past games decoded with the changed code, split into
+# parts that run side by side. The verdict is in the run's summary; the file "pending" goes to data/rule-tests/ before a bump.
+name: Rule test
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['js/engine/**', 'tools/rule_test.py', 'tools/harness.html', '.github/workflows/rule-test.yml']
+permissions:
+  contents: read
+concurrency:
+  group: rule-test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/rule_test.py --part ${{ matrix.n }} parts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.n }}
+          path: parts
+  verdict:
+    needs: part
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+          merge-multiple: true
+      - run: python3 tools/rule_test.py --join parts | tee out.txt && (echo '```'; cat out.txt; echo '```') >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pending
+          path: data/rule-tests/pending.json

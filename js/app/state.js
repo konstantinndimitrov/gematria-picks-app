@@ -15,6 +15,7 @@ const MIX_GAP = 10, MIX_Z = 0;
 const mixedOf = E => { if (typeof E?.pass === 'boolean') return E.pass; if (!E?.proj || !E.outs || E.outs.length < 2) return false; const r = E.outs.slice().sort((a, b) => E.proj[b] - E.proj[a]), z = E.z?.[r[0]];
   return (E.proj[r[0]] - E.proj[r[1]]) * 100 < MIX_GAP || (z != null && z < MIX_Z); };
 const passTag = E => `<span class="td-mixed">${typeof E?.pass === 'boolean' ? 'Pass' : 'Mixed'}</span>`;
-const pickWord = E => E?.pass === true ? 'Closest' : 'Pick';
+// football (three results) reads worse than guessing so far, so its picks say so until the record is better
+const pickWord = E => E?.outs?.includes('draw') ? 'Experimental' : E?.pass === true ? 'Closest' : 'Pick';
 const pickTop = (E, gap) => { const r = E.outs.slice().sort((a, b) => E.proj[b] - E.proj[a]), gp = E.gap ?? gap ?? 10;
   return r[0] === 'draw' && r.length > 1 && (E.proj.draw - E.proj[r[1]]) * 100 < gp ? r[1] : r[0]; };
