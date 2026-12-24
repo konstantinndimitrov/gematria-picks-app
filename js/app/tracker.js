@@ -24,7 +24,7 @@ function renderTracker() {
   LW = ruleWeightsOf(learn()); // the weights in use: every sport together
   const st = learn(sel === 'all' ? undefined : PK), conf = S.set.ruleConf !== false;
   const mr = $('myRec'); if (mr && typeof myRecordHTML === 'function') mr.innerHTML = myRecordHTML(sel);
-  const swBox = $('swRec'); if (swBox) swBox.innerHTML = swRecordHTML(sel);
+  const swBox = $('swRec'); if (swBox) swBox.innerHTML = swRecordHTML(sel) + rulesRecordHTML(sel);
   const done = PK.filter(p => p.result), leaned = done.filter(p => p.lean), hits = leaned.filter(p => p.lean === p.result).length;
   const sp = PK.filter(p => p.scorer && p.scored != null), sh = sp.filter(p => p.scored).length;
   $('kpis').innerHTML = [[leaned.length ? `${hits} of ${leaned.length}` : '–', 'Picks right'], [sp.length ? `${sh} of ${sp.length}` : '–', 'Scorer picks right']]

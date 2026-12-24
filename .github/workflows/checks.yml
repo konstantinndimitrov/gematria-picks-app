@@ -1,0 +1,20 @@
+# Runs before a change goes live: saved picks untouched, joined files up to date, the rules unchanged unless they got a
+# new version, every page opens in all three looks, and cards, Setup and Decode agree (tools/site_check.py).
+name: Checks
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 tools/site_check.py --base origin/main

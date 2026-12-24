@@ -27,7 +27,7 @@ const CHECK = `(ids, date) => {
         flag: noClearRead(r) || '', score: r.scorePick?.label || '', scorer: r.scorerPick?.name || '',
         solid: r.scorers.filter(s => s.solid && s !== r.scorerPick).map(s => s.name).join(', '), players: r.scorers.length,
         kick: new Date(Date.parse(S.game.date + 'T' + (S.game.time || '12:00') + ':00Z') - (+S.game.tz || 0) * 3600000).toISOString(),
-        off: { outs: r.outs, labels: Object.fromEntries(r.outs.map(o => [o, r.outcomes[o].label])), proj: Object.fromEntries(r.outs.map(o => [o, +r.outcomes[o].proj.toFixed(3)])), gap: DEF_SET.drawGap ?? 10,
+        off: { v: typeof RULES === 'object' ? RULES.v : 0, outs: r.outs, labels: Object.fromEntries(r.outs.map(o => [o, r.outcomes[o].label])), proj: Object.fromEntries(r.outs.map(o => [o, +r.outcomes[o].proj.toFixed(3)])), gap: DEF_SET.drawGap ?? 10,
           z: Object.fromEntries(r.outs.map(o => [o, +r.outcomes[o].z.toFixed(3)])), lean: r.lean || null, pass: !!r.pass, fav: favOfRaw(Object.fromEntries(r.outs.map(o => [o, r.outcomes[o].raw])), r.outs), scorePick: r.scorePick?.label || null, scorer: r.scorerPick?.name || null,
           solid: r.scorers.filter(s => s.solid && s !== r.scorerPick).map(s => s.name) } };
     } catch (e) { ok = false; res[p.id] = 'ERROR ' + e.message; }

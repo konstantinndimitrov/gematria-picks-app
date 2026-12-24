@@ -1,0 +1,73 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>harness</title>
+<!-- Runs one job inside the real app and posts the answer back to tools/headless.py. Jobs: season, sample, site. -->
+<script>sessionStorage.setItem('gpFxSeen', '1');</script>
+<iframe id="app" style="width:1240px;height:860px;border:0"></iframe>
+<script>
+const q = Object.fromEntries(new URLSearchParams(location.search)), wait = ms => new Promise(r => setTimeout(r, ms));
+const post = x => fetch('/save?n=' + q.n, { method: 'POST', body: JSON.stringify(x) });
+const open_ = url => new Promise(r => { const f = document.getElementById('app'); f.onload = () => setTimeout(() => r(f.contentWindow), 400); f.src = url; });
+// top-level const/let of the app are only reachable from code evaluated inside it
+const PREP = `(m, starts) => { const g = loadGame(cleanGame(clone(m.game))); return { g, st: officialSettings(g, 300, starts) }; }`; // default settings, nothing learned
+// the engine runs in background threads, the same way the site decodes Today's games, so page animations never slow it down
+async function pool(w, list) {
+  const prep = w.eval(PREP), top = w.eval('pickTop'), src = new URL([...w.document.querySelectorAll('script[src*="js/build/code1"]')][0].src).href;
+  const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null; try { const X = GE.analyze(e.data.g, e.data.st); if (!X.error && X.outs) r = { outs: X.outs, lean: X.lean || null, proj: Object.fromEntries(X.outs.map(o => [o, +X.outcomes[o].proj.toFixed(4)])) }; } catch (x) {} postMessage(r); };`;
+  const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' })), out = Array(list.length).fill(null); let i = 0;
+  await Promise.all(Array.from({ length: +q.threads || 2 }, () => new Promise((ok, no) => {
+    const k = new Worker(url); let at = -1;
+    const next = () => { if (i >= list.length) { k.terminate(); ok(); return; } at = i++; const [m, starts] = list[at]; if (!m) { next(); return; } k.postMessage(JSON.parse(JSON.stringify(prep(m, starts)))); };
+    k.onmessage = e => { const r = e.data; if (r) out[at] = { top: top(r, 10), lean: r.lean, proj: r.proj }; next(); };
+    k.onerror = e => no(new Error('worker: ' + e.message)); next();
+  })));
+  return out;
+}
+const file = f => fetch('../data/seasons/' + f).then(r => r.json()).then(o => { const ms = o.matches; return { ms, starts: [ms.reduce((a, m) => !a || m.game.date < a ? m.game.date : a, '')] }; });
+const L = { home: 'h', draw: 'd', away: 'a' };
+const JOBS = {
+  // every match from..to of one season as three letters: result, top pick, clear pick (- when none)
+  async season() {
+    const w = await open_('../index.html#calc'), { ms, starts } = await file(q.file), part = ms.slice(+q.from, +q.to), t = performance.now();
+    const X = await pool(w, part.map(m => [m, starts]));
+    return { total: ms.length, ms: Math.round((performance.now() - t) / part.length), rows: part.map((m, i) => {
+      const r = m.result, x = X[i]; return (r.home > r.away ? 'h' : r.home < r.away ? 'a' : m.game.custom?.draws ? 'd' : '-') + (x ? L[x.top] + (L[x.lean] || '-') : '--'); }) };
+  },
+  // the fixed sample of games: any moved share means the rules changed
+  async sample() {
+    const S = await fetch('../data/rules-sample.json').then(r => r.json()), w = await open_('../index.html#calc'), files = {}, list = [], keys = [];
+    for (const [f, i] of S.games) { files[f] = files[f] || await file(f); keys.push(f + '#' + i); list.push([files[f].ms[i], files[f].starts]); }
+    const find = w.eval('id => PRESETS.find(p => p.id === id)'); for (const id of S.ids) { keys.push(id); list.push([find(id), []]); }
+    const X = await pool(w, list); return Object.fromEntries(keys.map((k, i) => [k, X[i]]));
+  },
+  // every page of one look opens without an error, and a game shows the same pick on its card, in Setup and on Decode
+  async site() {
+    const w = await open_('../index.html?look=' + q.look + '#today'), bad = [], E = s => w.eval(s);
+    for (let i = 0; i < 240 && E('typeof myBusy !== "undefined" && !!myBusy'); i++) await wait(500);
+    await wait(500);
+    const pages = E('VIEWS'), seen = [];
+    for (const v of pages) {
+      const n = w.__errs.length; w.location.hash = v; await wait(700);
+      for (const e of w.__errs.slice(n)) bad.push(`${v}: ${e}`);
+      if (E('view') !== v) bad.push(`${v}: did not open`);
+      const over = w.document.documentElement.scrollWidth - w.innerWidth; if (over > 2) bad.push(`${v}: ${over}px too wide`);
+      seen.push(v);
+    }
+    const games = E(`(() => {
+      const T = todayGames(), list = [...T.list, ...T.all.filter(x => x.F && x.t < Date.now() && !T.list.includes(x)).sort((a, b) => b.t - a.t).slice(0, 12)], out = [], keep = S.game;
+      for (const x of list) {
+        const c = todayPick(x); if (!c) { out.push([x.p.id, null, null, null]); continue; }
+        S.game = loadGame(clone(x.p.game)); const D = lockR(GE.analyze(S.game, engineSettings()), S.game), t = pickTop({ outs: D.outs, proj: Object.fromEntries(D.outs.map(o => [o, D.outcomes[o].proj])) }, S.set.drawGap ?? 10), K = pkPick(x.p);
+        out.push([x.p.id, c.top + ' ' + c.share.toFixed(3), t + ' ' + D.outcomes[t].proj.toFixed(3), K ? pickTop(K, S.set.drawGap ?? 10) + ' ' + K.proj[pickTop(K, S.set.drawGap ?? 10)].toFixed(3) : null]);
+      }
+      S.game = keep; return out; })()`);
+    for (const [id, c, d, s] of games) {
+      const same = (a, b) => !a || !b || (a.split(' ')[0] === b.split(' ')[0] && Math.abs(a.split(' ')[1] - b.split(' ')[1]) < 0.006);
+      if (!same(c, d)) bad.push(`${id}: card says ${c}, Decode says ${d}`); if (!same(c, s)) bad.push(`${id}: card says ${c}, Setup says ${s}`);
+    }
+    if (w.__errs.length && !bad.length) bad.push(...w.__errs);
+    return { look: q.look, pages: seen.length, games: games.length, bad: [...new Set(bad)] };
+  }
+};
+JOBS[q.job]().then(post, e => post({ error: String(e && e.stack || e) }));
+</script>

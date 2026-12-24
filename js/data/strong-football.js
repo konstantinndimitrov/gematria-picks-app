@@ -1,0 +1,426 @@
+/* Strong winner (football), written by tools/strong_football.py: p = home, draw and away shares, at = when it was saved (null: worked out later). */
+const SWF_DATA = {
+ "season": {
+  "n": 119,
+  "k": 95,
+  "games": 895
+ },
+ "games": {
+  "1-fc-union-berlin-tsg-hoffenheim-2026-12-20": {
+   "p": [
+    0.2875,
+    0.2764,
+    0.4361
+   ],
+   "at": null
+  },
+  "alaves-elche-2026-12-20": {
+   "p": [
+    0.5074,
+    0.266,
+    0.2266
+   ],
+   "at": null
+  },
+  "arsenal-manchester-united-2026-12-20": {
+   "p": [
+    0.6866,
+    0.2089,
+    0.1045
+   ],
+   "at": null
+  },
+  "aston-villa-crystal-palace-2026-12-05": {
+   "p": [
+    0.6259,
+    0.2324,
+    0.1417
+   ],
+   "at": null
+  },
+  "aston-villa-everton-2026-12-02": {
+   "p": [
+    0.521,
+    0.2609,
+    0.218
+   ],
+   "at": null
+  },
+  "atalanta-napoli-2026-12-20": {
+   "p": [
+    0.3694,
+    0.2807,
+    0.3498
+   ],
+   "at": null
+  },
+  "athletic-club-real-betis-2026-12-21": {
+   "p": [
+    0.3811,
+    0.2833,
+    0.3356
+   ],
+   "at": null
+  },
+  "bournemouth-brighton-2026-12-02": {
+   "p": [
+    0.4315,
+    0.2752,
+    0.2933
+   ],
+   "at": null
+  },
+  "bournemouth-coventry-2026-12-19": {
+   "p": [
+    0.6766,
+    0.2124,
+    0.111
+   ],
+   "at": null
+  },
+  "bournemouth-hull-2026-12-05": {
+   "p": [
+    0.6116,
+    0.2352,
+    0.1531
+   ],
+   "at": null
+  },
+  "brentford-arsenal-2026-12-02": {
+   "p": [
+    0.2895,
+    0.2827,
+    0.4278
+   ],
+   "at": null
+  },
+  "brentford-newcastle-2026-12-19": {
+   "p": [
+    0.5392,
+    0.2598,
+    0.201
+   ],
+   "at": null
+  },
+  "brighton-ipswich-2026-12-20": {
+   "p": [
+    0.71,
+    0.1992,
+    0.0908
+   ],
+   "at": null
+  },
+  "celta-vigo-atletico-madrid-2026-12-20": {
+   "p": [
+    0.2444,
+    0.2692,
+    0.4864
+   ],
+   "at": null
+  },
+  "chelsea-aston-villa-2026-12-21": {
+   "p": [
+    0.3716,
+    0.282,
+    0.3464
+   ],
+   "at": null
+  },
+  "chelsea-crystal-palace-2026-12-02": {
+   "p": [
+    0.5552,
+    0.255,
+    0.1898
+   ],
+   "at": null
+  },
+  "coventry-aston-villa-2026-12-13": {
+   "p": [
+    0.2122,
+    0.264,
+    0.5238
+   ],
+   "at": null
+  },
+  "coventry-ipswich-2026-12-01": {
+   "p": [
+    0.4141,
+    0.2782,
+    0.3077
+   ],
+   "at": null
+  },
+  "deportivo-real-madrid-2026-12-20": {
+   "p": [
+    0.1011,
+    0.2084,
+    0.6905
+   ],
+   "at": null
+  },
+  "everton-liverpool-2026-11-29": {
+   "p": [
+    0.2648,
+    0.2744,
+    0.4608
+   ],
+   "at": null
+  },
+  "feyenoord-rotterdam-fc-twente-2026-12-20": {
+   "p": [
+    0.4435,
+    0.2752,
+    0.2813
+   ],
+   "at": null
+  },
+  "fiorentina-bologna-2026-12-20": {
+   "p": [
+    0.3102,
+    0.2787,
+    0.4111
+   ],
+   "at": null
+  },
+  "forest-chelsea-2026-11-27": {
+   "p": [
+    0.3999,
+    0.2796,
+    0.3206
+   ],
+   "at": null
+  },
+  "fulham-brentford-2026-12-12": {
+   "p": [
+    0.3121,
+    0.2776,
+    0.4104
+   ],
+   "at": null
+  },
+  "genoa-udinese-2026-12-20": {
+   "p": [
+    0.4737,
+    0.272,
+    0.2543
+   ],
+   "at": null
+  },
+  "getafe-levante-2026-12-20": {
+   "p": [
+    0.4077,
+    0.2765,
+    0.3158
+   ],
+   "at": null
+  },
+  "go-ahead-eagles-ajax-amsterdam-2026-12-20": {
+   "p": [
+    0.1658,
+    0.2425,
+    0.5918
+   ],
+   "at": null
+  },
+  "hull-nottingham-forest-2026-12-02": {
+   "p": [
+    0.3725,
+    0.2848,
+    0.3427
+   ],
+   "at": null
+  },
+  "hull-tottenham-2026-12-14": {
+   "p": [
+    0.4064,
+    0.2805,
+    0.3131
+   ],
+   "at": null
+  },
+  "ipswich-aston-villa-2026-11-28": {
+   "p": [
+    0.2244,
+    0.2679,
+    0.5077
+   ],
+   "at": null
+  },
+  "ipswich-newcastle-2026-12-12": {
+   "p": [
+    0.2728,
+    0.2763,
+    0.451
+   ],
+   "at": null
+  },
+  "leeds-coventry-2026-11-28": {
+   "p": [
+    0.5955,
+    0.2431,
+    0.1614
+   ],
+   "at": null
+  },
+  "leeds-fulham-2026-12-19": {
+   "p": [
+    0.4854,
+    0.271,
+    0.2435
+   ],
+   "at": null
+  },
+  "leeds-ipswich-2026-12-05": {
+   "p": [
+    0.6088,
+    0.2391,
+    0.152
+   ],
+   "at": null
+  },
+  "liverpool-leeds-2026-12-12": {
+   "p": [
+    0.5514,
+    0.2523,
+    0.1962
+   ],
+   "at": null
+  },
+  "liverpool-sunderland-2026-12-02": {
+   "p": [
+    0.6776,
+    0.2129,
+    0.1095
+   ],
+   "at": null
+  },
+  "liverpool-tottenham-2026-12-19": {
+   "p": [
+    0.6079,
+    0.2365,
+    0.1556
+   ],
+   "at": null
+  },
+  "man-city-chelsea-2026-12-12": {
+   "p": [
+    0.6297,
+    0.23,
+    0.1403
+   ],
+   "at": null
+  },
+  "man-city-leeds-2026-12-02": {
+   "p": [
+    0.6267,
+    0.2292,
+    0.1441
+   ],
+   "at": null
+  },
+  "man-utd-brentford-2026-11-28": {
+   "p": [
+    0.3939,
+    0.2752,
+    0.3309
+   ],
+   "at": null
+  },
+  "manchester-city-hull-2026-12-19": {
+   "p": [
+    0.6891,
+    0.2053,
+    0.1057
+   ],
+   "at": null
+  },
+  "nec-nijmegen-ado-den-haag-2026-12-20": {
+   "p": [
+    0.6689,
+    0.2152,
+    0.1158
+   ],
+   "at": null
+  },
+  "newcastle-man-utd-2026-12-02": {
+   "p": [
+    0.4276,
+    0.28,
+    0.2924
+   ],
+   "at": null
+  },
+  "nottingham-forest-everton-2026-12-20": {
+   "p": [
+    0.4448,
+    0.2752,
+    0.2801
+   ],
+   "at": null
+  },
+  "psv-eindhoven-pec-zwolle-2026-12-20": {
+   "p": [
+    0.8222,
+    0.1391,
+    0.0388
+   ],
+   "at": null
+  },
+  "rayo-vallecano-malaga-2026-12-20": {
+   "p": [
+    0.5957,
+    0.2415,
+    0.1628
+   ],
+   "at": null
+  },
+  "sc-cambuur-fc-groningen-2026-12-20": {
+   "p": [
+    0.3312,
+    0.2808,
+    0.388
+   ],
+   "at": null
+  },
+  "sc-freiburg-vfb-stuttgart-2026-12-20": {
+   "p": [
+    0.4316,
+    0.2806,
+    0.2878
+   ],
+   "at": null
+  },
+  "schalke-04-borussia-monchengladbach-2026-12-20": {
+   "p": [
+    0.3968,
+    0.2825,
+    0.3207
+   ],
+   "at": null
+  },
+  "sunderland-crystal-palace-2026-12-20": {
+   "p": [
+    0.4539,
+    0.2748,
+    0.2713
+   ],
+   "at": null
+  },
+  "torino-cagliari-2026-12-20": {
+   "p": [
+    0.4927,
+    0.269,
+    0.2383
+   ],
+   "at": null
+  },
+  "venezia-monza-2026-12-20": {
+   "p": [
+    0.3557,
+    0.2799,
+    0.3644
+   ],
+   "at": null
+  }
+ }
+};

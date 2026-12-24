@@ -38,14 +38,18 @@ if out['ok']:
     off = json.loads(s[s.index('{'):s.rindex('}') + 1]) if '{' in s else {}
     now = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S')
     frozen = []
+    hp = os.path.join(ROOT, 'data', 'pick-history.json'); hist = json.load(open(hp, encoding='utf8')) if os.path.exists(hp) else {}
     for pid, r in out['res'].items():
         if isinstance(r, dict) and r.get('off') and r['kick'][:19] > now:
+            o = off.get(pid)  # a pick made again before the start: the earlier one is kept in data/pick-history.json
+            if o and (o['proj'] != r['off']['proj'] or o.get('v') != r['off'].get('v')): hist.setdefault(pid, []).append({k: o.get(k) for k in ('v', 'at', 'proj', 'lean', 'pass')})
             off[pid] = {**r['off'], 'at': now + 'Z', 'kick': r['kick']}; frozen.append(pid)
     if frozen:
         with open(op, 'w', encoding='utf8', newline='\n') as f:
             f.write('/* The official decode of each prepared match: default settings, frozen before kickoff by tools/check.py.\n'
                     '   The Track record and the Misses page use these, so every browser shows the same picks. */\n'
                     'const OFFICIAL = ' + json.dumps(dict(sorted(off.items())), ensure_ascii=False, indent=1) + ';\n')
+        if hist: json.dump(dict(sorted(hist.items())), open(hp, 'w', encoding='utf8', newline='\n'), ensure_ascii=False, indent=0)
         print('froze the official decode of', ', '.join(frozen))
 print(table)
 if os.environ.get('GITHUB_STEP_SUMMARY'):
