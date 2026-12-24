@@ -11275,7 +11275,7 @@ function rulesRecordHTML(sport) {
     const v = o.v || 0, x = by.get(v) || by.set(v, [0, 0]).get(v), won = r.h > r.a ? 'home' : r.a > r.h ? 'away' : 'draw'; x[1]++; x[0] += pickTop(o, 10) === won;
   }
   const rows = [...new Set([RULES.v, ...by.keys()])].sort((a, b) => b - a).map(v => { const [k, n] = by.get(v) || [0, 0], w = RULES.log.find(x => x.v === v);
-    return `<tr><td>${v ? `Version ${v}${w ? `, from ${esc(GE.fmt(GE.pd(w.date)))}` : ''}` : 'Before versions, rules changed often'}</td><td class="num"><b>${n ? `${k} of ${n}` : 'None yet'}</b></td><td class="num">${n ? Math.round(k / n * 100) + '%' : ''}</td></tr>`; });
+    return `<tr><td>${v ? `Version ${v}${w ? `, from ${new Date(w.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}` : 'Before versions, rules changed often'}</td><td class="num"><b>${n ? `${k} of ${n}` : 'None yet'}</b></td><td class="num">${n ? Math.round(k / n * 100) + '%' : ''}</td></tr>`; });
   return `<details class="more"><summary>Official picks by rules version</summary><div class="more-in"><div class="scroll"><table class="my-t"><thead><tr><th>Rules</th><th>Top pick right</th><th></th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div></details>`;
 }
 ;
