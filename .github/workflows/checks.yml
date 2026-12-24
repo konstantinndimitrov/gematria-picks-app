@@ -1,5 +1,5 @@
 # Runs before a change goes live: saved picks untouched, joined files up to date, the rules unchanged unless they got a
-# new version, every page opens in all three looks, and cards, Setup and Decode agree (tools/site_check.py).
+# new version, every page opens in both themes, and cards, Setup and Decode agree (tools/site_check.py).
 name: Checks
 on:
   pull_request:

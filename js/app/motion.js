@@ -89,7 +89,7 @@ addEventListener('resize', () => { if (!moPT) moPT = requestAnimationFrame(moPro
 /* ===== once per match: bar sweep, pick glow, glitch title, logo shatter ===== */
 let moMatch = '';
 function moPlayDecode() {
-  const v = document.querySelector('#predBody .dx-verdict'), head = document.querySelector('#predBody .dx-head'); if (!v || !head || motionOff() || lookAlt()) return;
+  const v = document.querySelector('#predBody .dx-verdict'), head = document.querySelector('#predBody .dx-head'); if (!v || !head || motionOff()) return;
   const key = head.querySelector('.dx-teams')?.textContent + '|' + head.querySelector('.dx-meta')?.textContent; if (key === moMatch) return;
   if (document.querySelector('body > .fx') || $('v-prediction').hidden) return; // wait until the analyzing overlay has gone and Decode shows
   moMatch = key; if (typeof SFX !== 'undefined') { SFX.shimmer(); setTimeout(SFX.lock, 650); }

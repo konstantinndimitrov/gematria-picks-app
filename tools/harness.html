@@ -40,9 +40,9 @@ const JOBS = {
     const find = w.eval('id => PRESETS.find(p => p.id === id)'); for (const id of S.ids) { keys.push(id); list.push([find(id), []]); }
     const X = await pool(w, list); return Object.fromEntries(keys.map((k, i) => [k, X[i]]));
   },
-  // every page of one look opens without an error, and a game shows the same pick on its card, in Setup and on Decode
+  // every page opens in one theme (dark or light) without an error, and a game shows the same pick on its card, in Setup and on Decode
   async site() {
-    const w = await open_('../index.html?look=' + q.look + '#today'), bad = [], E = s => w.eval(s);
+    localStorage.setItem('gp-theme', q.theme); const w = await open_('../index.html#today'), bad = [], E = s => w.eval(s);
     for (let i = 0; i < 240 && E('typeof myBusy !== "undefined" && !!myBusy'); i++) await wait(500);
     await wait(500);
     const pages = E('VIEWS'), seen = [];
@@ -66,7 +66,7 @@ const JOBS = {
       if (!same(c, d)) bad.push(`${id}: card says ${c}, Decode says ${d}`); if (!same(c, s)) bad.push(`${id}: card says ${c}, Setup says ${s}`);
     }
     if (w.__errs.length && !bad.length) bad.push(...w.__errs);
-    return { look: q.look, pages: seen.length, games: games.length, bad: [...new Set(bad)] };
+    return { theme: q.theme, pages: seen.length, games: games.length, bad: [...new Set(bad)] };
   }
 };
 JOBS[q.job]().then(post, e => post({ error: String(e && e.stack || e) }));
