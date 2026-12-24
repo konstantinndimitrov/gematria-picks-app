@@ -3,7 +3,7 @@
    Christmas touches (Santa hat, lights, snow, holly) show from 1 December to 6 January.
    Decorations sit behind the cards and never take clicks. Settings > Data > Decorations: On, Still or Off. */
 const DECOR_KEY = 'gp-decor';
-const decorMode = () => { if (document.documentElement.dataset.look) return 'off'; try { return localStorage.getItem(DECOR_KEY) || 'on'; } catch (e) { return 'on'; } };
+const decorMode = () => { try { return localStorage.getItem(DECOR_KEY) || 'on'; } catch (e) { return 'on'; } };
 const isXmas = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
 const f1 = n => +n.toFixed(1);
 
