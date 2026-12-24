@@ -40,6 +40,12 @@ const JOBS = {
     const find = w.eval('id => PRESETS.find(p => p.id === id)'); for (const id of S.ids) { keys.push(id); list.push([find(id), []]); }
     const X = await pool(w, list); return Object.fromEntries(keys.map((k, i) => [k, X[i]]));
   },
+  // the pattern signs of every game in .cache/pattern-games.json (tools/patterns.py)
+  async signs() {
+    const w = await open_('../index.html#calc'), G = await fetch('../.cache/pattern-games.json').then(r => r.json()), read = w.eval('g => [[...ptSigns(g, "home").keys()], [...ptSigns(g, "away").keys()]]'), out = [];
+    for (let i = 0; i < G.length; i++) { out.push(read(G[i])); if (i % 500 === 0) await wait(0); }
+    return { signs: out };
+  },
   // every page opens in one theme (dark or light) without an error, and a game shows the same pick on its card, in Setup and on Decode
   async site() {
     localStorage.setItem('gp-theme', q.theme); const w = await open_('../index.html#today'), bad = [], E = s => w.eval(s);

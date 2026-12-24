@@ -27,6 +27,10 @@ There is no build step. The browser loads each file directly, so a change only t
 
 All scripts share one global scope (classic `<script>` tags, not modules). Code that runs straight away while a file loads may only use files loaded before it. Start-up work that needs everything loaded goes into `BOOT` (in `js/app/util.js`), and `main.js` runs it.
 
+## Pattern recognition
+
+`js/app/patterns.js` reads every match as signs (a number of a team that equals a name, the date or the opponent's record). A pattern is one sign or two together that came true in most of its past games. `python tools/patterns.py games.json` learns them on older seasons and tests them on two seasons it never saw; only a sport that does better there is shown. Display only: a pattern may not move a pick before the live trial supports it and the rule test passes.
+
 ## Changing the rules
 
 1. The picks carry a rules version (`js/data/rules.js`), so every version has its own record.
