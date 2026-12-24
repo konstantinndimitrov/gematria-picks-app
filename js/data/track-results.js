@@ -156,5 +156,6 @@ const TRACK_RESULTS = [
   {"id": "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23", "h": 98, "a": 108, "scorers": ["Aday Mara"]},
   {"id": "philadelphia-76ers-houston-rockets-2026-12-23", "h": 97, "a": 124, "scorers": ["Alperen Sengun"]},
   {"id": "memphis-grizzlies-toronto-raptors-2026-12-23", "h": 141, "a": 104, "scorers": ["Cedric Coward"]},
-  {"id": "milwaukee-bucks-minnesota-timberwolves-2026-12-23", "h": 96, "a": 104, "scorers": ["Kyle Kuzma", "Rudy Gobert"]}
+  {"id": "milwaukee-bucks-minnesota-timberwolves-2026-12-23", "h": 96, "a": 104, "scorers": ["Kyle Kuzma", "Rudy Gobert"]},
+  {"id": "phoenix-suns-indiana-pacers-2026-12-23", "h": 82, "a": 111, "scorers": ["Devin Booker"]}
 ];
