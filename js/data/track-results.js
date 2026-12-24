@@ -151,5 +151,8 @@ const TRACK_RESULTS = [
   {"id": "miami-heat-chicago-bulls-2026-12-23", "h": 110, "a": 143, "scorers": ["Giannis Antetokounmpo"]},
   {"id": "orlando-magic-charlotte-hornets-2026-12-23", "h": 114, "a": 129, "scorers": ["Brandon Miller"]},
   {"id": "brooklyn-nets-san-antonio-spurs-2026-12-23", "h": 90, "a": 94, "scorers": ["Victor Wembanyama"]},
-  {"id": "new-york-knicks-utah-jazz-2026-12-23", "h": 114, "a": 127, "scorers": ["Lauri Markkanen"]}
+  {"id": "new-york-knicks-utah-jazz-2026-12-23", "h": 114, "a": 127, "scorers": ["Lauri Markkanen"]},
+  {"id": "boston-celtics-portland-trail-blazers-2026-12-23", "h": 107, "a": 104, "scorers": ["Deni Avdija"]},
+  {"id": "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23", "h": 98, "a": 108, "scorers": ["Aday Mara"]},
+  {"id": "philadelphia-76ers-houston-rockets-2026-12-23", "h": 97, "a": 124, "scorers": ["Alperen Sengun"]}
 ];
