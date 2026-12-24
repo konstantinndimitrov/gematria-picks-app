@@ -149,5 +149,7 @@ const TRACK_RESULTS = [
   {"id": "atlanta-hawks-detroit-pistons-2026-12-23", "h": 129, "a": 102, "scorers": ["Luguentz Dort"]},
   {"id": "washington-wizards-cleveland-cavaliers-2026-12-23", "h": 112, "a": 125, "scorers": ["Kyshawn George", "James Harden"]},
   {"id": "miami-heat-chicago-bulls-2026-12-23", "h": 110, "a": 143, "scorers": ["Giannis Antetokounmpo"]},
-  {"id": "orlando-magic-charlotte-hornets-2026-12-23", "h": 114, "a": 129, "scorers": ["Brandon Miller"]}
+  {"id": "orlando-magic-charlotte-hornets-2026-12-23", "h": 114, "a": 129, "scorers": ["Brandon Miller"]},
+  {"id": "brooklyn-nets-san-antonio-spurs-2026-12-23", "h": 90, "a": 94, "scorers": ["Victor Wembanyama"]},
+  {"id": "new-york-knicks-utah-jazz-2026-12-23", "h": 114, "a": 127, "scorers": ["Lauri Markkanen"]}
 ];
