@@ -264,3 +264,9 @@
 .sg-row{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:12px;width:100%;height:auto;padding:14px 18px;text-align:left;white-space:normal;border:1px solid var(--line);border-radius:var(--r3);background:var(--bg-1);color:var(--ink)}
 .sg-row b{display:block;font-size:var(--t-14);font-weight:600}.sg-row small{display:block;font-size:var(--t-13);line-height:1.45;color:var(--ink-2);font-weight:400}
 .sg-n .nb{border:0;text-decoration:none}
+/* patterns that usually came true */
+.pt{margin:var(--s5) 0;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--bg-1)}
+.pt h2{margin:0 0 4px;font-size:var(--t-16);font-weight:650}.pt p{margin:0;font-size:var(--t-14);color:var(--ink-2)}.pt p b{color:var(--ink)}
+.pt p b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin:0 6px 0 2px}
+.pt ul{list-style:none;margin:12px 0 0;padding:0}.pt li{padding:10px 0;border-top:1px solid var(--line);font-size:var(--t-14);line-height:1.45}.pt ul+p{padding-top:10px;border-top:1px solid var(--line);font-size:var(--t-13)}
+.pt li div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px}.pt li b{font-weight:500}.pt li small{display:block;margin:4px 0 0 56px;font-size:var(--t-13);color:var(--ink-2)}

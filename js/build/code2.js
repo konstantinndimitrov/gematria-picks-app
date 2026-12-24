@@ -6483,6 +6483,7 @@ function renderPrediction() {
       <div class="dx-right">${dxPastHTML(R)}${dxScoreHTML(R, c)}</div></div>` : `<div class="dx-left">${readout}</div>`}
   </section>
     ${hasRec ? signsHTML() : ''}
+    ${hasRec ? patternsHTML() : ''}
     ${hasRec ? nfHTML() : ''}
     ${hasRec ? plotHTML() : ''}
     <section class="dash"><div class="dtabs" role="tablist" aria-label="Decode">${tabs.map(([k, l]) => `<button role="tab" data-dtab="${k}" aria-selected="${dTab === k}">${l}</button>`).join('')}<span class="mark" aria-hidden="true"></span></div>
@@ -10850,6 +10851,76 @@ function nfHTML() {
     <div id="nfOut" aria-live="polite">${nfResultHTML()}</div></section>`;
 }
 document.addEventListener('input', e => { if (e.target.id !== 'nfIn') return; nfQ = e.target.value; $('nfOut').innerHTML = nfResultHTML(); });
+;
+/* js/data/patterns.js */
+/* Patterns in past games, made by tools/patterns.py: pattern -> [times seen, times it came true, 1: that team won, -1: the other team won]. Do not edit by hand. */
+const PATTERNS = {"nhl":{"dW.oW + xL.oW":[48,27,-1],"dW.oL":[136,76,-1],"fG.own + ~nW.oW":[94,55,1],"nW.oW + ~fG.own":[94,55,-1],"dW.oW + nW.oW":[51,31,-1],"dL.oW":[207,115,1],"xL.oL + ~fG.own":[47,26,1],"fG.own + xL.oL":[47,26,-1],"fG.own + ~xL.oL":[47,26,-1],"sW.oW":[349,201,1],"nL.oL":[514,287,-1],"nL.oL + nL.oW":[66,38,-1],"dW.oW + ~nW.oW":[48,27,-1],"nW.oW + ~dW.oW":[48,27,1],"gp.date + xL.oL":[51,29,-1],"gp.date + ~nW.oW":[115,64,1],"gp.date + ~xL.oL":[51,29,-1],"xL.oL + xL.oW":[126,75,1],"xL.oL + ~nW.oL":[63,35,1],"xL.oL + ~xL.oW":[126,75,-1],"xL.oW + ~xL.oL":[126,75,1],"nW.oL + xL.oL":[63,35,-1],"nW.oL + ~xL.oL":[63,35,-1],"nW.oW + ~gp.date":[115,64,-1],"xL.oL + ~gp.date":[51,29,1],"nW.oW + ~dL.oW":[44,25,-1],"xL.oW + ~nL.oL":[87,51,1],"dL.oW + ~nW.oW":[44,25,1],"gp.date + nW.oL":[40,23,1],"nL.oL + nW.oW":[144,83,-1],"nL.oL + ~xL.oW":[87,51,-1],"xL.oW + ~dW.oW":[42,24,1],"dW.oW + ~xL.oW":[42,24,-1],"fG.own + xL.oW":[65,38,1],"xL.oW + ~sW.oW":[63,41,-1],"dL.oW + sW.oW":[42,25,1],"sW.oW + ~xL.oW":[63,41,1],"dW.oW + nL.oW":[44,25,-1],"xL.oW + ~fG.own":[63,37,1],"fG.own + ~xL.oW":[63,37,-1],"fG.opp + nL.oW":[58,32,-1],"fG.own + nL.oW":[48,27,1],"nL.oL + xL.oW":[76,47,-1],"vL.oW":[61,34,1],"nL.oW + ~nL.oL":[53,33,1],"nL.oL + ~nL.oW":[53,33,-1],"sW.oW + xL.oW":[83,48,1],"sW.oW + ~nW.oL":[43,24,1],"nW.oL + ~sW.oW":[43,24,-1],"sW.oW + ~nL.oW":[50,31,1],"nL.oW + ~sW.oW":[50,31,-1],"vW.own":[191,112,1],"gp.own + nL.oW":[59,33,1],"gp.own + xL.oW":[73,49,1],"vW.own + ~vL.opp":[191,112,1],"vL.opp":[191,112,-1],"vL.opp + ~vW.own":[191,112,-1],"gp.opp + ~nW.opp":[45,27,-1],"nW.oW + ~gp.own":[92,51,-1],"gp.own + nW.opp":[51,30,1],"gp.own + ~nW.oW":[92,51,1],"nW.opp + ~gp.opp":[45,27,1],"gp.date + gp.own":[42,24,-1],"fG.opp + nW.oW":[85,48,-1],"fG.own + gp.own":[42,28,1],"nW.oW + nW.opp":[49,29,-1],"nL.oW + ~xL.date":[54,31,-1],"xL.date + ~nL.oW":[54,31,1],"gp.opp + xL.oL":[44,25,1],"gp.opp + ~xL.oL":[44,25,1],"xL.oL + ~gp.opp":[44,25,-1],"dW.date":[133,79,-1],"gp.opp + nW.date":[65,36,-1],"xL.oW + ~gp.opp":[59,35,1],"gp.opp + ~xL.oW":[59,35,-1],"nW.own + ~gp.own":[44,30,1],"gp.own + ~nW.own":[44,30,-1],"nL.date + ~gp.opp":[61,37,1],"gp.opp + ~nL.date":[61,37,-1],"gp.opp + xL.oW":[63,37,1],"xL.date + ~gp.opp":[57,36,1],"gp.opp + ~xL.date":[57,36,-1],"gp.opp + gp.own":[54,39,1],"xL.oW + ~nL.date":[48,29,1],"nL.date + nW.opp":[45,26,1],"nL.date + ~xL.oW":[48,29,-1],"nL.date + nW.oW":[63,35,-1],"nW.date + xL.date":[50,29,1],"nL.oW + ~nL.date":[52,32,1],"nL.date + ~nL.oW":[52,32,-1],"nW.oW + xL.date":[85,49,1],"nW.oW + ~xL.date":[76,46,-1],"xL.date + ~nW.oW":[76,46,1],"nW.oW + ~nL.date":[68,40,1],"nL.date + ~nW.oW":[68,40,-1],"gp.own + nW.own":[49,29,1],"vL.dom":[49,29,1],"vL.dom + ~vW.dom":[49,29,1],"vW.dom":[49,29,-1],"vW.dom + ~vL.dom":[49,29,-1],"nW.date + ~xL.own":[41,26,-1],"xL.own + ~nW.date":[41,26,1],"gp.own + xL.date":[60,33,1],"xL.date + ~gp.own":[70,39,-1],"gp.own + ~xL.date":[70,39,1],"nW.opp + ~gp.own":[49,28,1],"gp.own + ~nW.opp":[49,28,-1],"nL.own + nW.oW":[43,25,1],"nL.own + xL.date":[40,24,1],"nW.own + xL.date":[43,25,1],"gp.own + ~nL.date":[60,38,1],"gp.opp + nL.date":[52,32,-1],"nL.date + ~gp.own":[60,38,-1],"nL.date + ~nW.date":[48,27,-1],"nW.date + ~nL.date":[48,27,1],"gp.own + nW.date":[62,35,-1],"nW.date + xL.opp":[41,23,-1],"nW.own + ~gp.opp":[44,29,1],"gp.opp + ~nW.own":[44,29,-1],"nL.oW + sW.date":[45,29,-1],"nL.date + nL.oL":[42,24,-1],"nL.oL + ~xL.date":[42,24,-1],"xL.date + ~nL.oL":[42,24,1],"gp.own + ~nL.oL":[41,23,1],"nL.oL + ~gp.own":[41,23,-1],"gp.opp + ~sW.date":[53,30,-1],"nW.opp + sW.date":[43,25,1],"sW.date + ~gp.opp":[53,30,1],"nW.oW + ~sW.date":[52,35,1],"gp.opp + sW.date":[51,30,-1],"sW.date + ~nW.oW":[52,35,-1],"sW.date + ~nW.date":[45,25,1],"nW.date + ~sW.date":[45,25,-1],"sW.date + ~xL.date":[64,40,1],"xL.date + ~sW.date":[64,40,-1],"gp.own + sW.date":[47,27,1],"nW.oW + sW.date":[46,26,-1],"nL.date + nW.date":[46,26,1],"nW.own + ~nL.date":[40,24,1],"nL.date + ~nW.own":[40,24,-1],"fG.dom":[59,37,-1]},"since":"2026-12-23"};
+;
+/* js/app/patterns.js */
+/* ---------- Pattern recognition: every match is read as a set of signs, and signs that came together before are recognised ----------
+   A sign is one exact match between a number of a team (its next win, its losses, days since its last win and so on) and a number
+   of the match (its name, the opponent's name, the date, the day of the year, the opponent's record). A pattern is one sign or two
+   signs together. It counts when it came true in most of its games, not in all of them, so many matches have none. tools/patterns.py reads the same signs from thousands of finished games and writes js/data/patterns.js. */
+const PT_NUM = {
+  nW: 'win number tonight', sW: 'home or road win number tonight', nL: 'losses, if it wins', xL: 'loss number, if it loses', gp: 'game number of the season',
+  dW: 'days since its last win', dL: 'days since its last loss', vW: 'days since it last beat this opponent', vL: 'days since it last lost to this opponent', fG: 'days since its season began'
+};
+const PT_AIM = { own: 'its own name', opp: "the opponent's name", date: 'the date', dom: 'the day of the month', doy: 'the day of the year, or the days left', oW: "the opponent's win number", oL: "the opponent's loss number" };
+const PT_VAL = new Map();
+function ptNames(t, us) { // full name; American teams also by nickname and city
+  const k = t.name + us; if (PT_VAL.has(k)) return PT_VAL.get(k);
+  const nick = us ? String(t.aliases || '').split(',')[0].trim() : '', city = nick && t.name.endsWith(nick) ? t.name.slice(0, -nick.length).trim() : '';
+  const v = new Set([t.name, nick, city].filter(Boolean).flatMap(n => ['ord', 'red', 'rev', 'rred'].map(c => GE.gem(n, c)))); PT_VAL.set(k, v); return v;
+}
+const ptDays = (a, b) => a && b ? Math.round((GE.pd(b) - GE.pd(a)) / 864e5) : null;
+// the signs of one team: Map of sign -> its number
+function ptSigns(g, side) {
+  const other = side === 'home' ? 'away' : 'home', me = g[side], op = g[other], us = ['nhl', 'nba', 'nfl', 'mlb'].includes(g.sport), out = new Map();
+  const rec = (s, all) => (g.records || []).find(r => r.side === s && (all ? r.split === 'season' : /^(at home|on the road)$/.test(r.split))), n = v => +v || 0;
+  const A = rec(side, true), B = rec(side, false), O = rec(other, true), K = {}, T = {}; if (!A || !me?.name || !op?.name || !g.date) return out;
+  K.nW = n(A.w) + 1; K.nL = n(A.l); K.xL = n(A.l) + 1; K.gp = n(A.w) + n(A.l) + n(A.d) + n(A.o) + n(A.t) + 1; if (B) K.sW = n(B.w) + 1;
+  for (const [k, f] of [['dW', 'lastWin'], ['dL', 'lastLoss'], ['vW', 'lastWinVs'], ['vL', 'lastLossVs'], ['fG', 'firstGame']]) { const d = ptDays(me[f], g.date); if (d > 0) K[k] = d; }
+  const [y, m, d] = g.date.split('-').map(Number), yy = y % 100, dg = x => String(x).split('').reduce((a, b) => a + +b, 0), doy = ptDays(`${y - 1}-12-31`, g.date), len = ptDays(`${y - 1}-12-31`, `${y}-12-31`);
+  T.own = ptNames(me, us); T.opp = ptNames(op, us); T.dom = new Set([d]); T.doy = new Set([doy, len - doy]);
+  T.date = new Set([m + d + 20 + yy, m + d + dg(y), m + d + yy, dg(m) + dg(d) + dg(y), m + d, +`${m}${d}`, +`${d}${m}`]);
+  if (O) { T.oW = new Set([n(O.w), n(O.w) + 1]); T.oL = new Set([n(O.l) + 1]); }
+  for (const k in K) for (const t in T) {
+    if (K[k] < 5 || (k === 'gp' && (t === 'oW' || t === 'oL')) || (k[0] === 'd' && t === 'dom')) continue;
+    if (T[t].has(K[k])) out.set(`${k}.${t}`, K[k]);
+  }
+  return out;
+}
+const ptSignText = s => { const [k, t] = s.split('.'); return `${PT_NUM[k]} is ${PT_AIM[t]}`; };
+
+// the patterns of this match that usually came true, each with the team it points to. The same pair seen from both teams counts once
+function ptFind(g) {
+  const D = typeof PATTERNS === 'object' && PATTERNS[g?.sport], out = []; if (!D || !g.home?.name || !g.away?.name || !g.date) return out;
+  const X = { home: ptSigns(g, 'home'), away: ptSigns(g, 'away') }, done = new Set();
+  for (const side of ['home', 'away']) {
+    const other = side === 'home' ? 'away' : 'home', S = [...X[side].keys(), ...[...X[other].keys()].map(k => '~' + k)].sort((a, b) => a < b ? -1 : 1);
+    const put = k => {
+      const r = D[k.join(' + ')], signs = k.map(x => [x[0] === '~' ? other : side, x.replace('~', '')]), id = signs.map(x => x.join()).sort().join('|'); if (!r || done.has(id)) return;
+      done.add(id); out.push({ to: r[2] > 0 ? side : other, n: r[0], k: r[1], t: signs.map(([s, x]) => ({ who: g[s].name, n: X[s].get(x), t: ptSignText(x) })) });
+    };
+    S.forEach((a, i) => { if (a[0] !== '~') put([a]); S.slice(i + 1).forEach(b => { if (a[0] !== '~' || b[0] !== '~') put([a, b]); }); });
+  }
+  return out.sort((a, b) => b.k / b.n - a.k / a.n);
+}
+// the side most of them point to ('' when they are split)
+const ptSide = L => { const d = L.reduce((s, x) => s + (x.to === 'home' ? 1 : -1), 0); return d > 0 ? 'home' : d < 0 ? 'away' : ''; };
+// the live trial: finished games after the patterns were learnt
+let PT_TRIAL = null;
+function ptTrial() {
+  if (PT_TRIAL) return PT_TRIAL; const res = new Map((typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS : []).map(r => [r.id, r])); let n = 0, k = 0;
+  for (const p of PRESETS) { const r = res.get(p.id), g = p.game; if (!r || g.date <= PATTERNS.since || !PATTERNS[g.sport]) continue; const s = ptSide(ptFind(g)); if (s) { n++; k += s === (r.h > r.a ? 'home' : 'away'); } }
+  return PT_TRIAL = { n, k };
+}
+function patternsHTML() {
+  const g = S.game, L = ptFind(g); if (!L.length) return ''; const to = ptSide(L), T = ptTrial();
+  return `<section class="pt" aria-label="Patterns"><h2>Pattern recognised</h2><p>${to ? `Points to <b style="--c:${OC[to]}">${esc(g[to].name)}</b>` : 'Points both ways'}</p>
+    <ul>${L.slice(0, 3).map(x => `<li>${x.t.map(s => `<div><span class="sg-n num">${s.n}</span><b>${esc(s.who)}: ${esc(s.t)}</b></div>`).join('')}<small>Came true in ${x.k} of ${x.n} past games.</small></li>`).join('')}</ul>
+    <p>${g.date <= PATTERNS.since ? 'This match helped teach the pattern, so it proves nothing here.' : 'On trial, so it doesn’t change the pick.'}${T.n ? ` Right in ${T.k} of ${T.n} games so far.` : ''}</p></section>`;
+}
 ;
 /* js/app/signs.js */
 /* ---------- Rare signs (Decode and Today; display only, never changes the pick) ----------
