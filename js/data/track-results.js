@@ -159,5 +159,6 @@ const TRACK_RESULTS = [
   {"id": "milwaukee-bucks-minnesota-timberwolves-2026-12-23", "h": 96, "a": 104, "scorers": ["Kyle Kuzma", "Rudy Gobert"]},
   {"id": "phoenix-suns-indiana-pacers-2026-12-23", "h": 82, "a": 111, "scorers": ["Devin Booker"]},
   {"id": "los-angeles-lakers-denver-nuggets-2026-12-23", "h": 110, "a": 132, "scorers": ["Jamal Murray"]},
-  {"id": "sacramento-kings-dallas-mavericks-2026-12-23", "h": 111, "a": 117, "scorers": ["Cooper Flagg"]}
+  {"id": "sacramento-kings-dallas-mavericks-2026-12-23", "h": 111, "a": 117, "scorers": ["Cooper Flagg"]},
+  {"id": "la-clippers-golden-state-warriors-2026-12-23", "h": 114, "a": 109, "scorers": ["Stephen Curry"]}
 ];
