@@ -219,7 +219,8 @@ const TRACK_RESULTS = [
   {"id": "phoenix-suns-indiana-pacers-2026-12-23", "h": 82, "a": 111, "scorers": ["Devin Booker"]},
   {"id": "los-angeles-lakers-denver-nuggets-2026-12-23", "h": 110, "a": 132, "scorers": ["Jamal Murray"]},
   {"id": "sacramento-kings-dallas-mavericks-2026-12-23", "h": 111, "a": 117, "scorers": ["Cooper Flagg"]},
-  {"id": "la-clippers-golden-state-warriors-2026-12-23", "h": 114, "a": 109, "scorers": ["Stephen Curry"]}
+  {"id": "la-clippers-golden-state-warriors-2026-12-23", "h": 114, "a": 109, "scorers": ["Stephen Curry"]},
+  {"id": "new-york-knicks-san-antonio-spurs-2026-12-25", "h": 91, "a": 93, "scorers": ["Victor Wembanyama"]}
 ];
 ;
 /* js/data/strong.js */
