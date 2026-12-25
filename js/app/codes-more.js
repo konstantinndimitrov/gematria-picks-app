@@ -106,7 +106,7 @@ function gmAfterHTML() {
   if (fg && R.scorers.length) L.push(i >= 0 ? `${fg.who} was ranked ${i + 1} of ${R.scorers.length} players` : `${fg.who} was not in the player list`);
   return `<h3 class="pl-h">What the result landed on</h3><ul class="pl-list">${A.rows.map(x => gmLi(x.k, x.b, x.L, 6)).join('')}${gmLi('Before', 'In the decode before the match', L, 4)}</ul>`;
 }
-const gcSay = p => `"${p.a.ph}" and "${p.b.ph}"${p.b.what && p.b.what !== 'library' ? ` (${p.b.what})` : ''} are both ${p.hit.map(k => `${gcG(p.a.ph, k)} (${cn(k)})`).join(' and ')}`;
+const gcSay = p => `${gcGradeName(p.hit) ? `${gcGradeName(p.hit)}: ` : ''}"${p.a.ph}" and "${p.b.ph}"${p.b.what && p.b.what !== 'library' ? ` (${p.b.what})` : ''} are both ${p.hit.map(k => `${gcG(p.a.ph, k)} (${cn(k)})`).join(' and ')}`;
 const gmLi = (k, b, L, max = 4) => `<li class="pk-dbl"><span class="pl-k">${esc(k)}</span><div><b>${esc(b)}</b>${L.length ? gcSub(L.slice(0, max)) : '<span class="pl-l">No link</span>'}</div></li>`;
 function gmNumbersHTML() {
   const g = S.game, ks = storyCiphers(), last = gmLastDay(g), no = gmFacts(g).no, out = [];

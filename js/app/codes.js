@@ -9,9 +9,11 @@ const gcLen = p => p.replace(/[^a-z]/gi, '').length;
 /* the ciphers in which two phrases share a value. With the same number of letters, equal Ordinal forces equal Reverse (and the
    reductions mostly follow each other), so each such pair of ciphers counts once: a double must be two separate agreements */
 function gcShared(a, b, ks) {
-  const hit = ks.filter(k => { const v = gcG(a, k); return v >= 20 && v === gcG(b, k); });
+  const same = ks.filter(k => gcG(a, k) === gcG(b, k)), all = same.filter(k => k in GC_FAM).length >= 3 && same.some(k => gcG(a, k) >= 20), hit = all ? same : same.filter(k => gcG(a, k) >= 20); // small values count only inside a Supermatch
   return { hit, n: gcLen(a) === gcLen(b) ? new Set(hit.map(k => GC_FAM[k] ?? k)).size : hit.length };
 }
+// Gematrinator's grades: 2 of the four base ciphers is a double, 3 a Supermatch, all 4 a Perfect Supermatch
+const gcGrade = hit => Math.max(2, hit.filter(k => k in GC_FAM).length), gcGradeName = hit => ['', '', '', 'Supermatch', 'Perfect Supermatch'][gcGrade(hit)];
 const gcFold = s => String(s || '').trim().toLowerCase();
 const gcUniq = L => { const s = new Set(); return L.filter(x => x.ph && gcLen(x.ph) > 2 && !s.has(gcFold(x.ph)) && s.add(gcFold(x.ph))); };
 const gcNames = (n, what) => [{ ph: n, what }, { ph: String(n || '').trim().split(/\s+/).slice(-1)[0], what }];
@@ -27,7 +29,7 @@ function gcDay(g) {
     { ph: `${mo} ${GE.ord(n)}`, what: 'match date' }, { ph: `${mo} ${n}`, what: 'match date' }, { ph: (g.phrases || [])[0], what: 'venue' }]);
 }
 const gcLib = () => gcUniq([...LIB_DEFAULT.map(ph => ({ ph, what: 'library' })), ...STORY_THEMES.flatMap(T => T.phrases.map(ph => ({ ph, what: T.name.split(/ \/| \(/)[0] })))]);
-const gcPairs = (A, B, ks) => { const out = []; for (const a of A) for (const b of B) { if (gcFold(a.ph).includes(gcFold(b.ph)) || gcFold(b.ph).includes(gcFold(a.ph))) continue; const s = gcShared(a.ph, b.ph, ks); if (s.n >= 2) out.push({ a, b, ...s }); } const top = p => Math.max(...p.hit.map(k => gcG(p.a.ph, k))); return out.sort((x, y) => y.n - x.n || top(y) - top(x)); };
+const gcPairs = (A, B, ks) => { const out = []; for (const a of A) for (const b of B) { if (gcFold(a.ph).includes(gcFold(b.ph)) || gcFold(b.ph).includes(gcFold(a.ph))) continue; const s = gcShared(a.ph, b.ph, ks); if (s.n >= 2) out.push({ a, b, ...s }); } const top = p => Math.max(...p.hit.map(k => gcG(p.a.ph, k))); return out.sort((x, y) => gcGrade(y.hit) - gcGrade(x.hit) || y.n - x.n || top(y) - top(x)); };
 // double matches per team: its names against the match day, the venue, the officials and the library
 function doubleMatches(g, ks, off = []) {
   const ctx = gcUniq([...gcDay(g), ...off.flatMap(o => gcNames(o.name, o.role)), ...gcLib()]);

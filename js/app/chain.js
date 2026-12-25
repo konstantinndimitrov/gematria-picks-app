@@ -108,7 +108,7 @@ function renderPrediction() {
       <div class="dx-right">${dxPastHTML(R)}${dxScoreHTML(R, c)}</div></div>` : `<div class="dx-left">${readout}</div>`}
   </section>
     ${hasRec ? signsHTML() : ''}
-    ${hasRec ? patternsHTML() : ''}
+    ${hasRec ? patternsHTML() + anchorTrialHTML() : ''}
     ${hasRec ? nfHTML() : ''}
     ${hasRec ? plotHTML() : ''}
     <section class="dash"><div class="dtabs" role="tablist" aria-label="Decode">${tabs.map(([k, l]) => `<button role="tab" data-dtab="${k}" aria-selected="${dTab === k}">${l}</button>`).join('')}<span class="mark" aria-hidden="true"></span></div>

@@ -6752,7 +6752,7 @@ function renderPrediction() {
       <div class="dx-right">${dxPastHTML(R)}${dxScoreHTML(R, c)}</div></div>` : `<div class="dx-left">${readout}</div>`}
   </section>
     ${hasRec ? signsHTML() : ''}
-    ${hasRec ? patternsHTML() : ''}
+    ${hasRec ? patternsHTML() + anchorTrialHTML() : ''}
     ${hasRec ? nfHTML() : ''}
     ${hasRec ? plotHTML() : ''}
     <section class="dash"><div class="dtabs" role="tablist" aria-label="Decode">${tabs.map(([k, l]) => `<button role="tab" data-dtab="${k}" aria-selected="${dTab === k}">${l}</button>`).join('')}<span class="mark" aria-hidden="true"></span></div>
@@ -10087,9 +10087,11 @@ const gcLen = p => p.replace(/[^a-z]/gi, '').length;
 /* the ciphers in which two phrases share a value. With the same number of letters, equal Ordinal forces equal Reverse (and the
    reductions mostly follow each other), so each such pair of ciphers counts once: a double must be two separate agreements */
 function gcShared(a, b, ks) {
-  const hit = ks.filter(k => { const v = gcG(a, k); return v >= 20 && v === gcG(b, k); });
+  const same = ks.filter(k => gcG(a, k) === gcG(b, k)), all = same.filter(k => k in GC_FAM).length >= 3 && same.some(k => gcG(a, k) >= 20), hit = all ? same : same.filter(k => gcG(a, k) >= 20); // small values count only inside a Supermatch
   return { hit, n: gcLen(a) === gcLen(b) ? new Set(hit.map(k => GC_FAM[k] ?? k)).size : hit.length };
 }
+// Gematrinator's grades: 2 of the four base ciphers is a double, 3 a Supermatch, all 4 a Perfect Supermatch
+const gcGrade = hit => Math.max(2, hit.filter(k => k in GC_FAM).length), gcGradeName = hit => ['', '', '', 'Supermatch', 'Perfect Supermatch'][gcGrade(hit)];
 const gcFold = s => String(s || '').trim().toLowerCase();
 const gcUniq = L => { const s = new Set(); return L.filter(x => x.ph && gcLen(x.ph) > 2 && !s.has(gcFold(x.ph)) && s.add(gcFold(x.ph))); };
 const gcNames = (n, what) => [{ ph: n, what }, { ph: String(n || '').trim().split(/\s+/).slice(-1)[0], what }];
@@ -10105,7 +10107,7 @@ function gcDay(g) {
     { ph: `${mo} ${GE.ord(n)}`, what: 'match date' }, { ph: `${mo} ${n}`, what: 'match date' }, { ph: (g.phrases || [])[0], what: 'venue' }]);
 }
 const gcLib = () => gcUniq([...LIB_DEFAULT.map(ph => ({ ph, what: 'library' })), ...STORY_THEMES.flatMap(T => T.phrases.map(ph => ({ ph, what: T.name.split(/ \/| \(/)[0] })))]);
-const gcPairs = (A, B, ks) => { const out = []; for (const a of A) for (const b of B) { if (gcFold(a.ph).includes(gcFold(b.ph)) || gcFold(b.ph).includes(gcFold(a.ph))) continue; const s = gcShared(a.ph, b.ph, ks); if (s.n >= 2) out.push({ a, b, ...s }); } const top = p => Math.max(...p.hit.map(k => gcG(p.a.ph, k))); return out.sort((x, y) => y.n - x.n || top(y) - top(x)); };
+const gcPairs = (A, B, ks) => { const out = []; for (const a of A) for (const b of B) { if (gcFold(a.ph).includes(gcFold(b.ph)) || gcFold(b.ph).includes(gcFold(a.ph))) continue; const s = gcShared(a.ph, b.ph, ks); if (s.n >= 2) out.push({ a, b, ...s }); } const top = p => Math.max(...p.hit.map(k => gcG(p.a.ph, k))); return out.sort((x, y) => gcGrade(y.hit) - gcGrade(x.hit) || y.n - x.n || top(y) - top(x)); };
 // double matches per team: its names against the match day, the venue, the officials and the library
 function doubleMatches(g, ks, off = []) {
   const ctx = gcUniq([...gcDay(g), ...off.flatMap(o => gcNames(o.name, o.role)), ...gcLib()]);
@@ -10324,7 +10326,7 @@ function gmAfterHTML() {
   if (fg && R.scorers.length) L.push(i >= 0 ? `${fg.who} was ranked ${i + 1} of ${R.scorers.length} players` : `${fg.who} was not in the player list`);
   return `<h3 class="pl-h">What the result landed on</h3><ul class="pl-list">${A.rows.map(x => gmLi(x.k, x.b, x.L, 6)).join('')}${gmLi('Before', 'In the decode before the match', L, 4)}</ul>`;
 }
-const gcSay = p => `"${p.a.ph}" and "${p.b.ph}"${p.b.what && p.b.what !== 'library' ? ` (${p.b.what})` : ''} are both ${p.hit.map(k => `${gcG(p.a.ph, k)} (${cn(k)})`).join(' and ')}`;
+const gcSay = p => `${gcGradeName(p.hit) ? `${gcGradeName(p.hit)}: ` : ''}"${p.a.ph}" and "${p.b.ph}"${p.b.what && p.b.what !== 'library' ? ` (${p.b.what})` : ''} are both ${p.hit.map(k => `${gcG(p.a.ph, k)} (${cn(k)})`).join(' and ')}`;
 const gmLi = (k, b, L, max = 4) => `<li class="pk-dbl"><span class="pl-k">${esc(k)}</span><div><b>${esc(b)}</b>${L.length ? gcSub(L.slice(0, max)) : '<span class="pl-l">No link</span>'}</div></li>`;
 function gmNumbersHTML() {
   const g = S.game, ks = storyCiphers(), last = gmLastDay(g), no = gmFacts(g).no, out = [];
@@ -10899,7 +10901,7 @@ function plotLinks() {
     if (h.hop) continue; // only exact links
     let kind = '', why = '';
     if (/^ev_/.test(h.cat)) {
-      const ev = EV_KEYS.find(e => h.t.includes(e)); const t = ev && tie(ev); if (!t) continue;
+      const ev = EV_KEYS.find(e => h.t.includes(e)); const t = ev && tie(ev); if (!t || ev === 'Skull and Bones founded') continue; // only its month is known
       kind = 'event'; why = `${nm(t.side)}: ${t.note || t.tag}`;
     } else {
       const c = coaches.find(c => h.t.includes(c.p.name) || h.t.includes(`"${c.last}"`));
@@ -10927,7 +10929,7 @@ function plotBodyHTML(L, by, K) {
   const teams = () => `${themeHTML()}${peakHTML()}${otHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
     ${by.map(({ o, rows }) => `<h3 style="--c:${OC[o]}">If ${esc(R.outcomes[o].label)}</h3><ul class="pl-list">${rows.map(x => `<li class="pk-${x.kind}">
       <span class="pl-k">${K[x.kind]}</span><div><b>${esc(x.rec)}</b><span class="pl-l">${esc(x.link)}</span><small>${esc(x.why)}</small></div></li>`).join('')}</ul>`).join('') || '<p class="muted">No story links for this match yet.</p>'}
-    ${doublesHTML()}`;
+    ${anchorsHTML()}${doublesHTML()}`;
   const after = gmAfterHTML(), tabs = [['teams', 'Teams', teams], ['players', 'Players', () => storiesHTML() + firstHTML()], ['people', 'People', gmPeopleHTML], ['numbers', 'Numbers', gmNumbersHTML], ...(after ? [['after', 'After the match', () => after]] : [])];
   const on = tabs.find(t => t[0] === plTab) || tabs[0];
   return `<div class="pl-tabs" role="tablist" aria-label="Plot">${tabs.map(t => `<button type="button" role="tab" data-pltab="${t[0]}" aria-selected="${t === on}">${t[1]}</button>`).join('')}</div><div role="tabpanel">${on[2]()}</div>`;
@@ -10999,7 +11001,7 @@ function playerStories() {
       for (const a of nameVals) for (const [n, lab] of T.keys) if (a.n === n && n >= 10) push(`"${a.f}" = ${n} (${cn(a.k)}) (${lab})`, 1);
       // "N years, D days": the leftover days must tie to the player too, or the link does not count
       const restTie = d => nums.find(x => x.n === d) || nameVals.find(a => a.n === d && d >= 10);
-      for (const [dn, ds] of T.dates.filter(([dn]) => /skull and bones|bonesm[ae]n|yale founded|huntington russell|alphonso taft|9\/11|world trade center|\bwtc\b|bin laden/i.test(dn))) for (const sp0 of spansTo(ds, gd)) {
+      for (const [dn, ds] of T.dates.filter(([dn]) => /skull and bones|bonesm[ae]n|yale founded|huntington russell|alphonso taft|walter camp|9\/11|world trade center|\bwtc\b|bin laden/i.test(dn))) for (const sp0 of spansTo(ds, gd)) {
         let sp = sp0;
         if (sp.kind === 'yrs' && sp.rest) { const r = restTie(sp.rest); if (!r) continue; sp = { ...sp, t: `${sp.t.replace(/ after$/, '')} (${sp.rest} = ${r.what || `"${r.f}" (${cn(r.k)})`}) after` }; }
         for (const x of nums) if (sp.n === x.n && (sp.kind === 'tot' ? x.rec && sp.n >= 10 : x.game ? sp.n >= 2 : sp.kind === 'yrs' ? sp.n >= 10 : sp.n > 0)) push(`${x.what}: ${sp.t} ${dn}`, x.game ? (sp.kind === 'yrs' ? 2 : 3) : x.main || x.goalNo ? 3 : 1, x.rec, x.goalNo);
@@ -11125,6 +11127,23 @@ document.addEventListener('input', e => { if (e.target.id !== 'nfIn') return; nf
 /* Patterns in past games, made by tools/patterns.py: pattern -> [times seen, times it came true, 1: that team won, -1: the other team won]. Do not edit by hand. */
 const PATTERNS = {"nhl":{"dW.oW + xL.oW":[48,27,-1],"dW.oL":[136,76,-1],"fG.own + ~nW.oW":[94,55,1],"nW.oW + ~fG.own":[94,55,-1],"dW.oW + nW.oW":[51,31,-1],"dL.oW":[207,115,1],"xL.oL + ~fG.own":[47,26,1],"fG.own + xL.oL":[47,26,-1],"fG.own + ~xL.oL":[47,26,-1],"sW.oW":[349,201,1],"nL.oL":[514,287,-1],"nL.oL + nL.oW":[66,38,-1],"dW.oW + ~nW.oW":[48,27,-1],"nW.oW + ~dW.oW":[48,27,1],"gp.date + xL.oL":[51,29,-1],"gp.date + ~nW.oW":[115,64,1],"gp.date + ~xL.oL":[51,29,-1],"xL.oL + xL.oW":[126,75,1],"xL.oL + ~nW.oL":[63,35,1],"xL.oL + ~xL.oW":[126,75,-1],"xL.oW + ~xL.oL":[126,75,1],"nW.oL + xL.oL":[63,35,-1],"nW.oL + ~xL.oL":[63,35,-1],"nW.oW + ~gp.date":[115,64,-1],"xL.oL + ~gp.date":[51,29,1],"nW.oW + ~dL.oW":[44,25,-1],"xL.oW + ~nL.oL":[87,51,1],"dL.oW + ~nW.oW":[44,25,1],"gp.date + nW.oL":[40,23,1],"nL.oL + nW.oW":[144,83,-1],"nL.oL + ~xL.oW":[87,51,-1],"xL.oW + ~dW.oW":[42,24,1],"dW.oW + ~xL.oW":[42,24,-1],"fG.own + xL.oW":[65,38,1],"xL.oW + ~sW.oW":[63,41,-1],"dL.oW + sW.oW":[42,25,1],"sW.oW + ~xL.oW":[63,41,1],"dW.oW + nL.oW":[44,25,-1],"xL.oW + ~fG.own":[63,37,1],"fG.own + ~xL.oW":[63,37,-1],"fG.opp + nL.oW":[58,32,-1],"fG.own + nL.oW":[48,27,1],"nL.oL + xL.oW":[76,47,-1],"vL.oW":[61,34,1],"nL.oW + ~nL.oL":[53,33,1],"nL.oL + ~nL.oW":[53,33,-1],"sW.oW + xL.oW":[83,48,1],"sW.oW + ~nW.oL":[43,24,1],"nW.oL + ~sW.oW":[43,24,-1],"sW.oW + ~nL.oW":[50,31,1],"nL.oW + ~sW.oW":[50,31,-1],"vW.own":[191,112,1],"gp.own + nL.oW":[59,33,1],"gp.own + xL.oW":[73,49,1],"vW.own + ~vL.opp":[191,112,1],"vL.opp":[191,112,-1],"vL.opp + ~vW.own":[191,112,-1],"gp.opp + ~nW.opp":[45,27,-1],"nW.oW + ~gp.own":[92,51,-1],"gp.own + nW.opp":[51,30,1],"gp.own + ~nW.oW":[92,51,1],"nW.opp + ~gp.opp":[45,27,1],"gp.date + gp.own":[42,24,-1],"fG.opp + nW.oW":[85,48,-1],"fG.own + gp.own":[42,28,1],"nW.oW + nW.opp":[49,29,-1],"nL.oW + ~xL.date":[54,31,-1],"xL.date + ~nL.oW":[54,31,1],"gp.opp + xL.oL":[44,25,1],"gp.opp + ~xL.oL":[44,25,1],"xL.oL + ~gp.opp":[44,25,-1],"dW.date":[133,79,-1],"gp.opp + nW.date":[65,36,-1],"xL.oW + ~gp.opp":[59,35,1],"gp.opp + ~xL.oW":[59,35,-1],"nW.own + ~gp.own":[44,30,1],"gp.own + ~nW.own":[44,30,-1],"nL.date + ~gp.opp":[61,37,1],"gp.opp + ~nL.date":[61,37,-1],"gp.opp + xL.oW":[63,37,1],"xL.date + ~gp.opp":[57,36,1],"gp.opp + ~xL.date":[57,36,-1],"gp.opp + gp.own":[54,39,1],"xL.oW + ~nL.date":[48,29,1],"nL.date + nW.opp":[45,26,1],"nL.date + ~xL.oW":[48,29,-1],"nL.date + nW.oW":[63,35,-1],"nW.date + xL.date":[50,29,1],"nL.oW + ~nL.date":[52,32,1],"nL.date + ~nL.oW":[52,32,-1],"nW.oW + xL.date":[85,49,1],"nW.oW + ~xL.date":[76,46,-1],"xL.date + ~nW.oW":[76,46,1],"nW.oW + ~nL.date":[68,40,1],"nL.date + ~nW.oW":[68,40,-1],"gp.own + nW.own":[49,29,1],"vL.dom":[49,29,1],"vL.dom + ~vW.dom":[49,29,1],"vW.dom":[49,29,-1],"vW.dom + ~vL.dom":[49,29,-1],"nW.date + ~xL.own":[41,26,-1],"xL.own + ~nW.date":[41,26,1],"gp.own + xL.date":[60,33,1],"xL.date + ~gp.own":[70,39,-1],"gp.own + ~xL.date":[70,39,1],"nW.opp + ~gp.own":[49,28,1],"gp.own + ~nW.opp":[49,28,-1],"nL.own + nW.oW":[43,25,1],"nL.own + xL.date":[40,24,1],"nW.own + xL.date":[43,25,1],"gp.own + ~nL.date":[60,38,1],"gp.opp + nL.date":[52,32,-1],"nL.date + ~gp.own":[60,38,-1],"nL.date + ~nW.date":[48,27,-1],"nW.date + ~nL.date":[48,27,1],"gp.own + nW.date":[62,35,-1],"nW.date + xL.opp":[41,23,-1],"nW.own + ~gp.opp":[44,29,1],"gp.opp + ~nW.own":[44,29,-1],"nL.oW + sW.date":[45,29,-1],"nL.date + nL.oL":[42,24,-1],"nL.oL + ~xL.date":[42,24,-1],"xL.date + ~nL.oL":[42,24,1],"gp.own + ~nL.oL":[41,23,1],"nL.oL + ~gp.own":[41,23,-1],"gp.opp + ~sW.date":[53,30,-1],"nW.opp + sW.date":[43,25,1],"sW.date + ~gp.opp":[53,30,1],"nW.oW + ~sW.date":[52,35,1],"gp.opp + sW.date":[51,30,-1],"sW.date + ~nW.oW":[52,35,-1],"sW.date + ~nW.date":[45,25,1],"nW.date + ~sW.date":[45,25,-1],"sW.date + ~xL.date":[64,40,1],"xL.date + ~sW.date":[64,40,-1],"gp.own + sW.date":[47,27,1],"nW.oW + sW.date":[46,26,-1],"nL.date + nW.date":[46,26,1],"nW.own + ~nL.date":[40,24,1],"nL.date + ~nW.own":[40,24,-1],"fG.dom":[59,37,-1]},"since":"2026-12-23"};
 ;
+/* js/data/anchors.js */
+/* Special dates from Gematrinator's posts (59 read on 25 Dec 2026), each day checked against Wikipedia. Kept apart from events.js,
+   because the decode counts those and these are display only. `trial`: the kind of link that did better than expected in both halves
+   of the past-games test (name = a team's name, win = the number of its next win of the season). Used by js/app/anchors.js. */
+const ANCHORS = [
+  ['the birth of William Huntington Russell (Skull and Bones founder)', '1809-08-12'], ['the birth of Alphonso Taft (Skull and Bones founder)', '1810-11-05'], ['the death of Alphonso Taft (Skull and Bones founder)', '1891-05-21'],
+  ['the birth of Walter Camp (Bonesman, father of American football)', '1859-04-07', 'win'], ['the death of Walter Camp (Bonesman, father of American football)', '1925-03-14'],
+  ['the birth of John F. Kennedy', '1917-05-29'], ['the assassination of John F. Kennedy', '1963-11-22'], ['the birth of Lee Harvey Oswald', '1939-10-18'], ['the shooting of Lee Harvey Oswald', '1963-11-24'],
+  ['the eclipse over America of 1918', '1918-06-08'], ['the total eclipse of May 1919', '1919-05-29'], ['the annular eclipse of Nov 1919', '1919-11-22'], ['the total eclipse of Jul 1991', '1991-07-11'],
+  ['the total eclipse of Dec 2020', '2020-12-14'], ['the lunar "Revelation Eclipse" of May 2021', '2021-05-26'], ['the first eclipse of Saros 136', '1360-06-14'],
+  ["the opening of the Georgia Guidestones", '1980-03-22'], ['the shooting of Abraham Lincoln', '1865-04-14', 'name'], ['the Day the Music Died', '1959-02-03'], ['the birth of Neil Armstrong', '1930-08-05'],
+  ['the birth of Francis Scott Key', '1779-08-01'], ["the founding of the Church of Satan", '1966-04-30'], ['the birth of Anton LaVey', '1930-04-11'], ['the death of Pope Benedict XVI', '2022-12-31'],
+  ["the founding of the Green Bay Packers", '1919-08-11'], ['the death of Kobe Bryant', '2020-01-26'], ['the Atlanta Olympic Park bombing', '1996-07-27'], ['the birth of Adolf Hitler', '1889-04-20'],
+  ["the Pope's approval of the Jesuits", '1540-09-27', 'win']
+].map(([name, date, trial]) => ({ name, date, trial: trial || '' }));
+const ANCHORS_SINCE = '2026-12-24'; // games after this day are the live trial
+;
 /* js/app/patterns.js */
 /* ---------- Pattern recognition: every match is read as a set of signs, and signs that came together before are recognised ----------
    A sign is one exact match between a number of a team (its next win, its losses, days since its last win and so on) and a number
@@ -11189,6 +11208,73 @@ function patternsHTML() {
   return `<section class="pt" aria-label="Patterns"><h2>Pattern recognised</h2><p>${to ? `Points to <b style="--c:${OC[to]}">${esc(g[to].name)}</b>` : 'Points both ways'}</p>
     <ul>${L.slice(0, 3).map(x => `<li>${x.t.map(s => `<div><span class="sg-n num">${s.n}</span><b>${esc(s.who)}: ${esc(s.t)}</b></div>`).join('')}<small>Came true in ${x.k} of ${x.n} past games.</small></li>`).join('')}</ul>
     <p>${g.date <= PATTERNS.since ? 'This match helped teach the pattern, so it proves nothing here.' : 'On trial, so it doesn’t change the pick.'}${T.n ? ` Right in ${T.k} of ${T.n} games so far.` : ''}</p></section>`;
+}
+;
+/* js/app/anchors.js */
+/* ---------- Special dates and team counts (Decode; display only, never changes the pick) ----------
+   Dates: the days, or exact weeks, from the match to the anniversary of a special date (js/data/anchors.js), when that number is
+   exactly a team's name or the number of its next win. Counts: all-time wins and losses, days without a new win and wins against
+   this opponent, when the number is a famous one, a name in the match or the match day. Every link has a team's own number or name in it. */
+function anSpans(md, date) { // [{n, t}] from the last and to the next anniversary; 12 and up
+  const G = stD(date), Y = G.getUTCFullYear(), at = y => stD(`${y}-${md}`), a = at(Y) > G ? at(Y - 1) : at(Y), b = at(a.getUTCFullYear() + 1), out = [];
+  for (const [d, w] of [[Math.round((G - a) / ST_DAY), 'after'], [Math.round((b - G) / ST_DAY), 'before']]) {
+    if (d >= 12) out.push({ n: d, t: `${d} days ${w}` }); if (d % 7 === 0 && d / 7 >= 12) out.push({ n: d / 7, t: `exactly ${d / 7} weeks ${w}` });
+  }
+  return out;
+}
+const anSeason = (g, side) => (g.records || []).find(r => r.side === side && r.split === 'season' && r.w !== '' && r.w != null);
+const anUS = g => ['nhl', 'nba', 'nfl', 'mlb'].includes(g.sport);
+function anHits(g, side, kind, spans) { // the spans that are this team's name ("name") or its next win ("win")
+  const r = anSeason(g, side), w = r ? +r.w + 1 : 0, V = ptNames(g[side], anUS(g));
+  return spans.filter(s => kind === 'win' ? s.n === w : V.has(s.n));
+}
+function anName(g, side, n) { // which of the team's names has the value
+  const t = g[side], nick = anUS(g) ? String(t.aliases || '').split(',')[0].trim() : '', city = nick && t.name.endsWith(nick) ? t.name.slice(0, -nick.length).trim() : '';
+  for (const ph of [t.name, nick, city].filter(Boolean)) for (const k of ['ord', 'rev', 'red', 'rred']) if (GE.gem(ph, k) === n) return `"${ph}" (${cn(k)})`;
+  return 'its name';
+}
+// every special date that lands on a team; dates on the same day of the year are one entry
+function anLinks(g, side) {
+  const by = new Map(); for (const a of ANCHORS) { const k = a.date.slice(5); by.set(k, [...(by.get(k) || []), a.name]); }
+  const out = [];
+  for (const [md, names] of by) { const S = anSpans(md, g.date), who = names.join(' and ');
+    for (const s of anHits(g, side, 'win', S)) out.push({ n: s.n, w: 1, t: `${cap1(s.t)} the anniversary of ${who}. A win is number ${s.n}` });
+    for (const s of anHits(g, side, 'name', S)) out.push({ n: s.n, w: 0, t: `${cap1(s.t)} the anniversary of ${who}. ${anName(g, side, s.n)} = ${s.n}` }); }
+  return out.sort((a, b) => b.w - a.w || b.n - a.n);
+}
+// counts of a team: each number, the result it needs and what it lands on
+function anCounts(g, side) {
+  const op = side === 'home' ? 'away' : 'home', me = g[side], ks = storyCiphers(), R0 = (g.records || []).filter(r => r.side === side && (!r.who || r.who === me.name) && r.w !== '' && r.w != null), C = [], num = v => v !== '' && v != null;
+  const all = R0.find(r => r.split === 'all-time'), vs = R0.find(r => /^vs .+(all-time|\()/.test(r.split || '')), sea = anSeason(g, side);
+  if (all) { C.push([+all.w + 1, `a win is all-time number ${+all.w + 1}`]); if (num(all.l)) C.push([+all.l + 1, `a loss is all-time number ${+all.l + 1}`]); }
+  if (vs) C.push([+vs.w + 1, `a win is number ${+vs.w + 1} against ${g[op].name}`]);
+  if (sea && num(sea.l)) C.push([+sea.l + 1, `a loss is number ${+sea.l + 1} of the season`]);
+  const d = me.lastWin ? Math.round((stD(g.date) - stD(me.lastWin)) / ST_DAY) : 0; if (d >= 12) C.push([d, `${d} days ${all ? `on ${+all.w} all-time wins` : 'without a new win'}`]);
+  const day = gmDay(g.date), V = gmVals([...gcTeam(g, side), ...gcTeam(g, op)], ks);
+  return C.filter(([n]) => n >= 12).flatMap(([n, t]) => { const h = sgFamous(n) || day.get(n) || (n >= 20 && V.find(v => v.n === n)?.t); return h ? [`${cap1(t)}: ${h}`] : []; });
+}
+function anchorsHTML() { // Plot, Teams
+  const g = S.game, li = f => ['home', 'away'].map(sd => [sd, f(sd)]).filter(([, L]) => L.length), D = li(sd => [...new Set(anLinks(g, sd).map(x => x.t))].slice(0, 3)), C = li(sd => anCounts(g, sd).slice(0, 4));
+  const box = (h, k, X) => X.length ? `<h3 class="pl-h">${h}</h3><ul class="pl-list">${X.map(([sd, L]) => gmLi(k, nm(sd), L, 4)).join('')}</ul>` : '';
+  return box('Team counts', 'Count', C) + box('Special dates', 'Date', D);
+}
+
+/* ---- the live trial: three dates, each with one kind of link. A date counts only when it lands on one team and not the other ---- */
+function anTrialFind(g) {
+  if (!g?.home?.name || !g.away?.name || !g.date) return [];
+  return ANCHORS.filter(a => a.trial).flatMap(a => { const S = anSpans(a.date.slice(5), g.date), h = anHits(g, 'home', a.trial, S), w = anHits(g, 'away', a.trial, S); return !h.length === !w.length ? [] : [{ a, to: h.length ? 'home' : 'away', s: (h[0] || w[0]) }]; });
+}
+let AN_TRIAL = null;
+function anTrial() { // every date link in finished games after the start; a draw is a miss
+  if (AN_TRIAL) return AN_TRIAL; const res = new Map((typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS : []).map(r => [r.id, r])); let n = 0, k = 0;
+  for (const p of PRESETS) { const r = res.get(p.id), g = p.game; if (!r || g.date <= ANCHORS_SINCE) continue; for (const x of anTrialFind(g)) { n++; k += x.to === (r.h > r.a ? 'home' : r.h < r.a ? 'away' : ''); } }
+  return AN_TRIAL = { n, k };
+}
+function anchorTrialHTML() {
+  const g = S.game, L = anTrialFind(g); if (!L.length) return ''; const T = anTrial(), to = ptSide(L);
+  return `<section class="pt" aria-label="Special date"><h2>Special date</h2><p>${to ? `Points to <b style="--c:${OC[to]}">${esc(g[to].name)}</b>` : 'Points both ways'}</p>
+    <ul>${L.map(x => `<li><div><span class="sg-n num">${x.s.n}</span><b>${esc(cap1(x.s.t))} the anniversary of ${esc(x.a.name)}</b></div><small>${esc(g[x.to].name)}: ${x.a.trial === 'win' ? `a win is number ${x.s.n}` : `${esc(anName(g, x.to, x.s.n))} = ${x.s.n}`}</small></li>`).join('')}</ul>
+    <p>On trial, so it doesn’t change the pick.${T.n ? ` Right in ${T.k} of ${T.n} so far.` : ''}</p></section>`;
 }
 ;
 /* js/app/signs.js */
