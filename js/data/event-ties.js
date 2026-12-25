@@ -27,7 +27,6 @@ const EVENT_TIES = {
   'NBA founded': { tags: ['NBA', 'New York'] },
   'Super Bowl LI in Houston': { tags: ['Houston', 'Texas', 'Atlanta', 'Boston', 'Massachusetts', 'Patriots', 'Falcons'], notes: { Boston: 'the Patriots (Boston area) won it', Massachusetts: 'the Patriots won it', Atlanta: 'the Falcons lost it' } },
   'Yale founded': { tags: ['Connecticut', 'New Haven'] },
-  'Skull and Bones founded': { tags: ['Connecticut', 'New Haven'] },
   'Jesuits approved by the Pope': { tags: ['Rome', 'Italy', 'Spain'] },
   'Ignatius of Loyola wounded at Pamplona': { tags: ['Spain', 'Pamplona'] },
   'Pope Francis born': { tags: ['Argentina', 'Buenos Aires'] },

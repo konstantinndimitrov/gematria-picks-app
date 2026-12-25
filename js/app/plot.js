@@ -35,7 +35,7 @@ function plotLinks() {
     if (h.hop) continue; // only exact links
     let kind = '', why = '';
     if (/^ev_/.test(h.cat)) {
-      const ev = EV_KEYS.find(e => h.t.includes(e)); const t = ev && tie(ev); if (!t || ev === 'Skull and Bones founded') continue; // only its month is known
+      const ev = EV_KEYS.find(e => h.t.includes(e)); const t = ev && tie(ev); if (!t) continue;
       kind = 'event'; why = `${nm(t.side)}: ${t.note || t.tag}`;
     } else {
       const c = coaches.find(c => h.t.includes(c.p.name) || h.t.includes(`"${c.last}"`));
