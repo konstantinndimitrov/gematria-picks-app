@@ -1271,7 +1271,7 @@ const RULE_FAV = {"anaheim-ducks-vegas-golden-knights-2026-12-22":{"away":["team
 /* js/data/events.js */
 /* Event library: dates every decode spans to */
 const EVENTS_DEFAULT = [
-  ['Yale founded', '1701-10-09', 'soc'], ['Skull and Bones founded', '1832-12-01', 'soc'], ['William Huntington Russell died', '1885-05-19', 'soc'],
+  ['Yale founded', '1701-10-09', 'soc'], null /* Skull and Bones, December 1832: the day is not known. The empty place keeps the other events' ids */, ['William Huntington Russell died', '1885-05-19', 'soc'],
   ['Jesuits approved by the Pope', '1540-09-27', 'soc'], ['Ignatius of Loyola wounded at Pamplona', '1521-05-20', 'soc', false, 'ig1'], ['Ignatius of Loyola died', '1556-07-31', 'soc', false, 'ig2'], ['Ignatius of Loyola beatified', '1609-07-27', 'soc', false, 'ig3'], ['Ignatius of Loyola canonised', '1622-03-12', 'soc', false, 'ig4'], ['Feast of Ignatius of Loyola', '2000-07-31', 'soc', true, 'ig5'], ['Jesuits first vows', '1534-08-15', 'soc'],
   ['9/11 attacks', '2001-09-11', 's911'], ['World Trade Center opened', '1973-04-04', 's911'], ['1993 WTC bombing', '1993-02-26', 's911'], ['One World Trade Center opened', '2014-11-03', 's911'],
   ['Pope Francis born', '1936-12-17', 'pap'], ['Pope Francis elected', '2013-03-13', 'pap'], ['Pope Francis White House visit', '2015-09-23', 'pap'], ['Pope Francis died', '2025-04-21', 'pap'],
@@ -1286,7 +1286,7 @@ const EVENTS_DEFAULT = [
   ['Christmas', '2000-12-25', 'hol', true],
   ['Pi Day', '2000-03-14', 'pi', true, 'pi1'], ['Pi Approximation Day (22/7)', '2000-07-22', 'pi', true, 'pi2'],
   ['Pi Day recognised by the US House', '2009-03-12', 'pi', false, 'pi4']
-].map(([name, date, group, annual, id], i) => ({ id: id || 'e' + i, name, date, group, on: true, annual: !!annual }));
+].map((e, i) => { if (!e) return null; const [name, date, group, annual, id] = e; return { id: id || 'e' + i, name, date, group, on: true, annual: !!annual }; }).filter(Boolean);
 ;
 /* js/data/famous.js */
 /* Famous people (birthday twins) */
@@ -1456,7 +1456,6 @@ const EVENT_TIES = {
   'NBA founded': { tags: ['NBA', 'New York'] },
   'Super Bowl LI in Houston': { tags: ['Houston', 'Texas', 'Atlanta', 'Boston', 'Massachusetts', 'Patriots', 'Falcons'], notes: { Boston: 'the Patriots (Boston area) won it', Massachusetts: 'the Patriots won it', Atlanta: 'the Falcons lost it' } },
   'Yale founded': { tags: ['Connecticut', 'New Haven'] },
-  'Skull and Bones founded': { tags: ['Connecticut', 'New Haven'] },
   'Jesuits approved by the Pope': { tags: ['Rome', 'Italy', 'Spain'] },
   'Ignatius of Loyola wounded at Pamplona': { tags: ['Spain', 'Pamplona'] },
   'Pope Francis born': { tags: ['Argentina', 'Buenos Aires'] },

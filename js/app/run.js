@@ -2,6 +2,7 @@
 // one-time: add newer default events and phrases to settings saved before they existed (the user's own edits stay)
 function addNewDefaults(st) {
   if (st.playerSpans === undefined) st.playerSpans = true; if (st.playerWide === undefined) st.playerWide = true;
+  if (!st.no1832) { st.no1832 = true; st.events = (st.events || []).filter(e => !(e.name === 'Skull and Bones founded' && e.date === '1832-12-01')); } // a guessed day, removed 25 Dec 2026
   if (st.addedIgnatius) return; st.addedIgnatius = true;
   st.events = st.events || []; for (const e of EVENTS_DEFAULT) if (/^(ig|pi)\d$/.test(e.id) && !st.events.some(x => x.id === e.id)) st.events.push({ ...e });
   st.library = st.library || []; for (const w of ['Ignatius of Loyola', 'Loyola', 'Pi Day', 'Three point one four']) if (!st.library.some(x => x.toLowerCase() === w.toLowerCase())) st.library.push(w);

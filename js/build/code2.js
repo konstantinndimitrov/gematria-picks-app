@@ -1374,12 +1374,21 @@ const COACH_COUNTS = {
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 1,
+ "v": 2,
  "log": [
   {
    "v": 1,
    "date": "2026-12-24",
    "what": "First numbered version: the rules as they stood on 24 Dec 2026"
+  },
+  {
+   "v": 2,
+   "date": "2026-12-25",
+   "what": "The guessed day of Skull and Bones' founding (1 December 1832) no longer counts",
+   "test": "NO PROOF",
+   "won": 27,
+   "lost": 27,
+   "why": "The user asked for it: only the month is known. The test is neutral, 27 games won back and 27 lost"
   }
  ]
 };
@@ -6343,6 +6352,7 @@ setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 300)))(() =>
 // one-time: add newer default events and phrases to settings saved before they existed (the user's own edits stay)
 function addNewDefaults(st) {
   if (st.playerSpans === undefined) st.playerSpans = true; if (st.playerWide === undefined) st.playerWide = true;
+  if (!st.no1832) { st.no1832 = true; st.events = (st.events || []).filter(e => !(e.name === 'Skull and Bones founded' && e.date === '1832-12-01')); } // a guessed day, removed 25 Dec 2026
   if (st.addedIgnatius) return; st.addedIgnatius = true;
   st.events = st.events || []; for (const e of EVENTS_DEFAULT) if (/^(ig|pi)\d$/.test(e.id) && !st.events.some(x => x.id === e.id)) st.events.push({ ...e });
   st.library = st.library || []; for (const w of ['Ignatius of Loyola', 'Loyola', 'Pi Day', 'Three point one four']) if (!st.library.some(x => x.toLowerCase() === w.toLowerCase())) st.library.push(w);
@@ -10901,7 +10911,7 @@ function plotLinks() {
     if (h.hop) continue; // only exact links
     let kind = '', why = '';
     if (/^ev_/.test(h.cat)) {
-      const ev = EV_KEYS.find(e => h.t.includes(e)); const t = ev && tie(ev); if (!t || ev === 'Skull and Bones founded') continue; // only its month is known
+      const ev = EV_KEYS.find(e => h.t.includes(e)); const t = ev && tie(ev); if (!t) continue;
       kind = 'event'; why = `${nm(t.side)}: ${t.note || t.tag}`;
     } else {
       const c = coaches.find(c => h.t.includes(c.p.name) || h.t.includes(`"${c.last}"`));
