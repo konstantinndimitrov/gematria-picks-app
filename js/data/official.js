@@ -397,6 +397,59 @@ const OFFICIAL = {
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:00:00.000Z"
  },
+ "boston-celtics-miami-heat-2026-12-25": {
+  "v": 1,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Boston Celtics win",
+   "away": "Miami Heat win"
+  },
+  "proj": {
+   "home": 0.609,
+   "away": 0.391
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.646,
+   "away": -0.459
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "home": [
+    "team",
+    "name",
+    "lib",
+    "num",
+    "ev_soc",
+    "ev_pap",
+    "ev_pi",
+    "ev_moon",
+    "ev_hist",
+    "ev_sport",
+    "club"
+   ],
+   "away": [
+    "datec",
+    "sky",
+    "phrase",
+    "chain",
+    "ev_s911",
+    "ev_ecl",
+    "ev_trag",
+    "ev_hol",
+    "season"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Paul George",
+  "solid": [],
+  "at": "2026-12-25T00:01:00Z",
+  "kick": "2026-12-25T19:30:00.000Z"
+ },
  "boston-celtics-portland-trail-blazers-2026-12-23": {
   "outs": [
    "home",
@@ -1515,6 +1568,56 @@ const OFFICIAL = {
   "at": "2026-12-20T13:34:25Z",
   "kick": "2026-12-20T15:45:00.000Z"
  },
+ "golden-state-warriors-denver-nuggets-2026-12-25": {
+  "v": 1,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Golden State Warriors win",
+   "away": "Denver Nuggets win"
+  },
+  "proj": {
+   "home": 0.478,
+   "away": 0.522
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.753,
+   "away": 1.977
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "away": [
+    "name",
+    "lib",
+    "datec",
+    "num",
+    "teamdate",
+    "ev_soc",
+    "ev_pap",
+    "ev_ecl",
+    "ev_trag",
+    "ev_hist",
+    "ev_sport",
+    "ev_hol",
+    "club"
+   ],
+   "home": [
+    "sky",
+    "echo",
+    "ev_s911",
+    "ev_pi"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-25T00:01:00Z",
+  "kick": "2026-12-26T03:30:00.000Z"
+ },
  "la-clippers-golden-state-warriors-2026-12-23": {
   "outs": [
    "home",
@@ -1718,6 +1821,62 @@ const OFFICIAL = {
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T03:00:00.000Z"
  },
+ "los-angeles-lakers-philadelphia-76ers-2026-12-25": {
+  "v": 1,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Los Angeles Lakers win",
+   "away": "Philadelphia 76ers win"
+  },
+  "proj": {
+   "home": 0.641,
+   "away": 0.359
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.818,
+   "away": -0.632
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "doy",
+    "bday",
+    "teamdate",
+    "ev_pap",
+    "ev_trag",
+    "ev_hol",
+    "season"
+   ],
+   "away": [
+    "name",
+    "datec",
+    "sky",
+    "num",
+    "chain",
+    "ev_soc",
+    "ev_s911",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "ev_sport",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Austin Reaves",
+  "solid": [
+   "VJ Edgecombe"
+  ],
+  "at": "2026-12-25T00:01:00Z",
+  "kick": "2026-12-25T22:00:00.000Z"
+ },
  "manchester-city-hull-2026-12-19": {
   "outs": [
    "home",
@@ -1908,6 +2067,61 @@ const OFFICIAL = {
   ],
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T01:00:00.000Z"
+ },
+ "minnesota-timberwolves-oklahoma-city-thunder-2026-12-25": {
+  "v": 1,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Minnesota Timberwolves win",
+   "away": "Oklahoma City Thunder win"
+  },
+  "proj": {
+   "home": 0.454,
+   "away": 0.546
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.269,
+   "away": 0.727
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "lib",
+    "datec",
+    "sky",
+    "bday",
+    "teamdate",
+    "chain",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_moon",
+    "ev_hist",
+    "club"
+   ],
+   "home": [
+    "num",
+    "doy",
+    "echo",
+    "ev_ecl",
+    "ev_pi",
+    "ev_trag",
+    "ev_sport",
+    "season"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Jared McCain",
+  "solid": [],
+  "at": "2026-12-25T00:01:00Z",
+  "kick": "2026-12-26T01:00:00.000Z"
  },
  "minnesota-wild-anaheim-ducks-2026-12-18": {
   "outs": [
@@ -2407,6 +2621,61 @@ const OFFICIAL = {
   ],
   "at": "2026-12-20T19:59:38Z",
   "kick": "2026-12-21T00:00:00.000Z"
+ },
+ "new-york-knicks-san-antonio-spurs-2026-12-25": {
+  "v": 1,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New York Knicks win",
+   "away": "San Antonio Spurs win"
+  },
+  "proj": {
+   "home": 0.462,
+   "away": 0.538
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.355,
+   "away": 0.738
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "num",
+    "doy",
+    "age",
+    "chain",
+    "echo",
+    "ev_s911",
+    "ev_ecl",
+    "ev_moon",
+    "ev_sport",
+    "ev_hol",
+    "season",
+    "club"
+   ],
+   "home": [
+    "lib",
+    "datec",
+    "sky",
+    "bday",
+    "teamdate",
+    "ev_soc",
+    "ev_pi",
+    "ev_hist"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Karl-Anthony Towns",
+  "solid": [],
+  "at": "2026-12-25T00:01:00Z",
+  "kick": "2026-12-25T17:00:00.000Z"
  },
  "new-york-knicks-utah-jazz-2026-12-23": {
   "outs": [
