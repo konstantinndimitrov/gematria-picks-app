@@ -31,6 +31,10 @@ All scripts share one global scope (classic `<script>` tags, not modules). Code 
 
 `js/app/patterns.js` reads every match as signs (a number of a team that equals a name, the date or the opponent's record). A pattern is one sign or two together that came true in most of its past games. `python tools/patterns.py games.json` learns them on older seasons and tests them on two seasons it never saw; only a sport that does better there is shown. Display only: a pattern may not move a pick before the live trial supports it and the rule test passes.
 
+## Special dates
+
+`js/data/anchors.js` lists dates shown in the Plot when their anniversary is an exact number of days or weeks from the match and that number is a team's name or its next win. Three of them are on trial under the patterns. They are kept out of `js/data/events.js`, because the decode counts everything in that file.
+
 ## Changing the rules
 
 1. The picks carry a rules version (`js/data/rules.js`), so every version has its own record.
