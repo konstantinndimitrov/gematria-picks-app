@@ -1,0 +1,62 @@
+{
+"boston-celtics-miami-heat-2026-12-25": [
+{
+"v": 1,
+"at": "2026-12-25T00:01:00Z",
+"proj": {
+"home": 0.609,
+"away": 0.391
+},
+"lean": null,
+"pass": true
+}
+],
+"golden-state-warriors-denver-nuggets-2026-12-25": [
+{
+"v": 1,
+"at": "2026-12-25T00:01:00Z",
+"proj": {
+"home": 0.478,
+"away": 0.522
+},
+"lean": null,
+"pass": true
+}
+],
+"los-angeles-lakers-philadelphia-76ers-2026-12-25": [
+{
+"v": 1,
+"at": "2026-12-25T00:01:00Z",
+"proj": {
+"home": 0.641,
+"away": 0.359
+},
+"lean": null,
+"pass": true
+}
+],
+"minnesota-timberwolves-oklahoma-city-thunder-2026-12-25": [
+{
+"v": 1,
+"at": "2026-12-25T00:01:00Z",
+"proj": {
+"home": 0.454,
+"away": 0.546
+},
+"lean": null,
+"pass": true
+}
+],
+"new-york-knicks-san-antonio-spurs-2026-12-25": [
+{
+"v": 1,
+"at": "2026-12-25T00:01:00Z",
+"proj": {
+"home": 0.462,
+"away": 0.538
+},
+"lean": null,
+"pass": true
+}
+]
+}

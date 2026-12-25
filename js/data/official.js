@@ -398,7 +398,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:00:00.000Z"
  },
  "boston-celtics-miami-heat-2026-12-25": {
-  "v": 1,
+  "v": 2,
   "outs": [
    "home",
    "away"
@@ -408,13 +408,13 @@ const OFFICIAL = {
    "away": "Miami Heat win"
   },
   "proj": {
-   "home": 0.609,
-   "away": 0.391
+   "home": 0.608,
+   "away": 0.392
   },
   "gap": 10,
   "z": {
-   "home": 0.646,
-   "away": -0.459
+   "home": 0.665,
+   "away": -0.436
   },
   "lean": null,
   "pass": true,
@@ -445,9 +445,9 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": "Paul George",
+  "scorer": null,
   "solid": [],
-  "at": "2026-12-25T00:01:00Z",
+  "at": "2026-12-25T06:49:24Z",
   "kick": "2026-12-25T19:30:00.000Z"
  },
  "boston-celtics-portland-trail-blazers-2026-12-23": {
@@ -1569,7 +1569,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T15:45:00.000Z"
  },
  "golden-state-warriors-denver-nuggets-2026-12-25": {
-  "v": 1,
+  "v": 2,
   "outs": [
    "home",
    "away"
@@ -1579,13 +1579,13 @@ const OFFICIAL = {
    "away": "Denver Nuggets win"
   },
   "proj": {
-   "home": 0.478,
-   "away": 0.522
+   "home": 0.472,
+   "away": 0.528
   },
   "gap": 10,
   "z": {
-   "home": 1.753,
-   "away": 1.977
+   "home": 1.704,
+   "away": 1.984
   },
   "lean": null,
   "pass": true,
@@ -1613,9 +1613,9 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": null,
+  "scorer": "Nikola Jokic",
   "solid": [],
-  "at": "2026-12-25T00:01:00Z",
+  "at": "2026-12-25T06:49:24Z",
   "kick": "2026-12-26T03:30:00.000Z"
  },
  "la-clippers-golden-state-warriors-2026-12-23": {
@@ -1822,7 +1822,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T03:00:00.000Z"
  },
  "los-angeles-lakers-philadelphia-76ers-2026-12-25": {
-  "v": 1,
+  "v": 2,
   "outs": [
    "home",
    "away"
@@ -1832,13 +1832,13 @@ const OFFICIAL = {
    "away": "Philadelphia 76ers win"
   },
   "proj": {
-   "home": 0.641,
-   "away": 0.359
+   "home": 0.637,
+   "away": 0.363
   },
   "gap": 10,
   "z": {
-   "home": 0.818,
-   "away": -0.632
+   "home": 0.801,
+   "away": -0.61
   },
   "lean": null,
   "pass": true,
@@ -1872,9 +1872,10 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Austin Reaves",
   "solid": [
-   "VJ Edgecombe"
+   "VJ Edgecombe",
+   "LeBron James"
   ],
-  "at": "2026-12-25T00:01:00Z",
+  "at": "2026-12-25T06:49:24Z",
   "kick": "2026-12-25T22:00:00.000Z"
  },
  "manchester-city-hull-2026-12-19": {
@@ -2069,7 +2070,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T01:00:00.000Z"
  },
  "minnesota-timberwolves-oklahoma-city-thunder-2026-12-25": {
-  "v": 1,
+  "v": 2,
   "outs": [
    "home",
    "away"
@@ -2079,13 +2080,13 @@ const OFFICIAL = {
    "away": "Oklahoma City Thunder win"
   },
   "proj": {
-   "home": 0.454,
-   "away": 0.546
+   "home": 0.457,
+   "away": 0.543
   },
   "gap": 10,
   "z": {
-   "home": 0.269,
-   "away": 0.727
+   "home": 0.302,
+   "away": 0.729
   },
   "lean": null,
   "pass": true,
@@ -2120,7 +2121,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Jared McCain",
   "solid": [],
-  "at": "2026-12-25T00:01:00Z",
+  "at": "2026-12-25T06:49:24Z",
   "kick": "2026-12-26T01:00:00.000Z"
  },
  "minnesota-wild-anaheim-ducks-2026-12-18": {
@@ -2623,7 +2624,7 @@ const OFFICIAL = {
   "kick": "2026-12-21T00:00:00.000Z"
  },
  "new-york-knicks-san-antonio-spurs-2026-12-25": {
-  "v": 1,
+  "v": 2,
   "outs": [
    "home",
    "away"
@@ -2633,13 +2634,13 @@ const OFFICIAL = {
    "away": "San Antonio Spurs win"
   },
   "proj": {
-   "home": 0.462,
-   "away": 0.538
+   "home": 0.459,
+   "away": 0.541
   },
   "gap": 10,
   "z": {
-   "home": 0.355,
-   "away": 0.738
+   "home": 0.348,
+   "away": 0.758
   },
   "lean": null,
   "pass": true,
@@ -2674,7 +2675,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Karl-Anthony Towns",
   "solid": [],
-  "at": "2026-12-25T00:01:00Z",
+  "at": "2026-12-25T06:49:24Z",
   "kick": "2026-12-25T17:00:00.000Z"
  },
  "new-york-knicks-utah-jazz-2026-12-23": {
