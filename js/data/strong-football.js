@@ -46,6 +46,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "aston-villa-leeds-2026-12-26": {
+   "p": [
+    0.5098,
+    0.2619,
+    0.2283
+   ],
+   "at": "2026-12-26T00:01:38Z"
+  },
   "atalanta-napoli-2026-12-20": {
    "p": [
     0.3694,
@@ -166,6 +174,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "everton-sunderland-2026-12-26": {
+   "p": [
+    0.4932,
+    0.2687,
+    0.2381
+   ],
+   "at": "2026-12-26T00:01:38Z"
+  },
   "feyenoord-rotterdam-fc-twente-2026-12-20": {
    "p": [
     0.4435,
@@ -198,6 +214,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "fulham-brighton-2026-12-26": {
+   "p": [
+    0.2669,
+    0.2714,
+    0.4617
+   ],
+   "at": "2026-12-26T00:01:38Z"
+  },
   "genoa-udinese-2026-12-20": {
    "p": [
     0.4737,
@@ -222,6 +246,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "hull-liverpool-2026-12-26": {
+   "p": [
+    0.2595,
+    0.2774,
+    0.4631
+   ],
+   "at": "2026-12-26T00:01:38Z"
+  },
   "hull-nottingham-forest-2026-12-02": {
    "p": [
     0.3725,
@@ -245,6 +277,14 @@ const SWF_DATA = {
     0.5077
    ],
    "at": null
+  },
+  "ipswich-brentford-2026-12-26": {
+   "p": [
+    0.1722,
+    0.2458,
+    0.582
+   ],
+   "at": "2026-12-26T00:01:38Z"
   },
   "ipswich-newcastle-2026-12-12": {
    "p": [
@@ -350,6 +390,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "newcastle-manchester-city-2026-12-26": {
+   "p": [
+    0.2544,
+    0.274,
+    0.4716
+   ],
+   "at": "2026-12-26T00:01:38Z"
+  },
   "nottingham-forest-everton-2026-12-20": {
    "p": [
     0.4448,
@@ -413,6 +461,14 @@ const SWF_DATA = {
     0.2383
    ],
    "at": null
+  },
+  "tottenham-bournemouth-2026-12-26": {
+   "p": [
+    0.3214,
+    0.2825,
+    0.3961
+   ],
+   "at": "2026-12-26T00:01:38Z"
   },
   "venezia-monza-2026-12-20": {
    "p": [

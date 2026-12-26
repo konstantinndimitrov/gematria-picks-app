@@ -22,6 +22,10 @@ const SW_DATA = {
    "p": 0.4829,
    "at": null
   },
+  "boston-bruins-new-york-islanders-2026-12-26": {
+   "p": 0.55,
+   "at": "2026-12-26T00:01:38Z"
+  },
   "boston-bruins-philadelphia-flyers-2026-12-20": {
    "p": 0.5162,
    "at": null
@@ -46,6 +50,14 @@ const SW_DATA = {
    "p": 0.5373,
    "at": null
   },
+  "buffalo-sabres-new-jersey-devils-2026-12-26": {
+   "p": 0.4732,
+   "at": "2026-12-26T00:01:38Z"
+  },
+  "calgary-flames-vancouver-canucks-2026-12-26": {
+   "p": 0.6216,
+   "at": "2026-12-26T00:01:38Z"
+  },
   "carolina-hurricanes-boston-bruins-2026-12-13": {
    "p": 0.721,
    "at": null
@@ -53,6 +65,10 @@ const SW_DATA = {
   "carolina-hurricanes-new-york-islanders-2026-12-11": {
    "p": 0.7665,
    "at": null
+  },
+  "carolina-hurricanes-pittsburgh-penguins-2026-12-26": {
+   "p": 0.7188,
+   "at": "2026-12-26T00:01:38Z"
   },
   "chicago-blackhawks-ottawa-senators-2026-12-20": {
    "p": 0.3558,
@@ -154,6 +170,14 @@ const SW_DATA = {
    "p": 0.562,
    "at": null
   },
+  "florida-panthers-tampa-bay-lightning-2026-12-26": {
+   "p": 0.5276,
+   "at": "2026-12-26T00:01:38Z"
+  },
+  "los-angeles-kings-utah-mammoth-2026-12-26": {
+   "p": 0.5117,
+   "at": "2026-12-26T00:01:38Z"
+  },
   "los-angeles-kings-vancouver-canucks-2026-12-12": {
    "p": 0.635,
    "at": null
@@ -178,9 +202,21 @@ const SW_DATA = {
    "p": 0.6236,
    "at": null
   },
+  "minnesota-wild-winnipeg-jets-2026-12-26": {
+   "p": 0.6103,
+   "at": "2026-12-26T00:01:38Z"
+  },
   "montreal-canadiens-edmonton-oilers-2026-12-14": {
    "p": 0.4549,
    "at": null
+  },
+  "montreal-canadiens-toronto-maple-leafs-2026-12-26": {
+   "p": 0.6372,
+   "at": "2026-12-26T00:01:38Z"
+  },
+  "nashville-predators-detroit-red-wings-2026-12-26": {
+   "p": 0.5833,
+   "at": "2026-12-26T00:01:38Z"
   },
   "nashville-predators-seattle-kraken-2026-12-15": {
    "p": 0.6069,
@@ -282,6 +318,10 @@ const SW_DATA = {
    "p": 0.625,
    "at": null
   },
+  "san-jose-sharks-vegas-golden-knights-2026-12-26": {
+   "p": 0.4284,
+   "at": "2026-12-26T00:01:38Z"
+  },
   "seattle-kraken-nashville-predators-2026-12-12": {
    "p": 0.471,
    "at": null
@@ -353,6 +393,10 @@ const SW_DATA = {
   "vegas-golden-knights-san-jose-sharks-2026-12-16": {
    "p": 0.6641,
    "at": null
+  },
+  "washington-capitals-columbus-blue-jackets-2026-12-26": {
+   "p": 0.5929,
+   "at": "2026-12-26T00:01:38Z"
   },
   "washington-capitals-detroit-red-wings-2026-12-17": {
    "p": 0.6423,
