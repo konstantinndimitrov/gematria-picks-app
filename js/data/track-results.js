@@ -164,5 +164,6 @@ const TRACK_RESULTS = [
   {"id": "new-york-knicks-san-antonio-spurs-2026-12-25", "h": 91, "a": 93, "scorers": ["Victor Wembanyama"]},
   {"id": "boston-celtics-miami-heat-2026-12-25", "h": 131, "a": 85, "scorers": ["Jayson Tatum"]},
   {"id": "los-angeles-lakers-philadelphia-76ers-2026-12-25", "h": 104, "a": 126, "scorers": ["Tyrese Maxey"]},
-  {"id": "minnesota-timberwolves-oklahoma-city-thunder-2026-12-25", "h": 107, "a": 114, "scorers": ["Shai Gilgeous-Alexander"]}
+  {"id": "minnesota-timberwolves-oklahoma-city-thunder-2026-12-25", "h": 107, "a": 114, "scorers": ["Shai Gilgeous-Alexander"]},
+  {"id": "golden-state-warriors-denver-nuggets-2026-12-25", "h": 108, "a": 116, "scorers": ["Jamal Murray"]}
 ];
