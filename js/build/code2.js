@@ -1302,6 +1302,7 @@ const MATCH_FACTS = {
 "genoa-udinese-2026-12-20": {"goals": [["68", "away", "Oier Zarraga", 6, null], ["77", "away", "Idrissa Gueye", 7, null]]},
 "getafe-levante-2026-12-20": {"goals": [["90'+1", "home", "Enes Unal", 19, null]]},
 "go-ahead-eagles-ajax-amsterdam-2026-12-20": {"goals": []},
+"hull-liverpool-2026-12-26": {"goals": [["45'+1", "away", "Alexis Mac Allister", 10, null], ["60", "home", "John Egan", 15, null]]},
 "hull-nottingham-forest-2026-12-02": {"goals": [["43", "away", "Ryan Yates", 22, null], ["45'+10", "home", "Oliver McBurnie", 9, null]]},
 "hull-tottenham-2026-12-14": {"goals": [["10", "home", "Antonin Kinsky (own goal)", 31, null], ["21", "home", "Oliver McBurnie", 9, null]]},
 "ipswich-aston-villa-2026-11-28": {"goals": [["16", "away", "Alysson", 47, null], ["18", "home", "Emersonn", 19, null], ["26", "away", "Joao Gomes", 35, null], ["56", "home", "Leif Davis", 3, null]]},
