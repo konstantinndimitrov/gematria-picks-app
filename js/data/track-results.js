@@ -165,5 +165,13 @@ const TRACK_RESULTS = [
   {"id": "boston-celtics-miami-heat-2026-12-25", "h": 131, "a": 85, "scorers": ["Jayson Tatum"]},
   {"id": "los-angeles-lakers-philadelphia-76ers-2026-12-25", "h": 104, "a": 126, "scorers": ["Tyrese Maxey"]},
   {"id": "minnesota-timberwolves-oklahoma-city-thunder-2026-12-25", "h": 107, "a": 114, "scorers": ["Shai Gilgeous-Alexander"]},
-  {"id": "golden-state-warriors-denver-nuggets-2026-12-25", "h": 108, "a": 116, "scorers": ["Jamal Murray"]}
+  {"id": "golden-state-warriors-denver-nuggets-2026-12-25", "h": 108, "a": 116, "scorers": ["Jamal Murray"]},
+  {"id": "aston-villa-leeds-2026-12-26", "h": 2, "a": 0, "scorers": ["Nicolas Jackson"]},
+  {"id": "everton-sunderland-2026-12-26", "h": 0, "a": 2, "scorers": ["Nilson Angulo", "Noah Sadiki"]},
+  {"id": "fulham-brighton-2026-12-26", "h": 0, "a": 4, "scorers": ["Jack Hinshelwood", "Charalambos Kostoulas", "Yasin Ayari"]},
+  {"id": "hull-liverpool-2026-12-26", "h": 1, "a": 1, "scorers": ["Alexis Mac Allister", "John Egan"]},
+  {"id": "ipswich-brentford-2026-12-26", "h": 0, "a": 0, "scorers": []},
+  {"id": "newcastle-manchester-city-2026-12-26", "h": 1, "a": 2, "scorers": ["Erling Haaland", "Jacob Murphy", "Jérémy Doku"]},
+  {"id": "tottenham-bournemouth-2026-12-26", "h": 1, "a": 0, "scorers": ["James Maddison"]},
+  {"id": "washington-wizards-portland-trail-blazers-2026-12-26", "h": 123, "a": 113, "scorers": ["Ja Morant"]}
 ];

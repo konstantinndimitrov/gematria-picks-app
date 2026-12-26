@@ -224,7 +224,15 @@ const TRACK_RESULTS = [
   {"id": "boston-celtics-miami-heat-2026-12-25", "h": 131, "a": 85, "scorers": ["Jayson Tatum"]},
   {"id": "los-angeles-lakers-philadelphia-76ers-2026-12-25", "h": 104, "a": 126, "scorers": ["Tyrese Maxey"]},
   {"id": "minnesota-timberwolves-oklahoma-city-thunder-2026-12-25", "h": 107, "a": 114, "scorers": ["Shai Gilgeous-Alexander"]},
-  {"id": "golden-state-warriors-denver-nuggets-2026-12-25", "h": 108, "a": 116, "scorers": ["Jamal Murray"]}
+  {"id": "golden-state-warriors-denver-nuggets-2026-12-25", "h": 108, "a": 116, "scorers": ["Jamal Murray"]},
+  {"id": "aston-villa-leeds-2026-12-26", "h": 2, "a": 0, "scorers": ["Nicolas Jackson"]},
+  {"id": "everton-sunderland-2026-12-26", "h": 0, "a": 2, "scorers": ["Nilson Angulo", "Noah Sadiki"]},
+  {"id": "fulham-brighton-2026-12-26", "h": 0, "a": 4, "scorers": ["Jack Hinshelwood", "Charalambos Kostoulas", "Yasin Ayari"]},
+  {"id": "hull-liverpool-2026-12-26", "h": 1, "a": 1, "scorers": ["Alexis Mac Allister", "John Egan"]},
+  {"id": "ipswich-brentford-2026-12-26", "h": 0, "a": 0, "scorers": []},
+  {"id": "newcastle-manchester-city-2026-12-26", "h": 1, "a": 2, "scorers": ["Erling Haaland", "Jacob Murphy", "Jérémy Doku"]},
+  {"id": "tottenham-bournemouth-2026-12-26", "h": 1, "a": 0, "scorers": ["James Maddison"]},
+  {"id": "washington-wizards-portland-trail-blazers-2026-12-26", "h": 123, "a": 113, "scorers": ["Ja Morant"]}
 ];
 ;
 /* js/data/strong.js */
@@ -1342,6 +1350,7 @@ const MATCH_FACTS = {
 "new-york-rangers-nashville-predators-2026-12-18": {"no": 561, "goals": [["2 06:02", "away", "Adam Wilsby", 2, 2], ["2 11:16", "home", "Mika Zibanejad", 93, 12], ["2 18:10", "away", "Filip Forsberg", 9, 13], ["3 00:27", "away", "Jack Drury", 18, 4], ["3 10:05", "away", "Mavrik Bourque", 22, 4], ["3 17:10", "away", "Steven Stamkos", 91, 19]]},
 "new-york-rangers-new-jersey-devils-2026-12-22": {"no": 592, "goals": [["2 04:41", "home", "Vladimir Tarasenko", 91, 2], ["2 10:28", "home", "Pavel Dorofeyev", 16, 7], ["2 10:58", "away", "Jack Hughes", 86, 18], ["2 15:19", "home", "Mika Zibanejad", 93, 13], ["3 06:42", "away", "Anton Silaev", 52, 1]]},
 "newcastle-man-utd-2026-12-02": {"goals": [["30", "home", "Harvey Barnes", 11, null], ["85", "home", "Harvey Barnes", 11, null], ["88", "away", "Luke Shaw", 23, null]]},
+"newcastle-manchester-city-2026-12-26": {"goals": [["17", "away", "Erling Haaland", 9, null], ["41", "home", "Jacob Murphy", 23, null], ["44", "away", "Jeremy Doku", 11, null]]},
 "nottingham-forest-everton-2026-12-20": {"goals": [["42", "home", "Dan Ndoye", 14, null], ["60", "home", "Liam Delap", 19, null], ["75", "away", "Harrison Armstrong", 45, null]]},
 "ottawa-senators-buffalo-sabres-2026-12-14": {"no": 531, "goals": [["1 06:31", "home", "Claude Giroux", 28, 7], ["1 06:46", "home", "Tim Stutzle", 18, 18], ["2 03:22", "away", "Rasmus Dahlin", 26, 8], ["2 15:46", "home", "Tim Stutzle", 18, 19], ["2 18:34", "away", "Zach Benson", 6, 9], ["3 13:02", "away", "Jack Quinn", 22, 17], ["4 02:02", "away", "Konsta Helenius", 94, 4]]},
 "ottawa-senators-chicago-blackhawks-2026-12-18": {"no": 560, "goals": [["1 15:56", "away", "Tyler Bertuzzi", 59, 8], ["3 01:30", "away", "Oliver Moore", 11, 4], ["3 11:33", "away", "Artyom Levshunov", 55, 2], ["3 12:43", "home", "Andre Burakovsky", 95, 2], ["3 17:16", "away", "Oliver Moore", 11, 5], ["3 19:59", "away", "Teuvo Teravainen", 86, 6]]},
