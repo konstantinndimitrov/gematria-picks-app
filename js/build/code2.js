@@ -232,7 +232,8 @@ const TRACK_RESULTS = [
   {"id": "ipswich-brentford-2026-12-26", "h": 0, "a": 0, "scorers": []},
   {"id": "newcastle-manchester-city-2026-12-26", "h": 1, "a": 2, "scorers": ["Erling Haaland", "Jacob Murphy", "Jérémy Doku"]},
   {"id": "tottenham-bournemouth-2026-12-26", "h": 1, "a": 0, "scorers": ["James Maddison"]},
-  {"id": "washington-wizards-portland-trail-blazers-2026-12-26", "h": 123, "a": 113, "scorers": ["Ja Morant"]}
+  {"id": "washington-wizards-portland-trail-blazers-2026-12-26", "h": 123, "a": 113, "scorers": ["Ja Morant"]},
+  {"id": "atlanta-hawks-charlotte-hornets-2026-12-26", "h": 107, "a": 111, "scorers": ["Naz Reid"]}
 ];
 ;
 /* js/data/strong.js */
