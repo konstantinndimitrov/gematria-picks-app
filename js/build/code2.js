@@ -1179,6 +1179,7 @@ const OFFICIALS = {
 "edmonton-oilers-utah-mammoth-2026-12-19": [["Corey Syvret", "Referee", 23], ["Stephen Hiff", "Referee", 33], ["Trent Knorr", "Linesman", 74], ["Mark Shewchyk", "Linesman", 92]],
 "florida-panthers-calgary-flames-2026-12-19": [["Gord Dwyer", "Referee", 19], ["Michael Markovic", "Referee", 31], ["Kyle Flemington", "Linesman", 55], ["Tyson Baker", "Linesman", 88]],
 "florida-panthers-st-louis-blues-2026-12-21": [["Francois St-Laurent", "Referee", 8], ["Gord Dwyer", "Referee", 19], ["Julien Fournier", "Linesman", 56], ["Kilian McNamara", "Linesman", 93]],
+"florida-panthers-tampa-bay-lightning-2026-12-26": [["Jean Hebert", "Referee", 15], ["Thomas John Luxmore", "Referee", 21], ["Julien Fournier", "Linesman", 56], ["Kilian McNamara", "Linesman", 93]],
 "los-angeles-kings-vancouver-canucks-2026-12-12": [["Wes McCauley", "Referee", 4], ["Brandon Schrader", "Referee", 34], ["Travis Gawryletz", "Linesman", 67], ["Joe Mahon", "Linesman", 89]],
 "minnesota-wild-anaheim-ducks-2026-12-18": [["Furman South", "Referee", 13], ["Jake Brenk", "Referee", 26], ["Devin Berg", "Linesman", 87], ["Dan Kelly", "Linesman", 98]],
 "minnesota-wild-los-angeles-kings-2026-12-22": [["Corey Syvret", "Referee", 23], ["Stephen Hiff", "Referee", 33], ["Jonathan Deschamps", "Linesman", 80], ["Joe Mahon", "Linesman", 89]],
