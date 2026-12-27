@@ -1,3 +1,4 @@
 .cache/
 __pycache__/
 data/rule-tests/pending.json
+.goal-alerts/
