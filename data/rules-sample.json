@@ -293,8 +293,8 @@
 }
 },
 "nhl-2025-26.json#142": {
-"top": "away",
-"lean": "away",
+"top": "home",
+"lean": "home",
 "proj": {
 "home": 0.4524,
 "away": 0.5476
@@ -437,8 +437,8 @@
 }
 },
 "nhl-2025-26.json#736": {
-"top": "away",
-"lean": "away",
+"top": "home",
+"lean": "home",
 "proj": {
 "home": 0.4304,
 "away": 0.5696
@@ -573,8 +573,8 @@
 }
 },
 "nhl-2025-26.json#1297": {
-"top": "away",
-"lean": "away",
+"top": "home",
+"lean": "home",
 "proj": {
 "home": 0.4449,
 "away": 0.5551

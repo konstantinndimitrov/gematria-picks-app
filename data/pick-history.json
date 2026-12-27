@@ -202,6 +202,16 @@
 },
 "lean": null,
 "pass": true
+},
+{
+"v": 3,
+"at": "2026-12-27T17:32:29Z",
+"proj": {
+"home": 0.522,
+"away": 0.478
+},
+"lean": "home",
+"pass": false
 }
 ],
 "new-jersey-devils-boston-bruins-2026-12-27": [
@@ -226,6 +236,16 @@
 },
 "lean": null,
 "pass": true
+},
+{
+"v": 3,
+"at": "2026-12-27T17:32:29Z",
+"proj": {
+"home": 0.699,
+"away": 0.301
+},
+"lean": "home",
+"pass": false
 }
 ],
 "new-york-knicks-brooklyn-nets-2026-12-27": [

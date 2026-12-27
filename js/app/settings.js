@@ -61,7 +61,7 @@ function renderSettings() {
       ${num('formDays', 'Scorer: goal within (days, 0 off)', st.formDays ?? 45, 1, 0)}
       ${sel('peakW', 'Peak links', [[0, 'Marked only'], [1, 'Count twice (default)'], [2, 'Count three times']], st.peakW ?? 1)}</div>
     ${flags([
-    ['tiredPass', 'Warn on tired teams', 'NHL: a pick that played yesterday against a rested team is a close call'],
+    ['tiredPass', 'Rested team first', 'NHL: when only the leader played yesterday, the pick moves to the rested team'],
     ['lateCA', 'Coach and arena last', 'They count half, after records, team names and points'],
     ['scoresOn', 'Score decode', 'Read a final score'],
     ['affinity', 'Own-name bonus', 'A team’s names count more for itself'],

@@ -1594,7 +1594,7 @@ const COACH_COUNTS = {
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 3,
+ "v": 4,
  "log": [
   {
    "v": 1,
@@ -1618,6 +1618,15 @@ const RULES = {
    "won": 0,
    "lost": 0,
    "why": "The user asked for it. No pick changes side; in three NHL seasons the old Passes were right 48.6% of the time against 49.4% for the rest, so Pass filtered out nothing"
+  },
+  {
+   "v": 4,
+   "date": "2026-12-27",
+   "what": "NHL: when only the leader played yesterday, the pick goes to the rested team",
+   "test": "BETTER",
+   "won": 236,
+   "lost": 174,
+   "why": "The user asked for it. In three NHL seasons it changes 410 picks: the old ones were right 174 times, the new ones 236, better in each season"
   }
  ]
 };
@@ -5685,7 +5694,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T00:00:00.000Z"
  },
  "montreal-canadiens-dallas-stars-2026-12-27": {
-  "v": 3,
+  "v": 4,
   "outs": [
    "home",
    "away"
@@ -5703,7 +5712,7 @@ const OFFICIAL = {
    "home": -0.277,
    "away": -0.502
   },
-  "lean": "home",
+  "lean": "away",
   "pass": false,
   "fav": {
    "away": [
@@ -5734,10 +5743,10 @@ const OFFICIAL = {
     "season"
    ]
   },
-  "scorePick": "4-0",
+  "scorePick": null,
   "scorer": "Alex Newhook",
   "solid": [],
-  "at": "2026-12-27T17:32:29Z",
+  "at": "2026-12-27T17:46:22Z",
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "montreal-canadiens-toronto-maple-leafs-2026-12-26": {
@@ -6273,7 +6282,7 @@ const OFFICIAL = {
   "kick": "2026-12-21T00:00:00.000Z"
  },
  "new-york-islanders-ottawa-senators-2026-12-27": {
-  "v": 3,
+  "v": 4,
   "outs": [
    "home",
    "away"
@@ -6291,7 +6300,7 @@ const OFFICIAL = {
    "home": 1.558,
    "away": -0.544
   },
-  "lean": "home",
+  "lean": "away",
   "pass": false,
   "fav": {
    "home": [
@@ -6319,12 +6328,12 @@ const OFFICIAL = {
     "season"
    ]
   },
-  "scorePick": "2-1",
+  "scorePick": null,
   "scorer": "Stephen Halliday",
   "solid": [
    "Tim Stützle"
   ],
-  "at": "2026-12-27T17:32:29Z",
+  "at": "2026-12-27T17:46:22Z",
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "new-york-knicks-brooklyn-nets-2026-12-27": {
@@ -8829,7 +8838,7 @@ function engWorker() {
   if (ENG_W !== null) return ENG_W;
   try {
     const src = document.querySelector('script[src*="build/code1.js"]')?.src; if (!src || typeof Worker === 'undefined') return (ENG_W = false);
-    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); if (e.data.slim && r && r.outs) r = { outs: r.outs, lean: r.lean, pass: r.pass, doubts: r.doubts, error: r.error, scorerPick: r.scorerPick ? { name: r.scorerPick.name } : null, scorePick: r.scorePick ? { label: r.scorePick.label } : null, outcomes: Object.fromEntries(r.outs.map(o => [o, { label: r.outcomes[o].label, proj: r.outcomes[o].proj, z: r.outcomes[o].z, raw: r.outcomes[o].raw, best: (m => m ? { n: m.e.n, t: m.e.t, hit: m.sc.hits[0]?.t || '', v: m.str?.v || 0 } : null)((r.outcomes[o].matches || []).filter(m => !m.sc.hits.every(h => h.late)).sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0))[0]) }])) }; } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
+    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); if (e.data.slim && r && r.outs) r = { outs: r.outs, lean: r.lean, pass: r.pass, doubts: r.doubts, tired: r.tired, error: r.error, scorerPick: r.scorerPick ? { name: r.scorerPick.name } : null, scorePick: r.scorePick ? { label: r.scorePick.label } : null, outcomes: Object.fromEntries(r.outs.map(o => [o, { label: r.outcomes[o].label, proj: r.outcomes[o].proj, z: r.outcomes[o].z, raw: r.outcomes[o].raw, best: (m => m ? { n: m.e.n, t: m.e.t, hit: m.sc.hits[0]?.t || '', v: m.str?.v || 0 } : null)((r.outcomes[o].matches || []).filter(m => !m.sc.hits.every(h => h.late)).sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0))[0]) }])) }; } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
     ENG_W = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
     ENG_W.onmessage = e => { const q = ENG_Q.get(e.data.id); if (!q) return; ENG_Q.delete(e.data.id); e.data.err ? q.bad(new Error(e.data.err)) : q.ok(e.data.r); };
     ENG_W.onerror = () => { for (const q of ENG_Q.values()) q.bad(new Error('worker')); ENG_Q.clear(); ENG_W = false; };
@@ -10640,7 +10649,7 @@ function renderSettings() {
       ${num('formDays', 'Scorer: goal within (days, 0 off)', st.formDays ?? 45, 1, 0)}
       ${sel('peakW', 'Peak links', [[0, 'Marked only'], [1, 'Count twice (default)'], [2, 'Count three times']], st.peakW ?? 1)}</div>
     ${flags([
-    ['tiredPass', 'Warn on tired teams', 'NHL: a pick that played yesterday against a rested team is a close call'],
+    ['tiredPass', 'Rested team first', 'NHL: when only the leader played yesterday, the pick moves to the rested team'],
     ['lateCA', 'Coach and arena last', 'They count half, after records, team names and points'],
     ['scoresOn', 'Score decode', 'Read a final score'],
     ['affinity', 'Own-name bonus', 'A team’s names count more for itself'],
@@ -11417,7 +11426,7 @@ function dxWhyHTML(R) {
 function dxChecks(R) {
   const top = R.outcomes[R.ranked[0]], x = R.outcomes[R.lean || R.ranked[0]], nx = R.outcomes[R.outs.length > 1 ? R.ranked.find(k => R.outcomes[k] !== x) : R.ranked[0]], ncr = noClearRead(), out = [], add = (k, v) => out.push([k, v]);
   if (R.saved) add('Saved pick', 'from before kickoff; later rule changes do not move it');
-  if (R.doubts?.length) add(R.lean ? 'Close call' : 'Pass', esc(R.doubts.join(', ')));
+  if (R.doubts?.length) add(R.tired ? 'Rested team' : R.lean ? 'Close call' : 'Pass', esc(R.tired ? R.doubts[0] : R.doubts.join(', ')));
   if (R.outcomes.draw && R.outcomes.draw.proj > top.proj) add('Draw', `needs a ${S.set.drawGap ?? 10}-point lead`);
   if (ncr && R.lean) add('No clear read', `${esc(ncr)}. The pick itself is unchanged`);
   if (nx && nx !== x) add('Numbers linked', `${esc(x.label)} ${x.matched} of ${x.total}, ${esc(nx.label)} ${nx.matched} of ${nx.total}`);
@@ -11487,6 +11496,7 @@ function dxPastStat(X) {
   return { any: feats.length > 0, me, top: labRate(feats.filter(f => { const s = labSit(f); return s.side === me.side && s.split === me.split && s.lean === me.lean; }), f => f.top) };
 }
 function dxPastHTML(R) {
+  if (R.tired) return ''; // past games are sorted by the leader, and here the pick is the other team
   const P = dxPastStat(R), box = h => `<aside class="dx-past"><h3>Similar past games</h3>${h}</aside>`;
   if (!P) return box('<div class="skel" aria-hidden="true"><i></i><i></i></div>');
   if (!P.any) return ''; if (!P.top.n) return box('<p class="ps-none">None yet</p>');
@@ -12374,7 +12384,7 @@ function tmWhy(el) {
     ${row('One source on several numbers', x => tmN(x.web || 0))}${O.some(([, x]) => x.peak) ? row('Peak links, counted again', x => tmN(x.peak || 0)) : ''}
     ${row('Total strength', (x, v, o) => tmN(mix[k.indexOf(o)]), 'sum')}${row('What chance alone gives', x => tmN(x.mu))}${row('Above chance', x => `${x.C >= x.mu ? '+' : ''}${x.mu > 0 ? Math.round((x.C / x.mu - 1) * 100) : 0}%`)}
     ${row('Share', x => pc(x.proj), 'sum')}</tbody></table></div>
-    <h3>${decNow().lean ? `Pick: ${esc(decNow().outcomes[decNow().lean].label)}` : 'Pass'}</h3><p class="tm-note">${decNow().doubts?.length ? `Close call: ${esc(decNow().doubts.join(', '))}.` : 'It is ahead on every check the decode makes.'}</p>
+    <h3>${decNow().lean ? `Pick: ${esc(decNow().outcomes[decNow().lean].label)}` : 'Pass'}</h3><p class="tm-note">${decNow().doubts?.length ? `${decNow().tired ? '' : 'Close call: '}${esc(decNow().doubts.join(', '))}.` : 'It is ahead on every check the decode makes.'}</p>
     ${O.map(([o, x]) => `<h3 style="color:${OC[o]}">${esc(x.label)}: top 7 links</h3><div class="tm-tw"><table class="tm-t"><tbody>${mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 7).map(m => `<tr><td class="r">${tmN(mPts(m))}</td><td><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 2).map(dxHit).join('<br>')}</small></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`;
 }
 
@@ -12433,7 +12443,7 @@ function tmBars(X, busy) {
   if (!el.children.length || el.dataset.n !== decNow().outs.join()) { el.dataset.n = decNow().outs.join(); el.innerHTML = decNow().outs.map(o => `<div class="tm-bar" data-o="${o}" style="--c:${OC[o]};--w:${decNow().outcomes[o].proj}"><span>${esc(decNow().outcomes[o].label)}</span><span><b></b><em></em></span><i></i></div>`).join('') + '<p></p>'; }
   if (busy) { el.querySelector('p').textContent = 'Decoding again…'; return; }
   for (const o of decNow().outs) { const b = el.querySelector(`[data-o="${o}"]`), was = decNow().outcomes[o].proj, now = Y.outcomes[o].proj, d = Math.round(now * 100) - Math.round(was * 100); b.style.setProperty('--w', now); b.querySelector('b').textContent = pc(now); b.querySelector('em').textContent = X ? (d ? `${d > 0 ? '+' : ''}${d}, was ${pc(was)}` : 'no change') : ''; }
-  el.querySelector('p').textContent = `Pick: ${decNow().outcomes[Y.lean || top].label}${Y.doubts?.length ? `. Close call: ${Y.doubts.join(', ')}` : ''}`;
+  el.querySelector('p').textContent = `Pick: ${decNow().outcomes[Y.lean || top].label}${Y.doubts?.length ? `. ${Y.tired ? '' : 'Close call: '}${Y.doubts.join(', ')}` : ''}`;
 }
 function tmRunTrial() {
   const gen = ++tmGen, r0 = R; if (!TM.off.size) { tmBars(null); return; }
@@ -12560,7 +12570,7 @@ function csGates() {
     ['Beats luck', t.z >= (s.minZ ?? 1), `${f(t.z)} steps above luck|needs ${s.minZ ?? 1}`],
     ['More light', decNow().margin >= (s.passMargin ?? 10), `${f(decNow().margin)}% more than the next|needs ${s.passMargin ?? 10}%`]];
   if (s.twoCiphers !== false) L.push(['Two ciphers agree', !!t.confluence, t.confluence ? `both give ${t.confluence.n}` : 'no number found']);
-  if (s.tiredPass !== false && S.game.sport === 'nhl') { const no = (decNow().doubts || []).some(w => /played yesterday/.test(w)); L.push(['Rested team', !no, no ? 'only this team played yesterday' : 'no extra tiredness']); }
+  if (s.tiredPass !== false && S.game.sport === 'nhl') L.push(['Rested team', !decNow().tired, decNow().tired ? 'the leader played yesterday' : 'no extra tiredness']);
   return L.map(([l, ok, t]) => ({ l, ok, t }));
 }
 const csTrialRows = () => { // the changes that hurt the leading result most
@@ -12572,7 +12582,7 @@ const CS_STEPS = [
   ['Big stars pull harder', () => 'The more codes hit a number, the bigger its star. These are the strongest ones for each result.'],
   ['Luck is taken away', () => 'The dust ring is what random numbers would give. Only the light that reaches past the ring counts.'],
   ['The brighter side pulls the comet', () => 'More light past the ring means more pull. The closer the comet, the higher the percentage.'],
-  ['The leader is the pick', () => { const g = CS.gates.find(x => !x.ok), n = csName(decNow().ranked[0]); return g ? `${n} is ahead, so that is the pick. But the comet stops at “${g.l}”, which makes it a close call.` : `The comet gets through every gate, so the pick is a clear one: ${decNow().lean === 'draw' ? 'a draw' : `${n} to win`}.`; }],
+  ['The leader is the pick', () => { const g = CS.gates.find(x => !x.ok), n = csName(decNow().ranked[0]); return decNow().tired ? `${csName(decNow().tired)} is ahead but played yesterday. ${n} is rested, so the pick goes to ${n}.` : g ? `${n} is ahead, so that is the pick. But the comet stops at “${g.l}”, which makes it a close call.` : `The comet gets through every gate, so the pick is a clear one: ${decNow().lean === 'draw' ? 'a draw' : `${n} to win`}.`; }],
   ['What holds it up', () => { const T = csTrialRows(), n = csName(decNow().ranked[0]); if (!T) return 'Decoding the match again, leaving out one thing at a time.'; if (!T.length) return `Nothing here weakens ${n} when it is left out.`; const b = T.find(x => decNow().lean && x.lean !== decNow().lean); return b ? `Leave out ${b.l.toLowerCase().replace('ot/so', 'OT/SO')} and the pick changes. These are the things ${n} leans on most.` : `These are the things ${n} leans on most.${decNow().lean ? ' Without any one of them it is still the pick.' : ''}`; }]];
 
 function csView(el) {
@@ -13707,12 +13717,12 @@ function dkMain() {
   const bar = proj('home') == null ? '' : `<div class="dk-bar" role="img" aria-label="${esc(order.map(o => `${name(o)} ${pc(proj(o))}`).join(', '))}">${order.map(o => `<i style="flex:${proj(o)};background:var(--${o})"></i>`).join('')}</div>${outs.includes('draw') ? `<p class="dk-draw">Draw ${pc(proj('draw'))}</p>` : ''}`;
   const won = r?.fin && pk ? dkWon(r, pk.F) : null, over = won && lean ? (won === lean ? '<span class="ok">Right</span>' : '<span class="no">Missed</span>') : '';
   const head = !top ? '' : lean ? `Pick: ${esc(name(lean))} ${over}` : 'Pass';
-  const why = [lean && outs.includes('draw') && lean !== 'draw' && proj('draw') > proj(lean) ? `Close call: the draw has ${pc(proj('draw'))}, but needs a 10-point lead to be the pick.` : X?.doubts?.length && (lean ? `Close call: ${X.doubts[0]}.` : cap(X.doubts.join(', ')) + '.'),
+  const why = [lean && outs.includes('draw') && lean !== 'draw' && proj('draw') > proj(lean) ? `Close call: the draw has ${pc(proj('draw'))}, but needs a 10-point lead to be the pick.` : X?.tired ? `${X.doubts[0]}.` : X?.doubts?.length && (lean ? `Close call: ${X.doubts[0]}.` : cap(X.doubts.join(', ')) + '.'),
     lean && isFootball(sp) && 'Football picks are on trial: they have not beaten guessing yet.'].filter(Boolean).join(' ');
   const main = `<div class="dk-vs">${tm('home')}<div class="dk-mid">${mid}</div>${tm('away')}</div>${bar}<div class="dk-pick"><h2>${head}</h2>${why ? `<p>${esc(why)}</p>` : ''}</div>`;
   if (!X) { el.innerHTML = `<section class="dk-p">${main}<div class="skel" aria-label="Decoding"><i></i><i></i><i></i></div></section><aside class="dk-p"><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></aside>`; return; }
   el.innerHTML = dkWith(() => {
-    const c = cfg(), s = X.scorerPick, opp = X.ranked.find(o => o !== top), past = dxPastStat(X), sw = isFootball(sp) || sp === 'nhl' ? swRead(p.id) : null, mn = moneyOn(top);
+    const c = cfg(), s = X.scorerPick, opp = X.ranked.find(o => o !== top), past = X.tired ? null : dxPastStat(X), sw = isFootball(sp) || sp === 'nhl' ? swRead(p.id) : null, mn = moneyOn(top);
     const kv = [X.scorePick && ['Predicted score', esc(X.scorePick.label)], past?.top.n && ['Similar games won', `${pc(past.top.k / past.top.n)} of ${past.top.n.toLocaleString()}`], mn != null && [`Money on ${esc(name(top))}`, mn + '%'],
       sw?.sure && ['Strong winner', `${esc(name(sw.top))}, ${Math.round(sw.share * 100)}%`]].filter(Boolean);
     const L = dkLinks(top, 4), A = opp && dkLinks(opp, 2);
@@ -13881,8 +13891,9 @@ function lockR(X, g) { // the decode of g with its saved pick in place of a new 
   const outcomes = {}; for (const o of X.outs) outcomes[o] = { ...X.outcomes[o], proj: v.proj[o], z: v.z?.[o] ?? X.outcomes[o].z };
   const top = pickTop(v, 10), ranked = [top, ...X.outs.filter(o => o !== top).sort((a, b) => v.proj[b] - v.proj[a])];
   const gap = ranked.length > 1 ? (v.proj[top] - v.proj[ranked[1]]) * 100 : 0, lean = v.lean || null;
-  const doubts = lean ? [] : [gap < 10 ? 'share lead under 10 points' : 'it did not pass every check before kickoff']; // saved as a Pass before 27 Dec 2026: stays one
-  return { ...X, outcomes, ranked, gap, lean, clear: null, pass: !lean, doubts, saved: true, now: X,
+  const tired = lean && v.pass === false && g.sport === 'nhl' ? X.outs.find(o => o !== lean && v.proj[o] > v.proj[lean]) || null : null; // the pick went to the rested team
+  const doubts = tired ? [`${g[tired].name} played yesterday, so the pick goes to the rested team`] : lean ? [] : [gap < 10 ? 'share lead under 10 points' : 'it did not pass every check before kickoff']; // saved as a Pass before 27 Dec 2026: stays one
+  return { ...X, outcomes, ranked, gap, lean, clear: null, tired, pass: !lean, doubts, saved: true, now: X,
     scorePick: v.scorePick ? (X.scoresAll || []).find(s => s.label === v.scorePick) || { label: v.scorePick } : null,
     scorerPick: v.scorer ? (X.scorers || []).find(s => s.name === v.scorer) || null : null };
 }

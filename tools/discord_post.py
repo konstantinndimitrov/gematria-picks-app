@@ -27,6 +27,7 @@ def presets():
     return out
 
 def top(F):  # same rule as the site: a draw must lead the next result by the draw gap (default 10 points)
+    if F.get('lean') and F.get('pass') is False: return F['lean']  # the rested team can be the pick with the smaller share
     r = sorted(F['outs'], key=lambda k: -F['proj'][k])
     return r[1] if r[0] == 'draw' and len(r) > 1 and (F['proj']['draw'] - F['proj'][r[1]]) * 100 < F.get('gap', 10) else r[0]
 

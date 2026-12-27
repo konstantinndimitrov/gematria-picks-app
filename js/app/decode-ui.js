@@ -42,7 +42,7 @@ function dxWhyHTML(R) {
 function dxChecks(R) {
   const top = R.outcomes[R.ranked[0]], x = R.outcomes[R.lean || R.ranked[0]], nx = R.outcomes[R.outs.length > 1 ? R.ranked.find(k => R.outcomes[k] !== x) : R.ranked[0]], ncr = noClearRead(), out = [], add = (k, v) => out.push([k, v]);
   if (R.saved) add('Saved pick', 'from before kickoff; later rule changes do not move it');
-  if (R.doubts?.length) add(R.lean ? 'Close call' : 'Pass', esc(R.doubts.join(', ')));
+  if (R.doubts?.length) add(R.tired ? 'Rested team' : R.lean ? 'Close call' : 'Pass', esc(R.tired ? R.doubts[0] : R.doubts.join(', ')));
   if (R.outcomes.draw && R.outcomes.draw.proj > top.proj) add('Draw', `needs a ${S.set.drawGap ?? 10}-point lead`);
   if (ncr && R.lean) add('No clear read', `${esc(ncr)}. The pick itself is unchanged`);
   if (nx && nx !== x) add('Numbers linked', `${esc(x.label)} ${x.matched} of ${x.total}, ${esc(nx.label)} ${nx.matched} of ${nx.total}`);
@@ -112,6 +112,7 @@ function dxPastStat(X) {
   return { any: feats.length > 0, me, top: labRate(feats.filter(f => { const s = labSit(f); return s.side === me.side && s.split === me.split && s.lean === me.lean; }), f => f.top) };
 }
 function dxPastHTML(R) {
+  if (R.tired) return ''; // past games are sorted by the leader, and here the pick is the other team
   const P = dxPastStat(R), box = h => `<aside class="dx-past"><h3>Similar past games</h3>${h}</aside>`;
   if (!P) return box('<div class="skel" aria-hidden="true"><i></i><i></i></div>');
   if (!P.any) return ''; if (!P.top.n) return box('<p class="ps-none">None yet</p>');

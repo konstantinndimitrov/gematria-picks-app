@@ -4060,7 +4060,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T00:00:00.000Z"
  },
  "montreal-canadiens-dallas-stars-2026-12-27": {
-  "v": 3,
+  "v": 4,
   "outs": [
    "home",
    "away"
@@ -4078,7 +4078,7 @@ const OFFICIAL = {
    "home": -0.277,
    "away": -0.502
   },
-  "lean": "home",
+  "lean": "away",
   "pass": false,
   "fav": {
    "away": [
@@ -4109,10 +4109,10 @@ const OFFICIAL = {
     "season"
    ]
   },
-  "scorePick": "4-0",
+  "scorePick": null,
   "scorer": "Alex Newhook",
   "solid": [],
-  "at": "2026-12-27T17:32:29Z",
+  "at": "2026-12-27T17:46:22Z",
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "montreal-canadiens-toronto-maple-leafs-2026-12-26": {
@@ -4648,7 +4648,7 @@ const OFFICIAL = {
   "kick": "2026-12-21T00:00:00.000Z"
  },
  "new-york-islanders-ottawa-senators-2026-12-27": {
-  "v": 3,
+  "v": 4,
   "outs": [
    "home",
    "away"
@@ -4666,7 +4666,7 @@ const OFFICIAL = {
    "home": 1.558,
    "away": -0.544
   },
-  "lean": "home",
+  "lean": "away",
   "pass": false,
   "fav": {
    "home": [
@@ -4694,12 +4694,12 @@ const OFFICIAL = {
     "season"
    ]
   },
-  "scorePick": "2-1",
+  "scorePick": null,
   "scorer": "Stephen Halliday",
   "solid": [
    "Tim Stützle"
   ],
-  "at": "2026-12-27T17:32:29Z",
+  "at": "2026-12-27T17:46:22Z",
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "new-york-knicks-brooklyn-nets-2026-12-27": {
