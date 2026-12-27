@@ -35,10 +35,11 @@ def saved():
     for k, o in old.items():
         if k not in new: fail(f'{k}: its official pick is gone')
         elif o.get('kick', '9')[:19] < now and new[k] != o: fail(f'{k}: its official pick changed after the start')
+    soon = (D.datetime.now(D.timezone.utc) + D.timedelta(minutes=50)).strftime('%Y-%m-%dT%H:%M:%S')  # NHL and NBA shares follow the lineups until an hour before the start
     for p in ('js/data/strong.js', 'js/data/strong-football.js', 'js/data/strong-nba.js'):
         a = (parse(was(p)) or {}).get('games', {}); b = parse(read(p))['games']
         for k, x in a.items():
-            if b.get(k) != x: fail(f'{k}: its strong winner changed after it was saved')
+            if b.get(k) != x and not ('football' not in p and k in b and old.get(k, {}).get('kick', '')[:19] > soon): fail(f'{k}: its strong winner changed after it was saved')
     p = 'js/data/track-results.js'; a = parse(was(p), '[', ']') or []; b = {r['id'] for r in parse(read(p), '[', ']')}
     for r in a:
         if r['id'] not in b: fail(f"{r['id']}: its result is gone")
