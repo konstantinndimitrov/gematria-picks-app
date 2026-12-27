@@ -1,54 +1,54 @@
 /* Strong winner (NBA), written by tools/strong_nba.py: p = the home team's share, at = when it was saved (null: worked out later). */
 const SWN_DATA = {
  "season": {
-  "n": 239,
-  "k": 171,
+  "n": 234,
+  "k": 174,
   "games": 465,
   "groups": {
    "All games": [
     465,
-    304,
-    310.7
+    308,
+    307.9
    ],
    "Picks at 52 to 65%": [
-    203,
-    122,
-    119.3
+    195,
+    116,
+    113.6
    ],
    "Home picks": [
-    271,
-    171,
-    183.8
-   ],
-   "Away picks": [
-    194,
-    133,
-    126.9
-   ],
-   "Strong picks, 65% or more": [
-    239,
-    171,
-    179.7
+    281,
+    178,
+    188.5
    ],
    "Even games, under 52%": [
-    23,
-    11,
-    11.7
+    36,
+    18,
+    18.3
+   ],
+   "Away picks": [
+    184,
+    130,
+    119.4
+   ],
+   "Strong picks, 65% or more": [
+    234,
+    174,
+    175.9
    ],
    "Picks against a team that played the day before": [
-    61,
-    43,
-    43.0
+    65,
+    46,
+    45.5
    ],
    "Picks that played the day before": [
-    38,
-    27,
-    24.7
+    34,
+    26,
+    22.0
    ],
    "Last 30 days": [
     195,
-    122,
-    132.1
+    121,
+    128.9
    ]
   }
  },
@@ -82,32 +82,32 @@ const SWN_DATA = {
    "at": null
   },
   "cleveland-cavaliers-washington-wizards-2026-12-27": {
-   "p": 0.7905,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.8135,
+   "at": "2026-12-27T18:36:31Z"
   },
   "dallas-mavericks-phoenix-suns-2026-12-26": {
    "p": 0.5979,
    "at": null
   },
   "denver-nuggets-indiana-pacers-2026-12-27": {
-   "p": 0.6977,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.7789,
+   "at": "2026-12-27T18:36:31Z"
   },
   "detroit-pistons-portland-trail-blazers-2026-12-27": {
-   "p": 0.6278,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.6171,
+   "at": "2026-12-27T18:36:31Z"
   },
   "golden-state-warriors-denver-nuggets-2026-12-25": {
    "p": 0.4315,
    "at": null
   },
   "golden-state-warriors-minnesota-timberwolves-2026-12-27": {
-   "p": 0.3314,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.396,
+   "at": "2026-12-27T18:36:31Z"
   },
   "houston-rockets-oklahoma-city-thunder-2026-12-27": {
-   "p": 0.6856,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.8464,
+   "at": "2026-12-27T18:36:31Z"
   },
   "la-clippers-golden-state-warriors-2026-12-23": {
    "p": 0.4911,
@@ -118,16 +118,16 @@ const SWN_DATA = {
    "at": null
   },
   "la-clippers-philadelphia-76ers-2026-12-27": {
-   "p": 0.3055,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.3054,
+   "at": "2026-12-27T18:36:31Z"
   },
   "los-angeles-lakers-denver-nuggets-2026-12-23": {
    "p": 0.6943,
    "at": null
   },
   "los-angeles-lakers-memphis-grizzlies-2026-12-27": {
-   "p": 0.6342,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.6503,
+   "at": "2026-12-27T18:36:31Z"
   },
   "los-angeles-lakers-philadelphia-76ers-2026-12-25": {
    "p": 0.7369,
@@ -138,8 +138,8 @@ const SWN_DATA = {
    "at": null
   },
   "miami-heat-charlotte-hornets-2026-12-27": {
-   "p": 0.6622,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.7792,
+   "at": "2026-12-27T18:36:31Z"
   },
   "miami-heat-chicago-bulls-2026-12-23": {
    "p": 0.726,
@@ -158,8 +158,8 @@ const SWN_DATA = {
    "at": null
   },
   "new-york-knicks-brooklyn-nets-2026-12-27": {
-   "p": 0.7909,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.8212,
+   "at": "2026-12-27T18:36:31Z"
   },
   "new-york-knicks-san-antonio-spurs-2026-12-25": {
    "p": 0.3076,
@@ -174,8 +174,8 @@ const SWN_DATA = {
    "at": null
   },
   "orlando-magic-milwaukee-bucks-2026-12-27": {
-   "p": 0.7606,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.7049,
+   "at": "2026-12-27T18:36:31Z"
   },
   "orlando-magic-toronto-raptors-2026-12-26": {
    "p": 0.5994,
@@ -194,12 +194,12 @@ const SWN_DATA = {
    "at": null
   },
   "sacramento-kings-utah-jazz-2026-12-27": {
-   "p": 0.4911,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.4829,
+   "at": "2026-12-27T18:36:31Z"
   },
   "san-antonio-spurs-atlanta-hawks-2026-12-27": {
-   "p": 0.8058,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.746,
+   "at": "2026-12-27T18:36:31Z"
   },
   "utah-jazz-indiana-pacers-2026-12-26": {
    "p": 0.3621,

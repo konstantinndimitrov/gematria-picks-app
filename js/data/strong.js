@@ -1,61 +1,61 @@
 /* Strong winner (NHL), written by tools/strong.py: p = the home team's share, at = when it was saved (null: worked out later). */
 const SW_DATA = {
  "season": {
-  "n": 80,
-  "k": 61,
+  "n": 144,
+  "k": 106,
   "games": 611,
   "groups": {
    "All games": [
     611,
-    356,
-    354.9
-   ],
-   "Picks at 52 to 65%": [
-    435,
-    252,
-    250.4
-   ],
-   "Home picks": [
-    423,
-    245,
-    249.8
-   ],
-   "Away picks": [
-    188,
-    111,
-    105.1
-   ],
-   "Picks against a team that played the day before": [
-    85,
-    56,
-    53.0
+    366,
+    366.4
    ],
    "Even games, under 52%": [
-    96,
-    43,
-    49.0
+    75,
+    31,
+    38.2
+   ],
+   "Home picks": [
+    397,
+    237,
+    241.5
    ],
    "Strong picks, 65% or more": [
-    80,
-    61,
-    55.4
+    144,
+    106,
+    101.8
+   ],
+   "Picks at 52 to 65%": [
+    392,
+    229,
+    226.3
+   ],
+   "Away picks": [
+    214,
+    129,
+    124.9
+   ],
+   "Picks against a team that played the day before": [
+    79,
+    56,
+    50.4
    ],
    "Picks that played the day before": [
-    21,
-    9,
-    11.5
+    27,
+    15,
+    15.5
    ],
    "Last 30 days": [
     212,
-    126,
-    125.5
+    124,
+    128.3
    ]
   }
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
-   "p": 0.3888,
-   "at": "2026-12-27T06:00:46Z"
+   "p": 0.4151,
+   "at": "2026-12-27T18:36:29Z"
   },
   "anaheim-ducks-vancouver-canucks-2026-12-16": {
    "p": 0.6952,
@@ -126,8 +126,8 @@ const SW_DATA = {
    "at": null
   },
   "chicago-blackhawks-philadelphia-flyers-2026-12-27": {
-   "p": 0.4291,
-   "at": "2026-12-27T06:00:46Z"
+   "p": 0.414,
+   "at": "2026-12-27T18:36:29Z"
   },
   "chicago-blackhawks-utah-mammoth-2026-12-12": {
    "p": 0.4086,
@@ -158,8 +158,8 @@ const SW_DATA = {
    "at": null
   },
   "columbus-blue-jackets-edmonton-oilers-2026-12-27": {
-   "p": 0.344,
-   "at": "2026-12-27T06:00:46Z"
+   "p": 0.3361,
+   "at": "2026-12-27T18:36:29Z"
   },
   "columbus-blue-jackets-los-angeles-kings-2026-12-19": {
    "p": 0.536,
@@ -266,8 +266,8 @@ const SW_DATA = {
    "at": "2026-12-26T00:01:38Z"
   },
   "montreal-canadiens-dallas-stars-2026-12-27": {
-   "p": 0.4057,
-   "at": "2026-12-27T06:00:46Z"
+   "p": 0.3998,
+   "at": "2026-12-27T18:36:29Z"
   },
   "montreal-canadiens-edmonton-oilers-2026-12-14": {
    "p": 0.4549,
@@ -294,8 +294,8 @@ const SW_DATA = {
    "at": null
   },
   "new-jersey-devils-boston-bruins-2026-12-27": {
-   "p": 0.6084,
-   "at": "2026-12-27T06:00:46Z"
+   "p": 0.6392,
+   "at": "2026-12-27T18:36:29Z"
   },
   "new-jersey-devils-nashville-predators-2026-12-20": {
    "p": 0.5619,
@@ -318,8 +318,8 @@ const SW_DATA = {
    "at": null
   },
   "new-york-islanders-ottawa-senators-2026-12-27": {
-   "p": 0.3866,
-   "at": "2026-12-27T06:00:46Z"
+   "p": 0.4034,
+   "at": "2026-12-27T18:36:29Z"
   },
   "new-york-rangers-columbus-blue-jackets-2026-12-13": {
    "p": 0.6122,
@@ -402,8 +402,8 @@ const SW_DATA = {
    "at": "2026-12-22T14:49:49Z"
   },
   "st-louis-blues-new-york-rangers-2026-12-27": {
-   "p": 0.5864,
-   "at": "2026-12-27T06:00:46Z"
+   "p": 0.555,
+   "at": "2026-12-27T18:36:29Z"
   },
   "st-louis-blues-tampa-bay-lightning-2026-12-13": {
    "p": 0.5056,

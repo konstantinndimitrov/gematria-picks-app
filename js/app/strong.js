@@ -1,10 +1,10 @@
 /* ---------- Strong winner (NHL, NBA and football): a plain reading next to the decode, with no gematria in it ----------
    tools/strong.py rates every team from final scores (team strength, goal difference, record, who played yesterday,
-   home ice) and saves the home team's share of each prepared match before the start (js/data/strong.js). A winner is
+   home ice, shots, goalie and lineup) and saves the home team's share of each prepared match before the start (js/data/strong.js). A winner is
    called strong only from 65%. In the NHL and NBA it also leads the pick (site-pick.js); the decode's own shares, pick and record stay apart.
    Football works the same way from tools/strong_football.py (js/data/strong-football.js: home, draw and away shares). */
-const SW_SURE = 0.65, SW_TEST = { k: 347, n: 495 }; // 2023-24 to 2025-26, each season tested with weights learned from the other two
-const SWN_TEST = { k: 1576, n: 2069 }; // NBA, 2023-24 to 23 Dec 2026, each season tested with weights learned from the others
+const SW_SURE = 0.65, SW_TEST = { k: 792, n: 1122 }; // NHL, 2023-24 to 23 Dec 2026, each season tested with weights learned from the others
+const SWN_TEST = { k: 1731, n: 2239 }; // NBA, 2023-24 to 23 Dec 2026, each season tested with weights learned from the others
 const SWF_TEST = { k: 1355, n: 1863 }; // football, six leagues, 2021-22 to 2025-26, each season tested with weights learned from the other four
 function swRead(id) {
   const f = typeof SWF_DATA === 'object' ? SWF_DATA.games[id] : null;
@@ -31,7 +31,7 @@ function swDecodeHTML(R, g) {
 // its own track record: picks saved before the start, then the season so far and the test seasons
 function swRecordHTML(sport) {
   const all = !sport || sport === 'all', out = [];
-  if ((all || sport === 'nhl') && typeof SW_DATA === 'object') out.push(swTable('NHL', SW_DATA, SW_TEST, '22 Dec 2026', 'Seasons 2023-24 to 2025-26'));
+  if ((all || sport === 'nhl') && typeof SW_DATA === 'object') out.push(swTable('NHL', SW_DATA, SW_TEST, '22 Dec 2026', 'Seasons 2023-24 to 23 Dec 2026'));
   if ((all || sport === 'nba') && typeof SWN_DATA === 'object') out.push(swTable('NBA', SWN_DATA, SWN_TEST, '27 Dec 2026', 'Seasons 2023-24 to 23 Dec 2026'));
   if ((all || isFootball(sport)) && typeof SWF_DATA === 'object') out.push(swTable('football', SWF_DATA, SWF_TEST, '24 Dec 2026', 'Seasons 2021-22 to 2025-26'));
   return out.join('');

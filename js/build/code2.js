@@ -257,61 +257,61 @@ const TRACK_RESULTS = [
 /* Strong winner (NHL), written by tools/strong.py: p = the home team's share, at = when it was saved (null: worked out later). */
 const SW_DATA = {
  "season": {
-  "n": 80,
-  "k": 61,
+  "n": 144,
+  "k": 106,
   "games": 611,
   "groups": {
    "All games": [
     611,
-    356,
-    354.9
-   ],
-   "Picks at 52 to 65%": [
-    435,
-    252,
-    250.4
-   ],
-   "Home picks": [
-    423,
-    245,
-    249.8
-   ],
-   "Away picks": [
-    188,
-    111,
-    105.1
-   ],
-   "Picks against a team that played the day before": [
-    85,
-    56,
-    53.0
+    366,
+    366.4
    ],
    "Even games, under 52%": [
-    96,
-    43,
-    49.0
+    75,
+    31,
+    38.2
+   ],
+   "Home picks": [
+    397,
+    237,
+    241.5
    ],
    "Strong picks, 65% or more": [
-    80,
-    61,
-    55.4
+    144,
+    106,
+    101.8
+   ],
+   "Picks at 52 to 65%": [
+    392,
+    229,
+    226.3
+   ],
+   "Away picks": [
+    214,
+    129,
+    124.9
+   ],
+   "Picks against a team that played the day before": [
+    79,
+    56,
+    50.4
    ],
    "Picks that played the day before": [
-    21,
-    9,
-    11.5
+    27,
+    15,
+    15.5
    ],
    "Last 30 days": [
     212,
-    126,
-    125.5
+    124,
+    128.3
    ]
   }
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
-   "p": 0.3888,
-   "at": "2026-12-27T06:00:46Z"
+   "p": 0.4151,
+   "at": "2026-12-27T18:36:29Z"
   },
   "anaheim-ducks-vancouver-canucks-2026-12-16": {
    "p": 0.6952,
@@ -382,8 +382,8 @@ const SW_DATA = {
    "at": null
   },
   "chicago-blackhawks-philadelphia-flyers-2026-12-27": {
-   "p": 0.4291,
-   "at": "2026-12-27T06:00:46Z"
+   "p": 0.414,
+   "at": "2026-12-27T18:36:29Z"
   },
   "chicago-blackhawks-utah-mammoth-2026-12-12": {
    "p": 0.4086,
@@ -414,8 +414,8 @@ const SW_DATA = {
    "at": null
   },
   "columbus-blue-jackets-edmonton-oilers-2026-12-27": {
-   "p": 0.344,
-   "at": "2026-12-27T06:00:46Z"
+   "p": 0.3361,
+   "at": "2026-12-27T18:36:29Z"
   },
   "columbus-blue-jackets-los-angeles-kings-2026-12-19": {
    "p": 0.536,
@@ -522,8 +522,8 @@ const SW_DATA = {
    "at": "2026-12-26T00:01:38Z"
   },
   "montreal-canadiens-dallas-stars-2026-12-27": {
-   "p": 0.4057,
-   "at": "2026-12-27T06:00:46Z"
+   "p": 0.3998,
+   "at": "2026-12-27T18:36:29Z"
   },
   "montreal-canadiens-edmonton-oilers-2026-12-14": {
    "p": 0.4549,
@@ -550,8 +550,8 @@ const SW_DATA = {
    "at": null
   },
   "new-jersey-devils-boston-bruins-2026-12-27": {
-   "p": 0.6084,
-   "at": "2026-12-27T06:00:46Z"
+   "p": 0.6392,
+   "at": "2026-12-27T18:36:29Z"
   },
   "new-jersey-devils-nashville-predators-2026-12-20": {
    "p": 0.5619,
@@ -574,8 +574,8 @@ const SW_DATA = {
    "at": null
   },
   "new-york-islanders-ottawa-senators-2026-12-27": {
-   "p": 0.3866,
-   "at": "2026-12-27T06:00:46Z"
+   "p": 0.4034,
+   "at": "2026-12-27T18:36:29Z"
   },
   "new-york-rangers-columbus-blue-jackets-2026-12-13": {
    "p": 0.6122,
@@ -658,8 +658,8 @@ const SW_DATA = {
    "at": "2026-12-22T14:49:49Z"
   },
   "st-louis-blues-new-york-rangers-2026-12-27": {
-   "p": 0.5864,
-   "at": "2026-12-27T06:00:46Z"
+   "p": 0.555,
+   "at": "2026-12-27T18:36:29Z"
   },
   "st-louis-blues-tampa-bay-lightning-2026-12-13": {
    "p": 0.5056,
@@ -1260,54 +1260,54 @@ const SWF_DATA = {
 /* Strong winner (NBA), written by tools/strong_nba.py: p = the home team's share, at = when it was saved (null: worked out later). */
 const SWN_DATA = {
  "season": {
-  "n": 239,
-  "k": 171,
+  "n": 234,
+  "k": 174,
   "games": 465,
   "groups": {
    "All games": [
     465,
-    304,
-    310.7
+    308,
+    307.9
    ],
    "Picks at 52 to 65%": [
-    203,
-    122,
-    119.3
+    195,
+    116,
+    113.6
    ],
    "Home picks": [
-    271,
-    171,
-    183.8
-   ],
-   "Away picks": [
-    194,
-    133,
-    126.9
-   ],
-   "Strong picks, 65% or more": [
-    239,
-    171,
-    179.7
+    281,
+    178,
+    188.5
    ],
    "Even games, under 52%": [
-    23,
-    11,
-    11.7
+    36,
+    18,
+    18.3
+   ],
+   "Away picks": [
+    184,
+    130,
+    119.4
+   ],
+   "Strong picks, 65% or more": [
+    234,
+    174,
+    175.9
    ],
    "Picks against a team that played the day before": [
-    61,
-    43,
-    43.0
+    65,
+    46,
+    45.5
    ],
    "Picks that played the day before": [
-    38,
-    27,
-    24.7
+    34,
+    26,
+    22.0
    ],
    "Last 30 days": [
     195,
-    122,
-    132.1
+    121,
+    128.9
    ]
   }
  },
@@ -1341,32 +1341,32 @@ const SWN_DATA = {
    "at": null
   },
   "cleveland-cavaliers-washington-wizards-2026-12-27": {
-   "p": 0.7905,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.8135,
+   "at": "2026-12-27T18:36:31Z"
   },
   "dallas-mavericks-phoenix-suns-2026-12-26": {
    "p": 0.5979,
    "at": null
   },
   "denver-nuggets-indiana-pacers-2026-12-27": {
-   "p": 0.6977,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.7789,
+   "at": "2026-12-27T18:36:31Z"
   },
   "detroit-pistons-portland-trail-blazers-2026-12-27": {
-   "p": 0.6278,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.6171,
+   "at": "2026-12-27T18:36:31Z"
   },
   "golden-state-warriors-denver-nuggets-2026-12-25": {
    "p": 0.4315,
    "at": null
   },
   "golden-state-warriors-minnesota-timberwolves-2026-12-27": {
-   "p": 0.3314,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.396,
+   "at": "2026-12-27T18:36:31Z"
   },
   "houston-rockets-oklahoma-city-thunder-2026-12-27": {
-   "p": 0.6856,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.8464,
+   "at": "2026-12-27T18:36:31Z"
   },
   "la-clippers-golden-state-warriors-2026-12-23": {
    "p": 0.4911,
@@ -1377,16 +1377,16 @@ const SWN_DATA = {
    "at": null
   },
   "la-clippers-philadelphia-76ers-2026-12-27": {
-   "p": 0.3055,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.3054,
+   "at": "2026-12-27T18:36:31Z"
   },
   "los-angeles-lakers-denver-nuggets-2026-12-23": {
    "p": 0.6943,
    "at": null
   },
   "los-angeles-lakers-memphis-grizzlies-2026-12-27": {
-   "p": 0.6342,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.6503,
+   "at": "2026-12-27T18:36:31Z"
   },
   "los-angeles-lakers-philadelphia-76ers-2026-12-25": {
    "p": 0.7369,
@@ -1397,8 +1397,8 @@ const SWN_DATA = {
    "at": null
   },
   "miami-heat-charlotte-hornets-2026-12-27": {
-   "p": 0.6622,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.7792,
+   "at": "2026-12-27T18:36:31Z"
   },
   "miami-heat-chicago-bulls-2026-12-23": {
    "p": 0.726,
@@ -1417,8 +1417,8 @@ const SWN_DATA = {
    "at": null
   },
   "new-york-knicks-brooklyn-nets-2026-12-27": {
-   "p": 0.7909,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.8212,
+   "at": "2026-12-27T18:36:31Z"
   },
   "new-york-knicks-san-antonio-spurs-2026-12-25": {
    "p": 0.3076,
@@ -1433,8 +1433,8 @@ const SWN_DATA = {
    "at": null
   },
   "orlando-magic-milwaukee-bucks-2026-12-27": {
-   "p": 0.7606,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.7049,
+   "at": "2026-12-27T18:36:31Z"
   },
   "orlando-magic-toronto-raptors-2026-12-26": {
    "p": 0.5994,
@@ -1453,12 +1453,12 @@ const SWN_DATA = {
    "at": null
   },
   "sacramento-kings-utah-jazz-2026-12-27": {
-   "p": 0.4911,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.4829,
+   "at": "2026-12-27T18:36:31Z"
   },
   "san-antonio-spurs-atlanta-hawks-2026-12-27": {
-   "p": 0.8058,
-   "at": "2026-12-27T18:10:53Z"
+   "p": 0.746,
+   "at": "2026-12-27T18:36:31Z"
   },
   "utah-jazz-indiana-pacers-2026-12-26": {
    "p": 0.3621,
@@ -13828,11 +13828,11 @@ function watchHeadline() {
 /* js/app/strong.js */
 /* ---------- Strong winner (NHL, NBA and football): a plain reading next to the decode, with no gematria in it ----------
    tools/strong.py rates every team from final scores (team strength, goal difference, record, who played yesterday,
-   home ice) and saves the home team's share of each prepared match before the start (js/data/strong.js). A winner is
+   home ice, shots, goalie and lineup) and saves the home team's share of each prepared match before the start (js/data/strong.js). A winner is
    called strong only from 65%. In the NHL and NBA it also leads the pick (site-pick.js); the decode's own shares, pick and record stay apart.
    Football works the same way from tools/strong_football.py (js/data/strong-football.js: home, draw and away shares). */
-const SW_SURE = 0.65, SW_TEST = { k: 347, n: 495 }; // 2023-24 to 2025-26, each season tested with weights learned from the other two
-const SWN_TEST = { k: 1576, n: 2069 }; // NBA, 2023-24 to 23 Dec 2026, each season tested with weights learned from the others
+const SW_SURE = 0.65, SW_TEST = { k: 792, n: 1122 }; // NHL, 2023-24 to 23 Dec 2026, each season tested with weights learned from the others
+const SWN_TEST = { k: 1731, n: 2239 }; // NBA, 2023-24 to 23 Dec 2026, each season tested with weights learned from the others
 const SWF_TEST = { k: 1355, n: 1863 }; // football, six leagues, 2021-22 to 2025-26, each season tested with weights learned from the other four
 function swRead(id) {
   const f = typeof SWF_DATA === 'object' ? SWF_DATA.games[id] : null;
@@ -13859,7 +13859,7 @@ function swDecodeHTML(R, g) {
 // its own track record: picks saved before the start, then the season so far and the test seasons
 function swRecordHTML(sport) {
   const all = !sport || sport === 'all', out = [];
-  if ((all || sport === 'nhl') && typeof SW_DATA === 'object') out.push(swTable('NHL', SW_DATA, SW_TEST, '22 Dec 2026', 'Seasons 2023-24 to 2025-26'));
+  if ((all || sport === 'nhl') && typeof SW_DATA === 'object') out.push(swTable('NHL', SW_DATA, SW_TEST, '22 Dec 2026', 'Seasons 2023-24 to 23 Dec 2026'));
   if ((all || sport === 'nba') && typeof SWN_DATA === 'object') out.push(swTable('NBA', SWN_DATA, SWN_TEST, '27 Dec 2026', 'Seasons 2023-24 to 23 Dec 2026'));
   if ((all || isFootball(sport)) && typeof SWF_DATA === 'object') out.push(swTable('football', SWF_DATA, SWF_TEST, '24 Dec 2026', 'Seasons 2021-22 to 2025-26'));
   return out.join('');
@@ -13890,10 +13890,11 @@ function rulesRecordHTML(sport) {
 ;
 /* js/app/site-pick.js */
 /* ---------- The pick (NHL and NBA): the model leads, the gematria decides the even games ----------
-   The model (tools/strong.py, tools/strong_nba.py) saves its share before the start. From 52% its team is the pick; under
+   The model (tools/strong.py, tools/strong_nba.py) saves its share before the start and follows lineups and injuries until an hour before it. From 52% its team is the pick; under
    52% it can't separate the teams, and the decode decides. The decode itself is untouched: its shares, links, stories and
    its own pick stay on the Match page, and its record is counted apart. Football and games started before SP_SINCE keep the decode's pick.
-   Tested on 3,936 NHL games of 2023-24 to 2025-26: this way 56.1%, the decode alone 50.4%, the model alone 57.2%. */
+   Tested on 3,936 NHL games of 2023-24 to 2025-26: this way 56.1%, the decode alone 50.4%, the model alone 57.2%
+   (the model of 27 Dec 2026 without lineups; with them it is right in 58.8% on its own, tools/train_models.py). */
 const SP_SINCE = Date.parse('2026-12-27T19:55:00Z'), SP_EVEN = 0.52;
 const spOn = (p, t = todayKick(p)) => !!p && ['nhl', 'nba'].includes(p.game?.sport) && t >= SP_SINCE;
 // gem = { top, share } of the decode. Returns the pick, who made it (model or gematria) and both readings; null when only the decode picks
@@ -13905,7 +13906,7 @@ function sitePick(p, gem) {
 const spGem = X => ({ top: X.lean || X.ranked[0], share: X.outcomes[X.lean || X.ranked[0]].proj });
 // one line that says who decided and what the other side reads
 function spWhy(s, name) {
-  if (s.by === 'model') return `The model decided: team strength, form, rest and home advantage. Gematria ${s.gem.top === s.top ? 'agrees' : `says ${name(s.gem.top)}, ${pc(s.gem.share)}`}.`;
+  if (s.by === 'model') return `The model decided: team strength, form, lineup, rest and home advantage. Gematria ${s.gem.top === s.top ? 'agrees' : `says ${name(s.gem.top)}, ${pc(s.gem.share)}`}.`;
   return s.model ? `The model has this game even (${name(s.model.top)} ${pc(s.model.share)}), so the gematria decided.` : 'Gematria pick for now. The model reads this game once both teams have finished their earlier ones.';
 }
 // the Track record list: the pick of a finished prepared match (seeded rows only; your own saved picks stay as they are)

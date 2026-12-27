@@ -1,8 +1,9 @@
 /* ---------- The pick (NHL and NBA): the model leads, the gematria decides the even games ----------
-   The model (tools/strong.py, tools/strong_nba.py) saves its share before the start. From 52% its team is the pick; under
+   The model (tools/strong.py, tools/strong_nba.py) saves its share before the start and follows lineups and injuries until an hour before it. From 52% its team is the pick; under
    52% it can't separate the teams, and the decode decides. The decode itself is untouched: its shares, links, stories and
    its own pick stay on the Match page, and its record is counted apart. Football and games started before SP_SINCE keep the decode's pick.
-   Tested on 3,936 NHL games of 2023-24 to 2025-26: this way 56.1%, the decode alone 50.4%, the model alone 57.2%. */
+   Tested on 3,936 NHL games of 2023-24 to 2025-26: this way 56.1%, the decode alone 50.4%, the model alone 57.2%
+   (the model of 27 Dec 2026 without lineups; with them it is right in 58.8% on its own, tools/train_models.py). */
 const SP_SINCE = Date.parse('2026-12-27T19:55:00Z'), SP_EVEN = 0.52;
 const spOn = (p, t = todayKick(p)) => !!p && ['nhl', 'nba'].includes(p.game?.sport) && t >= SP_SINCE;
 // gem = { top, share } of the decode. Returns the pick, who made it (model or gematria) and both readings; null when only the decode picks
@@ -14,7 +15,7 @@ function sitePick(p, gem) {
 const spGem = X => ({ top: X.lean || X.ranked[0], share: X.outcomes[X.lean || X.ranked[0]].proj });
 // one line that says who decided and what the other side reads
 function spWhy(s, name) {
-  if (s.by === 'model') return `The model decided: team strength, form, rest and home advantage. Gematria ${s.gem.top === s.top ? 'agrees' : `says ${name(s.gem.top)}, ${pc(s.gem.share)}`}.`;
+  if (s.by === 'model') return `The model decided: team strength, form, lineup, rest and home advantage. Gematria ${s.gem.top === s.top ? 'agrees' : `says ${name(s.gem.top)}, ${pc(s.gem.share)}`}.`;
   return s.model ? `The model has this game even (${name(s.model.top)} ${pc(s.model.share)}), so the gematria decided.` : 'Gematria pick for now. The model reads this game once both teams have finished their earlier ones.';
 }
 // the Track record list: the pick of a finished prepared match (seeded rows only; your own saved picks stay as they are)
