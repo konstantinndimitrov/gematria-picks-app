@@ -1,0 +1,43 @@
+# Telegram message when a scorer pick scores (tools/goal_alerts.py, secrets TELEGRAM_TOKEN and TELEGRAM_CHAT).
+# Starts after every "Add today's games" run (every half hour), stops at once when no watched game is near,
+# otherwise checks the scores every 30 seconds until the games are over. Changes nothing in the repo.
+# Run by hand with "setup" ticked: the bot tells you your chat number, or sends a test message.
+name: Goal alerts
+on:
+  workflow_run:
+    workflows: ["Add today's games"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      setup:
+        description: 'Setup: get your chat number, or a test message'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: goal-alerts${{ inputs.setup && '-setup' || '' }}
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - if: ${{ !inputs.setup }}
+        uses: actions/cache/restore@v4
+        with:
+          path: .goal-alerts
+          key: goal-alerts-${{ github.run_id }}
+          restore-keys: goal-alerts-
+      - run: python3 -u tools/goal_alerts.py ${{ inputs.setup && '--setup' || '' }}
+      - if: ${{ always() && !inputs.setup && hashFiles('.goal-alerts/sent.json') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .goal-alerts
+          key: goal-alerts-${{ github.run_id }}-${{ github.run_attempt }}
