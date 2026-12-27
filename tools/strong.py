@@ -72,12 +72,24 @@ def rate(st, ask=()):
                 r = rec.setdefault(t, [0, 0, 0]); r[0 if w else 2 if ot else 1] += 1; played[t] = d
     return E, out
 
-def prepared():
+def groups(games, p):
+    """Where the model does better or worse than its own shares say: name -> [picks, right, expected]. Shown on the Track record page."""
+    out, played = {}, {}; last = max([g[0] for g in games], default='')
+    for g in games:
+        q = p[tuple(g[:3])]; share, home = max(q, 1 - q), q > .5; pick, opp = (g[1], g[2]) if home else (g[2], g[1])
+        y = str(D.date.fromisoformat(g[0]) - D.timedelta(1)); tp, to = played.get(pick) == y, played.get(opp) == y
+        for k, on in (('All games', True), ('Strong picks, 65% or more', share >= SURE), ('Picks at 52 to 65%', .52 <= share < SURE), ('Even games, under 52%', share < .52), ('Home picks', home), ('Away picks', not home),
+                      ('Picks that played the day before', tp and not to), ('Picks against a team that played the day before', to and not tp), ('Last 30 days', g[0] >= str(D.date.fromisoformat(last) - D.timedelta(30)))):
+            if on: x = out.setdefault(k, [0, 0, 0]); x[0] += 1; x[1] += home == (g[3] > g[4]); x[2] += share
+        for t in g[1:3]: played[t] = g[0]
+    return {k: [n, k_, round(e, 1)] for k, (n, k_, e) in out.items()}
+
+def prepared(sport='nhl'):
     out = []
     for f in sorted(os.listdir(os.path.join(ROOT, 'js', 'matches'))):
         head = open(os.path.join(ROOT, 'js', 'matches', f), encoding='utf-8').read(3000)
         i, t, sp = re.search(r'"id": "([^"]+)"', head), re.search(r'"title": "(.+?) vs (.+?) ·', head), re.search(r'"sport": "([a-z0-9]+)"', head)
-        if i and t and sp and sp.group(1) == 'nhl': out.append((i.group(1), i.group(1)[-10:], t.group(1), t.group(2)))
+        if i and t and sp and sp.group(1) == sport: out.append((i.group(1), i.group(1)[-10:], t.group(1), t.group(2)))
     return out
 
 def main():
@@ -95,7 +107,7 @@ def main():
         elif t and waiting >= d:  # every earlier game is final
             keep[i] = {'p': round(p[k], 4), 'at': now.strftime('%Y-%m-%dT%H:%M:%SZ') if now.strftime('%Y-%m-%dT%H:%M:%SZ') < t else None}
     sure = [(max(q, 1 - q) >= SURE, (q > .5) == (g[3] > g[4])) for g in st['games'] for q in [p[tuple(g[:3])]]]
-    data = {'season': {'n': sum(s for s, _ in sure), 'k': sum(s and r for s, r in sure), 'games': len(sure)}, 'games': dict(sorted(keep.items()))}
+    data = {'season': {'n': sum(s for s, _ in sure), 'k': sum(s and r for s, r in sure), 'games': len(sure), 'groups': groups(st['games'], p)}, 'games': dict(sorted(keep.items()))}
     new = ('/* Strong winner (NHL), written by tools/strong.py: p = the home team\'s share, at = when it was saved (null: worked out later). */\n'
            'const SW_DATA = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n')
     changed = new != old or json.dumps(st) != before

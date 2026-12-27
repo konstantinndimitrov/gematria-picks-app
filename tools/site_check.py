@@ -35,7 +35,7 @@ def saved():
     for k, o in old.items():
         if k not in new: fail(f'{k}: its official pick is gone')
         elif o.get('kick', '9')[:19] < now and new[k] != o: fail(f'{k}: its official pick changed after the start')
-    for p in ('js/data/strong.js', 'js/data/strong-football.js'):
+    for p in ('js/data/strong.js', 'js/data/strong-football.js', 'js/data/strong-nba.js'):
         a = (parse(was(p)) or {}).get('games', {}); b = parse(read(p))['games']
         for k, x in a.items():
             if b.get(k) != x: fail(f'{k}: its strong winner changed after it was saved')

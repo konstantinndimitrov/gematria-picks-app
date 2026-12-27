@@ -60,30 +60,31 @@ const dkLinks = (o, n) => { const seen = new Set(); return mByPts(DK.X.outcomes[
 function dkMain() {
   const el = $('dkMain'), p = dkPreset(DK.id); if (!el) return; if (!p) { el.innerHTML = ''; return; }
   const g = p.game, sp = g.sport || 'epl', x = { p, t: todayKick(p), F: typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null }, X = DK.X, pk = todayPick(x), r = dkResult(x);
-  const outs = X?.outs || pk?.F.outs || ['home', 'away'], proj = o => X ? X.outcomes[o].proj : pk?.F.proj[o], top = X ? X.lean || X.ranked[0] : pk?.top, lean = X ? X.lean : pk && !mixedOf(pk.F) ? pk.top : null;
-  pickInk(X || (pk && { outs, lean, ranked: [top] }));
+  const outs = X?.outs || pk?.F.outs || ['home', 'away'], proj = o => site?.by === 'model' ? (o === site.top ? site.share : 1 - site.share) : X ? X.outcomes[o].proj : pk?.F.proj[o], site = X ? sitePick(p, spGem(X)) : pk?.site, top = site ? site.top : X ? X.lean || X.ranked[0] : pk?.top, lean = site ? site.top : X ? X.lean : pk && !mixedOf(pk.F) ? pk.top : null;
+  pickInk(X && !site ? X : pk || X ? { outs, lean, ranked: [top] } : null);
   const pct = o => proj(o) == null ? '' : `<b class="num" style="color:var(--${o})">${pc(proj(o))}</b>`;
   const tm = sd => `<div class="dk-tm">${todayLogo(sp, g[sd].name, 'dk-logo')}<div><span>${esc(g[sd].name)}${tiredMark(g, sd)}</span>${pct(sd)}</div></div>`;
   const mid = r ? `<span>${esc(r.txt)}</span><b class="num">${r.hs}–${r.as}</b>` : `<span>${todayDay(x.t)}</span><b class="num">${todayTime(x.t)}</b>`;
   const order = ['home', 'draw', 'away'].filter(o => outs.includes(o)), name = o => o === 'draw' ? 'Draw' : g[o].name;
   const bar = proj('home') == null ? '' : `<div class="dk-bar" role="img" aria-label="${esc(order.map(o => `${name(o)} ${pc(proj(o))}`).join(', '))}">${order.map(o => `<i style="flex:${proj(o)};background:var(--${o})"></i>`).join('')}</div>${outs.includes('draw') ? `<p class="dk-draw">Draw ${pc(proj('draw'))}</p>` : ''}`;
   const won = r?.fin && pk ? dkWon(r, pk.F) : null, over = won && lean ? (won === lean ? '<span class="ok">Right</span>' : '<span class="no">Missed</span>') : '';
-  const head = !top ? '' : lean ? `Pick: ${esc(name(lean))} ${over}` : 'Pass';
-  const why = [lean && outs.includes('draw') && lean !== 'draw' && proj('draw') > proj(lean) ? `Close call: the draw has ${pc(proj('draw'))}, but needs a 10-point lead to be the pick.` : X?.tired ? `${X.doubts[0]}.` : X?.doubts?.length && (lean ? `Close call: ${X.doubts[0]}.` : cap(X.doubts.join(', ')) + '.'),
+  const head = !top ? '' : lean ? `${site?.strong ? 'Strong pick' : 'Pick'}: ${esc(name(lean))} ${over}` : 'Pass';
+  const why = site ? spWhy(site, name) : [lean && outs.includes('draw') && lean !== 'draw' && proj('draw') > proj(lean) ? `Close call: the draw has ${pc(proj('draw'))}, but needs a 10-point lead to be the pick.` : X?.tired ? `${X.doubts[0]}.` : X?.doubts?.length && (lean ? `Close call: ${X.doubts[0]}.` : cap(X.doubts.join(', ')) + '.'),
     lean && isFootball(sp) && 'Football picks are on trial: they have not beaten guessing yet.'].filter(Boolean).join(' ');
   const main = `<div class="dk-vs">${tm('home')}<div class="dk-mid">${mid}</div>${tm('away')}</div>${bar}<div class="dk-pick"><h2>${head}</h2>${why ? `<p>${esc(why)}</p>` : ''}</div>`;
   if (!X) { el.innerHTML = `<section class="dk-p">${main}<div class="skel" aria-label="Decoding"><i></i><i></i><i></i></div></section><aside class="dk-p"><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></aside>`; return; }
   el.innerHTML = dkWith(() => {
-    const c = cfg(), s = X.scorerPick, opp = X.ranked.find(o => o !== top), past = X.tired ? null : dxPastStat(X), sw = isFootball(sp) || sp === 'nhl' ? swRead(p.id) : null, mn = moneyOn(top);
-    const kv = [X.scorePick && ['Predicted score', esc(X.scorePick.label)], past?.top.n && ['Similar games won', `${pc(past.top.k / past.top.n)} of ${past.top.n.toLocaleString()}`], mn != null && [`Money on ${esc(name(top))}`, mn + '%'],
+    const c = cfg(), s = X.scorerPick, opp = X.ranked.find(o => o !== top), past = X.tired || site?.by === 'model' ? null : dxPastStat(X), sw = !site && (isFootball(sp) || sp === 'nhl') ? swRead(p.id) : null, mn = moneyOn(top);
+    const score = X.scorePick && top !== spGem(X).top ? (X.scoresAll || []).find(q => q.o === top) : X.scorePick;
+    const kv = [score && ['Predicted score', esc(score.label)], past?.top.n && ['Similar games won', `${pc(past.top.k / past.top.n)} of ${past.top.n.toLocaleString()}`], mn != null && [`Money on ${esc(name(top))}`, mn + '%'],
       sw?.sure && ['Strong winner', `${esc(name(sw.top))}, ${Math.round(sw.share * 100)}%`]].filter(Boolean);
     const L = dkLinks(top, 4), A = opp && dkLinks(opp, 2);
     const side = sd => { const ps = (X.scorers || []).filter(q => q.side === sd).sort((a, b) => b.pct - a.pct).slice(0, 5); return ps.length ? `<div><h2>${esc(g[sd].name)} scorers</h2>${ps.map(q => `<button type="button" class="dk-pl" data-dk-pl="${esc(q.name)}" style="--c:${s === q ? 'var(--pick)' : 'var(--side-1)'}"><span class="num">${esc((DK.g.people || []).find(z => z.name === q.name)?.jersey ?? '')}</span><span>${esc(q.name)}</span><i><u style="width:${Math.round(q.pct * 100)}%"></u></i><span class="num">${Math.round(q.pct * 100)}</span></button>`).join('')}</div>` : ''; };
     const H = side('home'), W = side('away');
-    return `<section class="dk-p">${main}${L ? `<h3>Why ${esc(name(top))}${lean ? '' : ' leads'}</h3><ul class="dk-l">${L}</ul><button type="button" class="link" data-dk-go="why">All links</button>` : ''}</section>
+    return `<section class="dk-p">${main}${L ? `<h3>${site?.by === 'model' ? 'Codes for' : 'Why'} ${esc(name(top))}${lean ? '' : ' leads'}</h3><ul class="dk-l">${L}</ul><button type="button" class="link" data-dk-go="why">All links</button>` : ''}</section>
       <aside class="dk-p">${c.stat ? `<h3>${sp === 'nba' ? 'Top scorer' : 'Likely scorer'}</h3>${s ? `<button type="button" class="dk-sc" data-dk-pl="${esc(s.name)}">${esc(s.name)}</button><p>${esc(g[s.side]?.name || '')}</p>` : '<p>No clear pick</p>'}` : ''}
         ${kv.length ? `<dl>${kv.map(([k, v]) => `<div><dt>${k}</dt><dd class="num">${v}</dd></div>`).join('')}</dl>` : ''}
-        ${A ? `<h3>For ${esc(name(opp))}</h3><ul class="dk-l">${A}</ul>` : ''}
+        ${A ? `<h3>${site?.by === 'model' ? 'Codes for' : 'For'} ${esc(name(opp))}</h3><ul class="dk-l">${A}</ul>` : ''}
         <button type="button" class="pri dk-cta" data-dk-go="story">Read the full story</button></aside>
       ${H || W ? `<section class="dk-p dk-w">${H}${W}</section>` : ''}`;
   });
