@@ -184,5 +184,8 @@ const TRACK_RESULTS = [
   {"id": "carolina-hurricanes-pittsburgh-penguins-2026-12-26", "h": 8, "a": 2, "scorers": ["Elmer Soderblom", "Nikolaj Ehlers", "Andrei Svechnikov", "Rutger McGroarty", "Eric Robinson", "Logan Stankoven", "Jordan Martinook", "Seth Jarvis", "Shayne Gostisbehere", "Jackson Blake"]},
   {"id": "nashville-predators-detroit-red-wings-2026-12-26", "h": 3, "a": 1, "scorers": ["Mavrik Bourque", "Albert Johansson", "Filip Forsberg", "Ross Colton"]},
   {"id": "minnesota-wild-winnipeg-jets-2026-12-26", "h": 2, "a": 3, "scorers": ["Noah Gregor", "Dawson Mercer", "Quinn Hughes", "Matt Boldy", "Morgan Barron"]},
-  {"id": "montreal-canadiens-toronto-maple-leafs-2026-12-26", "h": 3, "a": 2, "scorers": ["Oliver Kapanen", "Brandon Duhaime", "Nick Suzuki", "Auston Matthews", "Zachary Bolduc"]}
+  {"id": "montreal-canadiens-toronto-maple-leafs-2026-12-26", "h": 3, "a": 2, "scorers": ["Oliver Kapanen", "Brandon Duhaime", "Nick Suzuki", "Auston Matthews", "Zachary Bolduc"]},
+  {"id": "chicago-bulls-detroit-pistons-2026-12-26", "h": 106, "a": 115, "scorers": ["Isaiah Joe"]},
+  {"id": "dallas-mavericks-phoenix-suns-2026-12-26", "h": 117, "a": 109, "scorers": ["Cooper Flagg"]},
+  {"id": "washington-capitals-columbus-blue-jackets-2026-12-26", "h": 6, "a": 4, "scorers": ["Alex Tuch", "Damon Severson", "Kent Johnson", "Luca Del Bel Belluz", "Rasmus Sandin", "Aliaksei Protas"]}
 ];

@@ -1551,6 +1551,63 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
+ "columbus-blue-jackets-edmonton-oilers-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Columbus Blue Jackets win",
+   "away": "Edmonton Oilers win"
+  },
+  "proj": {
+   "home": 0.292,
+   "away": 0.708
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.59,
+   "away": 1.623
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "datec",
+    "bday",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_moon",
+    "ev_trag",
+    "season",
+    "club"
+   ],
+   "home": [
+    "name",
+    "lib",
+    "sky",
+    "num",
+    "doy",
+    "teamdate",
+    "echo",
+    "ev_soc",
+    "ev_pi",
+    "ev_hist",
+    "ev_sport"
+   ]
+  },
+  "scorePick": "2-5",
+  "scorer": "Leon Draisaitl",
+  "solid": [
+   "Mathieu Joseph",
+   "Vasily Podkolzin"
+  ],
+  "at": "2026-12-27T04:00:56Z",
+  "kick": "2026-12-27T23:00:00.000Z"
+ },
  "columbus-blue-jackets-los-angeles-kings-2026-12-19": {
   "outs": [
    "home",
@@ -2015,6 +2072,62 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-20T19:59:38Z",
   "kick": "2026-12-20T20:00:00.000Z"
+ },
+ "detroit-pistons-portland-trail-blazers-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Detroit Pistons win",
+   "away": "Portland Trail Blazers win"
+  },
+  "proj": {
+   "home": 0.563,
+   "away": 0.437
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.05,
+   "away": 0.414
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "away": [
+    "team",
+    "lib",
+    "datec",
+    "sky",
+    "echo",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_trag",
+    "ev_hist",
+    "ev_sport",
+    "club"
+   ],
+   "home": [
+    "name",
+    "num",
+    "doy",
+    "bday",
+    "teamdate",
+    "age",
+    "chain",
+    "ev_soc",
+    "ev_hol",
+    "season"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Toumani Camara",
+  "solid": [],
+  "at": "2026-12-27T04:00:56Z",
+  "kick": "2026-12-28T00:00:00.000Z"
  },
  "detroit-red-wings-los-angeles-kings-2026-12-15": {
   "outs": [
