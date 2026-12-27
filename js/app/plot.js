@@ -78,7 +78,7 @@ function storyCiphers() { const on = Object.keys(CIPHERS).filter(k => (S.set.cip
 // every value of a phrase in the chosen ciphers: [{n, k}]
 const vals = (p, ks) => ks.map(k => ({ n: gem(p, k), k })).filter(x => x.n > 0);
 const cn = k => CIPHERS[k]?.short || k;
-// the numbers a person brings to the game: next milestone, current total, next season number, age, jersey
+// the numbers a person brings to the game: next milestone, current total, next season number, a coach's age, jersey
 function personNumbers(p, sport) {
   const N = [], add = (n, what, main, rec) => { n = +n; if (Number.isInteger(n) && n > 0) N.push({ n, what, main: !!main, rec: !!rec, unit }); };
   const unit = p.role === 'coach' ? 'win' : p.gw != null && p.gw !== '' ? 'win' : sport === 'mlb' ? 'home run' : sport === 'nba' ? 'point' : 'goal';
@@ -87,7 +87,7 @@ function personNumbers(p, sport) {
     add(+total + 1, `next career ${unit} is his ${ord(+total + 1)}`, true, true); N[N.length - 1].goalNo = true; add(+total, `on ${total} career ${unit}s`, false, true);
   }
   if (p.role === 'player' && +p.gs >= 0 && p.gs !== '' && p.gs != null && !(p.gw != null && p.gw !== '')) { const nba = sport === 'nba'; add(+p.gs + 1, `next ${unit} is his ${ord(+p.gs + 1)} of the season`, nba, true); if (nba) { N[N.length - 1].goalNo = true; N[N.length - 1].season = true; } }
-  if (p.born) { const b = stD(p.born), g = stD(S.game.date); let a = g.getUTCFullYear() - b.getUTCFullYear(); if (g < new Date(Date.UTC(g.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate(), 12))) a--; add(a, `${a} years old`); }
+  if (p.born && p.role === 'coach') { const b = stD(p.born), g = stD(S.game.date); let a = g.getUTCFullYear() - b.getUTCFullYear(); if (g < new Date(Date.UTC(g.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate(), 12))) a--; add(a, `${a} years old`); }
   if (p.jersey) add(p.jersey, `wears ${p.jersey}`);
   // which game this is for him: career, against this opponent, at home / on the road (counts are games before this one)
   const opp = nm(p.side === 'home' ? 'away' : 'home'), venue = p.side === 'home' ? 'home' : 'road', gm = (v, what) => { if (v !== '' && v != null && +v >= 0) { add(+v + 1, what(+v + 1), false, true); N[N.length - 1] && (N[N.length - 1].game = true); } };

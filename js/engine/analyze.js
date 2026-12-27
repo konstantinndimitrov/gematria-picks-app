@@ -115,13 +115,14 @@ function analyze(g, s) {
       spanFam(bt, gt, `since ${p.name} was born (${fmt(bt)} → ${fmt(gt)})`, 'bday', ow, true);
       { const by = new Date(bt).getUTCFullYear(), bd = doy(bt); add(by, `${p.name} was born in ${by}`, 'bday', ow); add(bd, `${p.name} was born on day ${bd} of the year`, 'bday', ow); add(diy(bt) - bd, `${p.name} was born with ${diy(bt) - bd} days left in the year`, 'bday', ow); }
     }
-    // birth ties (user's choice, 19 Dec 2026, Gematrinator-style): a player's birth against his own coach's, each teammate's and every
+    // birth ties (user's choice, 19 Dec 2026, Gematrinator-style): a player's birth against his own coach's and every
     // person born in the event library ("Pope Francis born"), in every unit; and being born on one of their birthdays. Player decode only.
+    // Never against another player's birthday (user's choice, 27 Dec 2026).
     if (s.birthLinks !== false && curRole === 'player' && !isNaN(bt)) {
       const P = { pOnly: true }, ties = [];
       for (const q of g.people || []) {
         if (q === p || !q.name || q.side !== p.side) continue; const qt = pd(q.born); if (isNaN(qt)) continue;
-        const r = roleOf(q); if (r === 'coach') ties.push([qt, `coach ${q.name}`, true]); else if (r === 'player') ties.push([qt, `teammate ${q.name}`, false]);
+        if (roleOf(q) === 'coach') ties.push([qt, `coach ${q.name}`, true]);
       }
       if (s.useEvents !== false) for (const e of s.events || []) { const m = /^(.*?)\s+born$/i.exec(String(e.name || '').trim()); const et = pd(e.date); if (m && !isNaN(et) && (s.evGroups || {})[e.group] !== false) ties.push([et, m[1], true]); }
       for (const [qt, who, ext] of ties) {
