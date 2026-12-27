@@ -179,5 +179,8 @@ const TRACK_RESULTS = [
   {"id": "brooklyn-nets-new-orleans-pelicans-2026-12-26", "h": 113, "a": 110, "scorers": ["Julius Randle"]},
   {"id": "florida-panthers-tampa-bay-lightning-2026-12-26", "h": 4, "a": 1, "scorers": ["Sam Reinhart", "Brady Tkachuk", "Carter Verhaeghe", "John Carlson", "Brad Marchand"]},
   {"id": "buffalo-sabres-new-jersey-devils-2026-12-26", "h": 5, "a": 1, "scorers": ["Tage Thompson", "Josh Doan", "Arseny Gritsyuk", "Beck Malenstyn"]},
-  {"id": "orlando-magic-toronto-raptors-2026-12-26", "h": 94, "a": 84, "scorers": ["Desmond Bane"]}
+  {"id": "orlando-magic-toronto-raptors-2026-12-26", "h": 94, "a": 84, "scorers": ["Desmond Bane"]},
+  {"id": "boston-bruins-new-york-islanders-2026-12-26", "h": 5, "a": 2, "scorers": ["Pavel Zacha", "Simon Holmstrom", "James Hagens", "Fraser Minten", "Adam Pelech", "Jonathan Aspirot"]},
+  {"id": "carolina-hurricanes-pittsburgh-penguins-2026-12-26", "h": 8, "a": 2, "scorers": ["Elmer Soderblom", "Nikolaj Ehlers", "Andrei Svechnikov", "Rutger McGroarty", "Eric Robinson", "Logan Stankoven", "Jordan Martinook", "Seth Jarvis", "Shayne Gostisbehere", "Jackson Blake"]},
+  {"id": "nashville-predators-detroit-red-wings-2026-12-26", "h": 3, "a": 1, "scorers": ["Mavrik Bourque", "Albert Johansson", "Filip Forsberg", "Ross Colton"]}
 ];

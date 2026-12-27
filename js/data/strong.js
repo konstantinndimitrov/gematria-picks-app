@@ -1,9 +1,9 @@
 /* Strong winner (NHL), written by tools/strong.py: p = the home team's share, at = when it was saved (null: worked out later). */
 const SW_DATA = {
  "season": {
-  "n": 79,
-  "k": 60,
-  "games": 602
+  "n": 80,
+  "k": 61,
+  "games": 605
  },
  "games": {
   "anaheim-ducks-vancouver-canucks-2026-12-16": {
