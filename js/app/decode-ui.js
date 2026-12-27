@@ -26,7 +26,7 @@ function dxVerdictHTML(R, c) {
       <b class="num" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b></button>`; }).join('');
   const leg = order.map(o => `<span class="dx-lg" style="--c:${OC[o]}"><i></i>${esc(R.outcomes[o].label)}</span>`).join('');
   return `<div class="dx-verdict">
-    <div class="h-stat dx-pick"><span class="dx-k">${pickWord({ outs: R.outs, pass: !lead })}</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
+    <div class="h-stat dx-pick"><span class="dx-k">${lead ? gemWord() : 'Pass'}</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
     <div class="dx-bar" role="group" aria-label="Share of the decode">${seg}</div>
     <div class="dx-legend">${leg}</div>
   </div>`;
@@ -36,7 +36,7 @@ function dxWhyHTML(R) {
   const o = R.lean || R.ranked[0], x = R.outcomes[o];
   const ms = mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 2); if (!ms.length) return '';
   const line = m => { const h = mHits(m)[0]; return `<li><span class="dw-n num">${nb(m.e.n)}</span><span><b>${esc(m.e.t)}</b>${h ? `<small>${dxHit(h)}</small>` : ''}</span></li>`; };
-  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}</ol><button type="button" class="dw-more" data-dtab-go="why">All links</button></section>`;
+  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? gemWord() === 'Pick' ? 'this pick' : `gematria picks ${esc(x.label.replace(/ win$/, ''))}` : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}</ol><button type="button" class="dw-more" data-dtab-go="why">All links</button></section>`;
 }
 /* ---------- Checks on the pick (More tab): why it is a pass, how far ahead, weighted totals, ciphers, swaps, key numbers ---------- */
 function dxChecks(R) {

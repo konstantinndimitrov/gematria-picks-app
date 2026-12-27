@@ -62,7 +62,7 @@ const JOBS = {
     const games = E(`(() => {
       const T = todayGames(), list = [...T.list, ...T.all.filter(x => x.F && x.t < Date.now() && !T.list.includes(x)).sort((a, b) => b.t - a.t).slice(0, 12)], out = [], keep = S.game;
       for (const x of list) {
-        const c = todayPick(x); if (!c) { out.push([x.p.id, null, null, null]); continue; }
+        const c = todayPick(x)?.gem; if (!c) { out.push([x.p.id, null, null, null]); continue; }
         S.game = loadGame(clone(x.p.game)); const D = lockR(GE.analyze(S.game, engineSettings()), S.game), t = pickTop({ outs: D.outs, lean: D.lean, pass: D.pass, proj: Object.fromEntries(D.outs.map(o => [o, D.outcomes[o].proj])) }, S.set.drawGap ?? 10), K = pkPick(x.p);
         out.push([x.p.id, c.top + ' ' + c.share.toFixed(3), t + ' ' + D.outcomes[t].proj.toFixed(3), K ? pickTop(K, S.set.drawGap ?? 10) + ' ' + K.proj[pickTop(K, S.set.drawGap ?? 10)].toFixed(3) : null]);
       }

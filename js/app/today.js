@@ -19,7 +19,8 @@ function todayGames() {
 function todayPick(x) { // your settings' pick (mypicks.js) when there is one, else the official one
   const O = x.F?.proj ? x.F : null, M = typeof MY === 'object' && MY[x.p.id]?.proj && !(O && MY[x.p.id].late) ? MY[x.p.id] : null, F = M || O; if (!F) return null;
   const top = pickTop(F, M ? S.set.drawGap ?? 10 : 10), otop = O && pickTop(O, 10);
-  return { top, label: F.labels[top].replace(/ win$/, ''), share: F.proj[top], lean: F.lean, score: F.scorePick, scorer: F.scorer, F, mine: !!M,
+  const s = sitePick(x.p, { top, share: F.proj[top] }), t = s ? s.top : top; // NHL and NBA: the model leads, the decode decides the even games
+  return { top: t, label: F.labels[t].replace(/ win$/, ''), share: s ? s.share : F.proj[top], site: s, gem: { top, share: F.proj[top] }, lean: F.lean, score: F.scorePick, scorer: F.scorer, F, mine: !!M,
     offLabel: M && O && otop !== top ? O.labels[otop].replace(/ win$/, '') : '' };
 }
 function todayLogo(sp, n, cls) { const u = teamLogo(sp, n); return u ? `<img class="${cls}" src="${u}" alt="" decoding="async" onerror="this.remove()">` : `<span class="${cls} td-mono">${esc((n || '?').slice(0, 1))}</span>`; }

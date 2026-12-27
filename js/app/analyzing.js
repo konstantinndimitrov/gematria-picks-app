@@ -63,7 +63,7 @@ function playAnalyzing() {
   if (el.dataset.skip) { el.classList.add('out'); setTimeout(() => el.remove(), 220); fxLand(); return; }
   const D = fxData(), $$ = s => [...el.querySelectorAll(s)], bar = el.querySelector('.dk-bar'), st = el.querySelector('.fx-st'), steps = $$('.fx-steps span');
   bar.innerHTML = D.order.map(o => `<i data-o="${o}"></i>`).join('');
-  const label = !D.lean ? 'Pass' : 'Pick: ' + (D.lean === 'draw' ? 'Draw' : nm(D.lean));
+  const label = !D.lean ? 'Pass' : gemWord() + ': ' + (D.lean === 'draw' ? 'Draw' : nm(D.lean));
   st.insertAdjacentHTML('beforeend', `<div class="fx-nums">${D.nums.map(q => `<span class="num${q.key ? ' key' : ''}">${q.n}</span>`).join('')}</div>
     <div class="fx-links">${D.order.map(o => `<div class="${o}">${D.links[o].map(n => `<span class="num">${n}</span>`).join('')}</div>`).join('')}</div>
     <div class="fx-pick${D.lean ? ' yes' : ''}">${esc(label)}</div>`);

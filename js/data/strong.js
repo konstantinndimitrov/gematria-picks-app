@@ -3,7 +3,54 @@ const SW_DATA = {
  "season": {
   "n": 80,
   "k": 61,
-  "games": 611
+  "games": 611,
+  "groups": {
+   "All games": [
+    611,
+    356,
+    354.9
+   ],
+   "Picks at 52 to 65%": [
+    435,
+    252,
+    250.4
+   ],
+   "Home picks": [
+    423,
+    245,
+    249.8
+   ],
+   "Away picks": [
+    188,
+    111,
+    105.1
+   ],
+   "Picks against a team that played the day before": [
+    85,
+    56,
+    53.0
+   ],
+   "Even games, under 52%": [
+    96,
+    43,
+    49.0
+   ],
+   "Strong picks, 65% or more": [
+    80,
+    61,
+    55.4
+   ],
+   "Picks that played the day before": [
+    21,
+    9,
+    11.5
+   ],
+   "Last 30 days": [
+    212,
+    126,
+    125.5
+   ]
+  }
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
