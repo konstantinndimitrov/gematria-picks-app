@@ -194,5 +194,7 @@ const TRACK_RESULTS = [
   {"id": "san-jose-sharks-vegas-golden-knights-2026-12-26", "h": 4, "a": 3, "scorers": ["William Karlsson", "Jack Eichel", "Jacob Trouba", "Will Smith", "Shea Theodore", "Tyler Toffoli"]},
   {"id": "coventry-chelsea-2026-12-27", "h": 1, "a": 3, "scorers": ["João Pedro", "Ephron Mason-Clark"]},
   {"id": "crystal-palace-arsenal-2026-12-27", "h": 1, "a": 1, "scorers": ["Kai Havertz", "Axel Disasi"]},
-  {"id": "manchester-united-nottingham-forest-2026-12-27", "h": 2, "a": 0, "scorers": ["Youri Tielemans", "Marcus Rashford"]}
+  {"id": "manchester-united-nottingham-forest-2026-12-27", "h": 2, "a": 0, "scorers": ["Youri Tielemans", "Marcus Rashford"]},
+  {"id": "chicago-blackhawks-philadelphia-flyers-2026-12-27", "h": 3, "a": 1, "scorers": ["Tyler Bertuzzi", "Denver Barkey", "Frank Nazar"]},
+  {"id": "houston-rockets-oklahoma-city-thunder-2026-12-27", "h": 102, "a": 119, "scorers": ["Alperen Sengun"]}
 ];
