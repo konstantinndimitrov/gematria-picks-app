@@ -1457,8 +1457,8 @@ const SWN_DATA = {
    "at": "2026-12-27T18:36:31Z"
   },
   "san-antonio-spurs-atlanta-hawks-2026-12-27": {
-   "p": 0.746,
-   "at": "2026-12-27T18:36:31Z"
+   "p": 0.7325,
+   "at": "2026-12-27T19:30:37Z"
   },
   "utah-jazz-indiana-pacers-2026-12-26": {
    "p": 0.3621,
@@ -1495,6 +1495,7 @@ const OFFICIALS = {
 "carolina-hurricanes-new-york-islanders-2026-12-11": [["Tom Chmielewski", "Referee", 18], ["Ben Betker", "Referee", 42], ["Andrew Smith", "Linesman", 51], ["Julien Fournier", "Linesman", 56]],
 "carolina-hurricanes-pittsburgh-penguins-2026-12-26": [["Frederick L'Ecuyer", "Referee", 17], ["Beau Halkidis", "Referee", 22], ["Onni Hautamaeki", "Linesman", 62], ["Tommy Hughes", "Linesman", 65]],
 "chicago-blackhawks-ottawa-senators-2026-12-20": [["Chris Schlenker", "Referee", 3], ["Kelly Sutherland", "Referee", 11], ["Andrew Smith", "Linesman", 51], ["Jesse Marquis", "Linesman", 86]],
+"chicago-blackhawks-philadelphia-flyers-2026-12-27": [["Brandon Blandina", "Referee", 39], ["Mike Sullivan", "Referee", 47], ["Shandor Alphonso", "Linesman", 52], ["Travis Gawryletz", "Linesman", 67]],
 "chicago-blackhawks-utah-mammoth-2026-12-12": [["Furman South", "Referee", 13], ["Brandon Blandina", "Referee", 39], ["CJ Murray", "Linesman", 68], ["Chris Martenet", "Linesman", 78]],
 "colorado-avalanche-carolina-hurricanes-2026-12-18": [["Peter MacDougall", "Referee", 38], ["Ben Betker", "Referee", 42], ["Brandon Gawryletz", "Linesman", 64], ["Caleb Apperson", "Linesman", 77]],
 "colorado-avalanche-new-york-islanders-2026-12-16": [["Trevor Hanson", "Referee", 14], ["Corey Syvret", "Referee", 23], ["Travis Gawryletz", "Linesman", 67], ["Caleb Apperson", "Linesman", 77]],

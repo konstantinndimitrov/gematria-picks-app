@@ -198,8 +198,8 @@ const SWN_DATA = {
    "at": "2026-12-27T18:36:31Z"
   },
   "san-antonio-spurs-atlanta-hawks-2026-12-27": {
-   "p": 0.746,
-   "at": "2026-12-27T18:36:31Z"
+   "p": 0.7325,
+   "at": "2026-12-27T19:30:37Z"
   },
   "utah-jazz-indiana-pacers-2026-12-26": {
    "p": 0.3621,
