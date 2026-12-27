@@ -28,8 +28,6 @@ html{hanging-punctuation:first last}
 .ctx.dup{opacity:0}
 /* 2 fewer boxes: the pick / score / scorer strip is a soft panel like the result rows, not a hairline box */
 .h-stats{border-color:transparent;background:var(--bg-0)}
-/* 3 + 6 no glowing status dot in the analysis steps */
-.fx-steps span.on::before{box-shadow:none}
 /* 5 room to breathe: longer small text gets more leading */
 .hero2 .honest,.h-stat small,.psub,.pg-say,.pl-sub li,.lh-facts small,.wtip,.lvt{line-height:1.55}
 /* 7 a fine grain over the background gradients so they don't look flat */
@@ -38,7 +36,7 @@ html{hanging-punctuation:first last}
 @media (prefers-reduced-motion:reduce){.hin{animation:none}}
 
 /* third pass (Hallmark gate 67 + Unslop "Type"): small labels in sentence case, untracked; no 800 weights */
-.eyebrow,.hero h1 .vs,.tile .tl,.kpi span,th,.cv-l,.pteam header span,.pc-nm em,.lvlab,.fx-top,.fx-steps,
+.eyebrow,.hero h1 .vs,.tile .tl,.kpi span,th,.cv-l,.pteam header span,.pc-nm em,.lvlab,
 .lh-kick,.lh-facts dt,.tc-k,.mm-detail .mm-kind,.pl-k,.pl-h{text-transform:none;letter-spacing:0}
 th{font-size:12px;font-weight:600}
 .pc-nm em,.lh-kick,.pl-h{font-weight:600}
