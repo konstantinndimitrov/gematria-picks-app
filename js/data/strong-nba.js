@@ -90,8 +90,8 @@ const SWN_DATA = {
    "at": null
   },
   "denver-nuggets-indiana-pacers-2026-12-27": {
-   "p": 0.7789,
-   "at": "2026-12-27T18:36:31Z"
+   "p": 0.7849,
+   "at": "2026-12-27T20:30:37Z"
   },
   "detroit-pistons-portland-trail-blazers-2026-12-27": {
    "p": 0.6251,
