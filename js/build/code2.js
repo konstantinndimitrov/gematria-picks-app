@@ -1240,6 +1240,7 @@ const OFFICIALS = {
 "colorado-avalanche-utah-mammoth-2026-12-14": [["Francis Charron", "Referee", 6], ["Mike Sullivan", "Referee", 47], ["Trent Knorr", "Linesman", 74], ["Jeremy Faucher", "Linesman", 97]],
 "colorado-avalanche-washington-capitals-2026-12-12": [["Graham Skilliter", "Referee", 24], ["Jordan Samuels Thomas", "Referee", 37], ["Bevan Mills", "Linesman", 53], ["Ryan Gibbons", "Linesman", 58]],
 "columbus-blue-jackets-carolina-hurricanes-2026-12-15": [["Furman South", "Referee", 13], ["Brandon Schrader", "Referee", 34], ["Bevan Mills", "Linesman", 53], ["Onni Hautamaeki", "Linesman", 62]],
+"columbus-blue-jackets-edmonton-oilers-2026-12-27": [["Gord Dwyer", "Referee", 19], ["Riley Brace", "Referee", 49], ["Kyle Flemington", "Linesman", 55], ["David Brisebois", "Linesman", 96]],
 "columbus-blue-jackets-los-angeles-kings-2026-12-19": [["Kendrick Nicholson", "Referee", 30], ["Mike Sullivan", "Referee", 47], ["Shandor Alphonso", "Linesman", 52], ["Dylan Blujus", "Linesman", 57]],
 "columbus-blue-jackets-montreal-canadiens-2026-12-12": [["Carter Sandlak", "Referee", 29], ["Corey Syvret", "Referee", 35], ["James Tobias", "Linesman", 61], ["Tyson Baker", "Linesman", 88]],
 "columbus-blue-jackets-montreal-canadiens-2026-12-22": [["Kyle Rehman", "Referee", 10], ["Brandon Blandina", "Referee", 39], ["CJ Murray", "Linesman", 68], ["Chris Martenet", "Linesman", 78]],
