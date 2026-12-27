@@ -814,22 +814,7 @@ button.lvc.on{border-color:var(--accent-line);color:var(--accent);background:var
 .psolid-row button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border:1px solid var(--line-2);border-radius:var(--r1);background:var(--bg-1);cursor:pointer;text-align:left}
 .psolid-row button span{font-size:var(--t-12);color:var(--ink-3)}
 /* ===== "Analyzing" sequence ===== */
-.fx{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:color-mix(in srgb,var(--bg-0) 55%,transparent);opacity:0;transition:opacity .35s var(--ease-out);cursor:pointer}
-.fx.on{opacity:1}.fx.out{opacity:0}
-.fx-in{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px}
-.fx-top{font:500 11px/1.3 "Martian Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);text-align:center;max-width:90vw}
-.fx-cv{display:block}
-.fx-steps{display:flex;gap:22px;font:500 11px/1 "Martian Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-.fx-steps span{display:flex;align-items:center;gap:8px;transition:color .25s}
-.fx-steps span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line-2);transition:background .25s,box-shadow .25s}
-.fx-steps span.on{color:var(--accent-2)}.fx-steps span.on::before{background:var(--accent);box-shadow:0 0 10px var(--accent)}
-.fx-steps span.done{color:var(--ink-2)}.fx-steps span.done::before{background:var(--accent);opacity:.6}
-.fx-skip{position:fixed;right:20px;bottom:calc(20px + var(--bottom-h));font:500 12px/1 var(--font-ui);padding:9px 14px;border-radius:999px;background:var(--bg-2);color:var(--ink-2);border:1px solid var(--line-2);cursor:pointer}
-.fx-skip:hover{color:var(--ink);border-color:var(--accent-line)}
-.fx-skip:focus-visible{box-shadow:var(--focus);outline:none}
-.fx:focus{outline:none}
 body.fx-open main,body.fx-open .top,body.fx-open .nav,body.fx-open #subbar,body.fx-open #strip,body.fx-open .strip,body.fx-open #mswRow,body.fx-open .mb-guard,body.fx-open footer{visibility:hidden}
-#fxBtn{display:inline-flex;align-items:center;gap:6px}
 .pc-nm em.cold{color:var(--ink-3);font-weight:500}
 
 /* Settings → Card see-through: every top-level panel lets the background show through */
@@ -927,11 +912,6 @@ html.ps-lock{overflow:hidden}
 .set-btns .warn{border-color:#e5484d;color:#e5484d}
 .set-note{margin-top:8px}
 @media (max-width:720px){.setcard .setgroup{grid-template-columns:1fr;gap:10px}.tg-grid{grid-template-columns:1fr}.setnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.setnav a{flex:none}}
-/* the overlay's first moment, while the decode runs (analyzing.js fxPrelude) */
-.fx-wait{display:grid;place-items:center}
-.fx-wait svg{width:34%;height:34%;fill:none;stroke:var(--accent);stroke-width:.7;opacity:.85;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 60%,transparent));animation:fxWait 2.4s linear infinite}
-@keyframes fxWait{from{rotate:0deg;scale:.94}50%{scale:1.04}to{rotate:360deg;scale:.94}}
-@media (prefers-reduced-motion:reduce){.fx-wait svg{animation:none}}
 
 /* your picks being recalculated after a settings change */
 .myprog{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);z-index:60;padding:8px 14px;border-radius:var(--r2);font-size:13px;

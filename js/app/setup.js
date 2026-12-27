@@ -91,24 +91,24 @@ function pkCardHTML(pl) {
 }
 function pkLoad(id) {
   const pr = allPresets().find(x => x.id === id); if (!pr) return;
-  // the loading seal shows at once; the decode runs in the background thread, then the pages are drawn and the
+  // the match panel shows at once; the decode runs in the background thread, then the pages are drawn and the
   // animation plays with nothing heavy left to do
   S.game = loadGame(clone(pr.game)); whyTab = null; setOpen = null; fxWant = false; dirty = true;
   const g = S.game, anim = !motionOff() && !!(g.home?.name && g.away?.name);
   fxHome = 'today/' + id; DK.id = id; DK.X = null; DK.gen++;
-  if (anim) fxPrelude(pr.title.replace(/ · [^·]+$/, ''));
+  if (anim) fxPrelude();
   LW = ruleWeightsOf(learn()); calibrate();
   analyzeAsync(g, engineSettings()).then(r => { if (S.game !== g) return; R = lockR(r, g); pkAfter(pr, anim); })
     .catch(() => { if (S.game !== g) return; R = lockR(GE.analyze(g, engineSettings()), g); pkAfter(pr, anim); });
 }
 function pkAfter(pr, anim) {
-  // the page work comes first, while the loading seal still spins (about 0.1 s): Setup and the hidden Decode page are
+  // the page work comes first, while the panel waits (about 0.1 s): Setup and the hidden Decode page are
   // drawn now, so nothing heavy runs once the animation is playing and the Decode page is ready when it ends
   try { applyTheme(); renderSportSw(); renderCtx(); renderStrip(); updateSteps(); } catch (e) {}
   try { renderSetup(); } catch (e) {}
   try { dkTake(pr.id, S.game, R); renderToday(); } catch (e) {}
   if (anim) playAnalyzing();
-  if (FX_PRE) { const p = FX_PRE; FX_PRE = null; p.classList.add('out'); setTimeout(() => p.remove(), 360); anim = false; } // no animation after all (no decode): straight to the page
+  if (FX_PRE) { const p = FX_PRE; FX_PRE = null; p.classList.add('out'); setTimeout(() => p.remove(), 200); anim = false; } // no animation after all (no decode): straight to the page
   const idle = window.requestIdleCallback || (f => setTimeout(f, 30)), jobs = [() => persist(),
     () => { if (!anim) { fxLand(); } }]; // no "Loaded" toast: the decode itself shows which match is open
   const next = () => { const j = jobs.shift(); if (!j) return; try { j(); } catch (e) {} if (jobs.length) idle(next, { timeout: 250 }); };
