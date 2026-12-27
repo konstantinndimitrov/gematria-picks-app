@@ -60,13 +60,12 @@ function pkGridHTML(pl, one) {
     const live = t <= now && t > now - 2.5 * 3600e3 && !res;
     const when = res ? `<span class="pk-ft">${res.h}–${res.a} FT</span>` : live ? '<span class="pk-live">Live</span>' : `<span>${todayTime(t)}</span>`;
     const won = res && top ? (res.h > res.a ? 'home' : res.h < res.a ? 'away' : 'draw') === top : null;
-    const pick = !F ? '<span class="pk-pick muted">Decoding…</span>' : top ? `<span class="pk-pick${F.lean ? ' lean' : ''}${won === true ? ' ok' : won === false ? ' no' : ''}">${won === true ? '✓ ' : won === false ? '✗ ' : ''}<i>${esc(F.labels[top].replace(/ win$/, ''))}</i><b>${Math.round(F.proj[top] * 100)}%</b></span>` : '<span class="pk-pick muted">Not decoded yet</span>';
-    const mixTag = F && top && mixedOf(F) ? passTag(F) : '';
+    const pick = !F ? '<span class="pk-pick muted">Decoding…</span>' : top ? `<span class="pk-pick${F.lean ? ' lean' : ''}${won === true ? ' ok' : won === false ? ' no' : ''}">${won === true ? '✓ ' : won === false ? '✗ ' : ''}<i>${mixedOf(F) ? 'Pass, ' : ''}${esc(F.labels[top].replace(/ win$/, ''))}</i><b>${Math.round(F.proj[top] * 100)}%</b></span>` : '<span class="pk-pick muted">Not decoded yet</span>';
     const tm = side => `<span class="pk-tm">${todayLogo(sp, G[side].name, 'pk-logo')}<b>${esc(G[side].name)}</b></span>`;
     return `<button type="button" class="pk-card${cur ? ' on' : ''}" data-load="${esc(p.id)}" aria-pressed="${cur}">
       <span class="pk-top">${isFootball(sp) ? `<span class="pk-lg">${esc(SPORTS[sp].label)}</span>` : `<span class="pk-lg">${esc(SPORTS[sp]?.label || sp)}</span>`}${when}</span>
       ${tm('home')}${tm('away')}
-      <span class="pk-foot">${pick}${mixTag}${cur ? '<span class="pk-on">Loaded</span>' : ''}</span></button>`;
+      <span class="pk-foot">${pick}${cur ? '<span class="pk-on">Loaded</span>' : ''}</span></button>`;
   }).join('');
 }
 function pkCardHTML(pl) {
@@ -96,6 +95,7 @@ function pkLoad(id) {
   // animation plays with nothing heavy left to do
   S.game = loadGame(clone(pr.game)); whyTab = null; setOpen = null; fxWant = false; dirty = true;
   const g = S.game, anim = !motionOff() && !!(g.home?.name && g.away?.name);
+  fxHome = 'today/' + id; DK.id = id; DK.X = null; DK.gen++;
   if (anim) fxPrelude(pr.title.replace(/ · [^·]+$/, ''));
   LW = ruleWeightsOf(learn()); calibrate();
   analyzeAsync(g, engineSettings()).then(r => { if (S.game !== g) return; R = lockR(r, g); pkAfter(pr, anim); })
@@ -106,11 +106,11 @@ function pkAfter(pr, anim) {
   // drawn now, so nothing heavy runs once the animation is playing and the Decode page is ready when it ends
   try { applyTheme(); renderSportSw(); renderCtx(); renderStrip(); updateSteps(); } catch (e) {}
   try { renderSetup(); } catch (e) {}
-  try { renderPrediction(); } catch (e) {}
+  try { dkTake(pr.id, S.game, R); renderToday(); } catch (e) {}
   if (anim) playAnalyzing();
   if (FX_PRE) { const p = FX_PRE; FX_PRE = null; p.classList.add('out'); setTimeout(() => p.remove(), 360); anim = false; } // no animation after all (no decode): straight to the page
   const idle = window.requestIdleCallback || (f => setTimeout(f, 30)), jobs = [() => persist(),
-    () => { if (!anim) { location.hash = '#prediction'; } }]; // no "Loaded" toast: the decode itself shows which match is open
+    () => { if (!anim) { fxLand(); } }]; // no "Loaded" toast: the decode itself shows which match is open
   const next = () => { const j = jobs.shift(); if (!j) return; try { j(); } catch (e) {} if (jobs.length) idle(next, { timeout: 250 }); };
   // saving waits until the animation has finished, so it never stalls a frame of it
   const after = () => document.querySelector('.fx:not(.out)') ? setTimeout(after, 300) : idle(next, { timeout: 250 });

@@ -10,9 +10,9 @@ const ICON = {
 
 // header: date line, then the two teams side by side, centred
 function dxHeadHTML(R, g) {
-  const meta = [R.dateLabel, g.time, g.custom?.league || SPORTS[g.sport]?.label].filter(Boolean).map(esc).join(' · ');
+  const meta = [kickLabel(g), g.custom?.league || SPORTS[g.sport]?.label].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
   const tm = side => `<span class="dx-tm ${side}">${dxLogo(side)}<span class="dx-nm">${esc(nm(side))}${tiredMark(g, side)}</span></span>`;
-  return `<header class="dx-head">${GEO.vesica()}<div class="h-date dx-meta">${meta}</div>
+  return `<header class="dx-head"><div class="h-date dx-meta">${meta}</div>
     <h1 class="dx-teams">${tm('home')}<span class="dx-vs">vs</span>${tm('away')}</h1></header>`;
 }
 
@@ -20,13 +20,13 @@ function dxHeadHTML(R, g) {
 function dxVerdictHTML(R, c) {
   const top = R.outcomes[R.ranked[0]], lead = R.lean ? R.outcomes[R.lean] : null, sp = R.scorerPick, ncr = noClearRead();
   // one short mark at most; the reasons and the other checks are under More
-  const flags = !lead ? '<span class="dx-flag mixed">Pass</span>' : ncr ? '<span class="dx-flag warn ncr">No clear read</span>' : '';
+  const flags = lead && ncr ? '<span class="dx-flag warn ncr">No clear read</span>' : '';
   const order = R.outs.slice().sort((a, b) => ({ home: 0, draw: 1, away: 2 })[a] - ({ home: 0, draw: 1, away: 2 })[b]);
   const seg = order.map(o => { const x = R.outcomes[o]; return `<button class="dx-seg${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]};--w:${Math.max(x.proj, 0.06).toFixed(3)}" data-why="${o}" aria-pressed="${whyTab === o}" aria-label="${esc(x.label)}: ${pc(x.proj)}">
       <b class="num" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b></button>`; }).join('');
   const leg = order.map(o => `<span class="dx-lg" style="--c:${OC[o]}"><i></i>${esc(R.outcomes[o].label)}</span>`).join('');
   return `<div class="dx-verdict">
-    <div class="h-stat dx-pick"><span class="dx-k">${lead ? GEO.yantra(OC[R.lean]) : ''}${pickWord({ outs: R.outs, pass: !lead })}</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
+    <div class="h-stat dx-pick"><span class="dx-k">${pickWord({ outs: R.outs, pass: !lead })}</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
     <div class="dx-bar" role="group" aria-label="Share of the decode">${seg}</div>
     <div class="dx-legend">${leg}</div>
   </div>`;
@@ -36,7 +36,7 @@ function dxWhyHTML(R) {
   const o = R.lean || R.ranked[0], x = R.outcomes[o];
   const ms = mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 2); if (!ms.length) return '';
   const line = m => { const h = mHits(m)[0]; return `<li><span class="dw-n num">${nb(m.e.n)}</span><span><b>${esc(m.e.t)}</b>${h ? `<small>${dxHit(h)}</small>` : ''}</span></li>`; };
-  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}</ol><button type="button" class="dw-more" data-dtab-go="why">All links →</button></section>`;
+  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}</ol><button type="button" class="dw-more" data-dtab-go="why">All links</button></section>`;
 }
 /* ---------- Checks on the pick (More tab): why it is a pass, how far ahead, weighted totals, ciphers, swaps, key numbers ---------- */
 function dxChecks(R) {
@@ -105,24 +105,17 @@ function dxRow(label, r, extra = '') {
     <span class="ps-m" aria-hidden="true"><i style="width:${(p * 100).toFixed(1)}%"></i><u style="left:${(gs * 100).toFixed(1)}%"></u></span>
     <span class="ps-d num">${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d)} <small>vs guessing</small></span><span class="ps-n num" title="past games">${r.n.toLocaleString()}${r.n < 40 ? ' · few' : ''}</span></li>`;
 }
+// games of past seasons in the same situation: same pick side, strongest link agreeing or not, clear lean or not (null while loading)
+function dxPastStat(X) {
+  if (!LAB.idx) { labLoad(); return null; }
+  const feats = LAB.idx.filter(x => x.sport === S.game.sport && LAB.files[x.lab]).flatMap(x => LAB.files[x.lab].feats).filter(f => f.res), me = labSit(labFromX(X));
+  return { any: feats.length > 0, me, top: labRate(feats.filter(f => { const s = labSit(f); return s.side === me.side && s.split === me.split && s.lean === me.lean; }), f => f.top) };
+}
 function dxPastHTML(R) {
-  const sport = S.game.sport;
-  if (!LAB.idx) { labLoad(); return `<aside class="dx-past"><div class="ps-h">Similar past games</div><div class="skel" aria-hidden="true"><i></i><i></i></div></aside>`; }
-  const files = LAB.idx.filter(x => x.sport === sport && LAB.files[x.lab]);
-  if (!files.length) return '';
-  const feats = files.flatMap(x => LAB.files[x.lab].feats).filter(f => f.res);
-  const X = R, me = labSit(labFromX(X)), lbl = o => X.outcomes[o]?.label || o;
-  // similar = same pick side, strongest link agreeing or not, clear lean or not
-  const same = feats.filter(f => { const s = labSit(f); return s.side === me.side && s.split === me.split && s.lean === me.lean; });
-  const top = labRate(same, f => f.top);
-  if (!top.n) return `<aside class="dx-past"><div class="ps-h">Similar past games</div><p class="ps-none">None yet</p></aside>`;
-  const p = r => Math.round(r.k / r.n * 100);
-  const row = (o, r, tag, on) => `<div class="ps-big${on ? ' best' : ''}" style="--c:${OC[o]}"><b class="num">${p(r)}%</b><span><em>${esc(lbl(o))}</em><small>${tag}</small></span></div>`;
-  return `<aside class="dx-past" aria-label="Similar past games">
-    <div class="ps-h">Similar past games</div>
-    ${row(me.side, top, `won, in ${top.n.toLocaleString()} games like this`, true)}
-    ${typeof labMarksHTML === 'function' ? labMarksHTML() : ''}
-  </aside>`;
+  const P = dxPastStat(R), box = h => `<aside class="dx-past"><h3>Similar past games</h3>${h}</aside>`;
+  if (!P) return box('<div class="skel" aria-hidden="true"><i></i><i></i></div>');
+  if (!P.any) return ''; if (!P.top.n) return box('<p class="ps-none">None yet</p>');
+  return box(`<div class="ps-big" style="--c:${OC[P.me.side]}"><b class="num">${Math.round(P.top.k / P.top.n * 100)}%</b><span><em>${esc(R.outcomes[P.me.side]?.label || P.me.side)}</em><small>won, in ${P.top.n.toLocaleString()} games like this</small></span></div>${typeof labMarksHTML === 'function' ? labMarksHTML() : ''}`);
 }
 
 /* ---------- links: each result's numbers, strongest first ---------- */

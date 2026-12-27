@@ -1,6 +1,5 @@
-/* ---------- Today: the landing page. The next game up, then every game of the coming day with its official pick,
-   then the record. Picks come from OFFICIAL (frozen with the default settings), so nothing is decoded here. ---------- */
-const TODAY_SPORT_ORDER = ['nhl', 'nba', 'epl', 'laliga', 'bundesliga', 'seriea', 'ligue1', 'eredivisie', 'nfl', 'mlb'];
+/* ---------- Today's games and their picks (the page itself is js/app/desk.js). Picks come from OFFICIAL (frozen with the
+   default settings) or your own settings (mypicks.js). ---------- */
 function todayKick(p) {
   const F = typeof OFFICIAL === 'object' && OFFICIAL[p.id]; if (F?.kick) return Date.parse(F.kick);
   const g = p.game || {}, m = /^(\d{1,2}):(\d{2})$/.exec(g.time || ''); if (!g.date) return NaN;
@@ -23,56 +22,4 @@ function todayPick(x) { // your settings' pick (mypicks.js) when there is one, e
   return { top, label: F.labels[top].replace(/ win$/, ''), share: F.proj[top], lean: F.lean, score: F.scorePick, scorer: F.scorer, F, mine: !!M,
     offLabel: M && O && otop !== top ? O.labels[otop].replace(/ win$/, '') : '' };
 }
-function todayResult(x) { const r = (S.picks || []).find(q => q.id === x.p.id); return r?.result ? r : null; }
 function todayLogo(sp, n, cls) { const u = teamLogo(sp, n); return u ? `<img class="${cls}" src="${u}" alt="" decoding="async" onerror="this.remove()">` : `<span class="${cls} td-mono">${esc((n || '?').slice(0, 1))}</span>`; }
-function todayBar(F) {
-  const o = F.outs, col = { home: 'var(--accent)', draw: 'var(--ink-3)', away: '#E8836B' };
-  return `<div class="td-bar">${o.map(k => `<i style="flex:${F.proj[k]};background:${col[k]}"></i>`).join('')}</div>`;
-}
-function renderToday() {
-  const el = $('todayBody'); if (!el) return;
-  const { list } = todayGames(), now = Date.now();
-  const next = list.find(x => x.t > now) || list[0];
-  const card = (x, big) => {
-    const g = x.p.game, sp = g.sport || 'epl', h = g.home?.name || g.home, a = g.away?.name || g.away, pk = todayPick(x), res = todayResult(x);
-    const lv = typeof liveBits === 'function' ? liveBits(x, pk) : null;
-    const live = x.t <= now && x.t > now - 3 * 3600e3, when = lv ? lv.when : live && !res ? '<span class="td-live">Live</span>' : `${todayDay(x.t)} · ${todayTime(x.t)}`;
-    const hit = res && pk ? (res.result === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : lv?.hit || '';
-    const num = (v, i) => `<b class="td-num${lv && (i ? lv.as > lv.hs : lv.hs > lv.as) ? ' lead' : ''}"${lv ? '' : ' hidden'}>${lv ? v : ''}</b>`;
-    const pickTxt = pk ? `<div class="td-pick"><span class="td-k">${pickWord(pk.F)}</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${mixedOf(pk.F) ? passTag(pk.F) : ''}${hit}</div>${todayBar(pk.F)}`
-      : '<div class="td-pick"><span class="td-k">Pick</span><b class="muted">Open to decode</b></div>';
-    return `<button type="button" class="td-card${big ? ' td-big' : ''}" data-today="${esc(x.p.id)}">
-      <div class="td-top"><span class="td-sp">${SPORT_ICON[sectionOf(sp)] || ''}${esc(SPORTS[sp]?.label || sp.toUpperCase())}</span><span class="td-when">${when}</span></div>
-      <div class="td-teams"><span class="td-tm">${todayLogo(sp, h, 'td-logo')}<b>${esc(h)}${tiredMark(g, 'home')}</b>${num(lv?.hs, 0)}</span><span class="td-vs">vs</span><span class="td-tm">${todayLogo(sp, a, 'td-logo')}<b>${esc(a)}${tiredMark(g, 'away')}</b>${num(lv?.as, 1)}</span></div>
-      ${pickTxt}${swCardHTML(x, pk)}${big ? '<span class="td-open">Open the decode →</span>' : ''}</button>`;
-  };
-  // record from the track record: clear picks and all top picks
-  const done = (S.picks || []).filter(p => p.result && p.proj), tops = done.filter(p => pickTop(p, 10) === p.result).length;
-  const leaned = done.filter(p => p.lean), lh = leaned.filter(p => p.lean === p.result).length;
-  const kpi = (v, l) => `<div class="td-kpi"><b>${v}</b><span>${l}</span></div>`;
-  const others = list.filter(x => x !== next), bySport = TODAY_SPORT_ORDER.map(sp => [sp, others.filter(x => (x.p.game.sport || 'epl') === sp)]).filter(([, a]) => a.length);
-  el.innerHTML = `
-    <header class="td-head"><div><h1>Today's picks</h1><p>Tap a game to see why.</p></div></header>
-    ${typeof npHTML === 'function' ? npHTML() : ''}
-    ${signsTodayHTML(list)}
-    ${gmDayHTML(list)}
-    ${next ? `<section class="td-next"><h2 class="td-h">Next up</h2>${card(next, true)}</section>` : '<p class="empty">No games in the next day and a half.</p>'}
-    ${bySport.map(([sp, a]) => `<section class="td-sec"><h2 class="td-h">${SPORT_ICON[sectionOf(sp)] || ''}${esc(isFootball(sp) ? SPORTS[sp].label : SECTIONS[sp])}</h2><div class="td-grid">${a.map(x => card(x)).join('')}</div></section>`).join('')}
-    <section class="td-sec"><h2 class="td-h">Record so far</h2><div class="td-kpis">
-      ${kpi(done.length ? `${tops} of ${done.length}` : '–', 'Top pick won')}${kpi(leaned.length ? `${lh} of ${leaned.length}` : '–', 'Clear leans won')}</div>
-      <a class="td-more" href="#record">Full track record →</a></section>`;
-  if (typeof liveTick === 'function') liveTick();
-  if (typeof npFill === 'function') npFill();
-  if (typeof myRefresh === 'function') myRefresh(list, () => { if (view === 'today') renderToday(); });
-}
-document.addEventListener('click', e => {
-  const c = e.target.closest('[data-today]'); if (!c) return;
-  const pr = allPresets().find(x => x.id === c.dataset.today); if (!pr) return;
-  if (document.querySelector('.td-cover, .mb-struck')) return;
-  // 0) the guardian behind the page turns his sword to this game first (motion-big.js)
-  (typeof mbGuardPoint === 'function' ? mbGuardPoint : (x, f) => f())(c, () => {
-  // 1) the analyzing overlay opens at once and the match is decoded off the main thread (setup.js pkLoad);
-  //    the animation switches to the Decode page itself when it ends, so the page is complete before anyone sees it
-  pkLoad(pr.id);
-  });
-});

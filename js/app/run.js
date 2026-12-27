@@ -1,4 +1,5 @@
 /* ---------- run the engine ---------- */
+const applyTheme = () => { document.documentElement.dataset.sport = sectionOf(S.game?.sport || 'epl'); };
 // one-time: add newer default events and phrases to settings saved before they existed (the user's own edits stay)
 function addNewDefaults(st) {
   if (st.playerSpans === undefined) st.playerSpans = true; if (st.playerWide === undefined) st.playerWide = true;
@@ -13,7 +14,7 @@ const ready = () => S.game.home.name && S.game.away.name;
 function run() {
   LW = ruleWeightsOf(learn()); calibrate();
   R = lockR(GE.analyze(S.game, engineSettings()), S.game);
-  applyTheme(); renderStrip(); renderCtx();
+  applyTheme(); renderStrip(); renderCtx(); if (isMatch(view)) pickInk(R);
   if (view === 'prediction') renderPrediction();
   if (view === 'players') renderPlayers();
   updateSteps();

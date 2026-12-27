@@ -32,30 +32,9 @@ async function liveFetch() {
   }
   liveBusy = false; return changed;
 }
-// what a card shows for a game ESPN has data for: status text, the two scores, and (when final) whether the pick was right
-function liveBits(x, pk) {
-  const L = LIVE[x.p.id]; if (!L || L.state === 'pre') return null;
-  const fin = L.state === 'post', res = L.hs > L.as ? 'home' : L.as > L.hs ? 'away' : 'draw';
-  return { fin, hs: L.hs, as: L.as,
-    when: fin ? `<span class="td-final">${esc(L.detail || 'Final')}</span>` : `<span class="td-live">${esc(L.detail || 'Live')}</span>`,
-    hit: fin && pk ? (res === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : '' };
-}
-// update the cards in place (no re-render, so nothing re-animates)
-function livePatch() {
-  const el = $('todayBody'); if (!el || view !== 'today') return;
-  for (const x of todayGames().list) {
-    const c = el.querySelector(`[data-today="${CSS.escape(x.p.id)}"]`), b = liveBits(x, todayPick(x)); if (!c || !b) continue;
-    c.querySelector('.td-when').innerHTML = b.when;
-    const n = c.querySelectorAll('.td-num'); if (n.length === 2) { n[0].textContent = b.hs; n[1].textContent = b.as; n[0].hidden = n[1].hidden = false; }
-    const lead = b.hs > b.as ? 0 : b.as > b.hs ? 1 : -1; n.forEach((e, i) => e.classList.toggle('lead', i === lead));
-    const pick = c.querySelector('.td-pick'), old = pick?.querySelector('.td-hit.live');
-    if (pick && b.hit && !pick.querySelector('.td-hit')) pick.insertAdjacentHTML('beforeend', b.hit.replace('td-hit', 'td-hit live'));
-    else if (old && !b.hit) old.remove();
-  }
-}
 async function liveTick() {
   clearTimeout(liveT);
-  if (view === 'today' && !document.hidden) { if (await liveFetch()) livePatch(); }
+  if (view === 'today' && !document.hidden) { if (await liveFetch()) dkPaint(); }
   liveT = setTimeout(liveTick, liveWanted().length ? 60e3 : 5 * 60e3);
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && view === 'today') liveTick(); });

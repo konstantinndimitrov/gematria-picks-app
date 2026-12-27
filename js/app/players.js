@@ -10,16 +10,16 @@ function renderPlayers() {
   if (selPlayer && !ps.some(p => p.name === selPlayer)) selPlayer = null;
   if (!selPlayer && $('pSheet')?.open) { $('pSheet').close(); document.documentElement.classList.remove('ps-lock'); }
   const sp = R.scorerPick, shirt = p => g0(p.name)?.jersey, g0 = n => (S.game.people || []).find(x => x.name === n);
-  // strength ring: 0-100, records + name links + season goals ranked in this match (or share of random sets beaten, if the mix is off)
-  const ring = (p, big) => { const r = 22, C = 2 * Math.PI * r, L = C * p.pct; return `<svg class="pring${big ? ' big' : ''}" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/><circle class="pr-arc" cx="28" cy="28" r="${r}" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${L.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 28 28)"/><text x="28" y="32" text-anchor="middle">${Math.round(p.pct * 100)}</text></svg>`; };
+  // strength 0-100: records, name links and season goals ranked in this match (or share of random sets beaten, if the mix is off)
+  const str = p => `<span class="pc-str"><i><u style="width:${Math.round(p.pct * 100)}%"></u></i><b class="num">${Math.round(p.pct * 100)}</b></span>`;
   const card = p => { const open = p.name === selPlayer, j = shirt(p);
-    return `<div class="pc${open ? ' open' : ''}${sp === p ? ' pick' : ''}" style="--c:${OC[p.side] || 'var(--draw)'}">
+    return `<div class="pc${open ? ' open' : ''}${sp === p ? ' pick' : ''}" style="--c:var(--${sp === p ? 'pick' : 'side-1'})">
       <button class="pc-head" data-player="${esc(p.name)}" aria-haspopup="dialog">
         <span class="pc-sh num">${j !== '' && j != null ? esc(j) : '–'}</span>
         <span class="pc-main"><span class="pc-nm">${esc(p.name)}${sp === p ? '<em>Pick</em>' : p.solid ? '<em class="solid">Solid</em>' : p.form === false ? `<em class="cold">${p.gs > 0 ? `No recent ${one(c.stat)}` : `No ${one(c.stat)} this season`}</em>` : ''}</span></span>
-        ${ring(p)}<span class="pc-chev" aria-hidden="true"></span></button></div>`; };
-  const team = sd => { const tp = ps.filter(p => p.side === sd); return tp.length ? `<section class="pteam" style="--c:${OC[sd]}"><header><b>${esc(nm(sd))}</b></header>${tp.sort((a, b) => b.pct - a.pct).slice(0, 5).map(card).join('')}${tp.length > 5 ? `<details class="more"><summary>All players</summary><div class="more-in">${tp.slice(5).map(card).join('')}</div></details>` : ''}</section>` : ''; };
-  body.innerHTML = `${sp ? `<button class="pbanner" data-player="${esc(sp.name)}" style="--c:${OC[sp.side] || 'var(--draw)'}"><span class="pb-sh num">#${esc(shirt(sp) ?? '–')}</span><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">${esc(sp.name)}</span><span class="pb-top">${esc(npDates(pTeaser(sp.findings[0]?.text) || ''))}</span></span>${ring(sp, true)}</button>` : `<div class="pbanner none"><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">No clear pick</span></span></div>`}
+        ${str(p)}<span class="pc-chev" aria-hidden="true"></span></button></div>`; };
+  const team = sd => { const tp = ps.filter(p => p.side === sd); return tp.length ? `<section class="pteam"><header><b>${esc(nm(sd))}</b></header>${tp.sort((a, b) => b.pct - a.pct).slice(0, 5).map(card).join('')}${tp.length > 5 ? `<details class="more"><summary>All players</summary><div class="more-in">${tp.slice(5).map(card).join('')}</div></details>` : ''}</section>` : ''; };
+  body.innerHTML = `${sp ? `<button class="pbanner" data-player="${esc(sp.name)}" style="--c:var(--pick)"><span class="pb-sh num">#${esc(shirt(sp) ?? '–')}</span><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">${esc(sp.name)}</span><span class="pb-top">${esc(npDates(pTeaser(sp.findings[0]?.text) || ''))}</span></span></button>` : `<div class="pbanner none"><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">No clear pick</span></span></div>`}
     <div class="pcols">${team('home')}${team('away')}</div>
     <details class="more after-d"${afterOpen ? ' open' : ''}><summary>Add the final score</summary><div class="more-in" id="afterBox"></div></details>`;
   renderAfter(); if ($('pSheet')?.open) renderPlayerDetail(); animateIn(body); stagger(body, '.pc');
