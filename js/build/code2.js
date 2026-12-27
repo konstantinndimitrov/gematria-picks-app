@@ -8559,7 +8559,12 @@ async function seedRest(rest, fold) {
     } catch (e) {}
   }
   seedBusy = false;
-  if (n) { S.picks.sort((a, b) => String(b.date).localeCompare(String(a.date))); persist(true); try { renderTracker(); } catch (e) {} }
+  if (n) { S.picks.sort((a, b) => String(b.date).localeCompare(String(a.date))); persist(true); try { renderTracker(); } catch (e) {}
+    // the new results change what the engine has learned: games still to play are read again, so a card and Decode agree
+    for (const e of Object.values(MY)) if (Date.parse(e.kick) > Date.now()) e.sig = '';
+    for (const id in pkMine) delete pkMine[id]; pkGen++; pkBusy = null; if (view === 'setup') renderSetup();
+    myGen++; myBusy = null; myRefresh(todayGames().list, () => { if (view === 'today') renderToday(); else if (view === 'live') renderLive(); });
+  }
 }
 ;
 /* js/app/helpers.js */
