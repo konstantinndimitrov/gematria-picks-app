@@ -1,4 +1,16 @@
 {
+"anaheim-ducks-colorado-avalanche-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T00:01:18Z",
+"proj": {
+"home": 0.634,
+"away": 0.366
+},
+"lean": "home",
+"pass": false
+}
+],
 "boston-celtics-miami-heat-2026-12-25": [
 {
 "v": 1,
@@ -6,6 +18,79 @@
 "proj": {
 "home": 0.609,
 "away": 0.391
+},
+"lean": null,
+"pass": true
+}
+],
+"chicago-blackhawks-philadelphia-flyers-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T00:01:18Z",
+"proj": {
+"home": 0.247,
+"away": 0.753
+},
+"lean": "away",
+"pass": false
+}
+],
+"cleveland-cavaliers-washington-wizards-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T00:01:18Z",
+"proj": {
+"home": 0.391,
+"away": 0.609
+},
+"lean": null,
+"pass": true
+}
+],
+"columbus-blue-jackets-edmonton-oilers-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T04:00:56Z",
+"proj": {
+"home": 0.292,
+"away": 0.708
+},
+"lean": "away",
+"pass": false
+}
+],
+"crystal-palace-arsenal-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T00:01:18Z",
+"proj": {
+"home": 0.254,
+"draw": 0.407,
+"away": 0.339
+},
+"lean": null,
+"pass": true
+}
+],
+"denver-nuggets-indiana-pacers-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T01:00:54Z",
+"proj": {
+"home": 0.355,
+"away": 0.645
+},
+"lean": null,
+"pass": true
+}
+],
+"detroit-pistons-portland-trail-blazers-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T04:00:56Z",
+"proj": {
+"home": 0.563,
+"away": 0.437
 },
 "lean": null,
 "pass": true
@@ -23,6 +108,54 @@
 "pass": true
 }
 ],
+"golden-state-warriors-minnesota-timberwolves-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T00:01:18Z",
+"proj": {
+"home": 0.512,
+"away": 0.488
+},
+"lean": null,
+"pass": true
+}
+],
+"houston-rockets-oklahoma-city-thunder-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T00:01:18Z",
+"proj": {
+"home": 0.394,
+"away": 0.606
+},
+"lean": "away",
+"pass": false
+}
+],
+"la-clippers-philadelphia-76ers-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T06:00:59Z",
+"proj": {
+"home": 0.28,
+"away": 0.72
+},
+"lean": null,
+"pass": true
+}
+],
+"los-angeles-lakers-memphis-grizzlies-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T06:00:59Z",
+"proj": {
+"home": 0.578,
+"away": 0.422
+},
+"lean": null,
+"pass": true
+}
+],
 "los-angeles-lakers-philadelphia-76ers-2026-12-25": [
 {
 "v": 1,
@@ -30,6 +163,18 @@
 "proj": {
 "home": 0.641,
 "away": 0.359
+},
+"lean": null,
+"pass": true
+}
+],
+"miami-heat-charlotte-hornets-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T00:01:18Z",
+"proj": {
+"home": 0.56,
+"away": 0.44
 },
 "lean": null,
 "pass": true
@@ -47,6 +192,54 @@
 "pass": true
 }
 ],
+"montreal-canadiens-dallas-stars-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T03:01:03Z",
+"proj": {
+"home": 0.522,
+"away": 0.478
+},
+"lean": null,
+"pass": true
+}
+],
+"new-jersey-devils-boston-bruins-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T03:01:03Z",
+"proj": {
+"home": 0.414,
+"away": 0.586
+},
+"lean": null,
+"pass": true
+}
+],
+"new-york-islanders-ottawa-senators-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T03:01:03Z",
+"proj": {
+"home": 0.699,
+"away": 0.301
+},
+"lean": null,
+"pass": true
+}
+],
+"new-york-knicks-brooklyn-nets-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T02:00:58Z",
+"proj": {
+"home": 0.368,
+"away": 0.632
+},
+"lean": null,
+"pass": true
+}
+],
 "new-york-knicks-san-antonio-spurs-2026-12-25": [
 {
 "v": 1,
@@ -57,6 +250,54 @@
 },
 "lean": null,
 "pass": true
+}
+],
+"orlando-magic-milwaukee-bucks-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T02:30:46Z",
+"proj": {
+"home": 0.53,
+"away": 0.47
+},
+"lean": null,
+"pass": true
+}
+],
+"sacramento-kings-utah-jazz-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T01:00:54Z",
+"proj": {
+"home": 0.401,
+"away": 0.599
+},
+"lean": null,
+"pass": true
+}
+],
+"san-antonio-spurs-atlanta-hawks-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T00:01:18Z",
+"proj": {
+"home": 0.576,
+"away": 0.424
+},
+"lean": "home",
+"pass": false
+}
+],
+"st-louis-blues-new-york-rangers-2026-12-27": [
+{
+"v": 2,
+"at": "2026-12-27T00:01:18Z",
+"proj": {
+"home": 0.672,
+"away": 0.328
+},
+"lean": "home",
+"pass": false
 }
 ]
 }

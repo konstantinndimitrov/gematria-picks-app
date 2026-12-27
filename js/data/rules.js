@@ -1,7 +1,7 @@
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 2,
+ "v": 3,
  "log": [
   {
    "v": 1,
@@ -16,6 +16,15 @@ const RULES = {
    "won": 27,
    "lost": 27,
    "why": "The user asked for it: only the month is known. The test is neutral, 27 games won back and 27 lost"
+  },
+  {
+   "v": 3,
+   "date": "2026-12-27",
+   "what": "Every match gets a pick: the leading result is the pick, and the checks it fails make it a close call instead of a Pass",
+   "test": "NO PROOF",
+   "won": 0,
+   "lost": 0,
+   "why": "The user asked for it. No pick changes side; in three NHL seasons the old Passes were right 48.6% of the time against 49.4% for the rest, so Pass filtered out nothing"
   }
  ]
 };

@@ -1594,7 +1594,7 @@ const COACH_COUNTS = {
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 2,
+ "v": 3,
  "log": [
   {
    "v": 1,
@@ -1609,6 +1609,15 @@ const RULES = {
    "won": 27,
    "lost": 27,
    "why": "The user asked for it: only the month is known. The test is neutral, 27 games won back and 27 lost"
+  },
+  {
+   "v": 3,
+   "date": "2026-12-27",
+   "what": "Every match gets a pick: the leading result is the pick, and the checks it fails make it a close call instead of a Pass",
+   "test": "NO PROOF",
+   "won": 0,
+   "lost": 0,
+   "why": "The user asked for it. No pick changes side; in three NHL seasons the old Passes were right 48.6% of the time against 49.4% for the rest, so Pass filtered out nothing"
   }
  ]
 };
@@ -1676,7 +1685,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T17:30:00.000Z"
  },
  "anaheim-ducks-colorado-avalanche-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -1726,7 +1735,7 @@ const OFFICIAL = {
   "scorePick": "2-1",
   "scorer": "Cutter Gauthier",
   "solid": [],
-  "at": "2026-12-27T00:01:18Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T01:00:00.000Z"
  },
  "anaheim-ducks-vancouver-canucks-2026-12-16": {
@@ -2890,7 +2899,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T13:00:00.000Z"
  },
  "chicago-blackhawks-philadelphia-flyers-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -2942,7 +2951,7 @@ const OFFICIAL = {
   "scorePick": "1-7",
   "scorer": "Christian Dvorak",
   "solid": [],
-  "at": "2026-12-27T00:01:18Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-27T20:00:00.000Z"
  },
  "chicago-bulls-detroit-pistons-2026-12-26": {
@@ -2999,7 +3008,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T01:00:00.000Z"
  },
  "cleveland-cavaliers-washington-wizards-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -3017,8 +3026,8 @@ const OFFICIAL = {
    "home": 0.456,
    "away": 1.563
   },
-  "lean": null,
-  "pass": true,
+  "lean": "away",
+  "pass": false,
   "fav": {
    "away": [
     "team",
@@ -3052,7 +3061,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-27T00:01:18Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-27T23:00:00.000Z"
  },
  "colorado-avalanche-carolina-hurricanes-2026-12-18": {
@@ -3164,7 +3173,7 @@ const OFFICIAL = {
   "kick": "2026-12-16T00:00:00.000Z"
  },
  "columbus-blue-jackets-edmonton-oilers-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -3216,7 +3225,7 @@ const OFFICIAL = {
   "solid": [
    "Mathieu Joseph"
   ],
-  "at": "2026-12-27T04:00:56Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-27T23:00:00.000Z"
  },
  "columbus-blue-jackets-los-angeles-kings-2026-12-19": {
@@ -3395,7 +3404,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T14:00:00.000Z"
  },
  "crystal-palace-arsenal-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "draw",
@@ -3417,8 +3426,8 @@ const OFFICIAL = {
    "draw": 1.177,
    "away": 0.717
   },
-  "lean": null,
-  "pass": true,
+  "lean": "away",
+  "pass": false,
   "fav": {
    "draw": [
     "team",
@@ -3455,7 +3464,7 @@ const OFFICIAL = {
   "scorePick": "1-2",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-27T00:01:18Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-27T19:00:00.000Z"
  },
  "dallas-mavericks-phoenix-suns-2026-12-26": {
@@ -3600,7 +3609,7 @@ const OFFICIAL = {
   "kick": "2026-12-16T02:30:00.000Z"
  },
  "denver-nuggets-indiana-pacers-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -3618,8 +3627,8 @@ const OFFICIAL = {
    "home": -0.592,
    "away": 0.904
   },
-  "lean": null,
-  "pass": true,
+  "lean": "away",
+  "pass": false,
   "fav": {
    "home": [
     "team",
@@ -3652,7 +3661,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Jamal Murray",
   "solid": [],
-  "at": "2026-12-27T01:00:54Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T01:00:00.000Z"
  },
  "deportivo-real-madrid-2026-12-20": {
@@ -3685,7 +3694,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T20:00:00.000Z"
  },
  "detroit-pistons-portland-trail-blazers-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -3703,8 +3712,8 @@ const OFFICIAL = {
    "home": 1.05,
    "away": 0.414
   },
-  "lean": null,
-  "pass": true,
+  "lean": "home",
+  "pass": false,
   "fav": {
    "away": [
     "team",
@@ -3737,7 +3746,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Toumani Camara",
   "solid": [],
-  "at": "2026-12-27T04:00:56Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "detroit-red-wings-los-angeles-kings-2026-12-15": {
@@ -4398,7 +4407,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T03:30:00.000Z"
  },
  "golden-state-warriors-minnesota-timberwolves-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -4416,8 +4425,8 @@ const OFFICIAL = {
    "home": 1.62,
    "away": 1.501
   },
-  "lean": null,
-  "pass": true,
+  "lean": "home",
+  "pass": false,
   "fav": {
    "home": [
     "team",
@@ -4448,11 +4457,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Ayo Dosunmu",
   "solid": [],
-  "at": "2026-12-27T00:01:18Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T01:30:00.000Z"
  },
  "houston-rockets-oklahoma-city-thunder-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -4501,7 +4510,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-27T00:01:18Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-27T20:30:00.000Z"
  },
  "hull-liverpool-2026-12-26": {
@@ -4742,7 +4751,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T03:30:00.000Z"
  },
  "la-clippers-philadelphia-76ers-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -4760,8 +4769,8 @@ const OFFICIAL = {
    "home": 0.139,
    "away": 2.496
   },
-  "lean": null,
-  "pass": true,
+  "lean": "away",
+  "pass": false,
   "fav": {
    "away": [
     "team",
@@ -4793,7 +4802,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-27T06:00:59Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T02:00:00.000Z"
  },
  "lecce-internazionale-2026-12-18": {
@@ -5006,7 +5015,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T03:00:00.000Z"
  },
  "los-angeles-lakers-memphis-grizzlies-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -5024,8 +5033,8 @@ const OFFICIAL = {
    "home": 1.68,
    "away": 0.897
   },
-  "lean": null,
-  "pass": true,
+  "lean": "home",
+  "pass": false,
   "fav": {
    "home": [
     "team",
@@ -5057,7 +5066,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-27T06:00:59Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T02:00:00.000Z"
  },
  "los-angeles-lakers-philadelphia-76ers-2026-12-25": {
@@ -5265,7 +5274,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T01:00:00.000Z"
  },
  "miami-heat-charlotte-hornets-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -5283,8 +5292,8 @@ const OFFICIAL = {
    "home": 0.984,
    "away": 0.381
   },
-  "lean": null,
-  "pass": true,
+  "lean": "home",
+  "pass": false,
   "fav": {
    "home": [
     "team",
@@ -5318,7 +5327,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-27T00:01:18Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-27T23:00:00.000Z"
  },
  "miami-heat-chicago-bulls-2026-12-23": {
@@ -5676,7 +5685,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T00:00:00.000Z"
  },
  "montreal-canadiens-dallas-stars-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -5694,8 +5703,8 @@ const OFFICIAL = {
    "home": -0.277,
    "away": -0.502
   },
-  "lean": null,
-  "pass": true,
+  "lean": "home",
+  "pass": false,
   "fav": {
    "away": [
     "team",
@@ -5728,7 +5737,7 @@ const OFFICIAL = {
   "scorePick": "4-0",
   "scorer": "Alex Newhook",
   "solid": [],
-  "at": "2026-12-27T03:01:03Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "montreal-canadiens-toronto-maple-leafs-2026-12-26": {
@@ -5979,7 +5988,7 @@ const OFFICIAL = {
   "kick": "2026-12-19T17:00:00.000Z"
  },
  "new-jersey-devils-boston-bruins-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -5997,8 +6006,8 @@ const OFFICIAL = {
    "home": 0.125,
    "away": 0.994
   },
-  "lean": null,
-  "pass": true,
+  "lean": "away",
+  "pass": false,
   "fav": {
    "away": [
     "team",
@@ -6034,7 +6043,7 @@ const OFFICIAL = {
   "solid": [
    "David Pastrnak"
   ],
-  "at": "2026-12-27T03:01:03Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "new-jersey-devils-nashville-predators-2026-12-20": {
@@ -6264,7 +6273,7 @@ const OFFICIAL = {
   "kick": "2026-12-21T00:00:00.000Z"
  },
  "new-york-islanders-ottawa-senators-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -6282,8 +6291,8 @@ const OFFICIAL = {
    "home": 1.558,
    "away": -0.544
   },
-  "lean": null,
-  "pass": true,
+  "lean": "home",
+  "pass": false,
   "fav": {
    "home": [
     "team",
@@ -6315,11 +6324,11 @@ const OFFICIAL = {
   "solid": [
    "Tim Stützle"
   ],
-  "at": "2026-12-27T03:01:03Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "new-york-knicks-brooklyn-nets-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -6337,8 +6346,8 @@ const OFFICIAL = {
    "home": -0.398,
    "away": 0.956
   },
-  "lean": null,
-  "pass": true,
+  "lean": "away",
+  "pass": false,
   "fav": {
    "away": [
     "team",
@@ -6368,7 +6377,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Julius Randle",
   "solid": [],
-  "at": "2026-12-27T02:00:58Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-27T23:00:00.000Z"
  },
  "new-york-knicks-san-antonio-spurs-2026-12-25": {
@@ -6721,7 +6730,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T00:00:00.000Z"
  },
  "orlando-magic-milwaukee-bucks-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -6739,8 +6748,8 @@ const OFFICIAL = {
    "home": 0.066,
    "away": -0.24
   },
-  "lean": null,
-  "pass": true,
+  "lean": "home",
+  "pass": false,
   "fav": {
    "home": [
     "name",
@@ -6768,7 +6777,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Anthony Black",
   "solid": [],
-  "at": "2026-12-27T02:30:46Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-27T23:00:00.000Z"
  },
  "orlando-magic-toronto-raptors-2026-12-26": {
@@ -7288,7 +7297,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T03:00:00.000Z"
  },
  "sacramento-kings-utah-jazz-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -7306,8 +7315,8 @@ const OFFICIAL = {
    "home": -1.089,
    "away": -0.089
   },
-  "lean": null,
-  "pass": true,
+  "lean": "away",
+  "pass": false,
   "fav": {
    "away": [
     "team",
@@ -7343,11 +7352,11 @@ const OFFICIAL = {
   "solid": [
    "Darius Acuff Jr."
   ],
-  "at": "2026-12-27T01:00:54Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-27T23:00:00.000Z"
  },
  "san-antonio-spurs-atlanta-hawks-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -7397,7 +7406,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Dylan Harper",
   "solid": [],
-  "at": "2026-12-27T00:01:18Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "san-jose-sharks-vegas-golden-knights-2026-12-26": {
@@ -7603,7 +7612,7 @@ const OFFICIAL = {
   "kick": "2026-12-23T02:40:00.000Z"
  },
  "st-louis-blues-new-york-rangers-2026-12-27": {
-  "v": 2,
+  "v": 3,
   "outs": [
    "home",
    "away"
@@ -7655,7 +7664,7 @@ const OFFICIAL = {
   "solid": [
    "Pius Suter"
   ],
-  "at": "2026-12-27T00:01:18Z",
+  "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-27T22:00:00.000Z"
  },
  "st-louis-blues-winnipeg-jets-2026-12-15": {
