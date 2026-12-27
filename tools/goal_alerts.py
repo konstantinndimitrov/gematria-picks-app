@@ -93,8 +93,12 @@ def alerts(W, feeds):
     return out, over
 
 def setup():
-    seen, last = {}, None
-    for u in tg('getUpdates').get('result', []):
+    me = tg('getMe')
+    if not me.get('ok'): print('Telegram does not accept TELEGRAM_TOKEN:', me.get('description', 'no answer')); sys.exit(1)
+    print('token works, bot @' + me['result']['username'])
+    up = tg('getUpdates'); seen, last = {}, None
+    if not up.get('ok'): print('could not read messages:', up.get('description', 'no answer')); sys.exit(1)
+    for u in up['result']:
         c = u.get('message', {}).get('chat', {}); last = u['update_id']
         if c.get('type') == 'private': seen[c['id']] = 1
     for c in seen: send(f'Your chat number is {c}\nSave it on GitHub as the secret TELEGRAM_CHAT.', c)
