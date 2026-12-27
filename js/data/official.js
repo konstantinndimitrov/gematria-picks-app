@@ -3130,6 +3130,61 @@ const OFFICIAL = {
   "at": "2026-12-26T00:01:50Z",
   "kick": "2026-12-27T03:30:00.000Z"
  },
+ "la-clippers-philadelphia-76ers-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "LA Clippers win",
+   "away": "Philadelphia 76ers win"
+  },
+  "proj": {
+   "home": 0.28,
+   "away": 0.72
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.139,
+   "away": 2.496
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "lib",
+    "phrase",
+    "num",
+    "echo",
+    "ev_soc",
+    "ev_s911",
+    "ev_pi",
+    "ev_trag",
+    "ev_hist",
+    "ev_sport"
+   ],
+   "home": [
+    "datec",
+    "doy",
+    "bday",
+    "teamdate",
+    "chain",
+    "ev_pap",
+    "ev_ecl",
+    "ev_moon",
+    "ev_hol",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-27T06:00:59Z",
+  "kick": "2026-12-28T02:00:00.000Z"
+ },
  "lecce-internazionale-2026-12-18": {
   "outs": [
    "home",
@@ -3338,6 +3393,61 @@ const OFFICIAL = {
   ],
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T03:00:00.000Z"
+ },
+ "los-angeles-lakers-memphis-grizzlies-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Los Angeles Lakers win",
+   "away": "Memphis Grizzlies win"
+  },
+  "proj": {
+   "home": 0.578,
+   "away": 0.422
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.68,
+   "away": 0.897
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "num",
+    "bday",
+    "teamdate",
+    "ev_s911",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "ev_hist",
+    "ev_sport",
+    "ev_hol",
+    "season",
+    "club"
+   ],
+   "away": [
+    "name",
+    "datec",
+    "sky",
+    "doy",
+    "chain",
+    "echo",
+    "ev_soc",
+    "ev_pap"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-27T06:00:59Z",
+  "kick": "2026-12-28T02:00:00.000Z"
  },
  "los-angeles-lakers-philadelphia-76ers-2026-12-25": {
   "v": 2,

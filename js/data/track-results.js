@@ -187,5 +187,9 @@ const TRACK_RESULTS = [
   {"id": "montreal-canadiens-toronto-maple-leafs-2026-12-26", "h": 3, "a": 2, "scorers": ["Oliver Kapanen", "Brandon Duhaime", "Nick Suzuki", "Auston Matthews", "Zachary Bolduc"]},
   {"id": "chicago-bulls-detroit-pistons-2026-12-26", "h": 106, "a": 115, "scorers": ["Isaiah Joe"]},
   {"id": "dallas-mavericks-phoenix-suns-2026-12-26", "h": 117, "a": 109, "scorers": ["Cooper Flagg"]},
-  {"id": "washington-capitals-columbus-blue-jackets-2026-12-26", "h": 6, "a": 4, "scorers": ["Alex Tuch", "Damon Severson", "Kent Johnson", "Luca Del Bel Belluz", "Rasmus Sandin", "Aliaksei Protas"]}
+  {"id": "washington-capitals-columbus-blue-jackets-2026-12-26", "h": 6, "a": 4, "scorers": ["Alex Tuch", "Damon Severson", "Kent Johnson", "Luca Del Bel Belluz", "Rasmus Sandin", "Aliaksei Protas"]},
+  {"id": "calgary-flames-vancouver-canucks-2026-12-26", "h": 2, "a": 1, "scorers": ["Brock Boeser", "Simon Nemec", "Jake Middleton"]},
+  {"id": "la-clippers-memphis-grizzlies-2026-12-26", "h": 100, "a": 122, "scorers": ["Taylor Hendricks"]},
+  {"id": "los-angeles-kings-utah-mammoth-2026-12-26", "h": 4, "a": 0, "scorers": ["Kevin Fiala", "Adrian Kempe"]},
+  {"id": "san-jose-sharks-vegas-golden-knights-2026-12-26", "h": 4, "a": 3, "scorers": ["William Karlsson", "Jack Eichel", "Jacob Trouba", "Will Smith", "Shea Theodore", "Tyler Toffoli"]}
 ];

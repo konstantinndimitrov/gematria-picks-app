@@ -3,9 +3,13 @@ const SW_DATA = {
  "season": {
   "n": 80,
   "k": 61,
-  "games": 608
+  "games": 611
  },
  "games": {
+  "anaheim-ducks-colorado-avalanche-2026-12-27": {
+   "p": 0.3888,
+   "at": "2026-12-27T06:00:46Z"
+  },
   "anaheim-ducks-vancouver-canucks-2026-12-16": {
    "p": 0.6952,
    "at": null
@@ -74,6 +78,10 @@ const SW_DATA = {
    "p": 0.3558,
    "at": null
   },
+  "chicago-blackhawks-philadelphia-flyers-2026-12-27": {
+   "p": 0.4291,
+   "at": "2026-12-27T06:00:46Z"
+  },
   "chicago-blackhawks-utah-mammoth-2026-12-12": {
    "p": 0.4086,
    "at": null
@@ -101,6 +109,10 @@ const SW_DATA = {
   "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
    "p": 0.3416,
    "at": null
+  },
+  "columbus-blue-jackets-edmonton-oilers-2026-12-27": {
+   "p": 0.344,
+   "at": "2026-12-27T06:00:46Z"
   },
   "columbus-blue-jackets-los-angeles-kings-2026-12-19": {
    "p": 0.536,
@@ -206,6 +218,10 @@ const SW_DATA = {
    "p": 0.6103,
    "at": "2026-12-26T00:01:38Z"
   },
+  "montreal-canadiens-dallas-stars-2026-12-27": {
+   "p": 0.4057,
+   "at": "2026-12-27T06:00:46Z"
+  },
   "montreal-canadiens-edmonton-oilers-2026-12-14": {
    "p": 0.4549,
    "at": null
@@ -230,6 +246,10 @@ const SW_DATA = {
    "p": 0.6059,
    "at": null
   },
+  "new-jersey-devils-boston-bruins-2026-12-27": {
+   "p": 0.6084,
+   "at": "2026-12-27T06:00:46Z"
+  },
   "new-jersey-devils-nashville-predators-2026-12-20": {
    "p": 0.5619,
    "at": null
@@ -249,6 +269,10 @@ const SW_DATA = {
   "new-york-islanders-new-york-rangers-2026-12-20": {
    "p": 0.5451,
    "at": null
+  },
+  "new-york-islanders-ottawa-senators-2026-12-27": {
+   "p": 0.3866,
+   "at": "2026-12-27T06:00:46Z"
   },
   "new-york-rangers-columbus-blue-jackets-2026-12-13": {
    "p": 0.6122,
@@ -329,6 +353,10 @@ const SW_DATA = {
   "seattle-kraken-san-jose-sharks-2026-12-22": {
    "p": 0.5619,
    "at": "2026-12-22T14:49:49Z"
+  },
+  "st-louis-blues-new-york-rangers-2026-12-27": {
+   "p": 0.5864,
+   "at": "2026-12-27T06:00:46Z"
   },
   "st-louis-blues-tampa-bay-lightning-2026-12-13": {
    "p": 0.5056,
