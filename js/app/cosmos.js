@@ -18,14 +18,14 @@ const csPlanet = (col, seed) => csOff(420, 420, x => { // a lit ball with soft b
 });
 const csDust = () => csOff(480, 480, x => { const r = csRnd(77); for (let i = 0; i < 900; i++) { const a = r() * 6.283, d = 200 + (r() + r() + r() - 1.5) * 13; x.fillStyle = `rgba(226,221,205,${.2 + r() * .6})`; x.beginPath(); x.arc(240 + Math.cos(a) * d, 240 + Math.sin(a) * d, .5 + r() * 1.1, 0, 7); x.fill(); } });
 
-/* the checks the leading result has to pass, in plain words */
+/* the checks that tell a clear pick from a close call, in plain words */
 function csGates() {
   const s = engineSettings(), t = decNow().outcomes[decNow().ranked[0]], f = v => (Math.round(v * 10) / 10).toFixed(1), L = [
     ['Clear lead', decNow().gap >= (s.leanGap ?? 10), `${f(decNow().gap)} points ahead|needs ${s.leanGap ?? 10}`],
     ['Beats luck', t.z >= (s.minZ ?? 1), `${f(t.z)} steps above luck|needs ${s.minZ ?? 1}`],
     ['More light', decNow().margin >= (s.passMargin ?? 10), `${f(decNow().margin)}% more than the next|needs ${s.passMargin ?? 10}%`]];
   if (s.twoCiphers !== false) L.push(['Two ciphers agree', !!t.confluence, t.confluence ? `both give ${t.confluence.n}` : 'no number found']);
-  if (s.tiredPass !== false && S.game.sport === 'nhl') { const no = (decNow().passWhy || []).some(w => /played yesterday/.test(w)); L.push(['Rested team', !no, no ? 'only this team played yesterday' : 'no extra tiredness']); }
+  if (s.tiredPass !== false && S.game.sport === 'nhl') { const no = (decNow().doubts || []).some(w => /played yesterday/.test(w)); L.push(['Rested team', !no, no ? 'only this team played yesterday' : 'no extra tiredness']); }
   return L.map(([l, ok, t]) => ({ l, ok, t }));
 }
 const csTrialRows = () => { // the changes that hurt the leading result most
@@ -37,8 +37,8 @@ const CS_STEPS = [
   ['Big stars pull harder', () => 'The more codes hit a number, the bigger its star. These are the strongest ones for each result.'],
   ['Luck is taken away', () => 'The dust ring is what random numbers would give. Only the light that reaches past the ring counts.'],
   ['The brighter side pulls the comet', () => 'More light past the ring means more pull. The closer the comet, the higher the percentage.'],
-  ['The leader has to pass every gate', () => { const g = CS.gates.find(x => !x.ok), n = csName(decNow().ranked[0]); return g ? `${n} is ahead, but the comet stops at “${g.l}”. So there is no pick.` : `The comet gets through them all, so the pick is ${decNow().lean === 'draw' ? 'a draw' : `${n} to win`}.`; }],
-  ['What holds it up', () => { const T = csTrialRows(), n = csName(decNow().ranked[0]); if (!T) return 'Decoding the match again, leaving out one thing at a time.'; if (!T.length) return `Nothing here weakens ${n} when it is left out.`; const b = T.find(x => decNow().lean && x.lean !== decNow().lean); return b ? `Leave out ${b.l.toLowerCase().replace('ot/so', 'OT/SO')} and the pick is gone. These are the things ${n} leans on most.` : `These are the things ${n} leans on most.${decNow().lean ? ' Without any one of them it is still the pick.' : ''}`; }]];
+  ['The leader is the pick', () => { const g = CS.gates.find(x => !x.ok), n = csName(decNow().ranked[0]); return g ? `${n} is ahead, so that is the pick. But the comet stops at “${g.l}”, which makes it a close call.` : `The comet gets through every gate, so the pick is a clear one: ${decNow().lean === 'draw' ? 'a draw' : `${n} to win`}.`; }],
+  ['What holds it up', () => { const T = csTrialRows(), n = csName(decNow().ranked[0]); if (!T) return 'Decoding the match again, leaving out one thing at a time.'; if (!T.length) return `Nothing here weakens ${n} when it is left out.`; const b = T.find(x => decNow().lean && x.lean !== decNow().lean); return b ? `Leave out ${b.l.toLowerCase().replace('ot/so', 'OT/SO')} and the pick changes. These are the things ${n} leans on most.` : `These are the things ${n} leans on most.${decNow().lean ? ' Without any one of them it is still the pick.' : ''}`; }]];
 
 function csView(el) {
   csStop();

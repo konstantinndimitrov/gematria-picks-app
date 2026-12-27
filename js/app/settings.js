@@ -51,17 +51,17 @@ function renderSettings() {
     ['rarity', 'Rare numbers', 'Common two-digit numbers count less, long ones more'],
     ['spanTiers', 'Span tiers', 'Days and lunar cycles, then weeks, then months'],
     ['evDecay', 'Event age', 'Events within 90 days or on their exact anniversary count more'],
-    ['twoCiphers', 'Two ciphers', 'A pick needs one number hit by two words in two ciphers']]))}
+    ['twoCiphers', 'Two ciphers', 'Without one number hit by two words in two ciphers, a pick is a close call']]))}
   ${group('picks', 'Picks', `<div class="fld-row">
-      ${num('leanGap', 'Lean: lead over next (pts)', st.leanGap)}
+      ${num('leanGap', 'Close call: lead under (pts)', st.leanGap)}
       ${num('drawGap', 'Draw: lead needed (pts)', st.drawGap ?? 10, 1, 0)}
-      ${num('passMargin', 'Lean: weighted total ahead by (%)', st.passMargin ?? 10, 1, 0)}
-      ${num('minZ', 'Lean: min strength', st.minZ, 0.25)}
+      ${num('passMargin', 'Close call: total ahead under (%)', st.passMargin ?? 10, 1, 0)}
+      ${num('minZ', 'Close call: strength under', st.minZ, 0.25)}
       ${num('scorerZ', 'Scorer: min strength', st.scorerZ, 0.25)}
       ${num('formDays', 'Scorer: goal within (days, 0 off)', st.formDays ?? 45, 1, 0)}
       ${sel('peakW', 'Peak links', [[0, 'Marked only'], [1, 'Count twice (default)'], [2, 'Count three times']], st.peakW ?? 1)}</div>
     ${flags([
-    ['tiredPass', 'Pass on tired teams', 'NHL: no pick on a team that played yesterday against one that didn’t'],
+    ['tiredPass', 'Warn on tired teams', 'NHL: a pick that played yesterday against a rested team is a close call'],
     ['lateCA', 'Coach and arena last', 'They count half, after records, team names and points'],
     ['scoresOn', 'Score decode', 'Read a final score'],
     ['affinity', 'Own-name bonus', 'A team’s names count more for itself'],

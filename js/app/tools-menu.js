@@ -22,7 +22,7 @@ function tmWhy(el) {
     ${row('One source on several numbers', x => tmN(x.web || 0))}${O.some(([, x]) => x.peak) ? row('Peak links, counted again', x => tmN(x.peak || 0)) : ''}
     ${row('Total strength', (x, v, o) => tmN(mix[k.indexOf(o)]), 'sum')}${row('What chance alone gives', x => tmN(x.mu))}${row('Above chance', x => `${x.C >= x.mu ? '+' : ''}${x.mu > 0 ? Math.round((x.C / x.mu - 1) * 100) : 0}%`)}
     ${row('Share', x => pc(x.proj), 'sum')}</tbody></table></div>
-    <h3>${decNow().lean ? `Pick: ${esc(decNow().outcomes[decNow().lean].label)}` : 'Pass'}</h3><p class="tm-note">${decNow().lean ? 'It is ahead on every check the decode makes.' : `${esc(cap((decNow().passWhy || []).join(', ') || 'too close'))}.`}</p>
+    <h3>${decNow().lean ? `Pick: ${esc(decNow().outcomes[decNow().lean].label)}` : 'Pass'}</h3><p class="tm-note">${decNow().doubts?.length ? `Close call: ${esc(decNow().doubts.join(', '))}.` : 'It is ahead on every check the decode makes.'}</p>
     ${O.map(([o, x]) => `<h3 style="color:${OC[o]}">${esc(x.label)}: top 7 links</h3><div class="tm-tw"><table class="tm-t"><tbody>${mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 7).map(m => `<tr><td class="r">${tmN(mPts(m))}</td><td><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 2).map(dxHit).join('<br>')}</small></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`;
 }
 
@@ -81,7 +81,7 @@ function tmBars(X, busy) {
   if (!el.children.length || el.dataset.n !== decNow().outs.join()) { el.dataset.n = decNow().outs.join(); el.innerHTML = decNow().outs.map(o => `<div class="tm-bar" data-o="${o}" style="--c:${OC[o]};--w:${decNow().outcomes[o].proj}"><span>${esc(decNow().outcomes[o].label)}</span><span><b></b><em></em></span><i></i></div>`).join('') + '<p></p>'; }
   if (busy) { el.querySelector('p').textContent = 'Decoding again…'; return; }
   for (const o of decNow().outs) { const b = el.querySelector(`[data-o="${o}"]`), was = decNow().outcomes[o].proj, now = Y.outcomes[o].proj, d = Math.round(now * 100) - Math.round(was * 100); b.style.setProperty('--w', now); b.querySelector('b').textContent = pc(now); b.querySelector('em').textContent = X ? (d ? `${d > 0 ? '+' : ''}${d}, was ${pc(was)}` : 'no change') : ''; }
-  el.querySelector('p').textContent = Y.lean ? `Pick: ${decNow().outcomes[Y.lean].label}` : `Pass, closest ${decNow().outcomes[top].label}: ${(Y.passWhy || []).join(', ') || 'too close'}`;
+  el.querySelector('p').textContent = `Pick: ${decNow().outcomes[Y.lean || top].label}${Y.doubts?.length ? `. Close call: ${Y.doubts.join(', ')}` : ''}`;
 }
 function tmRunTrial() {
   const gen = ++tmGen, r0 = R; if (!TM.off.size) { tmBars(null); return; }
