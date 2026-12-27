@@ -236,7 +236,9 @@ const TRACK_RESULTS = [
   {"id": "atlanta-hawks-charlotte-hornets-2026-12-26", "h": 107, "a": 111, "scorers": ["Naz Reid"]},
   {"id": "utah-jazz-indiana-pacers-2026-12-26", "h": 114, "a": 118, "scorers": ["Pascal Siakam"]},
   {"id": "brooklyn-nets-new-orleans-pelicans-2026-12-26", "h": 113, "a": 110, "scorers": ["Julius Randle"]},
-  {"id": "florida-panthers-tampa-bay-lightning-2026-12-26", "h": 4, "a": 1, "scorers": ["Sam Reinhart", "Brady Tkachuk", "Carter Verhaeghe", "John Carlson", "Brad Marchand"]}
+  {"id": "florida-panthers-tampa-bay-lightning-2026-12-26", "h": 4, "a": 1, "scorers": ["Sam Reinhart", "Brady Tkachuk", "Carter Verhaeghe", "John Carlson", "Brad Marchand"]},
+  {"id": "buffalo-sabres-new-jersey-devils-2026-12-26", "h": 5, "a": 1, "scorers": ["Tage Thompson", "Josh Doan", "Arseny Gritsyuk", "Beck Malenstyn"]},
+  {"id": "orlando-magic-toronto-raptors-2026-12-26", "h": 94, "a": 84, "scorers": ["Desmond Bane"]}
 ];
 ;
 /* js/data/strong.js */
@@ -245,7 +247,7 @@ const SW_DATA = {
  "season": {
   "n": 79,
   "k": 60,
-  "games": 601
+  "games": 602
  },
  "games": {
   "anaheim-ducks-vancouver-canucks-2026-12-16": {
@@ -1182,6 +1184,7 @@ const OFFICIALS = {
 "buffalo-sabres-los-angeles-kings-2026-12-20": [["Jon McIsaac", "Referee", 2], ["Morgan MacPhee", "Referee", 43], ["CJ Murray", "Linesman", 68], ["Jeremy Faucher", "Linesman", 97]],
 "buffalo-sabres-montreal-canadiens-2026-12-18": [["Frederick L'Ecuyer", "Referee", 17], ["Brandon Blandina", "Referee", 39], ["CJ Murray", "Linesman", 68], ["Jeremy Faucher", "Linesman", 97]],
 "buffalo-sabres-new-jersey-devils-2026-12-26": [["Peter MacDougall", "Referee", 38], ["Alex Lepkowski", "Referee", 44], ["Dylan Blujus", "Linesman", 57], ["James Tobias", "Linesman", 61]],
+"calgary-flames-vancouver-canucks-2026-12-26": [["Chris Schlenker", "Referee", 3], ["Cody Beach", "Referee", 12], ["Caleb Apperson", "Linesman", 77], ["Travis Toomey", "Linesman", 90]],
 "carolina-hurricanes-boston-bruins-2026-12-13": [["Jon McIsaac", "Referee", 2], ["Michael Markovic", "Referee", 31], ["Shandor Alphonso", "Linesman", 52], ["Ryan Jackson", "Linesman", 84]],
 "carolina-hurricanes-new-york-islanders-2026-12-11": [["Tom Chmielewski", "Referee", 18], ["Ben Betker", "Referee", 42], ["Andrew Smith", "Linesman", 51], ["Julien Fournier", "Linesman", 56]],
 "carolina-hurricanes-pittsburgh-penguins-2026-12-26": [["Frederick L'Ecuyer", "Referee", 17], ["Beau Halkidis", "Referee", 22], ["Onni Hautamaeki", "Linesman", 62], ["Tommy Hughes", "Linesman", 65]],
@@ -1211,6 +1214,7 @@ const OFFICIALS = {
 "florida-panthers-calgary-flames-2026-12-19": [["Gord Dwyer", "Referee", 19], ["Michael Markovic", "Referee", 31], ["Kyle Flemington", "Linesman", 55], ["Tyson Baker", "Linesman", 88]],
 "florida-panthers-st-louis-blues-2026-12-21": [["Francois St-Laurent", "Referee", 8], ["Gord Dwyer", "Referee", 19], ["Julien Fournier", "Linesman", 56], ["Kilian McNamara", "Linesman", 93]],
 "florida-panthers-tampa-bay-lightning-2026-12-26": [["Jean Hebert", "Referee", 15], ["Thomas John Luxmore", "Referee", 21], ["Julien Fournier", "Linesman", 56], ["Kilian McNamara", "Linesman", 93]],
+"los-angeles-kings-utah-mammoth-2026-12-26": [["Trevor Hanson", "Referee", 14], ["Brandon Schrader", "Referee", 34], ["Ryan Gibbons", "Linesman", 58], ["Brandon Gawryletz", "Linesman", 64]],
 "los-angeles-kings-vancouver-canucks-2026-12-12": [["Wes McCauley", "Referee", 4], ["Brandon Schrader", "Referee", 34], ["Travis Gawryletz", "Linesman", 67], ["Joe Mahon", "Linesman", 89]],
 "minnesota-wild-anaheim-ducks-2026-12-18": [["Furman South", "Referee", 13], ["Jake Brenk", "Referee", 26], ["Devin Berg", "Linesman", 87], ["Dan Kelly", "Linesman", 98]],
 "minnesota-wild-los-angeles-kings-2026-12-22": [["Corey Syvret", "Referee", 23], ["Stephen Hiff", "Referee", 33], ["Jonathan Deschamps", "Linesman", 80], ["Joe Mahon", "Linesman", 89]],
@@ -1246,6 +1250,7 @@ const OFFICIALS = {
 "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": [["Gord Dwyer", "Referee", 19], ["Alex Lepkowski", "Referee", 44], ["Dylan Blujus", "Linesman", 57], ["CJ Murray", "Linesman", 68]],
 "san-jose-sharks-los-angeles-kings-2026-12-11": [["Francis Charron", "Referee", 6], ["Francois St-Laurent", "Referee", 8], ["Travis Gawryletz", "Linesman", 67], ["Kiel Murchison", "Linesman", 79]],
 "san-jose-sharks-vancouver-canucks-2026-12-14": [["Wes McCauley", "Referee", 4], ["Ben Betker", "Referee", 42], ["Brandon Gawryletz", "Linesman", 64], ["Joe Mahon", "Linesman", 89]],
+"san-jose-sharks-vegas-golden-knights-2026-12-26": [["Kyle Rehman", "Referee", 10], ["Jordan Samuels Thomas", "Referee", 37], ["Ryan Jackson", "Linesman", 84], ["Joe Mahon", "Linesman", 89]],
 "seattle-kraken-nashville-predators-2026-12-12": [["Francis Charron", "Referee", 6], ["Francois St-Laurent", "Referee", 8], ["Brandon Gawryletz", "Linesman", 64], ["Kiel Murchison", "Linesman", 79]],
 "seattle-kraken-san-jose-sharks-2026-12-22": [["Graham Skilliter", "Referee", 24], ["Graedy Hamilton", "Referee", 41], ["Trent Knorr", "Linesman", 74], ["Kiel Murchison", "Linesman", 79]],
 "st-louis-blues-tampa-bay-lightning-2026-12-13": [["Gord Dwyer", "Referee", 19], ["Brandon Blandina", "Referee", 39], ["Onni Hautamaeki", "Linesman", 62], ["Travis Toomey", "Linesman", 90]],
@@ -1300,7 +1305,7 @@ const MATCH_FACTS = {
 "buffalo-sabres-calgary-flames-2026-12-15": {"no": 537, "goals": [["1 07:08", "home", "Jason Zucker", 17, 3], ["2 16:51", "home", "Josh Norris", 9, 9], ["3 09:23", "away", "Yegor Sharangovich", 17, 8], ["3 13:36", "home", "Jason Zucker", 17, 4], ["3 16:04", "away", "Joel Farabee", 86, 12], ["3 19:56", "away", "Aydar Suniev", 61, 5], ["4 03:04", "home", "Tage Thompson", 72, 20]]},
 "buffalo-sabres-los-angeles-kings-2026-12-20": {"no": 579, "goals": [["1 03:43", "home", "Josh Doan", 91, 6], ["1 08:17", "away", "Mats Zuccarello", 36, 6], ["2 12:45", "home", "Rasmus Dahlin", 26, 9], ["3 05:17", "home", "Zach Benson", 6, 11], ["3 05:34", "away", "Kevin Fiala", 22, 4], ["3 18:55", "home", "Zach Benson", 6, 12], ["3 19:44", "home", "Josh Doan", 91, 7]]},
 "buffalo-sabres-montreal-canadiens-2026-12-18": {"no": 559, "goals": [["2 01:08", "away", "Nick Suzuki", 14, 13], ["2 04:24", "away", "Cole Caufield", 13, 14], ["2 17:40", "home", "Jack Quinn", 22, 18], ["3 08:01", "away", "Oliver Kapanen", 91, 7], ["3 10:29", "home", "Zach Metsa", 73, 1], ["3 19:00", "home", "Tage Thompson", 72, 21], ["4 00:13", "home", "Zach Benson", 6, 10]]},
-"buffalo-sabres-new-jersey-devils-2026-12-26": {"no": 603},
+"buffalo-sabres-new-jersey-devils-2026-12-26": {"no": 603, "goals": [["1 15:19", "home", "Tage Thompson", 72, 22], ["1 15:30", "home", "Josh Doan", 91, 9], ["2 05:19", "away", "Arseny Gritsyuk", 81, 16], ["3 02:57", "home", "Josh Doan", 91, 10], ["3 12:41", "home", "Beck Malenstyn", 29, 3], ["3 14:53", "home", "Tage Thompson", 72, 23]]},
 "calgary-flames-vancouver-canucks-2026-12-26": {"no": 609},
 "carolina-hurricanes-boston-bruins-2026-12-13": {"no": 527, "goals": [["1 01:45", "home", "Jordan Staal", 11, 2], ["1 15:49", "away", "Marat Khusnutdinov", 92, 5], ["2 06:03", "home", "William Carrier", 28, 3], ["2 18:17", "home", "Jackson Blake", 53, 12], ["3 11:13", "home", "Logan Stankoven", 22, 12]]},
 "carolina-hurricanes-new-york-islanders-2026-12-11": {"no": 512, "goals": [["1 01:31", "home", "Andrei Svechnikov", 37, 15], ["1 08:01", "away", "Bo Horvat", 14, 11], ["2 19:17", "away", "Ondrej Palat", 81, 5], ["3 01:28", "home", "Seth Jarvis", 24, 4], ["4 00:56", "home", "Sebastian Aho", 20, 17]]},
@@ -6281,6 +6286,57 @@ const OFFICIAL = {
   ],
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T00:00:00.000Z"
+ },
+ "orlando-magic-milwaukee-bucks-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Orlando Magic win",
+   "away": "Milwaukee Bucks win"
+  },
+  "proj": {
+   "home": 0.53,
+   "away": 0.47
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.066,
+   "away": -0.24
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "home": [
+    "name",
+    "lib",
+    "sky",
+    "age",
+    "chain",
+    "ev_soc",
+    "ev_s911",
+    "ev_ecl",
+    "ev_hist",
+    "ev_sport"
+   ],
+   "away": [
+    "doy",
+    "bday",
+    "ev_pap",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Anthony Black",
+  "solid": [],
+  "at": "2026-12-27T02:30:46Z",
+  "kick": "2026-12-27T23:00:00.000Z"
  },
  "orlando-magic-toronto-raptors-2026-12-26": {
   "v": 2,

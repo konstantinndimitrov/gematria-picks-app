@@ -4716,6 +4716,57 @@ const OFFICIAL = {
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T00:00:00.000Z"
  },
+ "orlando-magic-milwaukee-bucks-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Orlando Magic win",
+   "away": "Milwaukee Bucks win"
+  },
+  "proj": {
+   "home": 0.53,
+   "away": 0.47
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.066,
+   "away": -0.24
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "home": [
+    "name",
+    "lib",
+    "sky",
+    "age",
+    "chain",
+    "ev_soc",
+    "ev_s911",
+    "ev_ecl",
+    "ev_hist",
+    "ev_sport"
+   ],
+   "away": [
+    "doy",
+    "bday",
+    "ev_pap",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Anthony Black",
+  "solid": [],
+  "at": "2026-12-27T02:30:46Z",
+  "kick": "2026-12-27T23:00:00.000Z"
+ },
  "orlando-magic-toronto-raptors-2026-12-26": {
   "v": 2,
   "outs": [
