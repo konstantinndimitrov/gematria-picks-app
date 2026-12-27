@@ -24,7 +24,7 @@ function npBuild(R2, g, key) {
   const h = g.home?.name || g.home, a = g.away?.name || g.away, lab = O.label.replace(/ win$/, '');
   const s = [`<p><b>${esc(h)}</b> host <b>${esc(a)}</b> on ${esc(R2.weekday)}.</p>`];
   ms.forEach(m => { const hh = mHits(m)[0]; s.push(`<p>${esc(m.e.t)}${hh ? `, ${npHit(hh)}` : ''}.</p>`); });
-  s.push(`<p class="np-end">${R2.lean ? 'The decode leans' : 'No clear lean; the decode favours'} <b>${esc(lab)}</b>, <b class="num">${Math.round(O.proj * 100)}%</b>.</p>`);
+  s.push(`<p class="np-end">The decode picks <b>${esc(lab)}</b>, <b class="num">${Math.round(O.proj * 100)}%</b>.</p>`);
   return (NP_CACHE[key] = { lab, html: s.join('') });
 }
 function npHTML() { return '<section class="np" id="npBox" hidden></section>'; }

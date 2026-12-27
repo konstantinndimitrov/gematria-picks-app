@@ -27,7 +27,7 @@ function chainSide(g, R0, sd, st, c, pre, oppToday) {
   if (oppToday) { const os = oppToday.home.name === nx.opp ? 'home' : 'away', OR = GE.analyze(oppToday, st);
     if (!OR.error && OR.outs) { const oo = OR.lean || OR.ranked[0];
       oppRecs = (oppToday.records || []).filter(r => r.side === os && !H2H.test(r.split || '')).map(r => ({ ...bumpRec(r, resFor(oo, os), c), side: oppSide }));
-      oppNote = `${nx.opp} ${oo === 'draw' ? 'draw' : resFor(oo, os) === 'W' ? 'win' : 'lose'} today (${OR.lean ? 'their lean' : 'their strongest result'})`; } }
+      oppNote = `${nx.opp} ${oo === 'draw' ? 'draw' : resFor(oo, os) === 'W' ? 'win' : 'lose'} today (their pick)`; } }
   const t = SPORTS[g.sport]?.teams?.find(([n]) => n.toLowerCase() === nx.opp.toLowerCase());
   const base = pre ? clone(pre) : { ...clone(blank(g.sport)), date: nx.date, time: g.time, tz: g.tz, [venue]: { name: me.name, aliases: me.aliases, city: me.city, firstGame: me.firstGame }, [oppSide]: { name: nx.opp, aliases: t?.[1] || '', city: t?.[2] || '' }, records: [], people: [] };
   const rows = [];

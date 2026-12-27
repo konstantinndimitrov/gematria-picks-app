@@ -69,7 +69,7 @@ def main():
         for k in ks:
             F, g = off[k], P[k]; t = top(F); lab = F['labels'][t].replace(' win', '')
             extra = ' · '.join(x for x in [F.get('scorePick'), F.get('scorer')] if x)
-            lines.append(f"`{kick(F).astimezone(TZ).strftime('%H:%M')}` {g['home']} vs {g['away']} → **{lab}** {round(F['proj'][t] * 100)}%{' · clear lean' if F.get('lean') else ''}{' · ' + extra if extra else ''}")
+            lines.append(f"`{kick(F).astimezone(TZ).strftime('%H:%M')}` {g['home']} vs {g['away']} → **{lab}** {round(F['proj'][t] * 100)}%{' · ' + extra if extra else ''}")
         msgs = chunks(lines, f"{ICON.get(sp, '')} **{NAME.get(sp, sp.upper())} picks · {day}** (Sofia time)")
         msgs[-1] += f'\n<{SITE}>'
         if all(post(m) for m in msgs): st['picks'] += ks; posted += len(ks)

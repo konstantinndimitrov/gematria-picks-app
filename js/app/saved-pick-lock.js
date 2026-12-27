@@ -13,8 +13,8 @@ function lockR(X, g) { // the decode of g with its saved pick in place of a new 
   const outcomes = {}; for (const o of X.outs) outcomes[o] = { ...X.outcomes[o], proj: v.proj[o], z: v.z?.[o] ?? X.outcomes[o].z };
   const top = pickTop(v, 10), ranked = [top, ...X.outs.filter(o => o !== top).sort((a, b) => v.proj[b] - v.proj[a])];
   const gap = ranked.length > 1 ? (v.proj[top] - v.proj[ranked[1]]) * 100 : 0, lean = v.lean || null;
-  const passWhy = lean ? [] : [gap < 10 ? 'share lead under 10 points' : 'it did not pass every check before kickoff'];
-  return { ...X, outcomes, ranked, gap, lean, pass: !lean, passWhy, saved: true, now: X,
+  const doubts = lean ? [] : [gap < 10 ? 'share lead under 10 points' : 'it did not pass every check before kickoff']; // saved as a Pass before 27 Dec 2026: stays one
+  return { ...X, outcomes, ranked, gap, lean, clear: null, pass: !lean, doubts, saved: true, now: X,
     scorePick: v.scorePick ? (X.scoresAll || []).find(s => s.label === v.scorePick) || { label: v.scorePick } : null,
     scorerPick: v.scorer ? (X.scorers || []).find(s => s.name === v.scorer) || null : null };
 }

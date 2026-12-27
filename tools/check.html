@@ -23,7 +23,7 @@ const CHECK = `(ids, date) => {
       const pct = o => Math.round(r.outcomes[o].proj * 100);
       const top = r.ranked[0];
       res[p.id] = { title: p.title, shares: r.outs.map(o => r.outcomes[o].label + ' ' + pct(o) + '%').join(' / '),
-        pick: r.lean ? r.outcomes[r.lean]?.label || r.lean : 'no lean (' + r.outcomes[top].label + ' top)',
+        pick: r.outcomes[top].label + (r.clear ? '' : ' (close call)'),
         flag: noClearRead(r) || '', score: r.scorePick?.label || '', scorer: r.scorerPick?.name || '',
         solid: r.scorers.filter(s => s.solid && s !== r.scorerPick).map(s => s.name).join(', '), players: r.scorers.length,
         kick: new Date(Date.parse(S.game.date + 'T' + (S.game.time || '12:00') + ':00Z') - (+S.game.tz || 0) * 3600000).toISOString(),

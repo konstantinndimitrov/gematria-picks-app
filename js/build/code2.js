@@ -8820,7 +8820,7 @@ function engWorker() {
   if (ENG_W !== null) return ENG_W;
   try {
     const src = document.querySelector('script[src*="build/code1.js"]')?.src; if (!src || typeof Worker === 'undefined') return (ENG_W = false);
-    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); if (e.data.slim && r && r.outs) r = { outs: r.outs, lean: r.lean, pass: r.pass, passWhy: r.passWhy, error: r.error, scorerPick: r.scorerPick ? { name: r.scorerPick.name } : null, scorePick: r.scorePick ? { label: r.scorePick.label } : null, outcomes: Object.fromEntries(r.outs.map(o => [o, { label: r.outcomes[o].label, proj: r.outcomes[o].proj, z: r.outcomes[o].z, raw: r.outcomes[o].raw, best: (m => m ? { n: m.e.n, t: m.e.t, hit: m.sc.hits[0]?.t || '', v: m.str?.v || 0 } : null)((r.outcomes[o].matches || []).filter(m => !m.sc.hits.every(h => h.late)).sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0))[0]) }])) }; } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
+    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); if (e.data.slim && r && r.outs) r = { outs: r.outs, lean: r.lean, pass: r.pass, doubts: r.doubts, error: r.error, scorerPick: r.scorerPick ? { name: r.scorerPick.name } : null, scorePick: r.scorePick ? { label: r.scorePick.label } : null, outcomes: Object.fromEntries(r.outs.map(o => [o, { label: r.outcomes[o].label, proj: r.outcomes[o].proj, z: r.outcomes[o].z, raw: r.outcomes[o].raw, best: (m => m ? { n: m.e.n, t: m.e.t, hit: m.sc.hits[0]?.t || '', v: m.str?.v || 0 } : null)((r.outcomes[o].matches || []).filter(m => !m.sc.hits.every(h => h.late)).sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0))[0]) }])) }; } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
     ENG_W = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
     ENG_W.onmessage = e => { const q = ENG_Q.get(e.data.id); if (!q) return; ENG_Q.delete(e.data.id); e.data.err ? q.bad(new Error(e.data.err)) : q.ok(e.data.r); };
     ENG_W.onerror = () => { for (const q of ENG_Q.values()) q.bad(new Error('worker')); ENG_Q.clear(); ENG_W = false; };
@@ -8871,7 +8871,7 @@ function renderStrip() {
   el.innerHTML = `<span class="who">${esc(nm('home'))} vs ${esc(nm('away'))}</span>
     <div class="pbar" aria-hidden="true">${R.outs.map(o => `<span data-w="${(R.outcomes[o].proj * 100).toFixed(1)}" data-wk="strip-${o}" style="background:${OC[o]}"></span>`).join('')}</div>
     <div class="legend">${R.outs.map(o => `<span><i class="dot" style="background:${OC[o]}"></i>${esc(shortLbl(o))} <b data-count="${R.outcomes[o].proj.toFixed(4)}" data-ck="strip-${o}">${pc(R.outcomes[o].proj)}</b></span>`).join('')}</div>
-    <span><b>${R.lean ? `Leans: ${esc(top.label)}` : 'Pass'}</b>${typeof noClearRead === 'function' && noClearRead() ? ' <span class="ncr" title="' + esc(noClearRead()) + '">⚠ No clear read</span>' : ''}</span>
+    <span><b>${R.lean ? `Pick: ${esc(top.label)}` : 'Pass'}</b>${typeof noClearRead === 'function' && noClearRead() ? ' <span class="ncr" title="' + esc(noClearRead()) + '">⚠ No clear read</span>' : ''}</span>
     <a href="#decode" tabindex="-1"><button>Open decode</button></a>`;
   animateIn(el);
 }
@@ -9171,7 +9171,7 @@ function chainSide(g, R0, sd, st, c, pre, oppToday) {
   if (oppToday) { const os = oppToday.home.name === nx.opp ? 'home' : 'away', OR = GE.analyze(oppToday, st);
     if (!OR.error && OR.outs) { const oo = OR.lean || OR.ranked[0];
       oppRecs = (oppToday.records || []).filter(r => r.side === os && !H2H.test(r.split || '')).map(r => ({ ...bumpRec(r, resFor(oo, os), c), side: oppSide }));
-      oppNote = `${nx.opp} ${oo === 'draw' ? 'draw' : resFor(oo, os) === 'W' ? 'win' : 'lose'} today (${OR.lean ? 'their lean' : 'their strongest result'})`; } }
+      oppNote = `${nx.opp} ${oo === 'draw' ? 'draw' : resFor(oo, os) === 'W' ? 'win' : 'lose'} today (their pick)`; } }
   const t = SPORTS[g.sport]?.teams?.find(([n]) => n.toLowerCase() === nx.opp.toLowerCase());
   const base = pre ? clone(pre) : { ...clone(blank(g.sport)), date: nx.date, time: g.time, tz: g.tz, [venue]: { name: me.name, aliases: me.aliases, city: me.city, firstGame: me.firstGame }, [oppSide]: { name: nx.opp, aliases: t?.[1] || '', city: t?.[2] || '' }, records: [], people: [] };
   const rows = [];
@@ -9721,7 +9721,7 @@ function savePick() {
 }
 function writeup() {
   const top = R.outcomes[R.ranked[0]];
-  const L = [`${R.dateLabel}: ${nm('home')} vs ${nm('away')}`, `${R.weekday} · Moon in ${S.game.moonOverride || R.sky.moon} · Sun in ${R.sky.sun}`, R.lean ? `Strongest connection: ${top.label} (${pc(top.proj)} of the connection strength)` : `Pass: ${(R.passWhy || []).join(', ')}`, R.outs.map(o => `${R.outcomes[o].label} ${pc(R.outcomes[o].proj)}`).join(' · '), ''];
+  const L = [`${R.dateLabel}: ${nm('home')} vs ${nm('away')}`, `${R.weekday} · Moon in ${S.game.moonOverride || R.sky.moon} · Sun in ${R.sky.sun}`, R.lean ? `Strongest connection: ${top.label} (${pc(top.proj)} of the connection strength)` : `Pass: ${(R.doubts || []).join(', ')}`, R.outs.map(o => `${R.outcomes[o].label} ${pc(R.outcomes[o].proj)}`).join(' · '), ''];
   for (const o of R.outs) { const x = R.outcomes[o]; L.push(`${x.label}: ${pc(x.proj)}, ${sword(x.z)[0].toLowerCase()}`); for (const m of x.matches.slice(0, 6)) { L.push(`• ${m.e.t}`); for (const h of m.sc.hits.slice(0, 3)) L.push(`   ${h.t}${h.chain.length ? ' → ' + h.chain.join(' → ') : ''}`); } L.push(''); }
   if (R.scorePick) L.push(`Score pick: ${R.scorePick.label}`, '');
   if (R.findings.length) { L.push('Key findings:'); for (const f of R.findings.slice(0, 6)) L.push(`• ${f.text}`); L.push(''); }
@@ -10621,17 +10621,17 @@ function renderSettings() {
     ['rarity', 'Rare numbers', 'Common two-digit numbers count less, long ones more'],
     ['spanTiers', 'Span tiers', 'Days and lunar cycles, then weeks, then months'],
     ['evDecay', 'Event age', 'Events within 90 days or on their exact anniversary count more'],
-    ['twoCiphers', 'Two ciphers', 'A pick needs one number hit by two words in two ciphers']]))}
+    ['twoCiphers', 'Two ciphers', 'Without one number hit by two words in two ciphers, a pick is a close call']]))}
   ${group('picks', 'Picks', `<div class="fld-row">
-      ${num('leanGap', 'Lean: lead over next (pts)', st.leanGap)}
+      ${num('leanGap', 'Close call: lead under (pts)', st.leanGap)}
       ${num('drawGap', 'Draw: lead needed (pts)', st.drawGap ?? 10, 1, 0)}
-      ${num('passMargin', 'Lean: weighted total ahead by (%)', st.passMargin ?? 10, 1, 0)}
-      ${num('minZ', 'Lean: min strength', st.minZ, 0.25)}
+      ${num('passMargin', 'Close call: total ahead under (%)', st.passMargin ?? 10, 1, 0)}
+      ${num('minZ', 'Close call: strength under', st.minZ, 0.25)}
       ${num('scorerZ', 'Scorer: min strength', st.scorerZ, 0.25)}
       ${num('formDays', 'Scorer: goal within (days, 0 off)', st.formDays ?? 45, 1, 0)}
       ${sel('peakW', 'Peak links', [[0, 'Marked only'], [1, 'Count twice (default)'], [2, 'Count three times']], st.peakW ?? 1)}</div>
     ${flags([
-    ['tiredPass', 'Pass on tired teams', 'NHL: no pick on a team that played yesterday against one that didn’t'],
+    ['tiredPass', 'Warn on tired teams', 'NHL: a pick that played yesterday against a rested team is a close call'],
     ['lateCA', 'Coach and arena last', 'They count half, after records, team names and points'],
     ['scoresOn', 'Score decode', 'Read a final score'],
     ['affinity', 'Own-name bonus', 'A team’s names count more for itself'],
@@ -10777,7 +10777,7 @@ function missAnalyze(src) {
   // a draw that the sport can't end in (NHL overtime) is already folded into home/away by the score
   const result = X.outs.includes(res) ? res : null;
   const top = X.ranked[0]; // the pick as the Decode page shows it (a draw needs its lead)
-  const O = X.outcomes, out = { id: src.id, g, X, result, top, lean: X.lean, score: src.h == null ? null : `${src.h}-${src.a}` };
+  const O = X.outcomes, out = { id: src.id, g, X, result, top, lean: X.clear, score: src.h == null ? null : `${src.h}-${src.a}` };
   out.teamMiss = !!result && top !== result;
 
   if (out.teamMiss) {
@@ -10879,7 +10879,7 @@ function missCard(x) {
   if (x.scorerMiss) head.push(`<span class="tag ms-bad">Scorer missed</span>`);
   if (x.result && !x.teamMiss) head.push(`<span class="tag ms-ok">Result right</span>`);
   const sum = `<summary><span class="ms-main"><span class="ms-date">${esc(g.date)}</span><span class="ms-title">${esc(g.home.name)} vs ${esc(g.away.name)}</span>
-    <span class="ms-line">Decode: ${esc(O[x.top].label)}${x.lean ? '' : ' (pass)'}</span>
+    <span class="ms-line">Decode: ${esc(O[x.top].label)}${x.lean ? '' : ' (close call)'}</span>
     <span class="ms-line">Result: ${x.result ? esc(O[x.result].label) : 'not marked'}${x.score ? ` ${esc(x.score)}` : ''}</span></span><span class="ms-tags">${head.join('')}</span></summary>`;
   const parts = [];
   // outcomes side by side
@@ -10930,7 +10930,7 @@ function missSummary(P, list) {
       <ul class="ms-find"><li>The strongest single link pointed to the real result in <b>${P.single} of ${P.team}</b>.</li>
       <li>A link counted for both the decode top and the real result in <b>${P.shared} of ${P.team}</b>.</li>
       <li>The real result matched a bigger share of its numbers in <b>${P.matchRate} of ${P.team}</b>.</li>
-      <li>${P.leanMiss} of the ${P.team} were clear picks; the rest were no-lean games where the top result missed.</li></ul>
+      <li>${P.leanMiss} of the ${P.team} were clear picks; the rest were close calls.</li></ul>
       <h3 class="ms-h">Side</h3><ul class="ms-plain">${side}</ul>
       <div class="ms-two"><div><h3>Groups that most often favoured the wrong result</h3>${catRows('pick', 'nPick', 'p')}</div><div><h3>Groups that most often favoured the real result</h3>${catRows('res', 'nRes', 'r')}</div></div>
       <p class="muted small">Points are the gap between the two outcomes in each missed match, added up; "in N" is how many misses it happened in.</p></div>` : ''}
@@ -11171,7 +11171,7 @@ const r1 = v => Math.round(v * 10) / 10;
 function labFromX(X) {
   const O = X.outcomes, outs = X.outs, sig = {};
   for (const o of outs) sig[o] = new Set(O[o].matches.map(mSig));
-  const f = { outs, lean: X.lean || null, top: outs.reduce((a, b) => O[b].proj > O[a].proj ? b : a), p: {}, b: {}, t: {}, u: {}, m: {}, c: {} };
+  const f = { outs, lean: (X.saved ? X.now : X).clear || null, top: outs.reduce((a, b) => O[b].proj > O[a].proj ? b : a), p: {}, b: {}, t: {}, u: {}, m: {}, c: {} };
   for (const o of outs) {
     const x = O[o], others = outs.filter(k => k !== o);
     f.p[o] = Math.round(x.proj * 1000) / 1000; f.b[o] = r1(mPts(mByPts(x.matches)[0] || {})); f.t[o] = r1(x.score); f.m[o] = [x.matched, x.total];
@@ -11197,7 +11197,7 @@ function labFeatures(m, starts) {
 const argmax = (outs, v) => { let best = null, bv = -Infinity, tie = false; for (const o of outs) { const x = v(o); if (x > bv) { bv = x; best = o; tie = false; } else if (x === bv) tie = true; } return tie || bv <= 0 ? null : best; };
 const LAB_RULES = [
   { id: 'top', name: 'Decode top', say: 'the result with the biggest share', pick: f => f.top },
-  { id: 'lean', name: 'Clear picks only', say: 'the decode top, only when it is a clear lean', pick: f => f.lean },
+  { id: 'lean', name: 'Clear picks only', say: 'the decode top, only when it passes every check', pick: f => f.lean },
   { id: 'single', name: 'Strongest single link', say: 'the result holding the strongest single link', pick: f => argmax(f.outs, o => f.b[o]) },
   { id: 'unique', name: 'Links no other result shares', say: 'the result with the most points from links counted for it alone', pick: f => argmax(f.outs, o => f.u[o]) },
   { id: 'rate', name: 'Most of its numbers matched', say: 'the result that matched the biggest share of its numbers', pick: f => argmax(f.outs, o => f.m[o][1] ? f.m[o][0] / f.m[o][1] : 0) },
@@ -11408,8 +11408,8 @@ function dxWhyHTML(R) {
 function dxChecks(R) {
   const top = R.outcomes[R.ranked[0]], x = R.outcomes[R.lean || R.ranked[0]], nx = R.outcomes[R.outs.length > 1 ? R.ranked.find(k => R.outcomes[k] !== x) : R.ranked[0]], ncr = noClearRead(), out = [], add = (k, v) => out.push([k, v]);
   if (R.saved) add('Saved pick', 'from before kickoff; later rule changes do not move it');
-  if (!R.lean) add('Pass', esc((R.passWhy || []).join(', ') || 'too close'));
-  if (!R.lean && R.outcomes.draw && R.outcomes.draw.proj > top.proj) add('Draw', `needs a ${S.set.drawGap ?? 10}-point lead`);
+  if (R.doubts?.length) add(R.lean ? 'Close call' : 'Pass', esc(R.doubts.join(', ')));
+  if (R.outcomes.draw && R.outcomes.draw.proj > top.proj) add('Draw', `needs a ${S.set.drawGap ?? 10}-point lead`);
   if (ncr && R.lean) add('No clear read', `${esc(ncr)}. The pick itself is unchanged`);
   if (nx && nx !== x) add('Numbers linked', `${esc(x.label)} ${x.matched} of ${x.total}, ${esc(nx.label)} ${nx.matched} of ${nx.total}`);
   if (top.lift > 0) {
@@ -12365,7 +12365,7 @@ function tmWhy(el) {
     ${row('One source on several numbers', x => tmN(x.web || 0))}${O.some(([, x]) => x.peak) ? row('Peak links, counted again', x => tmN(x.peak || 0)) : ''}
     ${row('Total strength', (x, v, o) => tmN(mix[k.indexOf(o)]), 'sum')}${row('What chance alone gives', x => tmN(x.mu))}${row('Above chance', x => `${x.C >= x.mu ? '+' : ''}${x.mu > 0 ? Math.round((x.C / x.mu - 1) * 100) : 0}%`)}
     ${row('Share', x => pc(x.proj), 'sum')}</tbody></table></div>
-    <h3>${decNow().lean ? `Pick: ${esc(decNow().outcomes[decNow().lean].label)}` : 'Pass'}</h3><p class="tm-note">${decNow().lean ? 'It is ahead on every check the decode makes.' : `${esc(cap((decNow().passWhy || []).join(', ') || 'too close'))}.`}</p>
+    <h3>${decNow().lean ? `Pick: ${esc(decNow().outcomes[decNow().lean].label)}` : 'Pass'}</h3><p class="tm-note">${decNow().doubts?.length ? `Close call: ${esc(decNow().doubts.join(', '))}.` : 'It is ahead on every check the decode makes.'}</p>
     ${O.map(([o, x]) => `<h3 style="color:${OC[o]}">${esc(x.label)}: top 7 links</h3><div class="tm-tw"><table class="tm-t"><tbody>${mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 7).map(m => `<tr><td class="r">${tmN(mPts(m))}</td><td><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 2).map(dxHit).join('<br>')}</small></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`;
 }
 
@@ -12424,7 +12424,7 @@ function tmBars(X, busy) {
   if (!el.children.length || el.dataset.n !== decNow().outs.join()) { el.dataset.n = decNow().outs.join(); el.innerHTML = decNow().outs.map(o => `<div class="tm-bar" data-o="${o}" style="--c:${OC[o]};--w:${decNow().outcomes[o].proj}"><span>${esc(decNow().outcomes[o].label)}</span><span><b></b><em></em></span><i></i></div>`).join('') + '<p></p>'; }
   if (busy) { el.querySelector('p').textContent = 'Decoding again…'; return; }
   for (const o of decNow().outs) { const b = el.querySelector(`[data-o="${o}"]`), was = decNow().outcomes[o].proj, now = Y.outcomes[o].proj, d = Math.round(now * 100) - Math.round(was * 100); b.style.setProperty('--w', now); b.querySelector('b').textContent = pc(now); b.querySelector('em').textContent = X ? (d ? `${d > 0 ? '+' : ''}${d}, was ${pc(was)}` : 'no change') : ''; }
-  el.querySelector('p').textContent = Y.lean ? `Pick: ${decNow().outcomes[Y.lean].label}` : `Pass, closest ${decNow().outcomes[top].label}: ${(Y.passWhy || []).join(', ') || 'too close'}`;
+  el.querySelector('p').textContent = `Pick: ${decNow().outcomes[Y.lean || top].label}${Y.doubts?.length ? `. Close call: ${Y.doubts.join(', ')}` : ''}`;
 }
 function tmRunTrial() {
   const gen = ++tmGen, r0 = R; if (!TM.off.size) { tmBars(null); return; }
@@ -12544,14 +12544,14 @@ const csPlanet = (col, seed) => csOff(420, 420, x => { // a lit ball with soft b
 });
 const csDust = () => csOff(480, 480, x => { const r = csRnd(77); for (let i = 0; i < 900; i++) { const a = r() * 6.283, d = 200 + (r() + r() + r() - 1.5) * 13; x.fillStyle = `rgba(226,221,205,${.2 + r() * .6})`; x.beginPath(); x.arc(240 + Math.cos(a) * d, 240 + Math.sin(a) * d, .5 + r() * 1.1, 0, 7); x.fill(); } });
 
-/* the checks the leading result has to pass, in plain words */
+/* the checks that tell a clear pick from a close call, in plain words */
 function csGates() {
   const s = engineSettings(), t = decNow().outcomes[decNow().ranked[0]], f = v => (Math.round(v * 10) / 10).toFixed(1), L = [
     ['Clear lead', decNow().gap >= (s.leanGap ?? 10), `${f(decNow().gap)} points ahead|needs ${s.leanGap ?? 10}`],
     ['Beats luck', t.z >= (s.minZ ?? 1), `${f(t.z)} steps above luck|needs ${s.minZ ?? 1}`],
     ['More light', decNow().margin >= (s.passMargin ?? 10), `${f(decNow().margin)}% more than the next|needs ${s.passMargin ?? 10}%`]];
   if (s.twoCiphers !== false) L.push(['Two ciphers agree', !!t.confluence, t.confluence ? `both give ${t.confluence.n}` : 'no number found']);
-  if (s.tiredPass !== false && S.game.sport === 'nhl') { const no = (decNow().passWhy || []).some(w => /played yesterday/.test(w)); L.push(['Rested team', !no, no ? 'only this team played yesterday' : 'no extra tiredness']); }
+  if (s.tiredPass !== false && S.game.sport === 'nhl') { const no = (decNow().doubts || []).some(w => /played yesterday/.test(w)); L.push(['Rested team', !no, no ? 'only this team played yesterday' : 'no extra tiredness']); }
   return L.map(([l, ok, t]) => ({ l, ok, t }));
 }
 const csTrialRows = () => { // the changes that hurt the leading result most
@@ -12563,8 +12563,8 @@ const CS_STEPS = [
   ['Big stars pull harder', () => 'The more codes hit a number, the bigger its star. These are the strongest ones for each result.'],
   ['Luck is taken away', () => 'The dust ring is what random numbers would give. Only the light that reaches past the ring counts.'],
   ['The brighter side pulls the comet', () => 'More light past the ring means more pull. The closer the comet, the higher the percentage.'],
-  ['The leader has to pass every gate', () => { const g = CS.gates.find(x => !x.ok), n = csName(decNow().ranked[0]); return g ? `${n} is ahead, but the comet stops at “${g.l}”. So there is no pick.` : `The comet gets through them all, so the pick is ${decNow().lean === 'draw' ? 'a draw' : `${n} to win`}.`; }],
-  ['What holds it up', () => { const T = csTrialRows(), n = csName(decNow().ranked[0]); if (!T) return 'Decoding the match again, leaving out one thing at a time.'; if (!T.length) return `Nothing here weakens ${n} when it is left out.`; const b = T.find(x => decNow().lean && x.lean !== decNow().lean); return b ? `Leave out ${b.l.toLowerCase().replace('ot/so', 'OT/SO')} and the pick is gone. These are the things ${n} leans on most.` : `These are the things ${n} leans on most.${decNow().lean ? ' Without any one of them it is still the pick.' : ''}`; }]];
+  ['The leader is the pick', () => { const g = CS.gates.find(x => !x.ok), n = csName(decNow().ranked[0]); return g ? `${n} is ahead, so that is the pick. But the comet stops at “${g.l}”, which makes it a close call.` : `The comet gets through every gate, so the pick is a clear one: ${decNow().lean === 'draw' ? 'a draw' : `${n} to win`}.`; }],
+  ['What holds it up', () => { const T = csTrialRows(), n = csName(decNow().ranked[0]); if (!T) return 'Decoding the match again, leaving out one thing at a time.'; if (!T.length) return `Nothing here weakens ${n} when it is left out.`; const b = T.find(x => decNow().lean && x.lean !== decNow().lean); return b ? `Leave out ${b.l.toLowerCase().replace('ot/so', 'OT/SO')} and the pick changes. These are the things ${n} leans on most.` : `These are the things ${n} leans on most.${decNow().lean ? ' Without any one of them it is still the pick.' : ''}`; }]];
 
 function csView(el) {
   csStop();
@@ -13698,7 +13698,9 @@ function dkMain() {
   const bar = proj('home') == null ? '' : `<div class="dk-bar" role="img" aria-label="${esc(order.map(o => `${name(o)} ${pc(proj(o))}`).join(', '))}">${order.map(o => `<i style="flex:${proj(o)};background:var(--${o})"></i>`).join('')}</div>${outs.includes('draw') ? `<p class="dk-draw">Draw ${pc(proj('draw'))}</p>` : ''}`;
   const won = r?.fin && pk ? dkWon(r, pk.F) : null, over = won && lean ? (won === lean ? '<span class="ok">Right</span>' : '<span class="no">Missed</span>') : '';
   const head = !top ? '' : lean ? `Pick: ${esc(name(lean))} ${over}` : 'Pass';
-  const why = lean ? (isFootball(sp) ? 'Football picks are on trial: they have not beaten guessing yet.' : '') : X?.passWhy?.length ? cap(X.passWhy.join(', ')) + '.' : '';
+  const why = [X?.doubts?.length && (lean ? `Close call: ${X.doubts.join(', ')}.` : cap(X.doubts.join(', ')) + '.'),
+    lean && outs.includes('draw') && proj('draw') > proj(top) && 'The draw has the bigger share, but it needs a 10-point lead to be the pick.',
+    lean && isFootball(sp) && 'Football picks are on trial: they have not beaten guessing yet.'].filter(Boolean).join(' ');
   const main = `<div class="dk-vs">${tm('home')}<div class="dk-mid">${mid}</div>${tm('away')}</div>${bar}<div class="dk-pick"><h2>${head}</h2>${why ? `<p>${esc(why)}</p>` : ''}</div>`;
   if (!X) { el.innerHTML = `<section class="dk-p">${main}<div class="skel" aria-label="Decoding"><i></i><i></i><i></i></div></section><aside class="dk-p"><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></aside>`; return; }
   el.innerHTML = dkWith(() => {
@@ -13871,8 +13873,8 @@ function lockR(X, g) { // the decode of g with its saved pick in place of a new 
   const outcomes = {}; for (const o of X.outs) outcomes[o] = { ...X.outcomes[o], proj: v.proj[o], z: v.z?.[o] ?? X.outcomes[o].z };
   const top = pickTop(v, 10), ranked = [top, ...X.outs.filter(o => o !== top).sort((a, b) => v.proj[b] - v.proj[a])];
   const gap = ranked.length > 1 ? (v.proj[top] - v.proj[ranked[1]]) * 100 : 0, lean = v.lean || null;
-  const passWhy = lean ? [] : [gap < 10 ? 'share lead under 10 points' : 'it did not pass every check before kickoff'];
-  return { ...X, outcomes, ranked, gap, lean, pass: !lean, passWhy, saved: true, now: X,
+  const doubts = lean ? [] : [gap < 10 ? 'share lead under 10 points' : 'it did not pass every check before kickoff']; // saved as a Pass before 27 Dec 2026: stays one
+  return { ...X, outcomes, ranked, gap, lean, clear: null, pass: !lean, doubts, saved: true, now: X,
     scorePick: v.scorePick ? (X.scoresAll || []).find(s => s.label === v.scorePick) || { label: v.scorePick } : null,
     scorerPick: v.scorer ? (X.scorers || []).find(s => s.name === v.scorer) || null : null };
 }
@@ -14008,7 +14010,7 @@ function npBuild(R2, g, key) {
   const h = g.home?.name || g.home, a = g.away?.name || g.away, lab = O.label.replace(/ win$/, '');
   const s = [`<p><b>${esc(h)}</b> host <b>${esc(a)}</b> on ${esc(R2.weekday)}.</p>`];
   ms.forEach(m => { const hh = mHits(m)[0]; s.push(`<p>${esc(m.e.t)}${hh ? `, ${npHit(hh)}` : ''}.</p>`); });
-  s.push(`<p class="np-end">${R2.lean ? 'The decode leans' : 'No clear lean; the decode favours'} <b>${esc(lab)}</b>, <b class="num">${Math.round(O.proj * 100)}%</b>.</p>`);
+  s.push(`<p class="np-end">The decode picks <b>${esc(lab)}</b>, <b class="num">${Math.round(O.proj * 100)}%</b>.</p>`);
   return (NP_CACHE[key] = { lab, html: s.join('') });
 }
 function npHTML() { return '<section class="np" id="npBox" hidden></section>'; }

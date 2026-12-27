@@ -17,7 +17,7 @@ const r1 = v => Math.round(v * 10) / 10;
 function labFromX(X) {
   const O = X.outcomes, outs = X.outs, sig = {};
   for (const o of outs) sig[o] = new Set(O[o].matches.map(mSig));
-  const f = { outs, lean: X.lean || null, top: outs.reduce((a, b) => O[b].proj > O[a].proj ? b : a), p: {}, b: {}, t: {}, u: {}, m: {}, c: {} };
+  const f = { outs, lean: (X.saved ? X.now : X).clear || null, top: outs.reduce((a, b) => O[b].proj > O[a].proj ? b : a), p: {}, b: {}, t: {}, u: {}, m: {}, c: {} };
   for (const o of outs) {
     const x = O[o], others = outs.filter(k => k !== o);
     f.p[o] = Math.round(x.proj * 1000) / 1000; f.b[o] = r1(mPts(mByPts(x.matches)[0] || {})); f.t[o] = r1(x.score); f.m[o] = [x.matched, x.total];
@@ -43,7 +43,7 @@ function labFeatures(m, starts) {
 const argmax = (outs, v) => { let best = null, bv = -Infinity, tie = false; for (const o of outs) { const x = v(o); if (x > bv) { bv = x; best = o; tie = false; } else if (x === bv) tie = true; } return tie || bv <= 0 ? null : best; };
 const LAB_RULES = [
   { id: 'top', name: 'Decode top', say: 'the result with the biggest share', pick: f => f.top },
-  { id: 'lean', name: 'Clear picks only', say: 'the decode top, only when it is a clear lean', pick: f => f.lean },
+  { id: 'lean', name: 'Clear picks only', say: 'the decode top, only when it passes every check', pick: f => f.lean },
   { id: 'single', name: 'Strongest single link', say: 'the result holding the strongest single link', pick: f => argmax(f.outs, o => f.b[o]) },
   { id: 'unique', name: 'Links no other result shares', say: 'the result with the most points from links counted for it alone', pick: f => argmax(f.outs, o => f.u[o]) },
   { id: 'rate', name: 'Most of its numbers matched', say: 'the result that matched the biggest share of its numbers', pick: f => argmax(f.outs, o => f.m[o][1] ? f.m[o][0] / f.m[o][1] : 0) },

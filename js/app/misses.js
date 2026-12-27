@@ -97,7 +97,7 @@ function missAnalyze(src) {
   // a draw that the sport can't end in (NHL overtime) is already folded into home/away by the score
   const result = X.outs.includes(res) ? res : null;
   const top = X.ranked[0]; // the pick as the Decode page shows it (a draw needs its lead)
-  const O = X.outcomes, out = { id: src.id, g, X, result, top, lean: X.lean, score: src.h == null ? null : `${src.h}-${src.a}` };
+  const O = X.outcomes, out = { id: src.id, g, X, result, top, lean: X.clear, score: src.h == null ? null : `${src.h}-${src.a}` };
   out.teamMiss = !!result && top !== result;
 
   if (out.teamMiss) {
@@ -199,7 +199,7 @@ function missCard(x) {
   if (x.scorerMiss) head.push(`<span class="tag ms-bad">Scorer missed</span>`);
   if (x.result && !x.teamMiss) head.push(`<span class="tag ms-ok">Result right</span>`);
   const sum = `<summary><span class="ms-main"><span class="ms-date">${esc(g.date)}</span><span class="ms-title">${esc(g.home.name)} vs ${esc(g.away.name)}</span>
-    <span class="ms-line">Decode: ${esc(O[x.top].label)}${x.lean ? '' : ' (pass)'}</span>
+    <span class="ms-line">Decode: ${esc(O[x.top].label)}${x.lean ? '' : ' (close call)'}</span>
     <span class="ms-line">Result: ${x.result ? esc(O[x.result].label) : 'not marked'}${x.score ? ` ${esc(x.score)}` : ''}</span></span><span class="ms-tags">${head.join('')}</span></summary>`;
   const parts = [];
   // outcomes side by side
@@ -250,7 +250,7 @@ function missSummary(P, list) {
       <ul class="ms-find"><li>The strongest single link pointed to the real result in <b>${P.single} of ${P.team}</b>.</li>
       <li>A link counted for both the decode top and the real result in <b>${P.shared} of ${P.team}</b>.</li>
       <li>The real result matched a bigger share of its numbers in <b>${P.matchRate} of ${P.team}</b>.</li>
-      <li>${P.leanMiss} of the ${P.team} were clear picks; the rest were no-lean games where the top result missed.</li></ul>
+      <li>${P.leanMiss} of the ${P.team} were clear picks; the rest were close calls.</li></ul>
       <h3 class="ms-h">Side</h3><ul class="ms-plain">${side}</ul>
       <div class="ms-two"><div><h3>Groups that most often favoured the wrong result</h3>${catRows('pick', 'nPick', 'p')}</div><div><h3>Groups that most often favoured the real result</h3>${catRows('res', 'nRes', 'r')}</div></div>
       <p class="muted small">Points are the gap between the two outcomes in each missed match, added up; "in N" is how many misses it happened in.</p></div>` : ''}

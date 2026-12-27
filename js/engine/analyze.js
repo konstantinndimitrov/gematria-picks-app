@@ -504,8 +504,9 @@ function analyze(g, s) {
   const gap = ranked.length > 1 ? (outcomes[ranked[0]].proj - outcomes[ranked[1]].proj) * 100 : 0;
   const topO = outcomes[ranked[0]];
   /* differential scoring: every result has its own weighted total (C) and its own chance level (mu, the same records with random
-     nearby numbers), so home, draw and away compare fairly although they hold different numbers of records. A result is
-     recommended only when it is ahead on every count; anything else is a pass, with the reasons. */
+     nearby numbers), so home, draw and away compare fairly although they hold different numbers of records. The
+     leading result is always the pick (since 27 Dec 2026 there is no Pass); the checks it fails are kept as its doubts, and a
+     pick without any is a clear one. */
   for (const o of outs) {
     const O = outcomes[o]; O.wsum = O.C; O.lift = O.mu > 0 ? O.C / O.mu : 1;
     // two ciphers: a number only this result creates, hit directly by two different words in two different ciphers
@@ -518,17 +519,17 @@ function analyze(g, s) {
     }
   }
   const nextLift = Math.max(...outs.filter(o => o !== ranked[0]).map(o => outcomes[o].lift)), margin = topO && nextLift > 0 ? (topO.lift / nextLift - 1) * 100 : 0;
-  const passWhy = [];
+  const doubts = [];
   if (topO?.entries.length) {
-    if (gap < (s.leanGap ?? 10)) passWhy.push(`share lead under ${s.leanGap ?? 10} points`);
-    if (topO.z < (s.minZ ?? 1)) passWhy.push('links no stronger than chance');
-    if (margin < (s.passMargin ?? 10)) passWhy.push(`weighted total less than ${s.passMargin ?? 10}% ahead`);
-    if (s.twoCiphers !== false && !topO.confluence) passWhy.push('no number confirmed by two ciphers');
+    if (gap < (s.leanGap ?? 10)) doubts.push(`share lead under ${s.leanGap ?? 10} points`);
+    if (topO.z < (s.minZ ?? 1)) doubts.push('links no stronger than chance');
+    if (margin < (s.passMargin ?? 10)) doubts.push(`weighted total less than ${s.passMargin ?? 10}% ahead`);
+    if (s.twoCiphers !== false && !topO.confluence) doubts.push('no number confirmed by two ciphers');
     // tired team: over three NHL seasons the decode's top result was right 43% of the time when only that team had played the day before, 50% otherwise
     const ty = s.tiredPass !== false ? playedYesterday(g) : null, tp = ranked[0], op = tp === 'home' ? 'away' : 'home';
-    if (ty && ty[tp] && !ty[op]) passWhy.push(`${g[tp].name} played yesterday and ${g[op].name} didn't`);
+    if (ty && ty[tp] && !ty[op]) doubts.push(`${g[tp].name} played yesterday and ${g[op].name} didn't`);
   }
-  const lean = topO?.entries.length && !passWhy.length ? ranked[0] : null, pass = !!topO?.entries.length && !lean;
+  const lean = ranked[0] || null, clear = topO?.entries.length && !doubts.length ? lean : null;
 
   // scorelines: each score read as a number (winner first, and home first), judged like the results
   let scores = [], scorePick = null;
@@ -631,7 +632,7 @@ function analyze(g, s) {
   }
   keyNums.sort((x, y) => y.w - x.w || x.n - y.n);
   for (const o of outs) outcomes[o].keys = keyNums.filter(k => k.outs.length === 1 && k.outs[0] === o).length;
-  return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, pass, passWhy, margin, gap, peaks, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
+  return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, clear, pass: false, doubts, margin, gap, peaks, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
     sky: sk, moonSign, ruler, weekday: wd, dateLabel: fmt(gt), doy: dy, left, bln: bln(ms) };
 }
 
