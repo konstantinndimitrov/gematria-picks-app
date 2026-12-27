@@ -175,5 +175,7 @@ const TRACK_RESULTS = [
   {"id": "tottenham-bournemouth-2026-12-26", "h": 1, "a": 0, "scorers": ["James Maddison"]},
   {"id": "washington-wizards-portland-trail-blazers-2026-12-26", "h": 123, "a": 113, "scorers": ["Ja Morant"]},
   {"id": "atlanta-hawks-charlotte-hornets-2026-12-26", "h": 107, "a": 111, "scorers": ["Naz Reid"]},
-  {"id": "utah-jazz-indiana-pacers-2026-12-26", "h": 114, "a": 118, "scorers": ["Pascal Siakam"]}
+  {"id": "utah-jazz-indiana-pacers-2026-12-26", "h": 114, "a": 118, "scorers": ["Pascal Siakam"]},
+  {"id": "brooklyn-nets-new-orleans-pelicans-2026-12-26", "h": 113, "a": 110, "scorers": ["Julius Randle"]},
+  {"id": "florida-panthers-tampa-bay-lightning-2026-12-26", "h": 4, "a": 1, "scorers": ["Sam Reinhart", "Brady Tkachuk", "Carter Verhaeghe", "John Carlson", "Brad Marchand"]}
 ];

@@ -4314,6 +4314,59 @@ const OFFICIAL = {
   "at": "2026-12-20T19:59:38Z",
   "kick": "2026-12-21T00:00:00.000Z"
  },
+ "new-york-knicks-brooklyn-nets-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New York Knicks win",
+   "away": "Brooklyn Nets win"
+  },
+  "proj": {
+   "home": 0.368,
+   "away": 0.632
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.398,
+   "away": 0.956
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "lib",
+    "sky",
+    "num",
+    "doy",
+    "teamdate",
+    "chain",
+    "ev_soc",
+    "ev_s911",
+    "ev_sport",
+    "season",
+    "club"
+   ],
+   "home": [
+    "datec",
+    "bday",
+    "ev_pap",
+    "ev_ecl",
+    "ev_moon",
+    "ev_trag",
+    "ev_hist"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-27T02:00:58Z",
+  "kick": "2026-12-27T23:00:00.000Z"
+ },
  "new-york-knicks-san-antonio-spurs-2026-12-25": {
   "v": 2,
   "outs": [
