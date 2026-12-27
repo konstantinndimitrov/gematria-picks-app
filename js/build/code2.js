@@ -233,7 +233,8 @@ const TRACK_RESULTS = [
   {"id": "newcastle-manchester-city-2026-12-26", "h": 1, "a": 2, "scorers": ["Erling Haaland", "Jacob Murphy", "Jérémy Doku"]},
   {"id": "tottenham-bournemouth-2026-12-26", "h": 1, "a": 0, "scorers": ["James Maddison"]},
   {"id": "washington-wizards-portland-trail-blazers-2026-12-26", "h": 123, "a": 113, "scorers": ["Ja Morant"]},
-  {"id": "atlanta-hawks-charlotte-hornets-2026-12-26", "h": 107, "a": 111, "scorers": ["Naz Reid"]}
+  {"id": "atlanta-hawks-charlotte-hornets-2026-12-26", "h": 107, "a": 111, "scorers": ["Naz Reid"]},
+  {"id": "utah-jazz-indiana-pacers-2026-12-26", "h": 114, "a": 118, "scorers": ["Pascal Siakam"]}
 ];
 ;
 /* js/data/strong.js */
@@ -3494,6 +3495,62 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T02:30:00.000Z"
  },
+ "denver-nuggets-indiana-pacers-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Denver Nuggets win",
+   "away": "Indiana Pacers win"
+  },
+  "proj": {
+   "home": 0.355,
+   "away": 0.645
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.592,
+   "away": 0.904
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "home": [
+    "team",
+    "phrase",
+    "bday",
+    "age",
+    "chain",
+    "ev_pap",
+    "ev_ecl",
+    "ev_trag"
+   ],
+   "away": [
+    "name",
+    "lib",
+    "datec",
+    "sky",
+    "num",
+    "doy",
+    "teamdate",
+    "ev_soc",
+    "ev_s911",
+    "ev_pi",
+    "ev_moon",
+    "ev_hist",
+    "ev_sport",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Jamal Murray",
+  "solid": [],
+  "at": "2026-12-27T01:00:54Z",
+  "kick": "2026-12-28T01:00:00.000Z"
+ },
  "deportivo-real-madrid-2026-12-20": {
   "outs": [
    "home",
@@ -6685,6 +6742,65 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T03:00:00.000Z"
+ },
+ "sacramento-kings-utah-jazz-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Sacramento Kings win",
+   "away": "Utah Jazz win"
+  },
+  "proj": {
+   "home": 0.401,
+   "away": 0.599
+  },
+  "gap": 10,
+  "z": {
+   "home": -1.089,
+   "away": -0.089
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "away": [
+    "team",
+    "lib",
+    "datec",
+    "num",
+    "doy",
+    "teamdate",
+    "chain",
+    "ev_pi",
+    "ev_hist",
+    "ev_sport",
+    "season",
+    "club"
+   ],
+   "home": [
+    "name",
+    "sky",
+    "bday",
+    "age",
+    "echo",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_moon",
+    "ev_trag",
+    "ev_hol"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Domantas Sabonis",
+  "solid": [
+   "Darius Acuff Jr."
+  ],
+  "at": "2026-12-27T01:00:54Z",
+  "kick": "2026-12-27T23:00:00.000Z"
  },
  "san-antonio-spurs-atlanta-hawks-2026-12-27": {
   "v": 2,
