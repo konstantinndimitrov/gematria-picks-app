@@ -1,56 +1,9 @@
 /* Strong winner (NHL), written by tools/strong.py: p = the home team's share, at = when it was saved (null: worked out later). */
 const SW_DATA = {
  "season": {
-  "n": 144,
-  "k": 106,
-  "games": 611,
-  "groups": {
-   "All games": [
-    611,
-    366,
-    366.4
-   ],
-   "Even games, under 52%": [
-    75,
-    31,
-    38.2
-   ],
-   "Home picks": [
-    397,
-    237,
-    241.5
-   ],
-   "Strong picks, 65% or more": [
-    144,
-    106,
-    101.8
-   ],
-   "Picks at 52 to 65%": [
-    392,
-    229,
-    226.3
-   ],
-   "Away picks": [
-    214,
-    129,
-    124.9
-   ],
-   "Picks against a team that played the day before": [
-    79,
-    56,
-    50.4
-   ],
-   "Picks that played the day before": [
-    27,
-    15,
-    15.5
-   ],
-   "Last 30 days": [
-    212,
-    124,
-    128.3
-   ]
-  }
+  "n": 80,
+  "k": 61,
+  "games": 611
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {

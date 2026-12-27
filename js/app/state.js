@@ -15,7 +15,6 @@ const MIX_GAP = 10, MIX_Z = 0;
 const mixedOf = E => { if (typeof E?.pass === 'boolean') return E.pass; if (!E?.proj || !E.outs || E.outs.length < 2) return false; const r = E.outs.slice().sort((a, b) => E.proj[b] - E.proj[a]), z = E.z?.[r[0]];
   return (E.proj[r[0]] - E.proj[r[1]]) * 100 < MIX_GAP || (z != null && z < MIX_Z); };
 const pickWord = E => mixedOf(E) ? 'Pass' : 'Pick';
-const gemWord = (g = S.game) => typeof spOn === 'function' && spOn(presetOf(g)) ? 'Gematria pick' : 'Pick'; // NHL and NBA: the decode's own pick, next to the site's (site-pick.js)
 // (picks made since 27 Dec 2026 say it themselves: the rested team can be the pick with the smaller share)
 const pickTop = (E, gap) => { if (E.lean && E.pass === false) return E.lean; const r = E.outs.slice().sort((a, b) => E.proj[b] - E.proj[a]), gp = E.gap ?? gap ?? 10;
   return r[0] === 'draw' && r.length > 1 && (E.proj.draw - E.proj[r[1]]) * 100 < gp ? r[1] : r[0]; };

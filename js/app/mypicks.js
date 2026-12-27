@@ -85,7 +85,7 @@ function myRecordHTML(sport) {
   const diff = all.filter(x => x.off && myTop(x.e) !== x.off.top);
   const row = (l, a, b) => `<tr><td>${l}</td><td class="num"><b>${a}</b></td><td class="num muted">${b}</td></tr>`;
   const of = (k, m) => m ? `${k} of ${m}` : '–';
-  return `<details class="more"><summary>Your settings against the official gematria picks</summary><div class="more-in">
+  return `<details class="more"><summary>Your settings against the official picks</summary><div class="more-in">
     <p class="muted small">Today's picks made with your settings, frozen at kickoff, on ${n} finished game${n === 1 ? '' : 's'} in this browser.</p>
     <div class="scroll"><table class="my-t"><thead><tr><th></th><th>Your settings</th><th>Official</th></tr></thead><tbody>
       ${row('Top pick won', of(top, n), of(otop, both.length))}${row('Clear leans won', of(lh, ln.length), of(olh, oln.length))}${row('Scorer pick scored', of(sh, sc.length), of(osh, osc.length))}</tbody></table></div>

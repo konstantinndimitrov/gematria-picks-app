@@ -257,56 +257,9 @@ const TRACK_RESULTS = [
 /* Strong winner (NHL), written by tools/strong.py: p = the home team's share, at = when it was saved (null: worked out later). */
 const SW_DATA = {
  "season": {
-  "n": 144,
-  "k": 106,
-  "games": 611,
-  "groups": {
-   "All games": [
-    611,
-    366,
-    366.4
-   ],
-   "Even games, under 52%": [
-    75,
-    31,
-    38.2
-   ],
-   "Home picks": [
-    397,
-    237,
-    241.5
-   ],
-   "Strong picks, 65% or more": [
-    144,
-    106,
-    101.8
-   ],
-   "Picks at 52 to 65%": [
-    392,
-    229,
-    226.3
-   ],
-   "Away picks": [
-    214,
-    129,
-    124.9
-   ],
-   "Picks against a team that played the day before": [
-    79,
-    56,
-    50.4
-   ],
-   "Picks that played the day before": [
-    27,
-    15,
-    15.5
-   ],
-   "Last 30 days": [
-    212,
-    124,
-    128.3
-   ]
-  }
+  "n": 80,
+  "k": 61,
+  "games": 611
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -1251,225 +1204,6 @@ const SWF_DATA = {
     0.2799,
     0.3644
    ],
-   "at": null
-  }
- }
-};
-;
-/* js/data/strong-nba.js */
-/* Strong winner (NBA), written by tools/strong_nba.py: p = the home team's share, at = when it was saved (null: worked out later). */
-const SWN_DATA = {
- "season": {
-  "n": 234,
-  "k": 174,
-  "games": 465,
-  "groups": {
-   "All games": [
-    465,
-    308,
-    307.9
-   ],
-   "Picks at 52 to 65%": [
-    195,
-    116,
-    113.6
-   ],
-   "Home picks": [
-    281,
-    178,
-    188.5
-   ],
-   "Even games, under 52%": [
-    36,
-    18,
-    18.3
-   ],
-   "Away picks": [
-    184,
-    130,
-    119.4
-   ],
-   "Strong picks, 65% or more": [
-    234,
-    174,
-    175.9
-   ],
-   "Picks against a team that played the day before": [
-    65,
-    46,
-    45.5
-   ],
-   "Picks that played the day before": [
-    34,
-    26,
-    22.0
-   ],
-   "Last 30 days": [
-    195,
-    121,
-    128.9
-   ]
-  }
- },
- "games": {
-  "atlanta-hawks-charlotte-hornets-2026-12-26": {
-   "p": 0.6591,
-   "at": null
-  },
-  "atlanta-hawks-detroit-pistons-2026-12-23": {
-   "p": 0.5404,
-   "at": null
-  },
-  "boston-celtics-miami-heat-2026-12-25": {
-   "p": 0.7533,
-   "at": null
-  },
-  "boston-celtics-portland-trail-blazers-2026-12-23": {
-   "p": 0.7336,
-   "at": null
-  },
-  "brooklyn-nets-new-orleans-pelicans-2026-12-26": {
-   "p": 0.5798,
-   "at": null
-  },
-  "brooklyn-nets-san-antonio-spurs-2026-12-23": {
-   "p": 0.1598,
-   "at": null
-  },
-  "chicago-bulls-detroit-pistons-2026-12-26": {
-   "p": 0.35,
-   "at": null
-  },
-  "cleveland-cavaliers-washington-wizards-2026-12-27": {
-   "p": 0.8135,
-   "at": "2026-12-27T18:36:31Z"
-  },
-  "dallas-mavericks-phoenix-suns-2026-12-26": {
-   "p": 0.5979,
-   "at": null
-  },
-  "denver-nuggets-indiana-pacers-2026-12-27": {
-   "p": 0.7849,
-   "at": "2026-12-27T20:30:37Z"
-  },
-  "detroit-pistons-portland-trail-blazers-2026-12-27": {
-   "p": 0.6251,
-   "at": "2026-12-27T19:00:46Z"
-  },
-  "golden-state-warriors-denver-nuggets-2026-12-25": {
-   "p": 0.4315,
-   "at": null
-  },
-  "golden-state-warriors-minnesota-timberwolves-2026-12-27": {
-   "p": 0.396,
-   "at": "2026-12-27T18:36:31Z"
-  },
-  "houston-rockets-oklahoma-city-thunder-2026-12-27": {
-   "p": 0.8423,
-   "at": "2026-12-27T19:00:46Z"
-  },
-  "la-clippers-golden-state-warriors-2026-12-23": {
-   "p": 0.4911,
-   "at": null
-  },
-  "la-clippers-memphis-grizzlies-2026-12-26": {
-   "p": 0.2863,
-   "at": null
-  },
-  "la-clippers-philadelphia-76ers-2026-12-27": {
-   "p": 0.3054,
-   "at": "2026-12-27T18:36:31Z"
-  },
-  "los-angeles-lakers-denver-nuggets-2026-12-23": {
-   "p": 0.6943,
-   "at": null
-  },
-  "los-angeles-lakers-memphis-grizzlies-2026-12-27": {
-   "p": 0.6503,
-   "at": "2026-12-27T18:36:31Z"
-  },
-  "los-angeles-lakers-philadelphia-76ers-2026-12-25": {
-   "p": 0.7369,
-   "at": null
-  },
-  "memphis-grizzlies-toronto-raptors-2026-12-23": {
-   "p": 0.7172,
-   "at": null
-  },
-  "miami-heat-charlotte-hornets-2026-12-27": {
-   "p": 0.7792,
-   "at": "2026-12-27T18:36:31Z"
-  },
-  "miami-heat-chicago-bulls-2026-12-23": {
-   "p": 0.726,
-   "at": null
-  },
-  "milwaukee-bucks-minnesota-timberwolves-2026-12-23": {
-   "p": 0.1557,
-   "at": null
-  },
-  "minnesota-timberwolves-oklahoma-city-thunder-2026-12-25": {
-   "p": 0.6315,
-   "at": null
-  },
-  "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23": {
-   "p": 0.3621,
-   "at": null
-  },
-  "new-york-knicks-brooklyn-nets-2026-12-27": {
-   "p": 0.8212,
-   "at": "2026-12-27T18:36:31Z"
-  },
-  "new-york-knicks-san-antonio-spurs-2026-12-25": {
-   "p": 0.3076,
-   "at": null
-  },
-  "new-york-knicks-utah-jazz-2026-12-23": {
-   "p": 0.8009,
-   "at": null
-  },
-  "orlando-magic-charlotte-hornets-2026-12-23": {
-   "p": 0.6274,
-   "at": null
-  },
-  "orlando-magic-milwaukee-bucks-2026-12-27": {
-   "p": 0.7049,
-   "at": "2026-12-27T18:36:31Z"
-  },
-  "orlando-magic-toronto-raptors-2026-12-26": {
-   "p": 0.5994,
-   "at": null
-  },
-  "philadelphia-76ers-houston-rockets-2026-12-23": {
-   "p": 0.3115,
-   "at": null
-  },
-  "phoenix-suns-indiana-pacers-2026-12-23": {
-   "p": 0.6121,
-   "at": null
-  },
-  "sacramento-kings-dallas-mavericks-2026-12-23": {
-   "p": 0.2698,
-   "at": null
-  },
-  "sacramento-kings-utah-jazz-2026-12-27": {
-   "p": 0.4829,
-   "at": "2026-12-27T18:36:31Z"
-  },
-  "san-antonio-spurs-atlanta-hawks-2026-12-27": {
-   "p": 0.7325,
-   "at": "2026-12-27T19:30:37Z"
-  },
-  "utah-jazz-indiana-pacers-2026-12-26": {
-   "p": 0.3621,
-   "at": null
-  },
-  "washington-wizards-cleveland-cavaliers-2026-12-23": {
-   "p": 0.2882,
-   "at": null
-  },
-  "washington-wizards-portland-trail-blazers-2026-12-26": {
-   "p": 0.2811,
    "at": null
   }
  }
@@ -9059,7 +8793,7 @@ function playAnalyzing() {
   if (el.dataset.skip) { el.classList.add('out'); setTimeout(() => el.remove(), 220); fxLand(); return; }
   const D = fxData(), $$ = s => [...el.querySelectorAll(s)], bar = el.querySelector('.dk-bar'), st = el.querySelector('.fx-st'), steps = $$('.fx-steps span');
   bar.innerHTML = D.order.map(o => `<i data-o="${o}"></i>`).join('');
-  const label = !D.lean ? 'Pass' : gemWord() + ': ' + (D.lean === 'draw' ? 'Draw' : nm(D.lean));
+  const label = !D.lean ? 'Pass' : 'Pick: ' + (D.lean === 'draw' ? 'Draw' : nm(D.lean));
   st.insertAdjacentHTML('beforeend', `<div class="fx-nums">${D.nums.map(q => `<span class="num${q.key ? ' key' : ''}">${q.n}</span>`).join('')}</div>
     <div class="fx-links">${D.order.map(o => `<div class="${o}">${D.links[o].map(n => `<span class="num">${n}</span>`).join('')}</div>`).join('')}</div>
     <div class="fx-pick${D.lean ? ' yes' : ''}">${esc(label)}</div>`);
@@ -9157,7 +8891,7 @@ function renderStrip() {
   el.innerHTML = `<span class="who">${esc(nm('home'))} vs ${esc(nm('away'))}</span>
     <div class="pbar" aria-hidden="true">${R.outs.map(o => `<span data-w="${(R.outcomes[o].proj * 100).toFixed(1)}" data-wk="strip-${o}" style="background:${OC[o]}"></span>`).join('')}</div>
     <div class="legend">${R.outs.map(o => `<span><i class="dot" style="background:${OC[o]}"></i>${esc(shortLbl(o))} <b data-count="${R.outcomes[o].proj.toFixed(4)}" data-ck="strip-${o}">${pc(R.outcomes[o].proj)}</b></span>`).join('')}</div>
-    <span><b>${R.lean ? `${gemWord()}: ${esc(top.label)}` : 'Pass'}</b>${typeof noClearRead === 'function' && noClearRead() ? ' <span class="ncr" title="' + esc(noClearRead()) + '">⚠ No clear read</span>' : ''}</span>
+    <span><b>${R.lean ? `Pick: ${esc(top.label)}` : 'Pass'}</b>${typeof noClearRead === 'function' && noClearRead() ? ' <span class="ncr" title="' + esc(noClearRead()) + '">⚠ No clear read</span>' : ''}</span>
     <a href="#decode" tabindex="-1"><button>Open decode</button></a>`;
   animateIn(el);
 }
@@ -9220,12 +8954,12 @@ function pkGridHTML(pl, one) {
   const g = S.game, now = Date.now();
   return list.map(p => {
     const G = p.game, sp = G.sport || 'epl', t = pkKick(p), F = pkPick(p);
-    const gt = F?.proj ? pickTop(F, S.set.drawGap ?? 10) : null, sp_ = gt && sitePick(p, { top: gt, share: F.proj[gt] }), top = sp_ ? sp_.top : gt; // the same pick as on Today
+    const top = F?.proj ? pickTop(F, S.set.drawGap ?? 10) : null; // same rule as the Decode page
     const res = typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS.find(r => r.id === p.id) : null, cur = G.home.name === g.home.name && G.away.name === g.away.name && G.date === g.date;
     const live = t <= now && t > now - 2.5 * 3600e3 && !res;
     const when = res ? `<span class="pk-ft">${res.h}–${res.a} FT</span>` : live ? '<span class="pk-live">Live</span>' : `<span>${todayTime(t)}</span>`;
     const won = res && top ? (res.h > res.a ? 'home' : res.h < res.a ? 'away' : 'draw') === top : null;
-    const pick = !F ? '<span class="pk-pick muted">Decoding…</span>' : top ? `<span class="pk-pick${F.lean ? ' lean' : ''}${won === true ? ' ok' : won === false ? ' no' : ''}">${won === true ? '✓ ' : won === false ? '✗ ' : ''}<i>${mixedOf(F) && !sp_ ? 'Pass, ' : ''}${esc(F.labels[top].replace(/ win$/, ''))}</i><b>${Math.round((sp_ ? sp_.share : F.proj[top]) * 100)}%</b></span>` : '<span class="pk-pick muted">Not decoded yet</span>';
+    const pick = !F ? '<span class="pk-pick muted">Decoding…</span>' : top ? `<span class="pk-pick${F.lean ? ' lean' : ''}${won === true ? ' ok' : won === false ? ' no' : ''}">${won === true ? '✓ ' : won === false ? '✗ ' : ''}<i>${mixedOf(F) ? 'Pass, ' : ''}${esc(F.labels[top].replace(/ win$/, ''))}</i><b>${Math.round(F.proj[top] * 100)}%</b></span>` : '<span class="pk-pick muted">Not decoded yet</span>';
     const tm = side => `<span class="pk-tm">${todayLogo(sp, G[side].name, 'pk-logo')}<b>${esc(G[side].name)}</b></span>`;
     return `<button type="button" class="pk-card${cur ? ' on' : ''}" data-load="${esc(p.id)}" aria-pressed="${cur}">
       <span class="pk-top">${isFootball(sp) ? `<span class="pk-lg">${esc(SPORTS[sp].label)}</span>` : `<span class="pk-lg">${esc(SPORTS[sp]?.label || sp)}</span>`}${when}</span>
@@ -10043,8 +9777,8 @@ function renderTracker() {
   LW = ruleWeightsOf(learn()); // the weights in use: every sport together
   const st = learn(sel === 'all' ? undefined : PK), conf = S.set.ruleConf !== false;
   const mr = $('myRec'); if (mr && typeof myRecordHTML === 'function') mr.innerHTML = myRecordHTML(sel);
-  const swBox = $('swRec'); if (swBox) swBox.innerHTML = spRecordHTML(sel) + swRecordHTML(sel) + rulesRecordHTML(sel);
-  const done = PK.filter(p => p.result), leaned = done.filter(p => p.lean), hits = leaned.filter(p => spTracked(p) === p.result).length;
+  const swBox = $('swRec'); if (swBox) swBox.innerHTML = swRecordHTML(sel) + rulesRecordHTML(sel);
+  const done = PK.filter(p => p.result), leaned = done.filter(p => p.lean), hits = leaned.filter(p => p.lean === p.result).length;
   const sp = PK.filter(p => p.scorer && p.scored != null), sh = sp.filter(p => p.scored).length;
   $('kpis').innerHTML = [[leaned.length ? `${hits} of ${leaned.length}` : '–', 'Picks right'], [sp.length ? `${sh} of ${sp.length}` : '–', 'Scorer picks right']]
     .map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
@@ -10056,7 +9790,7 @@ function renderTracker() {
   const shown = trShowAll ? PK : PK.slice(0, 10);
   $('trEdit').textContent = trEditing ? 'Done' : 'Edit results'; $('trAll').hidden = trShowAll || PK.length <= 10;
   $('histHd').innerHTML = `<tr>${(trEditing ? ['Date', 'Match', 'Pick', 'Scorer pick', 'Score pick', 'Result', 'Scored?', ''] : ['Date', 'Match', 'Pick', '']).map(x => `<th>${x}</th>`).join('')}</tr>`;
-  if (!trEditing) { $('hist').innerHTML = shown.map(p => `<tr><td style="white-space:nowrap">${esc(nice(p.date).replace(/ \d{4}$/, ''))}</td><td>${esc(p.home)} vs ${esc(p.away)}</td><td>${p.lean ? esc(p.labels[spTracked(p)].replace(/ win$/, '')) : '<span class="muted">Pass</span>'}</td><td>${!p.lean || !p.result ? '' : spTracked(p) === p.result ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>'}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">No picks yet.</td></tr>'; return; }
+  if (!trEditing) { $('hist').innerHTML = shown.map(p => `<tr><td style="white-space:nowrap">${esc(nice(p.date).replace(/ \d{4}$/, ''))}</td><td>${esc(p.home)} vs ${esc(p.away)}</td><td>${p.lean ? esc(p.labels[p.lean].replace(/ win$/, '')) : '<span class="muted">Pass</span>'}</td><td>${!p.lean || !p.result ? '' : p.lean === p.result ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>'}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">No picks yet.</td></tr>'; return; }
   $('hist').innerHTML = shown.map(p => `<tr><td style="white-space:nowrap">${esc(p.date)}</td><td>${esc(p.home)} vs ${esc(p.away)}</td><td>${p.lean ? esc(p.labels[p.lean]) + (p.proj ? ` <span class="muted small">${pc(p.proj[p.lean])}</span>` : '') : '<span class="muted">No pick</span>'}</td><td>${esc(p.scorer || '–')}</td><td style="white-space:nowrap">${esc(p.scorePick || '–')}${p.scorePick ? `<input data-final="${esc(p.id)}" value="${esc(p.finalScore || '')}" placeholder="Final" aria-label="Final score" style="width:72px;min-height:36px;margin-left:6px;padding:4px 6px">` : ''}</td>
     <td class="res">${p.outs.map(o => `<button data-pick="${esc(p.id)}" data-r="${o}" class="${p.result === o ? 'on' : ''}" title="${esc(p.labels[o])}">${short3[o]}</button>`).join('')}</td>
     <td class="res">${p.scorer ? `<button data-pick="${esc(p.id)}" data-r="yes" class="${p.scored === true ? 'on' : ''}">Yes</button><button data-pick="${esc(p.id)}" data-r="no" class="${p.scored === false ? 'on' : ''}">No</button>` : ''}</td>
@@ -11389,7 +11123,7 @@ function lvCard(r) {
   let state = '';
   if (pk && !pre) state = fin ? (now === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>')
     : `<span class="lv-trk ${now === pk.top ? 'ok' : 'no'}">${now === pk.top ? 'On track' : 'Not yet'}</span>`;
-  const pick = pk ? `<div class="lv-pick"><span class="td-k">${pk.site ? pk.site.strong ? 'Strong pick' : 'Pick' : pickWord(pk.F)}</span><b>${esc(pk.label)}</b>${fin ? '' : `<span class="td-pc">${Math.round(pk.share * 100)}%</span>`}${state}</div>` : '';
+  const pick = pk ? `<div class="lv-pick"><span class="td-k">${pickWord(pk.F)}</span><b>${esc(pk.label)}</b>${fin ? '' : `<span class="td-pc">${Math.round(pk.share * 100)}%</span>`}${state}</div>` : '';
   const num = (v, lead) => pre ? '' : `<b class="lv-num${lead ? ' lead' : ''}">${v}</b>`;
   const tag = x ? 'button type="button"' : 'div', end = x ? 'button' : 'div';
   return `<${tag} class="lv-card${on ? ' is-on' : ''}${fin ? ' is-ft' : ''}${x ? ' is-dec' : ''}"${x ? ` data-lv-open="${esc(x.p.id)}"` : ''}>
@@ -11678,7 +11412,7 @@ function dxVerdictHTML(R, c) {
       <b class="num" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b></button>`; }).join('');
   const leg = order.map(o => `<span class="dx-lg" style="--c:${OC[o]}"><i></i>${esc(R.outcomes[o].label)}</span>`).join('');
   return `<div class="dx-verdict">
-    <div class="h-stat dx-pick"><span class="dx-k">${lead ? gemWord() : 'Pass'}</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
+    <div class="h-stat dx-pick"><span class="dx-k">${pickWord({ outs: R.outs, pass: !lead })}</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
     <div class="dx-bar" role="group" aria-label="Share of the decode">${seg}</div>
     <div class="dx-legend">${leg}</div>
   </div>`;
@@ -11688,7 +11422,7 @@ function dxWhyHTML(R) {
   const o = R.lean || R.ranked[0], x = R.outcomes[o];
   const ms = mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 2); if (!ms.length) return '';
   const line = m => { const h = mHits(m)[0]; return `<li><span class="dw-n num">${nb(m.e.n)}</span><span><b>${esc(m.e.t)}</b>${h ? `<small>${dxHit(h)}</small>` : ''}</span></li>`; };
-  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? gemWord() === 'Pick' ? 'this pick' : `gematria picks ${esc(x.label.replace(/ win$/, ''))}` : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}</ol><button type="button" class="dw-more" data-dtab-go="why">All links</button></section>`;
+  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}</ol><button type="button" class="dw-more" data-dtab-go="why">All links</button></section>`;
 }
 /* ---------- Checks on the pick (More tab): why it is a pass, how far ahead, weighted totals, ciphers, swaps, key numbers ---------- */
 function dxChecks(R) {
@@ -12652,7 +12386,7 @@ function tmWhy(el) {
     ${row('One source on several numbers', x => tmN(x.web || 0))}${O.some(([, x]) => x.peak) ? row('Peak links, counted again', x => tmN(x.peak || 0)) : ''}
     ${row('Total strength', (x, v, o) => tmN(mix[k.indexOf(o)]), 'sum')}${row('What chance alone gives', x => tmN(x.mu))}${row('Above chance', x => `${x.C >= x.mu ? '+' : ''}${x.mu > 0 ? Math.round((x.C / x.mu - 1) * 100) : 0}%`)}
     ${row('Share', x => pc(x.proj), 'sum')}</tbody></table></div>
-    <h3>${decNow().lean ? `${gemWord()}: ${esc(decNow().outcomes[decNow().lean].label)}` : 'Pass'}</h3><p class="tm-note">${decNow().doubts?.length ? `${decNow().tired ? '' : 'Close call: '}${esc(decNow().doubts.join(', '))}.` : 'It is ahead on every check the decode makes.'}</p>
+    <h3>${decNow().lean ? `Pick: ${esc(decNow().outcomes[decNow().lean].label)}` : 'Pass'}</h3><p class="tm-note">${decNow().doubts?.length ? `${decNow().tired ? '' : 'Close call: '}${esc(decNow().doubts.join(', '))}.` : 'It is ahead on every check the decode makes.'}</p>
     ${O.map(([o, x]) => `<h3 style="color:${OC[o]}">${esc(x.label)}: top 7 links</h3><div class="tm-tw"><table class="tm-t"><tbody>${mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 7).map(m => `<tr><td class="r">${tmN(mPts(m))}</td><td><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 2).map(dxHit).join('<br>')}</small></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`;
 }
 
@@ -12746,7 +12480,7 @@ function tmBoard(el) {
     ${lgs.length > 1 ? `<div class="lm-f"><span>League</span><div class="pk-chips" role="group" aria-label="League">${['all', ...lgs].map(l => `<button type="button" class="pk-chip" data-tm-lg="${l}" aria-pressed="${TM.lg === l}">${esc(l === 'all' ? 'All' : SPORTS[l]?.label || l)}</button>`).join('')}</div></div>` : ''}</div>
     <div class="tm-scroll tm-pad">${graded.length ? `<p class="tm-note">Closest result was right in ${hit} of ${graded.length} finished games.</p>` : ''}${rows.length ? `<div class="tm-tw"><table class="tm-t"><thead><tr>${th('time', 'Time')}${th('match', 'Match')}${th('pick', 'Pick')}${th('share', 'Share', 'r')}${rows.some(a => a.sw) ? th('sw', 'Strong winner') : ''}${th('best', 'Strongest link')}${graded.length || rows.some(a => a.r) ? th('res', 'Result') : ''}</tr></thead><tbody>${rows.map(a => `<tr>
       <td>${todayTime(a.x.t)}</td><td><button type="button" class="open" data-today="${esc(a.x.p.id)}">${esc(a.g.home.name)} vs ${esc(a.g.away.name)}</button>${a.g.sport === 'nhl' ? ['home', 'away'].filter(s => GE.playedYesterday(a.g)[s]).map(s => `<small>${esc(a.g[s].name)} played the day before</small>`).join('') : ''}</td>
-      <td>${a.pk ? `${esc(a.pk.label)}<small>${a.pk.site ? a.pk.site.by === 'model' ? 'by the model' : 'by gematria' : a.pk.lean ? 'Pick' : 'Pass'}</small>` : 'Not decoded'}</td><td class="r">${a.pk ? pc(a.pk.share) : ''}</td>
+      <td>${a.pk ? `${esc(a.pk.label)}<small>${a.pk.lean ? 'Pick' : 'Pass'}</small>` : 'Not decoded'}</td><td class="r">${a.pk ? pc(a.pk.share) : ''}</td>
       ${rows.some(b => b.sw) ? `<td>${a.sw ? `${esc(a.sw.top === 'draw' ? 'Draw' : a.g[a.sw.top].name)}<small>${pc(a.sw.share)}${a.sw.sure ? ', strong' : ''}</small>` : ''}</td>` : ''}
       <td class="lk">${a.best ? `${esc(a.best.t)}<small>${esc(cap(a.best.hit))}</small>` : '<small>Reading…</small>'}</td>
       ${graded.length || rows.some(b => b.r) ? `<td>${a.r ? `${a.r.h}-${a.r.a}${a.pk ? `<small class="${a.pk.top === a.won ? 'tm-ok">Right' : 'tm-no">Wrong'}</small>` : ''}` : ''}</td>` : ''}</tr>`).join('')}</tbody></table></div>` : '<p class="tm-note">No games on this day.</p>'}</div>`;
@@ -13828,18 +13562,17 @@ function watchHeadline() {
 }
 ;
 /* js/app/strong.js */
-/* ---------- Strong winner (NHL, NBA and football): a plain reading next to the decode, with no gematria in it ----------
+/* ---------- Strong winner (NHL and football): a plain reading next to the decode, with no gematria in it ----------
    tools/strong.py rates every team from final scores (team strength, goal difference, record, who played yesterday,
-   home ice, shots, goalie and lineup) and saves the home team's share of each prepared match before the start (js/data/strong.js). A winner is
-   called strong only from 65%. In the NHL and NBA it also leads the pick (site-pick.js); the decode's own shares, pick and record stay apart.
+   home ice) and saves the home team's share of each prepared match before the start (js/data/strong.js). A winner is
+   named only from 65%. It never touches the decode, its shares, its picks or its record.
    Football works the same way from tools/strong_football.py (js/data/strong-football.js: home, draw and away shares). */
-const SW_SURE = 0.65, SW_TEST = { k: 792, n: 1122 }; // NHL, 2023-24 to 23 Dec 2026, each season tested with weights learned from the others
-const SWN_TEST = { k: 1731, n: 2239 }; // NBA, 2023-24 to 23 Dec 2026, each season tested with weights learned from the others
+const SW_SURE = 0.65, SW_TEST = { k: 347, n: 495 }; // 2023-24 to 2025-26, each season tested with weights learned from the other two
 const SWF_TEST = { k: 1355, n: 1863 }; // football, six leagues, 2021-22 to 2025-26, each season tested with weights learned from the other four
 function swRead(id) {
   const f = typeof SWF_DATA === 'object' ? SWF_DATA.games[id] : null;
   if (f) { const share = Math.max(...f.p); return { top: ['home', 'draw', 'away'][f.p.indexOf(share)], share, sure: share >= SW_SURE, saved: !!f.at }; }
-  const x = (typeof SW_DATA === 'object' && SW_DATA.games[id]) || (typeof SWN_DATA === 'object' && SWN_DATA.games[id]) || null; if (!x) return null;
+  const x = typeof SW_DATA === 'object' ? SW_DATA.games[id] : null; if (!x) return null;
   const top = x.p >= 0.5 ? 'home' : 'away', share = Math.max(x.p, 1 - x.p);
   return { top, share, sure: share >= SW_SURE, saved: !!x.at };
 }
@@ -13851,8 +13584,6 @@ function swCardHTML(x, pk) {
   return `<div class="td-sr td-sw"><span class="td-k">Strong winner</span><b>${esc(g[r.top]?.name || g[r.top])}</b><span class="td-pc">${Math.round(r.share * 100)}%</span></div>`;
 }
 function swDecodeHTML(R, g) {
-  const own = presetOf(g), s = own && R?.outs && sitePick(own, spGem(R));
-  if (s) return `<div class="h-stat sr-stat"><dt>${s.strong ? 'Strong pick' : 'Pick'}</dt><dd>${esc(g[s.top].name)} <span class="num">${pc(s.share)}</span></dd></div><p class="muted">${esc(spWhy(s, o => g[o].name))}</p>`;
   if (g.sport !== 'nhl' && !isFootball(g.sport)) return '';
   const p = PRESETS.find(p => p.game?.date === g.date && p.game.home?.name === g.home?.name && p.game.away?.name === g.away?.name), r = p && swRead(p.id); if (!r?.sure) return '';
   const name = esc(g[r.top].name), pct = Math.floor(r.share * 100 + (r.sure ? 0.5 : 0));
@@ -13861,8 +13592,7 @@ function swDecodeHTML(R, g) {
 // its own track record: picks saved before the start, then the season so far and the test seasons
 function swRecordHTML(sport) {
   const all = !sport || sport === 'all', out = [];
-  if ((all || sport === 'nhl') && typeof SW_DATA === 'object') out.push(swTable('NHL', SW_DATA, SW_TEST, '22 Dec 2026', 'Seasons 2023-24 to 23 Dec 2026'));
-  if ((all || sport === 'nba') && typeof SWN_DATA === 'object') out.push(swTable('NBA', SWN_DATA, SWN_TEST, '27 Dec 2026', 'Seasons 2023-24 to 23 Dec 2026'));
+  if ((all || sport === 'nhl') && typeof SW_DATA === 'object') out.push(swTable('NHL', SW_DATA, SW_TEST, '22 Dec 2026', 'Seasons 2023-24 to 2025-26'));
   if ((all || isFootball(sport)) && typeof SWF_DATA === 'object') out.push(swTable('football', SWF_DATA, SWF_TEST, '24 Dec 2026', 'Seasons 2021-22 to 2025-26'));
   return out.join('');
 }
@@ -13871,12 +13601,12 @@ function swTable(name, data, test, from, seasons) {
   for (const id of Object.keys(data.games)) {
     const r = swRead(id); if (!r.sure || !r.saved) continue;
     let t = res.get(id); const L = typeof LIVE === 'object' && LIVE[id]; if (!t && L?.state === 'post') t = { h: L.hs, a: L.as };
-    if (!t || (name !== 'football' && t.h === t.a)) continue; n++; if ((t.h > t.a ? 'home' : t.a > t.h ? 'away' : 'draw') === r.top) k++;
+    if (!t || (name === 'NHL' && t.h === t.a)) continue; n++; if ((t.h > t.a ? 'home' : t.a > t.h ? 'away' : 'draw') === r.top) k++;
   }
   const s = data.season, row = (l, k, n) => `<tr><td>${l}</td><td class="num"><b>${n ? `${k} of ${n}` : 'None yet'}</b></td><td class="num">${n ? Math.round(k / n * 100) + '%' : ''}</td></tr>`;
   return `<details class="more"><summary>Strong winner, ${name}</summary><div class="more-in">
     <div class="scroll"><table class="my-t"><thead><tr><th>Picks at 65% or more</th><th>Right</th><th></th></tr></thead><tbody>
-      ${row(`Saved before the start, from ${from}`, k, n)}${row(name !== 'football' ? `This season, every ${name} game` : 'This season, all six leagues', s.k, s.n)}${row(seasons, test.k, test.n)}</tbody></table></div></div></details>`;
+      ${row(`Saved before the start, from ${from}`, k, n)}${row(name === 'NHL' ? 'This season, every NHL game' : 'This season, all six leagues', s.k, s.n)}${row(seasons, test.k, test.n)}</tbody></table></div></div></details>`;
 }
 // the official picks counted apart for each set of rules (js/data/rules.js), so a rule change never hides in one total
 function rulesRecordHTML(sport) {
@@ -13887,56 +13617,7 @@ function rulesRecordHTML(sport) {
   }
   const rows = [...new Set([RULES.v, ...by.keys()])].sort((a, b) => b - a).map(v => { const [k, n] = by.get(v) || [0, 0], w = RULES.log.find(x => x.v === v);
     return `<tr><td>${v ? `Version ${v}${w ? `, from ${new Date(w.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}` : 'Before versions, rules changed often'}</td><td class="num"><b>${n ? `${k} of ${n}` : 'None yet'}</b></td><td class="num">${n ? Math.round(k / n * 100) + '%' : ''}</td></tr>`; });
-  return `<details class="more"><summary>Gematria picks by rules version</summary><div class="more-in"><div class="scroll"><table class="my-t"><thead><tr><th>Rules</th><th>Top pick right</th><th></th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div></details>`;
-}
-;
-/* js/app/site-pick.js */
-/* ---------- The pick (NHL and NBA): the model leads, the gematria decides the even games ----------
-   The model (tools/strong.py, tools/strong_nba.py) saves its share before the start and follows lineups and injuries until an hour before it. From 52% its team is the pick; under
-   52% it can't separate the teams, and the decode decides. The decode itself is untouched: its shares, links, stories and
-   its own pick stay on the Match page, and its record is counted apart. Football and games started before SP_SINCE keep the decode's pick.
-   Tested on 3,936 NHL games of 2023-24 to 2025-26: this way 56.1%, the decode alone 50.4%, the model alone 57.2%
-   (the model of 27 Dec 2026 without lineups; with them it is right in 58.8% on its own, tools/train_models.py). */
-const SP_SINCE = Date.parse('2026-12-27T19:55:00Z'), SP_EVEN = 0.52;
-const spOn = (p, t = todayKick(p)) => !!p && ['nhl', 'nba'].includes(p.game?.sport) && t >= SP_SINCE;
-// gem = { top, share } of the decode. Returns the pick, who made it (model or gematria) and both readings; null when only the decode picks
-function sitePick(p, gem) {
-  const t = todayKick(p); if (!spOn(p, t)) return null;
-  const m = swRead(p.id), ok = m && (m.saved || t > Date.now()) ? m : null; // a share worked out after the start never counts
-  return ok && ok.share >= SP_EVEN ? { top: ok.top, share: ok.share, by: 'model', strong: ok.sure, gem, model: ok } : { ...gem, by: 'gematria', strong: false, gem, model: ok };
-}
-const spGem = X => ({ top: X.lean || X.ranked[0], share: X.outcomes[X.lean || X.ranked[0]].proj });
-// one line that says who decided and what the other side reads
-function spWhy(s, name) {
-  if (s.by === 'model') return `The model decided: team strength, form, lineup, rest and home advantage. Gematria ${s.gem.top === s.top ? 'agrees' : `says ${name(s.gem.top)}, ${pc(s.gem.share)}`}.`;
-  return s.model ? `The model has this game even (${name(s.model.top)} ${pc(s.model.share)}), so the gematria decided.` : 'Gematria pick for now. The model reads this game once both teams have finished their earlier ones.';
-}
-// the Track record list: the pick of a finished prepared match (seeded rows only; your own saved picks stay as they are)
-function spTracked(row) {
-  const id = String(row.id).startsWith('seed-') ? row.id.slice(5) : '', O = id && typeof OFFICIAL === 'object' ? OFFICIAL[id] : null, p = O?.proj && Date.parse(O.kick) >= SP_SINCE ? PRESETS.find(q => q.id === id) : null;
-  const s = p && sitePick(p, { top: pickTop(O, 10), share: O.proj[pickTop(O, 10)] }); return s ? s.top : row.lean;
-}
-// who picks best: the site's pick, the model and the gematria on the same finished games
-function spRecordHTML(sport) {
-  const res = new Map((typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS : []).map(r => [r.id, r])), out = [];
-  for (const sp of ['nhl', 'nba']) {
-    if (sport && sport !== 'all' && sport !== sp) continue; const c = { site: [0, 0], strong: [0, 0], model: [0, 0], gem: [0, 0], even: [0, 0] };
-    for (const p of PRESETS) {
-      if (p.game?.sport !== sp || !res.has(p.id) || !spOn(p)) continue; const O = typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null, r = res.get(p.id); if (!O?.proj || r.h === r.a) continue;
-      const g = pickTop(O, 10), s = sitePick(p, { top: g, share: O.proj[g] }), won = r.h > r.a ? 'home' : 'away', add = (k, top) => { c[k][1]++; c[k][0] += top === won; };
-      add('site', s.top); add('gem', g); if (s.model) add('model', s.model.top); if (s.strong) add('strong', s.top); if (s.by === 'gematria') add('even', s.top);
-    }
-    const row = (l, [k, n]) => `<tr><td>${l}</td><td class="num"><b>${n ? `${k} of ${n}` : 'None yet'}</b></td><td class="num">${n ? Math.round(k / n * 100) + '%' : ''}</td></tr>`;
-    out.push(`<details class="more" open><summary>Who picks best, ${sp.toUpperCase()}</summary><div class="more-in"><div class="scroll"><table class="my-t"><thead><tr><th>From 27 Dec 2026, saved before the start</th><th>Right</th><th></th></tr></thead><tbody>
-      ${row('The pick', c.site)}${row('Strong picks, 65% or more', c.strong)}${row('Model alone', c.model)}${row('Gematria alone', c.gem)}${row('Even games, decided by gematria', c.even)}</tbody></table></div>${spMissHTML(sp)}</div></details>`);
-  }
-  return out.join('');
-}
-// groups of this season's games where the model is clearly worse than its own shares promise (worked out every day by the model's script)
-function spMissHTML(sp) {
-  const G = (sp === 'nba' ? typeof SWN_DATA === 'object' && SWN_DATA : typeof SW_DATA === 'object' && SW_DATA)?.season?.groups; if (!G) return '';
-  const bad = Object.entries(G).filter(([, [n, k, e]]) => n >= 20 && (k - e) / Math.sqrt(e * (1 - e / n)) < -1.6);
-  return `<p class="muted">${bad.length ? `The model misses more than it should this season: ${bad.map(([l, [n, k, e]]) => `${l.toLowerCase()} (${k} of ${n}, ${Math.round(e)} expected)`).join('; ')}.` : 'The model misses about as often as it should in every group of games this season.'}</p>`;
+  return `<details class="more"><summary>Official picks by rules version</summary><div class="more-in"><div class="scroll"><table class="my-t"><thead><tr><th>Rules</th><th>Top pick right</th><th></th></tr></thead><tbody>${rows.join('')}</tbody></table></div></div></details>`;
 }
 ;
 /* js/app/today.js */
@@ -13961,8 +13642,7 @@ function todayGames() {
 function todayPick(x) { // your settings' pick (mypicks.js) when there is one, else the official one
   const O = x.F?.proj ? x.F : null, M = typeof MY === 'object' && MY[x.p.id]?.proj && !(O && MY[x.p.id].late) ? MY[x.p.id] : null, F = M || O; if (!F) return null;
   const top = pickTop(F, M ? S.set.drawGap ?? 10 : 10), otop = O && pickTop(O, 10);
-  const s = sitePick(x.p, { top, share: F.proj[top] }), t = s ? s.top : top; // NHL and NBA: the model leads, the decode decides the even games
-  return { top: t, label: F.labels[t].replace(/ win$/, ''), share: s ? s.share : F.proj[top], site: s, gem: { top, share: F.proj[top] }, lean: F.lean, score: F.scorePick, scorer: F.scorer, F, mine: !!M,
+  return { top, label: F.labels[top].replace(/ win$/, ''), share: F.proj[top], lean: F.lean, score: F.scorePick, scorer: F.scorer, F, mine: !!M,
     offLabel: M && O && otop !== top ? O.labels[otop].replace(/ win$/, '') : '' };
 }
 function todayLogo(sp, n, cls) { const u = teamLogo(sp, n); return u ? `<img class="${cls}" src="${u}" alt="" decoding="async" onerror="this.remove()">` : `<span class="${cls} td-mono">${esc((n || '?').slice(0, 1))}</span>`; }
@@ -14030,31 +13710,30 @@ const dkLinks = (o, n) => { const seen = new Set(); return mByPts(DK.X.outcomes[
 function dkMain() {
   const el = $('dkMain'), p = dkPreset(DK.id); if (!el) return; if (!p) { el.innerHTML = ''; return; }
   const g = p.game, sp = g.sport || 'epl', x = { p, t: todayKick(p), F: typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null }, X = DK.X, pk = todayPick(x), r = dkResult(x);
-  const outs = X?.outs || pk?.F.outs || ['home', 'away'], proj = o => site?.by === 'model' ? (o === site.top ? site.share : 1 - site.share) : X ? X.outcomes[o].proj : pk?.F.proj[o], site = X ? sitePick(p, spGem(X)) : pk?.site, top = site ? site.top : X ? X.lean || X.ranked[0] : pk?.top, lean = site ? site.top : X ? X.lean : pk && !mixedOf(pk.F) ? pk.top : null;
-  pickInk(X && !site ? X : pk || X ? { outs, lean, ranked: [top] } : null);
+  const outs = X?.outs || pk?.F.outs || ['home', 'away'], proj = o => X ? X.outcomes[o].proj : pk?.F.proj[o], top = X ? X.lean || X.ranked[0] : pk?.top, lean = X ? X.lean : pk && !mixedOf(pk.F) ? pk.top : null;
+  pickInk(X || (pk && { outs, lean, ranked: [top] }));
   const pct = o => proj(o) == null ? '' : `<b class="num" style="color:var(--${o})">${pc(proj(o))}</b>`;
   const tm = sd => `<div class="dk-tm">${todayLogo(sp, g[sd].name, 'dk-logo')}<div><span>${esc(g[sd].name)}${tiredMark(g, sd)}</span>${pct(sd)}</div></div>`;
   const mid = r ? `<span>${esc(r.txt)}</span><b class="num">${r.hs}–${r.as}</b>` : `<span>${todayDay(x.t)}</span><b class="num">${todayTime(x.t)}</b>`;
   const order = ['home', 'draw', 'away'].filter(o => outs.includes(o)), name = o => o === 'draw' ? 'Draw' : g[o].name;
   const bar = proj('home') == null ? '' : `<div class="dk-bar" role="img" aria-label="${esc(order.map(o => `${name(o)} ${pc(proj(o))}`).join(', '))}">${order.map(o => `<i style="flex:${proj(o)};background:var(--${o})"></i>`).join('')}</div>${outs.includes('draw') ? `<p class="dk-draw">Draw ${pc(proj('draw'))}</p>` : ''}`;
   const won = r?.fin && pk ? dkWon(r, pk.F) : null, over = won && lean ? (won === lean ? '<span class="ok">Right</span>' : '<span class="no">Missed</span>') : '';
-  const head = !top ? '' : lean ? `${site?.strong ? 'Strong pick' : 'Pick'}: ${esc(name(lean))} ${over}` : 'Pass';
-  const why = site ? spWhy(site, name) : [lean && outs.includes('draw') && lean !== 'draw' && proj('draw') > proj(lean) ? `Close call: the draw has ${pc(proj('draw'))}, but needs a 10-point lead to be the pick.` : X?.tired ? `${X.doubts[0]}.` : X?.doubts?.length && (lean ? `Close call: ${X.doubts[0]}.` : cap(X.doubts.join(', ')) + '.'),
+  const head = !top ? '' : lean ? `Pick: ${esc(name(lean))} ${over}` : 'Pass';
+  const why = [lean && outs.includes('draw') && lean !== 'draw' && proj('draw') > proj(lean) ? `Close call: the draw has ${pc(proj('draw'))}, but needs a 10-point lead to be the pick.` : X?.tired ? `${X.doubts[0]}.` : X?.doubts?.length && (lean ? `Close call: ${X.doubts[0]}.` : cap(X.doubts.join(', ')) + '.'),
     lean && isFootball(sp) && 'Football picks are on trial: they have not beaten guessing yet.'].filter(Boolean).join(' ');
   const main = `<div class="dk-vs">${tm('home')}<div class="dk-mid">${mid}</div>${tm('away')}</div>${bar}<div class="dk-pick"><h2>${head}</h2>${why ? `<p>${esc(why)}</p>` : ''}</div>`;
   if (!X) { el.innerHTML = `<section class="dk-p">${main}<div class="skel" aria-label="Decoding"><i></i><i></i><i></i></div></section><aside class="dk-p"><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></aside>`; return; }
   el.innerHTML = dkWith(() => {
-    const c = cfg(), s = X.scorerPick, opp = X.ranked.find(o => o !== top), past = X.tired || site?.by === 'model' ? null : dxPastStat(X), sw = !site && (isFootball(sp) || sp === 'nhl') ? swRead(p.id) : null, mn = moneyOn(top);
-    const score = X.scorePick && top !== spGem(X).top ? (X.scoresAll || []).find(q => q.o === top) : X.scorePick;
-    const kv = [score && ['Predicted score', esc(score.label)], past?.top.n && ['Similar games won', `${pc(past.top.k / past.top.n)} of ${past.top.n.toLocaleString()}`], mn != null && [`Money on ${esc(name(top))}`, mn + '%'],
+    const c = cfg(), s = X.scorerPick, opp = X.ranked.find(o => o !== top), past = X.tired ? null : dxPastStat(X), sw = isFootball(sp) || sp === 'nhl' ? swRead(p.id) : null, mn = moneyOn(top);
+    const kv = [X.scorePick && ['Predicted score', esc(X.scorePick.label)], past?.top.n && ['Similar games won', `${pc(past.top.k / past.top.n)} of ${past.top.n.toLocaleString()}`], mn != null && [`Money on ${esc(name(top))}`, mn + '%'],
       sw?.sure && ['Strong winner', `${esc(name(sw.top))}, ${Math.round(sw.share * 100)}%`]].filter(Boolean);
     const L = dkLinks(top, 4), A = opp && dkLinks(opp, 2);
     const side = sd => { const ps = (X.scorers || []).filter(q => q.side === sd).sort((a, b) => b.pct - a.pct).slice(0, 5); return ps.length ? `<div><h2>${esc(g[sd].name)} scorers</h2>${ps.map(q => `<button type="button" class="dk-pl" data-dk-pl="${esc(q.name)}" style="--c:${s === q ? 'var(--pick)' : 'var(--side-1)'}"><span class="num">${esc((DK.g.people || []).find(z => z.name === q.name)?.jersey ?? '')}</span><span>${esc(q.name)}</span><i><u style="width:${Math.round(q.pct * 100)}%"></u></i><span class="num">${Math.round(q.pct * 100)}</span></button>`).join('')}</div>` : ''; };
     const H = side('home'), W = side('away');
-    return `<section class="dk-p">${main}${L ? `<h3>${site?.by === 'model' ? 'Codes for' : 'Why'} ${esc(name(top))}${lean ? '' : ' leads'}</h3><ul class="dk-l">${L}</ul><button type="button" class="link" data-dk-go="why">All links</button>` : ''}</section>
+    return `<section class="dk-p">${main}${L ? `<h3>Why ${esc(name(top))}${lean ? '' : ' leads'}</h3><ul class="dk-l">${L}</ul><button type="button" class="link" data-dk-go="why">All links</button>` : ''}</section>
       <aside class="dk-p">${c.stat ? `<h3>${sp === 'nba' ? 'Top scorer' : 'Likely scorer'}</h3>${s ? `<button type="button" class="dk-sc" data-dk-pl="${esc(s.name)}">${esc(s.name)}</button><p>${esc(g[s.side]?.name || '')}</p>` : '<p>No clear pick</p>'}` : ''}
         ${kv.length ? `<dl>${kv.map(([k, v]) => `<div><dt>${k}</dt><dd class="num">${v}</dd></div>`).join('')}</dl>` : ''}
-        ${A ? `<h3>${site?.by === 'model' ? 'Codes for' : 'For'} ${esc(name(opp))}</h3><ul class="dk-l">${A}</ul>` : ''}
+        ${A ? `<h3>For ${esc(name(opp))}</h3><ul class="dk-l">${A}</ul>` : ''}
         <button type="button" class="pri dk-cta" data-dk-go="story">Read the full story</button></aside>
       ${H || W ? `<section class="dk-p dk-w">${H}${W}</section>` : ''}`;
   });
@@ -14191,7 +13870,7 @@ function myRecordHTML(sport) {
   const diff = all.filter(x => x.off && myTop(x.e) !== x.off.top);
   const row = (l, a, b) => `<tr><td>${l}</td><td class="num"><b>${a}</b></td><td class="num muted">${b}</td></tr>`;
   const of = (k, m) => m ? `${k} of ${m}` : '–';
-  return `<details class="more"><summary>Your settings against the official gematria picks</summary><div class="more-in">
+  return `<details class="more"><summary>Your settings against the official picks</summary><div class="more-in">
     <p class="muted small">Today's picks made with your settings, frozen at kickoff, on ${n} finished game${n === 1 ? '' : 's'} in this browser.</p>
     <div class="scroll"><table class="my-t"><thead><tr><th></th><th>Your settings</th><th>Official</th></tr></thead><tbody>
       ${row('Top pick won', of(top, n), of(otop, both.length))}${row('Clear leans won', of(lh, ln.length), of(olh, oln.length))}${row('Scorer pick scored', of(sh, sc.length), of(osh, osc.length))}</tbody></table></div>
