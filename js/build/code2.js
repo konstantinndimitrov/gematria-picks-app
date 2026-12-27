@@ -1261,6 +1261,7 @@ const OFFICIALS = {
 "vegas-golden-knights-carolina-hurricanes-2026-12-21": [["Tom Chmielewski", "Referee", 18], ["Graham Skilliter", "Referee", 24], ["Brandon Gawryletz", "Linesman", 64], ["Kiel Murchison", "Linesman", 79]],
 "vegas-golden-knights-new-york-islanders-2026-12-18": [["Trevor Hanson", "Referee", 14], ["Riley Brace", "Referee", 49], ["Libor Suchanek", "Linesman", 60], ["Ryan Jackson", "Linesman", 84]],
 "vegas-golden-knights-san-jose-sharks-2026-12-16": [["Wes McCauley", "Referee", 4], ["Eric Furlatt", "Referee", 27], ["Libor Suchanek", "Linesman", 60], ["Brandon Gawryletz", "Linesman", 64]],
+"washington-capitals-columbus-blue-jackets-2026-12-26": [["Jon McIsaac", "Referee", 2], ["Kelly Sutherland", "Referee", 11], ["Libor Suchanek", "Linesman", 60], ["Jeremy Faucher", "Linesman", 97]],
 "washington-capitals-detroit-red-wings-2026-12-17": [["Tom Chmielewski", "Referee", 18], ["Carter Sandlak", "Referee", 29], ["Julien Fournier", "Linesman", 56], ["Shawn Oliver", "Linesman", 66]],
 "washington-capitals-st-louis-blues-2026-12-19": [["Chris Rooney", "Referee", 5], ["Justin Kea", "Referee", 36], ["James Tobias", "Linesman", 61], ["Matt MacPherson", "Linesman", 83]],
 "winnipeg-jets-dallas-stars-2026-12-19": [["Pierre Lambert", "Referee", 25], ["Alex Lepkowski", "Referee", 44], ["Joe Mahon", "Linesman", 89], ["David Brisebois", "Linesman", 96]],
