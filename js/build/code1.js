@@ -414,13 +414,14 @@ function analyze(g, s) {
       spanFam(bt, gt, `since ${p.name} was born (${fmt(bt)} → ${fmt(gt)})`, 'bday', ow, true);
       { const by = new Date(bt).getUTCFullYear(), bd = doy(bt); add(by, `${p.name} was born in ${by}`, 'bday', ow); add(bd, `${p.name} was born on day ${bd} of the year`, 'bday', ow); add(diy(bt) - bd, `${p.name} was born with ${diy(bt) - bd} days left in the year`, 'bday', ow); }
     }
-    // birth ties (user's choice, 19 Dec 2026, Gematrinator-style): a player's birth against his own coach's, each teammate's and every
+    // birth ties (user's choice, 19 Dec 2026, Gematrinator-style): a player's birth against his own coach's and every
     // person born in the event library ("Pope Francis born"), in every unit; and being born on one of their birthdays. Player decode only.
+    // Never against another player's birthday (user's choice, 27 Dec 2026).
     if (s.birthLinks !== false && curRole === 'player' && !isNaN(bt)) {
       const P = { pOnly: true }, ties = [];
       for (const q of g.people || []) {
         if (q === p || !q.name || q.side !== p.side) continue; const qt = pd(q.born); if (isNaN(qt)) continue;
-        const r = roleOf(q); if (r === 'coach') ties.push([qt, `coach ${q.name}`, true]); else if (r === 'player') ties.push([qt, `teammate ${q.name}`, false]);
+        if (roleOf(q) === 'coach') ties.push([qt, `coach ${q.name}`, true]);
       }
       if (s.useEvents !== false) for (const e of s.events || []) { const m = /^(.*?)\s+born$/i.exec(String(e.name || '').trim()); const et = pd(e.date); if (m && !isNaN(et) && (s.evGroups || {})[e.group] !== false) ties.push([et, m[1], true]); }
       for (const [qt, who, ext] of ties) {
@@ -977,17 +978,20 @@ function peakLinks(RR, g) {
 // called by analyze() (js/engine/analyze.js) with what it has worked out for the match; returns every player and the scorer pick
 function decodePlayers(ctx) {
   const { PRIMARY, W1, base, baseline, d, dayWords, ents, facts, famous, g, gt, jerseys, label, left, lwOf, makeScore, nameOf, nameVals, outs, phrase, ranked, rd, s, stat, strength, w1 } = ctx;
+  // athletes in the famous people list: a player is never linked to another player's birthday
+  const OTHER_PLAYERS = new Set(['Michael Jordan', 'LeBron James', 'Kobe Bryant', 'Tom Brady', 'Babe Ruth', 'Tiger Woods', 'Roger Federer', 'Serena Williams', 'Pele', 'Diego Maradona', 'Cristiano Ronaldo', 'Lionel Messi', 'David Beckham', 'Wayne Gretzky', 'Mario Lemieux', 'Sidney Crosby', 'Gordie Howe', 'Bobby Orr', 'Jaromir Jagr']);
   const NOT_PERSONAL = new Set(['teamdate', 'ann', 'echo']);
   // events reach players only from Skull and Bones (and its Bonesmen, Yale, Russell, Taft) and 9/11 (WTC, bin Laden); every other event stays with the teams
   const PLAYER_EV = /skull and bones|bonesm[ae]n|yale founded|huntington russell|alphonso taft|9\/11|world trade center|\bwtc\b|bin laden/i;
-  // a player's decode uses only his own sources (birthday, age, goals, games, jersey, milestones, his spans) and the match day itself
+  // a player's decode uses only his own sources (birthday, goals, games, jersey, milestones, his spans) and the match day itself
   // (weekday, date numerology, day of year, Moon and Sun, the phrase library, Skull and Bones / 9/11 events). Nothing about the teams:
   // no team names, venue, team results, club history, season start, key dates, coaches or team records.
   const DAY_CATS = new Set(['datec', 'doy', 'num', 'sky', 'lib', 'venue']);
   // wider ties (user's choice, 18 Dec 2026, Gematrinator-style touchdown decodes): his own team's name and city, its founding date,
   // and every event reach the player too. Off with s.playerWide === false (back to Skull and Bones / 9/11 only, no team sources)
   const wide = s.playerWide !== false, evPass = b => wide || PLAYER_EV.test(b.t || '');
-  const ownOf = p => b => b.person ? b.person === p.name : DAY_CATS.has(b.cat) || (String(b.cat || '').startsWith('ev_') && evPass(b))
+  // his age never counts toward his goals (user's choice, 27 Dec 2026)
+  const ownOf = p => b => b.person ? b.person === p.name && b.cat !== 'age' : DAY_CATS.has(b.cat) || (String(b.cat || '').startsWith('ev_') && evPass(b))
     || (wide && b.owner === p.side && (b.cat === 'team' || (b.cat === 'club' && /founded|awarded|approved/.test(b.t || ''))));
   const scorers = [];
   // link levels: numbers by source, to measure how rare a kind of match is around a number
@@ -1003,9 +1007,9 @@ function decodePlayers(ctx) {
   const coachBday = b => b.role === 'coach' && (b.cat === 'bday' || b.cat === 'age');
   // timespan rule (user's choice, 18 Dec 2026): a player can score on any day, so a word or name matching a number proves nothing alone.
   // A player's record or name link only counts when that number is also a timespan to the match day (his birthday, debut, last goal,
-  // a Skull and Bones / 9/11 date, his age, or the day of the year). Off with s.playerSpans === false.
+  // a Skull and Bones / 9/11 date, or the day of the year). Off with s.playerSpans === false.
   const spanRule = s.playerSpans !== false;
-  const isSpan = b => !!b.span || b.cat === 'age' || b.cat === 'doy';
+  const isSpan = b => !!b.span || b.cat === 'doy';
   if (stat) for (const p of g.people || []) {
     if (!isPlayer(p)) continue;
     if (!p.name) continue;
@@ -1071,7 +1075,7 @@ function decodePlayers(ctx) {
     const twins = [];
     for (const f of famous) {
       if (f.name.trim().toLowerCase() === p.name.trim().toLowerCase()) continue;
-      for (const [d, how] of [[f.after, 'after'], [f.before, 'before']]) if (d >= 1 && f.vals.has(d) && pv.has(d)) twins.push({ n: d, famous: f.name, born: f.born, how, mine: pv.get(d), theirs: f.vals.get(d) });
+      for (const [d, how] of OTHER_PLAYERS.has(f.name) ? [] : [[f.after, 'after'], [f.before, 'before']]) if (d >= 1 && f.vals.has(d) && pv.has(d)) twins.push({ n: d, famous: f.name, born: f.born, how, mine: pv.get(d), theirs: f.vals.get(d) });
     }
     // his own spans (birthday, last goals) that land on a match-day number, directly or without zeros
     const spanDay = [], seenSD = new Set();

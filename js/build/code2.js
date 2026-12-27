@@ -1724,9 +1724,7 @@ const OFFICIAL = {
   },
   "scorePick": "2-1",
   "scorer": "Cutter Gauthier",
-  "solid": [
-   "Martin Necas"
-  ],
+  "solid": [],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-28T01:00:00.000Z"
  },
@@ -2942,9 +2940,7 @@ const OFFICIAL = {
   },
   "scorePick": "1-7",
   "scorer": "Christian Dvorak",
-  "solid": [
-   "Frank Nazar"
-  ],
+  "solid": [],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-27T20:00:00.000Z"
  },
@@ -3053,7 +3049,7 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": "Anthony Davis",
+  "scorer": null,
   "solid": [],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-27T23:00:00.000Z"
@@ -3217,8 +3213,7 @@ const OFFICIAL = {
   "scorePick": "2-5",
   "scorer": "Leon Draisaitl",
   "solid": [
-   "Mathieu Joseph",
-   "Vasily Podkolzin"
+   "Mathieu Joseph"
   ],
   "at": "2026-12-27T04:00:56Z",
   "kick": "2026-12-27T23:00:00.000Z"
@@ -4450,7 +4445,7 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": null,
+  "scorer": "Ayo Dosunmu",
   "solid": [],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-28T01:30:00.000Z"
@@ -4503,7 +4498,7 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": "Alperen Sengun",
+  "scorer": null,
   "solid": [],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-27T20:30:00.000Z"
@@ -5320,7 +5315,7 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": "Naz Reid",
+  "scorer": null,
   "solid": [],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-27T23:00:00.000Z"
@@ -5730,10 +5725,8 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "4-0",
-  "scorer": "Zachary Bolduc",
-  "solid": [
-   "Wyatt Johnston"
-  ],
+  "scorer": "Alex Newhook",
+  "solid": [],
   "at": "2026-12-27T03:01:03Z",
   "kick": "2026-12-28T00:00:00.000Z"
  },
@@ -6037,7 +6030,9 @@ const OFFICIAL = {
   },
   "scorePick": "1-2",
   "scorer": "Luke Hughes",
-  "solid": [],
+  "solid": [
+   "David Pastrnak"
+  ],
   "at": "2026-12-27T03:01:03Z",
   "kick": "2026-12-28T00:00:00.000Z"
  },
@@ -6315,9 +6310,9 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "2-1",
-  "scorer": "Tim Stützle",
+  "scorer": "Stephen Halliday",
   "solid": [
-   "Stephen Halliday"
+   "Tim Stützle"
   ],
   "at": "2026-12-27T03:01:03Z",
   "kick": "2026-12-28T00:00:00.000Z"
@@ -6370,7 +6365,7 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": null,
+  "scorer": "Julius Randle",
   "solid": [],
   "at": "2026-12-27T02:00:58Z",
   "kick": "2026-12-27T23:00:00.000Z"
@@ -7655,10 +7650,9 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "5-4",
-  "scorer": "Will Cuylle",
+  "scorer": "Adam Fox",
   "solid": [
-   "Adam Fox",
-   "Tye Kartye"
+   "Pius Suter"
   ],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-27T22:00:00.000Z"
@@ -11100,7 +11094,7 @@ function renderSettings() {
     ['nameDay', 'Match-day boost', 'Name equals a date number or his span'],
     ['playerSpans', 'Need a timespan', 'Words alone don’t count'],
     ['playerWide', 'Wider sources', 'Own team name, founding date, all events'],
-    ['birthLinks', 'Birth ties', 'Born N days after his coach, teammates, event births; draft pick'],
+    ['birthLinks', 'Birth ties', 'Born N days after his coach or an event birth; draft pick'],
     ['nameTrans', 'Name translations', 'George = Jorge, John = Juan'],
     ['stories', 'Name stories', 'A symbol in the name brings its words and dates'],
     ['twins', 'Birthday twins', 'Famous people born the same day'],
@@ -12671,11 +12665,11 @@ function gmLeague(g, no, ks) {
   for (const l of GE.links(no, { composites: S.set.composites })) if (l.n >= 10) for (const h of land(l.n)) out.push(`${l.t}. ${gmWho(g, h)}`);
   return [...new Set(out)];
 }
-/* ---- spans between two people: coach and coach, each team's top scorer and the other goalie ---- */
+/* ---- spans between two people: the two coaches (never two players' birthdays: user's choice, 27 Dec 2026) ---- */
 function gmPairs(g, ks) {
-  const P = (g.people || []).filter(p => p.name && /^\d{4}-\d\d-\d\d$/.test(p.born || '')), goalie = sd => P.find(p => p.side === sd && p.role === 'player' && p.gw != null && p.gw !== ''), coach = sd => P.find(p => p.side === sd && p.role === 'coach');
-  const top = sd => P.filter(p => p.side === sd && p.role === 'player' && !(p.gw != null && p.gw !== '')).sort((a, b) => (+b.gs || 0) - (+a.gs || 0))[0], land = gmLand(g, ks);
-  return [[coach('home'), coach('away'), 'the two coaches'], [top('home'), goalie('away'), 'top scorer and goalie'], [top('away'), goalie('home'), 'top scorer and goalie']].filter(([a, b]) => a && b && a.born !== b.born).map(([a, b, what]) => {
+  const P = (g.people || []).filter(p => p.name && /^\d{4}-\d\d-\d\d$/.test(p.born || '')), coach = sd => P.find(p => p.side === sd && p.role === 'coach');
+  const land = gmLand(g, ks);
+  return [[coach('home'), coach('away'), 'the two coaches']].filter(([a, b]) => a && b && a.born !== b.born).map(([a, b, what]) => {
     const [o, y] = a.born < b.born ? [a, b] : [b, a], hits = [], seen = new Set();
     for (const s of GE.spansX(GE.pd(o.born), GE.pd(y.born))) if (s.n >= 10) for (const h of land(s.n)) { const t = `${s.t.replace(/^exactly /, '')} apart. ${gmWho(g, h)}`; if (!seen.has(t)) { seen.add(t); hits.push({ sd: h.sd, t }); } }
     return { a: o, b: y, what, hits };
@@ -13344,7 +13338,7 @@ function storyCiphers() { const on = Object.keys(CIPHERS).filter(k => (S.set.cip
 // every value of a phrase in the chosen ciphers: [{n, k}]
 const vals = (p, ks) => ks.map(k => ({ n: gem(p, k), k })).filter(x => x.n > 0);
 const cn = k => CIPHERS[k]?.short || k;
-// the numbers a person brings to the game: next milestone, current total, next season number, age, jersey
+// the numbers a person brings to the game: next milestone, current total, next season number, a coach's age, jersey
 function personNumbers(p, sport) {
   const N = [], add = (n, what, main, rec) => { n = +n; if (Number.isInteger(n) && n > 0) N.push({ n, what, main: !!main, rec: !!rec, unit }); };
   const unit = p.role === 'coach' ? 'win' : p.gw != null && p.gw !== '' ? 'win' : sport === 'mlb' ? 'home run' : sport === 'nba' ? 'point' : 'goal';
@@ -13353,7 +13347,7 @@ function personNumbers(p, sport) {
     add(+total + 1, `next career ${unit} is his ${ord(+total + 1)}`, true, true); N[N.length - 1].goalNo = true; add(+total, `on ${total} career ${unit}s`, false, true);
   }
   if (p.role === 'player' && +p.gs >= 0 && p.gs !== '' && p.gs != null && !(p.gw != null && p.gw !== '')) { const nba = sport === 'nba'; add(+p.gs + 1, `next ${unit} is his ${ord(+p.gs + 1)} of the season`, nba, true); if (nba) { N[N.length - 1].goalNo = true; N[N.length - 1].season = true; } }
-  if (p.born) { const b = stD(p.born), g = stD(S.game.date); let a = g.getUTCFullYear() - b.getUTCFullYear(); if (g < new Date(Date.UTC(g.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate(), 12))) a--; add(a, `${a} years old`); }
+  if (p.born && p.role === 'coach') { const b = stD(p.born), g = stD(S.game.date); let a = g.getUTCFullYear() - b.getUTCFullYear(); if (g < new Date(Date.UTC(g.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate(), 12))) a--; add(a, `${a} years old`); }
   if (p.jersey) add(p.jersey, `wears ${p.jersey}`);
   // which game this is for him: career, against this opponent, at home / on the road (counts are games before this one)
   const opp = nm(p.side === 'home' ? 'away' : 'home'), venue = p.side === 'home' ? 'home' : 'road', gm = (v, what) => { if (v !== '' && v != null && +v >= 0) { add(+v + 1, what(+v + 1), false, true); N[N.length - 1] && (N[N.length - 1].game = true); } };

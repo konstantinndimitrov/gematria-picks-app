@@ -51,11 +51,11 @@ function gmLeague(g, no, ks) {
   for (const l of GE.links(no, { composites: S.set.composites })) if (l.n >= 10) for (const h of land(l.n)) out.push(`${l.t}. ${gmWho(g, h)}`);
   return [...new Set(out)];
 }
-/* ---- spans between two people: coach and coach, each team's top scorer and the other goalie ---- */
+/* ---- spans between two people: the two coaches (never two players' birthdays: user's choice, 27 Dec 2026) ---- */
 function gmPairs(g, ks) {
-  const P = (g.people || []).filter(p => p.name && /^\d{4}-\d\d-\d\d$/.test(p.born || '')), goalie = sd => P.find(p => p.side === sd && p.role === 'player' && p.gw != null && p.gw !== ''), coach = sd => P.find(p => p.side === sd && p.role === 'coach');
-  const top = sd => P.filter(p => p.side === sd && p.role === 'player' && !(p.gw != null && p.gw !== '')).sort((a, b) => (+b.gs || 0) - (+a.gs || 0))[0], land = gmLand(g, ks);
-  return [[coach('home'), coach('away'), 'the two coaches'], [top('home'), goalie('away'), 'top scorer and goalie'], [top('away'), goalie('home'), 'top scorer and goalie']].filter(([a, b]) => a && b && a.born !== b.born).map(([a, b, what]) => {
+  const P = (g.people || []).filter(p => p.name && /^\d{4}-\d\d-\d\d$/.test(p.born || '')), coach = sd => P.find(p => p.side === sd && p.role === 'coach');
+  const land = gmLand(g, ks);
+  return [[coach('home'), coach('away'), 'the two coaches']].filter(([a, b]) => a && b && a.born !== b.born).map(([a, b, what]) => {
     const [o, y] = a.born < b.born ? [a, b] : [b, a], hits = [], seen = new Set();
     for (const s of GE.spansX(GE.pd(o.born), GE.pd(y.born))) if (s.n >= 10) for (const h of land(s.n)) { const t = `${s.t.replace(/^exactly /, '')} apart. ${gmWho(g, h)}`; if (!seen.has(t)) { seen.add(t); hits.push({ sd: h.sd, t }); } }
     return { a: o, b: y, what, hits };

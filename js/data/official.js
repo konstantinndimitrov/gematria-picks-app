@@ -109,9 +109,7 @@ const OFFICIAL = {
   },
   "scorePick": "2-1",
   "scorer": "Cutter Gauthier",
-  "solid": [
-   "Martin Necas"
-  ],
+  "solid": [],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-28T01:00:00.000Z"
  },
@@ -1327,9 +1325,7 @@ const OFFICIAL = {
   },
   "scorePick": "1-7",
   "scorer": "Christian Dvorak",
-  "solid": [
-   "Frank Nazar"
-  ],
+  "solid": [],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-27T20:00:00.000Z"
  },
@@ -1438,7 +1434,7 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": "Anthony Davis",
+  "scorer": null,
   "solid": [],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-27T23:00:00.000Z"
@@ -1602,8 +1598,7 @@ const OFFICIAL = {
   "scorePick": "2-5",
   "scorer": "Leon Draisaitl",
   "solid": [
-   "Mathieu Joseph",
-   "Vasily Podkolzin"
+   "Mathieu Joseph"
   ],
   "at": "2026-12-27T04:00:56Z",
   "kick": "2026-12-27T23:00:00.000Z"
@@ -2835,7 +2830,7 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": null,
+  "scorer": "Ayo Dosunmu",
   "solid": [],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-28T01:30:00.000Z"
@@ -2888,7 +2883,7 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": "Alperen Sengun",
+  "scorer": null,
   "solid": [],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-27T20:30:00.000Z"
@@ -3705,7 +3700,7 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": "Naz Reid",
+  "scorer": null,
   "solid": [],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-27T23:00:00.000Z"
@@ -4115,10 +4110,8 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "4-0",
-  "scorer": "Zachary Bolduc",
-  "solid": [
-   "Wyatt Johnston"
-  ],
+  "scorer": "Alex Newhook",
+  "solid": [],
   "at": "2026-12-27T03:01:03Z",
   "kick": "2026-12-28T00:00:00.000Z"
  },
@@ -4422,7 +4415,9 @@ const OFFICIAL = {
   },
   "scorePick": "1-2",
   "scorer": "Luke Hughes",
-  "solid": [],
+  "solid": [
+   "David Pastrnak"
+  ],
   "at": "2026-12-27T03:01:03Z",
   "kick": "2026-12-28T00:00:00.000Z"
  },
@@ -4700,9 +4695,9 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "2-1",
-  "scorer": "Tim Stützle",
+  "scorer": "Stephen Halliday",
   "solid": [
-   "Stephen Halliday"
+   "Tim Stützle"
   ],
   "at": "2026-12-27T03:01:03Z",
   "kick": "2026-12-28T00:00:00.000Z"
@@ -4755,7 +4750,7 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": null,
+  "scorer": "Julius Randle",
   "solid": [],
   "at": "2026-12-27T02:00:58Z",
   "kick": "2026-12-27T23:00:00.000Z"
@@ -6040,10 +6035,9 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "5-4",
-  "scorer": "Will Cuylle",
+  "scorer": "Adam Fox",
   "solid": [
-   "Adam Fox",
-   "Tye Kartye"
+   "Pius Suter"
   ],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-27T22:00:00.000Z"
