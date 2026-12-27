@@ -74,7 +74,7 @@ function dkMain() {
   const main = `<div class="dk-vs">${tm('home')}<div class="dk-mid">${mid}</div>${tm('away')}</div>${bar}<div class="dk-pick"><h2>${head}</h2>${why ? `<p>${esc(why)}</p>` : ''}</div>`;
   if (!X) { el.innerHTML = `<section class="dk-p">${main}<div class="skel" aria-label="Decoding"><i></i><i></i><i></i></div></section><aside class="dk-p"><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></aside>`; return; }
   el.innerHTML = dkWith(() => {
-    const c = cfg(), s = X.scorerPick, opp = X.ranked.find(o => o !== top), past = dxPastStat(X), sw = isFootball(sp) || sp === 'nhl' ? swRead(p.id) : null, mn = moneyOn(top);
+    const c = cfg(), s = X.scorerPick, opp = X.ranked.find(o => o !== top), past = X.tired ? null : dxPastStat(X), sw = isFootball(sp) || sp === 'nhl' ? swRead(p.id) : null, mn = moneyOn(top);
     const kv = [X.scorePick && ['Predicted score', esc(X.scorePick.label)], past?.top.n && ['Similar games won', `${pc(past.top.k / past.top.n)} of ${past.top.n.toLocaleString()}`], mn != null && [`Money on ${esc(name(top))}`, mn + '%'],
       sw?.sure && ['Strong winner', `${esc(name(sw.top))}, ${Math.round(sw.share * 100)}%`]].filter(Boolean);
     const L = dkLinks(top, 4), A = opp && dkLinks(opp, 2);

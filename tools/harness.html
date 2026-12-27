@@ -13,7 +13,7 @@ const PREP = `(m, starts) => { const g = loadGame(cleanGame(clone(m.game))); ret
 // the engine runs in background threads, the same way the site decodes Today's games, so page animations never slow it down
 async function pool(w, list) {
   const prep = w.eval(PREP), top = w.eval('pickTop'), src = new URL([...w.document.querySelectorAll('script[src*="js/build/code1"]')][0].src).href;
-  const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null; try { const X = GE.analyze(e.data.g, e.data.st); if (!X.error && X.outs) r = { outs: X.outs, lean: X.lean || null, proj: Object.fromEntries(X.outs.map(o => [o, +X.outcomes[o].proj.toFixed(4)])) }; } catch (x) {} postMessage(r); };`;
+  const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null; try { const X = GE.analyze(e.data.g, e.data.st); if (!X.error && X.outs) r = { outs: X.outs, lean: X.lean || null, pass: X.pass, proj: Object.fromEntries(X.outs.map(o => [o, +X.outcomes[o].proj.toFixed(4)])) }; } catch (x) {} postMessage(r); };`;
   const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' })), out = Array(list.length).fill(null); let i = 0;
   await Promise.all(Array.from({ length: +q.threads || 2 }, () => new Promise((ok, no) => {
     const k = new Worker(url); let at = -1;
@@ -63,7 +63,7 @@ const JOBS = {
       const T = todayGames(), list = [...T.list, ...T.all.filter(x => x.F && x.t < Date.now() && !T.list.includes(x)).sort((a, b) => b.t - a.t).slice(0, 12)], out = [], keep = S.game;
       for (const x of list) {
         const c = todayPick(x); if (!c) { out.push([x.p.id, null, null, null]); continue; }
-        S.game = loadGame(clone(x.p.game)); const D = lockR(GE.analyze(S.game, engineSettings()), S.game), t = pickTop({ outs: D.outs, proj: Object.fromEntries(D.outs.map(o => [o, D.outcomes[o].proj])) }, S.set.drawGap ?? 10), K = pkPick(x.p);
+        S.game = loadGame(clone(x.p.game)); const D = lockR(GE.analyze(S.game, engineSettings()), S.game), t = pickTop({ outs: D.outs, lean: D.lean, pass: D.pass, proj: Object.fromEntries(D.outs.map(o => [o, D.outcomes[o].proj])) }, S.set.drawGap ?? 10), K = pkPick(x.p);
         out.push([x.p.id, c.top + ' ' + c.share.toFixed(3), t + ' ' + D.outcomes[t].proj.toFixed(3), K ? pickTop(K, S.set.drawGap ?? 10) + ' ' + K.proj[pickTop(K, S.set.drawGap ?? 10)].toFixed(3) : null]);
       }
       S.game = keep; return out; })()`);

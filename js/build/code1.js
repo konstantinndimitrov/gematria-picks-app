@@ -800,11 +800,15 @@ function analyze(g, s) {
   const ranked = outs.slice().sort((a, b) => outcomes[b].proj - outcomes[a].proj);
   // a draw is the pick only with a clear lead: the 4-season backtest showed the decode picks too many draws (docs/MISS-PATTERNS.md)
   if (ranked[0] === 'draw' && ranked.length > 1 && (outcomes.draw.proj - outcomes[ranked[1]].proj) * 100 < (s.drawGap ?? 10)) ranked.splice(0, 2, ranked[1], 'draw');
+  // rested team first (since 27 Dec 2026): when only the leader played the day before, the pick moves to the other team. Over
+  // three NHL seasons such a leader was right 43% of the time (170 of 395), 50% otherwise
+  const ty = s.tiredPass !== false ? playedYesterday(g) : null, tp = ranked[0], op = tp === 'home' ? 'away' : 'home';
+  const tired = ty && ty[tp] && !ty[op] && outs.includes(op) ? tp : null; if (tired) { ranked.splice(ranked.indexOf(op), 1); ranked.unshift(op); }
   const gap = ranked.length > 1 ? (outcomes[ranked[0]].proj - outcomes[ranked[1]].proj) * 100 : 0;
   const topO = outcomes[ranked[0]];
   /* differential scoring: every result has its own weighted total (C) and its own chance level (mu, the same records with random
      nearby numbers), so home, draw and away compare fairly although they hold different numbers of records. The
-     leading result is always the pick (since 27 Dec 2026 there is no Pass); the checks it fails are kept as its doubts, and a
+     leading result, or the rested team, is always the pick (since 27 Dec 2026 there is no Pass); the checks it fails are kept as its doubts, and a
      pick without any is a clear one. */
   for (const o of outs) {
     const O = outcomes[o]; O.wsum = O.C; O.lift = O.mu > 0 ? O.C / O.mu : 1;
@@ -818,15 +822,12 @@ function analyze(g, s) {
     }
   }
   const nextLift = Math.max(...outs.filter(o => o !== ranked[0]).map(o => outcomes[o].lift)), margin = topO && nextLift > 0 ? (topO.lift / nextLift - 1) * 100 : 0;
-  const doubts = [];
+  const doubts = tired ? [`the pick moved to the rested team, ${g[tired].name} played yesterday`] : [];
   if (topO?.entries.length) {
     if (gap < (s.leanGap ?? 10)) doubts.push(`share lead under ${s.leanGap ?? 10} points`);
     if (topO.z < (s.minZ ?? 1)) doubts.push('links no stronger than chance');
     if (margin < (s.passMargin ?? 10)) doubts.push(`weighted total less than ${s.passMargin ?? 10}% ahead`);
     if (s.twoCiphers !== false && !topO.confluence) doubts.push('no number confirmed by two ciphers');
-    // tired team: over three NHL seasons the decode's top result was right 43% of the time when only that team had played the day before, 50% otherwise
-    const ty = s.tiredPass !== false ? playedYesterday(g) : null, tp = ranked[0], op = tp === 'home' ? 'away' : 'home';
-    if (ty && ty[tp] && !ty[op]) doubts.push(`${g[tp].name} played yesterday and ${g[op].name} didn't`);
   }
   const lean = ranked[0] || null, clear = topO?.entries.length && !doubts.length ? lean : null;
 
@@ -931,7 +932,7 @@ function analyze(g, s) {
   }
   keyNums.sort((x, y) => y.w - x.w || x.n - y.n);
   for (const o of outs) outcomes[o].keys = keyNums.filter(k => k.outs.length === 1 && k.outs[0] === o).length;
-  return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, clear, pass: false, doubts, margin, gap, peaks, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
+  return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, clear, tired, pass: false, doubts, margin, gap, peaks, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
     sky: sk, moonSign, ruler, weekday: wd, dateLabel: fmt(gt), doy: dy, left, bln: bln(ms) };
 }
 
@@ -1526,6 +1527,7 @@ const MIX_GAP = 10, MIX_Z = 0;
 const mixedOf = E => { if (typeof E?.pass === 'boolean') return E.pass; if (!E?.proj || !E.outs || E.outs.length < 2) return false; const r = E.outs.slice().sort((a, b) => E.proj[b] - E.proj[a]), z = E.z?.[r[0]];
   return (E.proj[r[0]] - E.proj[r[1]]) * 100 < MIX_GAP || (z != null && z < MIX_Z); };
 const pickWord = E => mixedOf(E) ? 'Pass' : 'Pick';
-const pickTop = (E, gap) => { const r = E.outs.slice().sort((a, b) => E.proj[b] - E.proj[a]), gp = E.gap ?? gap ?? 10;
+// (picks made since 27 Dec 2026 say it themselves: the rested team can be the pick with the smaller share)
+const pickTop = (E, gap) => { if (E.lean && E.pass === false) return E.lean; const r = E.outs.slice().sort((a, b) => E.proj[b] - E.proj[a]), gp = E.gap ?? gap ?? 10;
   return r[0] === 'draw' && r.length > 1 && (E.proj.draw - E.proj[r[1]]) * 100 < gp ? r[1] : r[0]; };
 ;
