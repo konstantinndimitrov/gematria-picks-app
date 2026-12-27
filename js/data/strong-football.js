@@ -3,7 +3,7 @@ const SWF_DATA = {
  "season": {
   "n": 119,
   "k": 95,
-  "games": 895
+  "games": 902
  },
  "games": {
   "1-fc-union-berlin-tsg-hoffenheim-2026-12-20": {
@@ -150,6 +150,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "coventry-chelsea-2026-12-27": {
+   "p": [
+    0.2422,
+    0.27,
+    0.4879
+   ],
+   "at": "2026-12-27T00:01:00Z"
+  },
   "coventry-ipswich-2026-12-01": {
    "p": [
     0.4141,
@@ -157,6 +165,14 @@ const SWF_DATA = {
     0.3077
    ],
    "at": null
+  },
+  "crystal-palace-arsenal-2026-12-27": {
+   "p": [
+    0.121,
+    0.2223,
+    0.6567
+   ],
+   "at": "2026-12-27T00:01:00Z"
   },
   "deportivo-real-madrid-2026-12-20": {
    "p": [
@@ -373,6 +389,14 @@ const SWF_DATA = {
     0.1057
    ],
    "at": null
+  },
+  "manchester-united-nottingham-forest-2026-12-27": {
+   "p": [
+    0.4389,
+    0.2745,
+    0.2866
+   ],
+   "at": "2026-12-27T00:01:00Z"
   },
   "nec-nijmegen-ado-den-haag-2026-12-20": {
    "p": [
