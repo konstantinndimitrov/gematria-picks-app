@@ -2,49 +2,43 @@
 .pane{--glass:color-mix(in srgb,var(--bg-1) 78%,transparent);--edge:color-mix(in srgb,var(--accent) 22%,var(--line))}
 
 /* section labels: small mono caps with a glowing dot, as on the analysing steps */
-.st-sec h3,.pane .sec-title,.lk-more summary{font:500 11px/1.2 "Martian Mono",ui-monospace,monospace!important;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)!important}
-.st-sec h3::before,.pane .sec-title::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);flex:none}
+.st-sec h3,.pane .sec-title,.lk-more summary{font:500 12px/1.2 var(--font-num)!important;color:var(--ink-3)!important}
 .pane .sec-title{display:flex;align-items:center;gap:8px}
-.st-sec h3::after{background:linear-gradient(90deg,var(--edge),transparent)!important}
 
 /* number orbs: every clickable number in the tabs */
 .pane .st-n,.lk-n .nb,.find .num .nb,.conn>.num .nb{display:inline-grid;place-items:center;border:1px solid color-mix(in srgb,var(--c,var(--accent)) 45%,transparent)!important;
-  background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c,var(--accent)) 30%,transparent),color-mix(in srgb,var(--c,var(--accent)) 8%,transparent) 70%)!important;
-  color:var(--ink)!important;box-shadow:0 0 16px -4px color-mix(in srgb,var(--c,var(--accent)) 60%,transparent);text-decoration:none;transition:transform .2s,box-shadow .2s}
-@media (hover:hover) and (pointer:fine){.pane .st-n:hover,.lk-n .nb:hover,.find .num .nb:hover,.conn>.num .nb:hover{transform:scale(1.06);box-shadow:0 0 22px -2px color-mix(in srgb,var(--c,var(--accent)) 75%,transparent)}}
+  color:var(--ink)!important;text-decoration:none;transition:transform .2s,box-shadow .2s}
+@media (hover:hover) and (pointer:fine){.pane .st-n:hover,.lk-n .nb:hover,.find .num .nb:hover,.conn>.num .nb:hover{transform:scale(1.06)}}
 
 /* ---- Story ---- */
 .st-h{border-bottom:0!important;position:relative;padding:var(--s5) var(--s5) var(--s5)!important;margin-bottom:var(--s5)!important;border-radius:var(--r3);
-  background:radial-gradient(420px 160px at 0% 0%,color-mix(in srgb,var(--c,var(--accent)) 16%,transparent),transparent 70%),var(--glass);border:1px solid var(--edge)}
-.st-h h2{background:linear-gradient(180deg,var(--ink),color-mix(in srgb,var(--ink) 70%,var(--c,var(--accent))));-webkit-background-clip:text;background-clip:text;color:transparent}
-.st-key{border:1px solid var(--edge)!important;background:var(--glass)!important;backdrop-filter:blur(6px);transition:border-color .25s,box-shadow .25s}
-@media (hover:hover) and (pointer:fine){.st-key:hover{border-color:color-mix(in srgb,var(--c,var(--accent)) 45%,var(--line))!important;box-shadow:0 10px 34px -18px color-mix(in srgb,var(--c,var(--accent)) 70%,transparent)}}
-.st-kn .st-n{width:72px!important;height:72px!important;min-width:0!important;border-radius:50%!important;font-size:26px!important}
-.st-kn span{font:500 10px/1 "Martian Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+  background:var(--glass);border:1px solid var(--edge)}
+
+.st-key{border:1px solid var(--edge)!important;background:var(--glass)!important;transition:border-color .25s,box-shadow .25s}
+@media (hover:hover) and (pointer:fine){.st-key:hover{border-color:color-mix(in srgb,var(--c,var(--accent)) 45%,var(--line))!important}}
+.st-kn .st-n{width:72px!important;height:72px!important;min-width:0!important;border-radius:50%!important;font-size:24px !important}
+.st-kn span{font:500 12px/1 var(--font-num)}
 .st-kb ul{gap:4px!important}
 .st-kb li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:baseline;padding:4px 0}
-.st-kb em{margin:0!important;font-weight:500!important;color:var(--ink-3)!important}
-.st-feed{margin:10px 0 0!important;padding:8px 12px;border-radius:10px;font-weight:600;background:color-mix(in srgb,var(--c,var(--accent)) 10%,transparent);border-left:3px solid var(--c,var(--accent))}
+.st-kb em{margin:0!important;font-weight:500 !important;color:var(--ink-3)!important}
+.st-feed{margin:10px 0 0!important;padding:8px 12px;border-radius:var(--r2);font-weight:600;background:color-mix(in srgb,var(--c,var(--accent)) 10%,transparent)}
 .st-oth ul{gap:8px!important}
-.st-oth li{padding:10px 14px;border-radius:12px;background:var(--glass);border:1px solid var(--line)}
+.st-oth li{padding:10px 14px;border-radius:var(--r3);background:var(--glass);border:1px solid var(--line)}
 
 /* ---- Links ---- */
 .lk-cols{gap:var(--s4)!important}
-.lk-col{padding:var(--s3);border-radius:var(--r3);background:var(--glass);border:1px solid color-mix(in srgb,var(--c) 26%,var(--line));
-  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c) 18%,transparent)}
-.lk-col header{border-bottom:0!important;padding:var(--s2) var(--s2) var(--s3)!important;margin-bottom:var(--s2);border-radius:12px;
-  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,transparent),transparent)}
-.lk-col header i{box-shadow:0 0 10px var(--c)}
-.lk-col header span{padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--bg-2) 80%,transparent);font-family:"Martian Mono",ui-monospace,monospace;font-size:10px!important;letter-spacing:.04em}
+.lk-col{padding:var(--s3);border-radius:var(--r3);background:var(--glass);border:1px solid color-mix(in srgb,var(--c) 26%,var(--line))}
+.lk-col header{border-bottom:0!important;padding:var(--s2) var(--s2) var(--s3)!important;margin-bottom:var(--s2);border-radius:var(--r3)}
+.lk-col header span{padding:3px 9px;border-radius:var(--r2);background:color-mix(in srgb,var(--bg-2) 80%,transparent);font-family:var(--font-num);font-size:12px !important}
 .lk-list{display:grid;gap:6px}
-.lk{grid-template-columns:48px minmax(0,1fr) auto!important;align-items:center;padding:10px!important;border-top:0!important;border-radius:12px!important;
+.lk{grid-template-columns:48px minmax(0,1fr) auto!important;align-items:center;padding:10px!important;border-top:0!important;border-radius:var(--r3)!important;
   background:color-mix(in srgb,var(--bg-2) 45%,transparent);border:1px solid transparent;transition:background-color .2s,border-color .2s,transform .2s}
 .lk[data-o]:hover,.lk[aria-expanded=true]{background:color-mix(in srgb,var(--c) 9%,var(--bg-2))!important;border-color:color-mix(in srgb,var(--c) 30%,transparent)}
 .lk-n{text-align:center!important}
-.lk-n .nb{width:42px;height:42px;border-radius:50%;font-size:15px}
-.lk-p{align-self:center;padding:3px 8px!important;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--ink-2)!important;font-family:"Martian Mono",ui-monospace,monospace;font-size:10px!important}
+.lk-n .nb{width:42px;height:42px;border-radius:50%;font-size:14px}
+.lk-p{align-self:center;padding:3px 8px!important;border-radius:var(--r2);background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--ink-2)!important;font-family:var(--font-num);font-size:12px !important}
 .lk-more{margin-top:6px}
-.lk-more summary{display:flex;align-items:center;gap:8px;padding:10px 12px!important;border-radius:12px;list-style:none;background:color-mix(in srgb,var(--bg-2) 45%,transparent)}
+.lk-more summary{display:flex;align-items:center;gap:8px;padding:10px 12px!important;border-radius:var(--r3);list-style:none;background:color-mix(in srgb,var(--bg-2) 45%,transparent)}
 .lk-more summary::-webkit-details-marker{display:none}
 .lk-more summary::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
 .lk-more[open] summary::before{transform:rotate(45deg)}
@@ -52,37 +46,36 @@
 /* ---- Scores ---- */
 .pane[data-pane=scores] .card{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r3)}
 .smap{gap:6px!important}
-.scell,.sc0{border-radius:12px!important}
+.scell,.sc0{border-radius:var(--r3)!important}
 .scell{border:1px solid color-mix(in srgb,var(--accent) 14%,transparent);transition:transform .2s,box-shadow .2s}
-.scell.s3,.scell.s4{box-shadow:0 0 18px -6px color-mix(in srgb,var(--accent) 70%,transparent)}
-.scell.pick{box-shadow:0 0 0 2px var(--accent),0 0 26px -2px var(--accent)!important}
-@media (hover:hover) and (pointer:fine){.scell:hover{transform:translateY(-2px)}}
-.sax{font:500 10px/1 "Martian Mono",ui-monospace,monospace;color:var(--ink-3)}
-.slegend .ssteps i{border-radius:999px!important}
+.scell.pick{box-shadow:0 0 0 2px var(--accent) !important}
+@media (hover:hover) and (pointer:fine){.scell:hover{}}
+.sax{font:500 12px/1 var(--font-num);color:var(--ink-3)}
+.slegend .ssteps i{border-radius:var(--r2)!important}
 
 /* ---- More ---- */
 .dx-sky span{background:var(--glass)!important;border:1px solid var(--edge);padding:6px 12px!important}
-.pane[data-pane=more] details.more{border-top:0!important;margin-bottom:8px;border-radius:14px;background:var(--glass);border:1px solid var(--line);transition:border-color .25s,box-shadow .25s}
-.pane[data-pane=more] details.more[open]{border-color:var(--edge);box-shadow:0 12px 36px -22px color-mix(in srgb,var(--accent) 70%,transparent)}
+.pane[data-pane=more] details.more{border-top:0!important;margin-bottom:8px;border-radius:var(--r3);background:var(--glass);border:1px solid var(--line);transition:border-color .25s,box-shadow .25s}
+.pane[data-pane=more] details.more[open]{border-color:var(--edge)}
 .pane[data-pane=more] details.more>summary{list-style:none;padding:0 16px;min-height:52px!important;font-weight:600}
 .pane[data-pane=more] details.more>summary::-webkit-details-marker{display:none}
 .pane[data-pane=more] details.more>summary::before{content:"";flex:none;width:28px;height:28px;border-radius:50%;margin-right:4px;
-  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 35%,transparent) 0 3px,transparent 4px),color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+  background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
 .pane[data-pane=more] details.more>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3);transform:rotate(45deg);transition:transform .25s}
 .pane[data-pane=more] details.more[open]>summary::after{transform:rotate(-135deg)}
-.pane[data-pane=more] details.more>summary .num{padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink-2)!important;font-size:11px}
+.pane[data-pane=more] details.more>summary .num{padding:2px 9px;border-radius:var(--r2);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--ink-2)!important;font-size:12px}
 .pane[data-pane=more] .more-in{padding:4px 16px 16px!important}
-.find{grid-template-columns:56px minmax(0,1fr)!important;align-items:center;padding:10px!important;margin-top:6px;border-top:0!important;border-radius:12px;background:color-mix(in srgb,var(--bg-2) 45%,transparent)}
+.find{grid-template-columns:56px minmax(0,1fr)!important;align-items:center;padding:10px!important;margin-top:6px;border-top:0!important;border-radius:var(--r3);background:color-mix(in srgb,var(--bg-2) 45%,transparent)}
 .find .num{text-align:center!important}
-.find .num .nb,.conn>.num .nb{width:44px;height:44px;border-radius:50%;font-size:15px!important}
-.tag{border-radius:999px!important;padding:1px 8px!important}
+.find .num .nb,.conn>.num .nb{width:44px;height:44px;border-radius:50%;font-size:14px !important}
+.tag{border-radius:var(--r2)!important;padding:1px 8px!important}
 
 /* light theme: glass on white */
 html[data-theme=light] .pane{--glass:color-mix(in srgb,#fff 82%,transparent)}
 @media (max-width:640px){
   .st-h{padding:var(--s4)!important}
   .st-kb li{grid-template-columns:1fr;gap:4px}.st-kb em{justify-self:start}
-  .st-kn .st-n{width:56px!important;height:56px!important;font-size:20px!important}
+  .st-kn .st-n{width:56px!important;height:56px!important;font-size:20px !important}
   .lk{grid-template-columns:40px minmax(0,1fr)!important}.lk-p{grid-column:2;justify-self:start}
   .lk-n .nb{width:36px;height:36px;font-size:13px}
 }
@@ -90,49 +83,46 @@ html[data-theme=light] .pane{--glass:color-mix(in srgb,#fff 82%,transparent)}
 
 /* ===== Date calculator (Library), in the same style: glass panels, mono labels, pill toggles, number pills ===== */
 #tool-dates{--glass:color-mix(in srgb,var(--bg-1) 78%,transparent);--edge:color-mix(in srgb,var(--accent) 22%,var(--line))}
-#tool-dates>h2{display:flex;align-items:center;gap:8px;font:500 11px/1.2 "Martian Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
-#tool-dates>h2::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+#tool-dates>h2{display:flex;align-items:center;gap:8px;font:500 12px/1.2 var(--font-num);color:var(--ink-3)}
 #tool-dates .dc{gap:var(--s4)}
 #tool-dates .dcard,#tool-dates .dres,#tool-dates .dnums>div{position:relative;border:1px solid var(--edge);border-radius:var(--r3);
-  background:radial-gradient(380px 160px at 0% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 70%),var(--glass);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 6%,transparent),0 18px 40px -28px rgba(0,0,0,.7)}
+  background:var(--glass)}
 #tool-dates .dcard{padding:var(--s5);gap:var(--s3)}
-#tool-dates .dc-k{font:500 10px/1 "Martian Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-#tool-dates .dcard .big{font-size:var(--t-24,24px);font-weight:600;letter-spacing:-.02em;background:linear-gradient(180deg,var(--ink),color-mix(in srgb,var(--ink) 60%,var(--accent)));-webkit-background-clip:text;background-clip:text;color:transparent}
-#tool-dates .dcard label{display:grid;gap:6px;font:500 10px/1 "Martian Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
-#tool-dates .dcard input,#tool-dates .dcard select{font:500 14px/1.2 var(--font-ui);letter-spacing:0;text-transform:none;color:var(--ink);min-height:42px;padding:0 14px;border-radius:12px;
+#tool-dates .dc-k{font:500 12px/1 var(--font-num);color:var(--accent)}
+#tool-dates .dcard .big{font-size:var(--t-24,24px);font-weight:600;letter-spacing:-.02em}
+#tool-dates .dcard label{display:grid;gap:6px;font:500 12px/1 var(--font-num);color:var(--ink-3)}
+#tool-dates .dcard input,#tool-dates .dcard select{font:500 14px/1.2 var(--font-ui);letter-spacing:0;text-transform:none;color:var(--ink);min-height:42px;padding:0 14px;border-radius:var(--r3);
   border:1px solid var(--line);background:color-mix(in srgb,var(--bg-0) 70%,transparent);transition:border-color .2s,box-shadow .2s}
 #tool-dates .dcard input:focus,#tool-dates .dcard select:focus{outline:none;border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
-#tool-dates .dres{padding:var(--s5) var(--s4);background:radial-gradient(260px 140px at 50% 0%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 75%),var(--glass)}
-#tool-dates .dres>.muted:first-child{font:500 10px/1 "Martian Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
-#tool-dates .dres .span{margin-top:8px;text-shadow:0 0 30px color-mix(in srgb,var(--accent) 35%,transparent)}
+#tool-dates .dres{padding:var(--s5) var(--s4);background:var(--glass)}
+#tool-dates .dres>.muted:first-child{font:500 12px/1 var(--font-num);color:var(--ink-3)}
+#tool-dates .dres .span{margin-top:8px}
 #tool-dates .dres .span .nb,#tool-dates .vars .nb,#tool-dates .ntab .nb{border-bottom:0}
 /* unit checkboxes as pill toggles */
 #tool-dates .units{gap:6px;margin:var(--s4) 0}
-#tool-dates .units label{position:relative;min-height:32px;padding:0 14px;gap:0;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 4%,transparent);
+#tool-dates .units label{position:relative;min-height:32px;padding:0 14px;gap:0;border-radius:var(--r2);border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 4%,transparent);
   font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s,box-shadow .2s}
 #tool-dates .units input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-#tool-dates .units label:has(input:checked){color:var(--ink);border-color:var(--accent-line);background:var(--accent-soft);box-shadow:0 0 18px -6px var(--accent)}
+#tool-dates .units label:has(input:checked){color:var(--ink);border-color:var(--accent-line);background:var(--accent-soft)}
 #tool-dates .units label:has(input:focus-visible){box-shadow:var(--focus)}
 @media (hover:hover) and (pointer:fine){#tool-dates .units label:hover{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}}
 /* the other ways to say it: soft rows */
 #tool-dates .vars{gap:4px;margin-top:var(--s2)}
-#tool-dates .vars>*{padding:5px 10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink-2)}
+#tool-dates .vars>*{padding:5px 10px;border-radius:var(--r2);background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink-2)}
 #tool-dates .vars b{color:var(--accent)}
-#tool-dates .dc-swap{margin-top:var(--s4);min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--ink);font-weight:600;
+#tool-dates .dc-swap{margin-top:var(--s4);min-height:36px;padding:0 16px;border-radius:var(--r2);border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--ink);font-weight:600;
   display:inline-flex;align-items:center;gap:8px;transition:box-shadow .2s,transform .15s}
 #tool-dates .dc-swap span{font-size:16px;color:var(--accent)}
-@media (hover:hover) and (pointer:fine){#tool-dates .dc-swap:hover{box-shadow:0 0 22px -6px var(--accent)}}
+@media (hover:hover) and (pointer:fine){#tool-dates .dc-swap:hover{}}
 #tool-dates .dc-swap:active{transform:scale(.97)}
 /* numerology tables */
 #tool-dates .dnums>div{padding:var(--s4) var(--s4) var(--s3)}
-#tool-dates .dn-h{display:flex;align-items:center;gap:8px;margin:0 0 var(--s3);font:500 11px/1.2 "Martian Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
-#tool-dates .dn-h::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+#tool-dates .dn-h{display:flex;align-items:center;gap:8px;margin:0 0 var(--s3);font:500 12px/1.2 var(--font-num);color:var(--ink-2)}
 #tool-dates .ntab{border-collapse:collapse}
 #tool-dates .ntab td{border:0!important;padding:7px 10px;background:transparent;color:var(--ink-2);font-size:13px}
 #tool-dates .ntab td{border-radius:0}
 #tool-dates .ntab td.n{text-align:right;width:1%}
-#tool-dates .ntab td.n .nb{font-size:15px;font-weight:600;color:var(--ink)}
+#tool-dates .ntab td.n .nb{font-size:14px;font-weight:600;color:var(--ink)}
 #tool-dates .ntab tr.doy td.n{--c:var(--warn)}#tool-dates .ntab tr.prod td.n{--c:var(--home)}
 #tool-dates .ntab tr.doy td.n .nb,#tool-dates .ntab tr.prod td.n .nb{color:var(--c)}
 #tool-dates .ntab tr+tr td{border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)!important}
@@ -144,10 +134,10 @@ html[data-theme=light] .pane{--glass:color-mix(in srgb,#fff 82%,transparent)}
 
 /* ---------- calmer pages: one fold style for everything that is detail ---------- */
 .nav:not(.nav-all) .nav-x:not([aria-current=page]){display:none}
-.nav-more{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 var(--s3);border:0;background:none;color:var(--ink-3);font:inherit;font-size:var(--t-14);font-weight:550;cursor:pointer}
+.nav-more{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 var(--s3);border:0;background:none;color:var(--ink-3);font:inherit;font-size:var(--t-14);font-weight:500;cursor:pointer}
 .nav-more svg{width:18px;height:18px;flex:none}
 .nav-more:hover{color:var(--ink)}
-@media (max-width:900px){.nav-more{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:0 2px;font-size:10.5px}.nav-more svg{width:20px;height:20px}.nav.nav-all{overflow-x:auto}}
+@media (max-width:900px){.nav-more{flex:1;flex-direction:column;justify-content:center;gap:3px;padding:0 2px;font-size:12px}.nav-more svg{width:20px;height:20px}.nav.nav-all{overflow-x:auto}}
 .more-in{padding:0 16px 16px}
 .set-edit{margin-top:var(--s4)}
 .set-edit>.more-in{display:grid;gap:var(--s4)}

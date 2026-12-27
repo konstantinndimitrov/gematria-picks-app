@@ -63,7 +63,9 @@ function fxData() {
 function fxColors() {
   const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim();
   const light = cs.colorScheme === 'light' || v('--bg-0').toUpperCase() === '#F4F4F8';
-  return { home: v('--home'), away: v('--away'), draw: v('--draw'), acc: v('--accent'), acc2: v('--accent-2'), ink: v('--ink'), ink2: v('--ink-2'), ink3: v('--ink-3'),
+  // the animation keeps its own colours, so it never gives the pick away before the draw
+  const [home, away, draw, acc, acc2] = light ? ['#0E6F8C', '#C44A28', '#9399A6', '#2F4393', '#263778'] : ['#2FC6CF', '#FF8A65', '#D6DAE2', '#97A7DE', '#B3BFE8'];
+  return { home, away, draw, acc, acc2, ink: v('--ink'), ink2: v('--ink-2'), ink3: v('--ink-3'),
     line: v('--line'), line2: v('--line-2'), bg0: v('--bg-0'), bg1: v('--bg-1'), bg2: v('--bg-2'), gold: light ? v('--warn') : '#F5C76B', glow: light ? 0 : 1 };
 }
 
@@ -91,11 +93,31 @@ function fxPrelude(title) {
   document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
   return (FX_PRE = el);
 }
+// the turning star of the Linking stage: points and edges
+const MO_NODES = (() => {
+  const P = [[0, 0, 0]];
+  for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) for (const s of [1, -1]) for (const t of [1, -1]) { const v = [0, 0, 0]; v[a] = s; v[b] = t; P.push(v); }
+  for (const x of [1, -1]) for (const y of [1, -1]) for (const z of [1, -1]) P.push([x * 1.15, y * 1.15, z * 1.15]);
+  for (let a = 0; a < 3; a++) for (const s of [2, -2]) { const v = [0, 0, 0]; v[a] = s; P.push(v); }
+  return P;
+})();
+const MO_EDGES = (() => { const E = []; for (let i = 0; i < 13; i++) for (let j = i + 1; j < 13; j++) E.push([i, j]);
+  for (let i = 13; i < 21; i++) for (let j = i + 1; j < 21; j++) { const a = MO_NODES[i], b = MO_NODES[j]; if ([0, 1, 2].filter(k => a[k] !== b[k]).length === 1) E.push([i, j]); }
+  for (let i = 21; i < 27; i++) for (let j = 1; j < 13; j++) { const a = MO_NODES[i], b = MO_NODES[j]; if (Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1.8) E.push([i, j]); }
+  return E; })();
+
+// where the animation ends: the desk for a game chosen there or on another list, else the Decode page
+let fxHome = 'decode';
+function fxLand() {
+  const h = '#' + fxHome; fxHome = 'decode';
+  if (location.hash === h) showView(); else location.hash = h;
+  scrollTo(0, 0); if (typeof SFX !== 'undefined') { SFX.shimmer(); setTimeout(SFX.lock, 650); }
+}
 function playAnalyzing() {
   if (FX || !R || !R.outs?.length || !S.game.home.name) return;
   try { sessionStorage.setItem('gpFxSeen', '1'); } catch (e) {}
   const pre = FX_PRE; FX_PRE = null;
-  if (pre?.dataset.skip) { pre.classList.add('out'); setTimeout(() => pre.remove(), 360); if (view !== 'prediction') location.hash = '#prediction'; return; }
+  if (pre?.dataset.skip) { pre.classList.add('out'); setTimeout(() => pre.remove(), 360); fxLand(); return; }
   const D = fxData(), el = pre || document.createElement('div');
   // the team the samurai cuts toward: the clear lean, else the top pick; none for a draw (he drives the blade into the ground)
   const fxTop = D.lean || D.hubs.slice().sort((a, b) => b.p - a.p)[0]?.o, fxHub = fxTop && fxTop !== 'draw' ? D.hubs.find(h => h.o === fxTop) : null;
@@ -108,7 +130,7 @@ function playAnalyzing() {
   let C = fxColors(), size = 0, dpr = 1, raf = 0, t0 = 0, done = false, lastSi = -1, L = {};
   // canvas pixels are capped: about 700 px wide at 1.5x density at most
   const fit = () => { size = Math.max(260, Math.min(innerWidth - 24, innerHeight - 150, 700)); dpr = Math.min(1.5, devicePixelRatio || 1); cv.width = cv.height = Math.round(size * dpr); cv.style.width = cv.style.height = size + 'px'; L = {}; };
-  const close = () => { if (done) return; done = true; try { if (typeof SFX !== 'undefined' && !FX.hit) SFX.scoreStop(); } catch (e) {} el.classList.add('out'); document.body.classList.remove('fx-open'); try { if (view !== 'prediction') { location.hash = '#prediction'; scrollTo(0, 0); } } catch (e) {} removeEventListener('resize', fit); removeEventListener('keydown', onKey, true); setTimeout(() => { cancelAnimationFrame(raf); el.remove(); FX = null; document.querySelector('#saveBtn, main')?.focus?.({ preventScroll: true }); }, 380); };
+  const close = () => { if (done) return; done = true; try { if (typeof SFX !== 'undefined' && !FX.hit) SFX.scoreStop(); } catch (e) {} el.classList.add('out'); document.body.classList.remove('fx-open'); try { fxLand(); } catch (e) {} removeEventListener('resize', fit); removeEventListener('keydown', onKey, true); setTimeout(() => { cancelAnimationFrame(raf); el.remove(); FX = null; document.querySelector('#saveBtn, main')?.focus?.({ preventScroll: true }); }, 380); };
   const onKey = e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); close(); } };
   el.tabIndex = -1; el.addEventListener('dblclick', close); // skip: double-click anywhere (or Esc / Enter / Space) addEventListener('resize', fit); addEventListener('keydown', onKey, true);
   fit(); FX = { close };

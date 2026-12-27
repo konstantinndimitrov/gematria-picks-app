@@ -3,7 +3,7 @@
 let MONEY_DATA = null;
 async function moneyLoad() {
   try { const r = await fetch('data/splits.json?t=' + Math.floor(Date.now() / 6e5), { cache: 'no-cache' }); if (r.ok) MONEY_DATA = await r.json(); } catch (e) {}
-  const el = document.getElementById('moneyCard'); if (el) el.outerHTML = moneyHTML();
+  const el = document.getElementById('moneyCard'); if (el) el.outerHTML = moneyHTML(); if (view === 'today') dkPaint();
 }
 
 // DraftKings writes "EDM Oilers", "Man Utd", "Brighton"; our names are "Edmonton Oilers", "Manchester United", "Brighton & Hove Albion"
@@ -29,6 +29,10 @@ function moneyBest(m) {
   return r.sort((a, b) => a.pay - b.pay)[0].x;
 }
 
+// the share of the money on one side's win, or null
+function moneyOn(side) {
+  const n = S.game[side]?.name, m = n && MONEY_DATA && moneyFind()?.markets.find(m => m.name === 'Moneyline'), r = m?.rows.find(x => moneySame(moneyShort(x.sel), n)); return r ? r.money : null;
+}
 function moneyHTML() {
   const e = MONEY_DATA && moneyFind();
   if (!e) return '<div id="moneyCard"></div>';

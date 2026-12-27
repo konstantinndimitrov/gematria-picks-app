@@ -14,7 +14,7 @@ function renderResearch() {
 // seasons prepared with the site (data/seasons/index.json): one click loads them
 function shipButtons() {
   if (!RS.ship) { RS.ship = []; fetch('data/seasons/index.json').then(r => r.json()).then(x => { RS.ship = x; if (view === 'research') renderResearch(); }).catch(() => {}); }
-  return RS.ship.filter(x => !SEAS.some(s => s.name === x.name)).map(x => `<button class="pri" data-ract="ship" data-file="${esc(x.file)}">Load ${esc(x.name)} <span class="num">(${x.games} games)</span></button>`).join('');
+  return RS.ship.filter(x => !SEAS.some(s => s.name === x.name)).map(x => `<button data-ract="ship" data-file="${esc(x.file)}">Load ${esc(x.name)} <span class="num">(${x.games} games)</span></button>`).join('');
 }
 function seasonsHTML() {
   const used = S.set.useBt && S.set.bt;
@@ -27,7 +27,7 @@ function seasonsHTML() {
     ${used ? `<p class="small" style="margin-top:8px">Live picks use weights tuned on <b>${esc(S.set.bt.name)}</b>. <button class="link" data-ract="untune">Stop using them</button></p>` : ''}
     ${!idbOK ? '<p class="small muted">This browser is not saving seasons, so they stay only until you close the page.</p>' : ''}
     ${sum.length > 1 ? `<p style="margin-top:10px"><b>All decoded seasons together:</b> picks right ${tot.k} of ${tot.n} (${tot.n ? pctS(tot.k / tot.n) : '–'}). Guessing gets about ${tot.mu.toFixed(0)} (${tot.n ? pctS(tot.mu / tot.n) : '–'}).</p>` : ''}</div>
-    ${SEAS.length ? SEAS.map(seasonCard).join('') : '<div class="card"><div class="empty-state"><h2>No seasons yet</h2><p class="muted">Add a season file I prepared, such as backtest-epl-2024-25.json, then press Run. Search and idea tests work on decoded seasons.</p><button class="pri" data-ract="add">Add a season file</button></div></div>'}`;
+    ${SEAS.length ? SEAS.map(seasonCard).join('') : '<p class="muted">Load a season to decode it. Search and idea tests then work on it.</p>'}`;
 }
 function seasonCard(s) {
   const running = RUN?.s === s, r = s.report;

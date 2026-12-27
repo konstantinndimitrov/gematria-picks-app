@@ -8559,7 +8559,12 @@ async function seedRest(rest, fold) {
     } catch (e) {}
   }
   seedBusy = false;
-  if (n) { S.picks.sort((a, b) => String(b.date).localeCompare(String(a.date))); persist(true); try { renderTracker(); } catch (e) {} }
+  if (n) { S.picks.sort((a, b) => String(b.date).localeCompare(String(a.date))); persist(true); try { renderTracker(); } catch (e) {}
+    // the new results change what the engine has learned: games still to play are read again, so a card and Decode agree
+    for (const e of Object.values(MY)) if (Date.parse(e.kick) > Date.now()) e.sig = '';
+    for (const id in pkMine) delete pkMine[id]; pkGen++; pkBusy = null; if (view === 'setup') renderSetup();
+    myGen++; myBusy = null; myRefresh(todayGames().list, () => { if (view === 'today') renderToday(); else if (view === 'live') renderLive(); });
+  }
 }
 ;
 /* js/app/helpers.js */
@@ -8879,27 +8884,6 @@ function guardDraw(ctx, g) {
   }
   ctx.globalAlpha = 1; ctx.restore();
 }
-
-/* the same figure on any canvas (the Today page): o = { x: centre, top, h: height, a: alpha, t, rot: sword turn (radians),
-   col: rgb string, gold: rgb string, light } -> the sword tip, for the beam */
-function guardFigure(ctx, o) {
-  const G = guardInit(), k = o.h / GUARD_H, kx = k * GUARD_KX, ox = o.x - GUARD_W * kx / 2, toX = x => ox + x * kx, toY = y => o.top + y * k;
-  const pvx = toX(GUARD_PIVOT[0]), pvy = toY(GUARD_PIVOT[1]), cr = Math.cos(o.rot || 0), sr = Math.sin(o.rot || 0);
-  const sw = p => { const dx = toX(p.x) - pvx, dy = toY(p.y) - pvy; return [pvx + dx * cr - dy * sr, pvy + dx * sr + dy * cr]; };
-  const PP = G.P.map(p => [toX(p.x), toY(p.y)]), SP = G.S.map(sw), C = o.col, L = o.light ? .7 : 1;
-  ctx.lineWidth = .7;
-  ctx.beginPath(); for (const [i, j] of G.E) { ctx.moveTo(PP[i][0], PP[i][1]); ctx.lineTo(PP[j][0], PP[j][1]); } ctx.strokeStyle = `rgba(${C},${.2 * o.a * L})`; ctx.stroke();
-  ctx.beginPath(); for (const [i, j] of G.ES) { ctx.moveTo(SP[i][0], SP[i][1]); ctx.lineTo(SP[j][0], SP[j][1]); } ctx.strokeStyle = `rgba(${C},${.45 * o.a * L})`; ctx.stroke();
-  const star = (x, y, b, tw) => { ctx.fillStyle = `rgba(${C},${o.a * L * (.3 + .6 * b) * (.65 + .35 * Math.sin(o.t * 2 + tw))})`; ctx.beginPath(); ctx.arc(x, y, .8 + 1.3 * b, 0, 6.283); ctx.fill(); };
-  G.P.forEach((p, i) => star(PP[i][0], PP[i][1], p.b, p.tw)); G.S.forEach((p, i) => star(SP[i][0], SP[i][1], p.b, p.tw));
-  ctx.beginPath(); for (const [ex, ey, fx, fy] of GUARD_ARMS) { const [x1, y1] = sw({ x: fx, y: fy }), x0 = toX(ex), y0 = toY(ey), L = Math.hypot(x1 - x0, y1 - y0) || 1, nx = -(y1 - y0) / L * 8 * k, ny = (x1 - x0) / L * 8 * k;
-    for (const q of [-1, 1]) { ctx.moveTo(x0 + nx * q, y0 + ny * q); ctx.lineTo(x1 + nx * q * .8, y1 + ny * q * .8); } } ctx.strokeStyle = `rgba(${C},${.55 * o.a * L})`; ctx.stroke(); // forearms to the fists
-  const HP = G.H.map(sw); ctx.beginPath(); for (const [i, j] of G.EH) { ctx.moveTo(HP[i][0], HP[i][1]); ctx.lineTo(HP[j][0], HP[j][1]); } ctx.strokeStyle = `rgba(${C},${.6 * o.a * L})`; ctx.stroke();
-  G.H.forEach((p, i) => star(HP[i][0], HP[i][1], p.b, p.tw)); // the fists on the grip
-  const ey = toY(74), pulse = .55 + .45 * Math.sin(o.t * 1.6);
-  for (const dx of [-9, 9]) { const x = toX(100 + dx), r = Math.max(6, o.h * .014), g = ctx.createRadialGradient(x, ey, 0, x, ey, r); g.addColorStop(0, `rgba(${o.gold},${o.a * (.5 + .5 * pulse)})`); g.addColorStop(1, `rgba(${o.gold},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, ey - r, r * 2, r * 2); }
-  const tip = sw({ x: GUARD_TIP[0], y: GUARD_TIP[1] }); return { tip, pivot: [pvx, pvy] };
-}
 ;
 /* js/app/analyzing.js */
 /* ---------- "Analyzing" sequence: gather → ciphers → linking → verdict, drawn on one canvas from the real decode,
@@ -8967,7 +8951,9 @@ function fxData() {
 function fxColors() {
   const cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim();
   const light = cs.colorScheme === 'light' || v('--bg-0').toUpperCase() === '#F4F4F8';
-  return { home: v('--home'), away: v('--away'), draw: v('--draw'), acc: v('--accent'), acc2: v('--accent-2'), ink: v('--ink'), ink2: v('--ink-2'), ink3: v('--ink-3'),
+  // the animation keeps its own colours, so it never gives the pick away before the draw
+  const [home, away, draw, acc, acc2] = light ? ['#0E6F8C', '#C44A28', '#9399A6', '#2F4393', '#263778'] : ['#2FC6CF', '#FF8A65', '#D6DAE2', '#97A7DE', '#B3BFE8'];
+  return { home, away, draw, acc, acc2, ink: v('--ink'), ink2: v('--ink-2'), ink3: v('--ink-3'),
     line: v('--line'), line2: v('--line-2'), bg0: v('--bg-0'), bg1: v('--bg-1'), bg2: v('--bg-2'), gold: light ? v('--warn') : '#F5C76B', glow: light ? 0 : 1 };
 }
 
@@ -8995,11 +8981,31 @@ function fxPrelude(title) {
   document.body.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
   return (FX_PRE = el);
 }
+// the turning star of the Linking stage: points and edges
+const MO_NODES = (() => {
+  const P = [[0, 0, 0]];
+  for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) for (const s of [1, -1]) for (const t of [1, -1]) { const v = [0, 0, 0]; v[a] = s; v[b] = t; P.push(v); }
+  for (const x of [1, -1]) for (const y of [1, -1]) for (const z of [1, -1]) P.push([x * 1.15, y * 1.15, z * 1.15]);
+  for (let a = 0; a < 3; a++) for (const s of [2, -2]) { const v = [0, 0, 0]; v[a] = s; P.push(v); }
+  return P;
+})();
+const MO_EDGES = (() => { const E = []; for (let i = 0; i < 13; i++) for (let j = i + 1; j < 13; j++) E.push([i, j]);
+  for (let i = 13; i < 21; i++) for (let j = i + 1; j < 21; j++) { const a = MO_NODES[i], b = MO_NODES[j]; if ([0, 1, 2].filter(k => a[k] !== b[k]).length === 1) E.push([i, j]); }
+  for (let i = 21; i < 27; i++) for (let j = 1; j < 13; j++) { const a = MO_NODES[i], b = MO_NODES[j]; if (Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1.8) E.push([i, j]); }
+  return E; })();
+
+// where the animation ends: the desk for a game chosen there or on another list, else the Decode page
+let fxHome = 'decode';
+function fxLand() {
+  const h = '#' + fxHome; fxHome = 'decode';
+  if (location.hash === h) showView(); else location.hash = h;
+  scrollTo(0, 0); if (typeof SFX !== 'undefined') { SFX.shimmer(); setTimeout(SFX.lock, 650); }
+}
 function playAnalyzing() {
   if (FX || !R || !R.outs?.length || !S.game.home.name) return;
   try { sessionStorage.setItem('gpFxSeen', '1'); } catch (e) {}
   const pre = FX_PRE; FX_PRE = null;
-  if (pre?.dataset.skip) { pre.classList.add('out'); setTimeout(() => pre.remove(), 360); if (view !== 'prediction') location.hash = '#prediction'; return; }
+  if (pre?.dataset.skip) { pre.classList.add('out'); setTimeout(() => pre.remove(), 360); fxLand(); return; }
   const D = fxData(), el = pre || document.createElement('div');
   // the team the samurai cuts toward: the clear lean, else the top pick; none for a draw (he drives the blade into the ground)
   const fxTop = D.lean || D.hubs.slice().sort((a, b) => b.p - a.p)[0]?.o, fxHub = fxTop && fxTop !== 'draw' ? D.hubs.find(h => h.o === fxTop) : null;
@@ -9012,7 +9018,7 @@ function playAnalyzing() {
   let C = fxColors(), size = 0, dpr = 1, raf = 0, t0 = 0, done = false, lastSi = -1, L = {};
   // canvas pixels are capped: about 700 px wide at 1.5x density at most
   const fit = () => { size = Math.max(260, Math.min(innerWidth - 24, innerHeight - 150, 700)); dpr = Math.min(1.5, devicePixelRatio || 1); cv.width = cv.height = Math.round(size * dpr); cv.style.width = cv.style.height = size + 'px'; L = {}; };
-  const close = () => { if (done) return; done = true; try { if (typeof SFX !== 'undefined' && !FX.hit) SFX.scoreStop(); } catch (e) {} el.classList.add('out'); document.body.classList.remove('fx-open'); try { if (view !== 'prediction') { location.hash = '#prediction'; scrollTo(0, 0); } } catch (e) {} removeEventListener('resize', fit); removeEventListener('keydown', onKey, true); setTimeout(() => { cancelAnimationFrame(raf); el.remove(); FX = null; document.querySelector('#saveBtn, main')?.focus?.({ preventScroll: true }); }, 380); };
+  const close = () => { if (done) return; done = true; try { if (typeof SFX !== 'undefined' && !FX.hit) SFX.scoreStop(); } catch (e) {} el.classList.add('out'); document.body.classList.remove('fx-open'); try { fxLand(); } catch (e) {} removeEventListener('resize', fit); removeEventListener('keydown', onKey, true); setTimeout(() => { cancelAnimationFrame(raf); el.remove(); FX = null; document.querySelector('#saveBtn, main')?.focus?.({ preventScroll: true }); }, 380); };
   const onKey = e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); close(); } };
   el.tabIndex = -1; el.addEventListener('dblclick', close); // skip: double-click anywhere (or Esc / Enter / Space) addEventListener('resize', fit); addEventListener('keydown', onKey, true);
   fit(); FX = { close };
@@ -9336,6 +9342,7 @@ setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 300)))(() =>
 ;
 /* js/app/run.js */
 /* ---------- run the engine ---------- */
+const applyTheme = () => { document.documentElement.dataset.sport = sectionOf(S.game?.sport || 'epl'); };
 // one-time: add newer default events and phrases to settings saved before they existed (the user's own edits stay)
 function addNewDefaults(st) {
   if (st.playerSpans === undefined) st.playerSpans = true; if (st.playerWide === undefined) st.playerWide = true;
@@ -9350,7 +9357,7 @@ const ready = () => S.game.home.name && S.game.away.name;
 function run() {
   LW = ruleWeightsOf(learn()); calibrate();
   R = lockR(GE.analyze(S.game, engineSettings()), S.game);
-  applyTheme(); renderStrip(); renderCtx();
+  applyTheme(); renderStrip(); renderCtx(); if (isMatch(view)) pickInk(R);
   if (view === 'prediction') renderPrediction();
   if (view === 'players') renderPlayers();
   updateSteps();
@@ -9436,13 +9443,12 @@ function pkGridHTML(pl, one) {
     const live = t <= now && t > now - 2.5 * 3600e3 && !res;
     const when = res ? `<span class="pk-ft">${res.h}–${res.a} FT</span>` : live ? '<span class="pk-live">Live</span>' : `<span>${todayTime(t)}</span>`;
     const won = res && top ? (res.h > res.a ? 'home' : res.h < res.a ? 'away' : 'draw') === top : null;
-    const pick = !F ? '<span class="pk-pick muted">Decoding…</span>' : top ? `<span class="pk-pick${F.lean ? ' lean' : ''}${won === true ? ' ok' : won === false ? ' no' : ''}">${won === true ? '✓ ' : won === false ? '✗ ' : ''}<i>${esc(F.labels[top].replace(/ win$/, ''))}</i><b>${Math.round(F.proj[top] * 100)}%</b></span>` : '<span class="pk-pick muted">Not decoded yet</span>';
-    const mixTag = F && top && mixedOf(F) ? passTag(F) : '';
+    const pick = !F ? '<span class="pk-pick muted">Decoding…</span>' : top ? `<span class="pk-pick${F.lean ? ' lean' : ''}${won === true ? ' ok' : won === false ? ' no' : ''}">${won === true ? '✓ ' : won === false ? '✗ ' : ''}<i>${mixedOf(F) ? 'Pass, ' : ''}${esc(F.labels[top].replace(/ win$/, ''))}</i><b>${Math.round(F.proj[top] * 100)}%</b></span>` : '<span class="pk-pick muted">Not decoded yet</span>';
     const tm = side => `<span class="pk-tm">${todayLogo(sp, G[side].name, 'pk-logo')}<b>${esc(G[side].name)}</b></span>`;
     return `<button type="button" class="pk-card${cur ? ' on' : ''}" data-load="${esc(p.id)}" aria-pressed="${cur}">
       <span class="pk-top">${isFootball(sp) ? `<span class="pk-lg">${esc(SPORTS[sp].label)}</span>` : `<span class="pk-lg">${esc(SPORTS[sp]?.label || sp)}</span>`}${when}</span>
       ${tm('home')}${tm('away')}
-      <span class="pk-foot">${pick}${mixTag}${cur ? '<span class="pk-on">Loaded</span>' : ''}</span></button>`;
+      <span class="pk-foot">${pick}${cur ? '<span class="pk-on">Loaded</span>' : ''}</span></button>`;
   }).join('');
 }
 function pkCardHTML(pl) {
@@ -9472,6 +9478,7 @@ function pkLoad(id) {
   // animation plays with nothing heavy left to do
   S.game = loadGame(clone(pr.game)); whyTab = null; setOpen = null; fxWant = false; dirty = true;
   const g = S.game, anim = !motionOff() && !!(g.home?.name && g.away?.name);
+  fxHome = 'today/' + id; DK.id = id; DK.X = null; DK.gen++;
   if (anim) fxPrelude(pr.title.replace(/ · [^·]+$/, ''));
   LW = ruleWeightsOf(learn()); calibrate();
   analyzeAsync(g, engineSettings()).then(r => { if (S.game !== g) return; R = lockR(r, g); pkAfter(pr, anim); })
@@ -9482,11 +9489,11 @@ function pkAfter(pr, anim) {
   // drawn now, so nothing heavy runs once the animation is playing and the Decode page is ready when it ends
   try { applyTheme(); renderSportSw(); renderCtx(); renderStrip(); updateSteps(); } catch (e) {}
   try { renderSetup(); } catch (e) {}
-  try { renderPrediction(); } catch (e) {}
+  try { dkTake(pr.id, S.game, R); renderToday(); } catch (e) {}
   if (anim) playAnalyzing();
   if (FX_PRE) { const p = FX_PRE; FX_PRE = null; p.classList.add('out'); setTimeout(() => p.remove(), 360); anim = false; } // no animation after all (no decode): straight to the page
   const idle = window.requestIdleCallback || (f => setTimeout(f, 30)), jobs = [() => persist(),
-    () => { if (!anim) { location.hash = '#prediction'; } }]; // no "Loaded" toast: the decode itself shows which match is open
+    () => { if (!anim) { fxLand(); } }]; // no "Loaded" toast: the decode itself shows which match is open
   const next = () => { const j = jobs.shift(); if (!j) return; try { j(); } catch (e) {} if (jobs.length) idle(next, { timeout: 250 }); };
   // saving waits until the animation has finished, so it never stalls a frame of it
   const after = () => document.querySelector('.fx:not(.out)') ? setTimeout(after, 300) : idle(next, { timeout: 250 });
@@ -10006,16 +10013,16 @@ function renderPlayers() {
   if (selPlayer && !ps.some(p => p.name === selPlayer)) selPlayer = null;
   if (!selPlayer && $('pSheet')?.open) { $('pSheet').close(); document.documentElement.classList.remove('ps-lock'); }
   const sp = R.scorerPick, shirt = p => g0(p.name)?.jersey, g0 = n => (S.game.people || []).find(x => x.name === n);
-  // strength ring: 0-100, records + name links + season goals ranked in this match (or share of random sets beaten, if the mix is off)
-  const ring = (p, big) => { const r = 22, C = 2 * Math.PI * r, L = C * p.pct; return `<svg class="pring${big ? ' big' : ''}" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/><circle class="pr-arc" cx="28" cy="28" r="${r}" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${L.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 28 28)"/><text x="28" y="32" text-anchor="middle">${Math.round(p.pct * 100)}</text></svg>`; };
+  // strength 0-100: records, name links and season goals ranked in this match (or share of random sets beaten, if the mix is off)
+  const str = p => `<span class="pc-str"><i><u style="width:${Math.round(p.pct * 100)}%"></u></i><b class="num">${Math.round(p.pct * 100)}</b></span>`;
   const card = p => { const open = p.name === selPlayer, j = shirt(p);
-    return `<div class="pc${open ? ' open' : ''}${sp === p ? ' pick' : ''}" style="--c:${OC[p.side] || 'var(--draw)'}">
+    return `<div class="pc${open ? ' open' : ''}${sp === p ? ' pick' : ''}" style="--c:var(--${sp === p ? 'pick' : 'side-1'})">
       <button class="pc-head" data-player="${esc(p.name)}" aria-haspopup="dialog">
         <span class="pc-sh num">${j !== '' && j != null ? esc(j) : '–'}</span>
         <span class="pc-main"><span class="pc-nm">${esc(p.name)}${sp === p ? '<em>Pick</em>' : p.solid ? '<em class="solid">Solid</em>' : p.form === false ? `<em class="cold">${p.gs > 0 ? `No recent ${one(c.stat)}` : `No ${one(c.stat)} this season`}</em>` : ''}</span></span>
-        ${ring(p)}<span class="pc-chev" aria-hidden="true"></span></button></div>`; };
-  const team = sd => { const tp = ps.filter(p => p.side === sd); return tp.length ? `<section class="pteam" style="--c:${OC[sd]}"><header><b>${esc(nm(sd))}</b></header>${tp.sort((a, b) => b.pct - a.pct).slice(0, 5).map(card).join('')}${tp.length > 5 ? `<details class="more"><summary>All players</summary><div class="more-in">${tp.slice(5).map(card).join('')}</div></details>` : ''}</section>` : ''; };
-  body.innerHTML = `${sp ? `<button class="pbanner" data-player="${esc(sp.name)}" style="--c:${OC[sp.side] || 'var(--draw)'}"><span class="pb-sh num">#${esc(shirt(sp) ?? '–')}</span><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">${esc(sp.name)}</span><span class="pb-top">${esc(npDates(pTeaser(sp.findings[0]?.text) || ''))}</span></span>${ring(sp, true)}</button>` : `<div class="pbanner none"><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">No clear pick</span></span></div>`}
+        ${str(p)}<span class="pc-chev" aria-hidden="true"></span></button></div>`; };
+  const team = sd => { const tp = ps.filter(p => p.side === sd); return tp.length ? `<section class="pteam"><header><b>${esc(nm(sd))}</b></header>${tp.sort((a, b) => b.pct - a.pct).slice(0, 5).map(card).join('')}${tp.length > 5 ? `<details class="more"><summary>All players</summary><div class="more-in">${tp.slice(5).map(card).join('')}</div></details>` : ''}</section>` : ''; };
+  body.innerHTML = `${sp ? `<button class="pbanner" data-player="${esc(sp.name)}" style="--c:var(--pick)"><span class="pb-sh num">#${esc(shirt(sp) ?? '–')}</span><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">${esc(sp.name)}</span><span class="pb-top">${esc(npDates(pTeaser(sp.findings[0]?.text) || ''))}</span></span></button>` : `<div class="pbanner none"><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">No clear pick</span></span></div>`}
     <div class="pcols">${team('home')}${team('away')}</div>
     <details class="more after-d"${afterOpen ? ' open' : ''}><summary>Add the final score</summary><div class="more-in" id="afterBox"></div></details>`;
   renderAfter(); if ($('pSheet')?.open) renderPlayerDetail(); animateIn(body); stagger(body, '.pc');
@@ -10268,7 +10275,7 @@ function renderTracker() {
   $('trEdit').textContent = trEditing ? 'Done' : 'Edit results'; $('trAll').hidden = trShowAll || PK.length <= 10;
   $('histHd').innerHTML = `<tr>${(trEditing ? ['Date', 'Match', 'Pick', 'Scorer pick', 'Score pick', 'Result', 'Scored?', ''] : ['Date', 'Match', 'Pick', '']).map(x => `<th>${x}</th>`).join('')}</tr>`;
   if (!trEditing) { $('hist').innerHTML = shown.map(p => `<tr><td style="white-space:nowrap">${esc(nice(p.date).replace(/ \d{4}$/, ''))}</td><td>${esc(p.home)} vs ${esc(p.away)}</td><td>${p.lean ? esc(p.labels[p.lean].replace(/ win$/, '')) : '<span class="muted">Pass</span>'}</td><td>${!p.lean || !p.result ? '' : p.lean === p.result ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>'}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">No picks yet.</td></tr>'; return; }
-  $('hist').innerHTML = shown.map(p => `<tr><td style="white-space:nowrap">${esc(p.date)}</td><td>${esc(p.home)} vs ${esc(p.away)}</td><td>${typeof mbSeal === 'function' ? mbSeal(p) : ''}${p.lean ? esc(p.labels[p.lean]) + (p.proj ? ` <span class="muted small">${pc(p.proj[p.lean])}</span>` : '') : '<span class="muted">No pick</span>'}</td><td>${esc(p.scorer || '–')}</td><td style="white-space:nowrap">${esc(p.scorePick || '–')}${p.scorePick ? `<input data-final="${esc(p.id)}" value="${esc(p.finalScore || '')}" placeholder="Final" aria-label="Final score" style="width:72px;min-height:36px;margin-left:6px;padding:4px 6px">` : ''}</td>
+  $('hist').innerHTML = shown.map(p => `<tr><td style="white-space:nowrap">${esc(p.date)}</td><td>${esc(p.home)} vs ${esc(p.away)}</td><td>${p.lean ? esc(p.labels[p.lean]) + (p.proj ? ` <span class="muted small">${pc(p.proj[p.lean])}</span>` : '') : '<span class="muted">No pick</span>'}</td><td>${esc(p.scorer || '–')}</td><td style="white-space:nowrap">${esc(p.scorePick || '–')}${p.scorePick ? `<input data-final="${esc(p.id)}" value="${esc(p.finalScore || '')}" placeholder="Final" aria-label="Final score" style="width:72px;min-height:36px;margin-left:6px;padding:4px 6px">` : ''}</td>
     <td class="res">${p.outs.map(o => `<button data-pick="${esc(p.id)}" data-r="${o}" class="${p.result === o ? 'on' : ''}" title="${esc(p.labels[o])}">${short3[o]}</button>`).join('')}</td>
     <td class="res">${p.scorer ? `<button data-pick="${esc(p.id)}" data-r="yes" class="${p.scored === true ? 'on' : ''}">Yes</button><button data-pick="${esc(p.id)}" data-r="no" class="${p.scored === false ? 'on' : ''}">No</button>` : ''}</td>
     <td><button class="link" data-pick="${esc(p.id)}" data-r="del" aria-label="Delete pick">Delete</button></td></tr>`).join('') || '<tr><td colspan="8" class="empty">No picks yet. Save one from the Decode page.</td></tr>';
@@ -10663,7 +10670,7 @@ function renderResearch() {
 // seasons prepared with the site (data/seasons/index.json): one click loads them
 function shipButtons() {
   if (!RS.ship) { RS.ship = []; fetch('data/seasons/index.json').then(r => r.json()).then(x => { RS.ship = x; if (view === 'research') renderResearch(); }).catch(() => {}); }
-  return RS.ship.filter(x => !SEAS.some(s => s.name === x.name)).map(x => `<button class="pri" data-ract="ship" data-file="${esc(x.file)}">Load ${esc(x.name)} <span class="num">(${x.games} games)</span></button>`).join('');
+  return RS.ship.filter(x => !SEAS.some(s => s.name === x.name)).map(x => `<button data-ract="ship" data-file="${esc(x.file)}">Load ${esc(x.name)} <span class="num">(${x.games} games)</span></button>`).join('');
 }
 function seasonsHTML() {
   const used = S.set.useBt && S.set.bt;
@@ -10676,7 +10683,7 @@ function seasonsHTML() {
     ${used ? `<p class="small" style="margin-top:8px">Live picks use weights tuned on <b>${esc(S.set.bt.name)}</b>. <button class="link" data-ract="untune">Stop using them</button></p>` : ''}
     ${!idbOK ? '<p class="small muted">This browser is not saving seasons, so they stay only until you close the page.</p>' : ''}
     ${sum.length > 1 ? `<p style="margin-top:10px"><b>All decoded seasons together:</b> picks right ${tot.k} of ${tot.n} (${tot.n ? pctS(tot.k / tot.n) : '–'}). Guessing gets about ${tot.mu.toFixed(0)} (${tot.n ? pctS(tot.mu / tot.n) : '–'}).</p>` : ''}</div>
-    ${SEAS.length ? SEAS.map(seasonCard).join('') : '<div class="card"><div class="empty-state"><h2>No seasons yet</h2><p class="muted">Add a season file I prepared, such as backtest-epl-2024-25.json, then press Run. Search and idea tests work on decoded seasons.</p><button class="pri" data-ract="add">Add a season file</button></div></div>'}`;
+    ${SEAS.length ? SEAS.map(seasonCard).join('') : '<p class="muted">Load a season to decode it. Search and idea tests then work on it.</p>'}`;
 }
 function seasonCard(s) {
   const running = RUN?.s === s, r = s.report;
@@ -11075,20 +11082,18 @@ function renderSettings() {
   const flags = list => `<div class="tg-grid">${list.map(a => flag(...a)).join('')}</div>`;
   const sel = (key, label, opts, cur) => `<label class="fld"><span>${label}</span><select data-set="${key}">${opts.map(([v, l]) => `<option value="${v}"${cur == v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`;
   const num = (key, label, val, step = 1, min) => `<label class="fld"><span>${label}</span><input type="number" step="${step}"${min != null ? ` min="${min}"` : ''} data-set="${key}" value="${val}"></label>`;
-  const group = (id, title, text, inner) => `<section class="setgroup" id="set-${id}"><header><h3>${title}</h3><p>${text}</p></header><div>${inner}</div></section>`;
-  $('setBody').innerHTML = `<div class="card setcard"><div class="hd"><div><h2>Settings</h2><div class="sub">Defaults work. Change only to tune.</div></div></div>
-  ${group('display', 'Display', 'What the match page shows.', flags([['mindMap', 'Mind map tab', 'Show it on the match page']]))}
-  ${group('ciphers', 'Ciphers', 'Which ciphers turn words into numbers.', `<div class="cchips">${Object.entries(GE.CIPHERS).map(([k, x]) => `<label class="cchip"><input type="checkbox" data-cip="${k}"${st.ciphers[k] ? ' checked' : ''}><span>${x.name}</span></label>`).join('')}</div>
+  const group = (id, title, inner) => `<section class="setgroup" id="set-${id}"><header><h3>${title}</h3></header><div>${inner}</div></section>`;
+  $('setBody').innerHTML = `<div class="card setcard">
+  ${group('display', 'Display', flags([['mindMap', 'Mind map tab', 'Show it on the match page']]))}
+  ${group('ciphers', 'Ciphers', `<div class="cchips">${Object.entries(GE.CIPHERS).map(([k, x]) => `<label class="cchip"><input type="checkbox" data-cip="${k}"${st.ciphers[k] ? ' checked' : ''}><span>${x.name}</span></label>`).join('')}</div>
     <div class="fld-row">${num('satMin', 'Satanic ciphers count from', st.satMin ?? 300, 1, 0)}</div>`)}
   ${typeof sndSettingsHTML === 'function' ? sndSettingsHTML() : ''}
-  ${group('data', 'Data', 'Look, backups and reset.', `<div class="fld-row">
-      <label class="fld"><span>Theme</span><select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label>
-      <label class="fld"><span>Decorations</span><select data-sact="decor">${[['on', 'On (snow 1 Dec – 6 Jan)'], ['still', 'Still'], ['off', 'Off']].map(([v, l]) => `<option value="${v}"${decorMode() === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
-      <label class="fld"><span>Card see-through <b class="num" data-see-v>${cardSee()}%</b></span><input type="range" min="0" max="90" step="5" data-see value="${cardSee()}"></label></div>
+  ${group('data', 'Data', `<div class="fld-row">
+      <label class="fld"><span>Theme</span><select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label></div>
     <div class="set-btns"><button data-sact="backup">Download backup</button><button data-sact="restore">Load backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden><button data-sact="reset" class="${resetArmed ? 'warn' : ''}">${resetArmed ? 'Press again to reset' : 'Reset to defaults'}</button></div>
     <p class="small muted set-note">Saved in this browser after every change. Use a backup to move to another device. Reset keeps your picks, matches and seasons.</p>`)}
   <details class="set-adv" id="setAdv"${setAdv ? ' open' : ''}><summary><b>Advanced</b><small>How the decode counts</small></summary>
-  ${group('players', 'Players', 'How goalscorers are read.', flags([
+  ${group('players', 'Players', flags([
     ['nameForms', 'Name forms', 'Surname alone, Alex or Alexander, name + goal'],
     ['goalPhrases', 'Goalscorer phrases', '“First Goalscorer”, “To Score”, zeros dropped'],
     ['strengthMix', 'Mixed strength', 'Records, name links and goals, a third each'],
@@ -11100,7 +11105,7 @@ function renderSettings() {
     ['stories', 'Name stories', 'A symbol in the name brings its words and dates'],
     ['twins', 'Birthday twins', 'Famous people born the same day'],
     ['clubsOn', 'Club history', 'Founded, stadium, trophies (also feeds the result)']]))}
-  ${group('linking', 'Linking', 'How one number reaches another.', `<div class="fld-row">
+  ${group('linking', 'Linking', `<div class="fld-row">
       ${sel('hops', 'Link depth', [[0, 'Exact only'], [1, '1 step (146 → 111)'], [2, '2 steps (146 → 111 → 81)']], st.hops)}
       ${sel('linkWeight', 'A 1-step link is worth', [[0.5, 'Half'], [0.75, 'Three quarters (default)'], [1, 'A full match']], st.linkWeight ?? 0.75)}
       ${num('minNum', 'Skip record numbers below', st.minNum)}</div>
@@ -11115,13 +11120,13 @@ function renderSettings() {
     ['dropZeros', 'Drop zeros', '602 → 62'],
     ['digitSum', 'Digit sums', '54 → 9'],
     ['inclusive', 'Count the end day', 'Day spans include the match day']])}`)}
-  ${group('scoring', 'Scoring', 'How much each link counts.', flags([
+  ${group('scoring', 'Scoring', flags([
     ['ruleConf', 'Rule record', 'From 20 graded matches, rules that beat guessing count more, the rest less'],
     ['rarity', 'Rare numbers', 'Common two-digit numbers count less, long ones more'],
     ['spanTiers', 'Span tiers', 'Days and lunar cycles, then weeks, then months'],
     ['evDecay', 'Event age', 'Events within 90 days or on their exact anniversary count more'],
     ['twoCiphers', 'Two ciphers', 'A pick needs one number hit by two words in two ciphers']]))}
-  ${group('picks', 'Picks', 'When a lean, score or scorer is named.', `<div class="fld-row">
+  ${group('picks', 'Picks', `<div class="fld-row">
       ${num('leanGap', 'Lean: lead over next (pts)', st.leanGap)}
       ${num('drawGap', 'Draw: lead needed (pts)', st.drawGap ?? 10, 1, 0)}
       ${num('passMargin', 'Lean: weighted total ahead by (%)', st.passMargin ?? 10, 1, 0)}
@@ -11135,7 +11140,7 @@ function renderSettings() {
     ['scoresOn', 'Score decode', 'Read a final score'],
     ['affinity', 'Own-name bonus', 'A team’s names count more for itself'],
     ['tune', 'Fit percentages', 'Spread the shares to match your results']])}`)}
-  ${group('sources', 'Result sources', 'What feeds the match result.', `${flags([
+  ${group('sources', 'Result sources', `${flags([
     ['teamUsesCoaches', 'Coaches', 'Names and dates'],
     ['teamUsesPlayers', 'Players', 'Names and dates'],
     ['useLib', 'Phrase library', 'Your saved phrases'],
@@ -11169,20 +11174,12 @@ $('setBody').addEventListener('change', e => { const t = e.target; if (t.dataset
       persist(true); run(); renderAllViews(); toast('Backup loaded');
     }).catch(() => toast('That file is not a Gematria Picks backup'));
     t.value = ''; return;
-  }
-  if (t.dataset.sact === 'decor') { try { localStorage.setItem(DECOR_KEY, t.value); } catch (er) {} applyTheme(true); } });
+  } });
 $('setBody').addEventListener('input', e => {
   const t = e.target, st = S.set;
   if (t.dataset.cip) st.ciphers[t.dataset.cip] = t.checked; else if (t.dataset.flag) st[t.dataset.flag] = t.checked; else if (t.dataset.cat) st.cats[t.dataset.cat] = t.checked; else if (t.dataset.set) st[t.dataset.set] = +t.value; else return;
   touch();
 });
-
-/* card see-through: how much of the background shows through the cards (0 = solid). Saved in this browser. */
-function cardSee() { try { return +(localStorage.getItem('gp-card-see') ?? 0) || 0; } catch (e) { return 0; } }
-function applyCardSee(v = cardSee()) { document.documentElement.style.setProperty('--card-see', v + '%'); }
-applyCardSee();
-document.addEventListener('input', e => { const r = e.target.closest('[data-see]'); if (!r) return; applyCardSee(+r.value);
-  const o = r.parentElement.querySelector('[data-see-v]'); if (o) o.textContent = r.value + '%'; try { localStorage.setItem('gp-card-see', r.value); } catch (er) {} });
 ;
 /* js/app/misses.js */
 /* ---------- Misses: every finished match the decode got wrong, and which links carried it ----------
@@ -11530,12 +11527,11 @@ function renderFeed() {
   const post = (h, id) => `<div class="feed-post" data-feed-post="${id}"><blockquote class="twitter-tweet" data-theme="${dark ? 'dark' : 'light'}" data-dnt="true" data-conversation="none"><a href="https://twitter.com/${encodeURIComponent(h)}/status/${id}">Loading post…</a></blockquote>
     <div class="feed-post-foot"><a href="https://x.com/${encodeURIComponent(h)}/status/${id}" target="_blank" rel="noopener">Open on X ↗</a><button type="button" class="feed-rm" data-feed-rm="${esc(h)}|${id}">Remove</button></div></div>`;
   el.innerHTML = `<div class="card feed-top"><form class="feed-add" data-feed-add><label class="fld"><span>Add an account or paste a post link</span><div class="feed-in"><input name="h" placeholder="@handle or x.com/…/status/…" maxlength="200" autocomplete="off" spellcheck="false"></div></label><button type="submit">Add</button></form>
-    ${list.length ? `<div class="feed-acc" role="group" aria-label="Accounts"><button type="button" data-feed-sel="all" class="${feedSel === 'all' ? 'on' : ''}">All (${total})</button>${list.map(h => `<span class="feed-chip${feedSel === h ? ' on' : ''}"><button type="button" data-feed-sel="${esc(h)}">@${esc(h)} <b class="num">${(P[h] || []).length}</b></button><button type="button" class="feed-x" data-feed-del="${esc(h)}" aria-label="Remove @${esc(h)} and its posts">×</button></span>`).join('')}</div>` : ''}
-    <p class="small muted">Copy a post's link on X (Share → Copy link) and paste it here. It shows under its account, newest first.</p></div>
+    ${list.length ? `<div class="feed-acc" role="group" aria-label="Accounts"><button type="button" data-feed-sel="all" class="${feedSel === 'all' ? 'on' : ''}">All</button>${list.map(h => `<span class="feed-chip${feedSel === h ? ' on' : ''}"><button type="button" data-feed-sel="${esc(h)}">@${esc(h)}</button><button type="button" class="feed-x" data-feed-del="${esc(h)}" aria-label="Remove @${esc(h)} and its posts">×</button></span>`).join('')}</div>` : ''}</div>
     ${list.length ? `<div class="feed-grid${feedSel === 'all' ? '' : ' one'}">${shown.map(h => { const ids = P[h] || []; return `<section class="card feed-card"><header><b>@${esc(h)}</b><a href="https://x.com/${encodeURIComponent(h)}" target="_blank" rel="noopener">Profile on X ↗</a></header>
       <form class="feed-add feed-add-in" data-feed-add data-feed-for="${esc(h)}"><input name="h" placeholder="Paste a post link from @${esc(h)}" maxlength="200" autocomplete="off" spellcheck="false" aria-label="Paste a post link from @${esc(h)}"><button type="submit">Add</button></form>
       <div class="feed-posts">${ids.length ? ids.map(id => post(h, id)).join('') : `<p class="small muted feed-none">No posts yet. Paste a link above.</p>`}</div></section>`; }).join('')}</div>`
-    : `<div class="card feed-empty"><p>No accounts yet. Add a handle, or paste a post link and its account is added for you.</p></div>`}`;
+    : '<p class="muted">No accounts yet. Paste a post link and its account is added for you.</p>'}`;
   const grid = el.querySelector('.feed-grid'); if (!grid || !grid.querySelector('.twitter-tweet')) return;
   feedWidgets().then(tw => tw.widgets.load(grid)).catch(() => grid.querySelectorAll('.twitter-tweet a').forEach(a => { a.textContent = 'X did not load this post. Open it on X ↗'; }));
 }
@@ -11611,7 +11607,7 @@ function lvCard(r) {
   let state = '';
   if (pk && !pre) state = fin ? (now === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>')
     : `<span class="lv-trk ${now === pk.top ? 'ok' : 'no'}">${now === pk.top ? 'On track' : 'Not yet'}</span>`;
-  const pick = pk ? `<div class="lv-pick"><span class="td-k">${pickWord(pk.F)}</span><b>${esc(pk.label)}</b>${fin ? '' : `<span class="td-pc">${Math.round(pk.share * 100)}%</span>`}${mixedOf(pk.F) ? passTag(pk.F) : ''}${state}</div>` : '';
+  const pick = pk ? `<div class="lv-pick"><span class="td-k">${pickWord(pk.F)}</span><b>${esc(pk.label)}</b>${fin ? '' : `<span class="td-pc">${Math.round(pk.share * 100)}%</span>`}${state}</div>` : '';
   const num = (v, lead) => pre ? '' : `<b class="lv-num${lead ? ' lead' : ''}">${v}</b>`;
   const tag = x ? 'button type="button"' : 'div', end = x ? 'button' : 'div';
   return `<${tag} class="lv-card${on ? ' is-on' : ''}${fin ? ' is-ft' : ''}${x ? ' is-dec' : ''}"${x ? ` data-lv-open="${esc(x.p.id)}"` : ''}>
@@ -11639,7 +11635,7 @@ function renderLive() {
   const el = $('liveBody'); if (!el) return;
   const days = [-1, 0, 1].map(o => `<button type="button" class="pk-day" data-lv-day="${o}" aria-pressed="${LV.day === o}"><b>${lvDayName(o)}</b><small>${new Date(lvDayStart(o)).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}</small></button>`).join('');
   LV.rendered = lvEspnDay(0);
-  el.innerHTML = `<div class="pk-days lv-days">${days}</div><div id="lvList">${lvBody()}</div><p class="muted small lv-src">Scores from ESPN. Tap a game to open its decode.</p>`;
+  el.innerHTML = `<div class="pk-days lv-days">${days}</div><div id="lvList">${lvBody()}</div>`;
   lvTick(true);
 }
 function lvPaint() { const l = $('lvList'); if (l && view === 'live') l.innerHTML = lvBody(); }
@@ -11746,7 +11742,7 @@ async function labLoad() {
     await Promise.all(LAB.idx.map(async x => { LAB.files[x.lab] = await fetch('data/seasons/' + x.lab).then(r => r.json()); }));
   } catch (e) { LAB.err = 'The prepared seasons could not be loaded.'; LAB.idx = LAB.idx || []; }
   LAB.loading = false;
-  if (view === 'misses') renderMisses(); if (view === 'prediction') renderPrediction();
+  if (view === 'misses') renderMisses(); if (view === 'prediction') renderPrediction(); if (view === 'today') dkPaint();
 }
 const labFeats = sel => LAB.idx ? LAB.idx.filter(x => sel === 'all' || x.lab === sel).flatMap(x => LAB.files[x.lab]?.feats || []) : [];
 
@@ -11871,40 +11867,6 @@ function keyFlag(R) {
   return parts.length ? esc(parts.join(', ')) : '';
 }
 ;
-/* js/app/geometry.js */
-/* ---------- sacred geometry: SVG figures used by the background, the decode header, the lean mark,
-   loaders and empty states. Pure drawing, no effect on any decode. ---------- */
-const GEO = (() => {
-  const f = n => +n.toFixed(2);
-  const pt = (cx, cy, d, deg) => [f(cx + d * Math.cos(deg * Math.PI / 180)), f(cy + d * Math.sin(deg * Math.PI / 180))];
-  const circ = ([x, y], r, a = '') => `<circle cx="${x}" cy="${y}" r="${r}"${a}/>`;
-  // centres of the Flower of Life (19 circles): centre, 6 at r, 6 at r*sqrt3, 6 at 2r
-  const flowerPts = (c, r) => [[c, c], ...[0, 1, 2, 3, 4, 5].flatMap(k => [pt(c, c, r, 60 * k), pt(c, c, r * Math.sqrt(3), 30 + 60 * k), pt(c, c, 2 * r, 60 * k)])];
-  const seedPts = (c, r) => [[c, c], ...[0, 1, 2, 3, 4, 5].map(k => pt(c, c, r, 60 * k - 90))];
-  // Metatron's Cube: 13 centres (centre, inner hexagon, outer hexagon) joined by every line
-  const metaPts = (c, r) => [[c, c], ...[0, 1, 2, 3, 4, 5].map(k => pt(c, c, 2 * r, 60 * k - 90)), ...[0, 1, 2, 3, 4, 5].map(k => pt(c, c, 4 * r, 60 * k - 90))];
-  function metatron(c, r) {
-    const P = metaPts(c, r); let lines = '';
-    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) lines += `M${P[i][0]} ${P[i][1]}L${P[j][0]} ${P[j][1]}`;
-    return `<path d="${lines}"/>${P.map(p => circ(p, r)).join('')}`;
-  }
-  const flower = (c, r) => flowerPts(c, r).map(p => circ(p, r)).join('') + circ([c, c], 3 * r);
-  const tri = (c, s, up) => { const a = up ? -90 : 90; return `<path d="M${[0, 1, 2].map(k => pt(c, c, s, a + 120 * k).join(' ')).join('L')}Z"/>`; };
-
-  return {
-    // the page background: Flower of Life inside Metatron's Cube, very faint
-    bg: () => `<div class="geo-bg"><svg viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width=".6">${flower(200, 40)}<g class="geo-meta">${metatron(200, 40)}</g></svg></div>`,
-    // decode header: vesica piscis, each circle through the other's centre, the lens behind "vs"
-    vesica: () => `<svg class="geo-vesica" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" fill="none" stroke="currentColor" aria-hidden="true">
-      ${circ([130, 100], 140)}${circ([270, 100], 140)}<path d="M200 -21V221M130 100H270" stroke-dasharray="2 5"/></svg>`,
-    // clear lean: a small Sri Yantra-style mark (nested triangles in a circle, point in the middle)
-    yantra: col => `<svg class="geo-yantra" viewBox="0 0 24 24" fill="none" stroke="${col || 'currentColor'}" stroke-width="1.1" aria-hidden="true">${circ([12, 12], 11)}${tri(12, 9.5, true)}${tri(12, 9.5, false)}${tri(12, 5.5, true)}${tri(12, 5.5, false)}<circle cx="12" cy="12" r="1.2" fill="${col || 'currentColor'}"/></svg>`,
-    // splash: the Seed of Life (drawn first), then the rest of the Flower
-    splash: () => { const r = 15, c = 50, seed = seedPts(c, r), rest = flowerPts(c, r).filter(p => !seed.some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < .5));
-      return `<g class="sp-seed">${seed.map(p => circ(p, r, ' pathLength="60"')).join('')}</g><g class="sp-flower">${rest.map(p => circ(p, r, ' pathLength="60"')).join('')}${circ([c, c], 3 * r, ' pathLength="60"')}</g>`; },
-  };
-})();
-;
 /* js/app/decode-ui.js */
 /* ---------- Decode page pieces: header, verdict, past seasons, links ----------
    Display only. Nothing here changes a share, a pick or a weight. */
@@ -11918,9 +11880,9 @@ const ICON = {
 
 // header: date line, then the two teams side by side, centred
 function dxHeadHTML(R, g) {
-  const meta = [R.dateLabel, g.time, g.custom?.league || SPORTS[g.sport]?.label].filter(Boolean).map(esc).join(' · ');
+  const meta = [kickLabel(g), g.custom?.league || SPORTS[g.sport]?.label].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
   const tm = side => `<span class="dx-tm ${side}">${dxLogo(side)}<span class="dx-nm">${esc(nm(side))}${tiredMark(g, side)}</span></span>`;
-  return `<header class="dx-head">${GEO.vesica()}<div class="h-date dx-meta">${meta}</div>
+  return `<header class="dx-head"><div class="h-date dx-meta">${meta}</div>
     <h1 class="dx-teams">${tm('home')}<span class="dx-vs">vs</span>${tm('away')}</h1></header>`;
 }
 
@@ -11928,13 +11890,13 @@ function dxHeadHTML(R, g) {
 function dxVerdictHTML(R, c) {
   const top = R.outcomes[R.ranked[0]], lead = R.lean ? R.outcomes[R.lean] : null, sp = R.scorerPick, ncr = noClearRead();
   // one short mark at most; the reasons and the other checks are under More
-  const flags = !lead ? '<span class="dx-flag mixed">Pass</span>' : ncr ? '<span class="dx-flag warn ncr">No clear read</span>' : '';
+  const flags = lead && ncr ? '<span class="dx-flag warn ncr">No clear read</span>' : '';
   const order = R.outs.slice().sort((a, b) => ({ home: 0, draw: 1, away: 2 })[a] - ({ home: 0, draw: 1, away: 2 })[b]);
   const seg = order.map(o => { const x = R.outcomes[o]; return `<button class="dx-seg${R.lean === o ? ' pick' : ''}" style="--c:${OC[o]};--w:${Math.max(x.proj, 0.06).toFixed(3)}" data-why="${o}" aria-pressed="${whyTab === o}" aria-label="${esc(x.label)}: ${pc(x.proj)}">
       <b class="num" data-count="${x.proj.toFixed(4)}" data-ck="oc-${o}">${pc(x.proj)}</b></button>`; }).join('');
   const leg = order.map(o => `<span class="dx-lg" style="--c:${OC[o]}"><i></i>${esc(R.outcomes[o].label)}</span>`).join('');
   return `<div class="dx-verdict">
-    <div class="h-stat dx-pick"><span class="dx-k">${lead ? GEO.yantra(OC[R.lean]) : ''}${pickWord({ outs: R.outs, pass: !lead })}</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
+    <div class="h-stat dx-pick"><span class="dx-k">${pickWord({ outs: R.outs, pass: !lead })}</span><b style="color:${lead ? OC[R.lean] : 'var(--ink)'}">${esc((lead || top).label)}</b>${flags ? `<div class="dx-flags">${flags}</div>` : ''}</div>
     <div class="dx-bar" role="group" aria-label="Share of the decode">${seg}</div>
     <div class="dx-legend">${leg}</div>
   </div>`;
@@ -11944,7 +11906,7 @@ function dxWhyHTML(R) {
   const o = R.lean || R.ranked[0], x = R.outcomes[o];
   const ms = mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 2); if (!ms.length) return '';
   const line = m => { const h = mHits(m)[0]; return `<li><span class="dw-n num">${nb(m.e.n)}</span><span><b>${esc(m.e.t)}</b>${h ? `<small>${dxHit(h)}</small>` : ''}</span></li>`; };
-  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}</ol><button type="button" class="dw-more" data-dtab-go="why">All links →</button></section>`;
+  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}</ol><button type="button" class="dw-more" data-dtab-go="why">All links</button></section>`;
 }
 /* ---------- Checks on the pick (More tab): why it is a pass, how far ahead, weighted totals, ciphers, swaps, key numbers ---------- */
 function dxChecks(R) {
@@ -12013,24 +11975,17 @@ function dxRow(label, r, extra = '') {
     <span class="ps-m" aria-hidden="true"><i style="width:${(p * 100).toFixed(1)}%"></i><u style="left:${(gs * 100).toFixed(1)}%"></u></span>
     <span class="ps-d num">${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d)} <small>vs guessing</small></span><span class="ps-n num" title="past games">${r.n.toLocaleString()}${r.n < 40 ? ' · few' : ''}</span></li>`;
 }
+// games of past seasons in the same situation: same pick side, strongest link agreeing or not, clear lean or not (null while loading)
+function dxPastStat(X) {
+  if (!LAB.idx) { labLoad(); return null; }
+  const feats = LAB.idx.filter(x => x.sport === S.game.sport && LAB.files[x.lab]).flatMap(x => LAB.files[x.lab].feats).filter(f => f.res), me = labSit(labFromX(X));
+  return { any: feats.length > 0, me, top: labRate(feats.filter(f => { const s = labSit(f); return s.side === me.side && s.split === me.split && s.lean === me.lean; }), f => f.top) };
+}
 function dxPastHTML(R) {
-  const sport = S.game.sport;
-  if (!LAB.idx) { labLoad(); return `<aside class="dx-past"><div class="ps-h">Similar past games</div><div class="skel" aria-hidden="true"><i></i><i></i></div></aside>`; }
-  const files = LAB.idx.filter(x => x.sport === sport && LAB.files[x.lab]);
-  if (!files.length) return '';
-  const feats = files.flatMap(x => LAB.files[x.lab].feats).filter(f => f.res);
-  const X = R, me = labSit(labFromX(X)), lbl = o => X.outcomes[o]?.label || o;
-  // similar = same pick side, strongest link agreeing or not, clear lean or not
-  const same = feats.filter(f => { const s = labSit(f); return s.side === me.side && s.split === me.split && s.lean === me.lean; });
-  const top = labRate(same, f => f.top);
-  if (!top.n) return `<aside class="dx-past"><div class="ps-h">Similar past games</div><p class="ps-none">None yet</p></aside>`;
-  const p = r => Math.round(r.k / r.n * 100);
-  const row = (o, r, tag, on) => `<div class="ps-big${on ? ' best' : ''}" style="--c:${OC[o]}"><b class="num">${p(r)}%</b><span><em>${esc(lbl(o))}</em><small>${tag}</small></span></div>`;
-  return `<aside class="dx-past" aria-label="Similar past games">
-    <div class="ps-h">Similar past games</div>
-    ${row(me.side, top, `won, in ${top.n.toLocaleString()} games like this`, true)}
-    ${typeof labMarksHTML === 'function' ? labMarksHTML() : ''}
-  </aside>`;
+  const P = dxPastStat(R), box = h => `<aside class="dx-past"><h3>Similar past games</h3>${h}</aside>`;
+  if (!P) return box('<div class="skel" aria-hidden="true"><i></i><i></i></div>');
+  if (!P.any) return ''; if (!P.top.n) return box('<p class="ps-none">None yet</p>');
+  return box(`<div class="ps-big" style="--c:${OC[P.me.side]}"><b class="num">${Math.round(P.top.k / P.top.n * 100)}%</b><span><em>${esc(R.outcomes[P.me.side]?.label || P.me.side)}</em><small>won, in ${P.top.n.toLocaleString()} games like this</small></span></div>${typeof labMarksHTML === 'function' ? labMarksHTML() : ''}`);
 }
 
 /* ---------- links: each result's numbers, strongest first ---------- */
@@ -12135,7 +12090,7 @@ function renderGem() {
   const p = $('cxPane'), w = CX.word;
   p.innerHTML = `<div class="cx-in"><input id="cxWord" value="${esc(w)}" placeholder="Word, phrase or number" aria-label="Word, phrase or number" autocomplete="off" spellcheck="false">
       <button class="pri" id="cxAdd">Add</button></div>
-    <div class="cx-bar"><button class="cx-cbtn" id="cxPick" aria-expanded="false">Ciphers · ${cxOn().length}</button><button class="cx-cbtn" id="cxView" aria-expanded="false">View</button>${CX.show.hint ? '<span class="cx-hint">Enter adds to history · click a value to match it · right-click or hold an entry for Find Matches</span>' : ''}</div>
+    <div class="cx-bar"><button class="cx-cbtn" id="cxPick" aria-expanded="false">Ciphers</button><button class="cx-cbtn" id="cxView" aria-expanded="false">View</button>${CX.show.hint ? '<span class="cx-hint">Right-click or hold a history entry to find its matches</span>' : ''}</div>
     <div class="cx-pick" id="cxPickBox" hidden></div><div class="cx-pick" id="cxViewBox" hidden></div>
     <div id="cxOut"></div>`;
   cxPickBox(); cxViewBox(); cxOut();
@@ -12164,15 +12119,11 @@ function cxOut() {
   const w = CX.word.trim(), keys = cxOn();
   if (!keys.includes(CX.focus)) CX.focus = keys[0];
   let html = '';
-  if (!w) html = `<div class="cx-empty">${cxSigil()}<p>Type a word or a number.</p></div>`;
+  if (!w) html = '';
   else if (cxNumOnly(w)) html = cxNumbers(w.split(/[\s,]+/).filter(Boolean).map(Number));
   else if (!keys.length) html = '<p class="cx-note">Pick at least one cipher.</p>';
   else html = cxWordView(w, keys);
   o.innerHTML = html + (CX.show.hist ? cxHist(keys) : '');
-}
-function cxSigil() {
-  const c = [[0, 0]]; for (let i = 0; i < 6; i++) c.push([Math.cos(i * Math.PI / 3) * 20, Math.sin(i * Math.PI / 3) * 20]);
-  return `<svg class="cx-sig" viewBox="-64 -64 128 128" aria-hidden="true">${c.map(([x, y]) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="20"/>`).join('')}<circle r="40"/><circle r="60"/></svg>`;
 }
 function cxWordView(w, keys) {
   const f = CX.focus, total = cxVal(w, f), L = cxLetters(w, f), words = w.split(/\s+/).filter(x => /[a-z0-9]/i.test(cxFold(x)));
@@ -12186,7 +12137,7 @@ function cxWordView(w, keys) {
   return `${CX.show.cards ? `<div class="cx-cards">${cards}</div>` : ''}
     <div class="cx-grid${side ? '' : ' solo'}">
       <section class="cx-panel cx-main" style="--h:${cxHue(f)}">
-        <div class="cx-hero">${cxSigil()}<div><span class="cx-eq">"${esc(w)}" =</span><b class="cx-big">${total}</b><span class="cx-cn">${esc(cxFull(f))}</span></div></div>
+        <div class="cx-hero"><div><span class="cx-eq">"${esc(w)}" =</span><b class="cx-big">${total}</b><span class="cx-cn">${esc(cxFull(f))}</span></div></div>
         ${CX.show.breakdown ? `<div class="cx-bd">${bd}</div>` : ''}
         <div class="cx-foot"><span>${words.length} word${words.length === 1 ? '' : 's'} · ${L.length} letter${L.length === 1 ? '' : 's'}</span><button class="link" id="cxChart">${CX.chart ? 'Hide' : 'Show'} cipher chart</button><button class="link" data-num="${total}">Number facts</button></div>
         ${chart}
@@ -12203,7 +12154,7 @@ function cxNumbers(ns) {
     const p = GE.props(n), tag = p.primeIdx ? `${GE.ord(p.primeIdx)} prime` : p.compIdx ? `${GE.ord(p.compIdx)} composite` : '';
     const is = Object.entries(p.is || {}).filter(([, k]) => k).map(([k, i]) => `${GE.ord(i)} ${k.toLowerCase()}`);
     const ms = cxMatches(n, keys, '');
-    return `<section class="cx-panel cx-numv"><div class="cx-hero">${cxSigil()}<div><b class="cx-big">${n}</b><span class="cx-cn">${[tag, ...is].join(' · ') || '&nbsp;'}</span></div></div>
+    return `<section class="cx-panel cx-numv"><div class="cx-hero"><div><b class="cx-big">${n}</b><span class="cx-cn">${[tag, ...is].join(' · ') || '&nbsp;'}</span></div></div>
       <div class="cx-facts">${[['Prime #' + n, p.nth['Prime #']], ['Composite #' + n, p.nth['Composite #']], ['Triangular #' + n, p.nth['Triangular #']], ['Reversed', p.reversed], ['Digit sum', p.digitSum]].filter(([, v]) => v != null).map(([l, v]) => `<div><span>${l}</span><button class="cx-nv" data-cxload="${v}">${v}</button></div>`).join('')}</div>
       <h3>Words equal to ${n}</h3>${ms.length ? `<ul class="cx-ml">${ms.slice(0, 60).map(x => `<li><button class="cx-mt" data-cxload="${esc(x.t)}">${esc(x.t)}</button><span>${esc(x.src)} · ${esc(cxName(x.k))}</span></li>`).join('')}</ul>` : '<p class="cx-note">No words found in your ciphers.</p>'}
       <div class="cx-foot"><button class="link" data-num="${n}">All number facts</button></div></section>`;
@@ -12339,15 +12290,15 @@ document.addEventListener('click', e => {
   if (t.dataset.cxtab) { CX.tab = t.dataset.cxtab; cxSave(); renderCalc(); return; }
   if (t.id === 'cxAdd') { cxAddHist(); $('cxWord')?.focus(); return; }
   if (t.id === 'cxView') { const box = $('cxViewBox'), open = box.hidden; box.hidden = !open; t.setAttribute('aria-expanded', open); if (open) { $('cxPickBox').hidden = true; $('cxPick').setAttribute('aria-expanded', false); } return; }
-  if (t.dataset.cxshow) { const k = t.dataset.cxshow; CX.show[k] = !CX.show[k]; t.setAttribute('aria-pressed', CX.show[k]); cxSave(); if (k === 'hint') { const h = document.querySelector('.cx-bar .cx-hint'); if (h) h.hidden = !CX.show.hint; else if (CX.show.hint) $('cxView').insertAdjacentHTML('afterend', '<span class="cx-hint">Enter adds to history · click a value to match it · right-click or hold an entry for Find Matches</span>'); } cxOut(); return; }
+  if (t.dataset.cxshow) { const k = t.dataset.cxshow; CX.show[k] = !CX.show[k]; t.setAttribute('aria-pressed', CX.show[k]); cxSave(); if (k === 'hint') { const h = document.querySelector('.cx-bar .cx-hint'); if (h) h.hidden = !CX.show.hint; else if (CX.show.hint) $('cxView').insertAdjacentHTML('afterend', '<span class="cx-hint">Right-click or hold a history entry to find its matches</span>'); } cxOut(); return; }
   if (t.dataset.cxsrc) { const k = t.dataset.cxsrc; CX.srcs[k] = !CX.srcs[k]; t.setAttribute('aria-pressed', CX.srcs[k]); cxSave(); cxOut(); return; }
   if (t.dataset.cxview === 'all') { CX_PARTS.forEach(([k]) => CX.show[k] = true); CX_SRCS.forEach(k => CX.srcs[k] = true); cxSave(); renderGem(); $('cxViewBox').hidden = false; $('cxView').setAttribute('aria-expanded', true); return; }
   if (t.id === 'cxPick') { $('cxViewBox').hidden = true; $('cxView').setAttribute('aria-expanded', false); const box = $('cxPickBox'), open = box.hidden; box.hidden = !open; t.setAttribute('aria-expanded', open); return; }
-  if (t.dataset.cxc) { const k = t.dataset.cxc; CX.ciphers = CX.ciphers.includes(k) ? CX.ciphers.filter(x => x !== k) : cxAll().filter(x => x === k || CX.ciphers.includes(x)); t.setAttribute('aria-pressed', CX.ciphers.includes(k)); $('cxPick').textContent = `Ciphers · ${cxOn().length}`; cxSave(); cxOut(); return; }
-  if (t.dataset.cxset) { CX.ciphers = t.dataset.cxset === 'all' ? cxAll() : t.dataset.cxset === 'none' ? [] : ['ord', 'red', 'rev', 'rred']; cxSave(); cxPickBox(); $('cxPick').textContent = `Ciphers · ${cxOn().length}`; cxOut(); return; }
+  if (t.dataset.cxc) { const k = t.dataset.cxc; CX.ciphers = CX.ciphers.includes(k) ? CX.ciphers.filter(x => x !== k) : cxAll().filter(x => x === k || CX.ciphers.includes(x)); t.setAttribute('aria-pressed', CX.ciphers.includes(k)); $('cxPick').textContent = `Ciphers`; cxSave(); cxOut(); return; }
+  if (t.dataset.cxset) { CX.ciphers = t.dataset.cxset === 'all' ? cxAll() : t.dataset.cxset === 'none' ? [] : ['ord', 'red', 'rev', 'rred']; cxSave(); cxPickBox(); $('cxPick').textContent = `Ciphers`; cxOut(); return; }
   if (t.id === 'cxCus') { cxCusBox(); return; }
-  if (t.id === 'cxCusSave') { const vals = [...document.querySelectorAll('[data-cxv]')].map(i => Math.round(+i.value) || 0); CX.custom = { name: $('cxCusName').value.trim() || 'Custom', vals }; if (!CX.ciphers.includes('cus')) CX.ciphers.push('cus'); cxIdx?.forEach(x => delete x.v.cus); cxSave(); cxPickBox(); $('cxPick').textContent = `Ciphers · ${cxOn().length}`; cxOut(); toast('Custom cipher saved'); return; }
-  if (t.id === 'cxCusDel') { CX.custom = null; CX.ciphers = CX.ciphers.filter(k => k !== 'cus'); if (CX.focus === 'cus') CX.focus = 'ord'; cxSave(); cxPickBox(); $('cxPick').textContent = `Ciphers · ${cxOn().length}`; cxOut(); return; }
+  if (t.id === 'cxCusSave') { const vals = [...document.querySelectorAll('[data-cxv]')].map(i => Math.round(+i.value) || 0); CX.custom = { name: $('cxCusName').value.trim() || 'Custom', vals }; if (!CX.ciphers.includes('cus')) CX.ciphers.push('cus'); cxIdx?.forEach(x => delete x.v.cus); cxSave(); cxPickBox(); $('cxPick').textContent = `Ciphers`; cxOut(); toast('Custom cipher saved'); return; }
+  if (t.id === 'cxCusDel') { CX.custom = null; CX.ciphers = CX.ciphers.filter(k => k !== 'cus'); if (CX.focus === 'cus') CX.focus = 'ord'; cxSave(); cxPickBox(); $('cxPick').textContent = `Ciphers`; cxOut(); return; }
   if (t.dataset.cxf) { CX.focus = t.dataset.cxf; CX.pin = +t.dataset.cxpin; cxSave(); cxOut(); return; }
   if (t.dataset.cxpin) { const v = +t.dataset.cxpin; CX.pin = CX.pin === v ? null : v; cxSave(); cxOut(); return; }
   if (t.dataset.cxload != null) { CX.word = t.dataset.cxload; cxSave(); const i = $('cxWord'); if (i) i.value = CX.word; cxOut(); window.scrollTo({ top: 0, behavior: motionOff() ? 'auto' : 'smooth' }); return; }
@@ -12377,12 +12328,13 @@ document.addEventListener('keydown', e => {
 /* ---------- views: the top sections, Match has three sub-pages ---------- */
 const VIEWS = ['today', 'live', 'setup', 'prediction', 'players', 'league', 'tracker', 'misses', 'feed', 'research', 'calc', 'tools', 'settings'];
 const ALIAS = { home: 'today', teams: 'league', decode: 'prediction', record: 'tracker', library: 'tools' };
-const GROUP = { today: 'today', live: 'live', setup: 'match', prediction: 'match', players: 'match', league: 'league', research: 'research', tracker: 'record', misses: 'misses', feed: 'feed', tools: 'library', calc: 'calc', settings: 'settings' };
+const isMatch = v => ['setup', 'prediction', 'players'].includes(v); // the pages of the loaded match, opened from Today
+const GROUP = { today: 'today', live: 'live', setup: 'today', prediction: 'today', players: 'today', league: 'league', research: 'research', tracker: 'record', misses: 'record', feed: 'feed', tools: 'library', calc: 'calc', settings: 'settings' };
 let view = 'setup', lastSub = null;
 try { lastSub = localStorage.getItem(LS + '-sub'); } catch (e) {}
 function renderCtx() {
   const el = $('ctx'); if (!el) return;
-  el.innerHTML = ready() ? `<b>${esc(nm('home'))} vs ${esc(nm('away'))}</b><span>${esc(R?.dateLabel || S.game.date)}${S.game.time ? `, ${esc(S.game.time)}` : ''}${SPORTS[S.game.sport] ? `, ${esc(SPORTS[S.game.sport].label)}` : ''}</span>` : '<b>No match loaded</b><span>Load a match file or pick two teams</span>';
+  el.innerHTML = ready() ? `<b>${esc(nm('home'))} vs ${esc(nm('away'))}</b><span>${esc(kickLabel(S.game))}</span>` : '<b>No match loaded</b><span>Load a match file or pick two teams</span>';
 }
 // Decode and Players are drawn from the decode (R), your settings and the theme: when none changed since the page was
 // last drawn, switching back just shows it again instead of rebuilding it
@@ -12391,20 +12343,19 @@ const vKey = () => R ? [R.__vid || Object.defineProperty(R, '__vid', { value: Ma
 // Setup edits change the page in place, so it only needs rebuilding when another match is loaded or settings/theme change
 const vKeyS = () => [S.game && (S.game.__vid || Object.defineProperty(S.game, '__vid', { value: Math.random().toString(36).slice(2) }).__vid), mySig(), document.documentElement.dataset.theme].join('|');
 function showView() {
-  const h = location.hash.slice(1), prev = view;
+  const h = location.hash.slice(1).split('/')[0], prev = view;
   let v = ALIAS[h] || h;
   if (!h) v = 'today';
   else if (v === 'match' || !VIEWS.includes(v)) v = VIEWS.includes(lastSub) ? lastSub : (ready() ? 'prediction' : 'setup');
-  view = v;
+  view = v; document.documentElement.dataset.view = v; if (isMatch(v)) pickInk(R);
   if (view !== 'players' && $('pSheet')?.open) { $('pSheet').close(); document.documentElement.classList.remove('ps-lock'); selPlayer = null; }
-  if (GROUP[view] === 'match') { lastSub = view; try { localStorage.setItem(LS + '-sub', view); } catch (e) {} }
+  if (isMatch(view)) { lastSub = view; try { localStorage.setItem(LS + '-sub', view); } catch (e) {} }
   for (const k of VIEWS) $('v-' + k).hidden = k !== view;
   document.querySelectorAll('[data-group]').forEach(a => { if (a.dataset.group === GROUP[view]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.querySelectorAll('[data-sub]').forEach(a => { if (a.dataset.sub === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  document.querySelector('[data-group="match"]')?.setAttribute('href', '#' + ({ setup: 'setup', prediction: 'decode', players: 'players' }[lastSub] || 'match'));
-  $('subbar').hidden = GROUP[view] !== 'match';
+  $('subbar').hidden = !isMatch(view) || view === 'prediction';
   $('strip').hidden = view !== 'setup' || !(setOpen ?? !ready());
-  $('mswRow').hidden = GROUP[view] !== 'match'; mswSync();
+  $('mswRow').hidden = !isMatch(view); mswSync();
   renderCtx();
   if (view === 'today') renderToday(); if (view === 'setup' && vDrawn.setup !== vKeyS()) renderSetup(); if (view === 'prediction' && vDrawn.prediction !== vKey()) renderPrediction(); if (view === 'players' && vDrawn.players !== vKey()) renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'misses') renderMisses(); if (view === 'feed') renderFeed(); if (view === 'live') renderLive(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'calc') renderCalc(); if (view === 'settings') renderSettings();
   renderStrip(); updateSteps(); renderSportSw();
@@ -12428,554 +12379,6 @@ function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on
 
 // the sidebar shows the everyday pages; More opens the rest (a page you are on always shows)
 $('navMore').addEventListener('click', e => { const b = e.currentTarget, on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); b.closest('.nav').classList.toggle('nav-all', on); b.querySelector('span').textContent = on ? 'Less' : 'More'; });
-;
-/* js/app/theme.js */
-/* ---------- sport themes: background decorations per sport ----------
-   Each sport gets a draw function in THEMES (football now; NHL and MLB can be added the same way).
-   Christmas touches (Santa hat, lights, snow, holly) show from 1 December to 6 January.
-   Decorations sit behind the cards and never take clicks. Settings > Data > Decorations: On, Still or Off. */
-const DECOR_KEY = 'gp-decor';
-const decorMode = () => { try { return localStorage.getItem(DECOR_KEY) || 'on'; } catch (e) { return 'on'; } };
-const isXmas = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
-const f1 = n => +n.toFixed(1);
-
-// a classic black-and-white ball: centre pentagon, five outer pentagons cut by the rim, seams between
-function ballSVG(xmas) {
-  const C = 100, R = 92, pt = (r, deg, cx = C, cy = C) => [f1(cx + r * Math.cos(deg * Math.PI / 180)), f1(cy + r * Math.sin(deg * Math.PI / 180))];
-  const poly = (cx, cy, r, rot) => 'M' + [0, 1, 2, 3, 4].map(k => pt(r, rot + 72 * k, cx, cy).join(',')).join('L') + 'Z';
-  let pent = poly(C, C, 27, -90), seams = '';
-  for (let k = 0; k < 5; k++) {
-    const a = -90 + 72 * k, [ox, oy] = pt(76, a);
-    pent += poly(ox, oy, 27, a + 180);
-    const [x1, y1] = pt(27, a), [x2, y2] = pt(49, a); seams += `M${x1},${y1}L${x2},${y2}`;
-    const side = pt(27, a + 180 + 72, ox, oy), [ex, ey] = pt(R, a + 36); seams += `M${side.join(',')}L${ex},${ey}`;
-  }
-  const hat = xmas ? `<g class="hat" transform="rotate(-24 70 20)">
-      <path d="M22 28 C40 -6 70 -36 112 -40 C134 -42 150 -30 156 -12 C140 -24 122 -22 110 -10 C100 2 98 16 100 28 Z" fill="url(#hatRed)"/>
-      <path d="M58 -14 C78 -30 98 -36 116 -36" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="5" stroke-linecap="round"/>
-      <rect x="10" y="18" width="104" height="24" rx="12" fill="url(#fur)"/>
-      <circle cx="157" cy="-8" r="14" fill="url(#fur)"/></g>` : '';
-  return `<svg viewBox="-20 -60 240 260" class="d-ball-svg"><defs>
-      <radialGradient id="ballShade" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".62" stop-color="#0b1020" stop-opacity=".12"/><stop offset="1" stop-color="#0b1020" stop-opacity=".55"/></radialGradient>
-      <radialGradient id="ballHi" cx="34%" cy="26%" r="30%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-      <linearGradient id="hatRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0464a"/><stop offset="1" stop-color="#9c1622"/></linearGradient>
-      <radialGradient id="fur" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e1ec"/></radialGradient>
-      <clipPath id="ballClip"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath></defs>
-    <ellipse cx="${C + 8}" cy="${C + R + 10}" rx="${R * 0.8}" ry="10" fill="#000" opacity=".28"/>
-    <circle cx="${C}" cy="${C}" r="${R}" fill="#f3f5f8"/>
-    <g clip-path="url(#ballClip)"><path d="${pent}" fill="#1a1d26"/><path d="${seams}" stroke="#8d95a5" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-      <circle cx="${C}" cy="${C}" r="${R}" fill="url(#ballShade)"/><circle cx="${C}" cy="${C}" r="${R}" fill="url(#ballHi)"/></g>
-    <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#0b1020" stroke-opacity=".35" stroke-width="2"/>${hat}</svg>`;
-}
-
-// a goal in three-quarter view: thick front frame, net receding to a smaller back frame; at Christmas, lights and snow on the bar
-function goalSVG(xmas) {
-  const F = { l: 40, r: 380, t: 70, b: 250 }, B = { l: 92, r: 328, t: 40, b: 206 };
-  const quad = (...p) => 'M' + p.map(q => q.join(',')).join('L') + 'Z';
-  const nets = [quad([B.l, B.t], [B.r, B.t], [B.r, B.b], [B.l, B.b]), quad([F.l, F.t], [B.l, B.t], [B.l, B.b], [F.l, F.b]), quad([F.r, F.t], [B.r, B.t], [B.r, B.b], [F.r, F.b]), quad([F.l, F.t], [F.r, F.t], [B.r, B.t], [B.l, B.t])];
-  let lights = '', snow = '';
-  if (xmas) {
-    const P0 = [F.l + 4, F.t + 6], P1 = [(F.l + F.r) / 2, F.t + 46], P2 = [F.r - 4, F.t + 6], at = t => [0, 1].map(i => (1 - t) ** 2 * P0[i] + 2 * (1 - t) * t * P1[i] + t * t * P2[i]);
-    const cols = ['#ff4d5e', '#ffd24d', '#3ddc84', '#5aa9ff'];
-    lights = `<path d="M${P0} Q${P1} ${P2}" fill="none" stroke="#2a3b2c" stroke-width="1.6"/>` + Array.from({ length: 15 }, (_, i) => { const [x, y] = at((i + 0.5) / 15), c = cols[i % 4];
-      return `<g class="bulb" style="--i:${i}"><circle cx="${f1(x)}" cy="${f1(y + 7)}" r="9" fill="${c}" class="glow" filter="url(#soft)"/><rect x="${f1(x - 2)}" y="${f1(y)}" width="4" height="3.5" rx="1" fill="#33403a"/><ellipse cx="${f1(x)}" cy="${f1(y + 7.5)}" rx="3.4" ry="5" fill="${c}"/><ellipse cx="${f1(x - 1)}" cy="${f1(y + 6)}" rx="1" ry="1.6" fill="#fff" opacity=".7"/></g>`; }).join('');
-    let d = `M${F.l - 9},${F.t - 2}`, x = F.l - 9, k = 0;
-    while (x < F.r + 9) { const w = 26 + (k * 37 % 18), nx = Math.min(F.r + 9, x + w); d += ` Q${f1((x + nx) / 2)},${f1(F.t - 20 - (k * 53 % 9))} ${f1(nx)},${F.t - 6}`; x = nx; k++; }
-    snow = `<path d="${d} L${F.r + 9},${F.t - 2} Q${F.r + 9},${F.t + 4} ${F.r + 2},${F.t + 4} L${F.l - 2},${F.t + 4} Q${F.l - 9},${F.t + 4} ${F.l - 9},${F.t - 2}Z" fill="url(#snowG)" stroke="#b9c9e2" stroke-width="1.2"/>`
-      + `<path d="M${F.l - 7},${F.b - 2} q10,-12 26,-4 q12,-6 22,6 Z M${F.r + 7},${F.b - 2} q-10,-12 -26,-4 q-12,-6 -22,6 Z" fill="#f4f8ff" opacity=".9"/>`;
-  }
-  return `<svg viewBox="0 0 420 280" class="d-goal-svg"><defs>
-      <pattern id="net" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H11M0 0V11" stroke="var(--decor-line)" stroke-width=".9"/></pattern>
-      <linearGradient id="post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd6e2"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#aeb7c6"/></linearGradient>
-      <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b8c1cf"/></linearGradient>
-      <linearGradient id="snowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe8f6"/></linearGradient>
-      <filter id="soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter></defs>
-    <ellipse cx="210" cy="${F.b + 8}" rx="200" ry="12" fill="#000" opacity=".22"/>
-    ${nets.map(p => `<path d="${p}" fill="url(#net)" opacity=".55"/>`).join('')}
-    <path d="M${B.l},${B.b}V${B.t}H${B.r}V${B.b} M${F.l},${F.b}L${B.l},${B.b}H${B.r}L${F.r},${F.b}" fill="none" stroke="var(--decor-line)" stroke-width="2" opacity=".7"/>
-    <rect x="${F.l - 7}" y="${F.t - 1}" width="14" height="${F.b - F.t + 1}" rx="5" fill="url(#post)"/><rect x="${F.r - 7}" y="${F.t - 1}" width="14" height="${F.b - F.t + 1}" rx="5" fill="url(#post)"/>
-    <rect x="${F.l - 7}" y="${F.t - 7}" width="${F.r - F.l + 14}" height="14" rx="6" fill="url(#bar)"/>${snow}${lights}</svg>`;
-}
-
-// corner flag: candy-cane pole at Christmas
-function flagSVG(xmas) {
-  return `<svg viewBox="0 0 130 300" class="d-flag-svg"><defs>
-      <pattern id="cane" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="14" height="14" fill="#f6f7fb"/><rect width="7" height="14" fill="#e23345"/></pattern>
-      <linearGradient id="flagC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${xmas ? '#2fbf71' : '#ffd24d'}"/><stop offset="1" stop-color="${xmas ? '#14784a' : '#e0a400'}"/></linearGradient></defs>
-    <ellipse cx="24" cy="290" rx="26" ry="6" fill="#000" opacity=".25"/>
-    <rect x="18" y="36" width="10" height="254" rx="5" fill="${xmas ? 'url(#cane)' : '#f3f5f8'}"/><circle cx="23" cy="34" r="7" fill="${xmas ? '#ffd24d' : '#f3f5f8'}"/>
-    <g class="flag"><path d="M28 42 C52 34 78 54 112 46 C100 66 104 84 110 100 C80 106 56 88 28 100 Z" fill="url(#flagC)"/>
-      ${xmas ? '<path d="M66 60 l4.4 9 9.9 1.4 -7.2 7 1.7 9.8 -8.8 -4.6 -8.8 4.6 1.7 -9.8 -7.2 -7 9.9 -1.4z" fill="#fff6d0"/>' : ''}</g></svg>`;
-}
-
-// a holly sprig: two spiky leaves and three berries
-function hollySVG() {
-  const leaf = (L, W, n) => { let d = 'M0,0'; for (const s of [1, -1]) for (let i = 1; i <= n; i++) { const t0 = (s > 0 ? i - 1 : n - i + 1) / n, t1 = (s > 0 ? i : n - i) / n, tm = (t0 + t1) / 2, y = t => -s * W * Math.sin(Math.PI * t);
-      d += ` Q${f1(L * tm)},${f1(y(tm) * 0.55)} ${f1(L * t1)},${f1(y(t1) * (i === n ? 0 : 1.25))}`; } return d + 'Z'; };
-  const lf = leaf(120, 30, 5);
-  return `<svg viewBox="-20 -80 260 170" class="d-holly-svg"><defs><linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3aa860"/><stop offset="1" stop-color="#145c33"/></linearGradient>
-      <radialGradient id="berry" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ff7b7b"/><stop offset=".5" stop-color="#e01d34"/><stop offset="1" stop-color="#7a0c18"/></radialGradient></defs>
-    <g transform="translate(110 10) rotate(-160)"><path d="${lf}" fill="url(#leafG)"/><path d="M4,0 L112,0" stroke="#9be0ae" stroke-opacity=".5" stroke-width="2"/></g>
-    <g transform="translate(108 6) rotate(-25)"><path d="${lf}" fill="url(#leafG)"/><path d="M4,0 L112,0" stroke="#9be0ae" stroke-opacity=".5" stroke-width="2"/></g>
-    <circle cx="104" cy="12" r="13" fill="url(#berry)"/><circle cx="124" cy="20" r="12" fill="url(#berry)"/><circle cx="110" cy="34" r="12" fill="url(#berry)"/></svg>`;
-}
-
-// pitch markings, laid flat in perspective behind everything
-function pitchSVG() {
-  const s = 'fill="none" stroke="currentColor" stroke-width="3"';
-  return `<svg viewBox="0 0 1050 680" class="d-pitch-svg" preserveAspectRatio="xMidYMid meet"><g ${s}>
-    <rect x="5" y="5" width="1040" height="670"/><line x1="525" y1="5" x2="525" y2="675"/><circle cx="525" cy="340" r="91.5"/>
-    <rect x="5" y="138.5" width="165" height="403"/><rect x="5" y="248.5" width="55" height="183"/><path d="M170,267 A91.5,91.5 0 0 1 170,413"/>
-    <rect x="880" y="138.5" width="165" height="403"/><rect x="990" y="248.5" width="55" height="183"/><path d="M880,267 A91.5,91.5 0 0 0 880,413"/>
-    <path d="M5,15 A10,10 0 0 0 15,5 M1035,5 A10,10 0 0 0 1045,15 M5,665 A10,10 0 0 1 15,675 M1045,665 A10,10 0 0 1 1035,675"/></g>
-    <g fill="currentColor"><circle cx="525" cy="340" r="5"/><circle cx="115" cy="340" r="4"/><circle cx="935" cy="340" r="4"/></g></svg>`;
-}
-
-function footballDecor(xmas) {
-  return `<div class="d-glow"></div><div class="d-pitch">${pitchSVG()}</div>
-    <div class="d-item d-goal">${goalSVG(xmas)}</div><div class="d-item d-flag">${flagSVG(xmas)}</div>
-    <div class="d-item d-ball">${ballSVG(xmas)}</div>${xmas ? `<div class="d-item d-holly">${hollySVG()}</div>` : ''}`;
-}
-const THEMES = { epl: footballDecor };
-
-/* ---- falling snow: a light canvas behind the cards; pauses when the tab is hidden ---- */
-const SNOW = { cv: null, ctx: null, flakes: [], raf: 0, last: 0, sprite: null, w: 0, h: 0 };
-function snowSprite(light) {
-  const c = document.createElement('canvas'), s = 32; c.width = c.height = s; const g = c.getContext('2d');
-  const gr = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2), col = light ? '120,140,165' : '255,255,255';
-  gr.addColorStop(0, `rgba(${col},1)`); gr.addColorStop(.45, `rgba(${col},.8)`); gr.addColorStop(1, `rgba(${col},0)`);
-  g.fillStyle = gr; g.fillRect(0, 0, s, s); return c;
-}
-function snowSize() {
-  const cv = SNOW.cv, dpr = Math.min(2, devicePixelRatio || 1); SNOW.w = innerWidth; SNOW.h = innerHeight;
-  cv.width = SNOW.w * dpr; cv.height = SNOW.h * dpr; SNOW.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const want = Math.min(90, Math.round(SNOW.w * SNOW.h / 22000));
-  while (SNOW.flakes.length < want) SNOW.flakes.push(newFlake(true)); SNOW.flakes.length = want;
-}
-function newFlake(anywhere) { const r = 0.8 + Math.random() ** 2 * 2.8; return { x: Math.random() * SNOW.w, y: anywhere ? Math.random() * SNOW.h : -10, r, v: 18 + r * 14 + Math.random() * 10, a: 0.35 + Math.random() * 0.5, ph: Math.random() * 6.28, sw: 10 + Math.random() * 22 }; }
-function snowFrame(now) {
-  const dt = Math.min(0.05, (now - (SNOW.last || now)) / 1000); SNOW.last = now;
-  const g = SNOW.ctx; g.clearRect(0, 0, SNOW.w, SNOW.h);
-  for (const f of SNOW.flakes) {
-    f.y += f.v * dt; f.ph += dt * 0.9; if (f.y > SNOW.h + 10) Object.assign(f, newFlake(false));
-    const x = f.x + Math.sin(f.ph) * f.sw * 0.4, d = f.r * 4.2; g.globalAlpha = f.a; g.drawImage(SNOW.sprite, x - d / 2, f.y - d / 2, d, d);
-  }
-  SNOW.raf = requestAnimationFrame(snowFrame);
-}
-function snowStart(el, still) {
-  snowStop(); const cv = document.createElement('canvas'); cv.className = 'd-snow'; el.appendChild(cv);
-  SNOW.cv = cv; SNOW.ctx = cv.getContext('2d'); SNOW.flakes = []; SNOW.sprite = snowSprite(document.documentElement.dataset.theme === 'light'); snowSize();
-  if (still || reduceMotion()) { SNOW.flakes.length = Math.round(SNOW.flakes.length / 2); SNOW.last = 0; snowFrame(0); cancelAnimationFrame(SNOW.raf); SNOW.raf = 0; return; }
-  SNOW.last = 0; SNOW.raf = requestAnimationFrame(snowFrame);
-}
-function snowStop() { cancelAnimationFrame(SNOW.raf); SNOW.raf = 0; SNOW.cv?.remove(); SNOW.cv = null; }
-addEventListener('resize', () => { if (SNOW.cv) snowSize(); });
-document.addEventListener('visibilitychange', () => { if (!SNOW.cv || decorMode() !== 'on' || reduceMotion()) return; if (document.hidden) cancelAnimationFrame(SNOW.raf); else { SNOW.last = 0; SNOW.raf = requestAnimationFrame(snowFrame); } });
-
-let decorKey = '';
-function applyTheme(force = false) {
-  const sport = S.game?.sport || 'epl', mode = decorMode(), xmas = isXmas(), light = document.documentElement.dataset.theme === 'light';
-  document.documentElement.dataset.sport = sectionOf(sport);
-  const key = `${sport}|${mode}|${xmas}|${light}`; if (key === decorKey && !force) return; decorKey = key;
-  let el = $('decor'); if (!el) { el = document.createElement('div'); el.id = 'decor'; el.setAttribute('aria-hidden', 'true'); document.body.prepend(el); }
-  snowStop(); el.className = mode === 'still' ? 'still' : ''; if (typeof decorChrome === 'function') decorChrome(mode, xmas);
-  if (mode === 'off') { el.innerHTML = ''; return; }
-  el.innerHTML = (THEMES[sectionOf(sport)] || (() => ''))(xmas); if (typeof moBg === 'function') moBg();
-  if (xmas) snowStart(el, mode === 'still');
-}
-// the light/dark switch changes snow and line colours
-new MutationObserver(() => applyTheme()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-BOOT.push(() => applyTheme());
-;
-/* js/app/decor-us.js */
-/* ---------- hockey and baseball decorations (same slots as football: floor, corner piece, side piece, ball, holly) ---------- */
-const XC = ['#ff4d5e', '#ffd24d', '#3ddc84', '#5aa9ff'];
-// a Santa hat sized for a 200-wide object, placed by the caller's transform
-const santaHat = tf => `<g transform="${tf}">
-    <path d="M22 28 C40 -6 70 -36 112 -40 C134 -42 150 -30 156 -12 C140 -24 122 -22 110 -10 C100 2 98 16 100 28 Z" fill="url(#hatRed2)"/>
-    <path d="M58 -14 C78 -30 98 -36 116 -36" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="5" stroke-linecap="round"/>
-    <rect x="10" y="18" width="104" height="24" rx="12" fill="url(#fur2)"/><circle cx="157" cy="-8" r="14" fill="url(#fur2)"/></g>`;
-const hatDefs = `<linearGradient id="hatRed2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0464a"/><stop offset="1" stop-color="#9c1622"/></linearGradient>
-    <radialGradient id="fur2" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9e1ec"/></radialGradient>
-    <filter id="soft2" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter>`;
-// a string of lights hanging between two points
-function garland(P0, P1, P2, n) {
-  const at = t => [0, 1].map(i => (1 - t) ** 2 * P0[i] + 2 * (1 - t) * t * P1[i] + t * t * P2[i]);
-  return `<path d="M${P0} Q${P1} ${P2}" fill="none" stroke="#2a3b2c" stroke-width="1.6"/>` + Array.from({ length: n }, (_, i) => { const [x, y] = at((i + 0.5) / n), c = XC[i % 4];
-    return `<g class="bulb" style="--i:${i}"><circle cx="${f1(x)}" cy="${f1(y + 7)}" r="9" fill="${c}" class="glow" filter="url(#soft2)"/><rect x="${f1(x - 2)}" y="${f1(y)}" width="4" height="3.5" rx="1" fill="#33403a"/><ellipse cx="${f1(x)}" cy="${f1(y + 7.5)}" rx="3.4" ry="5" fill="${c}"/><ellipse cx="${f1(x - 1)}" cy="${f1(y + 6)}" rx="1" ry="1.6" fill="#fff" opacity=".7"/></g>`; }).join('');
-}
-// a soft snow ridge along a top edge from x0 to x1 at height y
-function snowRidge(x0, x1, y) {
-  let d = `M${x0},${y + 4}`, x = x0, k = 0;
-  while (x < x1) { const w = 22 + (k * 37 % 16), nx = Math.min(x1, x + w); d += ` Q${f1((x + nx) / 2)},${f1(y - 16 - (k * 53 % 8))} ${f1(nx)},${y - 2}`; x = nx; k++; }
-  return `<path d="${d} L${x1},${y + 8} L${x0},${y + 8}Z" fill="#f6f9ff" stroke="#b9c9e2" stroke-width="1.2"/>`;
-}
-
-/* hockey */
-function rinkSVG() {
-  const s = 'fill="none" stroke="currentColor" stroke-width="4"', fo = (x, y) => `<circle cx="${x}" cy="${y}" r="75" ${s}/><circle cx="${x}" cy="${y}" r="7" fill="currentColor"/>`;
-  return `<svg viewBox="0 0 2000 850" preserveAspectRatio="xMidYMid meet"><rect x="5" y="5" width="1990" height="840" rx="280" ${s}/>
-    <line x1="1000" y1="5" x2="1000" y2="845" stroke="#ff5a6a" stroke-width="10" stroke-dasharray="26 14"/>
-    <line x1="750" y1="5" x2="750" y2="845" stroke="#5aa9ff" stroke-width="12"/><line x1="1250" y1="5" x2="1250" y2="845" stroke="#5aa9ff" stroke-width="12"/>
-    <line x1="110" y1="40" x2="110" y2="810" stroke="#ff5a6a" stroke-width="4"/><line x1="1890" y1="40" x2="1890" y2="810" stroke="#ff5a6a" stroke-width="4"/>
-    <circle cx="1000" cy="425" r="75" stroke="#5aa9ff" stroke-width="4" fill="none"/>${fo(310, 205)}${fo(310, 645)}${fo(1690, 205)}${fo(1690, 645)}
-    <path d="M110,365 A60,60 0 0 1 110,485 Z M1890,365 A60,60 0 0 0 1890,485 Z" fill="#5aa9ff" fill-opacity=".35"/></svg>`;
-}
-function hockeyNetSVG(xmas) {
-  const F = { l: 40, r: 380, t: 60, b: 250 }, B = { l: 96, r: 324, t: 96, b: 214 };
-  const quad = (...p) => 'M' + p.map(q => q.join(',')).join('L') + 'Z';
-  const nets = [quad([B.l, B.t], [B.r, B.t], [B.r, B.b], [B.l, B.b]), quad([F.l, F.t], [B.l, B.t], [B.l, B.b], [F.l, F.b]), quad([F.r, F.t], [B.r, B.t], [B.r, B.b], [F.r, F.b]), quad([F.l, F.t], [F.r, F.t], [B.r, B.t], [B.l, B.t])];
-  return `<svg viewBox="0 0 420 290"><defs>${hatDefs}
-      <pattern id="hnet" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H10M0 0V10" stroke="var(--decor-line)" stroke-width=".9"/></pattern>
-      <linearGradient id="redPost" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b3162a"/><stop offset=".45" stop-color="#ff4a5c"/><stop offset="1" stop-color="#8c0f1f"/></linearGradient>
-      <linearGradient id="redBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a6a"/><stop offset="1" stop-color="#9c1424"/></linearGradient></defs>
-    <ellipse cx="210" cy="${F.b + 10}" rx="205" ry="14" fill="#9fd4ff" opacity=".18"/>
-    ${nets.map(p => `<path d="${p}" fill="url(#hnet)" opacity=".6"/>`).join('')}
-    <path d="M${F.l},${F.b}L${B.l},${B.b}H${B.r}L${F.r},${F.b}Z" fill="#ffffff" opacity=".12" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
-    <rect x="${F.l - 7}" y="${F.t}" width="14" height="${F.b - F.t}" rx="6" fill="url(#redPost)"/><rect x="${F.r - 7}" y="${F.t}" width="14" height="${F.b - F.t}" rx="6" fill="url(#redPost)"/>
-    <rect x="${F.l - 7}" y="${F.t - 7}" width="${F.r - F.l + 14}" height="14" rx="6" fill="url(#redBar)"/>
-    ${xmas ? snowRidge(F.l - 10, F.r + 10, F.t - 4) + garland([F.l + 4, F.t + 6], [(F.l + F.r) / 2, F.t + 50], [F.r - 4, F.t + 6], 15) : ''}</svg>`;
-}
-function sticksSVG(xmas) {
-  const tape = xmas ? 'url(#cane)' : '#f2f4f8';
-  const stick = (flip) => `<g transform="${flip ? 'translate(220 0) scale(-1 1)' : ''}">
-      <path d="M40,10 L170,330 Q176,346 196,346 L250,346 Q262,346 262,334 L262,326 Q262,316 250,316 L196,316 Q190,316 186,306 L58,4 Z" fill="url(#shaft)" stroke="#0b1020" stroke-opacity=".35" stroke-width="2"/>
-      <path d="M40,10 L58,4 L72,38 L54,44 Z" fill="${tape}"/><path d="M200,316 L252,316 Q262,316 262,326 L262,334 Q262,346 250,346 L200,346 Z" fill="${tape}" opacity=".95"/></g>`;
-  return `<svg viewBox="-20 -10 300 380"><defs><linearGradient id="shaft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b3445"/><stop offset=".5" stop-color="#5b6a85"/><stop offset="1" stop-color="#1f2633"/></linearGradient>
-      <pattern id="cane" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#fff"/><rect width="7" height="14" fill="#e0233a"/></pattern></defs>
-    ${stick(false)}${stick(true)}${xmas ? `<circle cx="110" cy="158" r="16" fill="#e0233a"/><path d="M110,158 l-34,-18 q-8,18 6,26 Z M110,158 l34,-18 q8,18 -6,26 Z" fill="#c4182c"/>` : ''}</svg>`;
-}
-function puckSVG(xmas) {
-  return `<svg viewBox="-20 -60 240 240"><defs>${hatDefs}<linearGradient id="puckSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0f14"/><stop offset=".45" stop-color="#3a4150"/><stop offset="1" stop-color="#0d0f14"/></linearGradient>
-      <radialGradient id="puckTop" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#4a5263"/><stop offset="1" stop-color="#14171e"/></radialGradient></defs>
-    <ellipse cx="104" cy="150" rx="92" ry="18" fill="#9fd4ff" opacity=".22"/>
-    <path d="M10,90 L10,122 A90,30 0 0 0 190,122 L190,90 Z" fill="url(#puckSide)"/>
-    <path d="M10,104 A90,30 0 0 0 190,104" fill="none" stroke="#767f92" stroke-width="1.5" stroke-dasharray="3 4" opacity=".7"/>
-    <ellipse cx="100" cy="90" rx="90" ry="30" fill="url(#puckTop)"/><ellipse cx="80" cy="82" rx="38" ry="9" fill="#fff" opacity=".1"/>
-    ${xmas ? santaHat('translate(30 18) scale(.72) rotate(-14 70 20)') : ''}</svg>`;
-}
-function hockeyDecor(xmas) {
-  return `<div class="d-glow"></div><div class="d-pitch">${rinkSVG()}</div>
-    <div class="d-item d-goal">${hockeyNetSVG(xmas)}</div><div class="d-item d-flag d-sticks">${sticksSVG(xmas)}</div>
-    <div class="d-item d-ball">${puckSVG(xmas)}</div>${xmas ? `<div class="d-item d-holly">${hollySVG()}</div>` : ''}`;
-}
-
-/* baseball */
-function diamondSVG() {
-  const s = 'fill="none" stroke="currentColor" stroke-width="4"';
-  return `<svg viewBox="0 0 1400 1000" preserveAspectRatio="xMidYMid meet">
-    <path d="M700,960 L120,380 A820,820 0 0 1 1280,380 Z" ${s}/><path d="M700,960 L420,680 L700,400 L980,680 Z" ${s}/>
-    <path d="M520,780 A260,260 0 0 1 520,580 M880,780 A260,260 0 0 0 880,580" ${s} opacity=".6"/><path d="M370,630 Q700,250 1030,630" ${s} opacity=".55"/>
-    <circle cx="700" cy="690" r="34" ${s}/><g fill="currentColor"><rect x="686" y="388" width="28" height="28" transform="rotate(45 700 402)"/><rect x="406" y="666" width="28" height="28" transform="rotate(45 420 680)"/>
-    <rect x="966" y="666" width="28" height="28" transform="rotate(45 980 680)"/><path d="M684,944 H716 V958 L700,972 L684,958 Z"/></g></svg>`;
-}
-function plateSVG(xmas) {
-  return `<svg viewBox="0 0 420 260"><defs>${hatDefs}<radialGradient id="dirt" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#c2875a"/><stop offset="1" stop-color="#7a4b2c" stop-opacity="0"/></radialGradient></defs>
-    <ellipse cx="210" cy="150" rx="200" ry="90" fill="url(#dirt)" opacity=".75"/>
-    <g fill="none" stroke="#fff" stroke-width="4" opacity=".8"><path d="M60,104 L150,104 L138,196 L36,196 Z"/><path d="M270,104 L360,104 L384,196 L282,196 Z"/></g>
-    <path d="M178,122 H242 V146 L210,170 L178,146 Z" fill="#f4f6fa" stroke="#b6bfcc" stroke-width="2"/>
-    ${xmas ? snowRidge(178, 242, 124) + garland([40, 86], [210, 120], [380, 86], 13) : ''}</svg>`;
-}
-function batSVG(xmas) {
-  return `<svg viewBox="0 0 120 420"><defs><linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a2b"/><stop offset=".4" stop-color="#e2b071"/><stop offset=".7" stop-color="#c48a4c"/><stop offset="1" stop-color="#7a4b22"/></linearGradient>
-      <pattern id="cane2" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#fff"/><rect width="6" height="12" fill="#e0233a"/></pattern></defs>
-    <path d="M46,12 Q60,2 74,12 Q80,120 72,250 L66,372 L54,372 L48,250 Q40,120 46,12 Z" fill="url(#wood)" stroke="#3a2412" stroke-opacity=".4" stroke-width="2"/>
-    <rect x="53" y="300" width="14" height="72" fill="${xmas ? 'url(#cane2)' : '#20242c'}" opacity=".95"/><ellipse cx="60" cy="380" rx="16" ry="8" fill="#5a3a1c"/>
-    <path d="M56,30 Q58,120 56,220" stroke="#fff" stroke-opacity=".25" stroke-width="4" fill="none" stroke-linecap="round"/>
-    ${xmas ? `<circle cx="60" cy="292" r="10" fill="#e0233a"/><path d="M60,292 l-26,-12 q-6,14 4,20 Z M60,292 l26,-12 q6,14 -4,20 Z" fill="#c4182c"/>` : ''}</svg>`;
-}
-function baseballSVG(xmas) {
-  const C = 100, R = 90;
-  // stitches: small chevrons along each seam curve
-  const st = sgn => { const P = [[C - 62 * sgn, C - 74], [C - 18 * sgn, C], [C - 62 * sgn, C + 74]]; let d = '';
-    for (let i = 1; i < 14; i++) { const t = i / 14, q = k => (1 - t) ** 2 * P[0][k] + 2 * (1 - t) * t * P[1][k] + t * t * P[2][k], dq = k => 2 * (1 - t) * (P[1][k] - P[0][k]) + 2 * t * (P[2][k] - P[1][k]);
-      const x = q(0), y = q(1), L = Math.hypot(dq(0), dq(1)), tx = dq(0) / L, ty = dq(1) / L, nx = -ty, ny = tx;
-      for (const s2 of [1, -1]) d += `M${f1(x + nx * 9 * s2 - tx * 4)},${f1(y + ny * 9 * s2 - ty * 4)}L${f1(x + nx * 2 * s2 + tx * 2)},${f1(y + ny * 2 * s2 + ty * 2)}`; }
-    return d; };
-  return `<svg viewBox="-20 -60 240 270"><defs>${hatDefs}
-      <radialGradient id="bbShade" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#2a1f14" stop-opacity=".1"/><stop offset="1" stop-color="#2a1f14" stop-opacity=".5"/></radialGradient>
-      <clipPath id="bbClip"><circle cx="${C}" cy="${C}" r="${R}"/></clipPath></defs>
-    <ellipse cx="${C + 8}" cy="${C + R + 10}" rx="${R * 0.8}" ry="10" fill="#000" opacity=".28"/>
-    <circle cx="${C}" cy="${C}" r="${R}" fill="#fbf7ef"/>
-    <g clip-path="url(#bbClip)"><path d="M${C - 62},${C - 74} Q${C - 18},${C} ${C - 62},${C + 74} M${C + 62},${C - 74} Q${C + 18},${C} ${C + 62},${C + 74}" fill="none" stroke="#d8cdbb" stroke-width="3"/>
-      <path d="${st(-1)}${st(1)}" stroke="#d3283a" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="${C}" cy="${C}" r="${R}" fill="url(#bbShade)"/></g>
-    <circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="#2a1f14" stroke-opacity=".3" stroke-width="2"/>${xmas ? santaHat('rotate(-24 70 20)') : ''}</svg>`;
-}
-function baseballDecor(xmas) {
-  return `<div class="d-glow"></div><div class="d-pitch d-diamond">${diamondSVG()}</div>
-    <div class="d-item d-goal d-plate">${plateSVG(xmas)}</div><div class="d-item d-flag d-bat">${batSVG(xmas)}</div>
-    <div class="d-item d-ball">${baseballSVG(xmas)}</div>${xmas ? `<div class="d-item d-holly">${hollySVG()}</div>` : ''}`;
-}
-THEMES.nhl = hockeyDecor; THEMES.mlb = baseballDecor;
-;
-/* js/app/decor-hd.js */
-/* ---------- high-detail decorations: holly, hockey net, sticks, puck (they replace the simpler drawings in
-   theme.js / decor-us.js), plus the sidebar and top-bar pieces. Drawing only, never takes clicks. ---------- */
-const HD_COL = [['r', '#ff3347', '#ff8a96', '#b3001b'], ['g', '#ffc22e', '#ffe7a0', '#c98a00'], ['e', '#25cf73', '#9af2c2', '#0b8a46'], ['b', '#3f9cff', '#a9d3ff', '#0f5fc4']];
-const hd1 = n => +n.toFixed(1);
-
-// shared defs: glass bulbs, glows, socket, berries, leaves, snow, fur and velvet textures
-function hdDefs() {
-  return `<defs>
-    ${HD_COL.map(([k, c, hi, lo]) => `<linearGradient id="hdB${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${lo}"/></linearGradient>
-      <radialGradient id="hdG${k}"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset=".35" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}
-    <linearGradient id="hdSock" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3f36"/><stop offset=".5" stop-color="#9aa38e"/><stop offset="1" stop-color="#2b2f27"/></linearGradient>
-    <radialGradient id="hdBerry" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#ffb3b3"/><stop offset=".18" stop-color="#ff4a55"/><stop offset=".62" stop-color="#c3001b"/><stop offset="1" stop-color="#5c000c"/></radialGradient>
-    <linearGradient id="hdLeafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fae5f"/><stop offset=".55" stop-color="#1d7a3d"/><stop offset="1" stop-color="#0c4a24"/></linearGradient>
-    <linearGradient id="hdLeafB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a8a4a"/><stop offset="1" stop-color="#0f5a2c"/></linearGradient>
-    <linearGradient id="hdSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef4ff"/><stop offset="1" stop-color="#b9cbe6"/></linearGradient>
-    <radialGradient id="hdShadow"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-    <linearGradient id="hdVelvet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4b52"/><stop offset=".5" stop-color="#d0101f"/><stop offset="1" stop-color="#6e0610"/></linearGradient>
-    <radialGradient id="hdFur" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef2f8"/><stop offset="1" stop-color="#c4cedd"/></radialGradient>
-    <filter id="hdFluff" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
-    <filter id="hdGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter>
-    <radialGradient id="hdGlass" cx="32%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".12" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient>
-  </defs>`;
-}
-
-// one glass bulb hanging from (0,0); k = colour key, i = twinkle phase
-function hdBulb(x, y, k, rot, i, s = 1) {
-  return `<g class="hd-bulb" style="--i:${i}" transform="translate(${hd1(x)} ${hd1(y)}) rotate(${hd1(rot)}) scale(${s})">
-    <circle class="hd-glow" cy="13" r="19" fill="url(#hdG${k})"/>
-    <rect x="-3.4" y="-1" width="6.8" height="6.4" rx="1.4" fill="url(#hdSock)"/><path d="M-3.4 1.6H3.4M-3.4 3.6H3.4" stroke="#1d201a" stroke-opacity=".5" stroke-width=".6"/>
-    <path d="M0 5C5.2 5 7.6 10.5 7.6 14.6C7.6 19.6 4 23 0 23C-4 23 -7.6 19.6 -7.6 14.6C-7.6 10.5 -5.2 5 0 5Z" fill="url(#hdB${k})"/>
-    <path d="M0 5C5.2 5 7.6 10.5 7.6 14.6C7.6 19.6 4 23 0 23C-4 23 -7.6 19.6 -7.6 14.6C-7.6 10.5 -5.2 5 0 5Z" fill="url(#hdGlass)"/>
-    <path d="M-3.8 9.5C-4.9 12.4 -4.8 15.6 -3.2 18.4" stroke="#fff" stroke-opacity=".75" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>`;
-}
-// a wire hanging in swags through the given nail points, with bulbs every `gap` along it
-function hdStrand(pts, sag, gap, s = 1, phase = 0) {
-  let d = `M${pts[0]}`, bulbs = '', n = phase;
-  for (let j = 1; j < pts.length; j++) {
-    const [x0, y0] = pts[j - 1], [x1, y1] = pts[j], cx = (x0 + x1) / 2, cy = Math.max(y0, y1) + sag;
-    d += ` Q${hd1(cx)},${hd1(cy)} ${x1},${y1}`;
-    const L = Math.hypot(x1 - x0, y1 - y0), m = Math.max(1, Math.round(L / gap));
-    for (let q = 0; q < m; q++) {
-      const t = (q + 0.5) / m, x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1, y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y1;
-      const dx = 2 * (1 - t) * (cx - x0) + 2 * t * (x1 - cx), dy = 2 * (1 - t) * (cy - y0) + 2 * t * (y1 - cy), rot = Math.atan2(dy, dx) * 57.3 * 0.35 + (n % 2 ? 8 : -8);
-      bulbs += hdBulb(x, y, HD_COL[n % 4][0], rot, n, s); n++;
-    }
-  }
-  return `<path d="${d}" fill="none" stroke="#1f2a1f" stroke-width="${1.6 * s}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#6b7a5e" stroke-opacity=".5" stroke-width="${0.6 * s}" transform="translate(0 -.6)"/>${bulbs}`;
-}
-// a holly leaf along +x from (0,0), length L, half-width W, n spikes per side
-function hdLeaf(L, W, n) {
-  const w = t => W * Math.pow(Math.sin(Math.PI * Math.min(1, t)), 0.75);
-  let d = 'M0,0';
-  for (const s of [1, -1]) {
-    const seq = s > 0 ? [...Array(n)].map((_, i) => (i + 1) / n) : [...Array(n)].map((_, i) => (n - 1 - i) / n);
-    let prev = s > 0 ? 0 : 1;
-    for (const t of seq) {
-      const tm = (prev + t) / 2, tip = t === 1 || t === 0;
-      d += ` Q${hd1(L * tm)},${hd1(-s * w(tm) * 0.62)} ${hd1(L * t)},${hd1(tip ? 0 : -s * w(t) * 1.18)}`;
-      prev = t;
-    }
-  }
-  return d + 'Z';
-}
-let hdLeafN = 0;
-function hdHollyLeaf(tf, L = 130, W = 34, n = 5, fill = 'url(#hdLeafA)') {
-  const lf = hdLeaf(L, W, n), cid = 'hdLc' + (++hdLeafN);
-  const veins = [...Array(n - 1)].map((_, i) => { const t = (i + 1) / n, x = L * t; return `M${hd1(x - 8)},0 Q${hd1(x - 2)},${hd1(-W * .35)} ${hd1(x + 2)},${hd1(-W * .78)} M${hd1(x - 8)},0 Q${hd1(x - 2)},${hd1(W * .35)} ${hd1(x + 2)},${hd1(W * .78)}`; }).join(' ');
-  return `<g transform="${tf}"><path d="${lf}" fill="${fill}" stroke="#08361a" stroke-width="1.1" stroke-linejoin="round"/>
-    <clipPath id="${cid}"><rect x="-5" y="${-W * 2}" width="${L + 10}" height="${W * 2}"/></clipPath><path d="${lf}" clip-path="url(#${cid})" fill="#7fe0a0" fill-opacity=".14"/>
-    <path d="${veins}" fill="none" stroke="#a9eec0" stroke-opacity=".28" stroke-width="1"/>
-    <path d="M2,0 Q${L * .5},${-W * .06} ${L - 6},0" fill="none" stroke="#c9f5d6" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M${L * .18},${-W * .55} Q${L * .45},${-W * .8} ${L * .7},${-W * .5}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/></g>`;
-}
-function hdBerry(x, y, r) {
-  return `<g transform="translate(${x} ${y})"><ellipse cx="2" cy="${r * .9}" rx="${r * .9}" ry="${r * .32}" fill="url(#hdShadow)"/><circle r="${r}" fill="url(#hdBerry)"/>
-    <circle cx="${-r * .35}" cy="${-r * .38}" r="${r * .22}" fill="#fff" opacity=".85"/><circle cx="${r * .42}" cy="${r * .4}" r="${r * .12}" fill="#3a0006" opacity=".8"/></g>`;
-}
-// a pine sprig: stem with layered needles
-function hdSprig(tf, L = 120) {
-  let n = '';
-  for (let x = 6; x < L; x += 5) { const k = 1 - x / L * .5, a = 16 * k, b = 10 * k;
-    n += `M${x},0 l${hd1(a * .9)},${hd1(-b)} M${x},0 l${hd1(a * .9)},${hd1(b)} `; }
-  return `<g transform="${tf}"><path d="${n}" stroke="#0f4f2b" stroke-width="2.2" stroke-linecap="round"/><path d="${n}" stroke="#2f9a5a" stroke-width="1.1" stroke-linecap="round" transform="translate(1 -1)"/><path d="M0,0 L${L},0" stroke="#4a3220" stroke-width="2.4" stroke-linecap="round"/></g>`;
-}
-
-/* ---- holly (all sports, December) ---- */
-function hollySVG() {
-  return `<svg viewBox="-10 -90 300 210" class="d-holly-svg">${hdDefs()}
-    ${hdSprig('translate(150 18) rotate(-150)', 120)}${hdSprig('translate(150 22) rotate(-20)', 110)}
-    ${hdHollyLeaf('translate(150 8) rotate(-158)')}${hdHollyLeaf('translate(150 4) rotate(-28)', 135, 34, 5, 'url(#hdLeafB)')}${hdHollyLeaf('translate(152 14) rotate(-95)', 100, 28, 4)}
-    ${hdBerry(144, 10, 14)}${hdBerry(166, 20, 13)}${hdBerry(150, 34, 12.5)}</svg>`;
-}
-
-/* ---- hockey: puck with a Santa hat ---- */
-function puckSVG(xmas) {
-  const knurl = [...Array(60)].map((_, i) => { const x = 14 + i * 3; return `M${x},96V124`; }).join('');
-  return `<svg viewBox="-30 -90 270 270">${hdDefs()}
-    <defs><linearGradient id="hdPuckSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#050608"/><stop offset=".3" stop-color="#2b303a"/><stop offset=".42" stop-color="#5c6474"/><stop offset=".55" stop-color="#262a33"/><stop offset="1" stop-color="#050608"/></linearGradient>
-      <radialGradient id="hdPuckTop" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#4c5466"/><stop offset=".6" stop-color="#1e222b"/><stop offset="1" stop-color="#0b0d11"/></radialGradient>
-      <clipPath id="hdPuckClip"><path d="M10,92 L10,122 A90,30 0 0 0 190,122 L190,92 Z"/></clipPath></defs>
-    <ellipse cx="104" cy="150" rx="118" ry="26" fill="url(#hdShadow)"/>
-    <ellipse cx="100" cy="148" rx="104" ry="14" fill="#bfe3ff" opacity=".12"/>
-    <path d="M10,92 L10,122 A90,30 0 0 0 190,122 L190,92 Z" fill="url(#hdPuckSide)"/>
-    <g clip-path="url(#hdPuckClip)"><path d="${knurl}" stroke="#000" stroke-opacity=".55" stroke-width="1.2"/><path d="${knurl}" stroke="#8a93a6" stroke-opacity=".16" stroke-width=".6" transform="translate(1.2 0)"/></g>
-    <ellipse cx="100" cy="92" rx="90" ry="30" fill="url(#hdPuckTop)"/>
-    <ellipse cx="100" cy="92" rx="58" ry="19" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="2.4"/><ellipse cx="100" cy="91" rx="58" ry="19" fill="none" stroke="#8f99ad" stroke-opacity=".25" stroke-width="1.2"/>
-    <path d="M14,96 A90,30 0 0 0 186,96" fill="none" stroke="#a7b1c4" stroke-opacity=".45" stroke-width="1.4"/>
-    <ellipse cx="74" cy="80" rx="36" ry="8" fill="#fff" opacity=".09" transform="rotate(-6 74 80)"/>
-    ${xmas ? `<g transform="translate(40 46) rotate(-10 70 20) scale(.78)">
-      <path d="M18 30 C34 -10 66 -48 112 -52 C138 -54 156 -40 160 -18 C146 -30 126 -28 114 -14 C104 -2 102 14 104 30 Z" fill="url(#hdVelvet)"/>
-      <path d="M104 30 C102 14 104 -2 114 -14 C126 -28 146 -30 160 -18 C150 -22 136 -18 128 -6 C120 6 118 18 120 30 Z" fill="#5a020b" opacity=".55"/>
-      <path d="M44 -6 C64 -34 92 -46 118 -46" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/>
-      <path d="M18 30 C34 -10 66 -48 112 -52 C138 -54 156 -40 160 -18 C146 -30 126 -28 114 -14 C104 -2 102 14 104 30 Z" fill="#fff" filter="url(#hdGrain)" opacity=".5"/>
-      <rect x="4" y="20" width="128" height="30" rx="15" fill="url(#hdFur)" filter="url(#hdFluff)"/>
-      <path d="M14 26 Q68 18 124 26" stroke="#fff" stroke-width="3" stroke-opacity=".8" fill="none" stroke-linecap="round" filter="url(#hdFluff)"/>
-      <circle cx="161" cy="-14" r="17" fill="url(#hdFur)" filter="url(#hdFluff)"/><circle cx="156" cy="-20" r="6" fill="#fff" opacity=".8"/></g>` : ''}</svg>`;
-}
-
-/* ---- hockey: two crossed sticks with taped blades and a ribbon ---- */
-function sticksSVG(xmas) {
-  const tapeLines = [...Array(9)].map((_, i) => `M${8 + i * 9},-14 l-4,30`).join('');
-  const knob = [...Array(7)].map((_, i) => `M-8,${6 + i * 7} l16,-5`).join('');
-  const stick = (tf, id) => `<g transform="${tf}">
-      <rect x="-8" y="0" width="16" height="340" rx="5" fill="url(#hdShaft)"/>
-      <rect x="-8" y="0" width="16" height="340" rx="5" fill="url(#hdWeave)" opacity=".35"/>
-      <rect x="-3" y="4" width="3" height="330" rx="1.5" fill="#fff" opacity=".18"/>
-      <rect x="-9" y="-2" width="18" height="52" rx="6" fill="${xmas ? 'url(#hdCane)' : '#f4f6fa'}"/><path d="${knob}" stroke="#000" stroke-opacity=".18" stroke-width="1"/>
-      <path d="M-8,332 C-8,352 2,360 22,360 L96,356 C108,355 114,348 113,338 C112,330 104,327 96,328 L24,334 C14,335 8,330 8,320 Z" fill="#121418"/>
-      <g transform="translate(14 346)"><path d="M0,-12 L84,-17 C94,-18 98,-12 98,-7 C98,0 92,6 84,6 L2,10 Z" fill="${xmas ? 'url(#hdCane)' : '#22262e'}"/><path d="${tapeLines}" stroke="#000" stroke-opacity=".28" stroke-width="1.2"/>
-        <path d="M2,-10 L84,-15" stroke="#fff" stroke-opacity=".25" stroke-width="1.6"/></g></g>`;
-  return `<svg viewBox="-40 -20 340 420">${hdDefs()}
-    <defs><linearGradient id="hdShaft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#262c38"/><stop offset=".35" stop-color="#6b7790"/><stop offset=".55" stop-color="#a9b6cc"/><stop offset=".7" stop-color="#58637a"/><stop offset="1" stop-color="#1c212b"/></linearGradient>
-      <pattern id="hdWeave" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#fff" opacity=".25"/><rect x="3" y="3" width="3" height="3" fill="#fff" opacity=".25"/></pattern>
-      <pattern id="hdCane" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="12" height="12" fill="#fbfbfd"/><rect width="5" height="12" fill="#e0182f"/><rect x="5" width="1.2" height="12" fill="#9e0d1f" opacity=".5"/></pattern></defs>
-    <ellipse cx="130" cy="392" rx="150" ry="16" fill="url(#hdShadow)"/>
-    ${stick('translate(70 0) rotate(-20)', 'a')}${stick('translate(190 0) scale(-1 1) rotate(-20)', 'b')}
-    ${xmas ? `<g transform="translate(130 150)">
-      <path d="M0 0 C-30 -34 -66 -30 -62 -6 C-58 14 -26 10 0 0Z" fill="url(#hdVelvet)"/><path d="M0 0 C30 -34 66 -30 62 -6 C58 14 26 10 0 0Z" fill="url(#hdVelvet)"/>
-      <path d="M-6 -2 C-30 -22 -52 -20 -52 -8" stroke="#ff9aa2" stroke-opacity=".5" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M6 -2 C30 -22 52 -20 52 -8" stroke="#ff9aa2" stroke-opacity=".5" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      <path d="M-4 4 L-26 58 L-14 52 L-8 64 L4 8Z" fill="#b00e20"/><path d="M4 4 L22 56 L10 52 L6 64 L-4 8Z" fill="#c8142a"/>
-      <ellipse rx="11" ry="12" fill="#d1132a"/><ellipse cx="-3" cy="-4" rx="4" ry="3" fill="#fff" opacity=".35"/></g>` : ''}</svg>`;
-}
-
-/* ---- hockey: goal with netting, glossy posts, snow and lights ---- */
-function hockeyNetSVG(xmas) {
-  const mesh = (x0, y0, x1, y1, step) => { let d = ''; for (let k = -40; k < 60; k++) { const o = k * step; d += `M${x0 + o},${y0} l${(y1 - y0)},${y1 - y0} M${x0 + o},${y0} l${-(y1 - y0)},${y1 - y0} `; } return d; };
-  return `<svg viewBox="0 0 460 330">${hdDefs()}
-    <defs><linearGradient id="hdPost" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d0a17"/><stop offset=".3" stop-color="#e3162e"/><stop offset=".45" stop-color="#ff8a95"/><stop offset=".6" stop-color="#e3162e"/><stop offset="1" stop-color="#6a0612"/></linearGradient>
-      <linearGradient id="hdBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9aa4"/><stop offset=".35" stop-color="#e3162e"/><stop offset="1" stop-color="#6a0612"/></linearGradient>
-      <clipPath id="hdNetClip"><path d="M44 70 L104 108 L356 108 L416 70 L416 262 L356 232 L104 232 L44 262Z"/></clipPath>
-      <linearGradient id="hdNetShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".05"/></linearGradient></defs>
-    <ellipse cx="230" cy="276" rx="240" ry="30" fill="url(#hdShadow)"/>
-    <ellipse cx="230" cy="270" rx="226" ry="18" fill="#cfe9ff" opacity=".14"/>
-    <path d="M44 70 L104 108 L356 108 L416 70 L416 262 L356 232 L104 232 L44 262Z" fill="url(#hdNetShade)"/>
-    <g clip-path="url(#hdNetClip)"><path d="${mesh(0, 40, 460, 300, 13)}" stroke="#fff" stroke-opacity=".5" stroke-width="1"/><path d="${mesh(0, 40, 460, 300, 13)}" stroke="#000" stroke-opacity=".25" stroke-width="1" transform="translate(1 1)"/></g>
-    <path d="M104 108 L104 232 M356 108 L356 232 M104 232 L356 232" stroke="#f4f6fa" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
-    <path d="M44 262 Q230 300 416 262" fill="none" stroke="#f4f6fa" stroke-width="7" stroke-linecap="round"/><path d="M44 262 Q230 300 416 262" fill="none" stroke="#8ea0b8" stroke-width="2" transform="translate(0 3)" opacity=".6"/>
-    <rect x="36" y="62" width="16" height="204" rx="7" fill="url(#hdPost)"/><rect x="408" y="62" width="16" height="204" rx="7" fill="url(#hdPost)"/>
-    <rect x="36" y="56" width="388" height="16" rx="8" fill="url(#hdBar)"/><rect x="44" y="59" width="372" height="3" rx="1.5" fill="#fff" opacity=".45"/>
-    ${xmas ? `<path d="M30 60 Q44 34 66 46 Q82 26 104 40 Q124 22 146 38 Q170 20 192 36 Q214 18 238 34 Q262 20 284 36 Q308 22 330 38 Q352 24 372 40 Q394 28 412 44 Q428 40 432 58 L432 64 L28 64Z" fill="url(#hdSnow)"/>
-      <path d="M44 52 Q90 40 140 46 Q200 36 260 44 Q330 36 410 50" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
-      <g fill="#fff">${[[70, 44], [128, 36], [210, 30], [300, 34], [380, 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6"/>`).join('')}</g>
-      <path d="M52 66 q2 16 -2 26 M140 66 q2 12 -1 20 M262 66 q2 18 -2 28 M362 66 q2 12 -1 18" stroke="#e8f3ff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
-      ${hdStrand([[50, 74], [230, 74], [410, 74]], 40, 30, 1)}` : ''}</svg>`;
-}
-
-/* ---- the sidebar and the match bar ---- */
-function hdSideSVG(xmas, h, byAt) {
-  // vertical string of lights down the sidebar's right edge, a snowy bough with baubles at the bottom, and a faint geometry seal
-  const W = 232, pts = []; for (let y = 120; y < h - 220; y += 140) pts.push([W - 6, y]);
-  const strand = xmas && pts.length > 1 ? hdStrand(pts.map(([x, y], i) => [x - (i % 2) * 2, y]), 0, 46, .8).replace(/Q([\d.]+),([\d.]+)/g, (m, x, y) => `Q${hd1(+x - 18)},${y}`) : '';
-  const bauble = (x, y, k, r, len, i) => `<g class="hd-bauble" style="--i:${i}"><path d="M${x},${y - len} L${x},${y - r}" stroke="#c9a54a" stroke-width="1"/>
-      <rect x="${x - 4}" y="${y - r - 6}" width="8" height="7" rx="1.5" fill="url(#hdSock)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#hdB${k})"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#hdGlass)"/>
-      <path d="M${x - r * .8},${y + r * .1} Q${x},${y + r * .45} ${x + r * .8},${y + r * .1}" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" fill="none"/></g>`;
-  const by = Math.min(h - 150, byAt || Infinity);
-  const bough = xmas ? `${hdSprig(`translate(-10 ${by}) rotate(8)`, 170)}${hdSprig(`translate(40 ${by + 14}) rotate(-6)`, 150)}${hdSprig(`translate(${W + 10} ${by + 4}) rotate(172)`, 160)}
-      <path d="M-6 ${by - 4} Q40 ${by - 16} 90 ${by - 6} Q150 ${by - 18} ${W + 6} ${by - 4} L${W + 6} ${by + 2} L-6 ${by + 4}Z" fill="url(#hdSnow)" opacity=".95"/>
-      ${bauble(52, by + 62, 'r', 15, 52, 0)}${bauble(116, by + 84, 'g', 18, 74, 1)}${bauble(182, by + 58, 'b', 14, 48, 2)}
-      ${hdBerry(96, by + 6, 6)}${hdBerry(106, by + 10, 5.5)}` : '';
-  const seal = `<g class="hd-seal" transform="translate(${W / 2} ${xmas ? by + 64 : h - 70})" fill="none" stroke="var(--accent)" stroke-width=".8" opacity="${xmas ? .18 : .3}">
-      ${[[0, 0], ...[0, 1, 2, 3, 4, 5].map(k => [hd1(22 * Math.cos(k * Math.PI / 3)), hd1(22 * Math.sin(k * Math.PI / 3))])].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="22"/>`).join('')}<circle r="44"/><circle r="48"/></g>`;
-  return `<svg viewBox="0 0 ${W} ${h}" width="${W}" height="${h}">${hdDefs()}${seal}${strand}${bough}</svg>`;
-}
-function hdBarSVG(w) {
-  if (!(w >= 60)) return ''; // the bar is hidden (e.g. on the Today page): nothing to hang lights on
-  const pts = []; for (let x = 10; x <= w; x += 170) pts.push([x, 1]); if (pts[pts.length - 1][0] < w - 30) pts.push([w - 10, 1]);
-  return `<svg viewBox="0 -2 ${w} 40" width="${w}" height="40">${hdDefs()}${hdStrand(pts, 16, 34, .75)}</svg>`;
-}
-function decorChrome(mode, xmas) {
-  const top = document.querySelector('header.top'), bar = $('subbar');
-  document.querySelectorAll('.hd-side,.hd-bar').forEach(e => e.remove());
-  bar?.classList.remove('has-lights');
-  if (mode === 'off') return;
-  const still = mode === 'still' ? ' still' : '';
-  if (top && innerWidth >= 1100) {
-    const el = document.createElement('div'); el.className = 'hd-side' + still; el.setAttribute('aria-hidden', 'true');
-    // the bough hangs just above the first button at the bottom (sound, theme), so the baubles never cover them
-    const t0 = top.getBoundingClientRect().top, b = top.querySelector('.end .iconbtn'), bt = b ? b.getBoundingClientRect().top - t0 : 0;
-    const nl = [...top.querySelectorAll('nav a')].pop(), nb = nl ? nl.getBoundingClientRect().bottom - t0 : 0;
-    // no room between the menu and the buttons: leave the bough out rather than cover either
-    el.innerHTML = hdSideSVG(xmas && (!bt || bt - 118 > nb + 6), Math.max(560, innerHeight), bt > 300 ? bt - 118 : 0); top.appendChild(el);
-  }
-  if (bar && xmas && bar.getBoundingClientRect().width >= 60) {
-    const el = document.createElement('div'); el.className = 'hd-bar' + still; el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = hdBarSVG(Math.round(bar.getBoundingClientRect().width)); bar.appendChild(el); bar.classList.add('has-lights');
-  }
-}
-let hdT = 0;
-addEventListener('resize', () => { clearTimeout(hdT); hdT = setTimeout(() => decorChrome(decorMode(), isXmas()), 200); });
-
-// fonts and layout settle after the first draw: measure the sidebar again once they have
-addEventListener('load', () => { decorChrome(decorMode(), isXmas()); document.fonts?.ready.then(() => decorChrome(decorMode(), isXmas())); });
-;
-/* js/app/decor-nba.js */
-/* ---------- basketball decorations: court floor, hoop with net, jersey, ball (same slots as the other sports) ---------- */
-function courtSVG() {
-  const s = 'fill="none" stroke="currentColor" stroke-width="4"';
-  // one half, 10 units to the foot, basket on the left; the other half is its mirror
-  const half = `<path d="M5,30 H145 A237.5,237.5 0 0 1 145,470 H5" ${s}/><rect x="5" y="170" width="185" height="160" ${s}/><rect x="5" y="190" width="185" height="120" ${s} opacity=".6"/>
-    <path d="M190,190 A60,60 0 0 1 190,310" ${s}/><path d="M190,190 A60,60 0 0 0 190,310" ${s} stroke-dasharray="14 12"/><path d="M52,210 A40,40 0 0 1 52,290" ${s}/>
-    <path d="M40,220 V280" stroke="#ff8a3d" stroke-width="6"/><circle cx="52" cy="250" r="8" fill="none" stroke="#ff8a3d" stroke-width="5"/>
-    <path d="M280,5 V35 M280,465 V495" ${s}/>`;
-  return `<svg viewBox="0 0 940 500" preserveAspectRatio="xMidYMid meet"><rect x="5" y="5" width="930" height="490" ${s}/><path d="M470,5 V495" ${s}/>
-    <circle cx="470" cy="250" r="60" ${s}/><circle cx="470" cy="250" r="20" ${s}/>${half}<g transform="translate(940 0) scale(-1 1)">${half}</g></svg>`;
-}
-function hoopSVG(xmas) {
-  // net: cords run down from the rim to a narrower mouth, crossing into diamonds
-  const top = [...Array(9)].map((_, i) => 158 + i * 18), at = (i, t) => { const x = top[Math.max(0, Math.min(8, i))]; return `${hd1(230 + (x - 230) * (1 - .38 * t))},${hd1(212 + 92 * t)}`; };
-  let net = ''; for (let i = 0; i < 9; i++) for (const d of [1, -1]) { let p = `M${at(i, 0)}`, k = i, dd = d; for (let r = 1; r <= 4; r++) { if (k + dd < 0 || k + dd > 8) dd = -dd; k += dd; p += ` L${at(k, r / 4)}`; } net += p; }
-  return `<svg viewBox="0 0 460 350">${hdDefs()}
-    <defs><linearGradient id="nbGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfeeff" stop-opacity=".34"/><stop offset=".5" stop-color="#9fc3ee" stop-opacity=".14"/><stop offset="1" stop-color="#dfeeff" stop-opacity=".26"/></linearGradient>
-      <linearGradient id="nbRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb27a"/><stop offset=".45" stop-color="#f2641f"/><stop offset="1" stop-color="#8a2c05"/></linearGradient></defs>
-    <rect x="60" y="28" width="340" height="196" rx="10" fill="url(#nbGlass)" stroke="#eef4ff" stroke-width="7"/>
-    <path d="M86 52 L176 52 L108 200 L86 200Z M196 52 L214 52 L146 200 L128 200Z" fill="#fff" opacity=".1"/>
-    <rect x="166" y="92" width="128" height="92" fill="none" stroke="#fff" stroke-width="6"/><rect x="60" y="212" width="340" height="14" rx="6" fill="#d9e2f0"/>
-    <rect x="204" y="184" width="52" height="24" rx="4" fill="url(#nbRim)"/>
-    <ellipse cx="230" cy="208" rx="76" ry="14" fill="none" stroke="#8a2c05" stroke-width="7"/>
-    <path d="${net}" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="4"/><path d="${net}" fill="none" stroke="#f8fbff" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M154 208 A76 14 0 0 0 306 208" fill="none" stroke="url(#nbRim)" stroke-width="8" stroke-linecap="round"/><path d="M162 213 A72 12 0 0 0 298 213" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.6"/>
-    ${xmas ? `<path d="M54 32 Q68 8 90 20 Q108 2 130 16 Q152 0 176 14 Q200 -2 226 12 Q252 -2 276 14 Q300 0 324 16 Q346 4 368 18 Q392 8 406 32 L406 38 L54 38Z" fill="url(#hdSnow)" stroke="#a9bcd8" stroke-width="1"/>
-      <path d="M74 38 q2 12 -1 20 M188 38 q2 14 -2 22 M340 38 q2 12 -1 18" stroke="#e8f3ff" stroke-width="3" stroke-linecap="round" opacity=".85"/>${hdStrand([[64, 42], [230, 42], [396, 42]], 36, 30, 1)}` : ''}</svg>`;
-}
-function jerseySVG(xmas) {
-  const body = 'M62 18 C64 50 84 66 110 66 C136 66 156 50 158 18 L184 24 C184 72 194 100 210 116 L204 286 Q110 304 16 286 L10 116 C26 100 36 72 36 24Z';
-  const trim = xmas ? 'url(#nbCane)' : '#ffd9a8';
-  return `<svg viewBox="0 0 220 310"><defs><linearGradient id="nbCloth" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d1f0c"/><stop offset=".3" stop-color="#d9501c"/><stop offset=".62" stop-color="#f0702c"/><stop offset="1" stop-color="#8c270e"/></linearGradient>
-      <pattern id="nbCane" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="12" height="12" fill="#fbfbfd"/><rect width="5" height="12" fill="#e0182f"/></pattern>
-      <pattern id="nbMesh" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#000" opacity=".22"/></pattern></defs>
-    <path d="${body}" fill="url(#nbCloth)"/><path d="${body}" fill="url(#nbMesh)"/>
-    <path d="M60 90 Q52 180 58 286 M160 90 Q168 180 162 286" stroke="#000" stroke-opacity=".16" stroke-width="7" fill="none"/>
-    <path d="M62 18 C64 50 84 66 110 66 C136 66 156 50 158 18 M36 24 C36 72 26 100 10 116 M184 24 C184 72 194 100 210 116" fill="none" stroke="${trim}" stroke-width="9"/><path d="M16 280 Q110 298 204 280" fill="none" stroke="${trim}" stroke-width="9"/>
-    <text x="110" y="206" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="96" fill="#fff" stroke="#5a1605" stroke-width="5" paint-order="stroke">33</text></svg>`;
-}
-function basketballSVG(xmas) {
-  const seam = 'M100 10 V190 M10 100 H190 M36 36 C74 66 74 134 36 164 M164 36 C126 66 126 134 164 164';
-  return `<svg viewBox="-20 -60 240 270">${hdDefs()}<defs>
-      <radialGradient id="nbBall" cx="36%" cy="30%" r="78%"><stop offset="0" stop-color="#ffb066"/><stop offset=".42" stop-color="#ee7a26"/><stop offset=".8" stop-color="#b54a0e"/><stop offset="1" stop-color="#5e2204"/></radialGradient>
-      <pattern id="nbDots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2" cy="2" r=".9" fill="#5e2204" opacity=".5"/></pattern><clipPath id="nbClip"><circle cx="100" cy="100" r="90"/></clipPath></defs>
-    <ellipse cx="106" cy="198" rx="84" ry="12" fill="url(#hdShadow)"/>
-    <g transform="rotate(-18 100 100)"><circle cx="100" cy="100" r="90" fill="url(#nbBall)"/><circle cx="100" cy="100" r="90" fill="url(#nbDots)"/>
-      <g clip-path="url(#nbClip)" fill="none"><path d="${seam}" stroke="#fff" stroke-opacity=".16" stroke-width="8"/><path d="${seam}" stroke="#23100a" stroke-width="5"/></g></g>
-    <ellipse cx="70" cy="58" rx="34" ry="20" fill="#fff" opacity=".18" transform="rotate(-32 70 58)"/><circle cx="100" cy="100" r="90" fill="none" stroke="#2b1006" stroke-opacity=".45" stroke-width="2"/>
-    ${xmas ? `<g transform="translate(28 14) rotate(-14 70 20) scale(.86)"><path d="M18 30 C34 -10 66 -48 112 -52 C138 -54 156 -40 160 -18 C146 -30 126 -28 114 -14 C104 -2 102 14 104 30 Z" fill="url(#hdVelvet)"/>
-      <path d="M44 -6 C64 -34 92 -46 118 -46" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/><rect x="4" y="20" width="128" height="30" rx="15" fill="url(#hdFur)" filter="url(#hdFluff)"/><circle cx="161" cy="-14" r="17" fill="url(#hdFur)" filter="url(#hdFluff)"/></g>` : ''}</svg>`;
-}
-THEMES.nba = xmas => `<div class="d-glow"></div><div class="d-pitch">${courtSVG()}</div><div class="d-item d-goal">${hoopSVG(xmas)}</div><div class="d-item d-flag d-jersey">${jerseySVG(xmas)}</div>
-    <div class="d-item d-ball">${basketballSVG(xmas)}</div>${xmas ? `<div class="d-item d-holly">${hollySVG()}</div>` : ''}`;
 ;
 /* js/app/league.js */
 /* ---------- sport sections (Football, Hockey, Basketball, American football, Baseball) and the Teams page ---------- */
@@ -14701,9 +14104,8 @@ function rulesRecordHTML(sport) {
 }
 ;
 /* js/app/today.js */
-/* ---------- Today: the landing page. The next game up, then every game of the coming day with its official pick,
-   then the record. Picks come from OFFICIAL (frozen with the default settings), so nothing is decoded here. ---------- */
-const TODAY_SPORT_ORDER = ['nhl', 'nba', 'epl', 'laliga', 'bundesliga', 'seriea', 'ligue1', 'eredivisie', 'nfl', 'mlb'];
+/* ---------- Today's games and their picks (the page itself is js/app/desk.js). Picks come from OFFICIAL (frozen with the
+   default settings) or your own settings (mypicks.js). ---------- */
 function todayKick(p) {
   const F = typeof OFFICIAL === 'object' && OFFICIAL[p.id]; if (F?.kick) return Date.parse(F.kick);
   const g = p.game || {}, m = /^(\d{1,2}):(\d{2})$/.exec(g.time || ''); if (!g.date) return NaN;
@@ -14726,58 +14128,140 @@ function todayPick(x) { // your settings' pick (mypicks.js) when there is one, e
   return { top, label: F.labels[top].replace(/ win$/, ''), share: F.proj[top], lean: F.lean, score: F.scorePick, scorer: F.scorer, F, mine: !!M,
     offLabel: M && O && otop !== top ? O.labels[otop].replace(/ win$/, '') : '' };
 }
-function todayResult(x) { const r = (S.picks || []).find(q => q.id === x.p.id); return r?.result ? r : null; }
 function todayLogo(sp, n, cls) { const u = teamLogo(sp, n); return u ? `<img class="${cls}" src="${u}" alt="" decoding="async" onerror="this.remove()">` : `<span class="${cls} td-mono">${esc((n || '?').slice(0, 1))}</span>`; }
-function todayBar(F) {
-  const o = F.outs, col = { home: 'var(--accent)', draw: 'var(--ink-3)', away: '#E8836B' };
-  return `<div class="td-bar">${o.map(k => `<i style="flex:${F.proj[k]};background:${col[k]}"></i>`).join('')}</div>`;
+;
+/* js/app/desk.js */
+/* ---------- Today, the game desk: every game of the coming day in one strip, the chosen game below it.
+   The chosen game is decoded in the background and kept apart from the loaded match (S.game), so opening Today never
+   replaces a match you are working on. Tapping a game in the strip loads it (setup.js pkLoad) and comes back here. ---------- */
+const DK = { id: null, g: null, X: null, sig: '', gen: 0, lg: 'all', q: '' };
+const dkPreset = id => allPresets().find(p => p.id === id) || null;
+const presetOf = g => g && allPresets().find(p => p.game?.date === g.date && p.game.home?.name === g.home?.name && p.game.away?.name === g.away?.name) || null;
+// a match's start in your own time; the match date is added when your clock is already on another day
+function kickLabel(g) {
+  const p = presetOf(g), t = p ? todayKick(p) : NaN; if (isNaN(t)) return [R?.dateLabel || g.date, g.time].filter(Boolean).join(', ');
+  const d = new Date(t), iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return `${todayDay(t)}, ${todayTime(t)}${iso !== g.date ? ` (match date ${new Date(g.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })})` : ''}`;
 }
-function renderToday() {
-  const el = $('todayBody'); if (!el) return;
-  const { list } = todayGames(), now = Date.now();
-  const next = list.find(x => x.t > now) || list[0];
-  const card = (x, big) => {
-    const g = x.p.game, sp = g.sport || 'epl', h = g.home?.name || g.home, a = g.away?.name || g.away, pk = todayPick(x), res = todayResult(x);
-    const lv = typeof liveBits === 'function' ? liveBits(x, pk) : null;
-    const live = x.t <= now && x.t > now - 3 * 3600e3, when = lv ? lv.when : live && !res ? '<span class="td-live">Live</span>' : `${todayDay(x.t)} · ${todayTime(x.t)}`;
-    const hit = res && pk ? (res.result === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : lv?.hit || '';
-    const num = (v, i) => `<b class="td-num${lv && (i ? lv.as > lv.hs : lv.hs > lv.as) ? ' lead' : ''}"${lv ? '' : ' hidden'}>${lv ? v : ''}</b>`;
-    const pickTxt = pk ? `<div class="td-pick"><span class="td-k">${pickWord(pk.F)}</span><b>${esc(pk.label)}</b><span class="td-pc">${Math.round(pk.share * 100)}%</span>${mixedOf(pk.F) ? passTag(pk.F) : ''}${hit}</div>${todayBar(pk.F)}`
-      : '<div class="td-pick"><span class="td-k">Pick</span><b class="muted">Open to decode</b></div>';
-    return `<button type="button" class="td-card${big ? ' td-big' : ''}" data-today="${esc(x.p.id)}">
-      <div class="td-top"><span class="td-sp">${SPORT_ICON[sectionOf(sp)] || ''}${esc(SPORTS[sp]?.label || sp.toUpperCase())}</span><span class="td-when">${when}</span></div>
-      <div class="td-teams"><span class="td-tm">${todayLogo(sp, h, 'td-logo')}<b>${esc(h)}${tiredMark(g, 'home')}</b>${num(lv?.hs, 0)}</span><span class="td-vs">vs</span><span class="td-tm">${todayLogo(sp, a, 'td-logo')}<b>${esc(a)}${tiredMark(g, 'away')}</b>${num(lv?.as, 1)}</span></div>
-      ${pickTxt}${swCardHTML(x, pk)}${big ? '<span class="td-open">Open the decode →</span>' : ''}</button>`;
-  };
-  // record from the track record: clear picks and all top picks
-  const done = (S.picks || []).filter(p => p.result && p.proj), tops = done.filter(p => pickTop(p, 10) === p.result).length;
-  const leaned = done.filter(p => p.lean), lh = leaned.filter(p => p.lean === p.result).length;
-  const kpi = (v, l) => `<div class="td-kpi"><b>${v}</b><span>${l}</span></div>`;
-  const others = list.filter(x => x !== next), bySport = TODAY_SPORT_ORDER.map(sp => [sp, others.filter(x => (x.p.game.sport || 'epl') === sp)]).filter(([, a]) => a.length);
-  el.innerHTML = `
-    <header class="td-head"><div><h1>Today's picks</h1><p>Tap a game to see why.</p></div></header>
-    ${typeof npHTML === 'function' ? npHTML() : ''}
-    ${signsTodayHTML(list)}
-    ${gmDayHTML(list)}
-    ${next ? `<section class="td-next"><h2 class="td-h">Next up</h2>${card(next, true)}</section>` : '<p class="empty">No games in the next day and a half.</p>'}
-    ${bySport.map(([sp, a]) => `<section class="td-sec"><h2 class="td-h">${SPORT_ICON[sectionOf(sp)] || ''}${esc(isFootball(sp) ? SPORTS[sp].label : SECTIONS[sp])}</h2><div class="td-grid">${a.map(x => card(x)).join('')}</div></section>`).join('')}
-    <section class="td-sec"><h2 class="td-h">Record so far</h2><div class="td-kpis">
-      ${kpi(done.length ? `${tops} of ${done.length}` : '–', 'Top pick won')}${kpi(leaned.length ? `${lh} of ${leaned.length}` : '–', 'Clear leans won')}</div>
-      <a class="td-more" href="#record">Full track record →</a></section>`;
-  if (typeof liveTick === 'function') liveTick();
-  if (typeof npFill === 'function') npFill();
-  if (typeof myRefresh === 'function') myRefresh(list, () => { if (view === 'today') renderToday(); });
+// one colour rule on every match page: gold is the pick; a pass has a leader in plain ink; the other results are slate
+function pickInk(X) {
+  const st = document.documentElement.style, top = X?.outs && (X.lean || X.ranked[0]); let i = 0;
+  for (const o of ['home', 'away', 'draw']) top ? st.setProperty('--' + o, `var(--${o === top ? (X.lean ? 'pick' : 'lead') : i++ ? 'side-2' : 'side-1'})`) : st.removeProperty('--' + o);
 }
-document.addEventListener('click', e => {
-  const c = e.target.closest('[data-today]'); if (!c) return;
-  const pr = allPresets().find(x => x.id === c.dataset.today); if (!pr) return;
-  if (document.querySelector('.td-cover, .mb-struck')) return;
-  // 0) the guardian behind the page turns his sword to this game first (motion-big.js)
-  (typeof mbGuardPoint === 'function' ? mbGuardPoint : (x, f) => f())(c, () => {
-  // 1) the analyzing overlay opens at once and the match is decoded off the main thread (setup.js pkLoad);
-  //    the animation switches to the Decode page itself when it ends, so the page is complete before anyone sees it
-  pkLoad(pr.id);
+// the page helpers read S.game and R, so they are pointed at the desk's game while its panel is drawn
+function dkWith(f) { const g = S.game, r = R; S.game = DK.g; R = DK.X; try { return f(); } finally { S.game = g; R = r; } }
+
+function dkSelect(id) { DK.id = id; DK.g = DK.X = null; DK.sig = ''; try { history.replaceState(null, '', '#today/' + id); } catch (e) {} }
+function dkTake(id, g, X) { DK.id = id; DK.g = g; DK.X = X; DK.sig = mySig(); DK.gen++; } // the loaded match's decode, straight from pkLoad
+function dkDecode() {
+  const p = dkPreset(DK.id), sig = mySig(); if (!p || (DK.X && DK.sig === sig) || DK.busy === DK.id + sig) return;
+  const own = presetOf(S.game); if (own?.id === DK.id && R?.outs && !dirty) return dkTake(DK.id, S.game, R);
+  const n = ++DK.gen, { g, st } = myPrep(p); DK.busy = DK.id + sig;
+  analyzeAsync(g, st).then(X => { DK.busy = ''; if (n !== DK.gen) return dkDecode(); DK.g = g; DK.X = lockR(X, g); DK.sig = sig; dkPaint(); }, () => { DK.busy = ''; });
+}
+// hand the desk's game to the match pages without decoding it again
+function dkOpenMatch(hash) {
+  if (!DK.X) return; if (S.game !== DK.g) { S.game = DK.g; R = DK.X; whyTab = null; setOpen = null; applyTheme(); persist(); }
+  location.hash = hash;
+}
+
+/* ---- the strip ---- */
+function dkResult(x) { // the score of a started game: live from ESPN, else the saved result
+  const L = LIVE[x.p.id]; if (L && L.state !== 'pre') return { hs: L.hs, as: L.as, fin: L.state === 'post', txt: L.detail || (L.state === 'post' ? 'Final' : 'Live') };
+  const r = (typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS : []).find(q => q.id === x.p.id); return r ? { hs: r.h, as: r.a, fin: true, txt: 'Final' } : null;
+}
+const dkWon = (r, F) => { const w = r.hs > r.as ? 'home' : r.as > r.hs ? 'away' : 'draw'; return w === 'draw' && !F.outs.includes('draw') ? null : w; };
+function dkGame(x) {
+  const g = x.p.game, sp = g.sport || 'epl', pk = todayPick(x), r = dkResult(x), on = x.p.id === DK.id, pass = pk && mixedOf(pk.F);
+  const row = (t, s) => `<span class="dk-t">${todayLogo(sp, t, 'dk-lg')}<span>${esc(t)}</span>${r ? `<b class="num">${s}</b>` : ''}</span>`;
+  const won = r?.fin && pk ? dkWon(r, pk.F) : null, when = r ? r.txt : x.t <= Date.now() ? 'Started' : `${todayDay(x.t) === 'Today' ? '' : todayDay(x.t) + ' '}${todayTime(x.t)}`;
+  const say = !pk ? '' : won && !pass ? (won === pk.top ? '<b class="ok">Right</b>' : '<b class="no">Missed</b>') : pass ? 'Pass' : `<b>${Math.round(pk.share * 100)}%</b>`;
+  return `<button type="button" class="dk-g" data-today="${esc(x.p.id)}" aria-pressed="${on}">${row(g.home?.name || g.home, r?.hs)}${row(g.away?.name || g.away, r?.as)}
+    <span class="dk-f"><span class="${r && !r.fin ? 'dk-on' : ''}">${esc(when)}</span><span>${say}</span></span></button>`;
+}
+function dkStrip(list) {
+  const el = $('dkStrip'); if (!el) return; const sps = [...new Set(list.map(x => x.p.game.sport || 'epl'))]; if (!sps.includes(DK.lg)) DK.lg = 'all';
+  const left = el.scrollLeft, had = el.childElementCount, L = DK.lg === 'all' ? list : list.filter(x => (x.p.game.sport || 'epl') === DK.lg);
+  $('dkLg').innerHTML = sps.length > 1 ? [['all', 'All'], ...sps.map(s => [s, SPORTS[s]?.label || s])].map(([k, l]) => `<button type="button" data-dk-lg="${k}" aria-pressed="${k === DK.lg}">${esc(l)}</button>`).join('') : '';
+  el.innerHTML = L.length ? L.map(dkGame).join('') : '<p class="muted">No games in the next day and a half.</p>';
+  if (had) el.scrollLeft = left; else { const on = el.querySelector('[aria-pressed=true]'); if (on) el.scrollLeft = on.offsetLeft - (el.clientWidth - on.offsetWidth) / 2; }
+}
+
+/* ---- the chosen game ---- */
+const dkNum = m => `<li><span class="num">${nb(m.e.n)}</span><div>${esc(m.e.t)}${mHits(m)[0] ? `<small>${dxHit(mHits(m)[0])}</small>` : ''}</div></li>`;
+const dkLinks = (o, n) => { const seen = new Set(); return mByPts(DK.X.outcomes[o].matches || []).filter(m => mPts(m) > 0 && !seen.has(m.e.t) && seen.add(m.e.t)).slice(0, n).map(dkNum).join(''); };
+function dkMain() {
+  const el = $('dkMain'), p = dkPreset(DK.id); if (!el) return; if (!p) { el.innerHTML = ''; return; }
+  const g = p.game, sp = g.sport || 'epl', x = { p, t: todayKick(p), F: typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null }, X = DK.X, pk = todayPick(x), r = dkResult(x);
+  const outs = X?.outs || pk?.F.outs || ['home', 'away'], proj = o => X ? X.outcomes[o].proj : pk?.F.proj[o], top = X ? X.lean || X.ranked[0] : pk?.top, lean = X ? X.lean : pk && !mixedOf(pk.F) ? pk.top : null;
+  pickInk(X || (pk && { outs, lean, ranked: [top] }));
+  const pct = o => proj(o) == null ? '' : `<b class="num" style="color:var(--${o})">${pc(proj(o))}</b>`;
+  const tm = sd => `<div class="dk-tm">${todayLogo(sp, g[sd].name, 'dk-logo')}<div><span>${esc(g[sd].name)}${tiredMark(g, sd)}</span>${pct(sd)}</div></div>`;
+  const mid = r ? `<span>${esc(r.txt)}</span><b class="num">${r.hs}–${r.as}</b>` : `<span>${todayDay(x.t)}</span><b class="num">${todayTime(x.t)}</b>`;
+  const order = ['home', 'draw', 'away'].filter(o => outs.includes(o)), name = o => o === 'draw' ? 'Draw' : g[o].name;
+  const bar = proj('home') == null ? '' : `<div class="dk-bar" role="img" aria-label="${esc(order.map(o => `${name(o)} ${pc(proj(o))}`).join(', '))}">${order.map(o => `<i style="flex:${proj(o)};background:var(--${o})"></i>`).join('')}</div>${outs.includes('draw') ? `<p class="dk-draw">Draw ${pc(proj('draw'))}</p>` : ''}`;
+  const won = r?.fin && pk ? dkWon(r, pk.F) : null, over = won && lean ? (won === lean ? '<span class="ok">Right</span>' : '<span class="no">Missed</span>') : '';
+  const head = !top ? '' : lean ? `Pick: ${esc(name(lean))} ${over}` : 'Pass';
+  const why = lean ? (isFootball(sp) ? 'Football picks are on trial: they have not beaten guessing yet.' : '') : X?.passWhy?.length ? cap(X.passWhy.join(', ')) + '.' : '';
+  const main = `<div class="dk-vs">${tm('home')}<div class="dk-mid">${mid}</div>${tm('away')}</div>${bar}<div class="dk-pick"><h2>${head}</h2>${why ? `<p>${esc(why)}</p>` : ''}</div>`;
+  if (!X) { el.innerHTML = `<section class="dk-p">${main}<div class="skel" aria-label="Decoding"><i></i><i></i><i></i></div></section><aside class="dk-p"><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></aside>`; return; }
+  el.innerHTML = dkWith(() => {
+    const c = cfg(), s = X.scorerPick, opp = X.ranked.find(o => o !== top), past = dxPastStat(X), sw = isFootball(sp) || sp === 'nhl' ? swRead(p.id) : null, mn = moneyOn(top);
+    const kv = [X.scorePick && ['Predicted score', esc(X.scorePick.label)], past?.top.n && ['Similar games won', `${pc(past.top.k / past.top.n)} of ${past.top.n.toLocaleString()}`], mn != null && [`Money on ${esc(name(top))}`, mn + '%'],
+      sw?.sure && ['Strong winner', `${esc(name(sw.top))}, ${Math.round(sw.share * 100)}%`]].filter(Boolean);
+    const L = dkLinks(top, 4), A = opp && dkLinks(opp, 2);
+    const side = sd => { const ps = (X.scorers || []).filter(q => q.side === sd).sort((a, b) => b.pct - a.pct).slice(0, 5); return ps.length ? `<div><h2>${esc(g[sd].name)} scorers</h2>${ps.map(q => `<button type="button" class="dk-pl" data-dk-pl="${esc(q.name)}" style="--c:${s === q ? 'var(--pick)' : 'var(--side-1)'}"><span class="num">${esc((DK.g.people || []).find(z => z.name === q.name)?.jersey ?? '')}</span><span>${esc(q.name)}</span><i><u style="width:${Math.round(q.pct * 100)}%"></u></i><span class="num">${Math.round(q.pct * 100)}</span></button>`).join('')}</div>` : ''; };
+    const H = side('home'), W = side('away');
+    return `<section class="dk-p">${main}${L ? `<h3>Why ${esc(name(top))}${lean ? '' : ' leads'}</h3><ul class="dk-l">${L}</ul><button type="button" class="link" data-dk-go="why">All links</button>` : ''}</section>
+      <aside class="dk-p">${c.stat ? `<h3>${sp === 'nba' ? 'Top scorer' : 'Likely scorer'}</h3>${s ? `<button type="button" class="dk-sc" data-dk-pl="${esc(s.name)}">${esc(s.name)}</button><p>${esc(g[s.side]?.name || '')}</p>` : '<p>No clear pick</p>'}` : ''}
+        ${kv.length ? `<dl>${kv.map(([k, v]) => `<div><dt>${k}</dt><dd class="num">${v}</dd></div>`).join('')}</dl>` : ''}
+        ${A ? `<h3>For ${esc(name(opp))}</h3><ul class="dk-l">${A}</ul>` : ''}
+        <button type="button" class="pri dk-cta" data-dk-go="story">Read the full story</button></aside>
+      ${H || W ? `<section class="dk-p dk-w">${H}${W}</section>` : ''}`;
   });
+}
+
+function renderToday() {
+  const el = $('todayBody'); if (!el) return; const { list, all } = todayGames(), now = Date.now();
+  if (!$('dkStrip')) el.innerHTML = `<header class="dk-hd"><h1 id="dkDay"></h1><div class="dk-find"><input id="dkQ" type="search" placeholder="Search a team, player or number" aria-label="Search a team, player or number" autocomplete="off"><div id="dkRes" hidden></div></div><a class="btn" href="#setup">Add a match</a></header>
+    <div class="dk-lgs" id="dkLg" role="group" aria-label="League"></div><div class="dk-strip" id="dkStrip"></div><div class="dk-main" id="dkMain"></div>
+    <details class="more dk-more" id="dkMore"><summary>Today's numbers</summary><div class="more-in" id="dkMoreIn"></div></details>`;
+  $('dkDay').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const want = decodeURIComponent(location.hash.split('/')[1] || ''), own = presetOf(S.game)?.id;
+  if (view === 'today' && want && want !== DK.id && dkPreset(want)) dkSelect(want);
+  if (!DK.id || !(list.some(x => x.p.id === DK.id) || dkPreset(DK.id))) { const d = list.find(x => x.p.id === own && x.t > now - 4 * 3600e3) || list.find(x => x.t > now) || list[0] || all[0]; DK.id = d ? d.p.id : null; }
+  dkStrip(list); dkMain();
+  if ($('dkMore').open) dkMoreFill();
+  if (view !== 'today') return;
+  dkDecode(); if (DK.X) dkMain();
+  liveTick(); myRefresh(list, () => { if (view === 'today') { dkStrip(todayGames().list); if (!DK.X) dkMain(); } });
+}
+function dkPaint() { if (view === 'today') { dkStrip(todayGames().list); dkMain(); } }
+function dkMoreFill() { const { list } = todayGames(); $('dkMoreIn').innerHTML = npHTML() + signsTodayHTML(list) + gmDayHTML(list) || '<p class="muted">Nothing special today.</p>'; npFill(); }
+
+/* ---- search: teams and players of the prepared games, or a number in the chosen game ---- */
+function dkFind() {
+  const box = $('dkRes'), q = liveFold(DK.q), n = nfNum(DK.q); if (!q && n == null) { box.hidden = true; return; }
+  const out = [], now = Date.now(), all = todayGames().all.slice().sort((a, b) => Math.abs(a.t - now) - Math.abs(b.t - now));
+  if (n != null && DK.X) out.push(`<button type="button" data-dk-n="${esc(DK.q)}">Find ${n} in this match</button><button type="button" data-num="${n}">Everything about ${n}</button>`);
+  else if (q.length > 1) for (const x of all) {
+    const g = x.p.game, t = [g.home?.name, g.away?.name].some(s => liveFold(s).includes(q)), who = !t && (g.people || []).find(z => z.name && liveFold(z.name).includes(q)); if (!t && !who) continue;
+    out.push(`<button type="button" data-today="${esc(x.p.id)}">${who ? `${esc(who.name)}: ` : ''}${esc(g.home.name)} vs ${esc(g.away.name)}<small>${todayDay(x.t)}</small></button>`); if (out.length > 7) break;
+  }
+  box.innerHTML = out.join('') || '<p>No team or player found.</p>'; box.hidden = false;
+}
+document.addEventListener('input', e => { if (e.target.id === 'dkQ') { DK.q = e.target.value.trim(); dkFind(); } });
+document.addEventListener('keydown', e => { if (e.target.id !== 'dkQ') return; if (e.key === 'Enter') $('dkRes').querySelector('button')?.click(); if (e.key === 'Escape') $('dkRes').hidden = true; });
+document.addEventListener('toggle', e => { if (e.target.id === 'dkMore' && e.target.open) dkMoreFill(); }, true);
+document.addEventListener('click', e => {
+  const t = e.target, box = $('dkRes'); if (box && !t.closest('.dk-find')) box.hidden = true;
+  const lg = t.closest('[data-dk-lg]'); if (lg) { DK.lg = lg.dataset.dkLg; $('dkStrip').scrollLeft = 0; return dkStrip(todayGames().list); }
+  const go = t.closest('[data-dk-go]'); if (go) { dTab = go.dataset.dkGo; vDrawn.prediction = null; return dkOpenMatch('decode'); }
+  const n = t.closest('[data-dk-n]'); if (n) { nfQ = n.dataset.dkN; vDrawn.prediction = null; box.hidden = true; dkOpenMatch('decode'); return setTimeout(() => $('nfIn')?.scrollIntoView({ block: 'center' }), 60); }
+  const pl = t.closest('[data-dk-pl]'); if (pl) { dkOpenMatch('players'); return setTimeout(() => openPlayer(pl.dataset.dkPl), 60); }
+  const c = t.closest('[data-today]'); if (!c) return; if (box) box.hidden = true;
+  if (c.dataset.today === DK.id && view === 'today') return; // already on the desk
+  pkLoad(c.dataset.today);
 });
 ;
 /* js/app/mypicks.js */
@@ -14933,30 +14417,9 @@ async function liveFetch() {
   }
   liveBusy = false; return changed;
 }
-// what a card shows for a game ESPN has data for: status text, the two scores, and (when final) whether the pick was right
-function liveBits(x, pk) {
-  const L = LIVE[x.p.id]; if (!L || L.state === 'pre') return null;
-  const fin = L.state === 'post', res = L.hs > L.as ? 'home' : L.as > L.hs ? 'away' : 'draw';
-  return { fin, hs: L.hs, as: L.as,
-    when: fin ? `<span class="td-final">${esc(L.detail || 'Final')}</span>` : `<span class="td-live">${esc(L.detail || 'Live')}</span>`,
-    hit: fin && pk ? (res === pk.top ? '<span class="td-hit ok">✓ Right</span>' : '<span class="td-hit no">✗ Missed</span>') : '' };
-}
-// update the cards in place (no re-render, so nothing re-animates)
-function livePatch() {
-  const el = $('todayBody'); if (!el || view !== 'today') return;
-  for (const x of todayGames().list) {
-    const c = el.querySelector(`[data-today="${CSS.escape(x.p.id)}"]`), b = liveBits(x, todayPick(x)); if (!c || !b) continue;
-    c.querySelector('.td-when').innerHTML = b.when;
-    const n = c.querySelectorAll('.td-num'); if (n.length === 2) { n[0].textContent = b.hs; n[1].textContent = b.as; n[0].hidden = n[1].hidden = false; }
-    const lead = b.hs > b.as ? 0 : b.as > b.hs ? 1 : -1; n.forEach((e, i) => e.classList.toggle('lead', i === lead));
-    const pick = c.querySelector('.td-pick'), old = pick?.querySelector('.td-hit.live');
-    if (pick && b.hit && !pick.querySelector('.td-hit')) pick.insertAdjacentHTML('beforeend', b.hit.replace('td-hit', 'td-hit live'));
-    else if (old && !b.hit) old.remove();
-  }
-}
 async function liveTick() {
   clearTimeout(liveT);
-  if (view === 'today' && !document.hidden) { if (await liveFetch()) livePatch(); }
+  if (view === 'today' && !document.hidden) { if (await liveFetch()) dkPaint(); }
   liveT = setTimeout(liveTick, liveWanted().length ? 60e3 : 5 * 60e3);
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && view === 'today') liveTick(); });
@@ -14967,7 +14430,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && vi
 let MONEY_DATA = null;
 async function moneyLoad() {
   try { const r = await fetch('data/splits.json?t=' + Math.floor(Date.now() / 6e5), { cache: 'no-cache' }); if (r.ok) MONEY_DATA = await r.json(); } catch (e) {}
-  const el = document.getElementById('moneyCard'); if (el) el.outerHTML = moneyHTML();
+  const el = document.getElementById('moneyCard'); if (el) el.outerHTML = moneyHTML(); if (view === 'today') dkPaint();
 }
 
 // DraftKings writes "EDM Oilers", "Man Utd", "Brighton"; our names are "Edmonton Oilers", "Manchester United", "Brighton & Hove Albion"
@@ -14993,6 +14456,10 @@ function moneyBest(m) {
   return r.sort((a, b) => a.pay - b.pay)[0].x;
 }
 
+// the share of the money on one side's win, or null
+function moneyOn(side) {
+  const n = S.game[side]?.name, m = n && MONEY_DATA && moneyFind()?.markets.find(m => m.name === 'Moneyline'), r = m?.rows.find(x => moneySame(moneyShort(x.sel), n)); return r ? r.money : null;
+}
 function moneyHTML() {
   const e = MONEY_DATA && moneyFind();
   if (!e) return '<div id="moneyCard"></div>';
@@ -15261,132 +14728,8 @@ new MutationObserver(ms => {
 BOOT.push(sndButton);
 ;
 /* js/app/motion.js */
-/* ---------- motion: 3D geometry field, constellation, number rain, aurora (background canvas);
-   card reveals, scroll progress, header bars; bar sweep, pick glow, glitch title, logo shatter (once per match);
-   card spotlight; page morph; sliding tab markers. Drawing only: nothing here changes a decode. ---------- */
-const MO = { cv: null, g: null, w: 0, h: 0, dpr: 1, raf: 0, last: 0, t: 0, pts: [], rain: [], col: '124,196,255', light: false, still: false };
-
-/* ===== background canvas ===== */
-function moColor() {
-  const c = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(), d = document.createElement('i');
-  d.style.color = c || '#7cc4ff'; document.body.appendChild(d); const m = getComputedStyle(d).color.match(/\d+(\.\d+)?/g) || [124, 196, 255]; d.remove();
-  return m.slice(0, 3).join(',');
-}
-// 3D Metatron field: centre + cuboctahedron (12) + cube corners (8) + octahedron tips (6)
-const MO_NODES = (() => {
-  const P = [[0, 0, 0]];
-  for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) for (const s of [1, -1]) for (const t of [1, -1]) { const v = [0, 0, 0]; v[a] = s; v[b] = t; P.push(v); }
-  for (const x of [1, -1]) for (const y of [1, -1]) for (const z of [1, -1]) P.push([x * 1.15, y * 1.15, z * 1.15]);
-  for (let a = 0; a < 3; a++) for (const s of [2, -2]) { const v = [0, 0, 0]; v[a] = s; P.push(v); }
-  return P;
-})();
-const MO_EDGES = (() => { const E = []; for (let i = 0; i < 13; i++) for (let j = i + 1; j < 13; j++) E.push([i, j]);
-  for (let i = 13; i < 21; i++) for (let j = i + 1; j < 21; j++) { const a = MO_NODES[i], b = MO_NODES[j]; if ([0, 1, 2].filter(k => a[k] !== b[k]).length === 1) E.push([i, j]); }
-  for (let i = 21; i < 27; i++) for (let j = 1; j < 13; j++) { const a = MO_NODES[i], b = MO_NODES[j]; if (Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1.8) E.push([i, j]); }
-  return E; })();
-const MO_GLYPHS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZΣΔΩπφ∞'.split('');
-
-function moSize() {
-  MO.side = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--side-w')) || 0;
-  const cv = MO.cv; MO.dpr = Math.min(1.5, devicePixelRatio || 1); MO.w = innerWidth; MO.h = innerHeight;
-  cv.width = MO.w * MO.dpr; cv.height = MO.h * MO.dpr; MO.g.setTransform(MO.dpr, 0, 0, MO.dpr, 0, 0);
-  const n = Math.round(Math.min(70, MO.w * MO.h / 26000)); MO.pts = Array.from({ length: n }, () => ({ x: Math.random() * MO.w, y: Math.random() * MO.h, vx: (Math.random() - .5) * 9, vy: (Math.random() - .5) * 9, r: .6 + Math.random() * 1.2 }));
-  const cols = Math.floor(MO.w / 30); MO.rain = Array.from({ length: cols }, (_, i) => ({ x: i * 30 + 12, y: Math.random() * MO.h, v: 22 + Math.random() * 40, s: [] }));
-}
-function moFrame(now) {
-  const dt = Math.min(0.06, (now - (MO.last || now)) / 1000); MO.last = now; MO.t += dt;
-  const g = MO.g, W = MO.w, H = MO.h, C = MO.col, L = MO.light ? .55 : 1; g.clearRect(0, 0, W, H);
-  // number rain: very faint falling cipher glyphs
-  g.font = '500 13px ui-monospace,Consolas,monospace'; g.textAlign = 'center';
-  for (const d of MO.rain) {
-    d.y += d.v * dt; if (d.y > H + 140) { d.y = -20 - Math.random() * 300; d.v = 22 + Math.random() * 40; }
-    if (!d.s.length || Math.random() < dt * 3) d.s = Array.from({ length: 7 }, () => MO_GLYPHS[(Math.random() * MO_GLYPHS.length) | 0]);
-    for (let k = 0; k < 7; k++) { g.fillStyle = `rgba(${C},${(k === 0 ? .16 : .085 * (1 - k / 7)) * L})`; g.fillText(d.s[k], d.x, d.y - k * 17); }
-  }
-  // constellation: drifting points joined when close
-  for (const p of MO.pts) { p.x += p.vx * dt; p.y += p.vy * dt; if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20; if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20; }
-  g.lineWidth = .7;
-  for (let i = 0; i < MO.pts.length; i++) { const a = MO.pts[i];
-    for (let j = i + 1; j < MO.pts.length; j++) { const b = MO.pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
-      if (d2 < 19600) { g.strokeStyle = `rgba(${C},${(1 - Math.sqrt(d2) / 140) * .22 * L})`; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); } }
-    g.fillStyle = `rgba(${C},${.5 * L})`; g.beginPath(); g.arc(a.x, a.y, a.r, 0, 6.283); g.fill(); }
-  // 3D Metatron field, slowly turning, depth-faded
-  const side = MO.side;
-  const cx = side + (W - side) / 2, cy = H * .52, R = Math.min(W - side, H) * .23, ay = MO.t * .11, ax = .5 + Math.sin(MO.t * .07) * .25;
-  const cY = Math.cos(ay), sY = Math.sin(ay), cX = Math.cos(ax), sX = Math.sin(ax);
-  const P = MO_NODES.map(([x, y, z]) => { const x1 = x * cY + z * sY, z1 = -x * sY + z * cY, y1 = y * cX - z1 * sX, z2 = y * sX + z1 * cX, f = 4.2 / (4.2 + z2); return [cx + x1 * R * f, cy + y1 * R * f, z2]; });
-  for (const [i, j] of MO_EDGES) { const a = P[i], b = P[j], depth = (4 - (a[2] + b[2]) / 2) / 6; g.strokeStyle = `rgba(${C},${Math.max(.03, depth * .2) * L})`; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
-  for (const p of P) { const depth = (3 - p[2]) / 5, r = 1.2 + depth * 1.6, gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 5);
-    gr.addColorStop(0, `rgba(${C},${.55 * depth * L})`); gr.addColorStop(1, `rgba(${C},0)`); g.fillStyle = gr; g.beginPath(); g.arc(p[0], p[1], r * 5, 0, 6.283); g.fill(); }
-  if (!MO.still) MO.raf = requestAnimationFrame(moFrame);
-}
-function moBg() {
-  cancelAnimationFrame(MO.raf); MO.raf = 0; const mode = typeof decorMode === 'function' ? decorMode() : 'on';
-  let wrap = $('moBg');
-  if (mode === 'off') { wrap?.remove(); MO.cv = null; return; }
-  if (!wrap) { wrap = document.createElement('div'); wrap.id = 'moBg'; wrap.setAttribute('aria-hidden', 'true'); wrap.innerHTML = '<div class="mo-aur"><i></i><i></i><i></i></div><canvas></canvas>'; document.body.prepend(wrap);
-    MO.cv = wrap.querySelector('canvas'); MO.g = MO.cv.getContext('2d'); }
-  MO.light = document.documentElement.dataset.theme === 'light'; MO.col = moColor(); MO.still = mode === 'still' || motionOff();
-  wrap.classList.toggle('still', MO.still); moSize(); MO.last = 0;
-  if (MO.still) { MO.t = 8; moFrame(performance.now()); } else MO.raf = requestAnimationFrame(moFrame);
-}
-addEventListener('resize', () => { if (MO.cv) { moSize(); if (MO.still) moFrame(performance.now()); } });
-document.addEventListener('visibilitychange', () => { if (!MO.cv || MO.still) return; if (document.hidden) cancelAnimationFrame(MO.raf); else { MO.last = 0; MO.raf = requestAnimationFrame(moFrame); } });
-
-/* ===== scroll choreography ===== */
-const moIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
-  let k = 0; for (const e of es) if (e.isIntersecting) { const el = e.target; moIO.unobserve(el); el.style.setProperty('--mo-d', (k++ * 70) + 'ms'); el.classList.add('mo-in');
-    setTimeout(() => el.classList.remove('mo-rv', 'mo-in'), 1400 + k * 70); }
-}, { rootMargin: '0px 0px -8% 0px' }) : null;
-function moWatchCards(root) {
-  if (!moIO || motionOff()) return;
-  const cards = root.matches?.('.card') ? [root] : [...(root.querySelectorAll?.('.card') || [])];
-  for (const c of cards) { if (c.parentElement?.closest('.card')) continue; const r = c.getBoundingClientRect(); if (r.top > innerHeight * .95 && r.height) { c.classList.add('mo-rv'); moIO.observe(c); } }
-}
-const moProg = document.createElement('div'); moProg.id = 'moProg'; moProg.setAttribute('aria-hidden', 'true');
-let moPT = 0;
-function moProgress() { moPT = 0; const max = document.documentElement.scrollHeight - innerHeight; moProg.classList.toggle('on', max > innerHeight * .35); moProg.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`; }
-addEventListener('scroll', () => { if (!moPT) moPT = requestAnimationFrame(moProgress); }, { passive: true });
-addEventListener('resize', () => { if (!moPT) moPT = requestAnimationFrame(moProgress); });
-
-/* ===== once per match: bar sweep, pick glow, glitch title, logo shatter ===== */
-let moMatch = '';
-function moPlayDecode() {
-  const v = document.querySelector('#predBody .dx-verdict'), head = document.querySelector('#predBody .dx-head'); if (!v || !head || motionOff()) return;
-  const key = head.querySelector('.dx-teams')?.textContent + '|' + head.querySelector('.dx-meta')?.textContent; if (key === moMatch) return;
-  if (document.querySelector('body > .fx') || $('v-prediction').hidden) return; // wait until the analyzing overlay has gone and Decode shows
-  moMatch = key; if (typeof SFX !== 'undefined') { SFX.shimmer(); setTimeout(SFX.lock, 650); }
-  head.querySelectorAll('img.dx-logo').forEach((im, i) => { if (im.complete) return moShatter(im, i); im.style.opacity = '0'; im.addEventListener('load', () => moShatter(im, i), { once: true }); im.addEventListener('error', () => { im.style.opacity = ''; }, { once: true }); });
-}
-function moGlitch(el, done) {
-  const fin = el.textContent, pool = '01ΣΔΩπφ#%&@$<>/\\|=+*', n = fin.length, T = 700, t0 = performance.now(); el.classList.add('mo-glitch'); el.setAttribute('aria-label', fin);
-  const step = now => { const p = Math.min(1, (now - t0) / T), show = Math.floor(p * n * 1.15);
-    el.textContent = [...fin].map((ch, i) => ch === ' ' || i < show ? ch : pool[(Math.random() * pool.length) | 0]).join('');
-    if (p < 1) requestAnimationFrame(step); else { el.textContent = fin; el.removeAttribute('aria-label'); el.classList.remove('mo-glitch'); done && done(); } };
-  requestAnimationFrame(step);
-}
-function moShatter(im, idx) {
-  const host = im.parentElement; if (!host || host.querySelector('.mo-shards')) return;
-  host.style.position = 'relative'; const hr = host.getBoundingClientRect(), ir = im.getBoundingClientRect();
-  const N = 4, box = document.createElement('div'); box.className = 'mo-shards'; box.setAttribute('aria-hidden', 'true');
-  box.style.cssText = `left:${ir.left - hr.left}px;top:${ir.top - hr.top}px;width:${ir.width}px;height:${ir.height}px`;
-  let h = '';
-  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (const tri of [0, 1]) {
-    const a = c / N * 100, b2 = (c + 1) / N * 100, t = r / N * 100, bt = (r + 1) / N * 100;
-    const poly = tri ? `${a}% ${t}%,${b2}% ${t}%,${a}% ${bt}%` : `${b2}% ${t}%,${b2}% ${bt}%,${a}% ${bt}%`;
-    const ang = Math.random() * 6.283, dist = 40 + Math.random() * 70, d = (Math.hypot(c - 1.5, r - 1.5) * 60 + Math.random() * 120 + idx * 120) | 0;
-    h += `<i style="clip-path:polygon(${poly});background-image:url('${im.currentSrc || im.src}');--x:${(Math.cos(ang) * dist) | 0}px;--y:${(Math.sin(ang) * dist) | 0}px;--r:${((Math.random() - .5) * 220) | 0}deg;animation-delay:${d}ms"></i>`;
-  }
-  box.innerHTML = h; host.appendChild(box); im.style.opacity = '0';
-  setTimeout(() => { im.style.opacity = ''; box.remove(); }, 1500 + idx * 120);
-}
-
-/* ===== card spotlight (pointer devices only; no text changes) ===== */
-let moSpot = null;
-if (matchMedia('(hover:hover) and (pointer:fine)').matches) document.addEventListener('pointermove', e => {
-  const c = e.target.closest?.('.card'); if (moSpot && moSpot !== c) moSpot.classList.remove('mo-spot'); moSpot = c; if (!c) return;
-  const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); c.classList.add('mo-spot');
-}, { passive: true });
+/* ---------- motion: the sliding markers of the tab rows and of the Decode / Players / Setup switch.
+   Drawing only: nothing here changes a decode. ---------- */
 
 /* ===== sliding markers for the Setup/Decode/Players switch and pill tab rows ===== */
 const moGlPos = {};
@@ -15405,21 +14748,13 @@ function moGlide() {
   }
 }
 
-/* ===== page morph between sections (View Transitions where supported) ===== */
-// (page morph removed: a full-page View Transition snapshot made every switch stutter; .view.enter fades the new page in)
-
 /* ===== wiring ===== */
 let moQ = 0;
-new MutationObserver(ms => {
-  for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && !n.closest?.('#moBg,.mo-shards')) moWatchCards(n);
-  if (!moQ) moQ = requestAnimationFrame(() => { moQ = 0; moGlide(); moPlayDecode(); moProgress(); });
-}).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-current', 'aria-selected', 'hidden'] });
-new MutationObserver(() => { if (MO.cv) { MO.light = document.documentElement.dataset.theme === 'light'; MO.col = moColor(); if (MO.still) moFrame(performance.now()); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+new MutationObserver(() => { if (!moQ) moQ = requestAnimationFrame(() => { moQ = 0; moGlide(); }); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-current', 'aria-selected', 'hidden'] });
 addEventListener('resize', () => requestAnimationFrame(moGlide));
-BOOT.push(() => { document.body.appendChild(moProg); moBg(); moGlide(); moProgress(); });
+BOOT.push(moGlide);
 
-/* ===== Setup / Decode / Players slider: drag the glowing thumb (or tap an option); it snaps to the nearest page.
-   A soft glow in the switch follows the thumb. ===== */
+/* ===== Setup / Decode / Players slider: drag the thumb (or tap an option); it snaps to the nearest page. ===== */
 let mswDrag = null, mswMoved = false;
 function mswThumbTo(a, instant) {
   const nav = $('matchSw'), th = nav?.querySelector('.msw-thumb'); if (!th || !a || !a.offsetWidth) return;
@@ -15465,138 +14800,10 @@ function mswSync() {
   addEventListener('resize', () => mswSync());
 })();
 
-/* tab rows: a soft glow follows the pointer, as on the Setup / Decode / Players switch */
 document.addEventListener('pointermove', e => {
   const box = e.target.closest && e.target.closest('.dtabs,.pills,.webbar .seg'); if (!box) return;
   box.style.setProperty('--mx', (e.clientX - box.getBoundingClientRect().left + box.scrollLeft) + 'px');
 }, { passive: true });
-;
-/* js/app/motion-big.js */
-/* ---------- big motions: the guardian behind Today (points his sword at the game
-   you open), hit/miss seals on the Track record, the eye on Misses.
-   Drawing only: nothing here changes a decode. All of it stays still with reduced motion or Decorations "Off". ---------- */
-const mbOn = () => !motionOff() && (typeof decorMode !== 'function' || decorMode() !== 'off');
-const mbRgb = () => (typeof MO !== 'undefined' && MO.col) || '124,196,255';
-function mbCanvas(cls, z) {
-  const cv = document.createElement('canvas'); cv.className = cls; cv.setAttribute('aria-hidden', 'true');
-  cv.style.cssText = `position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:${z}`;
-  const dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
-  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); document.body.appendChild(cv); return [cv, g];
-}
-
-/* ===== the guardian behind Today's picks ===== */
-const MBG = { cv: null, g: null, raf: 0, t: 0, last: 0, rot: 0, busy: false, w: 0, h: 0 };
-function mbgSize() { const cv = MBG.cv, dpr = 1; MBG.w = innerWidth; MBG.h = innerHeight; cv.width = MBG.w * dpr; cv.height = MBG.h * dpr; MBG.g.setTransform(dpr, 0, 0, dpr, 0, 0); }
-function mbgPlace() {
-  const side = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--side-w')) || 0, W = MBG.w, H = MBG.h, h = Math.min(H * .92, (W - side) * 1.25);
-  return { x: side + (W - side) / 2, top: H - h * .985, h };
-}
-function mbgDraw(beam) {
-  const g = MBG.g, W = MBG.w, H = MBG.h, P = mbgPlace(), light = document.documentElement.dataset.theme === 'light';
-  g.clearRect(0, 0, W, H);
-  const br = 1 + .012 * Math.sin(MBG.t * .9); // slow breathing
-  const out = guardFigure(g, { x: P.x, top: P.top + P.h * (1 - br) * .5, h: P.h * br, a: light ? .55 : .62, t: MBG.t, rot: MBG.rot, col: mbRgb(), gold: '245,199,107', light });
-  if (beam) {
-    const [x0, y0] = out.tip, [x1, y1] = beam.to, q = beam.q, ex = x0 + (x1 - x0) * Math.min(1, q * 1.4), ey = y0 + (y1 - y0) * Math.min(1, q * 1.4), a = Math.sin(Math.min(1, q) * Math.PI);
-    g.save(); g.globalCompositeOperation = light ? 'source-over' : 'lighter'; g.lineCap = 'round';
-    for (const [w, al] of [[14, .12], [5, .35], [1.6, .95]]) { g.strokeStyle = `rgba(${mbRgb()},${al * a})`; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(ex, ey); g.stroke(); }
-    const fl = g.createRadialGradient(x0, y0, 0, x0, y0, 40); fl.addColorStop(0, `rgba(255,255,255,${.8 * a})`); fl.addColorStop(1, `rgba(${mbRgb()},0)`); g.fillStyle = fl; g.fillRect(x0 - 40, y0 - 40, 80, 80);
-    g.restore();
-  }
-  return out;
-}
-function mbgFrame(now) {
-  MBG.raf = requestAnimationFrame(mbgFrame); if (MBG.last && now - MBG.last < 31) return; // 30 frames a second is plenty for a slow figure
-  const dt = Math.min(.06, (now - (MBG.last || now)) / 1000); MBG.last = now; MBG.t += dt;
-  if (!MBG.busy) { MBG.rot += (0 - MBG.rot) * Math.min(1, dt * 3); mbgDraw(null); }
-}
-function mbgSync() {
-  const want = typeof view !== 'undefined' && view === 'today' && $('moBg') && typeof decorMode === 'function' && decorMode() !== 'off';
-  if (!want) { cancelAnimationFrame(MBG.raf); MBG.raf = 0; MBG.cv?.remove(); MBG.cv = null; return; }
-  if (!GUARD) { if (!MBG.wait) { MBG.wait = 1; const go = () => { guardInit(); MBG.wait = 0; mbgSync(); }; 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 1200); } return; } // his shape is built when the page is idle, not during load
-  if (!MBG.cv || !MBG.cv.isConnected) { MBG.cv = document.createElement('canvas'); MBG.cv.className = 'mb-guard'; MBG.cv.setAttribute('aria-hidden', 'true'); $('moBg').appendChild(MBG.cv); MBG.g = MBG.cv.getContext('2d'); mbgSize(); }
-  cancelAnimationFrame(MBG.raf); MBG.raf = 0;
-  if (motionOff() || decorMode() === 'still') { MBG.t = 2; mbgDraw(null); } else { MBG.last = 0; MBG.raf = requestAnimationFrame(mbgFrame); }
-}
-/* he steps forward over the page (it dims), turns his sword to the game you opened and a beam strikes its card;
-   then the decode opens (about 0.85 s) */
-function mbGuardPoint(card, done) {
-  if (!MBG.cv || !mbOn() || !card) return done();
-  MBG.busy = true; const [cv, g] = mbCanvas('mb-gp', 245), W = innerWidth, H = innerHeight, light = document.documentElement.dataset.theme === 'light';
-  const r = card.getBoundingClientRect(), to = [r.left + r.width / 2, r.top + r.height / 2], P = mbgPlace(), C = mbRgb();
-  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg-0').trim() || '#0b0c10';
-  const piv = guardFigure(g, { x: P.x, top: P.top, h: P.h, a: 0, t: 0, rot: 0, col: '0,0,0', gold: '0,0,0' }).pivot;
-  let target = Math.atan2(to[1] - piv[1], to[0] - piv[0]) - Math.PI / 2; while (target > Math.PI) target -= 2 * Math.PI; while (target < -Math.PI) target += 2 * Math.PI;
-  const t0 = performance.now(), IN = 120, TURN = 220, BEAM = 220, END = IN + TURN + BEAM; // about half a second, so the tap answers quickly
-  let fin = false; const finish = () => { if (fin) return; fin = true; MBG.busy = false; cv.remove(); setTimeout(() => card.classList.remove('mb-struck'), 900); done(); };
-  setTimeout(finish, END + 600); // never hold the game back if frames stall
-  const step = now => {
-    const e = now - t0, fa = Math.min(1, e / IN), u = Math.min(1, Math.max(0, e - IN) / TURN), rot = target * (1 - Math.pow(1 - u, 3)); g.clearRect(0, 0, W, H);
-    g.globalAlpha = .55 * fa; g.fillStyle = bg; g.fillRect(0, 0, W, H); g.globalAlpha = 1;
-    const out = guardFigure(g, { x: P.x, top: P.top, h: P.h, a: fa * (light ? .8 : 1), t: e / 1000, rot, col: C, gold: '245,199,107', light });
-    const q = (e - IN - TURN) / BEAM;
-    if (q > 0) {
-      const [x0, y0] = out.tip, k = Math.min(1, q * 1.5), ex = x0 + (to[0] - x0) * k, ey = y0 + (to[1] - y0) * k, a = q < .75 ? 1 : 1 - (q - .75) / .25;
-      g.save(); g.globalCompositeOperation = light ? 'source-over' : 'lighter'; g.lineCap = 'round';
-      for (const [w, al] of [[18, .14], [6, .4], [2, 1]]) { g.strokeStyle = `rgba(${C},${al * a})`; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(ex, ey); g.stroke(); }
-      for (const [x, y, R] of [[x0, y0, 46], [ex, ey, 30]]) { const fl = g.createRadialGradient(x, y, 0, x, y, R); fl.addColorStop(0, `rgba(255,255,255,${.9 * a})`); fl.addColorStop(1, `rgba(${C},0)`); g.fillStyle = fl; g.fillRect(x - R, y - R, R * 2, R * 2); }
-      g.restore();
-      if (k >= 1 && !card.classList.contains('mb-struck')) card.classList.add('mb-struck');
-    }
-    if (fin) return; if (e < END) requestAnimationFrame(step); else finish();
-  };
-  requestAnimationFrame(step);
-}
-addEventListener('resize', () => { if (MBG.cv) { mbgSize(); if (!MBG.raf) mbgDraw(null); } });
-document.addEventListener('visibilitychange', () => { if (!MBG.cv) return; if (document.hidden) { cancelAnimationFrame(MBG.raf); MBG.raf = 0; } else mbgSync(); });
-
-/* ===== hit / miss seals on the Track record: stamped once per row as it scrolls in ===== */
-const MB_SEAL = {
-  ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="12" r="8" class="in"/><path d="M12 5.4l1.7 4.3 4.6.3-3.6 2.9 1.2 4.5L12 14.9l-3.9 2.5 1.2-4.5-3.6-2.9 4.6-.3z"/></svg>',
-  no: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path class="ck" d="M8 4.5l3 5.2-2.4 3 3.6 4.6-.8 2.6M15.5 5.5l-1.3 4 3.2 2.2M11 9.7l3.2-.2"/></svg>'
-};
-const mbSealSeen = (() => { try { return new Set(JSON.parse(sessionStorage.getItem('gpSeals') || '[]')); } catch (e) { return new Set(); } })();
-const mbSealIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
-  let k = 0;
-  for (const e of es) if (e.isIntersecting) { const el = e.target; mbSealIO.unobserve(el); el.style.setProperty('--mb-d', (k++ * 90) + 'ms'); el.classList.add('mb-stamp');
-    mbSealSeen.add(el.dataset.seal); try { sessionStorage.setItem('gpSeals', JSON.stringify([...mbSealSeen])); } catch (x) {} }
-}, { rootMargin: '0px 0px -10% 0px' }) : null;
-function mbSeal(p) {
-  if (!p.lean || !p.result) return '';
-  const ok = p.lean === p.result;
-  return `<span class="mb-seal ${ok ? 'ok' : 'no'}" data-seal="${esc(p.id)}" role="img" aria-label="${ok ? 'Right' : 'Missed'}">${MB_SEAL[ok ? 'ok' : 'no']}</span>`;
-}
-function mbSealsWatch() {
-  if (!mbSealIO || !mbOn()) return;
-  document.querySelectorAll('#hist .mb-seal:not(.mb-w)').forEach(el => { el.classList.add('mb-w'); if (!mbSealSeen.has(el.dataset.seal)) { el.classList.add('mb-pre'); mbSealIO.observe(el); } });
-}
-
-/* ===== the eye of providence on Misses: opens, scans the page, settles ===== */
-function mbEye() {
-  const head = document.querySelector('#v-misses .pagehead'); if (!head) return;
-  let el = head.querySelector('.mb-eye');
-  if (!el) {
-    el = document.createElement('span'); el.className = 'mb-eye'; el.setAttribute('aria-hidden', 'true');
-    const rays = Array.from({ length: 16 }, (_, i) => { const a = i / 16 * Math.PI * 2, r0 = 52, r1 = i % 2 ? 60 : 66; return `<path d="M${(60 + Math.cos(a) * r0).toFixed(1)} ${(64 + Math.sin(a) * r0).toFixed(1)}L${(60 + Math.cos(a) * r1).toFixed(1)} ${(64 + Math.sin(a) * r1).toFixed(1)}" style="--i:${i}"/>`; }).join('');
-    el.innerHTML = `<svg viewBox="-8 -6 136 136"><defs><clipPath id="mbEyeClip"><path d="M30 70Q60 44 90 70Q60 96 30 70Z"/></clipPath></defs>
-      <g class="ry">${rays}</g><path class="tri" d="M60 10L112 104L8 104Z"/>
-      <g clip-path="url(#mbEyeClip)"><g class="iris"><circle cx="60" cy="70" r="12" class="ir"/><circle cx="60" cy="70" r="5.5" class="pu"/><circle cx="56" cy="66" r="2" class="gl"/></g>
-      <rect class="lid" x="28" y="42" width="64" height="56"/></g><path class="al" d="M30 70Q60 44 90 70Q60 96 30 70Z"/></svg>`;
-    head.appendChild(el);
-  }
-  el.classList.remove('play', 'still'); void el.offsetWidth; el.classList.add(mbOn() ? 'play' : 'still');
-}
-
-/* ===== wiring ===== */
-if (typeof moBg === 'function') { const mbBase = moBg; moBg = function () { mbBase(); setTimeout(mbgSync, 0); }; } // Decorations setting changes
-let mbQ = 0;
-new MutationObserver(() => { if (mbQ) return; mbQ = requestAnimationFrame(() => { mbQ = 0; mbSealsWatch(); }); }).observe(document.body, { childList: true, subtree: true });
-// the page may switch a frame later (page morph), so look again once it has
-let mbEyeFor = '';
-const mbAfterView = () => { mbgSync(); if (view === 'misses' && mbEyeFor !== location.hash) { mbEyeFor = location.hash; mbEye(); } if (view !== 'misses') mbEyeFor = ''; };
-addEventListener('hashchange', () => { mbEyeFor = ''; setTimeout(mbAfterView, 30); setTimeout(mbAfterView, 420); });
-BOOT.push(() => { setTimeout(() => { mbAfterView(); mbSealsWatch(); }, 0); });
-new MutationObserver(() => setTimeout(mbgSync, 0)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 ;
 /* js/app/main.js */
 /* Start: decode the current match and show the page (loads last) */

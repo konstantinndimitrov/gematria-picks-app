@@ -49,7 +49,7 @@ const JOBS = {
   // every page opens in one theme (dark or light) without an error, and a game shows the same pick on its card, in Setup and on Decode
   async site() {
     localStorage.setItem('gp-theme', q.theme); const w = await open_('../index.html#today'), bad = [], E = s => w.eval(s);
-    for (let i = 0; i < 240 && E('typeof myBusy !== "undefined" && !!myBusy'); i++) await wait(500);
+    for (let i = 0; i < 240 && E('(typeof myBusy !== "undefined" && !!myBusy) || (typeof seedBusy !== "undefined" && seedBusy)'); i++) await wait(500);
     await wait(500);
     const pages = E('VIEWS'), seen = [];
     for (const v of pages) {

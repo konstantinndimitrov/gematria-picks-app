@@ -23,11 +23,10 @@
 try{var L=localStorage,l=L.getItem('gp-look');if(l){if(l!=='space'){var th=L.getItem('gp-theme-space')==='light'?'light':'dark';document.documentElement.dataset.theme=th;L.setItem('gp-theme',th)}
 ['gp-look','gp-theme-space','gp-theme-poster','gp-theme-organic'].forEach(function(k){L.removeItem(k)})}}catch(e){}</script>
 <!--BUILT-CSS-->
-<link rel="stylesheet" href="css/build.css?v=bf7feeb6d53">
+<link rel="stylesheet" href="css/build.css?v=b378fc19064">
 <!--CSS-SRC
 <link rel="stylesheet" href="css/fonts.css?v=170">
 <link rel="stylesheet" href="css/app.css?v=170">
-<link rel="stylesheet" href="css/theme.css?v=170">
 <link rel="stylesheet" href="css/league.css?v=170">
 <link rel="stylesheet" href="css/plot.css?v=170">
 <link rel="stylesheet" href="css/mind.css?v=170">
@@ -35,14 +34,13 @@ try{var L=localStorage,l=L.getItem('gp-look');if(l){if(l!=='space'){var th=L.get
 <link rel="stylesheet" href="css/feed.css?v=170">
 <link rel="stylesheet" href="css/live.css?v=170">
 <link rel="stylesheet" href="css/polish.css?v=170">
-<link rel="stylesheet" href="css/geometry.css?v=170">
 <link rel="stylesheet" href="css/motion.css?v=170">
-<link rel="stylesheet" href="css/motion-big.css?v=170">
 <link rel="stylesheet" href="css/today.css?v=170">
 <link rel="stylesheet" href="css/decode.css?v=170">
 <link rel="stylesheet" href="css/calc.css?v=170">
 <link rel="stylesheet" href="css/story.css?v=170">
 <link rel="stylesheet" href="css/panes.css?v=170">
+<link rel="stylesheet" href="css/desk.css">
 CSS-SRC-->
 <style>
 /* opening: Metatron's cube connects line by line inside a turning ring of numbers, glows, then opens outward and lets the site through.
@@ -127,15 +125,13 @@ CSS-SRC-->
  </a>
  <nav class="nav" aria-label="Sections">
   <a href="#today" data-group="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg><span>Today</span></a>
-  <a href="#live" data-group="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8 8a5.6 5.6 0 0 0 0 8M16 8a5.6 5.6 0 0 1 0 8M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/></svg><span>Live</span></a>
- <a href="#match" data-group="match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Match</span></a>
-  <a href="#teams" data-group="league" class="nav-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="M9 12h6M12 9v6"/></svg><span>Teams</span></a>
+  <a href="#live" data-group="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8 8a5.6 5.6 0 0 0 0 8M16 8a5.6 5.6 0 0 1 0 8M5.2 5.2a9.6 9.6 0 0 0 0 13.6M18.8 5.2a9.6 9.6 0 0 1 0 13.6"/></svg><span>Games</span></a>
+  <a href="#teams" data-group="league"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="M9 12h6M12 9v6"/></svg><span>Teams</span></a>
  <a href="#research" data-group="research" class="nav-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-5 3 3 5-7"/></svg><span>Research</span></a>
-  <a href="#record" data-group="record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></svg><span class="nav-l">Track record</span><span class="nav-s">Record</span></a>
-  <a href="#misses" data-group="misses" class="nav-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8.5 8.5l5 5M13.5 8.5l-5 5"/></svg><span>Misses</span></a>
+  <a href="#record" data-group="record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></svg><span>Results</span></a>
   <a href="#feed" data-group="feed" class="nav-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg><span>Feed</span></a>
   <a href="#calc" data-group="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7"/><circle cx="9" cy="12" r=".6" fill="currentColor"/><circle cx="12" cy="12" r=".6" fill="currentColor"/><circle cx="15" cy="12" r=".6" fill="currentColor"/><circle cx="9" cy="16" r=".6" fill="currentColor"/><circle cx="12" cy="16" r=".6" fill="currentColor"/><circle cx="15" cy="16" r=".6" fill="currentColor"/></svg><span class="nav-l">Calculator</span><span class="nav-s">Calc</span></a>
-  <a href="#library" data-group="library" class="nav-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15 5 3.6-.9 2.4 15.5-3.6.9z"/></svg><span>Library</span></a>
+  <a href="#library" data-group="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="m15 5 3.6-.9 2.4 15.5-3.6.9z"/></svg><span>Library</span></a>
   <a href="#settings" data-group="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Settings</span></a>
  <button type="button" class="nav-more" id="navMore" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg><span>More</span></button>
  </nav>
@@ -150,9 +146,9 @@ CSS-SRC-->
 
 <div class="msw-row" id="mswRow" hidden><nav class="msw" id="matchSw" aria-label="Match pages">
  <span class="msw-thumb" aria-hidden="true"></span>
- <a href="#setup" data-sub="setup" draggable="false">Setup</a>
  <a href="#decode" data-sub="prediction" draggable="false">Decode</a>
  <a href="#players" data-sub="players" draggable="false">Players</a>
+ <a href="#setup" data-sub="setup" draggable="false">Setup</a>
 </nav></div>
 
 <main class="wrap">
@@ -171,65 +167,50 @@ CSS-SRC-->
  <section class="view" id="v-league" hidden><div id="leagueBody"></div></section>
  <section class="view" id="v-research" hidden><header class="pagehead"><h1>Research</h1></header><div id="resBody"></div></section>
 
- <section class="view" id="v-tracker" hidden><header class="pagehead"><h1>Track record</h1></header>
+ <section class="view" id="v-tracker" hidden><header class="pagehead"><h1>Results</h1><nav class="tabs" aria-label="Results"><a href="#record" aria-current="page">Picks</a><a href="#misses">Misses</a></nav></header>
   <div class="pills tr-sport" id="trSport" role="tablist" aria-label="Sport"></div>
   <div class="kpis kpis-l" id="kpis"></div>
   <div class="card tr-list"><div class="tr-hd"><h2 class="sec-title">Picks</h2><button type="button" class="link" id="trEdit"></button></div><div class="scroll"><table><thead id="histHd"></thead><tbody id="hist"></tbody></table></div><button type="button" id="trAll" hidden>Show all</button></div>
   <span id="storeNote" hidden></span>
   <div id="myRec"></div>
   <div id="swRec"></div>
-  <details class="more"><summary>Which rules work</summary><div class="more-in"><p class="muted small">How often the result each rule type favoured actually happened. The dashed line is guessing. From 20 graded matches the record sets the rule’s weight in the decode.</p><div class="bars" id="bars"></div></div></details>
+  <details class="more"><summary>Which rules work</summary><div class="more-in"><p class="muted small">How often each rule type was right. The dashed line is guessing.</p><div class="bars" id="bars"></div></div></details>
  </section>
 
- <section class="view" id="v-misses" hidden><header class="pagehead"><h1>Misses</h1></header><div id="missBody"></div></section>
- <section class="view" id="v-live" hidden><header class="pagehead"><h1>Live</h1></header><div id="liveBody"></div></section>
- <section class="view" id="v-feed" hidden><header class="pagehead"><h1>Feed</h1></header><div id="postCheck"></div><div id="feedBody"></div></section>
+ <section class="view" id="v-misses" hidden><header class="pagehead"><h1>Results</h1><nav class="tabs" aria-label="Results"><a href="#record">Picks</a><a href="#misses" aria-current="page">Misses</a></nav></header><div id="missBody"></div></section>
+ <section class="view" id="v-live" hidden><header class="pagehead"><h1>Games</h1></header><div id="liveBody"></div></section>
+ <section class="view" id="v-feed" hidden><header class="pagehead"><h1>Feed</h1></header><div id="feedBody"></div><details class="more"><summary>Check the numbers in a post</summary><div class="more-in" id="postCheck"></div></details></section>
 
  <section class="view" id="v-calc" hidden><header class="pagehead"><h1>Calculator</h1></header><div id="calcBody"></div></section>
 
  <section class="view" id="v-tools" hidden><header class="pagehead"><h1>Library</h1></header>
   <div class="pills" role="tablist" id="toolTabs" aria-label="Library sections"></div>
   <div id="tool-library" class="card" hidden>
-   <h2>Phrases</h2>
-   <p class="muted small">These phrases are checked in every match.</p>
    <div class="checks"><label><input type="checkbox" id="libUse">Use the phrase library in decodes</label><label><input type="checkbox" id="libGen">Skip generic phrases <span class="muted small" id="libGenNote"></span></label></div>
    <div class="grid" style="margin:12px 0"><input id="libNew" placeholder="Add a phrase" aria-label="New phrase"><div style="display:flex;gap:8px"><button id="libAdd" class="pri">Add phrase</button><button id="libReset">Reset list</button></div></div>
    <input id="libFind" type="number" inputmode="numeric" placeholder="Show only phrases equal to…" aria-label="Filter by number" style="max-width:320px">
    <div class="scroll" style="margin-top:12px"><table id="libTable"></table></div>
   </div>
   <div id="tool-events" class="card" hidden>
-   <h2>Events</h2>
-   <p class="muted small">World events whose dates are counted against every match: spans, anniversaries, the date as a number and Moon counts. Switch whole groups or single dates on and off.</p>
    <div id="evBody"></div>
   </div>
   <div id="tool-clubs" class="card" hidden>
-   <h2>Clubs</h2>
-   <p class="muted small">Club history that feeds the match result: when the club was founded, its stadium and when it opened, and dates like the last trophy. Spans, anniversaries and ages are counted to every match.</p>
    <div id="clubBody"></div>
   </div>
   <div id="tool-themes" class="card" hidden>
-   <h2>Name themes</h2>
-   <p class="muted small">When a player's name holds one of a theme's names (like Jesus), the theme's words and dates are checked against the match, like "Darkness" = 91 and 91 days since a lunar eclipse.</p>
    <div id="themeBody"></div>
   </div>
   <div id="tool-famous" class="card" hidden>
-   <h2>Famous people</h2>
-   <p class="muted small">Birthdays used for birthday twins: when a player's name equals a famous person's name and the match is that many days from the famous person's birthday.</p>
    <div id="famBody"></div>
   </div>
   <div id="tool-seasons" class="card" hidden>
-   <h2>Seasons</h2>
-   <p class="muted small">The opening day of each league season. Days, weeks and months since the latest one before the match feed the match result. Each team's own first game is set in Setup, step 3.</p>
    <div id="seaBody"></div>
   </div>
   <div id="tool-lookup" class="card" hidden>
-   <h2>Ciphers and number lookup</h2>
-   <p class="muted small">Type a word to see its value in every cipher, or a number to see its properties.</p>
    <input id="look" placeholder="Skull and Bones, or 331" aria-label="Word or number">
    <div id="lookOut" style="margin-top:12px"></div>
   </div>
   <div id="tool-dates" class="card" hidden>
-   <h2>Date calculator</h2>
    <div class="dc" style="margin-top:12px"><div class="dcard" id="dcA"></div><div class="dres" id="dRes"></div><div class="dcard" id="dcB"></div></div>
    <div class="dnums" id="dTabs"></div>
   </div>
@@ -247,9 +228,9 @@ CSS-SRC-->
 <input type="file" id="fileIn" accept=".json,application/json,text/plain" hidden>
 
 <!--BUILT-JS-->
-<script src="js/build/code1.js?v=b7a864249f5"></script>
+<script src="js/build/code1.js?v=bd61f0a3cbd"></script>
 <script src="js/build/matches.js?v=b5a0a8d774d"></script>
-<script src="js/build/code2.js?v=bac1997199c"></script>
+<script src="js/build/code2.js?v=b95795dce6a"></script>
 <!--JS-SRC
 <script src="js/engine/ciphers.js?v=170"></script>
 <script src="js/engine/numbers.js?v=170"></script>
@@ -548,14 +529,9 @@ CSS-SRC-->
 <script src="js/app/livepage.js?v=170"></script>
 <script src="js/app/lab.js?v=170"></script>
 <script src="js/app/story.js?v=170"></script>
-<script src="js/app/geometry.js?v=170"></script>
 <script src="js/app/decode-ui.js?v=170"></script>
 <script src="js/app/calc.js?v=170"></script>
 <script src="js/app/views.js?v=170"></script>
-<script src="js/app/theme.js?v=170"></script>
-<script src="js/app/decor-us.js?v=170"></script>
-<script src="js/app/decor-hd.js?v=170"></script>
-<script src="js/app/decor-nba.js?v=170"></script>
 <script src="js/app/league.js?v=170"></script>
 <script src="js/app/codes.js?v=170"></script>
 <script src="js/app/codes-more.js?v=170"></script>
@@ -574,6 +550,7 @@ CSS-SRC-->
 <script src="js/app/polish.js?v=170"></script>
 <script src="js/app/strong.js?v=170"></script>
 <script src="js/app/today.js?v=170"></script>
+<script src="js/app/desk.js"></script>
 <script src="js/app/mypicks.js?v=170"></script>
 <script src="js/app/saved-pick-lock.js?v=170"></script>
 <script src="js/app/live.js?v=170"></script>
@@ -581,7 +558,6 @@ CSS-SRC-->
 <script src="js/app/nightplot.js?v=170"></script>
 <script src="js/app/sound.js?v=170"></script>
 <script src="js/app/motion.js?v=170"></script>
-<script src="js/app/motion-big.js?v=170"></script>
 <script src="js/app/main.js?v=170"></script>
 JS-SRC-->
 </body>

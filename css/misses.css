@@ -25,8 +25,8 @@
 .ms-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5)}
 @media (max-width:720px){.ms-two{grid-template-columns:minmax(0,1fr)}.ms-card>summary{flex-wrap:wrap}.ms-tags{width:100%;justify-content:flex-start;padding-left:calc(6px + var(--s3))}.ms-body,.ms-card>summary{padding-left:var(--s4);padding-right:var(--s4)}}
 .ms-cb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:var(--s3);align-items:center;font-size:var(--t-13);margin-bottom:6px}
-.ms-tr{height:6px;background:var(--bg-3);border-radius:3px;position:relative;overflow:hidden}
-.ms-fl{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--ink-3)}
+.ms-tr{height:6px;background:var(--bg-3);border-radius:var(--r1);position:relative;overflow:hidden}
+.ms-fl{position:absolute;inset:0 auto 0 0;border-radius:var(--r1);background:var(--ink-3)}
 .ms-fl.r{background:var(--accent)}
 .ms-v{font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
 .ms-links{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
@@ -37,13 +37,13 @@
 .ms-score{margin:0;color:var(--ink-2)}
 /* nav: 7 sections; on the phone tab bar "Track record" is shortened to "Record" so labels don't collide */
 .nav a span.nav-s{display:none!important}
-@media (max-width:700px){.nav a span.nav-l{display:none!important}.nav a span.nav-s{display:block!important}.nav a{font-size:10.5px}}
+@media (max-width:700px){.nav a span.nav-l{display:none!important}.nav a span.nav-s{display:block!important}.nav a{font-size:12px}}
 .ms-step{color:var(--ink-2)}
 .ms-warn{border-color:var(--accent-line)}
 /* Rule Lab (js/app/lab.js) */
 .lab-intro{max-width:80ch;line-height:1.55;margin:0 0 var(--s3)}
 .lab-t td{vertical-align:top}
-.lab-nm{font-weight:550}
+.lab-nm{font-weight:500}
 .lab-t button{min-height:32px;padding:0 10px;font-size:var(--t-13);white-space:nowrap}
 .lab-up{color:var(--accent);font-variant-numeric:tabular-nums}
 .lab-dn{color:var(--ink-3);font-variant-numeric:tabular-nums}

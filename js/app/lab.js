@@ -84,7 +84,7 @@ async function labLoad() {
     await Promise.all(LAB.idx.map(async x => { LAB.files[x.lab] = await fetch('data/seasons/' + x.lab).then(r => r.json()); }));
   } catch (e) { LAB.err = 'The prepared seasons could not be loaded.'; LAB.idx = LAB.idx || []; }
   LAB.loading = false;
-  if (view === 'misses') renderMisses(); if (view === 'prediction') renderPrediction();
+  if (view === 'misses') renderMisses(); if (view === 'prediction') renderPrediction(); if (view === 'today') dkPaint();
 }
 const labFeats = sel => LAB.idx ? LAB.idx.filter(x => sel === 'all' || x.lab === sel).flatMap(x => LAB.files[x.lab]?.feats || []) : [];
 
