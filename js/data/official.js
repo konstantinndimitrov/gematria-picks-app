@@ -3841,6 +3841,64 @@ const OFFICIAL = {
   "at": "2026-12-26T00:01:50Z",
   "kick": "2026-12-27T00:00:00.000Z"
  },
+ "montreal-canadiens-dallas-stars-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Montreal Canadiens win",
+   "away": "Dallas Stars win"
+  },
+  "proj": {
+   "home": 0.522,
+   "away": 0.478
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.277,
+   "away": -0.502
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "away": [
+    "team",
+    "lib",
+    "datec",
+    "doy",
+    "chain",
+    "ev_s911",
+    "ev_pap",
+    "club"
+   ],
+   "home": [
+    "name",
+    "sky",
+    "phrase",
+    "num",
+    "bday",
+    "teamdate",
+    "echo",
+    "ev_soc",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag",
+    "ev_hist",
+    "ev_sport",
+    "season"
+   ]
+  },
+  "scorePick": "4-0",
+  "scorer": "Zachary Bolduc",
+  "solid": [
+   "Wyatt Johnston"
+  ],
+  "at": "2026-12-27T03:01:03Z",
+  "kick": "2026-12-28T00:00:00.000Z"
+ },
  "montreal-canadiens-toronto-maple-leafs-2026-12-26": {
   "v": 2,
   "outs": [
@@ -4088,6 +4146,63 @@ const OFFICIAL = {
   "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T17:00:00.000Z"
  },
+ "new-jersey-devils-boston-bruins-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New Jersey Devils win",
+   "away": "Boston Bruins win"
+  },
+  "proj": {
+   "home": 0.414,
+   "away": 0.586
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.125,
+   "away": 0.994
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "datec",
+    "phrase",
+    "doy",
+    "bday",
+    "age",
+    "chain",
+    "echo",
+    "ev_s911",
+    "ev_trag",
+    "ev_hist",
+    "ev_sport",
+    "season",
+    "club"
+   ],
+   "home": [
+    "lib",
+    "sky",
+    "num",
+    "teamdate",
+    "ev_soc",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon"
+   ]
+  },
+  "scorePick": "1-2",
+  "scorer": "Luke Hughes",
+  "solid": [],
+  "at": "2026-12-27T03:01:03Z",
+  "kick": "2026-12-28T00:00:00.000Z"
+ },
  "new-jersey-devils-nashville-predators-2026-12-20": {
   "outs": [
    "home",
@@ -4313,6 +4428,61 @@ const OFFICIAL = {
   ],
   "at": "2026-12-20T19:59:38Z",
   "kick": "2026-12-21T00:00:00.000Z"
+ },
+ "new-york-islanders-ottawa-senators-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New York Islanders win",
+   "away": "Ottawa Senators win"
+  },
+  "proj": {
+   "home": 0.699,
+   "away": 0.301
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.558,
+   "away": -0.544
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "home": [
+    "team",
+    "name",
+    "datec",
+    "sky",
+    "num",
+    "teamdate",
+    "chain",
+    "echo",
+    "ev_soc",
+    "ev_ecl",
+    "ev_pi",
+    "ev_trag",
+    "ev_hist",
+    "ev_sport",
+    "club"
+   ],
+   "away": [
+    "lib",
+    "ev_s911",
+    "ev_pap",
+    "ev_moon",
+    "season"
+   ]
+  },
+  "scorePick": "2-1",
+  "scorer": "Tim Stützle",
+  "solid": [
+   "Stephen Halliday"
+  ],
+  "at": "2026-12-27T03:01:03Z",
+  "kick": "2026-12-28T00:00:00.000Z"
  },
  "new-york-knicks-brooklyn-nets-2026-12-27": {
   "v": 2,

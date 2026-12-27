@@ -241,7 +241,9 @@ const TRACK_RESULTS = [
   {"id": "orlando-magic-toronto-raptors-2026-12-26", "h": 94, "a": 84, "scorers": ["Desmond Bane"]},
   {"id": "boston-bruins-new-york-islanders-2026-12-26", "h": 5, "a": 2, "scorers": ["Pavel Zacha", "Simon Holmstrom", "James Hagens", "Fraser Minten", "Adam Pelech", "Jonathan Aspirot"]},
   {"id": "carolina-hurricanes-pittsburgh-penguins-2026-12-26", "h": 8, "a": 2, "scorers": ["Elmer Soderblom", "Nikolaj Ehlers", "Andrei Svechnikov", "Rutger McGroarty", "Eric Robinson", "Logan Stankoven", "Jordan Martinook", "Seth Jarvis", "Shayne Gostisbehere", "Jackson Blake"]},
-  {"id": "nashville-predators-detroit-red-wings-2026-12-26", "h": 3, "a": 1, "scorers": ["Mavrik Bourque", "Albert Johansson", "Filip Forsberg", "Ross Colton"]}
+  {"id": "nashville-predators-detroit-red-wings-2026-12-26", "h": 3, "a": 1, "scorers": ["Mavrik Bourque", "Albert Johansson", "Filip Forsberg", "Ross Colton"]},
+  {"id": "minnesota-wild-winnipeg-jets-2026-12-26", "h": 2, "a": 3, "scorers": ["Noah Gregor", "Dawson Mercer", "Quinn Hughes", "Matt Boldy", "Morgan Barron"]},
+  {"id": "montreal-canadiens-toronto-maple-leafs-2026-12-26", "h": 3, "a": 2, "scorers": ["Oliver Kapanen", "Brandon Duhaime", "Nick Suzuki", "Auston Matthews", "Zachary Bolduc"]}
 ];
 ;
 /* js/data/strong.js */
@@ -250,7 +252,7 @@ const SW_DATA = {
  "season": {
   "n": 80,
   "k": 61,
-  "games": 605
+  "games": 607
  },
  "games": {
   "anaheim-ducks-vancouver-canucks-2026-12-16": {
@@ -1379,19 +1381,22 @@ const MATCH_FACTS = {
 "minnesota-wild-montreal-canadiens-2026-12-19": {"no": 573, "goals": [["1 05:24", "away", "Cole Caufield", 13, 15], ["1 13:06", "away", "Nick Suzuki", 14, 14], ["2 16:40", "home", "Kirill Kaprizov", 97, 22], ["3 05:11", "home", "Bobby Brink", 10, 8], ["3 06:33", "away", "Alex Newhook", 15, 8], ["3 08:25", "home", "Kirill Kaprizov", 97, 23], ["4 00:36", "away", "Dylan Larkin", 89, 7]]},
 "minnesota-wild-toronto-maple-leafs-2026-12-15": {"no": 544, "goals": [["1 01:23", "home", "Ryan Hartman", 38, 5], ["1 09:05", "away", "John Tavares", 91, 7], ["1 17:20", "away", "Easton Cowan", 53, 10], ["3 18:33", "home", "Ryan Hartman", 38, 6], ["4 04:18", "home", "Blake Coleman", 20, 14]]},
 "minnesota-wild-winnipeg-jets-2026-12-12": {"no": 517, "goals": [["1 02:36", "away", "Mark Scheifele", 55, 13], ["1 11:44", "home", "Maxim Shabanov", 49, 12], ["1 12:23", "home", "Joel Eriksson Ek", 14, 13], ["3 14:48", "home", "Michael McCarron", 47, 7]]},
-"minnesota-wild-winnipeg-jets-2026-12-26": {"no": 608},
+"minnesota-wild-winnipeg-jets-2026-12-26": {"no": 608, "goals": [["1 02:23", "away", "Noah Gregor", 73, 1], ["1 03:43", "away", "Dawson Mercer", 19, 7], ["2 15:30", "home", "Quinn Hughes", 43, 10], ["2 19:44", "home", "Matt Boldy", 12, 18], ["3 15:41", "away", "Morgan Barron", 36, 12]]},
+"montreal-canadiens-dallas-stars-2026-12-27": {"no": 615},
 "montreal-canadiens-edmonton-oilers-2026-12-14": {"no": 533, "goals": [["1 10:42", "home", "Noah Dobson", 53, 2], ["1 12:43", "away", "Connor McDavid", 97, 22], ["1 14:26", "home", "Dylan Larkin", 89, 6], ["1 16:43", "home", "Juraj Slafkovsky", 20, 7], ["2 08:18", "home", "Oliver Kapanen", 91, 6]]},
-"montreal-canadiens-toronto-maple-leafs-2026-12-26": {"no": 604},
+"montreal-canadiens-toronto-maple-leafs-2026-12-26": {"no": 604, "goals": [["1 08:06", "home", "Oliver Kapanen", 91, 8], ["1 08:38", "away", "Brandon Duhaime", 24, 3], ["2 13:36", "home", "Nick Suzuki", 14, 15], ["3 18:00", "away", "Auston Matthews", 34, 18], ["4 02:44", "home", "Zachary Bolduc", 76, 10]]},
 "nashville-predators-detroit-red-wings-2026-12-26": {"no": 607, "goals": [["3 10:38", "home", "Mavrik Bourque", 22, 5], ["3 11:31", "away", "Albert Johansson", 20, 2], ["3 12:26", "home", "Filip Forsberg", 9, 14], ["3 18:52", "home", "Ross Colton", 79, 10]]},
 "nashville-predators-seattle-kraken-2026-12-15": {"no": 543, "goals": [["1 01:08", "home", "Ryan O'Reilly", 90, 12], ["1 02:30", "away", "Adam Larsson", 6, 1], ["1 14:51", "away", "Vince Dunn", 29, 8], ["2 01:20", "away", "Jordan Eberle", 7, 11], ["2 13:48", "away", "Jordan Eberle", 7, 12], ["2 16:21", "home", "Jonathan Marchessault", 81, 10], ["3 06:35", "away", "Bobby McMann", 74, 5], ["3 07:16", "away", "Matthew Wood", 71, 6], ["3 09:50", "away", "Matty Beniers", 10, 10], ["3 14:24", "away", "Matty Beniers", 10, 11]]},
 "nashville-predators-winnipeg-jets-2026-12-22": {"no": 596, "goals": [["1 03:55", "away", "Kyle Connor", 81, 27], ["2 18:32", "away", "Morgan Barron", 36, 11], ["2 19:31", "home", "Ryan O'Reilly", 90, 13], ["3 03:35", "home", "Nino Niederreiter", 28, 1]]},
 "nec-nijmegen-ado-den-haag-2026-12-20": {"goals": [["18", "home", "Dusan Tadic", 10, null], ["73", "home", "Jamiro Monteiro", 35, null], ["76", "home", "Bryan Linssen", 30, null]]},
 "new-jersey-devils-boston-bruins-2026-12-19": {"no": 567, "goals": [["1 04:24", "away", "JJ Peterka", 10, 11], ["1 09:20", "home", "Arseny Gritsyuk", 81, 15], ["1 12:35", "home", "Nico Hischier", 13, 19], ["2 07:24", "home", "Anthony Mantha", 39, 6], ["2 16:42", "home", "Luke Hughes", 43, 14], ["3 16:39", "away", "Jonathan Aspirot", 45, 2], ["3 19:51", "home", "Jack Hughes", 86, 17]]},
+"new-jersey-devils-boston-bruins-2026-12-27": {"no": 616},
 "new-jersey-devils-nashville-predators-2026-12-20": {"no": 581, "goals": [["1 04:10", "home", "Timo Meier", 28, 15], ["2 07:23", "away", "Adam Wilsby", 2, 3], ["2 11:06", "home", "Timo Meier", 28, 16], ["3 09:17", "away", "Nils Hoglander", 21, 7], ["3 12:09", "away", "Shane Wright", 15, 6]]},
 "new-jersey-devils-new-york-rangers-2026-12-15": {"no": 539, "goals": [["1 05:11", "home", "Declan Chisholm", 47, 4], ["1 06:12", "home", "Arseny Gritsyuk", 81, 14], ["3 04:26", "away", "Alexis Lafreniere", 13, 12], ["3 12:14", "away", "Tye Kartye", 24, 10], ["3 19:47", "away", "Mika Zibanejad", 93, 11]]},
 "new-jersey-devils-toronto-maple-leafs-2026-12-17": {"no": 553, "goals": [["1 03:22", "home", "Nico Hischier", 13, 18], ["2 08:57", "home", "Connor Brown", 16, 14], ["3 19:56", "away", "Kirill Marchenko", 86, 7]]},
 "new-york-islanders-boston-bruins-2026-12-22": {"no": 591, "goals": [["1 00:54", "home", "Matthew Schaefer", 48, 12], ["1 02:32", "home", "Matthew Schaefer", 48, 13], ["2 00:07", "away", "JJ Peterka", 10, 12], ["2 13:14", "home", "Kyle MacLean", 32, 1], ["2 15:44", "home", "Quinn Finley", 12, 3], ["3 06:13", "away", "Pavel Zacha", 18, 8], ["3 16:52", "home", "Simon Holmstrom", 92, 12]]},
 "new-york-islanders-new-york-rangers-2026-12-20": {"no": 582, "goals": [["1 04:11", "away", "Gabe Perreault", 94, 8], ["2 03:53", "away", "Alexis Lafreniere", 13, 15], ["2 06:06", "home", "Matthew Schaefer", 48, 10], ["2 09:24", "home", "Quinn Finley", 12, 2], ["3 00:36", "home", "Jean-Gabriel Pageau", 44, 4], ["3 18:15", "away", "Alexis Lafreniere", 13, 16], ["4 01:47", "home", "Matthew Schaefer", 48, 11]]},
+"new-york-islanders-ottawa-senators-2026-12-27": {"no": 617},
 "new-york-rangers-columbus-blue-jackets-2026-12-13": {"no": 528, "goals": [["1 04:36", "away", "Luca Del Bel Belluz", 93, 4], ["2 17:13", "home", "Will Cuylle", 50, 13], ["3 13:18", "home", "Vladimir Tarasenko", 91, 1]]},
 "new-york-rangers-nashville-predators-2026-12-18": {"no": 561, "goals": [["2 06:02", "away", "Adam Wilsby", 2, 2], ["2 11:16", "home", "Mika Zibanejad", 93, 12], ["2 18:10", "away", "Filip Forsberg", 9, 13], ["3 00:27", "away", "Jack Drury", 18, 4], ["3 10:05", "away", "Mavrik Bourque", 22, 4], ["3 17:10", "away", "Steven Stamkos", 91, 19]]},
 "new-york-rangers-new-jersey-devils-2026-12-22": {"no": 592, "goals": [["2 04:41", "home", "Vladimir Tarasenko", 91, 2], ["2 10:28", "home", "Pavel Dorofeyev", 16, 7], ["2 10:58", "away", "Jack Hughes", 86, 18], ["2 15:19", "home", "Mika Zibanejad", 93, 13], ["3 06:42", "away", "Anton Silaev", 52, 1]]},
@@ -5415,6 +5420,64 @@ const OFFICIAL = {
   "at": "2026-12-26T00:01:50Z",
   "kick": "2026-12-27T00:00:00.000Z"
  },
+ "montreal-canadiens-dallas-stars-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Montreal Canadiens win",
+   "away": "Dallas Stars win"
+  },
+  "proj": {
+   "home": 0.522,
+   "away": 0.478
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.277,
+   "away": -0.502
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "away": [
+    "team",
+    "lib",
+    "datec",
+    "doy",
+    "chain",
+    "ev_s911",
+    "ev_pap",
+    "club"
+   ],
+   "home": [
+    "name",
+    "sky",
+    "phrase",
+    "num",
+    "bday",
+    "teamdate",
+    "echo",
+    "ev_soc",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag",
+    "ev_hist",
+    "ev_sport",
+    "season"
+   ]
+  },
+  "scorePick": "4-0",
+  "scorer": "Zachary Bolduc",
+  "solid": [
+   "Wyatt Johnston"
+  ],
+  "at": "2026-12-27T03:01:03Z",
+  "kick": "2026-12-28T00:00:00.000Z"
+ },
  "montreal-canadiens-toronto-maple-leafs-2026-12-26": {
   "v": 2,
   "outs": [
@@ -5662,6 +5725,63 @@ const OFFICIAL = {
   "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T17:00:00.000Z"
  },
+ "new-jersey-devils-boston-bruins-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New Jersey Devils win",
+   "away": "Boston Bruins win"
+  },
+  "proj": {
+   "home": 0.414,
+   "away": 0.586
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.125,
+   "away": 0.994
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "datec",
+    "phrase",
+    "doy",
+    "bday",
+    "age",
+    "chain",
+    "echo",
+    "ev_s911",
+    "ev_trag",
+    "ev_hist",
+    "ev_sport",
+    "season",
+    "club"
+   ],
+   "home": [
+    "lib",
+    "sky",
+    "num",
+    "teamdate",
+    "ev_soc",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon"
+   ]
+  },
+  "scorePick": "1-2",
+  "scorer": "Luke Hughes",
+  "solid": [],
+  "at": "2026-12-27T03:01:03Z",
+  "kick": "2026-12-28T00:00:00.000Z"
+ },
  "new-jersey-devils-nashville-predators-2026-12-20": {
   "outs": [
    "home",
@@ -5887,6 +6007,61 @@ const OFFICIAL = {
   ],
   "at": "2026-12-20T19:59:38Z",
   "kick": "2026-12-21T00:00:00.000Z"
+ },
+ "new-york-islanders-ottawa-senators-2026-12-27": {
+  "v": 2,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New York Islanders win",
+   "away": "Ottawa Senators win"
+  },
+  "proj": {
+   "home": 0.699,
+   "away": 0.301
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.558,
+   "away": -0.544
+  },
+  "lean": null,
+  "pass": true,
+  "fav": {
+   "home": [
+    "team",
+    "name",
+    "datec",
+    "sky",
+    "num",
+    "teamdate",
+    "chain",
+    "echo",
+    "ev_soc",
+    "ev_ecl",
+    "ev_pi",
+    "ev_trag",
+    "ev_hist",
+    "ev_sport",
+    "club"
+   ],
+   "away": [
+    "lib",
+    "ev_s911",
+    "ev_pap",
+    "ev_moon",
+    "season"
+   ]
+  },
+  "scorePick": "2-1",
+  "scorer": "Tim Stützle",
+  "solid": [
+   "Stephen Halliday"
+  ],
+  "at": "2026-12-27T03:01:03Z",
+  "kick": "2026-12-28T00:00:00.000Z"
  },
  "new-york-knicks-brooklyn-nets-2026-12-27": {
   "v": 2,
