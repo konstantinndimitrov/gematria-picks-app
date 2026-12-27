@@ -523,7 +523,7 @@ function analyze(g, s) {
     }
   }
   const nextLift = Math.max(...outs.filter(o => o !== ranked[0]).map(o => outcomes[o].lift)), margin = topO && nextLift > 0 ? (topO.lift / nextLift - 1) * 100 : 0;
-  const doubts = tired ? [`the pick moved to the rested team, ${g[tired].name} played yesterday`] : [];
+  const doubts = tired ? [`${g[tired].name} played yesterday, so the pick goes to the rested team`] : [];
   if (topO?.entries.length) {
     if (gap < (s.leanGap ?? 10)) doubts.push(`share lead under ${s.leanGap ?? 10} points`);
     if (topO.z < (s.minZ ?? 1)) doubts.push('links no stronger than chance');
