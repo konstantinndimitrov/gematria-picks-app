@@ -502,7 +502,7 @@ function analyze(g, s) {
   // a draw is the pick only with a clear lead: the 4-season backtest showed the decode picks too many draws (docs/MISS-PATTERNS.md)
   if (ranked[0] === 'draw' && ranked.length > 1 && (outcomes.draw.proj - outcomes[ranked[1]].proj) * 100 < (s.drawGap ?? 10)) ranked.splice(0, 2, ranked[1], 'draw');
   // rested team first (since 27 Dec 2026): when only the leader played the day before, the pick moves to the other team. Over
-  // three NHL seasons such a leader was right 43% of the time (170 of 395), 50% otherwise
+  // three NHL seasons such a leader was right 42% of the time (174 of 410), the rested team 58%
   const ty = s.tiredPass !== false ? playedYesterday(g) : null, tp = ranked[0], op = tp === 'home' ? 'away' : 'home';
   const tired = ty && ty[tp] && !ty[op] && outs.includes(op) ? tp : null; if (tired) { ranked.splice(ranked.indexOf(op), 1); ranked.unshift(op); }
   const gap = ranked.length > 1 ? (outcomes[ranked[0]].proj - outcomes[ranked[1]].proj) * 100 : 0;
