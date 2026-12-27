@@ -191,5 +191,8 @@ const TRACK_RESULTS = [
   {"id": "calgary-flames-vancouver-canucks-2026-12-26", "h": 2, "a": 1, "scorers": ["Brock Boeser", "Simon Nemec", "Jake Middleton"]},
   {"id": "la-clippers-memphis-grizzlies-2026-12-26", "h": 100, "a": 122, "scorers": ["Taylor Hendricks"]},
   {"id": "los-angeles-kings-utah-mammoth-2026-12-26", "h": 4, "a": 0, "scorers": ["Kevin Fiala", "Adrian Kempe"]},
-  {"id": "san-jose-sharks-vegas-golden-knights-2026-12-26", "h": 4, "a": 3, "scorers": ["William Karlsson", "Jack Eichel", "Jacob Trouba", "Will Smith", "Shea Theodore", "Tyler Toffoli"]}
+  {"id": "san-jose-sharks-vegas-golden-knights-2026-12-26", "h": 4, "a": 3, "scorers": ["William Karlsson", "Jack Eichel", "Jacob Trouba", "Will Smith", "Shea Theodore", "Tyler Toffoli"]},
+  {"id": "coventry-chelsea-2026-12-27", "h": 1, "a": 3, "scorers": ["João Pedro", "Ephron Mason-Clark"]},
+  {"id": "crystal-palace-arsenal-2026-12-27", "h": 1, "a": 1, "scorers": ["Kai Havertz", "Axel Disasi"]},
+  {"id": "manchester-united-nottingham-forest-2026-12-27", "h": 2, "a": 0, "scorers": ["Youri Tielemans", "Marcus Rashford"]}
 ];
