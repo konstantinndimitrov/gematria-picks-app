@@ -196,5 +196,6 @@ const TRACK_RESULTS = [
   {"id": "crystal-palace-arsenal-2026-12-27", "h": 1, "a": 1, "scorers": ["Kai Havertz", "Axel Disasi"]},
   {"id": "manchester-united-nottingham-forest-2026-12-27", "h": 2, "a": 0, "scorers": ["Youri Tielemans", "Marcus Rashford"]},
   {"id": "chicago-blackhawks-philadelphia-flyers-2026-12-27", "h": 3, "a": 1, "scorers": ["Tyler Bertuzzi", "Denver Barkey", "Frank Nazar"]},
-  {"id": "houston-rockets-oklahoma-city-thunder-2026-12-27", "h": 102, "a": 119, "scorers": ["Alperen Sengun"]}
+  {"id": "houston-rockets-oklahoma-city-thunder-2026-12-27", "h": 102, "a": 119, "scorers": ["Alperen Sengun"]},
+  {"id": "st-louis-blues-new-york-rangers-2026-12-27", "h": 2, "a": 4, "scorers": ["Scott Morrow", "Pavel Dorofeyev", "Aleksanteri Kaskimaki", "Alexis Lafrenière", "Pius Suter", "J.T. Miller"]}
 ];

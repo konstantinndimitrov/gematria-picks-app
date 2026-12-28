@@ -255,7 +255,8 @@ const TRACK_RESULTS = [
   {"id": "crystal-palace-arsenal-2026-12-27", "h": 1, "a": 1, "scorers": ["Kai Havertz", "Axel Disasi"]},
   {"id": "manchester-united-nottingham-forest-2026-12-27", "h": 2, "a": 0, "scorers": ["Youri Tielemans", "Marcus Rashford"]},
   {"id": "chicago-blackhawks-philadelphia-flyers-2026-12-27", "h": 3, "a": 1, "scorers": ["Tyler Bertuzzi", "Denver Barkey", "Frank Nazar"]},
-  {"id": "houston-rockets-oklahoma-city-thunder-2026-12-27", "h": 102, "a": 119, "scorers": ["Alperen Sengun"]}
+  {"id": "houston-rockets-oklahoma-city-thunder-2026-12-27", "h": 102, "a": 119, "scorers": ["Alperen Sengun"]},
+  {"id": "st-louis-blues-new-york-rangers-2026-12-27", "h": 2, "a": 4, "scorers": ["Scott Morrow", "Pavel Dorofeyev", "Aleksanteri Kaskimaki", "Alexis Lafrenière", "Pius Suter", "J.T. Miller"]}
 ];
 ;
 /* js/data/strong.js */
@@ -264,7 +265,7 @@ const SW_DATA = {
  "season": {
   "n": 80,
   "k": 61,
-  "games": 612
+  "games": 613
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -1480,7 +1481,7 @@ const MATCH_FACTS = {
 "schalke-04-borussia-monchengladbach-2026-12-20": {"goals": [["30", "home", "Hwang Hee-Chan", 7, null], ["50", "away", "Tim Kleindienst", 11, null], ["90'+4", "home", "Mert Can Ayhan", 43, null]]},
 "seattle-kraken-nashville-predators-2026-12-12": {"no": 526, "goals": [["1 02:53", "home", "Matthew Wood", 71, 5], ["1 06:46", "away", "Mavrik Bourque", 22, 3], ["1 14:58", "home", "Bobby McMann", 74, 4], ["3 16:38", "away", "Shane Wright", 15, 5], ["4 01:10", "away", "Alexander Kerfoot", 14, 4]]},
 "seattle-kraken-san-jose-sharks-2026-12-22": {"no": 599, "goals": [["1 07:12", "home", "Chandler Stephenson", 9, 4], ["1 08:24", "away", "Jacob Trouba", 65, 4], ["2 04:28", "home", "Jordan Eberle", 7, 15], ["2 07:58", "away", "Macklin Celebrini", 71, 16], ["2 18:45", "away", "Kiefer Sherwood", 44, 6], ["3 16:57", "away", "Will Smith", 2, 16], ["3 19:30", "away", "Kiefer Sherwood", 44, 7]]},
-"st-louis-blues-new-york-rangers-2026-12-27": {"no": 614},
+"st-louis-blues-new-york-rangers-2026-12-27": {"no": 614, "goals": [["1 10:08", "away", "Scott Morrow", 60, 2], ["1 14:57", "away", "Pavel Dorofeyev", 16, 8], ["2 04:04", "home", "Aleksanteri Kaskimaki", 41, 4], ["2 10:52", "away", "Alexis Lafreniere", 13, 17], ["3 08:56", "home", "Pius Suter", 22, 9], ["3 19:50", "away", "J.T. Miller", 10, 10]]},
 "st-louis-blues-tampa-bay-lightning-2026-12-13": {"no": 530, "goals": [["1 00:58", "away", "Jake Guentzel", 59, 16], ["1 02:25", "home", "Jimmy Snuggerud", 21, 20], ["1 08:17", "home", "Dylan Holloway", 81, 11], ["2 01:03", "away", "Brayden Point", 21, 6], ["2 01:53", "away", "John Carlson", 74, 8], ["2 07:24", "away", "Jakob Pelletier", 22, 1], ["2 19:59", "away", "Gage Goncalves", 93, 3], ["3 04:07", "away", "Brayden Point", 21, 7], ["3 09:57", "away", "Ryan McDonagh", 27, 3]]},
 "st-louis-blues-winnipeg-jets-2026-12-15": {"no": 542, "goals": [["2 08:14", "away", "Alex Iafallo", 9, 6], ["2 13:15", "home", "Jonatan Berggren", 29, 6]]},
 "sunderland-crystal-palace-2026-12-20": {"goals": [["18", "away", "Dario Osorio", 24, null], ["45'+3", "away", "Dario Osorio", 24, null], ["54", "home", "Nordi Mukiele", 20, null], ["90'+5", "home", "Kevin Danso", 4, null]]},
