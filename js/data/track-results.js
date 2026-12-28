@@ -205,5 +205,8 @@ const TRACK_RESULTS = [
   {"id": "miami-heat-charlotte-hornets-2026-12-27", "h": 123, "a": 129, "scorers": ["Brandon Miller"]},
   {"id": "new-york-knicks-brooklyn-nets-2026-12-27", "h": 115, "a": 106, "scorers": ["Jalen Brunson"]},
   {"id": "detroit-pistons-portland-trail-blazers-2026-12-27", "h": 104, "a": 97, "scorers": ["Toumani Camara"]},
-  {"id": "san-antonio-spurs-atlanta-hawks-2026-12-27", "h": 132, "a": 96, "scorers": ["Dylan Harper"]}
+  {"id": "san-antonio-spurs-atlanta-hawks-2026-12-27", "h": 132, "a": 96, "scorers": ["Dylan Harper"]},
+  {"id": "montreal-canadiens-dallas-stars-2026-12-27", "h": 3, "a": 2, "scorers": ["Wyatt Johnston", "Mike Matheson", "Josh Anderson", "Zachary Bolduc"]},
+  {"id": "new-jersey-devils-boston-bruins-2026-12-27", "h": 1, "a": 4, "scorers": ["Fraser Minten", "Dougie Hamilton", "Marat Khusnutdinov", "Matthew Poitras", "David Pastrnak"]},
+  {"id": "new-york-islanders-ottawa-senators-2026-12-27", "h": 2, "a": 1, "scorers": ["Andre Burakovsky", "Quinn Finley", "Kyle MacLean"]}
 ];
