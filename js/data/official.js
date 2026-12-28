@@ -629,6 +629,66 @@ const OFFICIAL = {
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:00:00.000Z"
  },
+ "boston-celtics-cleveland-cavaliers-2026-12-28": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Boston Celtics win",
+   "away": "Cleveland Cavaliers win"
+  },
+  "proj": {
+   "home": 0.4,
+   "away": 0.6
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.342,
+   "away": 1.357
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "sky",
+    "num",
+    "bday",
+    "teamdate",
+    "age",
+    "chain",
+    "echo",
+    "ev_moon",
+    "ev_trag",
+    "season"
+   ],
+   "home": [
+    "lib",
+    "datec",
+    "phrase",
+    "doy",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_hist",
+    "ev_sport",
+    "ev_hol",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Jarrett Allen",
+  "solid": [
+   "Paul George"
+  ],
+  "at": "2026-12-28T01:30:45Z",
+  "kick": "2026-12-29T01:00:00.000Z"
+ },
  "boston-celtics-miami-heat-2026-12-25": {
   "v": 2,
   "outs": [
