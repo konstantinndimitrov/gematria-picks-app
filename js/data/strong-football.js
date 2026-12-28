@@ -1,9 +1,9 @@
 /* Strong winner (football), written by tools/strong_football.py: p = home, draw and away shares, at = when it was saved (null: worked out later). */
 const SWF_DATA = {
  "season": {
-  "n": 119,
+  "n": 120,
   "k": 95,
-  "games": 902
+  "games": 905
  },
  "games": {
   "1-fc-union-berlin-tsg-hoffenheim-2026-12-20": {
