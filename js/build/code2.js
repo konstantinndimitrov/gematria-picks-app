@@ -1313,6 +1313,7 @@ const OFFICIALS = {
 "minnesota-wild-los-angeles-kings-2026-12-22": [["Corey Syvret", "Referee", 23], ["Stephen Hiff", "Referee", 33], ["Jonathan Deschamps", "Linesman", 80], ["Joe Mahon", "Linesman", 89]],
 "minnesota-wild-montreal-canadiens-2026-12-19": [["Cody Beach", "Referee", 12], ["Furman South", "Referee", 13], ["Devin Berg", "Linesman", 87], ["Dan Kelly", "Linesman", 98]],
 "minnesota-wild-toronto-maple-leafs-2026-12-15": [["Jean Hebert", "Referee", 15], ["Graedy Hamilton", "Referee", 41], ["Kiel Murchison", "Linesman", 79], ["Travis Toomey", "Linesman", 90]],
+"minnesota-wild-vegas-golden-knights-2026-12-28": [["Francis Charron", "Referee", 6], ["Brandon Blandina", "Referee", 39], ["Shandor Alphonso", "Linesman", 52], ["Travis Gawryletz", "Linesman", 67]],
 "minnesota-wild-winnipeg-jets-2026-12-12": [["Gord Dwyer", "Referee", 19], ["Mike Sullivan", "Referee", 47], ["Onni Hautamaeki", "Linesman", 62], ["Jesse Marquis", "Linesman", 86]],
 "minnesota-wild-winnipeg-jets-2026-12-26": [["Carter Sandlak", "Referee", 29], ["Morgan MacPhee", "Referee", 43], ["Brandon Grillo", "Linesman", 75], ["Tyson Baker", "Linesman", 88]],
 "montreal-canadiens-dallas-stars-2026-12-27": [["Eric Furlatt", "Referee", 27], ["Graedy Hamilton", "Referee", 41], ["Andrew Smith", "Linesman", 51], ["Devin Berg", "Linesman", 87]],
