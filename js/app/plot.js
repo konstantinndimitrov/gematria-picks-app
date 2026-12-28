@@ -154,7 +154,7 @@ function storiesHTML() {
   let L = []; try { L = playerStories(); } catch (e) {}
   if (!L.length) return '<h3 class="pl-h">Player stories</h3><p class="muted small">No player or coach milestone ties to a story theme here yet. Stories need career totals (goals, wins) in the match file.</p>';
   return `<h3 class="pl-h">Player stories</h3><ul class="pl-list">${L.slice(0, 4).map(s => `<li class="pk-story"><span class="pl-k">${esc(s.T.name.split(' /')[0])}</span><div>
-    <b>${esc(s.head)}</b>${s.game ? `<span class="pl-l">Span: ${esc(s.game.t.split(':')[0])} – ${esc(s.game.t.split(': ').slice(1).join(': '))}</span>` : ''}<small>${esc(nm(s.p.side))}</small><ul class="pl-sub">${s.links.slice(0, 4).map(l => `<li${l.gn ? ' class="gn"' : ''}>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
+    <b>${esc(s.head)}</b>${s.game ? `<span class="pl-l">Span: ${esc(s.game.t.split(':')[0])} to ${esc(s.game.t.split(': ').slice(1).join(': '))}</span>` : ''}<small>${esc(nm(s.p.side))}</small><ul class="pl-sub">${s.links.slice(0, 4).map(l => `<li${l.gn ? ' class="gn"' : ''}>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
 }
 
 /* ---------- First goalscorer: first-goal phrases checked against each player (display only) ---------- */

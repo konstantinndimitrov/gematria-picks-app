@@ -208,3 +208,46 @@ input[type=radio],input[type=range],input[type=checkbox]{accent-color:var(--acce
   .fx-name dl{gap:var(--s3)}
   .fx-links{gap:var(--s2);font-size:var(--t-14)}.fx-links>div{grid-template-columns:repeat(2,3.2ch);gap:var(--s1) var(--s3)}
 }
+
+/* ---------- tidy pass (28 Dec 2026): one left edge, one tab style, matching corners, gold only for the pick ---------- */
+html{scrollbar-gutter:stable}
+/* one tab style everywhere: a quiet filled pill */
+.msw-thumb,.dtabs .mark,.pills.mo-glbox>.mo-gl,.webbar .seg.mo-glbox>.mo-gl{background:var(--bg-3);box-shadow:none}
+.msw>a[aria-current=page],.msw>a.near,.dtabs button[aria-selected=true],.dtabs button[aria-selected=true]:hover,.pills button[aria-selected=true],.pills button[aria-selected=true]:hover,.webbar .seg button[aria-pressed=true],.webbar .seg button[aria-pressed=true]:hover{color:var(--ink)!important}
+.pills button[aria-selected=true]{box-shadow:none}
+.tabs{gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg-1)}
+.tabs a{min-height:36px;padding:0 var(--s4);border:0;border-radius:var(--r1);font-weight:500}
+.tabs a[aria-current=page]{background:var(--bg-3)}
+.lv-chips{padding:3px;gap:2px;border-color:var(--line);background:var(--bg-1)}
+.lv-chips .pk-chip{min-height:36px;border-color:transparent;border-radius:var(--r1);background:none;color:var(--ink-2);font-weight:500}
+.lv-chips .pk-chip[aria-pressed=true],.lv-chips .pk-chip[aria-selected=true]{background:var(--bg-3);border-color:transparent;color:var(--ink)}
+.pk-day{border-color:transparent;background:var(--bg-1)}.card .pk-day{background:var(--bg-2)}
+.pk-day[aria-pressed="true"]{border-color:transparent;background:var(--bg-3)}
+.pk-day[aria-pressed="true"] b{color:var(--ink)}.pk-day[aria-pressed="true"] small{color:var(--ink-2)}
+.lh-leagues button[aria-pressed="true"],.sportsw button[aria-pressed=true]{background:var(--bg-3);border-color:transparent;color:var(--ink)}
+/* one left edge: numbers and tables start where their heading starts */
+.dk-l .num,.dk-l li>.num,.dx-why .num{text-align:left}
+#v-tracker th:first-child,#v-tracker td:first-child,#v-tools th:first-child,#v-tools td:first-child{padding-left:0}
+.kpi{padding-inline:0;background:none!important}
+.pagehead{min-height:44px}
+/* numbers that open a detail: no dotted line, the colour answers the pointer */
+.nb,.find .num .nb{border-bottom:0}
+@media (hover:hover) and (pointer:fine){.nb:hover{color:var(--ink-2)}button.link:hover{text-decoration:none;color:var(--ink-2)}}
+/* gold is only the pick */
+.tired,html[data-theme=light] .tired,.ncr{color:var(--ink-2)}
+.dx-flag,.dx-flag.warn,.dx-flag.mixed,html[data-theme=light] .dx-flag.mixed{padding:0;border:0;background:none;color:var(--ink-2)}
+/* panels are told apart by their fill, not an outline */
+.ms-card,.ms-warn,.sg,.sg-row,.lv-card.is-on{border-color:transparent}
+.tag.ms-bad,.tag.ms-ok{border-color:transparent;background:var(--bg-2);color:var(--ink-2);font-weight:500}
+.lv-trk,.lv-trk.ok{padding:0;background:none}.lv-trk.ok{color:var(--pos)}
+.ms-date{font-family:var(--font-ui)}
+@media (min-width:1100px){
+  /* the menu keeps its place on every page: the sport switch sits under it */
+  .nav{order:1}.sportsw{order:2;margin-top:0}
+  .nav [data-group=calc]{margin-top:var(--s4)}
+}
+.lv-dot{animation:none}
+@media (max-width:700px){.tabs a,.lv-chips .pk-chip{min-height:44px}}
+.pagehead{padding:0;min-height:44px}
+.dk-pl .num:first-child,.pc-sh{text-align:left}
+.more:not(.card .more,.pteam .more)>summary{padding-inline:20px}

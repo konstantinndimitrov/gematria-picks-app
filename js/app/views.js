@@ -37,6 +37,7 @@ function showView() {
 }
 function setTheme(t) {
   const th = t === 'light' ? 'light' : 'dark'; document.documentElement.dataset.theme = th;
+  for (const i of document.querySelectorAll('img[src*="/teamlogos/"]')) if (!i.closest('.tc-mono') && !i.src.includes('/soccer/')) { const u = i.src.replace(/\/500(-dark)?\//, th === 'light' ? '/500/' : '/500-dark/'); if (u !== i.src) i.src = u; }
   try { localStorage.setItem('gp-theme', th); } catch (e) {}
   const b = $('themeBtn'); if (b) b.setAttribute('aria-label', th === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   if (webData) { webDrawn = ''; drawWeb(); }

@@ -198,7 +198,7 @@ function missCard(x) {
   if (x.teamMiss) head.push(`<span class="tag ms-bad">Result missed</span>`);
   if (x.scorerMiss) head.push(`<span class="tag ms-bad">Scorer missed</span>`);
   if (x.result && !x.teamMiss) head.push(`<span class="tag ms-ok">Result right</span>`);
-  const sum = `<summary><span class="ms-main"><span class="ms-date">${esc(g.date)}</span><span class="ms-title">${esc(g.home.name)} vs ${esc(g.away.name)}</span>
+  const sum = `<summary><span class="ms-main"><span class="ms-date">${new Date(g.date + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span><span class="ms-title">${esc(g.home.name)} vs ${esc(g.away.name)}</span>
     <span class="ms-line">Decode: ${esc(O[x.top].label)}${x.lean ? '' : ' (close call)'}</span>
     <span class="ms-line">Result: ${x.result ? esc(O[x.result].label) : 'not marked'}${x.score ? ` ${esc(x.score)}` : ''}</span></span><span class="ms-tags">${head.join('')}</span></summary>`;
   const parts = [];
