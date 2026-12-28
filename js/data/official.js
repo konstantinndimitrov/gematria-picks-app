@@ -2216,6 +2216,65 @@ const OFFICIAL = {
   "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T01:00:00.000Z"
  },
+ "denver-nuggets-minnesota-timberwolves-2026-12-28": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Denver Nuggets win",
+   "away": "Minnesota Timberwolves win"
+  },
+  "proj": {
+   "home": 0.629,
+   "away": 0.371
+  },
+  "gap": 10,
+  "z": {
+   "home": 3.071,
+   "away": 1.751
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "datec",
+    "sky",
+    "phrase",
+    "num",
+    "bday",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "ev_hist",
+    "club"
+   ],
+   "away": [
+    "name",
+    "doy",
+    "teamdate",
+    "chain",
+    "echo",
+    "ev_soc",
+    "ev_trag",
+    "ev_sport",
+    "ev_hol",
+    "season"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Nikola Jokic",
+  "solid": [
+   "Jaden McDaniels"
+  ],
+  "at": "2026-12-28T04:00:58Z",
+  "kick": "2026-12-29T03:30:00.000Z"
+ },
  "deportivo-real-madrid-2026-12-20": {
   "outs": [
    "home",
@@ -5665,6 +5724,63 @@ const OFFICIAL = {
   ],
   "at": "2026-12-16T14:57:13Z",
   "kick": "2026-12-17T00:30:00.000Z"
+ },
+ "phoenix-suns-golden-state-warriors-2026-12-28": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Phoenix Suns win",
+   "away": "Golden State Warriors win"
+  },
+  "proj": {
+   "home": 0.368,
+   "away": 0.632
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.33,
+   "away": 1.68
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "lib",
+    "datec",
+    "phrase",
+    "num",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_hist",
+    "ev_sport",
+    "season",
+    "club"
+   ],
+   "home": [
+    "sky",
+    "doy",
+    "bday",
+    "teamdate",
+    "age",
+    "chain",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag",
+    "ev_hol"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Devin Booker",
+  "solid": [],
+  "at": "2026-12-28T04:00:58Z",
+  "kick": "2026-12-29T02:00:00.000Z"
  },
  "phoenix-suns-indiana-pacers-2026-12-23": {
   "outs": [

@@ -3,7 +3,7 @@ const SW_DATA = {
  "season": {
   "n": 81,
   "k": 62,
-  "games": 617
+  "games": 618
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -46,6 +46,10 @@ const SW_DATA = {
    "p": 0.5675,
    "at": null
   },
+  "buffalo-sabres-detroit-red-wings-2026-12-28": {
+   "p": 0.6249,
+   "at": "2026-12-28T04:00:47Z"
+  },
   "buffalo-sabres-los-angeles-kings-2026-12-20": {
    "p": 0.6657,
    "at": null
@@ -73,6 +77,10 @@ const SW_DATA = {
   "carolina-hurricanes-pittsburgh-penguins-2026-12-26": {
    "p": 0.7188,
    "at": "2026-12-26T00:01:38Z"
+  },
+  "carolina-hurricanes-tampa-bay-lightning-2026-12-28": {
+   "p": 0.6703,
+   "at": "2026-12-28T04:00:47Z"
   },
   "chicago-blackhawks-ottawa-senators-2026-12-20": {
    "p": 0.3558,
@@ -178,6 +186,10 @@ const SW_DATA = {
    "p": 0.6576,
    "at": null
   },
+  "florida-panthers-nashville-predators-2026-12-28": {
+   "p": 0.5645,
+   "at": "2026-12-28T04:00:47Z"
+  },
   "florida-panthers-st-louis-blues-2026-12-21": {
    "p": 0.562,
    "at": null
@@ -209,6 +221,10 @@ const SW_DATA = {
   "minnesota-wild-toronto-maple-leafs-2026-12-15": {
    "p": 0.6804,
    "at": null
+  },
+  "minnesota-wild-vegas-golden-knights-2026-12-28": {
+   "p": 0.5821,
+   "at": "2026-12-28T04:00:47Z"
   },
   "minnesota-wild-winnipeg-jets-2026-12-12": {
    "p": 0.6236,
@@ -402,6 +418,10 @@ const SW_DATA = {
    "p": 0.4938,
    "at": null
   },
+  "vancouver-canucks-los-angeles-kings-2026-12-28": {
+   "p": 0.3646,
+   "at": "2026-12-28T04:00:47Z"
+  },
   "vancouver-canucks-san-jose-sharks-2026-12-19": {
    "p": 0.4238,
    "at": null
@@ -430,6 +450,10 @@ const SW_DATA = {
    "p": 0.6423,
    "at": null
   },
+  "washington-capitals-edmonton-oilers-2026-12-28": {
+   "p": 0.5536,
+   "at": "2026-12-28T04:00:47Z"
+  },
   "washington-capitals-st-louis-blues-2026-12-19": {
    "p": 0.5706,
    "at": null
@@ -441,6 +465,10 @@ const SW_DATA = {
   "winnipeg-jets-dallas-stars-2026-12-20": {
    "p": 0.474,
    "at": null
+  },
+  "winnipeg-jets-san-jose-sharks-2026-12-28": {
+   "p": 0.6124,
+   "at": "2026-12-28T04:00:47Z"
   }
  }
 };

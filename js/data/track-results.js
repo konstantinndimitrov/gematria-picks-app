@@ -209,5 +209,7 @@ const TRACK_RESULTS = [
   {"id": "montreal-canadiens-dallas-stars-2026-12-27", "h": 3, "a": 2, "scorers": ["Wyatt Johnston", "Mike Matheson", "Josh Anderson", "Zachary Bolduc"]},
   {"id": "new-jersey-devils-boston-bruins-2026-12-27", "h": 1, "a": 4, "scorers": ["Fraser Minten", "Dougie Hamilton", "Marat Khusnutdinov", "Matthew Poitras", "David Pastrnak"]},
   {"id": "new-york-islanders-ottawa-senators-2026-12-27", "h": 2, "a": 1, "scorers": ["Andre Burakovsky", "Quinn Finley", "Kyle MacLean"]},
-  {"id": "denver-nuggets-indiana-pacers-2026-12-27", "h": 125, "a": 102, "scorers": ["Jamal Murray"]}
+  {"id": "denver-nuggets-indiana-pacers-2026-12-27", "h": 125, "a": 102, "scorers": ["Jamal Murray"]},
+  {"id": "anaheim-ducks-colorado-avalanche-2026-12-27", "h": 4, "a": 3, "scorers": ["Mikael Granlund", "Nathan MacKinnon", "Tristan Luneau", "Brock Nelson", "Leo Carlsson", "Cutter Gauthier"]},
+  {"id": "golden-state-warriors-minnesota-timberwolves-2026-12-27", "h": 105, "a": 104, "scorers": ["Yaxel Lendeborg"]}
 ];
