@@ -10,6 +10,7 @@ const OFFICIALS = {
 "boston-bruins-st-louis-blues-2026-12-17": [["Garrett Rank", "Referee", 7], ["Justin Kea", "Referee", 36], ["Scott Cherrey", "Linesman", 50], ["Chris Martenet", "Linesman", 78]],
 "buffalo-sabres-anaheim-ducks-2026-12-12": [["Thomas John Luxmore", "Referee", 21], ["Stephen Hiff", "Referee", 33], ["Brandon Grillo", "Linesman", 75], ["Mark Shewchyk", "Linesman", 92]],
 "buffalo-sabres-calgary-flames-2026-12-15": [["Kyle Rehman", "Referee", 10], ["Liam Maaskant", "Referee", 45], ["Kilian McNamara", "Linesman", 93], ["David Brisebois", "Linesman", 96]],
+"buffalo-sabres-detroit-red-wings-2026-12-28": [["Carter Sandlak", "Referee", 29], ["Kendrick Nicholson", "Referee", 30], ["Anthony Lapointe", "Linesman", 63], ["Devin Berg", "Linesman", 87]],
 "buffalo-sabres-los-angeles-kings-2026-12-20": [["Jon McIsaac", "Referee", 2], ["Morgan MacPhee", "Referee", 43], ["CJ Murray", "Linesman", 68], ["Jeremy Faucher", "Linesman", 97]],
 "buffalo-sabres-montreal-canadiens-2026-12-18": [["Frederick L'Ecuyer", "Referee", 17], ["Brandon Blandina", "Referee", 39], ["CJ Murray", "Linesman", 68], ["Jeremy Faucher", "Linesman", 97]],
 "buffalo-sabres-new-jersey-devils-2026-12-26": [["Peter MacDougall", "Referee", 38], ["Alex Lepkowski", "Referee", 44], ["Dylan Blujus", "Linesman", 57], ["James Tobias", "Linesman", 61]],
@@ -17,6 +18,7 @@ const OFFICIALS = {
 "carolina-hurricanes-boston-bruins-2026-12-13": [["Jon McIsaac", "Referee", 2], ["Michael Markovic", "Referee", 31], ["Shandor Alphonso", "Linesman", 52], ["Ryan Jackson", "Linesman", 84]],
 "carolina-hurricanes-new-york-islanders-2026-12-11": [["Tom Chmielewski", "Referee", 18], ["Ben Betker", "Referee", 42], ["Andrew Smith", "Linesman", 51], ["Julien Fournier", "Linesman", 56]],
 "carolina-hurricanes-pittsburgh-penguins-2026-12-26": [["Frederick L'Ecuyer", "Referee", 17], ["Beau Halkidis", "Referee", 22], ["Onni Hautamaeki", "Linesman", 62], ["Tommy Hughes", "Linesman", 65]],
+"carolina-hurricanes-tampa-bay-lightning-2026-12-28": [["Chris Rooney", "Referee", 5], ["Furman South", "Referee", 13], ["Tommy Hughes", "Linesman", 65], ["Chris Martenet", "Linesman", 78]],
 "chicago-blackhawks-ottawa-senators-2026-12-20": [["Chris Schlenker", "Referee", 3], ["Kelly Sutherland", "Referee", 11], ["Andrew Smith", "Linesman", 51], ["Jesse Marquis", "Linesman", 86]],
 "chicago-blackhawks-philadelphia-flyers-2026-12-27": [["Brandon Blandina", "Referee", 39], ["Mike Sullivan", "Referee", 47], ["Shandor Alphonso", "Linesman", 52], ["Travis Gawryletz", "Linesman", 67]],
 "chicago-blackhawks-utah-mammoth-2026-12-12": [["Furman South", "Referee", 13], ["Brandon Blandina", "Referee", 39], ["CJ Murray", "Linesman", 68], ["Chris Martenet", "Linesman", 78]],
@@ -43,6 +45,7 @@ const OFFICIALS = {
 "edmonton-oilers-dallas-stars-2026-12-17": [["Cody Beach", "Referee", 12], ["Graham Skilliter", "Referee", 24], ["Trent Knorr", "Linesman", 74], ["Travis Toomey", "Linesman", 90]],
 "edmonton-oilers-utah-mammoth-2026-12-19": [["Corey Syvret", "Referee", 23], ["Stephen Hiff", "Referee", 33], ["Trent Knorr", "Linesman", 74], ["Mark Shewchyk", "Linesman", 92]],
 "florida-panthers-calgary-flames-2026-12-19": [["Gord Dwyer", "Referee", 19], ["Michael Markovic", "Referee", 31], ["Kyle Flemington", "Linesman", 55], ["Tyson Baker", "Linesman", 88]],
+"florida-panthers-nashville-predators-2026-12-28": [["Frederick L'Ecuyer", "Referee", 17], ["Jake Brenk", "Referee", 26], ["Ben O'Quinn", "Linesman", 91], ["Jeremy Faucher", "Linesman", 97]],
 "florida-panthers-st-louis-blues-2026-12-21": [["Francois St-Laurent", "Referee", 8], ["Gord Dwyer", "Referee", 19], ["Julien Fournier", "Linesman", 56], ["Kilian McNamara", "Linesman", 93]],
 "florida-panthers-tampa-bay-lightning-2026-12-26": [["Jean Hebert", "Referee", 15], ["Thomas John Luxmore", "Referee", 21], ["Julien Fournier", "Linesman", 56], ["Kilian McNamara", "Linesman", 93]],
 "los-angeles-kings-utah-mammoth-2026-12-26": [["Trevor Hanson", "Referee", 14], ["Brandon Schrader", "Referee", 34], ["Ryan Gibbons", "Linesman", 58], ["Brandon Gawryletz", "Linesman", 64]],
@@ -107,7 +110,9 @@ const OFFICIALS = {
 "vegas-golden-knights-san-jose-sharks-2026-12-16": [["Wes McCauley", "Referee", 4], ["Eric Furlatt", "Referee", 27], ["Libor Suchanek", "Linesman", 60], ["Brandon Gawryletz", "Linesman", 64]],
 "washington-capitals-columbus-blue-jackets-2026-12-26": [["Jon McIsaac", "Referee", 2], ["Kelly Sutherland", "Referee", 11], ["Libor Suchanek", "Linesman", 60], ["Jeremy Faucher", "Linesman", 97]],
 "washington-capitals-detroit-red-wings-2026-12-17": [["Tom Chmielewski", "Referee", 18], ["Carter Sandlak", "Referee", 29], ["Julien Fournier", "Linesman", 56], ["Shawn Oliver", "Linesman", 66]],
+"washington-capitals-edmonton-oilers-2026-12-28": [["Francois St-Laurent", "Referee", 8], ["Alex Lepkowski", "Referee", 44], ["Kilian McNamara", "Linesman", 93], ["Dan Kelly", "Linesman", 98]],
 "washington-capitals-st-louis-blues-2026-12-19": [["Chris Rooney", "Referee", 5], ["Justin Kea", "Referee", 36], ["James Tobias", "Linesman", 61], ["Matt MacPherson", "Linesman", 83]],
 "winnipeg-jets-dallas-stars-2026-12-19": [["Pierre Lambert", "Referee", 25], ["Alex Lepkowski", "Referee", 44], ["Joe Mahon", "Linesman", 89], ["David Brisebois", "Linesman", 96]],
-"winnipeg-jets-dallas-stars-2026-12-20": [["Corey Syvret", "Referee", 23], ["Pierre Lambert", "Referee", 25], ["Joe Mahon", "Linesman", 89], ["David Brisebois", "Linesman", 96]]
+"winnipeg-jets-dallas-stars-2026-12-20": [["Corey Syvret", "Referee", 23], ["Pierre Lambert", "Referee", 25], ["Joe Mahon", "Linesman", 89], ["David Brisebois", "Linesman", 96]],
+"winnipeg-jets-san-jose-sharks-2026-12-28": [["Garrett Rank", "Referee", 7], ["Justin Kea", "Referee", 36], ["Brandon Grillo", "Linesman", 75], ["Tyson Baker", "Linesman", 88]]
 };
