@@ -203,5 +203,7 @@ const TRACK_RESULTS = [
   {"id": "sacramento-kings-utah-jazz-2026-12-27", "h": 117, "a": 122, "scorers": ["Darius Acuff Jr."]},
   {"id": "columbus-blue-jackets-edmonton-oilers-2026-12-27", "h": 3, "a": 4, "scorers": ["Vasily Podkolzin", "Matthew Knies", "Cole Sillinger", "Owen Michaels", "Connor McDavid"]},
   {"id": "miami-heat-charlotte-hornets-2026-12-27", "h": 123, "a": 129, "scorers": ["Brandon Miller"]},
-  {"id": "new-york-knicks-brooklyn-nets-2026-12-27", "h": 115, "a": 106, "scorers": ["Jalen Brunson"]}
+  {"id": "new-york-knicks-brooklyn-nets-2026-12-27", "h": 115, "a": 106, "scorers": ["Jalen Brunson"]},
+  {"id": "detroit-pistons-portland-trail-blazers-2026-12-27", "h": 104, "a": 97, "scorers": ["Toumani Camara"]},
+  {"id": "san-antonio-spurs-atlanta-hawks-2026-12-27", "h": 132, "a": 96, "scorers": ["Dylan Harper"]}
 ];
