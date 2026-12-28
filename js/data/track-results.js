@@ -213,5 +213,6 @@ const TRACK_RESULTS = [
   {"id": "anaheim-ducks-colorado-avalanche-2026-12-27", "h": 4, "a": 3, "scorers": ["Mikael Granlund", "Nathan MacKinnon", "Tristan Luneau", "Brock Nelson", "Leo Carlsson", "Cutter Gauthier"]},
   {"id": "golden-state-warriors-minnesota-timberwolves-2026-12-27", "h": 105, "a": 104, "scorers": ["Yaxel Lendeborg"]},
   {"id": "la-clippers-philadelphia-76ers-2026-12-27", "h": 117, "a": 119, "scorers": ["Tyrese Maxey"]},
-  {"id": "los-angeles-lakers-memphis-grizzlies-2026-12-27", "h": 110, "a": 98, "scorers": ["Austin Reaves"]}
+  {"id": "los-angeles-lakers-memphis-grizzlies-2026-12-27", "h": 110, "a": 98, "scorers": ["Austin Reaves"]},
+  {"id": "minnesota-wild-vegas-golden-knights-2026-12-28", "h": 4, "a": 3, "scorers": ["Marcus Foligno", "Rieger Lorenz", "Mark Stone", "Maxim Shabanov", "William Karlsson", "Braeden Bowman", "Matt Boldy"]}
 ];
