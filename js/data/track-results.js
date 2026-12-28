@@ -200,5 +200,8 @@ const TRACK_RESULTS = [
   {"id": "st-louis-blues-new-york-rangers-2026-12-27", "h": 2, "a": 4, "scorers": ["Scott Morrow", "Pavel Dorofeyev", "Aleksanteri Kaskimaki", "Alexis Lafrenière", "Pius Suter", "J.T. Miller"]},
   {"id": "cleveland-cavaliers-washington-wizards-2026-12-27", "h": 123, "a": 104, "scorers": ["Donovan Mitchell"]},
   {"id": "orlando-magic-milwaukee-bucks-2026-12-27", "h": 113, "a": 92, "scorers": ["Kevin Porter Jr."]},
-  {"id": "sacramento-kings-utah-jazz-2026-12-27", "h": 117, "a": 122, "scorers": ["Darius Acuff Jr."]}
+  {"id": "sacramento-kings-utah-jazz-2026-12-27", "h": 117, "a": 122, "scorers": ["Darius Acuff Jr."]},
+  {"id": "columbus-blue-jackets-edmonton-oilers-2026-12-27", "h": 3, "a": 4, "scorers": ["Vasily Podkolzin", "Matthew Knies", "Cole Sillinger", "Owen Michaels", "Connor McDavid"]},
+  {"id": "miami-heat-charlotte-hornets-2026-12-27", "h": 123, "a": 129, "scorers": ["Brandon Miller"]},
+  {"id": "new-york-knicks-brooklyn-nets-2026-12-27", "h": 115, "a": 106, "scorers": ["Jalen Brunson"]}
 ];

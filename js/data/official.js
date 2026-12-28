@@ -7093,6 +7093,61 @@ const OFFICIAL = {
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:00:00.000Z"
  },
+ "washington-capitals-edmonton-oilers-2026-12-28": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Washington Capitals win",
+   "away": "Edmonton Oilers win"
+  },
+  "proj": {
+   "home": 0.731,
+   "away": 0.269
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.497,
+   "away": -1.008
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "phrase",
+    "doy",
+    "teamdate",
+    "chain",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag"
+   ],
+   "away": [
+    "name",
+    "datec",
+    "sky",
+    "num",
+    "bday",
+    "ev_hist",
+    "ev_sport",
+    "ev_hol",
+    "club"
+   ]
+  },
+  "scorePick": "5-4",
+  "scorer": "Ryan Leonard",
+  "solid": [],
+  "at": "2026-12-28T02:01:18Z",
+  "kick": "2026-12-29T00:00:00.000Z"
+ },
  "washington-capitals-st-louis-blues-2026-12-19": {
   "outs": [
    "home",

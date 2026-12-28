@@ -259,16 +259,19 @@ const TRACK_RESULTS = [
   {"id": "st-louis-blues-new-york-rangers-2026-12-27", "h": 2, "a": 4, "scorers": ["Scott Morrow", "Pavel Dorofeyev", "Aleksanteri Kaskimaki", "Alexis Lafrenière", "Pius Suter", "J.T. Miller"]},
   {"id": "cleveland-cavaliers-washington-wizards-2026-12-27", "h": 123, "a": 104, "scorers": ["Donovan Mitchell"]},
   {"id": "orlando-magic-milwaukee-bucks-2026-12-27", "h": 113, "a": 92, "scorers": ["Kevin Porter Jr."]},
-  {"id": "sacramento-kings-utah-jazz-2026-12-27", "h": 117, "a": 122, "scorers": ["Darius Acuff Jr."]}
+  {"id": "sacramento-kings-utah-jazz-2026-12-27", "h": 117, "a": 122, "scorers": ["Darius Acuff Jr."]},
+  {"id": "columbus-blue-jackets-edmonton-oilers-2026-12-27", "h": 3, "a": 4, "scorers": ["Vasily Podkolzin", "Matthew Knies", "Cole Sillinger", "Owen Michaels", "Connor McDavid"]},
+  {"id": "miami-heat-charlotte-hornets-2026-12-27", "h": 123, "a": 129, "scorers": ["Brandon Miller"]},
+  {"id": "new-york-knicks-brooklyn-nets-2026-12-27", "h": 115, "a": 106, "scorers": ["Jalen Brunson"]}
 ];
 ;
 /* js/data/strong.js */
 /* Strong winner (NHL), written by tools/strong.py: p = the home team's share, at = when it was saved (null: worked out later). */
 const SW_DATA = {
  "season": {
-  "n": 80,
-  "k": 61,
-  "games": 613
+  "n": 81,
+  "k": 62,
+  "games": 614
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -1380,7 +1383,7 @@ const MATCH_FACTS = {
 "colorado-avalanche-utah-mammoth-2026-12-14": {"no": 534, "goals": [["1 06:27", "away", "Dmitri Simashev", 26, 8], ["2 13:21", "away", "Dmitri Simashev", 26, 9], ["2 15:54", "home", "Devon Toews", 7, 11], ["3 14:10", "home", "Brock Nelson", 11, 13], ["4 01:39", "away", "Dylan Guenther", 11, 10]]},
 "colorado-avalanche-washington-capitals-2026-12-12": {"no": 524, "goals": [["2 03:58", "away", "Ilya Protas", 62, 5], ["3 11:35", "away", "Tom Wilson", 43, 5]]},
 "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {"no": 541, "goals": [["1 03:11", "away", "Jackson Blake", 53, 13], ["1 07:02", "away", "Nikolaj Ehlers", 27, 7], ["1 08:31", "home", "Damon Severson", 78, 4], ["1 08:53", "away", "Jaccob Slavin", 74, 3], ["1 16:04", "away", "Logan Stankoven", 22, 13], ["1 17:57", "home", "Luca Del Bel Belluz", 93, 5], ["2 02:53", "away", "K'Andre Miller", 19, 2], ["2 11:53", "away", "Seth Jarvis", 24, 5], ["3 00:58", "away", "Sebastian Aho", 20, 18], ["3 19:03", "away", "Jackson Blake", 53, 14]]},
-"columbus-blue-jackets-edmonton-oilers-2026-12-27": {"no": 613},
+"columbus-blue-jackets-edmonton-oilers-2026-12-27": {"no": 613, "goals": [["1 00:26", "away", "Vasily Podkolzin", 92, 18], ["1 18:01", "home", "Matthew Knies", 89, 12], ["3 03:17", "away", "Vasily Podkolzin", 92, 19], ["3 03:51", "home", "Cole Sillinger", 4, 9], ["3 11:31", "away", "Owen Michaels", 43, 5], ["3 19:21", "home", "Matthew Knies", 89, 13], ["4 01:21", "away", "Connor McDavid", 97, 27]]},
 "columbus-blue-jackets-los-angeles-kings-2026-12-19": {"no": 572, "goals": [["1 03:28", "away", "Alex Laferriere", 14, 12], ["1 10:03", "away", "Alex Laferriere", 14, 13], ["1 19:57", "home", "Denton Mateychuk", 5, 5], ["2 16:14", "away", "Alex Laferriere", 14, 14], ["3 01:46", "home", "Adam Fantilli", 19, 10], ["3 03:05", "away", "Alex Turcotte", 15, 3], ["3 03:46", "home", "Damon Severson", 78, 5], ["3 09:08", "home", "Charlie Coyle", 3, 10], ["3 13:01", "away", "Mikey Anderson", 44, 3], ["3 15:01", "home", "Cole Sillinger", 4, 7]]},
 "columbus-blue-jackets-montreal-canadiens-2026-12-12": {"no": 515, "goals": [["1 05:37", "away", "Cole Caufield", 13, 13], ["1 09:06", "home", "Matthew Knies", 89, 9], ["1 11:01", "away", "Juraj Slafkovsky", 20, 6], ["3 04:50", "away", "Zachary Bolduc", 76, 8], ["3 09:22", "away", "Dylan Larkin", 89, 5], ["3 17:16", "away", "Phillip Danault", 24, 4], ["3 19:23", "home", "Isac Lundestrom", 21, 2]]},
 "columbus-blue-jackets-montreal-canadiens-2026-12-22": {"no": 594, "goals": [["1 19:35", "away", "Dylan Larkin", 89, 8], ["2 01:04", "home", "Cole Sillinger", 4, 8], ["2 02:25", "away", "Jake Evans", 71, 5], ["2 08:39", "home", "Ivan Provorov", 9, 3], ["2 12:52", "home", "Matthew Knies", 89, 11], ["3 02:20", "away", "Zachary Bolduc", 76, 9], ["4 02:11", "home", "Charlie Coyle", 3, 11]]},
@@ -1508,6 +1511,7 @@ const MATCH_FACTS = {
 "venezia-monza-2026-12-20": {"goals": [["21", "home", "Akor Adams", 45, null], ["28", "away", "Ebenezer Akinsanmiro", 14, null], ["63", "away", "Gustavo Varela", 9, null]]},
 "washington-capitals-columbus-blue-jackets-2026-12-26": {"no": 605, "goals": [["1 01:41", "home", "Alex Tuch", 89, 17], ["1 02:39", "away", "Damon Severson", 78, 6], ["1 06:28", "away", "Kent Johnson", 91, 12], ["1 11:23", "away", "Luca Del Bel Belluz", 93, 7], ["2 06:04", "home", "Rasmus Sandin", 38, 1], ["2 08:59", "home", "Alex Tuch", 89, 18], ["2 12:17", "home", "Alex Tuch", 89, 19], ["2 14:53", "home", "Aliaksei Protas", 21, 5], ["3 13:09", "away", "Kent Johnson", 91, 13], ["3 18:26", "home", "Rasmus Sandin", 38, 2]]},
 "washington-capitals-detroit-red-wings-2026-12-17": {"no": 555, "goals": [["1 01:18", "away", "Alex DeBrincat", 93, 12], ["1 03:25", "away", "Lucas Raymond", 23, 13], ["2 07:26", "home", "Jordan Kyrou", 25, 6], ["3 07:03", "away", "Michael Brandsegg-Nygard", 28, 6], ["3 16:21", "away", "Marco Kasper", 92, 2]]},
+"washington-capitals-edmonton-oilers-2026-12-28": {"no": 622},
 "washington-capitals-st-louis-blues-2026-12-19": {"no": 571, "goals": [["2 02:29", "away", "Connor McMichael", 77, 4], ["2 06:59", "home", "Dylan Strome", 17, 8], ["3 00:49", "away", "Robert Thomas", 18, 7], ["3 13:08", "home", "Ryan Leonard", 9, 13], ["3 16:50", "away", "Dylan Holloway", 81, 12], ["3 18:24", "away", "Aleksanteri Kaskimaki", 41, 3], ["3 18:58", "away", "Alexey Toropchenko", 13, 2]]},
 "winnipeg-jets-dallas-stars-2026-12-19": {"no": 574, "goals": [["1 06:04", "away", "Wyatt Johnston", 53, 14], ["1 12:17", "home", "Morgan Barron", 36, 10], ["2 09:20", "home", "Kyle Connor", 81, 26], ["2 10:11", "home", "Alex Iafallo", 9, 7], ["3 06:41", "away", "Wyatt Johnston", 53, 15], ["3 18:26", "home", "Gabriel Vilardi", 13, 8]]},
 "winnipeg-jets-dallas-stars-2026-12-20": {"no": 580, "goals": [["1 09:54", "away", "Jamie Benn", 14, 7], ["1 14:15", "away", "Sam Steel", 18, 2], ["2 13:25", "away", "Colin Blackwell", 15, 1], ["2 17:31", "home", "Cole Perfetti", 91, 12], ["3 04:46", "away", "Jamie Benn", 14, 8], ["3 05:47", "home", "Viggo Bjorck", 61, 3], ["3 18:08", "away", "Wyatt Johnston", 53, 16], ["3 19:09", "home", "Adam Lowry", 17, 8]]},
@@ -8750,6 +8754,61 @@ const OFFICIAL = {
   ],
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:00:00.000Z"
+ },
+ "washington-capitals-edmonton-oilers-2026-12-28": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Washington Capitals win",
+   "away": "Edmonton Oilers win"
+  },
+  "proj": {
+   "home": 0.731,
+   "away": 0.269
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.497,
+   "away": -1.008
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "phrase",
+    "doy",
+    "teamdate",
+    "chain",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag"
+   ],
+   "away": [
+    "name",
+    "datec",
+    "sky",
+    "num",
+    "bday",
+    "ev_hist",
+    "ev_sport",
+    "ev_hol",
+    "club"
+   ]
+  },
+  "scorePick": "5-4",
+  "scorer": "Ryan Leonard",
+  "solid": [],
+  "at": "2026-12-28T02:01:18Z",
+  "kick": "2026-12-29T00:00:00.000Z"
  },
  "washington-capitals-st-louis-blues-2026-12-19": {
   "outs": [
