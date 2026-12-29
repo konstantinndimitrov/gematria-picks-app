@@ -226,5 +226,6 @@ const TRACK_RESULTS = [
   {"id": "vancouver-canucks-los-angeles-kings-2026-12-28", "h": 2, "a": 3, "scorers": ["Artemi Panarin", "Liam Ohgren", "Drew O'Connor", "Adrian Kempe", "Drew Doughty"]},
   {"id": "denver-nuggets-minnesota-timberwolves-2026-12-28", "h": 101, "a": 113, "scorers": ["Nikola Jokic"]},
   {"id": "hull-leeds-2026-12-29", "h": 0, "a": 5, "scorers": ["Dominic Calvert-Lewin", "James Justin", "Nico Elvedi", "Anton Stach"]},
-  {"id": "tottenham-brighton-2026-12-29", "h": 1, "a": 1, "scorers": ["Omar Marmoush", "Charalambos Kostoulas"]}
+  {"id": "tottenham-brighton-2026-12-29", "h": 1, "a": 1, "scorers": ["Omar Marmoush", "Charalambos Kostoulas"]},
+  {"id": "everton-manchester-city-2026-12-29", "h": 0, "a": 0, "scorers": []}
 ];

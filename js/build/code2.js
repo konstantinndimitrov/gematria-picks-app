@@ -285,7 +285,8 @@ const TRACK_RESULTS = [
   {"id": "vancouver-canucks-los-angeles-kings-2026-12-28", "h": 2, "a": 3, "scorers": ["Artemi Panarin", "Liam Ohgren", "Drew O'Connor", "Adrian Kempe", "Drew Doughty"]},
   {"id": "denver-nuggets-minnesota-timberwolves-2026-12-28", "h": 101, "a": 113, "scorers": ["Nikola Jokic"]},
   {"id": "hull-leeds-2026-12-29", "h": 0, "a": 5, "scorers": ["Dominic Calvert-Lewin", "James Justin", "Nico Elvedi", "Anton Stach"]},
-  {"id": "tottenham-brighton-2026-12-29", "h": 1, "a": 1, "scorers": ["Omar Marmoush", "Charalambos Kostoulas"]}
+  {"id": "tottenham-brighton-2026-12-29", "h": 1, "a": 1, "scorers": ["Omar Marmoush", "Charalambos Kostoulas"]},
+  {"id": "everton-manchester-city-2026-12-29", "h": 0, "a": 0, "scorers": []}
 ];
 ;
 /* js/data/strong.js */
@@ -1535,6 +1536,7 @@ const MATCH_FACTS = {
 "edmonton-oilers-dallas-stars-2026-12-17": {"no": 557, "goals": [["1 06:41", "home", "Leon Draisaitl", 29, 30], ["1 16:25", "home", "Owen Michaels", 43, 4], ["2 00:49", "home", "Leon Draisaitl", 29, 31], ["3 02:05", "home", "Connor McDavid", 97, 23], ["3 03:54", "away", "Jason Robertson", 21, 18], ["3 16:20", "home", "Connor McDavid", 97, 24]]},
 "edmonton-oilers-utah-mammoth-2026-12-19": {"no": 569, "goals": [["1 08:25", "home", "Mathieu Joseph", 21, 7], ["2 17:16", "home", "Evan Bouchard", 2, 14], ["3 04:20", "away", "John Marino", 6, 3], ["3 12:36", "away", "John Marino", 6, 4], ["4 00:47", "home", "Connor McDavid", 97, 25]]},
 "everton-liverpool-2026-11-29": {"goals": [["5", "away", "Dominik Szoboszlai", 8, null], ["25", "home", "Jeremie Frimpong (own goal)", 30, null]]},
+"everton-manchester-city-2026-12-29": {"goals": []},
 "everton-sunderland-2026-12-26": {"goals": [["41", "away", "Nilson Angulo", 10, null], ["70", "away", "Noah Sadiki", 27, null]]},
 "feyenoord-rotterdam-fc-twente-2026-12-20": {"goals": [["9", "home", "Gjivai Zechiel", 8, null], ["55", "away", "Daouda Weidmann", 8, null], ["65", "away", "Daouda Weidmann", 8, null], ["71", "away", "Younes Taha", 10, null], ["77", "away", "Kristian Hlynsson", 14, null]]},
 "fiorentina-bologna-2026-12-20": {"goals": [["12", "home", "Mateo Pellegrino", 32, null], ["51", "away", "Matteo Darmian", 36, null], ["66", "away", "Roberto Piccoli", 91, null], ["87", "away", "Jens Odgaard", 21, null]]},
