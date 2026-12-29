@@ -1757,7 +1757,7 @@ const COACH_COUNTS = {
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 4,
+ "v": 5,
  "log": [
   {
    "v": 1,
@@ -1790,6 +1790,15 @@ const RULES = {
    "won": 236,
    "lost": 174,
    "why": "The user asked for it. In three NHL seasons it changes 410 picks: the old ones were right 174 times, the new ones 236, better in each season"
+  },
+  {
+   "v": 5,
+   "date": "2026-12-29",
+   "what": "NHL and NBA: links weighed in the user's order: last meetings, then team names, then the start of the season; dates, theme phrases and events count little; records and all-time wins above points",
+   "test": "NO PROOF",
+   "won": 530,
+   "lost": 495,
+   "why": "The user chose the order pair by pair and asked for the picks to follow it. In three NHL seasons 530 games won back and 495 lost, slightly ahead in each season but not proof; there is no NBA season to test on"
   }
  ]
 };
@@ -12845,7 +12854,9 @@ const mFold = x => String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCas
 const mPts = m => m.str?.v ?? m.sc?.pts ?? 0; // the strength the decode itself uses (record = date and own-name boosts included)
 const mHits = m => (m.sc?.hits || []);
 const mLate = m => mHits(m).length > 0 && S.set.lateCA !== false && mHits(m).every(h => h.late); // stands only on a coach or the arena: listed last
-const mByPts = ms => [...ms].sort((a, b) => mLate(a) - mLate(b) || mPts(b) - mPts(a));
+// NHL and NBA (hits carry src, the user's order of links): the line with the best single link first; elsewhere the line with the most strength
+const mTop = m => mHits(m)[0]?.src != null ? mHits(m)[0].wt * (m.e.share ?? 1) : mPts(m);
+const mByPts = ms => [...ms].sort((a, b) => mLate(a) - mLate(b) || mTop(b) - mTop(a) || mPts(b) - mPts(a));
 const mHitTxt = h => esc(h.t) + (h.chain?.length ? ` <span class="ms-step">${h.chain.map(esc).join(', ')}</span>` : '');
 // a link = the entry's number plus the reason it matched; the same link can be counted for two outcomes
 const mSig = m => m.e.n + '|' + (mHits(m)[0]?.key || mHits(m)[0]?.t || '');
@@ -13288,7 +13299,7 @@ function labFromX(X) {
   const f = { outs, lean: (X.saved ? X.now : X).clear || null, top: outs.reduce((a, b) => O[b].proj > O[a].proj ? b : a), p: {}, b: {}, t: {}, u: {}, m: {}, c: {} };
   for (const o of outs) {
     const x = O[o], others = outs.filter(k => k !== o);
-    f.p[o] = Math.round(x.proj * 1000) / 1000; f.b[o] = r1(mPts(mByPts(x.matches)[0] || {})); f.t[o] = r1(x.score); f.m[o] = [x.matched, x.total];
+    f.p[o] = Math.round(x.proj * 1000) / 1000; f.b[o] = r1(Math.max(0, ...x.matches.map(mPts))); f.t[o] = r1(x.score); f.m[o] = [x.matched, x.total];
     f.u[o] = r1(x.matches.filter(m => !others.some(k => sig[k].has(mSig(m)))).reduce((s, m) => s + mPts(m), 0));
     f.c[o] = Object.fromEntries(Object.entries(mCats(x)).filter(([, v]) => v >= 0.05).map(([k, v]) => [k, r1(v)]));
   }
