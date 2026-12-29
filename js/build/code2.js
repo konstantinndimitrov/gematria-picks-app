@@ -277,7 +277,8 @@ const TRACK_RESULTS = [
   {"id": "buffalo-sabres-detroit-red-wings-2026-12-28", "h": 2, "a": 6, "scorers": ["Tage Thompson", "Lucas Raymond", "Marco Kasper", "Emmitt Finnie", "Zach Benson", "Andrew Copp"]},
   {"id": "carolina-hurricanes-tampa-bay-lightning-2026-12-28", "h": 6, "a": 2, "scorers": ["Eric Robinson", "Sebastian Aho", "Taylor Hall", "K'Andre Miller", "Jalen Chatfield", "Anthony Cirelli", "Lucas Mercuri", "Seth Jarvis"]},
   {"id": "washington-capitals-edmonton-oilers-2026-12-28", "h": 4, "a": 2, "scorers": ["Connor McDavid", "Ilya Protas", "Evan Bouchard", "Anthony Beauvillier", "Jakob Chychrun", "Aliaksei Protas"]},
-  {"id": "winnipeg-jets-san-jose-sharks-2026-12-28", "h": 0, "a": 5, "scorers": ["Mason Marchment", "Will Smith", "Dmitry Orlov", "Macklin Celebrini", "Tyler Toffoli"]}
+  {"id": "winnipeg-jets-san-jose-sharks-2026-12-28", "h": 0, "a": 5, "scorers": ["Mason Marchment", "Will Smith", "Dmitry Orlov", "Macklin Celebrini", "Tyler Toffoli"]},
+  {"id": "florida-panthers-nashville-predators-2026-12-28", "h": 3, "a": 2, "scorers": ["Roman Josi", "Aleksander Barkov", "Niko Mikkola", "Jack Drury", "Anton Lundell"]}
 ];
 ;
 /* js/data/strong.js */
@@ -286,7 +287,7 @@ const SW_DATA = {
  "season": {
   "n": 82,
   "k": 63,
-  "games": 623
+  "games": 624
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -1441,6 +1442,7 @@ const MATCH_FACTS = {
 "buffalo-sabres-los-angeles-kings-2026-12-20": {"no": 579, "goals": [["1 03:43", "home", "Josh Doan", 91, 6], ["1 08:17", "away", "Mats Zuccarello", 36, 6], ["2 12:45", "home", "Rasmus Dahlin", 26, 9], ["3 05:17", "home", "Zach Benson", 6, 11], ["3 05:34", "away", "Kevin Fiala", 22, 4], ["3 18:55", "home", "Zach Benson", 6, 12], ["3 19:44", "home", "Josh Doan", 91, 7]]},
 "buffalo-sabres-montreal-canadiens-2026-12-18": {"no": 559, "goals": [["2 01:08", "away", "Nick Suzuki", 14, 13], ["2 04:24", "away", "Cole Caufield", 13, 14], ["2 17:40", "home", "Jack Quinn", 22, 18], ["3 08:01", "away", "Oliver Kapanen", 91, 7], ["3 10:29", "home", "Zach Metsa", 73, 1], ["3 19:00", "home", "Tage Thompson", 72, 21], ["4 00:13", "home", "Zach Benson", 6, 10]]},
 "buffalo-sabres-new-jersey-devils-2026-12-26": {"no": 603, "goals": [["1 15:19", "home", "Tage Thompson", 72, 22], ["1 15:30", "home", "Josh Doan", 91, 9], ["2 05:19", "away", "Arseny Gritsyuk", 81, 16], ["3 02:57", "home", "Josh Doan", 91, 10], ["3 12:41", "home", "Beck Malenstyn", 29, 3], ["3 14:53", "home", "Tage Thompson", 72, 23]]},
+"calgary-flames-san-jose-sharks-2026-12-29": {"no": 632},
 "calgary-flames-vancouver-canucks-2026-12-26": {"no": 609, "goals": [["2 11:19", "away", "Brock Boeser", 6, 10], ["2 16:22", "home", "Simon Nemec", 71, 4], ["3 13:35", "home", "Jake Middleton", 55, 5]]},
 "carolina-hurricanes-boston-bruins-2026-12-13": {"no": 527, "goals": [["1 01:45", "home", "Jordan Staal", 11, 2], ["1 15:49", "away", "Marat Khusnutdinov", 92, 5], ["2 06:03", "home", "William Carrier", 28, 3], ["2 18:17", "home", "Jackson Blake", 53, 12], ["3 11:13", "home", "Logan Stankoven", 22, 12]]},
 "carolina-hurricanes-new-york-islanders-2026-12-11": {"no": 512, "goals": [["1 01:31", "home", "Andrei Svechnikov", 37, 15], ["1 08:01", "away", "Bo Horvat", 14, 11], ["2 19:17", "away", "Ondrej Palat", 81, 5], ["3 01:28", "home", "Seth Jarvis", 24, 4], ["4 00:56", "home", "Sebastian Aho", 20, 17]]},
@@ -1486,7 +1488,7 @@ const MATCH_FACTS = {
 "feyenoord-rotterdam-fc-twente-2026-12-20": {"goals": [["9", "home", "Gjivai Zechiel", 8, null], ["55", "away", "Daouda Weidmann", 8, null], ["65", "away", "Daouda Weidmann", 8, null], ["71", "away", "Younes Taha", 10, null], ["77", "away", "Kristian Hlynsson", 14, null]]},
 "fiorentina-bologna-2026-12-20": {"goals": [["12", "home", "Mateo Pellegrino", 32, null], ["51", "away", "Matteo Darmian", 36, null], ["66", "away", "Roberto Piccoli", 91, null], ["87", "away", "Jens Odgaard", 21, null]]},
 "florida-panthers-calgary-flames-2026-12-19": {"no": 568, "goals": [["1 04:18", "home", "Matthew Tkachuk", 19, 9], ["1 15:21", "home", "Carter Verhaeghe", 23, 14], ["1 17:13", "home", "Sam Reinhart", 13, 16], ["2 01:59", "away", "Matvei Gridin", 92, 7], ["2 13:17", "home", "Seth Jones", 3, 7]]},
-"florida-panthers-nashville-predators-2026-12-28": {"no": 621},
+"florida-panthers-nashville-predators-2026-12-28": {"no": 621, "goals": [["2 11:35", "away", "Roman Josi", 59, 9], ["2 16:11", "home", "Aleksander Barkov", 16, 5], ["3 01:17", "home", "Niko Mikkola", 77, 4], ["3 11:04", "away", "Jack Drury", 18, 5], ["4 02:44", "home", "Anton Lundell", 15, 11]]},
 "florida-panthers-st-louis-blues-2026-12-21": {"no": 586, "goals": [["1 06:07", "away", "Pavel Buchnevich", 89, 8], ["1 08:13", "home", "Matthew Tkachuk", 19, 10], ["1 16:37", "home", "Gustav Forsling", 42, 4], ["1 18:05", "away", "Dylan Holloway", 81, 13], ["1 19:14", "away", "Jake Neighbours", 63, 10], ["2 08:09", "away", "Jimmy Snuggerud", 21, 21], ["2 13:13", "home", "Sam Reinhart", 13, 17], ["2 19:18", "home", "Aleksander Barkov", 16, 4], ["3 02:06", "home", "Carter Verhaeghe", 23, 15], ["3 05:01", "away", "Robert Thomas", 18, 8], ["3 15:52", "away", "Connor McMichael", 77, 5], ["3 17:56", "away", "Colton Parayko", 55, 5]]},
 "florida-panthers-tampa-bay-lightning-2026-12-26": {"no": 601, "goals": [["1 18:18", "home", "Sam Reinhart", 13, 18], ["2 00:37", "home", "Brady Tkachuk", 8, 18], ["2 11:40", "home", "Carter Verhaeghe", 23, 16], ["2 17:52", "away", "John Carlson", 74, 9], ["3 05:41", "home", "Brad Marchand", 63, 3]]},
 "forest-chelsea-2026-11-27": {"goals": [["5", "home", "Igor Jesus", 11, null], ["51", "home", "Morgan Gibbs-White", 10, null], ["54", "away", "Emmanuel Emegha", 22, null], ["72", "home", "Morgan Gibbs-White", 10, null], ["89", "away", "Emmanuel Emegha", 22, null]]},
@@ -1538,6 +1540,7 @@ const MATCH_FACTS = {
 "new-york-islanders-new-york-rangers-2026-12-20": {"no": 582, "goals": [["1 04:11", "away", "Gabe Perreault", 94, 8], ["2 03:53", "away", "Alexis Lafreniere", 13, 15], ["2 06:06", "home", "Matthew Schaefer", 48, 10], ["2 09:24", "home", "Quinn Finley", 12, 2], ["3 00:36", "home", "Jean-Gabriel Pageau", 44, 4], ["3 18:15", "away", "Alexis Lafreniere", 13, 16], ["4 01:47", "home", "Matthew Schaefer", 48, 11]]},
 "new-york-islanders-ottawa-senators-2026-12-27": {"no": 617, "goals": [["1 06:35", "away", "Andre Burakovsky", 95, 3], ["2 01:25", "home", "Quinn Finley", 12, 4], ["2 08:57", "home", "Kyle MacLean", 32, 2]]},
 "new-york-rangers-columbus-blue-jackets-2026-12-13": {"no": 528, "goals": [["1 04:36", "away", "Luca Del Bel Belluz", 93, 4], ["2 17:13", "home", "Will Cuylle", 50, 13], ["3 13:18", "home", "Vladimir Tarasenko", 91, 1]]},
+"new-york-rangers-detroit-red-wings-2026-12-29": {"no": 629},
 "new-york-rangers-nashville-predators-2026-12-18": {"no": 561, "goals": [["2 06:02", "away", "Adam Wilsby", 2, 2], ["2 11:16", "home", "Mika Zibanejad", 93, 12], ["2 18:10", "away", "Filip Forsberg", 9, 13], ["3 00:27", "away", "Jack Drury", 18, 4], ["3 10:05", "away", "Mavrik Bourque", 22, 4], ["3 17:10", "away", "Steven Stamkos", 91, 19]]},
 "new-york-rangers-new-jersey-devils-2026-12-22": {"no": 592, "goals": [["2 04:41", "home", "Vladimir Tarasenko", 91, 2], ["2 10:28", "home", "Pavel Dorofeyev", 16, 7], ["2 10:58", "away", "Jack Hughes", 86, 18], ["2 15:19", "home", "Mika Zibanejad", 93, 13], ["3 06:42", "away", "Anton Silaev", 52, 1]]},
 "newcastle-man-utd-2026-12-02": {"goals": [["30", "home", "Harvey Barnes", 11, null], ["85", "home", "Harvey Barnes", 11, null], ["88", "away", "Luke Shaw", 23, null]]},
@@ -1553,6 +1556,7 @@ const MATCH_FACTS = {
 "philadelphia-flyers-florida-panthers-2026-12-14": {"no": 532, "goals": [["1 15:24", "home", "Matvei Michkov", 39, 15], ["2 03:19", "home", "Trevor Zegras", 46, 6], ["2 09:28", "home", "Owen Tippett", 74, 7], ["2 10:21", "away", "Lars Eller", 20, 5], ["3 07:51", "away", "Sam Bennett", 9, 14], ["3 10:04", "away", "Seth Jones", 3, 6]]},
 "philadelphia-flyers-new-york-rangers-2026-12-16": {"no": 547, "goals": [["1 02:22", "home", "Matvei Michkov", 39, 16], ["1 19:49", "home", "Sean Couturier", 14, 3], ["2 02:19", "home", "Denver Barkey", 86, 6], ["3 11:23", "away", "Alexis Lafreniere", 13, 13], ["3 13:06", "away", "Alexis Lafreniere", 13, 14], ["3 19:43", "home", "Christian Dvorak", 22, 6]]},
 "pittsburgh-penguins-buffalo-sabres-2026-12-22": {"no": 593, "goals": [["1 01:29", "home", "Rutger McGroarty", 2, 5], ["1 05:24", "away", "Olen Zellweger", 8, 4], ["2 03:02", "away", "Jason Polin", 41, 1], ["2 04:31", "home", "Elmer Soderblom", 25, 1], ["2 14:39", "home", "Nick Blankenburg", 77, 2], ["2 19:50", "away", "Josh Doan", 91, 8], ["3 12:59", "away", "Zach Benson", 6, 13]]},
+"pittsburgh-penguins-carolina-hurricanes-2026-12-29": {"no": 630},
 "pittsburgh-penguins-los-angeles-kings-2026-12-17": {"no": 554, "goals": [["1 05:04", "home", "Atley Calvert", 84, 3], ["1 12:08", "away", "Adrian Kempe", 9, 10], ["1 14:13", "home", "Sidney Crosby", 87, 11], ["3 12:59", "away", "Kevin Fiala", 22, 3], ["4 04:45", "away", "Erik Haula", 56, 6]]},
 "pittsburgh-penguins-seattle-kraken-2026-12-18": {"no": 563, "goals": [["1 02:41", "home", "Hendrix Lapierre", 22, 6], ["1 11:03", "away", "Jordan Eberle", 7, 13], ["1 14:00", "home", "Tommy Novak", 18, 13], ["2 07:23", "away", "Jordan Eberle", 7, 14], ["2 16:46", "away", "Matty Beniers", 10, 12], ["2 18:36", "home", "Rutger McGroarty", 2, 4], ["3 02:57", "away", "Jacob Melanson", 63, 3], ["3 05:07", "home", "Erik Karlsson", 65, 5], ["4 01:52", "home", "Erik Karlsson", 65, 6]]},
 "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": {"no": 540, "goals": [["1 09:41", "home", "Samuel Girard", 49, 5], ["1 17:02", "home", "Bryan Rust", 17, 4], ["2 08:42", "away", "Charle-Edouard D'Astous", 51, 5], ["2 11:28", "home", "Rickard Rakell", 67, 11], ["2 17:26", "home", "Ben Kindel", 81, 7], ["3 00:52", "home", "Erik Karlsson", 65, 4], ["3 01:30", "away", "Gage Goncalves", 93, 4], ["3 16:31", "home", "Tommy Novak", 18, 12]]},
@@ -1572,6 +1576,7 @@ const MATCH_FACTS = {
 "st-louis-blues-winnipeg-jets-2026-12-15": {"no": 542, "goals": [["2 08:14", "away", "Alex Iafallo", 9, 6], ["2 13:15", "home", "Jonatan Berggren", 29, 6]]},
 "sunderland-crystal-palace-2026-12-20": {"goals": [["18", "away", "Dario Osorio", 24, null], ["45'+3", "away", "Dario Osorio", 24, null], ["54", "home", "Nordi Mukiele", 20, null], ["90'+5", "home", "Kevin Danso", 4, null]]},
 "tampa-bay-lightning-calgary-flames-2026-12-17": {"no": 552, "goals": [["1 17:52", "home", "Jake Guentzel", 59, 17], ["2 03:29", "away", "Mikael Backlund", 11, 5], ["2 08:17", "away", "Martin Pospisil", 76, 7], ["2 18:46", "away", "Joel Farabee", 86, 13], ["3 11:53", "home", "Sam O'Reilly", 23, 4], ["3 19:04", "home", "Anthony Cirelli", 71, 8], ["4 03:38", "home", "Zemgus Girgensons", 28, 2]]},
+"tampa-bay-lightning-nashville-predators-2026-12-29": {"no": 628},
 "tampa-bay-lightning-pittsburgh-penguins-2026-12-12": {"no": 516, "goals": [["2 14:23", "away", "Sidney Crosby", 87, 10], ["3 10:18", "home", "Jeffrey Viel", 25, 1]]},
 "tampa-bay-lightning-st-louis-blues-2026-12-22": {"no": 590, "goals": [["1 07:04", "away", "Pius Suter", 22, 8], ["3 19:09", "home", "Jake Guentzel", 59, 19]]},
 "torino-cagliari-2026-12-20": {"goals": [["31", "home", "Rolando Mandragora", 8, null]]},
@@ -3049,6 +3054,65 @@ const OFFICIAL = {
   ],
   "at": "2026-12-26T00:01:50Z",
   "kick": "2026-12-27T00:00:00.000Z"
+ },
+ "calgary-flames-san-jose-sharks-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Calgary Flames win",
+   "away": "San Jose Sharks win"
+  },
+  "proj": {
+   "home": 0.437,
+   "away": 0.563
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.338,
+   "away": 0.295
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "lib",
+    "datec",
+    "num",
+    "bday",
+    "age",
+    "echo",
+    "ev_pap",
+    "ev_moon",
+    "ev_hist",
+    "season",
+    "club"
+   ],
+   "home": [
+    "name",
+    "sky",
+    "doy",
+    "teamdate",
+    "chain",
+    "ev_soc",
+    "ev_s911",
+    "ev_ecl",
+    "ev_trag",
+    "ev_sport",
+    "ev_hol"
+   ]
+  },
+  "scorePick": "5-1",
+  "scorer": "Tyler Toffoli",
+  "solid": [
+   "Alexander Wennberg",
+   "Joel Farabee"
+  ],
+  "at": "2026-12-29T03:01:15Z",
+  "kick": "2026-12-30T01:00:00.000Z"
  },
  "calgary-flames-vancouver-canucks-2026-12-26": {
   "v": 2,
@@ -7658,6 +7722,66 @@ const OFFICIAL = {
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T00:30:00.000Z"
  },
+ "new-york-rangers-detroit-red-wings-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New York Rangers win",
+   "away": "Detroit Red Wings win"
+  },
+  "proj": {
+   "home": 0.388,
+   "away": 0.612
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.738,
+   "away": 1.877
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "sky",
+    "num",
+    "bday",
+    "age",
+    "chain",
+    "ev_s911",
+    "ev_ecl",
+    "ev_trag",
+    "ev_hist",
+    "ev_hol",
+    "season",
+    "club"
+   ],
+   "home": [
+    "name",
+    "lib",
+    "datec",
+    "doy",
+    "teamdate",
+    "echo",
+    "ev_soc",
+    "ev_pap",
+    "ev_pi",
+    "ev_moon",
+    "ev_sport"
+   ]
+  },
+  "scorePick": "6-3",
+  "scorer": "Lucas Raymond",
+  "solid": [
+   "Tye Kartye",
+   "Gabe Perreault"
+  ],
+  "at": "2026-12-29T03:01:15Z",
+  "kick": "2026-12-30T00:00:00.000Z"
+ },
  "new-york-rangers-nashville-predators-2026-12-18": {
   "outs": [
    "home",
@@ -8443,6 +8567,65 @@ const OFFICIAL = {
   ],
   "at": "2026-12-22T07:57:01Z",
   "kick": "2026-12-23T00:00:00.000Z"
+ },
+ "pittsburgh-penguins-carolina-hurricanes-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Pittsburgh Penguins win",
+   "away": "Carolina Hurricanes win"
+  },
+  "proj": {
+   "home": 0.624,
+   "away": 0.376
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.8,
+   "away": 0.533
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "name",
+    "sky",
+    "num",
+    "doy",
+    "bday",
+    "age",
+    "chain",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag",
+    "ev_sport",
+    "season",
+    "club"
+   ],
+   "away": [
+    "lib",
+    "datec",
+    "teamdate",
+    "echo",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_hist"
+   ]
+  },
+  "scorePick": "7-2",
+  "scorer": "Logan Stankoven",
+  "solid": [
+   "Jackson Blake",
+   "Sebastian Aho"
+  ],
+  "at": "2026-12-29T03:01:15Z",
+  "kick": "2026-12-30T00:00:00.000Z"
  },
  "pittsburgh-penguins-los-angeles-kings-2026-12-17": {
   "outs": [
@@ -9254,6 +9437,66 @@ const OFFICIAL = {
   ],
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:00:00.000Z"
+ },
+ "tampa-bay-lightning-nashville-predators-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Tampa Bay Lightning win",
+   "away": "Nashville Predators win"
+  },
+  "proj": {
+   "home": 0.361,
+   "away": 0.639
+  },
+  "gap": 10,
+  "z": {
+   "home": -1.311,
+   "away": 0.122
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "datec",
+    "phrase",
+    "doy",
+    "bday",
+    "teamdate",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag",
+    "ev_hist",
+    "ev_sport",
+    "ev_hol",
+    "club"
+   ],
+   "home": [
+    "name",
+    "lib",
+    "sky",
+    "num",
+    "chain",
+    "echo",
+    "ev_ecl",
+    "season"
+   ]
+  },
+  "scorePick": "1-3",
+  "scorer": "Steven Stamkos",
+  "solid": [
+   "Nikita Kucherov",
+   "Filip Forsberg"
+  ],
+  "at": "2026-12-29T03:01:15Z",
+  "kick": "2026-12-30T00:00:00.000Z"
  },
  "tampa-bay-lightning-st-louis-blues-2026-12-22": {
   "outs": [

@@ -1307,6 +1307,65 @@ const OFFICIAL = {
   "at": "2026-12-26T00:01:50Z",
   "kick": "2026-12-27T00:00:00.000Z"
  },
+ "calgary-flames-san-jose-sharks-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Calgary Flames win",
+   "away": "San Jose Sharks win"
+  },
+  "proj": {
+   "home": 0.437,
+   "away": 0.563
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.338,
+   "away": 0.295
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "lib",
+    "datec",
+    "num",
+    "bday",
+    "age",
+    "echo",
+    "ev_pap",
+    "ev_moon",
+    "ev_hist",
+    "season",
+    "club"
+   ],
+   "home": [
+    "name",
+    "sky",
+    "doy",
+    "teamdate",
+    "chain",
+    "ev_soc",
+    "ev_s911",
+    "ev_ecl",
+    "ev_trag",
+    "ev_sport",
+    "ev_hol"
+   ]
+  },
+  "scorePick": "5-1",
+  "scorer": "Tyler Toffoli",
+  "solid": [
+   "Alexander Wennberg",
+   "Joel Farabee"
+  ],
+  "at": "2026-12-29T03:01:15Z",
+  "kick": "2026-12-30T01:00:00.000Z"
+ },
  "calgary-flames-vancouver-canucks-2026-12-26": {
   "v": 2,
   "outs": [
@@ -5915,6 +5974,66 @@ const OFFICIAL = {
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T00:30:00.000Z"
  },
+ "new-york-rangers-detroit-red-wings-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New York Rangers win",
+   "away": "Detroit Red Wings win"
+  },
+  "proj": {
+   "home": 0.388,
+   "away": 0.612
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.738,
+   "away": 1.877
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "sky",
+    "num",
+    "bday",
+    "age",
+    "chain",
+    "ev_s911",
+    "ev_ecl",
+    "ev_trag",
+    "ev_hist",
+    "ev_hol",
+    "season",
+    "club"
+   ],
+   "home": [
+    "name",
+    "lib",
+    "datec",
+    "doy",
+    "teamdate",
+    "echo",
+    "ev_soc",
+    "ev_pap",
+    "ev_pi",
+    "ev_moon",
+    "ev_sport"
+   ]
+  },
+  "scorePick": "6-3",
+  "scorer": "Lucas Raymond",
+  "solid": [
+   "Tye Kartye",
+   "Gabe Perreault"
+  ],
+  "at": "2026-12-29T03:01:15Z",
+  "kick": "2026-12-30T00:00:00.000Z"
+ },
  "new-york-rangers-nashville-predators-2026-12-18": {
   "outs": [
    "home",
@@ -6700,6 +6819,65 @@ const OFFICIAL = {
   ],
   "at": "2026-12-22T07:57:01Z",
   "kick": "2026-12-23T00:00:00.000Z"
+ },
+ "pittsburgh-penguins-carolina-hurricanes-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Pittsburgh Penguins win",
+   "away": "Carolina Hurricanes win"
+  },
+  "proj": {
+   "home": 0.624,
+   "away": 0.376
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.8,
+   "away": 0.533
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "name",
+    "sky",
+    "num",
+    "doy",
+    "bday",
+    "age",
+    "chain",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag",
+    "ev_sport",
+    "season",
+    "club"
+   ],
+   "away": [
+    "lib",
+    "datec",
+    "teamdate",
+    "echo",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_hist"
+   ]
+  },
+  "scorePick": "7-2",
+  "scorer": "Logan Stankoven",
+  "solid": [
+   "Jackson Blake",
+   "Sebastian Aho"
+  ],
+  "at": "2026-12-29T03:01:15Z",
+  "kick": "2026-12-30T00:00:00.000Z"
  },
  "pittsburgh-penguins-los-angeles-kings-2026-12-17": {
   "outs": [
@@ -7511,6 +7689,66 @@ const OFFICIAL = {
   ],
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:00:00.000Z"
+ },
+ "tampa-bay-lightning-nashville-predators-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Tampa Bay Lightning win",
+   "away": "Nashville Predators win"
+  },
+  "proj": {
+   "home": 0.361,
+   "away": 0.639
+  },
+  "gap": 10,
+  "z": {
+   "home": -1.311,
+   "away": 0.122
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "datec",
+    "phrase",
+    "doy",
+    "bday",
+    "teamdate",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag",
+    "ev_hist",
+    "ev_sport",
+    "ev_hol",
+    "club"
+   ],
+   "home": [
+    "name",
+    "lib",
+    "sky",
+    "num",
+    "chain",
+    "echo",
+    "ev_ecl",
+    "season"
+   ]
+  },
+  "scorePick": "1-3",
+  "scorer": "Steven Stamkos",
+  "solid": [
+   "Nikita Kucherov",
+   "Filip Forsberg"
+  ],
+  "at": "2026-12-29T03:01:15Z",
+  "kick": "2026-12-30T00:00:00.000Z"
  },
  "tampa-bay-lightning-st-louis-blues-2026-12-22": {
   "outs": [
