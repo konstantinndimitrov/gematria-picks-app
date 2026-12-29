@@ -31,13 +31,6 @@ function dxVerdictHTML(R, c) {
     <div class="dx-legend">${leg}</div>
   </div>`;
 }
-/* ---------- Why this pick: the two strongest links. The full lists stay in the tabs below. Static: no motion near the pick. ---------- */
-function dxWhyHTML(R) {
-  const o = R.lean || R.ranked[0], x = R.outcomes[o];
-  const ms = mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 2); if (!ms.length) return '';
-  const line = m => { const h = mHits(m)[0]; return `<li><span class="dw-n num">${nb(m.e.n)}</span><span><b>${esc(m.e.t)}</b>${h ? `<small>${dxHit(h)}</small>` : ''}</span></li>`; };
-  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}</ol><button type="button" class="dw-more" data-dtab-go="why">All links</button></section>`;
-}
 /* ---------- Checks on the pick (More tab): why it is a pass, how far ahead, weighted totals, ciphers, swaps, key numbers ---------- */
 function dxChecks(R) {
   const top = R.outcomes[R.ranked[0]], x = R.outcomes[R.lean || R.ranked[0]], nx = R.outcomes[R.outs.length > 1 ? R.ranked.find(k => R.outcomes[k] !== x) : R.ranked[0]], ncr = noClearRead(), out = [], add = (k, v) => out.push([k, v]);
@@ -128,7 +121,7 @@ function dxLinksHTML(R) {
     const x = R.outcomes[o], ms = mByPts(x.matches).filter(m => mPts(m) > 0); DX_LK[o] = ms;
     const li = (m, i) => `<li class="lk" data-o="${o}" data-mi="${i}" tabindex="0" role="button" aria-expanded="false" aria-label="Trace ${esc(m.e.t)}"><span class="lk-n num">${nb(m.e.n)}</span><div class="lk-b"><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 1).map(dxHit).join('')}</small></div></li>`;
     return `<section class="lk-col" style="--c:${OC[o]}"><header><i></i><b>${esc(x.label)}</b><span class="num">${pc(x.proj)}</span></header>
-      ${ms.length ? `<ol class="lk-list">${ms.slice(0, 5).map((m, i) => li(m, i)).join('')}</ol>${ms.length > 5 ? `<details class="lk-more"><summary>All links</summary><ol class="lk-list">${ms.slice(5).map((m, i) => li(m, i + 5)).join('')}</ol></details>` : ''}` : '<p class="muted small">No links.</p>'}</section>`;
+      ${ms.length ? `<ol class="lk-list">${ms.map(li).join('')}</ol>` : '<p class="muted small">No links.</p>'}</section>`;
   }).join('');
   return `<div class="lk-cols">${cols}</div>`;
 }

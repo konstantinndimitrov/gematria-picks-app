@@ -34,7 +34,7 @@ function linkSource(h, e, g) {
 function linkOrder(h, e, o, g) {
   const f = e.key.split('|')[1], last = h.cat === 'teamdate' && h.span ? /'s last (win|loss)\b/.exec(h.t)?.[1] : null;
   const same = last && !LOW_LINE.test(f) && h.owner === e.side && (last === 'win') === (o === e.side);
-  return linkSource(h, e, g) * (LOW_LINE.test(f) ? 0.6 : /^c/.test(f) || ALL_TIME.test(e.t) ? 1.3 : 1) * (same ? 1.5 : 1);
+  return linkSource(h, e, g) * (LOW_LINE.test(f) ? 0.4 : /^c/.test(f) || ALL_TIME.test(e.t) ? 1.3 : 1) * (same ? 1.5 : 1);
 }
 function analyze(g, s) {
   const ordered = ORDERED.has(g.sport);

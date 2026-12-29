@@ -124,7 +124,7 @@ document.addEventListener('toggle', e => { if (e.target.id === 'dkMore' && e.tar
 document.addEventListener('click', e => {
   const t = e.target, box = $('dkRes'); if (box && !t.closest('.dk-find')) box.hidden = true;
   const lg = t.closest('[data-dk-lg]'); if (lg) { DK.lg = lg.dataset.dkLg; $('dkStrip').scrollLeft = 0; return dkStrip(todayGames().list); }
-  const go = t.closest('[data-dk-go]'); if (go) { dTab = go.dataset.dkGo; vDrawn.prediction = null; return dkOpenMatch('decode'); }
+  const go = t.closest('[data-dk-go]'); if (go) { const w = go.dataset.dkGo; vDrawn.prediction = null; dkOpenMatch('decode'); return setTimeout(() => ptGo(w), 60); }
   const n = t.closest('[data-dk-n]'); if (n) { nfQ = n.dataset.dkN; vDrawn.prediction = null; box.hidden = true; dkOpenMatch('decode'); return setTimeout(() => $('nfIn')?.scrollIntoView({ block: 'center' }), 60); }
   const pl = t.closest('[data-dk-pl]'); if (pl) { dkOpenMatch('players'); return setTimeout(() => openPlayer(pl.dataset.dkPl), 60); }
   const c = t.closest('[data-today]'); if (!c) return; if (box) box.hidden = true;

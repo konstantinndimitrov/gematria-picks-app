@@ -19,21 +19,4 @@ function dotPlot() {
     <div class="dscale"><span>0%</span><span>50%</span><span>100%</span></div>
     <ul class="dleg">${R.outs.map(o => `<li><i style="--c:${OC[o]}"></i>${esc(R.outcomes[o].label)} <b class="num">${pc(R.outcomes[o].pct)}</b></li>`).join('')}</ul></div>`;
 }
-let dTab = 'story', arcPicked = false;
-function moveMark(animate = true) {
-  const tabs = document.querySelector('#predBody .dtabs'), on = tabs?.querySelector('[aria-selected=true]'), m = tabs?.querySelector('.mark'); if (!on || !m) return;
-  // the decode page can be hidden while it renders (under the analysing animation): sizes read 0, so place the pill once it shows
-  if (!tabs._ro && window.ResizeObserver) { tabs._ro = new ResizeObserver(() => { if (tabs.offsetWidth) moveMark(false); }); tabs._ro.observe(tabs); }
-  if (!on.offsetWidth) return;
-  if (!animate) m.style.transition = 'none';
-  m.style.width = on.offsetWidth + 'px'; m.style.transform = `translateX(${on.offsetLeft}px)`;
-  if (!tabs.style.getPropertyValue('--mx')) tabs.style.setProperty('--mx', on.offsetLeft + on.offsetWidth / 2 + 'px');
-  if (tabs.scrollWidth > tabs.clientWidth && (on.offsetLeft < tabs.scrollLeft || on.offsetLeft + on.offsetWidth > tabs.scrollLeft + tabs.clientWidth)) tabs.scrollTo({ left: on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2, behavior: animate ? 'smooth' : 'auto' }); // a narrow screen: keep the chosen tab in view
-  if (!animate) requestAnimationFrame(() => { m.style.transition = ''; });
-}
-function setDTab(k) {
-  dTab = k; const body = $('predBody');
-  body.querySelectorAll('[data-dtab]').forEach(b => b.setAttribute('aria-selected', b.dataset.dtab === k));
-  body.querySelectorAll('.pane').forEach(p => { const on = p.dataset.pane === k; p.hidden = !on; if (on && !motionOff()) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); } });
-  moveMark(); if (k === 'map') { webVB = null; drawWeb(); } if (k === 'mind') drawMind(); if (k === 'why') stagger(body, '.pane[data-pane=why] .find'); if (k === 'story') stagger(body, '.story .st-sec');
-}
+let arcPicked = false;

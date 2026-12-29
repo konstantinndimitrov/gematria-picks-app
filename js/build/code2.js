@@ -11276,24 +11276,7 @@ function dotPlot() {
     <div class="dscale"><span>0%</span><span>50%</span><span>100%</span></div>
     <ul class="dleg">${R.outs.map(o => `<li><i style="--c:${OC[o]}"></i>${esc(R.outcomes[o].label)} <b class="num">${pc(R.outcomes[o].pct)}</b></li>`).join('')}</ul></div>`;
 }
-let dTab = 'story', arcPicked = false;
-function moveMark(animate = true) {
-  const tabs = document.querySelector('#predBody .dtabs'), on = tabs?.querySelector('[aria-selected=true]'), m = tabs?.querySelector('.mark'); if (!on || !m) return;
-  // the decode page can be hidden while it renders (under the analysing animation): sizes read 0, so place the pill once it shows
-  if (!tabs._ro && window.ResizeObserver) { tabs._ro = new ResizeObserver(() => { if (tabs.offsetWidth) moveMark(false); }); tabs._ro.observe(tabs); }
-  if (!on.offsetWidth) return;
-  if (!animate) m.style.transition = 'none';
-  m.style.width = on.offsetWidth + 'px'; m.style.transform = `translateX(${on.offsetLeft}px)`;
-  if (!tabs.style.getPropertyValue('--mx')) tabs.style.setProperty('--mx', on.offsetLeft + on.offsetWidth / 2 + 'px');
-  if (tabs.scrollWidth > tabs.clientWidth && (on.offsetLeft < tabs.scrollLeft || on.offsetLeft + on.offsetWidth > tabs.scrollLeft + tabs.clientWidth)) tabs.scrollTo({ left: on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2, behavior: animate ? 'smooth' : 'auto' }); // a narrow screen: keep the chosen tab in view
-  if (!animate) requestAnimationFrame(() => { m.style.transition = ''; });
-}
-function setDTab(k) {
-  dTab = k; const body = $('predBody');
-  body.querySelectorAll('[data-dtab]').forEach(b => b.setAttribute('aria-selected', b.dataset.dtab === k));
-  body.querySelectorAll('.pane').forEach(p => { const on = p.dataset.pane === k; p.hidden = !on; if (on && !motionOff()) { p.classList.remove('enter'); void p.offsetWidth; p.classList.add('enter'); } });
-  moveMark(); if (k === 'map') { webVB = null; drawWeb(); } if (k === 'mind') drawMind(); if (k === 'why') stagger(body, '.pane[data-pane=why] .find'); if (k === 'story') stagger(body, '.story .st-sec');
-}
+let arcPicked = false;
 ;
 /* js/app/chain.js */
 /* ---------- the chain: what each result today sets up for each team's next match (shown only, never scored) ---------- */
@@ -11395,27 +11378,21 @@ function renderPrediction() {
     <dl class="sumrow">${R.scorePick ? `<div><dt>Score</dt><dd class="num">${esc(R.scorePick.label)}</dd></div>` : ''}${c.stat ? `<div><dt>${scorerWord()}</dt><dd>${sp ? `<a href="#players">${esc(sp.name)}</a>` : '<span class="muted">none clear</span>'}</dd></div>` : ''}</dl>` : '';
   const lead = R.lean ? R.outcomes[R.lean] : null;
   const hasNext = ['home', 'away'].some(sd => g[sd]?.next?.date && g[sd].next.opp);
-  const tabs = [['story', 'Story'], ['why', 'Links'], ['map', 'Map'], ['mind', 'Mind map'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext) && (k !== 'mind' || S.set.mindMap !== false));
-  if (!tabs.some(([k]) => k === dTab)) dTab = tabs[0][0];
-  const pane = (k, inner) => `<div class="pane" data-pane="${k}" role="tabpanel"${dTab === k ? '' : ' hidden'}>${inner}</div>`;
   const checks = hasRec ? dxChecks(R) : [];
   body.innerHTML = `<section class="hero2 dx">
     ${dxHeadHTML(R, g)}
-    ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}${dxWhyHTML(R)}${typeof moneyHTML === 'function' ? moneyHTML() : ''}
+    ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}${typeof moneyHTML === 'function' ? moneyHTML() : ''}
       ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}</div>
       <div class="dx-right">${dxPastHTML(R)}${dxScoreHTML(R, c)}</div></div>` : `<div class="dx-left">${readout}</div>`}
   </section>
+    <section class="dash">${hasRec ? `${storyHTML(R)}
+    <details class="more" id="ptAll"><summary>All links</summary><div class="more-in">${dxLinksHTML(R)}</div></details>` : ''}</section>
     ${hasRec ? signsHTML() : ''}
     ${hasRec ? patternsHTML() + anchorTrialHTML() : ''}
     ${hasRec ? nfHTML() : ''}
     ${hasRec ? plotHTML() : ''}
-    <section class="dash"><div class="dtabs" role="tablist" aria-label="Decode">${tabs.map(([k, l]) => `<button role="tab" data-dtab="${k}" aria-selected="${dTab === k}">${l}</button>`).join('')}<span class="mark" aria-hidden="true"></span></div>
-    ${hasRec ? pane('story', storyHTML(R)) : ''}
-    ${hasRec ? pane('why', dxLinksHTML(R)) : ''}
-    ${hasRec ? pane('map', '<div id="whyCard"></div>') : ''}
-    ${hasRec && S.set.mindMap !== false ? pane('mind', '<div id="mindBox"></div>') : ''}
-    ${hasRec && hasNext ? pane('chain', '<div id="chainBox"></div>') : ''}
-    ${pane('more', `<div class="dx-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    <section class="dash">${more('More', null, `<div class="dx-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    ${hasRec && hasNext ? more('Next match', null, '<div id="chainBox"></div>') : ''}
     ${checks.length ? more('Checks on this pick', checks.length, dxChecksHTML(checks)) : ''}
     ${hasRec && R.scoresAll?.length ? more('Score map', null, scoreMap()) : ''}
     ${more('Every list and number', null, `${why.length ? more('Key findings, as sentences', why.length, why.map(fRow).join('')) : ''}
@@ -11432,9 +11409,8 @@ function renderPrediction() {
       <li>Players never feed the result. They are decoded on their own in Players.</li>
       <li>Random numbers are tried 300 times. "Beats random" says how often the real links score higher.</li>
       <li>Shares compare the results. They are not win chances.</li></ol>`)}`)}</section>`;
-  moveMark(false);
   if (hasRec && hasNext) { renderChain(); setTimeout(chainCompute, 60); }
-  renderWhy(); renderXref(); if (dTab === 'mind' && typeof drawMind === 'function') drawMind();
+  renderXref();
   animateIn(body); stagger(body, '.find'); heroIn(body); watchHeadline();
 }
 // every decoded score as a heat grid: rows = home goals, columns = away goals, shade = how strongly it beats random
@@ -11449,18 +11425,6 @@ function scoreMap() {
     ${hs.map(h => `<div class="sax num">${h}</div>${as.map(a => cell(h, a)).join('')}`).join('')}</div>
     <div class="slegend"><span class="muted small">${esc(nm('home'))} goals down, ${esc(nm('away'))} goals across</span><span class="ssteps"><span class="muted small">weaker</span>${[0, 1, 2, 3, 4].map(s => `<i class="s${s}"></i>`).join('')}<span class="muted small">stronger</span></span></div></div>`;
 }
-function renderWhy() {
-  const card = $('whyCard'); if (!card) return; const c = cfg();
-  const tabs = R.outs.map(o => `<button role="tab" data-why="${o}" aria-selected="${whyTab === o}">${esc(R.outcomes[o].label)}</button>`).join('');
-  let h = `<div class="pills" role="tablist" aria-label="Result to show">${tabs}</div>`;
-  const o = R.outcomes[whyTab];
-  h += o.matches.length ? `<div class="mleg small muted"><span><i class="dot" style="background:var(--home)"></i>${esc(nm('home'))}</span><span><i class="dot" style="background:var(--away)"></i>${esc(nm('away'))}</span><span><i class="dot" style="background:var(--draw)"></i>Neutral</span><span><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="currentColor" stroke-width="2.4"/></svg>exact</span><span><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/></svg>one link</span><span><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 4"/></svg>two links</span></div>${mapHTML(o.label)}${o.matches.length > 8 ? `<button class="link" data-more="1">${webMore ? 'Show fewer links' : `Show more links (${Math.min(o.matches.length, 16)} numbers)`}</button>` : ''}
-    <details class="more"><summary>All connections <span class="num muted">${o.matches.length}</span></summary><div class="more-in">${o.matches.map(connItem).join('')}</div></details>` : '<p class="muted">Nothing connects to this result yet.</p>';
-  const miss = o.entries.filter(e => !o.matches.some(m => m.e === e));
-  if (miss.length) h += `<details><summary>${miss.length} numbers with no connection</summary><ul class="small">${miss.map(e => `<li>${esc(e.t)}</li>`).join('')}</ul></details>`;
-  if (webData?.label !== o.label) webFocus = null;
-  card.innerHTML = h; card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap'); webData = o.matches.length ? { ...o, ctx: 'result' } : null; webVB = null; drawWeb();
-}
 function renderXref() {
   const el = $('xref'); if (!el) return;
   el.innerHTML = R.xref.slice(0, 16).map(x => { const feeds = [...new Set(x.feeds.map(f => f.label))];
@@ -11468,11 +11432,8 @@ function renderXref() {
       <div class="muted small">${feeds.length ? `Supports ${feeds.map(f => `<b>${esc(f)}</b>`).join(' and ')}` : 'Not one of the record numbers'}</div></div></div>`; }).join('') || '<p class="muted">None yet.</p>';
 }
 $('predBody').addEventListener('click', e => {
-  const dt = e.target.closest('[data-dtab]'); if (dt) { setDTab(dt.dataset.dtab); return; }
-  const dg = e.target.closest('[data-dtab-go]'); if (dg) { setDTab(dg.dataset.dtabGo); document.querySelector('.dash')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-  if (e.target.closest('[data-more]')) { webMore = !webMore; webFocus = null; renderWhy(); return; }
   const w = e.target.closest('[data-why]');
-  if (w) { whyTab = w.dataset.why; document.querySelectorAll('.oc,.rbar,.rrow,.dx-seg').forEach(b => b.setAttribute('aria-pressed', b.dataset.why === whyTab)); document.querySelectorAll('.orbit .arc').forEach(a => a.classList.toggle('on', a.dataset.why === whyTab)); arcPicked = true; document.querySelector('.orbit')?.classList.add('picked'); if (!w.closest('#whyCard')) setDTab('map'); renderWhy(); if (w.classList.contains('oc') || w.classList.contains('rbar') || w.classList.contains('rrow') || w.classList.contains('dx-seg') || w.classList.contains('link')) $('whyCard')?.scrollIntoView?.({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
+  if (w) { whyTab = w.dataset.why; document.querySelectorAll('.oc,.rbar,.rrow,.dx-seg').forEach(b => b.setAttribute('aria-pressed', b.dataset.why === whyTab)); document.querySelectorAll('.orbit .arc').forEach(a => a.classList.toggle('on', a.dataset.why === whyTab)); arcPicked = true; document.querySelector('.orbit')?.classList.add('picked'); ptGo('story', whyTab); if (w.classList.contains('oc') || w.classList.contains('rbar') || w.classList.contains('rrow') || w.classList.contains('dx-seg') || w.classList.contains('link')) $('whyCard')?.scrollIntoView?.({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
   if (e.target.closest?.('#fxBtn')) { playAnalyzing(); return; }
   if (e.target.id === 'saveBtn') savePick();
   if (e.target.closest?.('#copyBtn')) copyWriteup();
@@ -12734,7 +12695,6 @@ function renderSettings() {
   const num = (key, label, val, step = 1, min) => `<label class="fld"><span>${label}</span><input type="number" step="${step}"${min != null ? ` min="${min}"` : ''} data-set="${key}" value="${val}"></label>`;
   const group = (id, title, inner) => `<section class="setgroup" id="set-${id}"><header><h3>${title}</h3></header><div>${inner}</div></section>`;
   $('setBody').innerHTML = `<div class="card setcard">
-  ${group('display', 'Display', flags([['mindMap', 'Mind map tab', 'Show it on the match page']]))}
   ${group('ciphers', 'Ciphers', `<div class="cchips">${Object.entries(GE.CIPHERS).map(([k, x]) => `<label class="cchip"><input type="checkbox" data-cip="${k}"${st.ciphers[k] ? ' checked' : ''}><span>${x.name}</span></label>`).join('')}</div>
     <div class="fld-row">${num('satMin', 'Satanic ciphers count from', st.satMin ?? 300, 1, 0)}</div>`)}
   ${typeof sndSettingsHTML === 'function' ? sndSettingsHTML() : ''}
@@ -13456,61 +13416,33 @@ async function labBuild(file, report) {
 }
 ;
 /* js/app/story.js */
-/* ---------- Story: the decode written up as an article (key number first, then themed sections, one exact calculation per line) ---------- */
-const ST_THEMES = [
-  ['Skull & Bones', h => /skull|bones|yale|russell|crossbones/i.test(h.t)],
-  ['The Jesuits & the Papacy', h => h.cat === 'ev_pap' || /jesuit|loyola|ignatius|pope|vatican|papal|pontiff|catholic|society of jesus/i.test(h.t)],
-  ['9/11', h => h.cat === 'ev_s911' || /9\/11|world trade|wtc|twin towers/i.test(h.t)],
-  ['Secret societies', h => h.cat === 'ev_soc' || /freemason|illuminati|templar|scottish rite|mason/i.test(h.t)],
-  ['Eclipses & the Moon', h => h.cat === 'ev_ecl' || h.cat === 'ev_moon' || h.cat === 'sky'],
-  ['The date', h => ['datec', 'num', 'doy'].includes(h.cat)],
-  ['The players', h => ['name', 'bday', 'pmile', 'drought', 'count', 'age', 'jersey'].includes(h.cat)],
-  ['The clubs', h => ['team', 'teamdate', 'club', 'season', 'ann'].includes(h.cat)],
-  ['History & events', h => /^ev_/.test(h.cat) || ['lib', 'phrase', 'custom', 'venue'].includes(h.cat)]
-];
-const stTheme = h => (ST_THEMES.find(([, f]) => f(h)) || ['Other notes'])[0];
-const stN = n => `<button type="button" class="st-n" data-num="${+n}">${+n}</button>`;
-const stLine = h => cap1(h.hop ? `${npDates(h.t)}, and ${h.chain.join(' → ')}` : npDates(h.t));
-
-const stMore = (L, html) => L.length ? `<details class="st-more"><summary>Show more</summary>${html(L)}</details>` : '';
+/* ---------- The match page's text: the decode written like a plot, one number after another; the rest is under All links ---------- */
+// "Predators's" -> "Predators'"; the ciphers and the dates in brackets stay in All links
+const ptPlain = t => cap1(npDates(t)).replace(/s's\b/g, "s'").replace(/^"(.+?)" = (\d+) \([^)]*\)$/, '$1 = $2');
+const ptSource = h => [ptPlain(h.t), ...(h.chain || []).map(cap1)];
+// "Avalanche (at home) can drop to 12-3 (wins-losses)" -> "Avalanche can drop to 12-3 at home"
+const ptLine = t => { const m = /^(.+?) \(([^)]+)\) (.+)$/.exec(t.replace(' (wins-losses)', '')); return !m ? t : m[2] === 'season' ? `${m[1]} ${m[3]}` : /^(at home|on the road|all-time)$/.test(m[2]) ? `${m[1]} ${m[3]} ${m[2]}` : `${m[1]} ${m[3]} (${m[2]})`; };
+// a result's best links as short verses: one source, then the lines it lands on. NHL and NBA leave weak sources out (h.src, see analyze.js)
+function ptVerses(O, max) {
+  const by = new Map();
+  for (const m of mByPts(O.matches)) {
+    const h = mHits(m)[0]; if (!h || mPts(m) <= 0 || h.src < 1) continue;
+    const k = ptSource(h).join('|'), v = by.get(k); if (v) { if (v.to.length < 2) v.to.push(ptLine(m.e.t)); } else if (by.size < max) by.set(k, { from: ptSource(h), to: [ptLine(m.e.t)] });
+  }
+  return [...by.values()];
+}
 function storyHTML(R) {
   if (!R || R.error || !R.outs) return '<p class="muted">No decode yet.</p>';
-  const pick = R.lean || R.ranked[0], P = R.outcomes[pick], others = R.outs.filter(o => o !== pick);
-  const keys = (R.keyNums || []).filter(k => k.outs.includes(pick) || k.feeds.some(f => !f.rec && f.o === pick));
-  const own = keys.filter(k => k.outs.length === 1 && k.outs[0] === pick);
-  const lead = own[0] || keys[0] || null, top = P.matches[0];
-  const head = lead ? `${P.label}: the ${lead.n} code` : top ? `${P.label}: ${top.e.n} on the board` : P.label;
-  const leadFeed = lead ? (lead.feeds.find(f => f.rec && f.o === pick) || lead.feeds.find(f => f.o === pick) || lead.feeds[0]) : null;
-  const dek = lead ? `${lead.n} lands on "${leadFeed.t}".`
-    : top ? `The strongest link lands on "${top.e.t}".` : '';
-  const keyBlock = k => {
-    const fd = k.feeds.filter(f => f.o === pick && f !== leadFeed).slice(0, 3), src = x => `<li><em>${esc(x.kind)}</em>${esc(cap1(x.hop ? `${npDates(x.t)} (${x.chain.join(' → ')})` : npDates(x.t)))}</li>`;
-    return `<div class="st-key"><div class="st-kn">${stN(k.n)}</div><div class="st-kb">
-      <ul>${k.srcs.slice(0, 3).map(src).join('')}</ul>${stMore(k.srcs.slice(3, 12), L => `<ul>${L.map(src).join('')}</ul>`)}
-      ${fd.length ? `<p class="st-feed">${fd.map(f => `→ ${esc(f.t)}`).join('<br>')}</p>` : ''}</div></div>`;
-  };
-  // themed sections from the pick's links, strongest first
-  const seen = new Set(), sec = new Map();
-  for (const m of P.matches) for (const h of m.sc.hits) {
-    const line = stLine(h), k = line + '|' + m.e.t; if (seen.has(k)) continue; seen.add(k);
-    const th = stTheme(h); if (!sec.has(th)) sec.set(th, { w: 0, rows: [] });
-    const x = sec.get(th); x.w += h.wt * (m.e.share ?? 1); x.rows.push({ n: m.e.n, line, rec: m.e.t, w: h.wt * (m.str?.conv || 1) * (m.e.share ?? 1) });
-  }
-  const order = [...sec.entries()].sort((a, b) => b[1].w - a[1].w), main = order.slice(0, 3), late = order.slice(3, 5), rest = order.slice(5).flatMap(([, x]) => x.rows);
-  const list = L => `<ul class="st-rows">${L.map(r => `<li>${stN(r.n)}<div><p>${esc(r.line)}</p><small>→ ${esc(r.rec)}</small></div></li>`).join('')}</ul>`;
-  // three rows, each landing on a different result line; nine more open on a click (Links has them all)
-  const rows = L => { const s = L.sort((a, b) => b.w - a.w), had = new Set(), first = s.filter(r => { const k = r.n + '|' + r.rec; if (had.has(k)) return false; had.add(k); return true; }).slice(0, 3); return list(first) + stMore(s.filter(r => !first.includes(r)).slice(0, 9), list); };
-  const sect = ([t, x]) => `<section class="st-sec"><h3>${esc(t)}</h3>${rows(x.rows)}</section>`;
-  const other = others.map(o => { const O = R.outcomes[o], k = (R.keyNums || []).find(x => x.outs.length === 1 && x.outs[0] === o), m = O.matches[0];
-    return `<li><b style="color:${OC[o]}">${esc(O.label)}</b> · ${k ? `key number ${stN(k.n)}` : 'no key number'}${m ? ` · strongest: ${esc(m.e.t)}` : ''}</li>`; }).join('');
-  return `<article class="story" style="--c:${OC[pick]}">
-    <header class="st-h"><h2>${esc(head)}</h2>${dek ? `<p class="st-dek">${esc(dek)}</p>` : ''}</header>
-    ${own.length || keys.length ? `<section class="st-sec"><h3>Key numbers</h3>${(own.length ? own : keys).slice(0, 2).map(keyBlock).join('')}</section>` : ''}
-    ${main.slice(0, 1).map(sect).join('')}
-    ${main.length > 1 ? `<details class="st-more st-late"><summary>Full story</summary>${(own.length ? own : keys).slice(2, 3).map(keyBlock).join('')}${main.slice(1).concat(late).map(sect).join('')}${rest.length ? sect(['Other notes', { rows: rest }]) : ''}${other ? `<section class="st-sec st-oth"><h3>The other side</h3><ul>${other}</ul></section>` : ''}</details>` : ''}
-  </article>`;
+  return `<article class="ptx" id="ptx">${R.ranked.map((o, i) => { const O = R.outcomes[o], V = ptVerses(O, i ? 3 : 5);
+    return `<section data-pt="${o}"><h2>${esc(O.label)}</h2>${V.map(v => `<p>${v.from.map(esc).join('<br>')}<br><b>${v.to.map(esc).join('<br>')}</b></p>`).join('') || '<p class="muted">Nothing strong lands here.</p>'}</section>`; }).join('')}</article>`;
 }
-// marker under the pick: how many key numbers point to one result only
+// open the text, or the full lists under it, from anywhere
+function ptGo(what, o) {
+  const el = what === 'why' ? $('ptAll') : o ? document.querySelector(`#ptx [data-pt="${o}"]`) : $('ptx'); if (!el) return;
+  if (el.tagName === 'DETAILS') el.open = true;
+  el.scrollIntoView({ behavior: motionOff() ? 'auto' : 'smooth', block: 'start' });
+}
+// how many key numbers point to one result only
 function keyFlag(R) {
   if (!R?.keyNums) return '';
   const parts = R.outs.filter(o => R.outcomes[o].keys).map(o => `${o === 'draw' ? 'Draw' : nm(o)} ${R.outcomes[o].keys}`);
@@ -13550,13 +13482,6 @@ function dxVerdictHTML(R, c) {
     <div class="dx-bar" role="group" aria-label="Share of the decode">${seg}</div>
     <div class="dx-legend">${leg}</div>
   </div>`;
-}
-/* ---------- Why this pick: the two strongest links. The full lists stay in the tabs below. Static: no motion near the pick. ---------- */
-function dxWhyHTML(R) {
-  const o = R.lean || R.ranked[0], x = R.outcomes[o];
-  const ms = mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 2); if (!ms.length) return '';
-  const line = m => { const h = mHits(m)[0]; return `<li><span class="dw-n num">${nb(m.e.n)}</span><span><b>${esc(m.e.t)}</b>${h ? `<small>${dxHit(h)}</small>` : ''}</span></li>`; };
-  return `<section class="dx-why" aria-label="Why this pick"><h3>Why ${R.lean ? 'this pick' : `${esc(x.label)} leads`}</h3><ol>${ms.map(line).join('')}</ol><button type="button" class="dw-more" data-dtab-go="why">All links</button></section>`;
 }
 /* ---------- Checks on the pick (More tab): why it is a pass, how far ahead, weighted totals, ciphers, swaps, key numbers ---------- */
 function dxChecks(R) {
@@ -13648,7 +13573,7 @@ function dxLinksHTML(R) {
     const x = R.outcomes[o], ms = mByPts(x.matches).filter(m => mPts(m) > 0); DX_LK[o] = ms;
     const li = (m, i) => `<li class="lk" data-o="${o}" data-mi="${i}" tabindex="0" role="button" aria-expanded="false" aria-label="Trace ${esc(m.e.t)}"><span class="lk-n num">${nb(m.e.n)}</span><div class="lk-b"><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 1).map(dxHit).join('')}</small></div></li>`;
     return `<section class="lk-col" style="--c:${OC[o]}"><header><i></i><b>${esc(x.label)}</b><span class="num">${pc(x.proj)}</span></header>
-      ${ms.length ? `<ol class="lk-list">${ms.slice(0, 5).map((m, i) => li(m, i)).join('')}</ol>${ms.length > 5 ? `<details class="lk-more"><summary>All links</summary><ol class="lk-list">${ms.slice(5).map((m, i) => li(m, i + 5)).join('')}</ol></details>` : ''}` : '<p class="muted small">No links.</p>'}</section>`;
+      ${ms.length ? `<ol class="lk-list">${ms.map(li).join('')}</ol>` : '<p class="muted small">No links.</p>'}</section>`;
   }).join('');
   return `<div class="lk-cols">${cols}</div>`;
 }
@@ -15399,279 +15324,6 @@ function signsTodayHTML(list) {
   return `<section class="sg-day"><h2 class="td-h">Rare signs</h2><div class="sg-list">${L.map(({ x, s }) => { const g = x.p.game, t = s.L[0]; return `<button type="button" class="sg-row" data-today="${esc(x.p.id)}"><span class="sg-n num">${t.n}</span><span><b>${esc(g.home.name)} vs ${esc(g.away.name)}</b><small>${esc(s.p.name)}: ${esc(t.t)}. ${esc(cap(t.H[0]))}.${s.to ? ` Points to ${esc(g[s.to].name)}.` : ''}</small></span></button>`; }).join('')}</div></section>`;
 }
 ;
-/* js/app/mind-map.js */
-/* ---------- Mind map: the whole decode as one picture ----------
-   Centre = the match. Then each result (sized by its share), its strongest record numbers,
-   and the sources that land on each number, with an icon for the kind
-   of source. Peak links are gold. "Save image" downloads it as a PNG. Display only. */
-
-// 24x24 line icons (stroke paths)
-const MM_ICONS = {
-  team: 'M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z',
-  name: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7',
-  date: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
-  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
-  star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',
-  moon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z',
-  hash: 'M5 9h14M5 15h14M10 4L8 20M16 4l-2 16',
-  book: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',
-  cake: 'M4 20h16v-7H4zM4 16c2.7 0 2.7-1.5 5.3-1.5S12 16 14.7 16s2.6-1.5 5.3-1.5M12 13V9M12 6v.5',
-  trophy: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8',
-  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
-  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z'
-};
-const mmIcon = cat => {
-  if (!cat) return 'link';
-  if (cat.startsWith('ev_')) return 'star';
-  return ({ team: 'team', club: 'team', name: 'name', datec: 'date', doy: 'date', season: 'date', ann: 'date', teamdate: 'clock', drought: 'clock', chain: 'clock',
-    sky: 'moon', num: 'hash', count: 'hash', jersey: 'hash', custom: 'hash', age: 'cake', bday: 'cake', lib: 'book', phrase: 'book', venue: 'book', echo: 'link', pmile: 'trophy', ahead: 'bolt' })[cat] || 'link';
-};
-const mmCut = (s, n) => { s = String(s); return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s; };
-const mmNick = s => { s = String(s); if (s.length <= 13) return s; const w = s.split(' '); return mmCut(w.length > 1 ? w[w.length - 1] : s, 13); };
-// "Carolina Hurricanes (season) can move to 51 points" -> "Hurricanes 51 points"; venue splits keep a short tag
-const mmRec = t => { const m = /^(.+?) \(([^)]+)\) can (?:\w+ )*?(?:to|on) (\d+) (.+)$/.exec(t); if (!m) return mmCut(t, 24);
-  const v = { 'at home': ' (home)', 'on the road': ' (road)' }[m[2]] || (m[2] === 'season' ? '' : ` (${m[2]})`); return mmCut(`${mmNick(m[1])} ${m[3]} ${m[4]}${v}`, 30); };
-const mmVar = (name, fb) => (getComputedStyle(document.documentElement).getPropertyValue(name) || '').trim() || fb;
-
-function mindData(recN = 4, hitN = 3) {
-  const peak = typeof isPeak === 'function' ? isPeak : () => false;
-  return R.outs.map(o => {
-    const x = R.outcomes[o];
-    const recs = x.matches.map(m => {
-      const hits = m.sc.hits.slice().sort((a, b) => (peak(o, b) - peak(o, a)) || (a.hop - b.hop) || ((b.wt || 0) - (a.wt || 0)));
-      const pick = [], cats = new Set();
-      for (const h of hits) { if (pick.length >= hitN) break; if (cats.has(h.cat) && hits.length > hitN && !peak(o, h)) continue; pick.push(h); cats.add(h.cat); }
-      for (const h of hits) { if (pick.length >= hitN) break; if (!pick.includes(h)) pick.push(h); }
-      return { m, hits: pick, all: hits, more: m.sc.hits.length - pick.length, peak: pick.some(h => peak(o, h)) };
-    }).sort((a, b) => (b.peak - a.peak));
-    return { o, x, recs: recs.slice(0, recN), total: recs.length };
-  });
-}
-
-let mmIdx = {};
-function mindSVG(opt = {}) {
-  const fold = opt.fold || new Set(); mmIdx = {};
-  const C = { ink: mmVar('--ink', '#e8ecf3'), ink2: mmVar('--ink-2', '#aab3c2'), ink3: mmVar('--ink-3', '#7d8798'), line: mmVar('--line', '#2a3140'), bg: mmVar('--bg-1', '#12161f'), bg2: mmVar('--bg-2', '#1a1f2b'),
-    gold: '#f5c76b', oc: { home: mmVar('--home', '#38c6d9'), away: mmVar('--away', '#ff8a65'), draw: mmVar('--draw', '#c9ced8') } };
-  const D = mindData(opt.more ? 8 : 4, opt.more ? 6 : 3).map(d => { mmIdx[d.o] = { d }; return fold.has(d.o) ? { ...d, recs: [], folded: true } : d; }), g = S.game;
-  // two-sided tree: home branches left, away right, a draw joins the lighter side
-  const rows = d => Math.max(1, d.recs.reduce((t, r) => t + Math.max(1, r.hits.length), 0));
-  const side = { L: [], R: [] }, load = { L: 0, R: 0 };
-  for (const d of D) { const s = d.o === 'home' ? 'L' : d.o === 'away' ? 'R' : (load.L <= load.R ? 'L' : 'R'); side[s].push(d); load[s] += rows(d) + 1; }
-  const RH = 46, GAP_R = 18, GAP_O = 40, TOP = 120, X1 = 190, X2 = 370, X3 = 530, W = 1720;
-  const sideH = s => side[s].reduce((t, d) => t + rows(d) * RH + Math.max(0, d.recs.length - 1) * GAP_R, 0) + Math.max(0, side[s].length - 1) * GAP_O;
-  const bodyH = Math.max(sideH('L'), sideH('R'), 300), H = TOP + bodyH + 130, cx = W / 2, cy = TOP + bodyH / 2;
-  const curve = (x1, y1, x2, y2) => { const mx = (x1 + x2) / 2; return `M${x1.toFixed(1)},${y1.toFixed(1)} C${mx.toFixed(1)},${y1.toFixed(1)} ${mx.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`; };
-  const icon = (k, x, y, col, s = 16) => `<g transform="translate(${(x - s / 2).toFixed(1)},${(y - s / 2).toFixed(1)}) scale(${s / 24})"><path d="${MM_ICONS[k]}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-  const T = (x, y, t, anchor, opts = '') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" ${opts}>${esc(t)}</text>`;
-  const halo = w => `paint-order="stroke" stroke="${C.bg}" stroke-width="${w}"`;
-  let links = '', nodes = '';
-  for (const s of ['L', 'R']) {
-    const dir = s === 'L' ? -1 : 1, out = dir > 0 ? 'start' : 'end';
-    let y = cy - sideH(s) / 2 + RH / 2;
-    for (const d of side[s]) {
-      const col = C.oc[d.o] || C.ink2, share = (d.x.proj * 100).toFixed(0), recY = [], recL = [];
-      const ox = cx + dir * X1, x2 = cx + dir * X2, x3 = cx + dir * X3, y0 = y;
-      if (!d.recs.length) { recY.push(y); nodes += T(x2, y + 5, d.folded ? `${d.total} numbers folded` : 'Nothing connects yet', 'middle', `font-size="15" fill="${C.ink3}" data-k="${d.o}"`); links += `<path data-k="${d.o}" d="${curve(ox + dir * 40, y, x2 - dir * 80, y)}" stroke="${C.line}" stroke-width="1.5" fill="none" stroke-dasharray="4 5"/>`; y += RH; }
-      d.recs.forEach((r, ri) => { const rk = `${d.o}.${ri}`; mmIdx[rk] = { d, r };
-        const k = Math.max(1, r.hits.length), ry = y + (k - 1) * RH / 2, rc = r.peak ? C.gold : col; recY.push(ry);
-        r.hits.forEach((h, i) => {
-          const hk = `${rk}.${i}`; mmIdx[hk] = { d, r, h };
-          const ly = y + i * RH, pk = typeof isPeak === 'function' && isPeak(d.o, h);
-          const hc = pk ? C.gold : h.owner === 'home' ? C.oc.home : h.owner === 'away' ? C.oc.away : C.ink3;
-          links += `<path data-k="${hk}" d="${curve(x2 + dir * 25, ry, x3 - dir * 18, ly)}" stroke="${hc}" stroke-width="${pk ? 2.6 : 1.5}" fill="none" ${h.hop ? `stroke-dasharray="${h.hop > 1 ? '1.5 4' : '5 4'}"` : ''} opacity="${pk ? 1 : .8}"/>`;
-          const ck = h.key && CIPHERS[h.key] ? ` · ${CIPHERS[h.key].short}` : '';
-          nodes += `<g class="mm-leaf" data-k="${hk}"><circle cx="${x3.toFixed(1)}" cy="${ly.toFixed(1)}" r="17" fill="${C.bg2}" stroke="${hc}" stroke-width="${pk ? 2.6 : 1.6}"/>${icon(mmIcon(h.cat), x3, ly, hc, 19)}
-            ${T(x3 + dir * 26, ly - 1, mmCut(short(h.t), 34), out, `font-size="15" fill="${pk ? C.gold : C.ink}"${pk ? ' font-weight="700"' : ''}`)}
-            ${T(x3 + dir * 26, ly + 16, `${GE.CATS[h.cat] || h.cat}${ck}${h.hop ? ` · via ${h.hop === 1 ? 'one link' : 'two links'}` : ''}${i === k - 1 && r.more > 0 ? ` · +${r.more} more` : ''}`, out, `font-size="12" fill="${C.ink3}"`)}
-            <title>${esc(h.t)}${h.chain?.length ? ' → ' + esc(h.chain.join(' → ')) : ''}</title></g>`;
-        });
-        recL.push(oy => `<path data-k="${rk}" d="${curve(ox + dir * 40, oy, x2 - dir * 26, ry)}" stroke="${rc}" stroke-width="${r.peak ? 3.2 : 2.2}" fill="none" opacity="${r.peak ? 1 : .7}"/>`);
-        nodes += `<g class="mm-rec" data-k="${rk}"><circle cx="${x2.toFixed(1)}" cy="${ry.toFixed(1)}" r="25" fill="${C.bg}" stroke="${rc}" stroke-width="${r.peak ? 3.2 : 2.2}"/>
-          <text x="${x2.toFixed(1)}" y="${(ry + 6).toFixed(1)}" text-anchor="middle" font-size="${String(r.m.e.n).length > 3 ? 13 : 17}" font-weight="800" fill="${C.ink}">${r.m.e.n}</text>
-          ${T(x2, ry + 42, mmRec(r.m.e.t), 'middle', `font-size="13" font-weight="600" fill="${rc}" ${halo(5)}`)}
-          ${r.peak ? T(x2, ry - 33, '★ PEAK', 'middle', `font-size="13" font-weight="800" fill="${C.gold}" letter-spacing=".08em" ${halo(5)}`) : ''}
-          <title>${esc(r.m.e.t)} (${r.m.sc.hits.length} links)</title></g>`;
-        y += k * RH + GAP_R;
-      });
-      y += GAP_O - (d.recs.length ? GAP_R : 0);
-      const oy = recY.reduce((a, b) => a + b, 0) / recY.length;
-      links += recL.map(f => f(oy)).join('');
-      links += `<path data-k="${d.o}" d="${curve(cx + dir * 62, cy, ox - dir * 40, oy)}" stroke="${col}" stroke-width="${(3 + d.x.proj * 10).toFixed(1)}" fill="none" opacity=".9"/>`;
-      nodes += `<g class="mm-oc" data-k="${d.o}"><circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="40" fill="${C.bg2}" stroke="${col}" stroke-width="3.5"${R.lean === d.o ? ' filter="url(#mmGlow)"' : ''}/>
-        <text x="${ox.toFixed(1)}" y="${(oy + 7).toFixed(1)}" text-anchor="middle" font-size="21" font-weight="800" fill="${col}">${share}%</text>
-        ${T(ox, oy + 62, d.x.label, 'middle', `font-size="17" font-weight="800" fill="${col}" ${halo(6)}`)}
-        ${T(ox, oy + 80, `beats ${pc(d.x.pct)} of random${R.lean === d.o ? ' · PICK' : ''}`, 'middle', `font-size="13" fill="${C.ink3}" ${halo(5)}`)}
-        <title>${esc(d.x.label)}: ${share}% of the decode</title></g>`;
-    }
-  }
-  const date = (() => { const t = new Date(String(g.date).slice(0, 10) + 'T12:00:00Z'); return isNaN(t) ? (g.date || '') : t.toUTCString().slice(0, 16); })();
-  const centre = `<g class="mm-centre"><circle cx="${cx}" cy="${cy}" r="62" fill="${C.bg2}" stroke="${C.ink3}" stroke-width="2"/>
-    <circle cx="${cx}" cy="${cy}" r="70" fill="none" stroke="${C.line}" stroke-dasharray="2 6"/>
-    <text x="${cx}" y="${cy - 14}" text-anchor="middle" font-size="16" font-weight="800" fill="${C.oc.home}">${esc(mmNick(nm('home')))}</text>
-    <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="12" fill="${C.ink3}">vs</text>
-    <text x="${cx}" y="${cy + 24}" text-anchor="middle" font-size="16" font-weight="800" fill="${C.oc.away}">${esc(mmNick(nm('away')))}</text></g>`;
-  const leg = [['team', 'Teams'], ['name', 'Names'], ['date', 'Dates'], ['clock', 'Spans'], ['star', 'Events'], ['hash', 'Numbers'], ['moon', 'Sky'], ['book', 'Phrases'], ['cake', 'Ages & birthdays'], ['trophy', 'Milestones']];
-  const legend = leg.map(([k, t], i) => `<g transform="translate(${40 + i * 128},${H - 30})">${icon(k, 8, 0, C.ink2, 16)}<text x="22" y="5" font-size="13" fill="${C.ink2}">${esc(t)}</text></g>`).join('') +
-    `<g transform="translate(40,${H - 62})"><circle cx="8" cy="0" r="6" fill="none" stroke="${C.gold}" stroke-width="2.5"/><text x="22" y="5" font-size="13" fill="${C.gold}" font-weight="700">Peak link</text>
-     <line x1="120" y1="0" x2="150" y2="0" stroke="${C.ink3}" stroke-width="1.5"/><text x="158" y="5" font-size="13" fill="${C.ink2}">exact</text>
-     <line x1="210" y1="0" x2="240" y2="0" stroke="${C.ink3}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="248" y="5" font-size="13" fill="${C.ink2}">one link</text>
-     <line x1="316" y1="0" x2="346" y2="0" stroke="${C.ink3}" stroke-width="1.5" stroke-dasharray="1.5 4"/><text x="354" y="5" font-size="13" fill="${C.ink2}">two links</text>
-     <circle cx="452" cy="0" r="5" fill="${C.oc.home}"/><text x="463" y="5" font-size="13" fill="${C.ink2}">${esc(nm('home'))}</text>
-     <circle cx="${472 + nm('home').length * 7.5}" cy="0" r="5" fill="${C.oc.away}"/><text x="${483 + nm('home').length * 7.5}" y="5" font-size="13" fill="${C.ink2}">${esc(nm('away'))}</text></g>`;
-  const head = `<text x="40" y="54" font-size="28" font-weight="800" fill="${C.ink}">${esc(nm('home'))} vs ${esc(nm('away'))}</text>
-    <text x="40" y="82" font-size="15" fill="${C.ink3}">${esc(date)} · decode mind map${R.scorePick ? ` · score ${esc(R.scorePick.label)}` : ''} · Gematria Picks</text>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Inter, system-ui, sans-serif" role="img" aria-label="Mind map of the decode">
-    <defs><filter id="mmGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-    <rect width="${W}" height="${H}" fill="${C.bg}"/>${head}
-    <g class="mm-links">${links}</g>${centre}<g class="mm-nodes">${nodes}</g>${legend}</svg>`;
-}
-
-function drawMind() {
-  const box = $('mindBox'); if (!box || !R) return;
-  box.innerHTML = `<div class="mm-bar"><span class="muted small">The whole decode on one page: each result, its strongest record numbers, and what lands on them. Hover a node for the full text, or open Full screen to move, zoom and explore.</span>
-    <span class="mm-acts"><button type="button" data-mm="full">Full screen</button><button type="button" data-mm="png">Save image</button></span></div><div class="mm-fig">${mindSVG()}</div>`;
-  const svg = box.querySelector('.mm-fig svg'); if (svg && animOnce(svg, 'mm')) mmGrow(svg);
-}
-// the branches grow out from the match: trunks, then record numbers, then what lands on them
-function mmGrow(svg) {
-  const lay = k => (k.match(/\./g) || []).length, seen = [0, 0, 0], T0 = [100, 360, 660], GAP = [70, 24, 8], DUR = [300, 280, 260];
-  const at = {};
-  svg.querySelectorAll('.mm-links path[data-k]').forEach(p => {
-    const k = p.dataset.k, l = Math.min(2, lay(k)), d = Math.min(T0[l] + seen[l]++ * GAP[l], T0[l] + 440);
-    at[k] = d + DUR[l];
-    if (!p.getAttribute('stroke-dasharray')) { p.setAttribute('pathLength', '1'); p.style.strokeDasharray = '1'; }
-    p.classList.add(p.getAttribute('stroke-dasharray') ? 'mmg-f' : 'mmg-d'); p.style.setProperty('--d', d + 'ms'); p.style.setProperty('--t', DUR[l] + 'ms');
-  });
-  svg.querySelector('.mm-centre')?.classList.add('mmg-n');
-  svg.querySelectorAll('.mm-nodes [data-k]').forEach(n => { n.classList.add('mmg-n'); n.style.setProperty('--d', ((at[n.dataset.k] ?? 600) - 120) + 'ms'); });
-  svg.classList.add('mmg');
-  setTimeout(() => { svg.classList.remove('mmg'); svg.querySelectorAll('.mmg-d').forEach(p => { p.removeAttribute('pathLength'); p.style.strokeDasharray = ''; }); }, 2000);
-}
-
-function saveMind(opt) {
-  const svg = mindSVG(opt), img = new Image(), url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
-  img.onload = () => {
-    const c = document.createElement('canvas'), k = 2; c.width = img.width * k; c.height = img.height * k;
-    const x = c.getContext('2d'); x.scale(k, k); x.drawImage(img, 0, 0); URL.revokeObjectURL(url);
-    c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `mind-map-${(S.game.home?.name || 'home')}-${(S.game.away?.name || 'away')}-${S.game.date || ''}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-') + '.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, 'image/png');
-  };
-  img.onerror = () => { URL.revokeObjectURL(url); toast('Could not make the image'); };
-  img.src = url;
-}
-
-
-/* ---------- full screen: drag to move, wheel or pinch to zoom, tap to focus, fold results ---------- */
-const MMF = { el: null, vb: null, base: null, focus: null, fold: new Set(), more: false, ptr: new Map(), moved: 0, pinch: null };
-const mmKeyRel = (k, f) => k === f || f.startsWith(k + '.') || k.startsWith(f + '.');
-const mmHitLine = h => { const ck = h.key && CIPHERS[h.key] ? CIPHERS[h.key].short : ''; return `<li${typeof isPeak === 'function' && MMF.focusO && isPeak(MMF.focusO, h) ? ' class="pk"' : ''}><b>${esc(h.t)}</b>${h.chain?.length ? `<span class="ch">→ ${esc(h.chain.join(' → '))}</span>` : ''}<small>${esc(GE.CATS[h.cat] || h.cat)}${ck ? ' · ' + esc(ck) : ''}${h.hop ? ` · via ${h.hop === 1 ? 'one link' : 'two links'}` : ' · exact'}</small></li>`; };
-
-function openMindFull() {
-  if (MMF.el) return;
-  const el = document.createElement('div'); el.className = 'mm-full'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Mind map, full screen');
-  el.innerHTML = `<div class="mm-fbar"><b class="mm-ft">${esc(nm('home'))} vs ${esc(nm('away'))}</b>
-    <span class="seg"><button type="button" data-mf="out" aria-label="Zoom out">−</button><button type="button" data-mf="fit">Fit</button><button type="button" data-mf="in" aria-label="Zoom in">+</button></span>
-    <button type="button" data-mf="more" aria-pressed="false">More detail</button><button type="button" data-mf="unfold" hidden>Unfold all</button>
-    <span class="mm-sp"></span><button type="button" data-mf="png">Save image</button><button type="button" class="pri" data-mf="close">Close</button></div>
-    <div class="mm-stage"></div><aside class="mm-detail" hidden></aside>
-    <div class="mm-hint">Drag to move · scroll or pinch to zoom · tap a node to focus · tap a result to fold or open its branch</div>`;
-  document.body.appendChild(el); document.body.style.overflow = 'hidden'; MMF.el = el; MMF.focus = null;
-  renderMindFull(true);
-  const st = el.querySelector('.mm-stage');
-  st.addEventListener('wheel', e => { e.preventDefault(); mmZoom(Math.exp(e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
-  st.addEventListener('pointerdown', e => { try { st.setPointerCapture(e.pointerId); } catch (_) {} MMF.ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); MMF.moved = 0; if (MMF.ptr.size === 2) { const [a, b] = [...MMF.ptr.values()]; MMF.pinch = Math.hypot(a.x - b.x, a.y - b.y); } });
-  st.addEventListener('pointermove', e => {
-    const p = MMF.ptr.get(e.pointerId); if (!p) return;
-    if (MMF.ptr.size === 2) { const o = [...MMF.ptr.entries()].find(([id]) => id !== e.pointerId)[1], d = Math.hypot(e.clientX - o.x, e.clientY - o.y);
-      if (MMF.pinch) mmZoom(MMF.pinch / d, (e.clientX + o.x) / 2, (e.clientY + o.y) / 2); MMF.pinch = d; MMF.moved += 10; }
-    else { const k = MMF.vb.w / st.clientWidth; MMF.vb.x -= (e.clientX - p.x) * k; MMF.vb.y -= (e.clientY - p.y) * k; MMF.moved += Math.abs(e.clientX - p.x) + Math.abs(e.clientY - p.y); mmApply(); st.classList.toggle('drag', MMF.moved > 4); }
-    p.x = e.clientX; p.y = e.clientY;
-  });
-  const up = e => { MMF.ptr.delete(e.pointerId); if (MMF.ptr.size < 2) MMF.pinch = null; st.classList.remove('drag'); };
-  st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
-  st.addEventListener('click', e => {
-    if (MMF.moved > 4) return; const n = e.target.closest('.mm-oc,.mm-rec,.mm-leaf,[data-k]');
-    if (!n) { mmFocus(null, false); return; }
-    const k = n.dataset.k; if (n.classList.contains('mm-oc') || !k.includes('.')) { if (MMF.focus === k) { mmToggleFold(k); return; } }
-    mmFocus(k);
-  });
-  st.addEventListener('dblclick', e => { const n = e.target.closest('.mm-oc'); if (n) mmToggleFold(n.dataset.k); });
-  el.addEventListener('click', e => {
-    const b = e.target.closest('[data-mf]'); if (!b) return; const a = b.dataset.mf, r = st.getBoundingClientRect();
-    if (a === 'close') closeMindFull(); else if (a === 'in') mmZoom(1 / 1.3, r.left + r.width / 2, r.top + r.height / 2); else if (a === 'out') mmZoom(1.3, r.left + r.width / 2, r.top + r.height / 2);
-    else if (a === 'fit') { MMF.vb = { ...MMF.base }; mmApply(); } else if (a === 'png') saveMind({ fold: MMF.fold, more: MMF.more });
-    else if (a === 'more') { MMF.more = !MMF.more; b.setAttribute('aria-pressed', MMF.more); MMF.focus = null; renderMindFull(true); }
-    else if (a === 'unfold') { MMF.fold.clear(); renderMindFull(false); }
-    else if (a === 'fold') mmToggleFold(b.dataset.o); else if (a === 'go') { if (b.dataset.k) mmFocus(b.dataset.k); else { mmFocus(null, false); MMF.vb = { ...MMF.base }; mmApply(); } }
-  });
-}
-function renderMindFull(refit) {
-  const st = MMF.el.querySelector('.mm-stage'); st.innerHTML = mindSVG({ fold: MMF.fold, more: MMF.more });
-  const svg = st.querySelector('svg'), [, , W, H] = svg.getAttribute('viewBox').split(' ').map(Number);
-  svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-  MMF.base = { x: 0, y: 0, w: W, h: H }; if (refit || !MMF.vb) MMF.vb = { ...MMF.base };
-  MMF.el.querySelector('[data-mf="unfold"]').hidden = !MMF.fold.size;
-  mmApply(); mmFocus(MMF.focus && mmIdx[MMF.focus] ? MMF.focus : null, false);
-}
-function mmApply() {
-  const svg = MMF.el?.querySelector('.mm-stage svg'); if (!svg) return; const v = MMF.vb;
-  svg.setAttribute('viewBox', `${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}`);
-}
-function mmZoom(f, px, py) {
-  const st = MMF.el.querySelector('.mm-stage'), svg = st.querySelector('svg'), v = MMF.vb, w = Math.min(MMF.base.w * 2, Math.max(MMF.base.w / 8, v.w * f)); f = w / v.w;
-  // keep the point under the cursor fixed (account for meet letterboxing)
-  const r = svg.getBoundingClientRect(), s = Math.min(r.width / v.w, r.height / v.h), ox = (r.width - v.w * s) / 2, oy = (r.height - v.h * s) / 2;
-  const gx = v.x + (px - r.left - ox) / s, gy = v.y + (py - r.top - oy) / s;
-  MMF.vb = { x: gx - (gx - v.x) * f, y: gy - (gy - v.y) * f, w: v.w * f, h: v.h * f }; mmApply();
-}
-function mmToggleFold(o) { if (!mmIdx[o]) return; MMF.fold.has(o) ? MMF.fold.delete(o) : MMF.fold.add(o); MMF.focus = o; renderMindFull(false); }
-function mmFocus(k, centre) {
-  MMF.focus = k; const st = MMF.el.querySelector('.mm-stage'), det = MMF.el.querySelector('.mm-detail');
-  st.querySelectorAll('[data-k]').forEach(n => n.classList.toggle('dim', !!k && !mmKeyRel(n.dataset.k, k)));
-  st.querySelectorAll('.mm-sel').forEach(n => n.classList.remove('mm-sel'));
-  if (!k || !mmIdx[k]) { det.hidden = true; return; }
-  st.querySelector(`g[data-k="${k}"]`)?.classList.add('mm-sel');
-  const { d, r, h } = mmIdx[k]; MMF.focusO = d.o; const col = OC[d.o];
-  let html = `<button type="button" class="mm-x" data-mf="go" data-k="" aria-label="Clear focus">×</button>`;
-  if (h) html += `<div class="mm-kind">Source</div><h3>${esc(h.t)}</h3>${h.chain?.length ? `<p class="ch">→ ${esc(h.chain.join(' → '))}</p>` : ''}
-      <p class="muted small">${esc(GE.CATS[h.cat] || h.cat)}${h.key && CIPHERS[h.key] ? ' · ' + esc(CIPHERS[h.key].name || CIPHERS[h.key].short) : ''} · ${h.hop ? `via ${h.hop === 1 ? 'one link' : 'two links'}` : 'exact'}${h.owner && h.owner !== 'neutral' ? ` · ${esc(nm(h.owner))}` : ''}</p>
-      ${typeof isPeak === 'function' && isPeak(d.o, h) ? '<p class="pkline">★ Peak link</p>' : ''}
-      <p class="small">Lands on <b>${r.m.e.n}</b>: ${esc(r.m.e.t)}</p><button type="button" data-mf="go" data-k="${k.split('.').slice(0, 2).join('.')}">See all for ${r.m.e.n}</button>`;
-  else if (r) html += `<div class="mm-kind">Record number</div><h3><span class="mm-n" style="border-color:${r.peak ? '#f5c76b' : col}">${r.m.e.n}</span>${esc(r.m.e.t)}</h3>
-      <p class="muted small">${r.all.length} link${r.all.length > 1 ? 's' : ''} land here · points to <b style="color:${col}">${esc(d.x.label)}</b></p><ul class="mm-hits">${r.all.map(mmHitLine).join('')}</ul>`;
-  else html += `<div class="mm-kind">Result</div><h3 style="color:${col}">${esc(d.x.label)}</h3>
-      <p class="small"><b>${pc(d.x.proj)}</b> of the decode · beats <b>${pc(d.x.pct)}</b> of random${R.lean === d.o ? ' · <b>the pick</b>' : ''}</p>
-      <button type="button" data-mf="fold" data-o="${d.o}">${MMF.fold.has(d.o) ? 'Open this branch' : 'Fold this branch'}</button>
-      <div class="mm-kind" style="margin-top:14px">All its record numbers (${d.total})</div>
-      <ul class="mm-recs">${R.outcomes[d.o].matches.map(m => `<li><span class="mm-n" style="border-color:${col}">${m.e.n}</span>${esc(m.e.t)} <small>${m.sc.hits.length} links</small></li>`).join('') || '<li class="muted">Nothing connects yet</li>'}</ul>`;
-  det.innerHTML = html; det.hidden = false; det.scrollTop = 0;
-  if (centre !== false) mmZoomTo(k);
-}
-// glide the camera onto a node and everything tied to it
-function mmZoomTo(k) {
-  const st = MMF.el.querySelector('.mm-stage'); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  st.querySelectorAll('g[data-k]').forEach(n => { if (!mmKeyRel(n.dataset.k, k)) return; const b = n.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); });
-  if (!isFinite(x0)) return;
-  const pad = 60, r = st.getBoundingClientRect(), asp = r.width / Math.max(1, r.height);
-  let w = Math.max(x1 - x0 + pad * 2, MMF.base.w / 6), h = Math.max(y1 - y0 + pad * 2, w / asp); w = Math.max(w, h * asp);
-  const to = { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h }, from = { ...MMF.vb }, t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420;
-  const step = t => { const p = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - p, 3); MMF.vb = Object.fromEntries(Object.keys(to).map(q => [q, from[q] + (to[q] - from[q]) * e])); mmApply(); if (p < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-}
-function closeMindFull() { if (!MMF.el) return; MMF.el.remove(); MMF.el = null; MMF.ptr.clear(); document.body.style.overflow = ''; }
-
-document.addEventListener('click', e => {
-  if (e.target.closest('[data-mm="png"]')) saveMind();
-  else if (e.target.closest('[data-mm="full"]') || e.target.closest('#mindBox .mm-fig')) { MMF.fold = new Set(); MMF.more = false; openMindFull(); }
-});
-document.addEventListener('keydown', e => {
-  if (!MMF.el) return;
-  if (e.key === 'Escape') { e.stopPropagation(); if (MMF.focus) { mmFocus(null, false); MMF.vb = { ...MMF.base }; mmApply(); } else closeMindFull(); }
-  else if (e.key === '+' || e.key === '=') mmZoom(1 / 1.3, innerWidth / 2, innerHeight / 2);
-  else if (e.key === '-') mmZoom(1.3, innerWidth / 2, innerHeight / 2);
-  else if (e.key === '0') { MMF.vb = { ...MMF.base }; mmApply(); }
-}, true);
-;
 /* js/app/polish.js */
 /* ---------- polish: hero entrance, no doubled title, background depth ---------- */
 // The match hero comes in piece by piece, pausing after the headline. Only once per match, not on every re-render.
@@ -15909,7 +15561,7 @@ document.addEventListener('toggle', e => { if (e.target.id === 'dkMore' && e.tar
 document.addEventListener('click', e => {
   const t = e.target, box = $('dkRes'); if (box && !t.closest('.dk-find')) box.hidden = true;
   const lg = t.closest('[data-dk-lg]'); if (lg) { DK.lg = lg.dataset.dkLg; $('dkStrip').scrollLeft = 0; return dkStrip(todayGames().list); }
-  const go = t.closest('[data-dk-go]'); if (go) { dTab = go.dataset.dkGo; vDrawn.prediction = null; return dkOpenMatch('decode'); }
+  const go = t.closest('[data-dk-go]'); if (go) { const w = go.dataset.dkGo; vDrawn.prediction = null; dkOpenMatch('decode'); return setTimeout(() => ptGo(w), 60); }
   const n = t.closest('[data-dk-n]'); if (n) { nfQ = n.dataset.dkN; vDrawn.prediction = null; box.hidden = true; dkOpenMatch('decode'); return setTimeout(() => $('nfIn')?.scrollIntoView({ block: 'center' }), 60); }
   const pl = t.closest('[data-dk-pl]'); if (pl) { dkOpenMatch('players'); return setTimeout(() => openPlayer(pl.dataset.dkPl), 60); }
   const c = t.closest('[data-today]'); if (!c) return; if (box) box.hidden = true;
