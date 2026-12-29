@@ -1390,6 +1390,7 @@ const OFFICIALS = {
 "toronto-maple-leafs-washington-capitals-2026-12-21": [["Kendrick Nicholson", "Referee", 30], ["Michael Markovic", "Referee", 31], ["Shandor Alphonso", "Linesman", 52], ["Devin Berg", "Linesman", 87]],
 "utah-mammoth-carolina-hurricanes-2026-12-17": [["Trevor Hanson", "Referee", 14], ["Eric Furlatt", "Referee", 27], ["Tommy Hughes", "Linesman", 65], ["Kiel Murchison", "Linesman", 79]],
 "utah-mammoth-new-york-islanders-2026-12-15": [["Francis Charron", "Referee", 6], ["Peter MacDougall", "Referee", 38], ["Libor Suchanek", "Linesman", 60], ["Caleb Apperson", "Linesman", 77]],
+"vancouver-canucks-los-angeles-kings-2026-12-28": [["Chris Schlenker", "Referee", 3], ["Graham Skilliter", "Referee", 24], ["Ryan Gibbons", "Linesman", 58], ["Kiel Murchison", "Linesman", 79]],
 "vancouver-canucks-san-jose-sharks-2026-12-19": [["Eric Furlatt", "Referee", 27], ["Graedy Hamilton", "Referee", 41], ["Brandon Grillo", "Linesman", 75], ["Travis Toomey", "Linesman", 90]],
 "vancouver-canucks-utah-mammoth-2026-12-21": [["Cody Beach", "Referee", 12], ["Eric Furlatt", "Referee", 27], ["Brandon Grillo", "Linesman", 75], ["Mark Shewchyk", "Linesman", 92]],
 "vegas-golden-knights-carolina-hurricanes-2026-12-21": [["Tom Chmielewski", "Referee", 18], ["Graham Skilliter", "Referee", 24], ["Brandon Gawryletz", "Linesman", 64], ["Kiel Murchison", "Linesman", 79]],
