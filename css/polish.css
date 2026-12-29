@@ -37,8 +37,7 @@ html{hanging-punctuation:first last}
 
 /* third pass (Hallmark gate 67 + Unslop "Type"): small labels in sentence case, untracked; no 800 weights */
 .eyebrow,.hero h1 .vs,.tile .tl,.kpi span,th,.cv-l,.pteam header span,.pc-nm em,.lvlab,
-.lh-kick,.lh-facts dt,.tc-k,.mm-detail .mm-kind,.pl-k,.pl-h{text-transform:none;letter-spacing:0}
+.lh-kick,.lh-facts dt,.tc-k,.pl-k,.pl-h{text-transform:none;letter-spacing:0}
 th{font-size:12px;font-weight:600}
 .pc-nm em,.lh-kick,.pl-h{font-weight:600}
 .hero h1 .vs{font-size:.42em}
-.mm-fbar .mm-ft,.mm-n{font-weight:600}

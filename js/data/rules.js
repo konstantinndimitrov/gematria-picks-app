@@ -1,7 +1,7 @@
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 4,
+ "v": 5,
  "log": [
   {
    "v": 1,
@@ -34,6 +34,15 @@ const RULES = {
    "won": 236,
    "lost": 174,
    "why": "The user asked for it. In three NHL seasons it changes 410 picks: the old ones were right 174 times, the new ones 236, better in each season"
+  },
+  {
+   "v": 5,
+   "date": "2026-12-29",
+   "what": "NHL and NBA: links weighed in the user's order: last meetings, then team names, then the start of the season; dates, theme phrases and events count little; records and all-time wins above points",
+   "test": "NO PROOF",
+   "won": 530,
+   "lost": 495,
+   "why": "The user chose the order pair by pair and asked for the picks to follow it. In three NHL seasons 530 games won back and 495 lost, slightly ahead in each season but not proof; there is no NBA season to test on"
   }
  ]
 };

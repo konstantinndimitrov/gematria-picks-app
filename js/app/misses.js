@@ -51,7 +51,9 @@ const mFold = x => String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCas
 const mPts = m => m.str?.v ?? m.sc?.pts ?? 0; // the strength the decode itself uses (record = date and own-name boosts included)
 const mHits = m => (m.sc?.hits || []);
 const mLate = m => mHits(m).length > 0 && S.set.lateCA !== false && mHits(m).every(h => h.late); // stands only on a coach or the arena: listed last
-const mByPts = ms => [...ms].sort((a, b) => mLate(a) - mLate(b) || mPts(b) - mPts(a));
+// NHL and NBA (hits carry src, the user's order of links): the line with the best single link first; elsewhere the line with the most strength
+const mTop = m => mHits(m)[0]?.src != null ? mHits(m)[0].wt * (m.e.share ?? 1) : mPts(m);
+const mByPts = ms => [...ms].sort((a, b) => mLate(a) - mLate(b) || mTop(b) - mTop(a) || mPts(b) - mPts(a));
 const mHitTxt = h => esc(h.t) + (h.chain?.length ? ` <span class="ms-step">${h.chain.map(esc).join(', ')}</span>` : '');
 // a link = the entry's number plus the reason it matched; the same link can be counted for two outcomes
 const mSig = m => m.e.n + '|' + (mHits(m)[0]?.key || mHits(m)[0]?.t || '');

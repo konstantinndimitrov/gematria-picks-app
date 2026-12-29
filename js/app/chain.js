@@ -97,27 +97,21 @@ function renderPrediction() {
     <dl class="sumrow">${R.scorePick ? `<div><dt>Score</dt><dd class="num">${esc(R.scorePick.label)}</dd></div>` : ''}${c.stat ? `<div><dt>${scorerWord()}</dt><dd>${sp ? `<a href="#players">${esc(sp.name)}</a>` : '<span class="muted">none clear</span>'}</dd></div>` : ''}</dl>` : '';
   const lead = R.lean ? R.outcomes[R.lean] : null;
   const hasNext = ['home', 'away'].some(sd => g[sd]?.next?.date && g[sd].next.opp);
-  const tabs = [['story', 'Story'], ['why', 'Links'], ['map', 'Map'], ['mind', 'Mind map'], ['chain', 'Next match'], ['more', 'More']].filter(([k]) => (hasRec || k === 'more') && (k !== 'chain' || hasNext) && (k !== 'mind' || S.set.mindMap !== false));
-  if (!tabs.some(([k]) => k === dTab)) dTab = tabs[0][0];
-  const pane = (k, inner) => `<div class="pane" data-pane="${k}" role="tabpanel"${dTab === k ? '' : ' hidden'}>${inner}</div>`;
   const checks = hasRec ? dxChecks(R) : [];
   body.innerHTML = `<section class="hero2 dx">
     ${dxHeadHTML(R, g)}
-    ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}${dxWhyHTML(R)}${typeof moneyHTML === 'function' ? moneyHTML() : ''}
+    ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}${typeof moneyHTML === 'function' ? moneyHTML() : ''}
       ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}</div>
       <div class="dx-right">${dxPastHTML(R)}${dxScoreHTML(R, c)}</div></div>` : `<div class="dx-left">${readout}</div>`}
   </section>
+    <section class="dash">${hasRec ? `${storyHTML(R)}
+    <details class="more" id="ptAll"><summary>All links</summary><div class="more-in">${dxLinksHTML(R)}</div></details>` : ''}</section>
     ${hasRec ? signsHTML() : ''}
     ${hasRec ? patternsHTML() + anchorTrialHTML() : ''}
     ${hasRec ? nfHTML() : ''}
     ${hasRec ? plotHTML() : ''}
-    <section class="dash"><div class="dtabs" role="tablist" aria-label="Decode">${tabs.map(([k, l]) => `<button role="tab" data-dtab="${k}" aria-selected="${dTab === k}">${l}</button>`).join('')}<span class="mark" aria-hidden="true"></span></div>
-    ${hasRec ? pane('story', storyHTML(R)) : ''}
-    ${hasRec ? pane('why', dxLinksHTML(R)) : ''}
-    ${hasRec ? pane('map', '<div id="whyCard"></div>') : ''}
-    ${hasRec && S.set.mindMap !== false ? pane('mind', '<div id="mindBox"></div>') : ''}
-    ${hasRec && hasNext ? pane('chain', '<div id="chainBox"></div>') : ''}
-    ${pane('more', `<div class="dx-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    <section class="dash">${more('More', null, `<div class="dx-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    ${hasRec && hasNext ? more('Next match', null, '<div id="chainBox"></div>') : ''}
     ${checks.length ? more('Checks on this pick', checks.length, dxChecksHTML(checks)) : ''}
     ${hasRec && R.scoresAll?.length ? more('Score map', null, scoreMap()) : ''}
     ${more('Every list and number', null, `${why.length ? more('Key findings, as sentences', why.length, why.map(fRow).join('')) : ''}
@@ -134,9 +128,8 @@ function renderPrediction() {
       <li>Players never feed the result. They are decoded on their own in Players.</li>
       <li>Random numbers are tried 300 times. "Beats random" says how often the real links score higher.</li>
       <li>Shares compare the results. They are not win chances.</li></ol>`)}`)}</section>`;
-  moveMark(false);
   if (hasRec && hasNext) { renderChain(); setTimeout(chainCompute, 60); }
-  renderWhy(); renderXref(); if (dTab === 'mind' && typeof drawMind === 'function') drawMind();
+  renderXref();
   animateIn(body); stagger(body, '.find'); heroIn(body); watchHeadline();
 }
 // every decoded score as a heat grid: rows = home goals, columns = away goals, shade = how strongly it beats random
@@ -151,18 +144,6 @@ function scoreMap() {
     ${hs.map(h => `<div class="sax num">${h}</div>${as.map(a => cell(h, a)).join('')}`).join('')}</div>
     <div class="slegend"><span class="muted small">${esc(nm('home'))} goals down, ${esc(nm('away'))} goals across</span><span class="ssteps"><span class="muted small">weaker</span>${[0, 1, 2, 3, 4].map(s => `<i class="s${s}"></i>`).join('')}<span class="muted small">stronger</span></span></div></div>`;
 }
-function renderWhy() {
-  const card = $('whyCard'); if (!card) return; const c = cfg();
-  const tabs = R.outs.map(o => `<button role="tab" data-why="${o}" aria-selected="${whyTab === o}">${esc(R.outcomes[o].label)}</button>`).join('');
-  let h = `<div class="pills" role="tablist" aria-label="Result to show">${tabs}</div>`;
-  const o = R.outcomes[whyTab];
-  h += o.matches.length ? `<div class="mleg small muted"><span><i class="dot" style="background:var(--home)"></i>${esc(nm('home'))}</span><span><i class="dot" style="background:var(--away)"></i>${esc(nm('away'))}</span><span><i class="dot" style="background:var(--draw)"></i>Neutral</span><span><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="currentColor" stroke-width="2.4"/></svg>exact</span><span><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4"/></svg>one link</span><span><svg width="26" height="6" aria-hidden="true"><line x1="0" y1="3" x2="26" y2="3" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 4"/></svg>two links</span></div>${mapHTML(o.label)}${o.matches.length > 8 ? `<button class="link" data-more="1">${webMore ? 'Show fewer links' : `Show more links (${Math.min(o.matches.length, 16)} numbers)`}</button>` : ''}
-    <details class="more"><summary>All connections <span class="num muted">${o.matches.length}</span></summary><div class="more-in">${o.matches.map(connItem).join('')}</div></details>` : '<p class="muted">Nothing connects to this result yet.</p>';
-  const miss = o.entries.filter(e => !o.matches.some(m => m.e === e));
-  if (miss.length) h += `<details><summary>${miss.length} numbers with no connection</summary><ul class="small">${miss.map(e => `<li>${esc(e.t)}</li>`).join('')}</ul></details>`;
-  if (webData?.label !== o.label) webFocus = null;
-  card.innerHTML = h; card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap'); webData = o.matches.length ? { ...o, ctx: 'result' } : null; webVB = null; drawWeb();
-}
 function renderXref() {
   const el = $('xref'); if (!el) return;
   el.innerHTML = R.xref.slice(0, 16).map(x => { const feeds = [...new Set(x.feeds.map(f => f.label))];
@@ -170,11 +151,8 @@ function renderXref() {
       <div class="muted small">${feeds.length ? `Supports ${feeds.map(f => `<b>${esc(f)}</b>`).join(' and ')}` : 'Not one of the record numbers'}</div></div></div>`; }).join('') || '<p class="muted">None yet.</p>';
 }
 $('predBody').addEventListener('click', e => {
-  const dt = e.target.closest('[data-dtab]'); if (dt) { setDTab(dt.dataset.dtab); return; }
-  const dg = e.target.closest('[data-dtab-go]'); if (dg) { setDTab(dg.dataset.dtabGo); document.querySelector('.dash')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-  if (e.target.closest('[data-more]')) { webMore = !webMore; webFocus = null; renderWhy(); return; }
   const w = e.target.closest('[data-why]');
-  if (w) { whyTab = w.dataset.why; document.querySelectorAll('.oc,.rbar,.rrow,.dx-seg').forEach(b => b.setAttribute('aria-pressed', b.dataset.why === whyTab)); document.querySelectorAll('.orbit .arc').forEach(a => a.classList.toggle('on', a.dataset.why === whyTab)); arcPicked = true; document.querySelector('.orbit')?.classList.add('picked'); if (!w.closest('#whyCard')) setDTab('map'); renderWhy(); if (w.classList.contains('oc') || w.classList.contains('rbar') || w.classList.contains('rrow') || w.classList.contains('dx-seg') || w.classList.contains('link')) $('whyCard')?.scrollIntoView?.({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
+  if (w) { whyTab = w.dataset.why; document.querySelectorAll('.oc,.rbar,.rrow,.dx-seg').forEach(b => b.setAttribute('aria-pressed', b.dataset.why === whyTab)); document.querySelectorAll('.orbit .arc').forEach(a => a.classList.toggle('on', a.dataset.why === whyTab)); arcPicked = true; document.querySelector('.orbit')?.classList.add('picked'); ptGo('story', whyTab); if (w.classList.contains('oc') || w.classList.contains('rbar') || w.classList.contains('rrow') || w.classList.contains('dx-seg') || w.classList.contains('link')) $('whyCard')?.scrollIntoView?.({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
   if (e.target.closest?.('#fxBtn')) { playAnalyzing(); return; }
   if (e.target.id === 'saveBtn') savePick();
   if (e.target.closest?.('#copyBtn')) copyWriteup();

@@ -1,58 +1,30 @@
-/* ---------- Story: the decode written up as an article (key number first, then themed sections, one exact calculation per line) ---------- */
-const ST_THEMES = [
-  ['Skull & Bones', h => /skull|bones|yale|russell|crossbones/i.test(h.t)],
-  ['The Jesuits & the Papacy', h => h.cat === 'ev_pap' || /jesuit|loyola|ignatius|pope|vatican|papal|pontiff|catholic|society of jesus/i.test(h.t)],
-  ['9/11', h => h.cat === 'ev_s911' || /9\/11|world trade|wtc|twin towers/i.test(h.t)],
-  ['Secret societies', h => h.cat === 'ev_soc' || /freemason|illuminati|templar|scottish rite|mason/i.test(h.t)],
-  ['Eclipses & the Moon', h => h.cat === 'ev_ecl' || h.cat === 'ev_moon' || h.cat === 'sky'],
-  ['The date', h => ['datec', 'num', 'doy'].includes(h.cat)],
-  ['The players', h => ['name', 'bday', 'pmile', 'drought', 'count', 'age', 'jersey'].includes(h.cat)],
-  ['The clubs', h => ['team', 'teamdate', 'club', 'season', 'ann'].includes(h.cat)],
-  ['History & events', h => /^ev_/.test(h.cat) || ['lib', 'phrase', 'custom', 'venue'].includes(h.cat)]
-];
-const stTheme = h => (ST_THEMES.find(([, f]) => f(h)) || ['Other notes'])[0];
-const stN = n => `<button type="button" class="st-n" data-num="${+n}">${+n}</button>`;
-const stLine = h => cap1(h.hop ? `${npDates(h.t)}, and ${h.chain.join(' → ')}` : npDates(h.t));
-
-const stMore = (L, html) => L.length ? `<details class="st-more"><summary>Show more</summary>${html(L)}</details>` : '';
+/* ---------- The match page's text: the decode written like a plot, one number after another; the rest is under All links ---------- */
+// "Predators's" -> "Predators'"; the ciphers and the dates in brackets stay in All links
+const ptPlain = t => cap1(npDates(t)).replace(/s's\b/g, "s'").replace(/^"(.+?)" = (\d+) \([^)]*\)$/, '$1 = $2');
+const ptSource = h => [ptPlain(h.t), ...(h.chain || []).map(cap1)];
+// "Avalanche (at home) can drop to 12-3 (wins-losses)" -> "Avalanche can drop to 12-3 at home"
+const ptLine = t => { const m = /^(.+?) \(([^)]+)\) (.+)$/.exec(t.replace(' (wins-losses)', '')); return !m ? t : m[2] === 'season' ? `${m[1]} ${m[3]}` : /^(at home|on the road|all-time)$/.test(m[2]) ? `${m[1]} ${m[3]} ${m[2]}` : `${m[1]} ${m[3]} (${m[2]})`; };
+// a result's best links as short verses: one source, then the lines it lands on. NHL and NBA leave weak sources out (h.src, see analyze.js)
+function ptVerses(O, max) {
+  const by = new Map();
+  for (const m of mByPts(O.matches)) {
+    const h = mHits(m)[0]; if (!h || mPts(m) <= 0 || h.src < 1) continue;
+    const k = ptSource(h).join('|'), v = by.get(k); if (v) { if (v.to.length < 2) v.to.push(ptLine(m.e.t)); } else if (by.size < max) by.set(k, { from: ptSource(h), to: [ptLine(m.e.t)] });
+  }
+  return [...by.values()];
+}
 function storyHTML(R) {
   if (!R || R.error || !R.outs) return '<p class="muted">No decode yet.</p>';
-  const pick = R.lean || R.ranked[0], P = R.outcomes[pick], others = R.outs.filter(o => o !== pick);
-  const keys = (R.keyNums || []).filter(k => k.outs.includes(pick) || k.feeds.some(f => !f.rec && f.o === pick));
-  const own = keys.filter(k => k.outs.length === 1 && k.outs[0] === pick);
-  const lead = own[0] || keys[0] || null, top = P.matches[0];
-  const head = lead ? `${P.label}: the ${lead.n} code` : top ? `${P.label}: ${top.e.n} on the board` : P.label;
-  const leadFeed = lead ? (lead.feeds.find(f => f.rec && f.o === pick) || lead.feeds.find(f => f.o === pick) || lead.feeds[0]) : null;
-  const dek = lead ? `${lead.n} lands on "${leadFeed.t}".`
-    : top ? `The strongest link lands on "${top.e.t}".` : '';
-  const keyBlock = k => {
-    const fd = k.feeds.filter(f => f.o === pick && f !== leadFeed).slice(0, 3), src = x => `<li><em>${esc(x.kind)}</em>${esc(cap1(x.hop ? `${npDates(x.t)} (${x.chain.join(' → ')})` : npDates(x.t)))}</li>`;
-    return `<div class="st-key"><div class="st-kn">${stN(k.n)}</div><div class="st-kb">
-      <ul>${k.srcs.slice(0, 3).map(src).join('')}</ul>${stMore(k.srcs.slice(3, 12), L => `<ul>${L.map(src).join('')}</ul>`)}
-      ${fd.length ? `<p class="st-feed">${fd.map(f => `→ ${esc(f.t)}`).join('<br>')}</p>` : ''}</div></div>`;
-  };
-  // themed sections from the pick's links, strongest first
-  const seen = new Set(), sec = new Map();
-  for (const m of P.matches) for (const h of m.sc.hits) {
-    const line = stLine(h), k = line + '|' + m.e.t; if (seen.has(k)) continue; seen.add(k);
-    const th = stTheme(h); if (!sec.has(th)) sec.set(th, { w: 0, rows: [] });
-    const x = sec.get(th); x.w += h.wt * (m.e.share ?? 1); x.rows.push({ n: m.e.n, line, rec: m.e.t, w: h.wt * (m.str?.conv || 1) * (m.e.share ?? 1) });
-  }
-  const order = [...sec.entries()].sort((a, b) => b[1].w - a[1].w), main = order.slice(0, 3), late = order.slice(3, 5), rest = order.slice(5).flatMap(([, x]) => x.rows);
-  const list = L => `<ul class="st-rows">${L.map(r => `<li>${stN(r.n)}<div><p>${esc(r.line)}</p><small>→ ${esc(r.rec)}</small></div></li>`).join('')}</ul>`;
-  // three rows, each landing on a different result line; nine more open on a click (Links has them all)
-  const rows = L => { const s = L.sort((a, b) => b.w - a.w), had = new Set(), first = s.filter(r => { const k = r.n + '|' + r.rec; if (had.has(k)) return false; had.add(k); return true; }).slice(0, 3); return list(first) + stMore(s.filter(r => !first.includes(r)).slice(0, 9), list); };
-  const sect = ([t, x]) => `<section class="st-sec"><h3>${esc(t)}</h3>${rows(x.rows)}</section>`;
-  const other = others.map(o => { const O = R.outcomes[o], k = (R.keyNums || []).find(x => x.outs.length === 1 && x.outs[0] === o), m = O.matches[0];
-    return `<li><b style="color:${OC[o]}">${esc(O.label)}</b> · ${k ? `key number ${stN(k.n)}` : 'no key number'}${m ? ` · strongest: ${esc(m.e.t)}` : ''}</li>`; }).join('');
-  return `<article class="story" style="--c:${OC[pick]}">
-    <header class="st-h"><h2>${esc(head)}</h2>${dek ? `<p class="st-dek">${esc(dek)}</p>` : ''}</header>
-    ${own.length || keys.length ? `<section class="st-sec"><h3>Key numbers</h3>${(own.length ? own : keys).slice(0, 2).map(keyBlock).join('')}</section>` : ''}
-    ${main.slice(0, 1).map(sect).join('')}
-    ${main.length > 1 ? `<details class="st-more st-late"><summary>Full story</summary>${(own.length ? own : keys).slice(2, 3).map(keyBlock).join('')}${main.slice(1).concat(late).map(sect).join('')}${rest.length ? sect(['Other notes', { rows: rest }]) : ''}${other ? `<section class="st-sec st-oth"><h3>The other side</h3><ul>${other}</ul></section>` : ''}</details>` : ''}
-  </article>`;
+  return `<article class="ptx" id="ptx">${R.ranked.map((o, i) => { const O = R.outcomes[o], V = ptVerses(O, i ? 3 : 5);
+    return `<section data-pt="${o}"><h2>${esc(O.label)}</h2>${V.map(v => `<p>${v.from.map(esc).join('<br>')}<br><b>${v.to.map(esc).join('<br>')}</b></p>`).join('') || '<p class="muted">Nothing strong lands here.</p>'}</section>`; }).join('')}</article>`;
 }
-// marker under the pick: how many key numbers point to one result only
+// open the text, or the full lists under it, from anywhere
+function ptGo(what, o) {
+  const el = what === 'why' ? $('ptAll') : o ? document.querySelector(`#ptx [data-pt="${o}"]`) : $('ptx'); if (!el) return;
+  if (el.tagName === 'DETAILS') el.open = true;
+  el.scrollIntoView({ behavior: motionOff() ? 'auto' : 'smooth', block: 'start' });
+}
+// how many key numbers point to one result only
 function keyFlag(R) {
   if (!R?.keyNums) return '';
   const parts = R.outs.filter(o => R.outcomes[o].keys).map(o => `${o === 'draw' ? 'Draw' : nm(o)} ${R.outcomes[o].keys}`);

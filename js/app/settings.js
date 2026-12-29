@@ -10,7 +10,6 @@ function renderSettings() {
   const num = (key, label, val, step = 1, min) => `<label class="fld"><span>${label}</span><input type="number" step="${step}"${min != null ? ` min="${min}"` : ''} data-set="${key}" value="${val}"></label>`;
   const group = (id, title, inner) => `<section class="setgroup" id="set-${id}"><header><h3>${title}</h3></header><div>${inner}</div></section>`;
   $('setBody').innerHTML = `<div class="card setcard">
-  ${group('display', 'Display', flags([['mindMap', 'Mind map tab', 'Show it on the match page']]))}
   ${group('ciphers', 'Ciphers', `<div class="cchips">${Object.entries(GE.CIPHERS).map(([k, x]) => `<label class="cchip"><input type="checkbox" data-cip="${k}"${st.ciphers[k] ? ' checked' : ''}><span>${x.name}</span></label>`).join('')}</div>
     <div class="fld-row">${num('satMin', 'Satanic ciphers count from', st.satMin ?? 300, 1, 0)}</div>`)}
   ${typeof sndSettingsHTML === 'function' ? sndSettingsHTML() : ''}

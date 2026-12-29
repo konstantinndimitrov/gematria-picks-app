@@ -24,11 +24,10 @@ html:not([data-view=setup]):not([data-view=league]) .sportsw{display:none}
 .msw-row{justify-content:flex-start;max-width:1280px;margin:0 auto;padding:var(--s4) max(var(--s4),3vw) 0}
 .msw{width:min(360px,100%);padding:3px;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg-1)}
 .msw>a{min-height:36px;border-radius:var(--r1);font-weight:500}
-.msw-thumb,.dtabs .mark,.pills.mo-glbox>.mo-gl,.webbar .seg.mo-glbox>.mo-gl{background:var(--ink);border-radius:var(--r1);transition-duration:.2s;transition-timing-function:var(--ease-out)}
+.msw-thumb,.pills.mo-glbox>.mo-gl,.webbar .seg.mo-glbox>.mo-gl{background:var(--ink);border-radius:var(--r1);transition-duration:.2s;transition-timing-function:var(--ease-out)}
 .msw-thumb{top:3px;bottom:3px}
-.dtabs,.pills,.webbar .seg{background:var(--bg-1)!important;border-color:var(--line)!important;border-radius:var(--r2)!important}
-.dtabs button,.pills button,.webbar .seg button{border-radius:var(--r1)!important;font-weight:500}
-.dtabs{margin-inline:0}
+.pills,.webbar .seg{background:var(--bg-1)!important;border-color:var(--line)!important;border-radius:var(--r2)!important}
+.pills button,.webbar .seg button{border-radius:var(--r1)!important;font-weight:500}
 
 /* desk */
 .dk-hd{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s4)}
@@ -105,18 +104,17 @@ html:not([data-view=setup]):not([data-view=league]) .sportsw{display:none}
 .dx-seg:hover,.dx-seg.pick:hover{background:var(--c);opacity:.9}
 .dx-seg[aria-pressed=true]{box-shadow:none}
 .dx-lg i{border-radius:2px}
-.dx-why,.mn,.dx-past,.dx-stats{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:var(--s4) 0 0}
-.dx-why h3,.dx-past h3{font-size:var(--t-14);font-weight:500;color:var(--ink-2)}
+.mn,.dx-past,.dx-stats{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:var(--s4) 0 0}
+.dx-past h3{font-size:var(--t-14);font-weight:500;color:var(--ink-2)}
 .dx-past{border-top:0;padding-top:0}
 .ps-big{padding:0;opacity:1}
 .ps-big b{font-size:var(--t-24);color:var(--ink);min-width:0}
-.dw-n{color:var(--ink)}
 .dx-stats dd{font-size:var(--t-16)}
-.st-h,.st-key,.st-oth li,.lk-col,.lk,.lk-more summary,.find{background:none!important}
-.st-h,.lk-col{border:0!important;padding-inline:0!important}
+.lk-col,.lk,.find{background:none!important}
+.lk-col{border:0!important;padding-inline:0!important}
 .lk-col header{background:none;border-bottom:1px solid var(--line)!important;border-radius:0}
 .lk,.find{border-radius:0!important;border:0!important;border-top:1px solid var(--line)!important}
-.pane .st-n,.lk-n .nb,.find .num .nb,.conn>.num .nb{border:0!important;background:none!important;border-radius:var(--r1)!important;color:var(--ink)!important}
+.lk-n .nb,.find .num .nb,.conn>.num .nb{border:0!important;background:none!important;border-radius:var(--r1)!important;color:var(--ink)!important}
 .pbanner,.pc{border:0}
 .pc,.pc-head{border-radius:0;background:none}
 .pc{border-top:1px solid var(--line);margin:0}
@@ -135,10 +133,6 @@ html:not([data-view=setup]):not([data-view=league]) .sportsw{display:none}
 .pb-sh{font-size:var(--t-24);color:var(--ink-2)}
 .pb-nm{color:var(--pick);font-size:var(--t-24)}.pbanner.none .pb-nm{color:var(--ink)}
 .pc-nm em.solid{outline:0;box-shadow:none}
-.st-h h2{font-size:var(--t-24)!important}
-.st-kn .st-n{width:auto!important;height:auto!important;font-size:var(--t-24)!important}
-.st-kn{border:0!important;background:none!important}
-.st-key{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important}
 .lk-col header span{display:none}
 .pl-h,.plot>summary,.plot summary *{background:none}
 /* other pages */
@@ -212,8 +206,8 @@ input[type=radio],input[type=range],input[type=checkbox]{accent-color:var(--acce
 /* ---------- tidy pass (28 Dec 2026): one left edge, one tab style, matching corners, gold only for the pick ---------- */
 html{scrollbar-gutter:stable}
 /* one tab style everywhere: a quiet filled pill */
-.msw-thumb,.dtabs .mark,.pills.mo-glbox>.mo-gl,.webbar .seg.mo-glbox>.mo-gl{background:var(--bg-3);box-shadow:none}
-.msw>a[aria-current=page],.msw>a.near,.dtabs button[aria-selected=true],.dtabs button[aria-selected=true]:hover,.pills button[aria-selected=true],.pills button[aria-selected=true]:hover,.webbar .seg button[aria-pressed=true],.webbar .seg button[aria-pressed=true]:hover{color:var(--ink)!important}
+.msw-thumb,.pills.mo-glbox>.mo-gl,.webbar .seg.mo-glbox>.mo-gl{background:var(--bg-3);box-shadow:none}
+.msw>a[aria-current=page],.msw>a.near,.pills button[aria-selected=true],.pills button[aria-selected=true]:hover,.webbar .seg button[aria-pressed=true],.webbar .seg button[aria-pressed=true]:hover{color:var(--ink)!important}
 .pills button[aria-selected=true]{box-shadow:none}
 .tabs{gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg-1)}
 .tabs a{min-height:36px;padding:0 var(--s4);border:0;border-radius:var(--r1);font-weight:500}
@@ -226,7 +220,7 @@ html{scrollbar-gutter:stable}
 .pk-day[aria-pressed="true"] b{color:var(--ink)}.pk-day[aria-pressed="true"] small{color:var(--ink-2)}
 .lh-leagues button[aria-pressed="true"],.sportsw button[aria-pressed=true]{background:var(--bg-3);border-color:transparent;color:var(--ink)}
 /* one left edge: numbers and tables start where their heading starts */
-.dk-l .num,.dk-l li>.num,.dx-why .num{text-align:left}
+.dk-l .num,.dk-l li>.num{text-align:left}
 #v-tracker th:first-child,#v-tracker td:first-child,#v-tools th:first-child,#v-tools td:first-child{padding-left:0}
 .kpi{padding-inline:0;background:none!important}
 .pagehead{min-height:44px}

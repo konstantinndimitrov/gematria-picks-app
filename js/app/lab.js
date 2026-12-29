@@ -20,7 +20,7 @@ function labFromX(X) {
   const f = { outs, lean: (X.saved ? X.now : X).clear || null, top: outs.reduce((a, b) => O[b].proj > O[a].proj ? b : a), p: {}, b: {}, t: {}, u: {}, m: {}, c: {} };
   for (const o of outs) {
     const x = O[o], others = outs.filter(k => k !== o);
-    f.p[o] = Math.round(x.proj * 1000) / 1000; f.b[o] = r1(mPts(mByPts(x.matches)[0] || {})); f.t[o] = r1(x.score); f.m[o] = [x.matched, x.total];
+    f.p[o] = Math.round(x.proj * 1000) / 1000; f.b[o] = r1(Math.max(0, ...x.matches.map(mPts))); f.t[o] = r1(x.score); f.m[o] = [x.matched, x.total];
     f.u[o] = r1(x.matches.filter(m => !others.some(k => sig[k].has(mSig(m)))).reduce((s, m) => s + mPts(m), 0));
     f.c[o] = Object.fromEntries(Object.entries(mCats(x)).filter(([, v]) => v >= 0.05).map(([k, v]) => [k, r1(v)]));
   }
