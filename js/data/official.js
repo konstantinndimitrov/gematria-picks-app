@@ -113,6 +113,66 @@ const OFFICIAL = {
   "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T01:00:00.000Z"
  },
+ "anaheim-ducks-toronto-maple-leafs-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Anaheim Ducks win",
+   "away": "Toronto Maple Leafs win"
+  },
+  "proj": {
+   "home": 0.235,
+   "away": 0.765
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.877,
+   "away": 2.081
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "datec",
+    "phrase",
+    "num",
+    "doy",
+    "teamdate",
+    "chain",
+    "ev_soc",
+    "ev_s911",
+    "ev_pi",
+    "ev_moon",
+    "ev_sport",
+    "season",
+    "club"
+   ],
+   "home": [
+    "lib",
+    "sky",
+    "bday",
+    "age",
+    "echo",
+    "ev_pap",
+    "ev_ecl",
+    "ev_trag",
+    "ev_hist"
+   ]
+  },
+  "scorePick": "1-3",
+  "scorer": "Auston Matthews",
+  "solid": [
+   "Leo Carlsson",
+   "William Nylander"
+  ],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T03:00:00.000Z"
+ },
  "anaheim-ducks-vancouver-canucks-2026-12-16": {
   "outs": [
    "home",
@@ -403,6 +463,61 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-26T00:01:50Z",
   "kick": "2026-12-26T20:30:00.000Z"
+ },
+ "atlanta-hawks-chicago-bulls-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Atlanta Hawks win",
+   "away": "Chicago Bulls win"
+  },
+  "proj": {
+   "home": 0.573,
+   "away": 0.427
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.558,
+   "away": -0.182
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "lib",
+    "bday",
+    "chain",
+    "echo",
+    "ev_pap",
+    "ev_moon",
+    "ev_trag",
+    "season",
+    "club"
+   ],
+   "home": [
+    "sky",
+    "num",
+    "teamdate",
+    "age",
+    "ev_soc",
+    "ev_s911",
+    "ev_ecl",
+    "ev_pi",
+    "ev_hist",
+    "ev_sport",
+    "ev_hol"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Onyeka Okongwu",
+  "solid": [],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T00:00:00.000Z"
  },
  "atlanta-hawks-detroit-pistons-2026-12-23": {
   "outs": [
@@ -1395,6 +1510,60 @@ const OFFICIAL = {
   "at": "2026-12-20T13:34:25Z",
   "kick": "2026-12-20T15:15:00.000Z"
  },
+ "charlotte-hornets-orlando-magic-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Charlotte Hornets win",
+   "away": "Orlando Magic win"
+  },
+  "proj": {
+   "home": 0.363,
+   "away": 0.637
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.122,
+   "away": 1.531
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "datec",
+    "bday",
+    "ev_soc",
+    "ev_pap",
+    "ev_moon",
+    "ev_hist",
+    "ev_hol",
+    "club"
+   ],
+   "away": [
+    "name",
+    "sky",
+    "num",
+    "doy",
+    "teamdate",
+    "chain",
+    "ev_s911",
+    "ev_ecl",
+    "ev_trag",
+    "ev_sport",
+    "season"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T00:00:00.000Z"
+ },
  "chelsea-aston-villa-2026-12-21": {
   "outs": [
    "home",
@@ -1505,6 +1674,65 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-27T20:00:00.000Z"
+ },
+ "chicago-blackhawks-vegas-golden-knights-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Chicago Blackhawks win",
+   "away": "Vegas Golden Knights win"
+  },
+  "proj": {
+   "home": 0.759,
+   "away": 0.241
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.554,
+   "away": -1.312
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "name",
+    "lib",
+    "sky",
+    "doy",
+    "echo",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag",
+    "ev_sport",
+    "ev_hol",
+    "club"
+   ],
+   "away": [
+    "datec",
+    "bday",
+    "teamdate",
+    "age",
+    "chain",
+    "ev_hist",
+    "season"
+   ]
+  },
+  "scorePick": "4-1",
+  "scorer": "Tomas Hertl",
+  "solid": [
+   "William Karlsson",
+   "Mark Stone"
+  ],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T01:00:00.000Z"
  },
  "chicago-bulls-detroit-pistons-2026-12-26": {
   "v": 2,
@@ -1696,6 +1924,65 @@ const OFFICIAL = {
   ],
   "at": "2026-12-20T19:59:38Z",
   "kick": "2026-12-21T01:00:00.000Z"
+ },
+ "colorado-avalanche-st-louis-blues-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Colorado Avalanche win",
+   "away": "St. Louis Blues win"
+  },
+  "proj": {
+   "home": 0.503,
+   "away": 0.497
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.013,
+   "away": -0.045
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "lib",
+    "num",
+    "doy",
+    "chain",
+    "ev_soc",
+    "ev_pap",
+    "ev_sport",
+    "season",
+    "club"
+   ],
+   "home": [
+    "datec",
+    "sky",
+    "phrase",
+    "bday",
+    "teamdate",
+    "ev_s911",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag",
+    "ev_hist",
+    "ev_hol"
+   ]
+  },
+  "scorePick": "2-1",
+  "scorer": "Nathan MacKinnon",
+  "solid": [
+   "Martin Necas",
+   "Brock Nelson"
+  ],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T02:00:00.000Z"
  },
  "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
   "outs": [
@@ -2018,6 +2305,58 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-27T19:00:00.000Z"
+ },
+ "dallas-mavericks-miami-heat-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Dallas Mavericks win",
+   "away": "Miami Heat win"
+  },
+  "proj": {
+   "home": 0.574,
+   "away": 0.426
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.369,
+   "away": 0.618
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "sky",
+    "bday",
+    "age",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_sport"
+   ],
+   "away": [
+    "name",
+    "lib",
+    "datec",
+    "num",
+    "teamdate",
+    "ev_soc",
+    "ev_trag",
+    "ev_hist",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Daniel Gafford",
+  "solid": [
+   "Bam Adebayo"
+  ],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T01:00:00.000Z"
  },
  "dallas-mavericks-phoenix-suns-2026-12-26": {
   "v": 2,
@@ -2553,6 +2892,67 @@ const OFFICIAL = {
   ],
   "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T20:30:00.000Z"
+ },
+ "everton-manchester-city-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Everton win",
+   "draw": "Draw",
+   "away": "Manchester City win"
+  },
+  "proj": {
+   "home": 0.328,
+   "draw": 0.409,
+   "away": 0.262
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.008,
+   "draw": 0.558,
+   "away": -0.555
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "bday",
+    "custom"
+   ],
+   "draw": [
+    "name",
+    "datec",
+    "sky",
+    "num",
+    "ev_s911",
+    "ev_pi",
+    "ev_sport",
+    "season"
+   ],
+   "away": [
+    "ann",
+    "teamdate",
+    "chain",
+    "ev_soc",
+    "ev_pap",
+    "ev_ecl",
+    "ev_moon",
+    "ev_trag",
+    "ev_hist",
+    "club"
+   ]
+  },
+  "scorePick": "2-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-29T20:15:00.000Z"
  },
  "everton-sunderland-2026-12-26": {
   "v": 2,
@@ -3184,6 +3584,71 @@ const OFFICIAL = {
   "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-27T20:30:00.000Z"
  },
+ "hull-leeds-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Hull City win",
+   "draw": "Draw",
+   "away": "Leeds United win"
+  },
+  "proj": {
+   "home": 0.36,
+   "draw": 0.27,
+   "away": 0.37
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.18,
+   "draw": 0.463,
+   "away": 1.251
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "datec",
+    "phrase",
+    "num",
+    "bday",
+    "age",
+    "chain",
+    "ev_soc",
+    "ev_pap",
+    "ev_hol"
+   ],
+   "home": [
+    "lib",
+    "sky",
+    "ann",
+    "custom",
+    "echo",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "club"
+   ],
+   "draw": [
+    "doy",
+    "teamdate",
+    "ev_s911",
+    "ev_trag",
+    "ev_hist",
+    "ev_sport"
+   ]
+  },
+  "scorePick": "1-3",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-29T19:30:00.000Z"
+ },
  "hull-liverpool-2026-12-26": {
   "v": 2,
   "outs": [
@@ -3248,6 +3713,59 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-26T00:01:50Z",
   "kick": "2026-12-26T17:30:00.000Z"
+ },
+ "indiana-pacers-la-clippers-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Indiana Pacers win",
+   "away": "LA Clippers win"
+  },
+  "proj": {
+   "home": 0.545,
+   "away": 0.455
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.322,
+   "away": -0.77
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "sky",
+    "phrase",
+    "ev_s911",
+    "ev_pi",
+    "ev_moon",
+    "ev_hist",
+    "ev_sport",
+    "season",
+    "club"
+   ],
+   "away": [
+    "name",
+    "datec",
+    "num",
+    "teamdate",
+    "age",
+    "ev_soc",
+    "ev_pap",
+    "ev_ecl",
+    "ev_trag"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T00:00:00.000Z"
  },
  "ipswich-brentford-2026-12-26": {
   "v": 2,
@@ -3685,6 +4203,63 @@ const OFFICIAL = {
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T03:00:00.000Z"
  },
+ "los-angeles-lakers-houston-rockets-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Los Angeles Lakers win",
+   "away": "Houston Rockets win"
+  },
+  "proj": {
+   "home": 0.508,
+   "away": 0.492
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.076,
+   "away": -0.157
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "sky",
+    "teamdate",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_hist",
+    "ev_hol",
+    "season"
+   ],
+   "home": [
+    "lib",
+    "datec",
+    "num",
+    "doy",
+    "bday",
+    "chain",
+    "ev_moon",
+    "ev_trag",
+    "ev_sport",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Sandro Mamukelashvili",
+  "solid": [
+   "Luka Doncic"
+  ],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T03:30:00.000Z"
+ },
  "los-angeles-lakers-memphis-grizzlies-2026-12-27": {
   "v": 3,
   "outs": [
@@ -3889,6 +4464,63 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-27T00:01:18Z",
   "kick": "2026-12-27T16:30:00.000Z"
+ },
+ "memphis-grizzlies-san-antonio-spurs-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Memphis Grizzlies win",
+   "away": "San Antonio Spurs win"
+  },
+  "proj": {
+   "home": 0.307,
+   "away": 0.693
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.208,
+   "away": 2.249
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "sky",
+    "num",
+    "doy",
+    "teamdate",
+    "age",
+    "ev_ecl",
+    "ev_pi",
+    "ev_hist",
+    "ev_sport",
+    "ev_hol",
+    "club"
+   ],
+   "home": [
+    "lib",
+    "datec",
+    "phrase",
+    "bday",
+    "chain",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_moon",
+    "ev_trag",
+    "season"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Dylan Harper",
+  "solid": [],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T01:00:00.000Z"
  },
  "memphis-grizzlies-toronto-raptors-2026-12-23": {
   "outs": [
@@ -4414,6 +5046,66 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-26T00:01:50Z",
   "kick": "2026-12-27T00:00:00.000Z"
+ },
+ "montreal-canadiens-columbus-blue-jackets-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Montreal Canadiens win",
+   "away": "Columbus Blue Jackets win"
+  },
+  "proj": {
+   "home": 0.594,
+   "away": 0.406
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.073,
+   "away": -1.028
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "name",
+    "lib",
+    "doy",
+    "chain",
+    "ev_s911",
+    "ev_pap",
+    "ev_moon",
+    "ev_trag",
+    "ev_sport",
+    "season"
+   ],
+   "away": [
+    "datec",
+    "sky",
+    "phrase",
+    "num",
+    "bday",
+    "teamdate",
+    "age",
+    "echo",
+    "ev_soc",
+    "ev_ecl",
+    "ev_pi",
+    "ev_hist",
+    "ev_hol",
+    "club"
+   ]
+  },
+  "scorePick": "4-0",
+  "scorer": "Charlie Coyle",
+  "solid": [
+   "Zachary Bolduc"
+  ],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T00:00:00.000Z"
  },
  "montreal-canadiens-dallas-stars-2026-12-27": {
   "v": 4,
@@ -5402,6 +6094,63 @@ const OFFICIAL = {
   "at": "2026-12-20T13:34:25Z",
   "kick": "2026-12-20T14:00:00.000Z"
  },
+ "oklahoma-city-thunder-milwaukee-bucks-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Oklahoma City Thunder win",
+   "away": "Milwaukee Bucks win"
+  },
+  "proj": {
+   "home": 0.63,
+   "away": 0.37
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.747,
+   "away": 0.411
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "num",
+    "doy",
+    "teamdate",
+    "ev_soc",
+    "ev_pi",
+    "ev_trag",
+    "ev_hist",
+    "ev_hol"
+   ],
+   "away": [
+    "name",
+    "lib",
+    "datec",
+    "sky",
+    "bday",
+    "age",
+    "chain",
+    "echo",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_moon",
+    "ev_sport",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Jared McCain",
+  "solid": [],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T01:00:00.000Z"
+ },
  "orlando-magic-charlotte-hornets-2026-12-23": {
   "outs": [
    "home",
@@ -5590,6 +6339,64 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-18T13:46:27Z",
   "kick": "2026-12-18T18:00:00.000Z"
+ },
+ "ottawa-senators-dallas-stars-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Ottawa Senators win",
+   "away": "Dallas Stars win"
+  },
+  "proj": {
+   "home": 0.509,
+   "away": 0.491
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.392,
+   "away": 1.301
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "num",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_sport",
+    "ev_hol",
+    "season",
+    "club"
+   ],
+   "away": [
+    "name",
+    "sky",
+    "phrase",
+    "doy",
+    "bday",
+    "teamdate",
+    "chain",
+    "echo",
+    "ev_moon",
+    "ev_trag",
+    "ev_hist"
+   ]
+  },
+  "scorePick": "4-0",
+  "scorer": "Jamie Benn",
+  "solid": [
+   "Roope Hintz"
+  ],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T00:00:00.000Z"
  },
  "philadelphia-76ers-houston-rockets-2026-12-23": {
   "outs": [
@@ -5972,6 +6779,62 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
  },
+ "portland-trail-blazers-brooklyn-nets-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Portland Trail Blazers win",
+   "away": "Brooklyn Nets win"
+  },
+  "proj": {
+   "home": 0.541,
+   "away": 0.459
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.309,
+   "away": -0.099
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "phrase",
+    "num",
+    "bday",
+    "ev_s911",
+    "ev_ecl",
+    "ev_pi",
+    "ev_hist",
+    "ev_sport",
+    "ev_hol",
+    "club"
+   ],
+   "home": [
+    "name",
+    "lib",
+    "datec",
+    "sky",
+    "doy",
+    "teamdate",
+    "chain",
+    "ev_soc",
+    "ev_pap",
+    "ev_moon",
+    "ev_trag",
+    "season"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T03:00:00.000Z"
+ },
  "psv-eindhoven-pec-zwolle-2026-12-20": {
   "outs": [
    "home",
@@ -6083,6 +6946,60 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T03:00:00.000Z"
+ },
+ "sacramento-kings-philadelphia-76ers-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Sacramento Kings win",
+   "away": "Philadelphia 76ers win"
+  },
+  "proj": {
+   "home": 0.147,
+   "away": 0.853
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.539,
+   "away": 3.851
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "num",
+    "bday",
+    "teamdate",
+    "echo",
+    "ev_trag",
+    "ev_hist",
+    "ev_sport",
+    "club"
+   ],
+   "home": [
+    "lib",
+    "datec",
+    "sky",
+    "doy",
+    "chain",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_moon",
+    "ev_hol",
+    "season"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Zach LaVine",
+  "solid": [],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T03:00:00.000Z"
  },
  "sacramento-kings-utah-jazz-2026-12-27": {
   "v": 3,
@@ -6339,6 +7256,65 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-20T16:18:30Z",
   "kick": "2026-12-20T18:30:00.000Z"
+ },
+ "seattle-kraken-philadelphia-flyers-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Seattle Kraken win",
+   "away": "Philadelphia Flyers win"
+  },
+  "proj": {
+   "home": 0.437,
+   "away": 0.563
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.696,
+   "away": -0.064
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "lib",
+    "sky",
+    "teamdate",
+    "ev_soc",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag",
+    "ev_hist",
+    "ev_hol",
+    "club"
+   ],
+   "home": [
+    "name",
+    "datec",
+    "phrase",
+    "num",
+    "doy",
+    "bday",
+    "chain",
+    "echo",
+    "ev_s911",
+    "ev_pap",
+    "ev_sport",
+    "season"
+   ]
+  },
+  "scorePick": "1-2",
+  "scorer": "Jordan Eberle",
+  "solid": [
+   "Vince Dunn"
+  ],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T02:40:00.000Z"
  },
  "seattle-kraken-san-jose-sharks-2026-12-22": {
   "outs": [
@@ -6795,6 +7771,72 @@ const OFFICIAL = {
   "at": "2026-12-26T00:01:50Z",
   "kick": "2026-12-26T15:00:00.000Z"
  },
+ "tottenham-brighton-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Tottenham Hotspur win",
+   "draw": "Draw",
+   "away": "Brighton & Hove Albion win"
+  },
+  "proj": {
+   "home": 0.31,
+   "draw": 0.308,
+   "away": 0.382
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.707,
+   "draw": -0.725,
+   "away": -0.186
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "bday",
+    "custom",
+    "ev_s911",
+    "ev_trag",
+    "ev_hist",
+    "ev_sport",
+    "ev_hol"
+   ],
+   "home": [
+    "name",
+    "sky",
+    "num",
+    "doy",
+    "ann",
+    "chain",
+    "echo",
+    "ev_pi",
+    "ev_moon"
+   ],
+   "draw": [
+    "lib",
+    "datec",
+    "phrase",
+    "teamdate",
+    "age",
+    "ev_soc",
+    "ev_pap",
+    "ev_ecl",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": "1-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-29T19:30:00.000Z"
+ },
  "utah-jazz-indiana-pacers-2026-12-26": {
   "v": 2,
   "outs": [
@@ -6877,6 +7919,62 @@ const OFFICIAL = {
   ],
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T02:00:00.000Z"
+ },
+ "utah-mammoth-new-jersey-devils-2026-12-29": {
+  "v": 4,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Utah Mammoth win",
+   "away": "New Jersey Devils win"
+  },
+  "proj": {
+   "home": 0.286,
+   "away": 0.714
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.279,
+   "away": 2.008
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "lib",
+    "sky",
+    "phrase",
+    "doy",
+    "age",
+    "ev_s911",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "ev_hist",
+    "ev_hol"
+   ],
+   "home": [
+    "datec",
+    "num",
+    "bday",
+    "teamdate",
+    "ev_soc",
+    "ev_pap",
+    "ev_trag",
+    "ev_sport",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": "3-6",
+  "scorer": "Connor Brown",
+  "solid": [],
+  "at": "2026-12-29T00:01:44Z",
+  "kick": "2026-12-30T02:00:00.000Z"
  },
  "utah-mammoth-new-york-islanders-2026-12-15": {
   "outs": [
