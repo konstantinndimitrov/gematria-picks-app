@@ -221,5 +221,6 @@ const TRACK_RESULTS = [
   {"id": "winnipeg-jets-san-jose-sharks-2026-12-28", "h": 0, "a": 5, "scorers": ["Mason Marchment", "Will Smith", "Dmitry Orlov", "Macklin Celebrini", "Tyler Toffoli"]},
   {"id": "florida-panthers-nashville-predators-2026-12-28", "h": 3, "a": 2, "scorers": ["Roman Josi", "Aleksander Barkov", "Niko Mikkola", "Jack Drury", "Anton Lundell"]},
   {"id": "toronto-raptors-new-orleans-pelicans-2026-12-28", "h": 108, "a": 95, "scorers": ["RJ Barrett"]},
-  {"id": "boston-celtics-cleveland-cavaliers-2026-12-28", "h": 134, "a": 120, "scorers": ["Payton Pritchard"]}
+  {"id": "boston-celtics-cleveland-cavaliers-2026-12-28", "h": 134, "a": 120, "scorers": ["Payton Pritchard"]},
+  {"id": "phoenix-suns-golden-state-warriors-2026-12-28", "h": 110, "a": 107, "scorers": ["Brandon Williams"]}
 ];
