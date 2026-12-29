@@ -14,6 +14,7 @@ const beats = [
   ['team name > date', w(name, 'w'), w(date, 'p')], ['team name > Pi Day', w(name, 'w'), w(pi, 'c2')], ['season start > Pi Day', w(season, 'w'), w(pi, 'c2')],
   ['name step on a record > season start', w(nameStep, 'c2'), w(season, 'w')], ['season start > name step on points', w(season, 'w'), w(nameStep, 'p')],
   ['season start > theme phrase', w(season, 'w'), w(lib, 'w')], ['season start > city step', w(season, 'w'), w(city, 'w')],
-  ['theme phrase on an all-time win > team name', w(lib, 'w', 'home', 'A (all-time)'), w(name, 'w')]];
+  ['theme phrase on an all-time win > team name', w(lib, 'w', 'home', 'A (all-time)'), w(name, 'w')],
+  ['team name > theme phrase on all-time overtime losses', w(name, 'w'), w(lib, 'o', 'home', 'A (all-time)')]];
 const bad = beats.filter(([, a, b]) => !(a > b)); for (const [t, a, b] of bad) console.log('WRONG', t, a, b);
 console.log(`${beats.length - bad.length} of ${beats.length} answers hold`); process.exit(bad.length ? 1 : 0);

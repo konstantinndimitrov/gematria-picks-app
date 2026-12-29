@@ -320,20 +320,20 @@ const LATE_W = 0.5, LATE_DATE = /\b(head coach|coach|manager)\b|\b(arena|stadium
 /* THE USER'S ORDER OF LINKS, NHL and NBA (29 Dec 2026, chosen pair by pair; tools/link_order_test.js holds the answers): how much
    link h counts on record line e under result o. Sources: a count from the two teams' last meeting, any other last win or loss, a team
    name, the start of the season; theme phrases, today's date, events, coaches, arenas and cities are weak, except a phrase on an
-   all-time number. Lines: a win-loss record or an all-time number is worth more, points less. Win to win and loss to loss beat a crossed pair. */
-const ORDERED = new Set(['nhl', 'nba']), STRONG_LINK = 1, ALL_TIME = /all-time/i;
+   all-time number. Lines: a win-loss record or an all-time win or loss is worth more, points and overtime losses less. Win to win and loss to loss beat a crossed pair. */
+const ORDERED = new Set(['nhl', 'nba']), STRONG_LINK = 1, ALL_TIME = /all-time/i, LOW_LINE = /^[po]$/; // points and overtime losses
 function linkSource(h, e, g) {
   if (h.late) return 0.3;
   if (h.cat === 'teamdate') return !h.span ? 0.8 : / vs /.test(h.t) ? 2.4 : 1.4;
   if (h.cat === 'team') return [g.home?.city, g.away?.city].some(c => c && h.ph && h.ph.toLowerCase() === c.toLowerCase()) ? 0.4 : 1.3;
   if (h.cat === 'season') return 1.1;
   if (h.cat === 'club') return 0.8;
-  return h.cat === 'lib' && ALL_TIME.test(e.t) ? 1.8 : 0.3;
+  return h.cat === 'lib' && ALL_TIME.test(e.t) && !LOW_LINE.test(e.key.split('|')[1]) ? 1.8 : 0.3;
 }
 function linkOrder(h, e, o, g) {
   const f = e.key.split('|')[1], last = h.cat === 'teamdate' && h.span ? /'s last (win|loss)\b/.exec(h.t)?.[1] : null;
-  const same = last && f !== 'p' && h.owner === e.side && (last === 'win') === (o === e.side);
-  return linkSource(h, e, g) * (f === 'p' ? 0.6 : /^c/.test(f) || ALL_TIME.test(e.t) ? 1.3 : 1) * (same ? 1.5 : 1);
+  const same = last && !LOW_LINE.test(f) && h.owner === e.side && (last === 'win') === (o === e.side);
+  return linkSource(h, e, g) * (LOW_LINE.test(f) ? 0.6 : /^c/.test(f) || ALL_TIME.test(e.t) ? 1.3 : 1) * (same ? 1.5 : 1);
 }
 function analyze(g, s) {
   const ordered = ORDERED.has(g.sport);
@@ -718,7 +718,7 @@ function analyze(g, s) {
       const byCat = {}; let chainB = 0; const keys = new Set();
       for (const h of sc.hits) {
         const al = s.affinity && h.owner && win && win !== 'draw' ? (h.owner === win ? 1.25 : 0.9) : 1;
-        const weak = line && h.src < STRONG_LINK, kind = weak ? 'weak' : s.lateCA !== false && h.late ? 'late' : h.cat; // NHL, NBA: weak sources count once together, so a pile of them never beats a good link (byCat[kind] = byCat[kind] || []).push(h.wt * al);
+        const weak = line && h.src < STRONG_LINK /* these count once together, so a pile of them never beats a good link */, kind = weak ? 'weak' : s.lateCA !== false && h.late ? 'late' : h.cat; (byCat[kind] = byCat[kind] || []).push(h.wt * al);
         if (weak) continue;
         if (h.chainWith) chainB += h.cw;
         keys.add(h.key);
@@ -737,7 +737,7 @@ function analyze(g, s) {
   function strength(list, win, nums, sfn = scoreNum, fast = false) {
     let C = 0, links = 0; const src = new Map(), per = [];
     for (let i = 0; i < list.length; i++) {
-      const e = list[i], n = nums ? nums[i] : e.n, inf = numInfo(n, win, sfn);
+      const e = list[i], n = nums ? nums[i] : e.n, inf = numInfo(n, win, sfn, e);
       if (!inf) { if (!fast) per.push(null); continue; }
       // a team's own name/nickname/city landing on its own record ("Bolts" = 31, the 11th prime, on Tampa's 11 losses): ×1.5 (user's choice, 20 Dec 2026)
       const ownT = e.side && inf.own.includes(e.side);
