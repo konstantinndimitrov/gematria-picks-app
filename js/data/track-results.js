@@ -214,5 +214,9 @@ const TRACK_RESULTS = [
   {"id": "golden-state-warriors-minnesota-timberwolves-2026-12-27", "h": 105, "a": 104, "scorers": ["Yaxel Lendeborg"]},
   {"id": "la-clippers-philadelphia-76ers-2026-12-27", "h": 117, "a": 119, "scorers": ["Tyrese Maxey"]},
   {"id": "los-angeles-lakers-memphis-grizzlies-2026-12-27", "h": 110, "a": 98, "scorers": ["Austin Reaves"]},
-  {"id": "minnesota-wild-vegas-golden-knights-2026-12-28", "h": 4, "a": 3, "scorers": ["Marcus Foligno", "Rieger Lorenz", "Mark Stone", "Maxim Shabanov", "William Karlsson", "Braeden Bowman", "Matt Boldy"]}
+  {"id": "minnesota-wild-vegas-golden-knights-2026-12-28", "h": 4, "a": 3, "scorers": ["Marcus Foligno", "Rieger Lorenz", "Mark Stone", "Maxim Shabanov", "William Karlsson", "Braeden Bowman", "Matt Boldy"]},
+  {"id": "buffalo-sabres-detroit-red-wings-2026-12-28", "h": 2, "a": 6, "scorers": ["Tage Thompson", "Lucas Raymond", "Marco Kasper", "Emmitt Finnie", "Zach Benson", "Andrew Copp"]},
+  {"id": "carolina-hurricanes-tampa-bay-lightning-2026-12-28", "h": 6, "a": 2, "scorers": ["Eric Robinson", "Sebastian Aho", "Taylor Hall", "K'Andre Miller", "Jalen Chatfield", "Anthony Cirelli", "Lucas Mercuri", "Seth Jarvis"]},
+  {"id": "washington-capitals-edmonton-oilers-2026-12-28", "h": 4, "a": 2, "scorers": ["Connor McDavid", "Ilya Protas", "Evan Bouchard", "Anthony Beauvillier", "Jakob Chychrun", "Aliaksei Protas"]},
+  {"id": "winnipeg-jets-san-jose-sharks-2026-12-28", "h": 0, "a": 5, "scorers": ["Mason Marchment", "Will Smith", "Dmitry Orlov", "Macklin Celebrini", "Tyler Toffoli"]}
 ];
