@@ -317,7 +317,26 @@ function playedYesterday(g) {
 /* coach and arena links come after records, team names and points (user's choice, 23 Dec 2026): half weight, so a coach's name or an
    arena date hitting directly (1.5) stays below a team name two steps away (1.69); no bonus as an extra kind of source; listed last */
 const LATE_W = 0.5, LATE_DATE = /\b(head coach|coach|manager)\b|\b(arena|stadium|centre|center|garden|park|field|place)\b.*\bopened\b/i;
+/* THE USER'S ORDER OF LINKS, NHL and NBA (29 Dec 2026, chosen pair by pair; tools/link_order_test.js holds the answers): how much
+   link h counts on record line e under result o. Sources: a count from the two teams' last meeting, any other last win or loss, a team
+   name, the start of the season; theme phrases, today's date, events, coaches, arenas and cities are weak, except a phrase on an
+   all-time number. Lines: a win-loss record or an all-time number is worth more, points less. Win to win and loss to loss beat a crossed pair. */
+const ORDERED = new Set(['nhl', 'nba']), STRONG_LINK = 1, ALL_TIME = /all-time/i;
+function linkSource(h, e, g) {
+  if (h.late) return 0.3;
+  if (h.cat === 'teamdate') return !h.span ? 0.8 : / vs /.test(h.t) ? 2.4 : 1.4;
+  if (h.cat === 'team') return [g.home?.city, g.away?.city].some(c => c && h.ph && h.ph.toLowerCase() === c.toLowerCase()) ? 0.4 : 1.3;
+  if (h.cat === 'season') return 1.1;
+  if (h.cat === 'club') return 0.8;
+  return h.cat === 'lib' && ALL_TIME.test(e.t) ? 1.8 : 0.3;
+}
+function linkOrder(h, e, o, g) {
+  const f = e.key.split('|')[1], last = h.cat === 'teamdate' && h.span ? /'s last (win|loss)\b/.exec(h.t)?.[1] : null;
+  const same = last && f !== 'p' && h.owner === e.side && (last === 'win') === (o === e.side);
+  return linkSource(h, e, g) * (f === 'p' ? 0.6 : /^c/.test(f) || ALL_TIME.test(e.t) ? 1.3 : 1) * (same ? 1.5 : 1);
+}
 function analyze(g, s) {
+  const ordered = ORDERED.has(g.sport);
   const cips = Object.keys(CIPHERS).filter(k => s.ciphers[k]);
   const gt = pd(g.date);
   if (isNaN(gt)) return { error: 'Set a match date.' };
@@ -567,7 +586,7 @@ function analyze(g, s) {
   const LK = Math.min(1, Math.max(0.25, s.linkWeight ?? 0.75)), W = [3, 3 * LK, 3 * LK * LK], lw = s.learned || {};
   // sources strong enough that a one-link connection from them is shown as a key decode
   const STRONG = new Set(['team', 'datec', 'num', 'doy', 'teamdate', 'season', 'club', 'phrase', 'ann', 'venue']);
-  const lwOf = c => s.learn ? (lw[c] ?? 1) : 1;
+  const lwOf = c => s.learn && !ordered ? (lw[c] ?? 1) : 1;
   // date calculator rows (num/doy with dw) share one learned factor, so the top rows always outweigh "Days left in year" and below
   const lwDate = (lwOf('num') + lwOf('doy')) / 2, srcW = h => h.dw ? h.dw * lwDate : lwOf(h.cat);
   const teamSource = h => !h.nw && !h.pOnly && (!h.person || (h.role === 'coach' ? s.teamUsesCoaches !== false : s.teamUsesPlayers === true));
@@ -576,7 +595,7 @@ function analyze(g, s) {
      where many sources meet is not punished for it. */
   const rarC = new Map(), crowd = n => { let c = 0, k = 0; for (let q = Math.max(1, n - 7); q <= n + 7; q++) { k++; c += new Set((byNum.get(q) || []).filter(h => h.hop === 0 && teamSource(h)).map(h => h.t)).size; } return c / k; };
   const crowd100 = crowd(100);
-  const rar = n => { if (s.rarity === false || !crowd100) return 1; if (!rarC.has(n)) { const c = crowd(n); rarC.set(n, c ? Math.min(1.6, Math.max(0.6, (crowd100 / c) ** 0.3)) : 1.6); } return rarC.get(n); };
+  const rar = n => { if (ordered || s.rarity === false || !crowd100) return 1; if (!rarC.has(n)) { const c = crowd(n); rarC.set(n, c ? Math.min(1.6, Math.max(0.6, (crowd100 / c) ** 0.3)) : 1.6); } return rarC.get(n); };
   /* THE WEIGHT OF ONE LINK (results and scores):
      step (direct 3, then x linkWeight per step) x rule record (Track record) x event age x span tier x rarity of the number.
      plain = the player decode: step and date rows only, as before */
@@ -688,20 +707,23 @@ function analyze(g, s) {
      +0.75 for each extra number one source reaches (web); team affinity ×1.25 / ×0.9; span chains add 1.5 */
   // per-number contribution is fixed for a given result, so it is worked out once and reused by every random trial
   const infoCache = new Map();
-  function numInfo(n, win, sfn) {
+  // NHL and NBA: the same hits weighed for one record line, strongest first
+  const byLine = (e, sfn) => ordered && sfn === scoreNum && !!e.side;
+  const forLine = (sc, e, o) => ({ ...sc, hits: sc.hits.map(h => { const k = linkOrder(h, e, o, g); return { ...h, wt: h.wt * k, cw: h.cw * k, src: linkSource(h, e, g) }; }).sort((a, b) => b.wt - a.wt) });
+  function numInfo(n, win, sfn, e) {
     let m = infoCache.get(sfn); if (!m) infoCache.set(sfn, m = new Map());
-    const ck = win + '|' + n; if (m.has(ck)) return m.get(ck);
-    const sc = sfn(n); let r = null;
+    const line = byLine(e, sfn), ck = win + '|' + n + (line ? `|${e.side}|${e.key.split('|')[1]}|${ALL_TIME.test(e.t)}` : ''); if (m.has(ck)) return m.get(ck);
+    const sc = line ? forLine(sfn(n), e, win) : sfn(n); let r = null;
     if (sc.hits.length) {
-      const byCat = {}; let chainB = 0; const keys = new Set();
+      const byCat = {}, solid = new Set(); let chainB = 0; const keys = new Set();
       for (const h of sc.hits) {
         const al = s.affinity && h.owner && win && win !== 'draw' ? (h.owner === win ? 1.25 : 0.9) : 1;
         const kind = s.lateCA !== false && h.late ? 'late' : h.cat; (byCat[kind] = byCat[kind] || []).push(h.wt * al);
         if (h.chainWith) chainB += h.cw;
-        keys.add(h.key);
+        if (!line || h.src >= STRONG_LINK) { keys.add(h.key); solid.add(kind); } // NHL, NBA: only strong sources earn the meeting and web bonuses
       }
       let sum = 0, k = 0;
-      for (const c in byCat) { const ws = byCat[c].sort((x, y) => y - x); sum += ws[0] + 0.35 * ws.slice(1).reduce((x, y) => x + y, 0); if (c !== 'late') k++; }
+      for (const c in byCat) { const ws = byCat[c].sort((x, y) => y - x); sum += ws[0] + 0.35 * ws.slice(1).reduce((x, y) => x + y, 0); if (c !== 'late' && solid.has(c)) k++; }
       const conv = 1 + 0.25 * Math.min(Math.max(k, 1) - 1, 4);
       // owners of team-name hits (name, nickname, city): such a hit on that same team's record counts more (strength below)
       const own = [...new Set(sc.hits.filter(h => h.cat === 'team' && h.owner).map(h => h.owner))];
@@ -720,7 +742,7 @@ function analyze(g, s) {
       const ownT = e.side && inf.own.includes(e.side);
       // on a result's count or record: its own team's name ×1.5, the other team's name ×1.35, the match day's place in the year ×1.5 more
       // ("11th win with 11 days left in the year", "7-1 at home" = "Manchester United" 71). The random baseline gets the same rule.
-      const proof = !e.side ? 1 : (ownT ? 1.5 : inf.team ? 1.35 : 1) * (inf.doy ? 1.5 : 1);
+      const proof = !e.side || byLine(e, sfn) ? 1 : (ownT ? 1.5 : inf.team ? 1.35 : 1) * (inf.doy ? 1.5 : 1);
       const v = (e.share ?? 1) * inf.base * proof;
       C += v; links += inf.nh;
       for (const key of inf.keys) src.set(key, (src.get(key) || 0) + 1);
@@ -754,7 +776,7 @@ function analyze(g, s) {
       if (sc.pts) { score += sc.pts * e.share; for (const c in sc.raw) raw[c] = (raw[c] || 0) + sc.raw[c] * e.share; }
     }
     const st = strength(list, o), { vals: bv, ...bl } = baseline(list, o, st.C, undefined, undefined, true); bvals[o] = bv;
-    list.forEach((e, i) => { const sc = scoreNum(e.n); if (sc.pts) matches.push({ e, sc, str: st.per[i] }); });
+    list.forEach((e, i) => { const sc = byLine(e, scoreNum) ? forLine(scoreNum(e.n), e, o) : scoreNum(e.n); if (sc.pts) matches.push({ e, sc, str: st.per[i] }); });
     const byN = new Map(); for (const e of list) { if (!byN.has(e.n)) byN.set(e.n, []); byN.get(e.n).push(e); }
     const echoes = [];
     if (s.cats.echo !== false) for (const [n, es] of byN) if (new Set(es.map(x => x.key.split('|')[0])).size > 1) { echoes.push({ n, es }); raw.echo = (raw.echo || 0) + 1; }
