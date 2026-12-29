@@ -279,7 +279,8 @@ const TRACK_RESULTS = [
   {"id": "washington-capitals-edmonton-oilers-2026-12-28", "h": 4, "a": 2, "scorers": ["Connor McDavid", "Ilya Protas", "Evan Bouchard", "Anthony Beauvillier", "Jakob Chychrun", "Aliaksei Protas"]},
   {"id": "winnipeg-jets-san-jose-sharks-2026-12-28", "h": 0, "a": 5, "scorers": ["Mason Marchment", "Will Smith", "Dmitry Orlov", "Macklin Celebrini", "Tyler Toffoli"]},
   {"id": "florida-panthers-nashville-predators-2026-12-28", "h": 3, "a": 2, "scorers": ["Roman Josi", "Aleksander Barkov", "Niko Mikkola", "Jack Drury", "Anton Lundell"]},
-  {"id": "toronto-raptors-new-orleans-pelicans-2026-12-28", "h": 108, "a": 95, "scorers": ["RJ Barrett"]}
+  {"id": "toronto-raptors-new-orleans-pelicans-2026-12-28", "h": 108, "a": 95, "scorers": ["RJ Barrett"]},
+  {"id": "boston-celtics-cleveland-cavaliers-2026-12-28", "h": 134, "a": 120, "scorers": ["Payton Pritchard"]}
 ];
 ;
 /* js/data/strong.js */
