@@ -416,15 +416,16 @@ function analyze(g, s) {
     const line = byLine(e, sfn), ck = win + '|' + n + (line ? `|${e.side}|${e.key.split('|')[1]}|${ALL_TIME.test(e.t)}` : ''); if (m.has(ck)) return m.get(ck);
     const sc = line ? forLine(sfn(n), e, win) : sfn(n); let r = null;
     if (sc.hits.length) {
-      const byCat = {}, solid = new Set(); let chainB = 0; const keys = new Set();
+      const byCat = {}; let chainB = 0; const keys = new Set();
       for (const h of sc.hits) {
         const al = s.affinity && h.owner && win && win !== 'draw' ? (h.owner === win ? 1.25 : 0.9) : 1;
-        const kind = s.lateCA !== false && h.late ? 'late' : h.cat; (byCat[kind] = byCat[kind] || []).push(h.wt * al);
+        const weak = line && h.src < STRONG_LINK, kind = weak ? 'weak' : s.lateCA !== false && h.late ? 'late' : h.cat; // NHL, NBA: weak sources count once together, so a pile of them never beats a good link (byCat[kind] = byCat[kind] || []).push(h.wt * al);
+        if (weak) continue;
         if (h.chainWith) chainB += h.cw;
-        if (!line || h.src >= STRONG_LINK) { keys.add(h.key); solid.add(kind); } // NHL, NBA: only strong sources earn the meeting and web bonuses
+        keys.add(h.key);
       }
       let sum = 0, k = 0;
-      for (const c in byCat) { const ws = byCat[c].sort((x, y) => y - x); sum += ws[0] + 0.35 * ws.slice(1).reduce((x, y) => x + y, 0); if (c !== 'late' && solid.has(c)) k++; }
+      for (const c in byCat) { const ws = byCat[c].sort((x, y) => y - x); sum += ws[0]; if (c === 'weak') continue; sum += 0.35 * ws.slice(1).reduce((x, y) => x + y, 0); if (c !== 'late') k++; }
       const conv = 1 + 0.25 * Math.min(Math.max(k, 1) - 1, 4);
       // owners of team-name hits (name, nickname, city): such a hit on that same team's record counts more (strength below)
       const own = [...new Set(sc.hits.filter(h => h.cat === 'team' && h.owner).map(h => h.owner))];
