@@ -175,7 +175,7 @@ const MATCH_FACTS = {
 "utah-mammoth-carolina-hurricanes-2026-12-17": {"no": 558, "goals": [["2 05:25", "home", "Logan Cooley", 92, 18]]},
 "utah-mammoth-new-jersey-devils-2026-12-29": {"no": 634},
 "utah-mammoth-new-york-islanders-2026-12-15": {"no": 545, "goals": [["1 01:24", "away", "Brayden Schenn", 10, 8], ["2 02:25", "home", "Anders Lee", 72, 7], ["2 16:50", "home", "Nick Schmaltz", 8, 11], ["3 08:56", "away", "Bo Horvat", 14, 12], ["4 03:05", "away", "Bo Horvat", 14, 13]]},
-"vancouver-canucks-los-angeles-kings-2026-12-28": {"no": 625},
+"vancouver-canucks-los-angeles-kings-2026-12-28": {"no": 625, "goals": [["1 02:55", "away", "Artemi Panarin", 10, 15], ["1 07:32", "home", "Liam Ohgren", 92, 10], ["1 16:59", "home", "Drew O'Connor", 18, 6], ["3 03:19", "away", "Adrian Kempe", 9, 16], ["3 11:11", "away", "Drew Doughty", 8, 2]]},
 "vancouver-canucks-san-jose-sharks-2026-12-19": {"no": 575, "goals": [["1 09:59", "away", "Ivar Stenberg", 41, 15], ["2 06:01", "home", "Brendan Gallagher", 7, 2], ["2 19:03", "away", "Cam Lund", 46, 1]]},
 "vancouver-canucks-utah-mammoth-2026-12-21": {"no": 588, "goals": [["1 07:52", "home", "Jacob Quillan", 62, 1], ["2 05:46", "home", "Brock Boeser", 6, 9], ["2 18:52", "home", "Linus Karlsson", 94, 7], ["3 04:25", "home", "Jonathan Lekkerimaki", 88, 11], ["3 06:05", "away", "Dylan Guenther", 11, 11], ["3 17:51", "home", "Marco Rossi", 23, 9]]},
 "vegas-golden-knights-carolina-hurricanes-2026-12-21": {"no": 589, "goals": [["1 02:06", "home", "Mitch Marner", 93, 8], ["1 07:59", "home", "Mark Stone", 61, 14], ["1 09:53", "home", "Braeden Bowman", 42, 6], ["3 11:06", "away", "Seth Jarvis", 24, 6], ["3 19:47", "home", "Mitch Marner", 93, 9]]},

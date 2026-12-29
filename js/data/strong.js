@@ -3,12 +3,16 @@ const SW_DATA = {
  "season": {
   "n": 82,
   "k": 63,
-  "games": 624
+  "games": 625
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
    "p": 0.4151,
    "at": "2026-12-27T18:36:29Z"
+  },
+  "anaheim-ducks-toronto-maple-leafs-2026-12-29": {
+   "p": 0.6057,
+   "at": "2026-12-29T05:30:38Z"
   },
   "anaheim-ducks-vancouver-canucks-2026-12-16": {
    "p": 0.6952,
@@ -62,6 +66,10 @@ const SW_DATA = {
    "p": 0.4732,
    "at": "2026-12-26T00:01:38Z"
   },
+  "calgary-flames-san-jose-sharks-2026-12-29": {
+   "p": 0.5713,
+   "at": "2026-12-29T05:30:38Z"
+  },
   "calgary-flames-vancouver-canucks-2026-12-26": {
    "p": 0.6216,
    "at": "2026-12-26T00:01:38Z"
@@ -94,6 +102,10 @@ const SW_DATA = {
    "p": 0.4086,
    "at": null
   },
+  "chicago-blackhawks-vegas-golden-knights-2026-12-29": {
+   "p": 0.4628,
+   "at": "2026-12-29T05:30:38Z"
+  },
   "colorado-avalanche-carolina-hurricanes-2026-12-18": {
    "p": 0.5629,
    "at": null
@@ -105,6 +117,10 @@ const SW_DATA = {
   "colorado-avalanche-seattle-kraken-2026-12-20": {
    "p": 0.7039,
    "at": null
+  },
+  "colorado-avalanche-st-louis-blues-2026-12-29": {
+   "p": 0.6347,
+   "at": "2026-12-29T05:30:38Z"
   },
   "colorado-avalanche-utah-mammoth-2026-12-14": {
    "p": 0.6559,
@@ -234,6 +250,10 @@ const SW_DATA = {
    "p": 0.6103,
    "at": "2026-12-26T00:01:38Z"
   },
+  "montreal-canadiens-columbus-blue-jackets-2026-12-29": {
+   "p": 0.5862,
+   "at": "2026-12-29T05:30:38Z"
+  },
   "montreal-canadiens-dallas-stars-2026-12-27": {
    "p": 0.3998,
    "at": "2026-12-27T18:36:29Z"
@@ -294,6 +314,10 @@ const SW_DATA = {
    "p": 0.6122,
    "at": null
   },
+  "new-york-rangers-detroit-red-wings-2026-12-29": {
+   "p": 0.6227,
+   "at": "2026-12-29T05:30:38Z"
+  },
   "new-york-rangers-nashville-predators-2026-12-18": {
    "p": 0.5209,
    "at": null
@@ -309,6 +333,10 @@ const SW_DATA = {
   "ottawa-senators-chicago-blackhawks-2026-12-18": {
    "p": 0.7281,
    "at": null
+  },
+  "ottawa-senators-dallas-stars-2026-12-29": {
+   "p": 0.523,
+   "at": "2026-12-29T05:30:38Z"
   },
   "ottawa-senators-edmonton-oilers-2026-12-12": {
    "p": 0.5247,
@@ -338,6 +366,10 @@ const SW_DATA = {
    "p": 0.4767,
    "at": "2026-12-22T14:49:49Z"
   },
+  "pittsburgh-penguins-carolina-hurricanes-2026-12-29": {
+   "p": 0.3925,
+   "at": "2026-12-29T05:30:38Z"
+  },
   "pittsburgh-penguins-los-angeles-kings-2026-12-17": {
    "p": 0.546,
    "at": null
@@ -366,6 +398,10 @@ const SW_DATA = {
    "p": 0.471,
    "at": null
   },
+  "seattle-kraken-philadelphia-flyers-2026-12-29": {
+   "p": 0.5005,
+   "at": "2026-12-29T05:30:38Z"
+  },
   "seattle-kraken-san-jose-sharks-2026-12-22": {
    "p": 0.5619,
    "at": "2026-12-22T14:49:49Z"
@@ -385,6 +421,10 @@ const SW_DATA = {
   "tampa-bay-lightning-calgary-flames-2026-12-17": {
    "p": 0.6645,
    "at": null
+  },
+  "tampa-bay-lightning-nashville-predators-2026-12-29": {
+   "p": 0.5541,
+   "at": "2026-12-29T05:30:38Z"
   },
   "tampa-bay-lightning-pittsburgh-penguins-2026-12-12": {
    "p": 0.6247,
@@ -413,6 +453,10 @@ const SW_DATA = {
   "utah-mammoth-carolina-hurricanes-2026-12-17": {
    "p": 0.3633,
    "at": null
+  },
+  "utah-mammoth-new-jersey-devils-2026-12-29": {
+   "p": 0.4428,
+   "at": "2026-12-29T05:30:38Z"
   },
   "utah-mammoth-new-york-islanders-2026-12-15": {
    "p": 0.4938,

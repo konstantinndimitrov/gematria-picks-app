@@ -281,7 +281,8 @@ const TRACK_RESULTS = [
   {"id": "florida-panthers-nashville-predators-2026-12-28", "h": 3, "a": 2, "scorers": ["Roman Josi", "Aleksander Barkov", "Niko Mikkola", "Jack Drury", "Anton Lundell"]},
   {"id": "toronto-raptors-new-orleans-pelicans-2026-12-28", "h": 108, "a": 95, "scorers": ["RJ Barrett"]},
   {"id": "boston-celtics-cleveland-cavaliers-2026-12-28", "h": 134, "a": 120, "scorers": ["Payton Pritchard"]},
-  {"id": "phoenix-suns-golden-state-warriors-2026-12-28", "h": 110, "a": 107, "scorers": ["Brandon Williams"]}
+  {"id": "phoenix-suns-golden-state-warriors-2026-12-28", "h": 110, "a": 107, "scorers": ["Brandon Williams"]},
+  {"id": "vancouver-canucks-los-angeles-kings-2026-12-28", "h": 2, "a": 3, "scorers": ["Artemi Panarin", "Liam Ohgren", "Drew O'Connor", "Adrian Kempe", "Drew Doughty"]}
 ];
 ;
 /* js/data/strong.js */
@@ -290,12 +291,16 @@ const SW_DATA = {
  "season": {
   "n": 82,
   "k": 63,
-  "games": 624
+  "games": 625
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
    "p": 0.4151,
    "at": "2026-12-27T18:36:29Z"
+  },
+  "anaheim-ducks-toronto-maple-leafs-2026-12-29": {
+   "p": 0.6057,
+   "at": "2026-12-29T05:30:38Z"
   },
   "anaheim-ducks-vancouver-canucks-2026-12-16": {
    "p": 0.6952,
@@ -349,6 +354,10 @@ const SW_DATA = {
    "p": 0.4732,
    "at": "2026-12-26T00:01:38Z"
   },
+  "calgary-flames-san-jose-sharks-2026-12-29": {
+   "p": 0.5713,
+   "at": "2026-12-29T05:30:38Z"
+  },
   "calgary-flames-vancouver-canucks-2026-12-26": {
    "p": 0.6216,
    "at": "2026-12-26T00:01:38Z"
@@ -381,6 +390,10 @@ const SW_DATA = {
    "p": 0.4086,
    "at": null
   },
+  "chicago-blackhawks-vegas-golden-knights-2026-12-29": {
+   "p": 0.4628,
+   "at": "2026-12-29T05:30:38Z"
+  },
   "colorado-avalanche-carolina-hurricanes-2026-12-18": {
    "p": 0.5629,
    "at": null
@@ -392,6 +405,10 @@ const SW_DATA = {
   "colorado-avalanche-seattle-kraken-2026-12-20": {
    "p": 0.7039,
    "at": null
+  },
+  "colorado-avalanche-st-louis-blues-2026-12-29": {
+   "p": 0.6347,
+   "at": "2026-12-29T05:30:38Z"
   },
   "colorado-avalanche-utah-mammoth-2026-12-14": {
    "p": 0.6559,
@@ -521,6 +538,10 @@ const SW_DATA = {
    "p": 0.6103,
    "at": "2026-12-26T00:01:38Z"
   },
+  "montreal-canadiens-columbus-blue-jackets-2026-12-29": {
+   "p": 0.5862,
+   "at": "2026-12-29T05:30:38Z"
+  },
   "montreal-canadiens-dallas-stars-2026-12-27": {
    "p": 0.3998,
    "at": "2026-12-27T18:36:29Z"
@@ -581,6 +602,10 @@ const SW_DATA = {
    "p": 0.6122,
    "at": null
   },
+  "new-york-rangers-detroit-red-wings-2026-12-29": {
+   "p": 0.6227,
+   "at": "2026-12-29T05:30:38Z"
+  },
   "new-york-rangers-nashville-predators-2026-12-18": {
    "p": 0.5209,
    "at": null
@@ -596,6 +621,10 @@ const SW_DATA = {
   "ottawa-senators-chicago-blackhawks-2026-12-18": {
    "p": 0.7281,
    "at": null
+  },
+  "ottawa-senators-dallas-stars-2026-12-29": {
+   "p": 0.523,
+   "at": "2026-12-29T05:30:38Z"
   },
   "ottawa-senators-edmonton-oilers-2026-12-12": {
    "p": 0.5247,
@@ -625,6 +654,10 @@ const SW_DATA = {
    "p": 0.4767,
    "at": "2026-12-22T14:49:49Z"
   },
+  "pittsburgh-penguins-carolina-hurricanes-2026-12-29": {
+   "p": 0.3925,
+   "at": "2026-12-29T05:30:38Z"
+  },
   "pittsburgh-penguins-los-angeles-kings-2026-12-17": {
    "p": 0.546,
    "at": null
@@ -653,6 +686,10 @@ const SW_DATA = {
    "p": 0.471,
    "at": null
   },
+  "seattle-kraken-philadelphia-flyers-2026-12-29": {
+   "p": 0.5005,
+   "at": "2026-12-29T05:30:38Z"
+  },
   "seattle-kraken-san-jose-sharks-2026-12-22": {
    "p": 0.5619,
    "at": "2026-12-22T14:49:49Z"
@@ -672,6 +709,10 @@ const SW_DATA = {
   "tampa-bay-lightning-calgary-flames-2026-12-17": {
    "p": 0.6645,
    "at": null
+  },
+  "tampa-bay-lightning-nashville-predators-2026-12-29": {
+   "p": 0.5541,
+   "at": "2026-12-29T05:30:38Z"
   },
   "tampa-bay-lightning-pittsburgh-penguins-2026-12-12": {
    "p": 0.6247,
@@ -700,6 +741,10 @@ const SW_DATA = {
   "utah-mammoth-carolina-hurricanes-2026-12-17": {
    "p": 0.3633,
    "at": null
+  },
+  "utah-mammoth-new-jersey-devils-2026-12-29": {
+   "p": 0.4428,
+   "at": "2026-12-29T05:30:38Z"
   },
   "utah-mammoth-new-york-islanders-2026-12-15": {
    "p": 0.4938,
@@ -1591,7 +1636,7 @@ const MATCH_FACTS = {
 "utah-mammoth-carolina-hurricanes-2026-12-17": {"no": 558, "goals": [["2 05:25", "home", "Logan Cooley", 92, 18]]},
 "utah-mammoth-new-jersey-devils-2026-12-29": {"no": 634},
 "utah-mammoth-new-york-islanders-2026-12-15": {"no": 545, "goals": [["1 01:24", "away", "Brayden Schenn", 10, 8], ["2 02:25", "home", "Anders Lee", 72, 7], ["2 16:50", "home", "Nick Schmaltz", 8, 11], ["3 08:56", "away", "Bo Horvat", 14, 12], ["4 03:05", "away", "Bo Horvat", 14, 13]]},
-"vancouver-canucks-los-angeles-kings-2026-12-28": {"no": 625},
+"vancouver-canucks-los-angeles-kings-2026-12-28": {"no": 625, "goals": [["1 02:55", "away", "Artemi Panarin", 10, 15], ["1 07:32", "home", "Liam Ohgren", 92, 10], ["1 16:59", "home", "Drew O'Connor", 18, 6], ["3 03:19", "away", "Adrian Kempe", 9, 16], ["3 11:11", "away", "Drew Doughty", 8, 2]]},
 "vancouver-canucks-san-jose-sharks-2026-12-19": {"no": 575, "goals": [["1 09:59", "away", "Ivar Stenberg", 41, 15], ["2 06:01", "home", "Brendan Gallagher", 7, 2], ["2 19:03", "away", "Cam Lund", 46, 1]]},
 "vancouver-canucks-utah-mammoth-2026-12-21": {"no": 588, "goals": [["1 07:52", "home", "Jacob Quillan", 62, 1], ["2 05:46", "home", "Brock Boeser", 6, 9], ["2 18:52", "home", "Linus Karlsson", 94, 7], ["3 04:25", "home", "Jonathan Lekkerimaki", 88, 11], ["3 06:05", "away", "Dylan Guenther", 11, 11], ["3 17:51", "home", "Marco Rossi", 23, 9]]},
 "vegas-golden-knights-carolina-hurricanes-2026-12-21": {"no": 589, "goals": [["1 02:06", "home", "Mitch Marner", 93, 8], ["1 07:59", "home", "Mark Stone", 61, 14], ["1 09:53", "home", "Braeden Bowman", 42, 6], ["3 11:06", "away", "Seth Jarvis", 24, 6], ["3 19:47", "home", "Mitch Marner", 93, 9]]},
