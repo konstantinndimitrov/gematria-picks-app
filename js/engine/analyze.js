@@ -31,10 +31,12 @@ function linkSource(h, e, g) {
   if (h.cat === 'club') return 0.8;
   return h.cat === 'lib' && ALL_TIME.test(e.t) && !LOW_LINE.test(e.key.split('|')[1]) ? 1.8 : 0.3;
 }
-function linkOrder(h, e, o, g) {
+function linkOrder(h, e, o, g, tiers = true) {
   const f = e.key.split('|')[1], last = h.cat === 'teamdate' && h.span ? /'s last (win|loss)\b/.exec(h.t)?.[1] : null;
   const same = last && !LOW_LINE.test(f) && h.owner === e.side && (last === 'win') === (o === e.side);
-  return linkSource(h, e, g) * (LOW_LINE.test(f) ? 0.4 : /^c/.test(f) || ALL_TIME.test(e.t) ? 1.3 : 1) * (same ? 1.5 : 1);
+  // the user's rounds of 30 Dec 2026: the opponent's name beats the team's own and equals the team's last win or loss; days, weeks and months count the same
+  const src = linkSource(h, e, g), opp = h.cat === 'team' && src >= STRONG_LINK && h.owner && h.owner !== e.side, form = tiers && h.fam != null ? 1 / (SPAN_TIER[h.form] || 1) : 1;
+  return src * (opp ? 1.6 : 1) * form * (LOW_LINE.test(f) ? 0.4 : /^c/.test(f) || ALL_TIME.test(e.t) ? 1.3 : 1) * (same ? 1.5 : 1);
 }
 function analyze(g, s) {
   const ordered = ORDERED.has(g.sport);
@@ -401,7 +403,7 @@ function analyze(g, s) {
   const infoCache = new Map();
   // NHL and NBA: the same hits weighed for one record line, strongest first
   const byLine = (e, sfn) => ordered && sfn === scoreNum && !!e.side;
-  const forLine = (sc, e, o) => ({ ...sc, hits: sc.hits.map(h => { const k = linkOrder(h, e, o, g); return { ...h, wt: h.wt * k, cw: h.cw * k, src: linkSource(h, e, g) }; }).sort((a, b) => b.wt - a.wt) });
+  const forLine = (sc, e, o) => ({ ...sc, hits: sc.hits.map(h => { const k = linkOrder(h, e, o, g, s.spanTiers !== false); return { ...h, wt: h.wt * k, cw: h.cw * k, src: linkSource(h, e, g) }; }).sort((a, b) => b.wt - a.wt) });
   function numInfo(n, win, sfn, e) {
     let m = infoCache.get(sfn); if (!m) infoCache.set(sfn, m = new Map());
     const line = byLine(e, sfn), ck = win + '|' + n + (line ? `|${e.side}|${e.key.split('|')[1]}|${ALL_TIME.test(e.t)}` : ''); if (m.has(ck)) return m.get(ck);
@@ -409,7 +411,7 @@ function analyze(g, s) {
     if (sc.hits.length) {
       const byCat = {}; let chainB = 0; const keys = new Set();
       for (const h of sc.hits) {
-        const al = s.affinity && h.owner && win && win !== 'draw' ? (h.owner === win ? 1.25 : 0.9) : 1;
+        const al = !line && s.affinity && h.owner && win && win !== 'draw' ? (h.owner === win ? 1.25 : 0.9) : 1;
         const weak = line && h.src < STRONG_LINK /* these count once together, so a pile of them never beats a good link */, kind = weak ? 'weak' : s.lateCA !== false && h.late ? 'late' : h.cat; (byCat[kind] = byCat[kind] || []).push(h.wt * al);
         if (weak) continue;
         if (h.chainWith) chainB += h.cw;
@@ -417,7 +419,7 @@ function analyze(g, s) {
       }
       let sum = 0, k = 0;
       for (const c in byCat) { const ws = byCat[c].sort((x, y) => y - x); sum += ws[0]; if (c === 'weak') continue; sum += 0.35 * ws.slice(1).reduce((x, y) => x + y, 0); if (c !== 'late') k++; }
-      const conv = 1 + 0.25 * Math.min(Math.max(k, 1) - 1, 4);
+      const conv = line ? 1 /* two links on one number add up, to about one strong link */ : 1 + 0.25 * Math.min(Math.max(k, 1) - 1, 4);
       // owners of team-name hits (name, nickname, city): such a hit on that same team's record counts more (strength below)
       const own = [...new Set(sc.hits.filter(h => h.cat === 'team' && h.owner).map(h => h.owner))];
       // proof kinds (user's choice, 21 Dec 2026): the match day itself (days left / day of the year) and either team's name

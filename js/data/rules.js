@@ -1,7 +1,7 @@
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 7,
+ "v": 8,
  "log": [
   {
    "v": 1,
@@ -59,6 +59,13 @@ const RULES = {
    "won": 203,
    "lost": 196,
    "why": "The user asked for it. Tested with patterns learnt only from earlier seasons: 399 picks changed in 2024-25 and 2025-26, 203 won back and 196 lost. The past-season rule test cannot judge it, because those seasons taught the patterns, so ptLead skips them"
+  },
+  {
+   "v": 8,
+   "date": "2026-12-30",
+   "what": "NHL and NBA: the opponent's name counts more than the team's own and as much as its last win or loss; days, weeks and months count the same; links on one number add up without a bonus",
+   "test": "NOT RUN",
+   "why": "The user chose it in rounds of one link against another and asked for the engine to follow it, without a test on past seasons"
   }
  ]
 };
