@@ -1,4 +1,4 @@
-/* Event library: dates every decode spans to */
+/* World events for the calculator. Not a source for any decode (the user's rule, 30 Dec 2026): only events you add yourself count there */
 const EVENTS_DEFAULT = [
   ['Yale founded', '1701-10-09', 'soc'], null /* Skull and Bones, December 1832: the day is not known. The empty place keeps the other events' ids */, ['William Huntington Russell died', '1885-05-19', 'soc'],
   ['Jesuits approved by the Pope', '1540-09-27', 'soc'], ['Ignatius of Loyola wounded at Pamplona', '1521-05-20', 'soc', false, 'ig1'], ['Ignatius of Loyola died', '1556-07-31', 'soc', false, 'ig2'], ['Ignatius of Loyola beatified', '1609-07-27', 'soc', false, 'ig3'], ['Ignatius of Loyola canonised', '1622-03-12', 'soc', false, 'ig4'], ['Feast of Ignatius of Loyola', '2000-07-31', 'soc', true, 'ig5'], ['Jesuits first vows', '1534-08-15', 'soc'],

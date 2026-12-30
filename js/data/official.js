@@ -352,7 +352,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T12:30:00.000Z"
  },
  "aston-villa-liverpool-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "draw",
@@ -364,15 +364,15 @@ const OFFICIAL = {
    "away": "Liverpool win"
   },
   "proj": {
-   "home": 0.461,
-   "draw": 0.313,
-   "away": 0.226
+   "home": 0.464,
+   "draw": 0.32,
+   "away": 0.215
   },
   "gap": 10,
   "z": {
-   "home": 1.373,
-   "draw": 0.406,
-   "away": -0.406
+   "home": 1.004,
+   "draw": 0.075,
+   "away": -0.918
   },
   "lean": "home",
   "pass": false,
@@ -380,39 +380,28 @@ const OFFICIAL = {
    "home": [
     "team",
     "name",
-    "lib",
     "phrase",
     "doy",
-    "teamdate",
-    "ev_moon",
-    "ev_trag"
+    "teamdate"
    ],
    "away": [
+    "lib",
     "datec",
-    "num",
-    "custom",
-    "chain",
-    "ev_soc",
-    "ev_sport",
-    "ev_hol"
+    "num"
    ],
    "draw": [
     "bday",
     "ann",
     "age",
+    "chain",
     "echo",
-    "ev_s911",
-    "ev_pap",
-    "ev_ecl",
-    "ev_pi",
-    "ev_hist",
     "club"
    ]
   },
-  "scorePick": "2-1",
+  "scorePick": "3-0",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-30T20:15:00.000Z"
  },
  "atalanta-napoli-2026-12-20": {
@@ -668,7 +657,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T19:30:00.000Z"
  },
  "boston-bruins-edmonton-oilers-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "away"
@@ -678,13 +667,13 @@ const OFFICIAL = {
    "away": "Edmonton Oilers win"
   },
   "proj": {
-   "home": 0.39,
-   "away": 0.61
+   "home": 0.347,
+   "away": 0.653
   },
   "gap": 10,
   "z": {
-   "home": -1.41,
-   "away": -0.29
+   "home": -1.803,
+   "away": -0.226
   },
   "lean": "away",
   "pass": false,
@@ -698,14 +687,6 @@ const OFFICIAL = {
     "teamdate",
     "age",
     "chain",
-    "ev_soc",
-    "ev_s911",
-    "ev_pap",
-    "ev_pi",
-    "ev_trag",
-    "ev_hist",
-    "ev_sport",
-    "ev_hol",
     "season",
     "club"
    ],
@@ -713,17 +694,15 @@ const OFFICIAL = {
     "lib",
     "num",
     "doy",
-    "echo",
-    "ev_ecl",
-    "ev_moon"
+    "echo"
    ]
   },
-  "scorePick": "1-2",
-  "scorer": "Evan Bouchard",
+  "scorePick": "2-5",
+  "scorer": "Fraser Minten",
   "solid": [
-   "David Pastrnak"
+   "Morgan Geekie"
   ],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-31T00:30:00.000Z"
  },
  "boston-bruins-florida-panthers-2026-12-15": {
@@ -1917,7 +1896,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T01:00:00.000Z"
  },
  "chicago-bulls-boston-celtics-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "away"
@@ -1927,13 +1906,13 @@ const OFFICIAL = {
    "away": "Boston Celtics win"
   },
   "proj": {
-   "home": 0.498,
-   "away": 0.502
+   "home": 0.49,
+   "away": 0.51
   },
   "gap": 10,
   "z": {
-   "home": 0.549,
-   "away": 0.571
+   "home": 0.463,
+   "away": 0.563
   },
   "lean": "away",
   "pass": false,
@@ -1942,11 +1921,7 @@ const OFFICIAL = {
     "team",
     "num",
     "doy",
-    "chain",
-    "ev_pap",
-    "ev_pi",
-    "ev_hist",
-    "ev_sport"
+    "chain"
    ],
    "away": [
     "name",
@@ -1956,20 +1931,16 @@ const OFFICIAL = {
     "teamdate",
     "age",
     "echo",
-    "ev_soc",
-    "ev_s911",
-    "ev_ecl",
-    "ev_moon",
-    "ev_trag",
-    "ev_hol",
     "season",
     "club"
    ]
   },
   "scorePick": null,
-  "scorer": null,
-  "solid": [],
-  "at": "2026-12-30T18:31:15Z",
+  "scorer": "Matas Buzelis",
+  "solid": [
+   "Paul George"
+  ],
+  "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-31T01:00:00.000Z"
  },
  "chicago-bulls-detroit-pistons-2026-12-26": {
@@ -3008,7 +2979,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T20:00:00.000Z"
  },
  "detroit-pistons-new-orleans-pelicans-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "away"
@@ -3018,13 +2989,13 @@ const OFFICIAL = {
    "away": "New Orleans Pelicans win"
   },
   "proj": {
-   "home": 0.644,
-   "away": 0.356
+   "home": 0.62,
+   "away": 0.38
   },
   "gap": 10,
   "z": {
-   "home": 0.364,
-   "away": -1.122
+   "home": 0.296,
+   "away": -0.927
   },
   "lean": "home",
   "pass": false,
@@ -3035,30 +3006,20 @@ const OFFICIAL = {
     "lib",
     "num",
     "doy",
-    "ev_s911",
-    "ev_ecl",
-    "ev_trag",
-    "ev_sport",
+    "chain",
     "season"
    ],
    "home": [
     "datec",
     "bday",
     "teamdate",
-    "chain",
-    "ev_soc",
-    "ev_pap",
-    "ev_pi",
-    "ev_moon",
-    "ev_hist",
-    "ev_hol",
     "club"
    ]
   },
   "scorePick": null,
   "scorer": "Michael Porter Jr.",
   "solid": [],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-31T00:00:00.000Z"
  },
  "detroit-pistons-portland-trail-blazers-2026-12-27": {
@@ -3492,7 +3453,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T11:30:00.000Z"
  },
  "florida-panthers-buffalo-sabres-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "away"
@@ -3502,13 +3463,13 @@ const OFFICIAL = {
    "away": "Buffalo Sabres win"
   },
   "proj": {
-   "home": 0.39,
-   "away": 0.61
+   "home": 0.384,
+   "away": 0.616
   },
   "gap": 10,
   "z": {
-   "home": -1.033,
-   "away": 0.083
+   "home": -1.145,
+   "away": 0.037
   },
   "lean": "away",
   "pass": false,
@@ -3518,9 +3479,6 @@ const OFFICIAL = {
     "doy",
     "bday",
     "teamdate",
-    "chain",
-    "ev_ecl",
-    "ev_hol",
     "club"
    ],
    "away": [
@@ -3530,24 +3488,17 @@ const OFFICIAL = {
     "phrase",
     "num",
     "age",
-    "ev_soc",
-    "ev_s911",
-    "ev_pap",
-    "ev_pi",
-    "ev_moon",
-    "ev_trag",
-    "ev_hist",
-    "ev_sport",
+    "chain",
     "season"
    ]
   },
-  "scorePick": "1-4",
-  "scorer": "Josh Doan",
+  "scorePick": "1-3",
+  "scorer": "Brady Tkachuk",
   "solid": [
-   "Sam Bennett",
-   "Brady Tkachuk"
+   "Tage Thompson",
+   "Jack Quinn"
   ],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-31T00:00:00.000Z"
  },
  "florida-panthers-calgary-flames-2026-12-19": {
@@ -4019,7 +3970,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T03:30:00.000Z"
  },
  "golden-state-warriors-houston-rockets-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "away"
@@ -4029,13 +3980,13 @@ const OFFICIAL = {
    "away": "Houston Rockets win"
   },
   "proj": {
-   "home": 0.62,
-   "away": 0.38
+   "home": 0.622,
+   "away": 0.378
   },
   "gap": 10,
   "z": {
-   "home": 0.604,
-   "away": -0.616
+   "home": 0.635,
+   "away": -0.614
   },
   "lean": "home",
   "pass": false,
@@ -4046,11 +3997,6 @@ const OFFICIAL = {
     "phrase",
     "num",
     "age",
-    "ev_soc",
-    "ev_pap",
-    "ev_ecl",
-    "ev_pi",
-    "ev_trag",
     "season"
    ],
    "home": [
@@ -4058,16 +4004,13 @@ const OFFICIAL = {
     "datec",
     "teamdate",
     "chain",
-    "ev_moon",
-    "ev_hist",
-    "ev_sport",
     "club"
    ]
   },
   "scorePick": null,
-  "scorer": "Alperen Sengun",
+  "scorer": "Kevin Durant",
   "solid": [],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-31T03:00:00.000Z"
  },
  "golden-state-warriors-minnesota-timberwolves-2026-12-27": {
@@ -4423,7 +4366,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T15:00:00.000Z"
  },
  "ipswich-chelsea-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "draw",
@@ -4435,15 +4378,15 @@ const OFFICIAL = {
    "away": "Chelsea win"
   },
   "proj": {
-   "home": 0.317,
-   "draw": 0.331,
-   "away": 0.352
+   "home": 0.232,
+   "draw": 0.425,
+   "away": 0.343
   },
   "gap": 10,
   "z": {
-   "home": -0.512,
-   "draw": -0.402,
-   "away": -0.253
+   "home": -1.25,
+   "draw": 0.262,
+   "away": -0.279
   },
   "lean": "away",
   "pass": false,
@@ -4451,37 +4394,26 @@ const OFFICIAL = {
    "home": [
     "team",
     "name",
-    "lib",
     "bday",
-    "ann",
-    "custom",
-    "chain",
-    "ev_soc",
-    "ev_ecl",
-    "ev_hist",
-    "ev_sport"
+    "ann"
    ],
    "away": [
+    "lib",
     "datec",
     "teamdate",
-    "ev_s911",
-    "ev_pap",
-    "ev_pi",
-    "ev_trag",
-    "ev_hol",
+    "custom",
     "season"
    ],
    "draw": [
     "num",
     "age",
-    "ev_moon",
     "club"
    ]
   },
   "scorePick": "1-4",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-30T20:15:00.000Z"
  },
  "la-clippers-golden-state-warriors-2026-12-23": {
@@ -4742,7 +4674,7 @@ const OFFICIAL = {
   "kick": "2026-12-19T17:30:00.000Z"
  },
  "los-angeles-kings-toronto-maple-leafs-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "away"
@@ -4752,13 +4684,13 @@ const OFFICIAL = {
    "away": "Toronto Maple Leafs win"
   },
   "proj": {
-   "home": 0.619,
-   "away": 0.381
+   "home": 0.617,
+   "away": 0.383
   },
   "gap": 10,
   "z": {
-   "home": 0.491,
-   "away": -0.723
+   "home": 0.581,
+   "away": -0.614
   },
   "lean": "home",
   "pass": false,
@@ -4768,15 +4700,7 @@ const OFFICIAL = {
     "name",
     "lib",
     "bday",
-    "echo",
-    "ev_soc",
-    "ev_s911",
-    "ev_pap",
-    "ev_ecl",
-    "ev_pi",
-    "ev_moon",
-    "ev_hist",
-    "ev_sport"
+    "echo"
    ],
    "home": [
     "datec",
@@ -4784,20 +4708,14 @@ const OFFICIAL = {
     "num",
     "doy",
     "teamdate",
-    "chain",
-    "ev_trag",
-    "ev_hol",
     "season",
     "club"
    ]
   },
-  "scorePick": "7-2",
-  "scorer": "John Tavares",
-  "solid": [
-   "Easton Cowan",
-   "Alex Laferriere"
-  ],
-  "at": "2026-12-30T18:31:15Z",
+  "scorePick": "4-1",
+  "scorer": "Quinton Byfield",
+  "solid": [],
+  "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-31T03:00:00.000Z"
  },
  "los-angeles-kings-utah-mammoth-2026-12-26": {
@@ -6528,7 +6446,7 @@ const OFFICIAL = {
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "new-york-islanders-washington-capitals-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "away"
@@ -6538,13 +6456,13 @@ const OFFICIAL = {
    "away": "Washington Capitals win"
   },
   "proj": {
-   "home": 0.249,
-   "away": 0.751
+   "home": 0.238,
+   "away": 0.762
   },
   "gap": 10,
   "z": {
-   "home": -0.384,
-   "away": 2.372
+   "home": -0.494,
+   "away": 2.417
   },
   "lean": "away",
   "pass": false,
@@ -6556,13 +6474,6 @@ const OFFICIAL = {
     "bday",
     "teamdate",
     "age",
-    "chain",
-    "ev_s911",
-    "ev_pap",
-    "ev_ecl",
-    "ev_moon",
-    "ev_trag",
-    "ev_sport",
     "season",
     "club"
    ],
@@ -6570,18 +6481,17 @@ const OFFICIAL = {
     "name",
     "datec",
     "num",
-    "echo",
-    "ev_soc",
-    "ev_hist",
-    "ev_hol"
+    "chain",
+    "echo"
    ]
   },
   "scorePick": "1-4",
-  "scorer": "Dylan Strome",
+  "scorer": "Victor Eklund",
   "solid": [
-   "Tom Wilson"
+   "Ondrej Palat",
+   "Jakob Chychrun"
   ],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-30T21:00:00.000Z"
  },
  "new-york-knicks-brooklyn-nets-2026-12-27": {
@@ -7600,7 +7510,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T02:00:00.000Z"
  },
  "phoenix-suns-philadelphia-76ers-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "away"
@@ -7610,13 +7520,13 @@ const OFFICIAL = {
    "away": "Philadelphia 76ers win"
   },
   "proj": {
-   "home": 0.238,
-   "away": 0.762
+   "home": 0.24,
+   "away": 0.76
   },
   "gap": 10,
   "z": {
-   "home": -1.458,
-   "away": 1.453
+   "home": -1.445,
+   "away": 1.436
   },
   "lean": "away",
   "pass": false,
@@ -7626,9 +7536,6 @@ const OFFICIAL = {
     "name",
     "phrase",
     "teamdate",
-    "ev_s911",
-    "ev_trag",
-    "ev_hol",
     "season"
    ],
    "home": [
@@ -7637,19 +7544,13 @@ const OFFICIAL = {
     "num",
     "bday",
     "chain",
-    "ev_soc",
-    "ev_pap",
-    "ev_ecl",
-    "ev_pi",
-    "ev_moon",
-    "ev_sport",
     "club"
    ]
   },
   "scorePick": null,
-  "scorer": null,
+  "scorer": "Devin Booker",
   "solid": [],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-31T02:00:00.000Z"
  },
  "pittsburgh-penguins-buffalo-sabres-2026-12-22": {
@@ -8833,7 +8734,7 @@ const OFFICIAL = {
   "kick": "2026-12-29T00:30:00.000Z"
  },
  "toronto-raptors-washington-wizards-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "away"
@@ -8843,13 +8744,13 @@ const OFFICIAL = {
    "away": "Washington Wizards win"
   },
   "proj": {
-   "home": 0.388,
-   "away": 0.612
+   "home": 0.381,
+   "away": 0.619
   },
   "gap": 10,
   "z": {
-   "home": -0.73,
-   "away": 0.411
+   "home": -0.777,
+   "away": 0.435
   },
   "lean": "away",
   "pass": false,
@@ -8859,31 +8760,21 @@ const OFFICIAL = {
     "name",
     "datec",
     "echo",
-    "ev_soc",
-    "ev_ecl",
-    "ev_hist",
     "season",
     "club"
    ],
    "home": [
-    "lib",
     "num",
     "doy",
-    "teamdate",
-    "chain",
-    "ev_s911",
-    "ev_pap",
-    "ev_pi",
-    "ev_moon",
-    "ev_trag",
-    "ev_sport",
-    "ev_hol"
+    "teamdate"
    ]
   },
   "scorePick": null,
   "scorer": "RJ Barrett",
-  "solid": [],
-  "at": "2026-12-30T18:31:15Z",
+  "solid": [
+   "Kyshawn George"
+  ],
+  "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-31T00:30:00.000Z"
  },
  "tottenham-bournemouth-2026-12-26": {
@@ -9075,7 +8966,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T22:00:00.000Z"
  },
  "utah-jazz-new-york-knicks-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "away"
@@ -9090,42 +8981,33 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": -0.637,
-   "away": -0.406
+   "home": -0.598,
+   "away": -0.367
   },
   "lean": "away",
   "pass": false,
   "fav": {
    "home": [
     "team",
+    "lib",
     "datec",
-    "ev_trag",
-    "ev_hist",
-    "ev_hol",
     "season"
    ],
    "away": [
     "name",
-    "lib",
     "num",
     "bday",
     "teamdate",
     "age",
     "chain",
     "echo",
-    "ev_soc",
-    "ev_s911",
-    "ev_pap",
-    "ev_ecl",
-    "ev_pi",
-    "ev_sport",
     "club"
    ]
   },
   "scorePick": null,
-  "scorer": "Ace Bailey",
+  "scorer": "Karl-Anthony Towns",
   "solid": [],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-31T02:00:00.000Z"
  },
  "utah-mammoth-carolina-hurricanes-2026-12-17": {
@@ -9324,7 +9206,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T03:00:00.000Z"
  },
  "vancouver-canucks-seattle-kraken-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "away"
@@ -9334,49 +9216,40 @@ const OFFICIAL = {
    "away": "Seattle Kraken win"
   },
   "proj": {
-   "home": 0.705,
-   "away": 0.295
+   "home": 0.674,
+   "away": 0.326
   },
   "gap": 10,
   "z": {
-   "home": 1.698,
-   "away": -0.48
+   "home": 1.42,
+   "away": -0.391
   },
   "lean": "home",
   "pass": false,
   "fav": {
    "away": [
     "team",
+    "lib",
     "datec",
     "phrase",
-    "doy",
-    "ev_soc",
-    "ev_s911",
-    "ev_pi",
-    "ev_moon",
-    "ev_trag"
+    "doy"
    ],
    "home": [
     "name",
-    "lib",
     "num",
     "teamdate",
     "age",
-    "chain",
-    "ev_pap",
-    "ev_ecl",
-    "ev_hist",
-    "ev_sport",
     "season",
     "club"
    ]
   },
-  "scorePick": "5-2",
-  "scorer": "Matty Beniers",
+  "scorePick": "4-1",
+  "scorer": "Ryan Winterton",
   "solid": [
-   "Ryan Winterton"
+   "Kaapo Kakko",
+   "Matty Beniers"
   ],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-31T02:30:00.000Z"
  },
  "vancouver-canucks-utah-mammoth-2026-12-21": {
