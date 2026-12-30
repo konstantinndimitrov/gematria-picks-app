@@ -104,7 +104,7 @@ function anniv(orig, game) { // last occurrence <= game, next > game
   let next = at(y); if (next <= game) next = at(y + 1);
   return { last, next, yearsLast: new Date(last).getUTCFullYear() - o.getUTCFullYear(), yearsNext: new Date(next).getUTCFullYear() - o.getUTCFullYear() };
 }
-// "count the end day" moves the end of the span one day on, once, for every form (days, weeks, months, years, lunar), like durations()
+// "count the end day" moves the end of the span one day on, once, for every form (days, weeks, months, years), like durations()
 function spans(a, b, inclusive) { // a < b
   if (inclusive) b += DAY;
   const days = diff(a, b);
@@ -116,7 +116,7 @@ function spans(a, b, inclusive) { // a < b
   if (w > 0 && wd === 0) out.push({ n: w, t: `exactly ${w} weeks`, form: 'w' });
   return out;
 }
-// longer spans: also years+days, years-months-days, exact lunar and sidereal months
+// longer spans: also years+days, years-months-days
 function spansX(a, b, inclusive) {
   if (inclusive) b += DAY;
   const out = spans(a, b), days = diff(a, b), [m, d] = md(a, b), y = Math.floor(m / 12);
@@ -130,14 +130,10 @@ function spansX(a, b, inclusive) {
     if (yw > 0) out.push({ n: +`${y}${yw}${ywd || ''}`, t: `${pl(y, 'year')}, ${pl(yw, 'week')}${ywd ? ', ' + pl(ywd, 'day') : ''}`, form: 'ywd' });
   }
   // only exact counts: no "full months" / "full weeks" (those drop the leftover days).
-  // Lunar and sidereal months are never a whole number of days, so they count only on the day nearest k months (off by under half a day)
-  const lm = Math.round(days / 29.530588853); if (lm >= 1 && Math.abs(days - lm * 29.530588853) < 0.5) out.push({ n: lm, t: `exactly ${lm} lunar months`, form: 'lm' });
-  // sidereal months only when the span is a whole number of them: the nearest day to k × 27.321661 days (off by under half a day)
-  const sm = Math.round(days / 27.321661); if (sm >= 1 && Math.abs(days - sm * 27.321661) < 0.5) out.push({ n: sm, t: `exactly ${sm} sidereal months`, form: 'sm' });
   return out;
 }
-// span tiers: exact day counts and lunar cycles first, then exact weeks / years, weeks + days, then month counts
-const SPAN_TIER = { d: 1.25, lm: 1.25, sm: 1.25, w: 0.9, wd: 0.9, y: 0.9, yd: 0.9, m: 0.75, md: 0.75, ymd: 0.75, ywd: 0.75 };
+// span tiers: exact day counts first, then exact weeks / years, weeks + days, then month counts
+const SPAN_TIER = { d: 1.25, w: 0.9, wd: 0.9, y: 0.9, yd: 0.9, m: 0.75, md: 0.75, ymd: 0.75, ywd: 0.75 };
 // event age: full extra weight within 90 days of the match, then fading to half (about 1.0 at 90 days, 0.68 after a further year)
 const EV_NEAR = 90, evAge = days => days <= EV_NEAR ? 1.5 : 0.5 + 0.5 * Math.exp(-(days - EV_NEAR) / 365);
 function dateNums(t) {
@@ -200,30 +196,11 @@ function breakdown(a, b, units, inclusive) {
 const doy = t => { const y = new Date(t).getUTCFullYear(); return diff(Date.UTC(y, 0, 1), t) + 1; };
 const diy = t => { const y = new Date(t).getUTCFullYear(); return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365; };
 ;
-/* js/engine/sky.js */
-/* ===== Gematria engine · Sun and Moon positions ===== */
-/* --- Sun & Moon (tropical, low precision ~0.3°) --- */
-const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
-const rad = x => x * Math.PI / 180, norm = x => ((x % 360) + 360) % 360;
-function sky(ms) {
-  const jd = ms / DAY + 2440587.5, T = (jd - 2451545) / 36525, dd = jd - 2451545;
-  const moon = norm(218.32 + 481267.881 * T + 6.29 * Math.sin(rad(135.0 + 477198.87 * T)) - 1.27 * Math.sin(rad(259.3 - 413335.36 * T))
-    + 0.66 * Math.sin(rad(235.7 + 890534.22 * T)) + 0.21 * Math.sin(rad(269.9 + 954397.74 * T))
-    - 0.19 * Math.sin(rad(357.5 + 35999.05 * T)) - 0.11 * Math.sin(rad(186.5 + 966404.03 * T)));
-  const g = rad(357.528 + 0.9856003 * dd);
-  const sun = norm(280.460 + 0.9856474 * dd + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g));
-  const near = x => Math.min(x % 30, 30 - (x % 30)) < 1.2;
-  const el = norm(moon - sun), illum = Math.round((1 - Math.cos(rad(el))) / 2 * 100), age = Math.floor(el / 360 * 29.530588853);
-  const PH = ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'];
-  const phase = PH[Math.floor(((el + 22.5) % 360) / 45)];
-  return { moon: SIGNS[Math.floor(moon / 30)], moonNear: near(moon), sun: SIGNS[Math.floor(sun / 30)], sunNear: near(sun), phase, illum, age };
-}
-;
 /* js/engine/categories.js */
 /* ===== Gematria engine · Event groups and source categories ===== */
 const EV_GROUPS = { soc: 'Secret societies', s911: '9/11 & WTC', pap: 'Papacy & Vatican', ecl: 'Eclipses', pi: 'Pi (3.14)', moon: 'Moon & space', trag: 'Tragedies', hist: 'History & culture', sport: 'Sports milestones', hol: 'Holidays', mine: 'My events' };
 const CATS = {
-  team: 'Team names & cities', name: 'Player & coach names', lib: 'Phrase library', datec: 'Weekday & date', sky: 'Moon & Sun',
+  team: 'Team names & cities', name: 'Player & coach names', lib: 'Phrase library', datec: 'Weekday & date',
   phrase: 'Match phrases', num: 'Date numerology', doy: 'Day of year & month', bday: 'Birthdays', ann: 'Key dates', venue: 'Venue (neutral site)',
   teamdate: 'Team result dates', drought: 'Since last goal', count: 'Game counts', age: 'Ages', jersey: 'Jersey numbers',
   custom: 'Custom numbers', chain: 'Span chains', echo: 'Echoes',
@@ -289,12 +266,9 @@ function nameTrans(name) {
 /* ===== Gematria engine · Small shared helpers and constants ===== */
 const has = v => v !== '' && v != null && !Number.isNaN(+v);
 const word = stat => ({ goals: 'Goal', 'home runs': 'Home Run', touchdowns: 'Touchdown', points: 'Point' }[stat] || (stat ? stat.replace(/s$/, '').replace(/\b\w/g, c => c.toUpperCase()) : ''));
-const SIGN_RULER = { Aries: 'Mars', Taurus: 'Venus', Gemini: 'Mercury', Cancer: 'Moon', Leo: 'Sun', Virgo: 'Mercury', Libra: 'Venus', Scorpio: 'Pluto', Sagittarius: 'Jupiter', Capricorn: 'Saturn', Aquarius: 'Uranus', Pisces: 'Neptune' };
-const RULER = { Sunday: 'Sun', Monday: 'Moon', Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' };
+const RULER = { Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' };
 const md2 = t => { const d = new Date(t); return [d.getUTCMonth() + 1, d.getUTCDate()]; };
-const BLN0 = Date.UTC(2000, 0, 6, 18, 14), SYN = 29.530588853, SID = 27.321661;
 const DCALC_TOP = 1.5; // weight of the date calculator rows above "Days left in year" vs that row and the ones below
-const bln = t => 953 + Math.floor((t - BLN0) / (SYN * DAY));
 ;
 /* js/engine/analyze.js */
 /* ===== Gematria engine · The match decode: sources, records, outcomes, scores and players ===== */
@@ -369,16 +343,8 @@ function analyze(g, s) {
   // the date itself
   const d = new Date(gt), wd = WD[d.getUTCDay()], mo = MONTHS[d.getUTCMonth()], dn = d.getUTCDate(), M = d.getUTCMonth() + 1;
   phrase(wd, 'datec'); phrase(`${mo} ${ord(dn)}`, 'datec'); phrase(`${mo} ${dn}`, 'datec');
-  const ruler = RULER[wd]; phrase(ruler, 'datec'); for (const k of cips) if (satOK(k, gem(ruler, k))) add(gem(ruler, k), `${wd} is ruled by ${ruler}: "${ruler}" = ${gem(ruler, k)} (${CIPHERS[k].short})`, 'datec', null, `"${ruler}"`);
+  const ruler = RULER[wd]; if (ruler) phrase(ruler, 'datec'); if (ruler) for (const k of cips) if (satOK(k, gem(ruler, k))) add(gem(ruler, k), `${wd} is ruled by ${ruler}: "${ruler}" = ${gem(ruler, k)} (${CIPHERS[k].short})`, 'datec', null, `"${ruler}"`);
   dateAsNum(gt, 'match date', 'datec');
-  let ms = gt; const tm = /^(\d{1,2}):(\d{2})$/.exec(g.time || '');
-  if (tm) ms += (+tm[1] * 60 + +tm[2]) * 6e4 - (+g.tz || 0) * 36e5;
-  const sk = sky(ms), moonSign = g.moonOverride || sk.moon;
-  phrase(moonSign, 'sky'); phrase(sk.sun, 'sky'); phrase(sk.phase, 'sky');
-  const mRuler = SIGN_RULER[moonSign]; if (mRuler) for (const k of cips) if (satOK(k, gem(mRuler, k))) add(gem(mRuler, k), `the Moon is in ${moonSign}, ruled by ${mRuler}: "${mRuler}" = ${gem(mRuler, k)} (${CIPHERS[k].short})`, 'sky', null, `"${mRuler}"`, null, null, { ph: mRuler, ck: k });
-  // the Moon's % lit is shown with the sky info but never connected
-  // the Moon's age is a fraction of days cut to a whole number, so like % lit it is shown but never connected
-  add(bln(ms), `Brown Lunation #${bln(ms)}`, 'sky');
   (g.phrases || []).forEach((p, i) => { curLate = i === 0; phrase(p, 'phrase'); }); // the first phrase is the venue
   curLate = true;
   // a neutral-site venue (VENUES): its city, country and words, shared by both teams
@@ -481,7 +447,6 @@ function analyze(g, s) {
     if (!e.annual) {
       if (et < gt) spanFam(et, gt, `since ${e.name} (${fmt(et)} → ${fmt(gt)})`, e.cat, null, true);
       else if (et > gt) spanFam(gt, et, `before ${e.name} (${fmt(gt)} → ${fmt(et)})`, e.cat, null, true);
-      if (et >= Date.UTC(1923, 0, 17)) add(bln(et), `${e.name} fell in Brown Lunation #${bln(et)}`, e.cat);
     }
     if (et < gt || e.annual) {
       const an = anniv(et, gt);
@@ -620,7 +585,7 @@ function analyze(g, s) {
 
   // jersey numbers checked against the match date (directly or one prime/composite step) and the player's own record
   const dayWords = new Map();
-  for (const w of [wd, ruler, moonSign, sk.sun, SIGN_RULER[moonSign]].filter(Boolean)) for (const k of cips) { const v = gem(w, k); if (satOK(k, v) && !dayWords.has(v)) dayWords.set(v, `"${w}" = ${v} (${CIPHERS[k].short})`); }
+  for (const w of [wd, ruler].filter(Boolean)) for (const k of cips) { const v = gem(w, k); if (satOK(k, v) && !dayWords.has(v)) dayWords.set(v, `"${w}" = ${v} (${CIPHERS[k].short})`); }
   const dayFact = n => facts.get(n) || dayWords.get(n) || null;
   const jerseys = [];
   for (const p of g.people || []) {
@@ -939,7 +904,7 @@ function analyze(g, s) {
   /* key numbers (triangulation): a record or score number reached by 3+ different KINDS of source,
      e.g. a name in a cipher + a date span + the date numerology. Prime/composite steps count as a bridge.
      Shown as a marker and in the Story; it does not change the shares. */
-  const KIND = x => x.nw ? 'Number words' : x.ph ? 'Gematria' : x.fam != null ? 'Date spans' : (x.cat === 'num' || x.cat === 'doy' || x.cat === 'datec') ? 'Date numerology' : x.cat === 'sky' ? 'Moon' : /^ev_|^ann$|^club$|^season$/.test(x.cat) ? 'Event dates' : 'Counts';
+  const KIND = x => x.nw ? 'Number words' : x.ph ? 'Gematria' : x.fam != null ? 'Date spans' : (x.cat === 'num' || x.cat === 'doy' || x.cat === 'datec') ? 'Date numerology' : /^ev_|^ann$|^club$|^season$/.test(x.cat) ? 'Event dates' : 'Counts';
   const feedsOf = new Map(), feed = (n, f) => { if (!feedsOf.has(n)) feedsOf.set(n, []); feedsOf.get(n).push(f); };
   for (const o of outs) for (const e of outcomes[o].entries) feed(e.n, { o, label: outcomes[o].label, t: e.t, rec: true });
   for (const sc of scores) { const hi = Math.max(sc.h, sc.a), lo = Math.min(sc.h, sc.a), n1 = +`${hi}${lo}`, n2 = +`${sc.h}${sc.a}`; feed(n1, { o: sc.o, label: `${sc.label} score`, t: `${hi}-${lo} read as ${n1}` }); if (n2 !== n1) feed(n2, { o: sc.o, label: `${sc.label} score`, t: `${sc.h}-${sc.a} (home first) read as ${n2}` }); }
@@ -956,7 +921,7 @@ function analyze(g, s) {
   keyNums.sort((x, y) => y.w - x.w || x.n - y.n);
   for (const o of outs) outcomes[o].keys = keyNums.filter(k => k.outs.length === 1 && k.outs[0] === o).length;
   return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, clear, tired, pass: false, doubts, margin, gap, peaks, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
-    sky: sk, moonSign, ruler, weekday: wd, dateLabel: fmt(gt), doy: dy, left, bln: bln(ms) };
+    ruler, weekday: wd, dateLabel: fmt(gt), doy: dy, left };
 }
 
 /* ---------- Peak links (rules from the 11 and 12 Dec results) ----------
@@ -1009,9 +974,9 @@ function decodePlayers(ctx) {
   // events reach players only from Skull and Bones (and its Bonesmen, Yale, Russell, Taft) and 9/11 (WTC, bin Laden); every other event stays with the teams
   const PLAYER_EV = /skull and bones|bonesm[ae]n|yale founded|huntington russell|alphonso taft|9\/11|world trade center|\bwtc\b|bin laden/i;
   // a player's decode uses only his own sources (birthday, goals, games, jersey, milestones, his spans) and the match day itself
-  // (weekday, date numerology, day of year, Moon and Sun, the phrase library, Skull and Bones / 9/11 events). Nothing about the teams:
+  // (weekday, date numerology, day of year, the phrase library, Skull and Bones / 9/11 events). Nothing about the teams:
   // no team names, venue, team results, club history, season start, key dates, coaches or team records.
-  const DAY_CATS = new Set(['datec', 'doy', 'num', 'sky', 'lib', 'venue']);
+  const DAY_CATS = new Set(['datec', 'doy', 'num', 'lib', 'venue']);
   // wider ties (user's choice, 18 Dec 2026, Gematrinator-style touchdown decodes): his own team's name and city, its founding date,
   // and every event reach the player too. Off with s.playerWide === false (back to Skull and Bones / 9/11 only, no team sources)
   const wide = s.playerWide !== false, evPass = b => wide || PLAYER_EV.test(b.t || '');
@@ -1024,7 +989,7 @@ function decodePlayers(ctx) {
   const kindAt = (n, kind, ok) => (baseByN.get(n) || []).some(b => b.cat === kind && ok(b));
   // rarity = share of the 30 nearest numbers that also have a source of this kind (0 = only this number, 1 = everywhere)
   const rarity = (n, kind, ok) => { let c = 0, t = 0; for (let k = Math.max(1, n - 15); k <= n + 15; k++) { if (k === n) continue; t++; if (kindAt(k, kind, ok)) c++; } return t ? c / t : 1; };
-  // gold needs a direct match with a source about this match; events, library words and the sky stay bronze, prime/composite steps reach silver at most
+  // gold needs a direct match with a source about this match; events and library words stay bronze, prime/composite steps reach silver at most
   const CORE = new Set(['team', 'name', 'datec', 'doy', 'num', 'season', 'teamdate', 'club', 'pmile', 'bday', 'kin', 'drought', 'count', 'jersey', 'phrase', 'venue']);
   const LEVEL = (r, cat, hop) => !CORE.has(cat) ? 'bronze' : hop ? (r < 0.1 ? 'silver' : 'bronze') : r < 0.1 ? 'gold' : r < 0.3 ? 'silver' : 'bronze';
   const isPlayer = p => roleOf(p) === 'player';
@@ -1231,7 +1196,7 @@ const lc1 = t => t.charAt(0).toLowerCase() + t.slice(1);
 ;
 /* js/engine/index.js */
 /* ===== Gematria engine: the public API the app uses ===== */
-const GE = { peakLinks, EV_GROUPS, numWords, nameForms, FORM_LABEL, bln, spansX, CIPHERS, CATS, SIGNS, gem, letters, analyze, playedYesterday, sky, links, isPrime, ord, dateNums, props, durations, breakdown, anniv, spans, pd, fmt, diff, addM, DAY, MONTHS, WD };
+const GE = { peakLinks, EV_GROUPS, numWords, nameForms, FORM_LABEL, spansX, CIPHERS, CATS, gem, letters, analyze, playedYesterday, links, isPrime, ord, dateNums, props, durations, breakdown, anniv, spans, pd, fmt, diff, addM, DAY, MONTHS, WD };
 if (typeof module !== 'undefined') module.exports = GE;
 ;
 /* js/app/util.js */
@@ -1272,7 +1237,7 @@ const sectionOf = sp => isFootball(sp) ? 'epl' : sp;
 const cfg = () => { const g = S.game, p = SPORTS[g.sport] || SPORTS.epl; return g.sport === 'other' ? { draws: !!g.custom?.draws, otl: false, ptsWin: +g.custom?.ptsWin || 0, ptsDraw: +g.custom?.ptsDraw || 0, stat: g.custom?.stat ?? 'goals', scoreCfg: { max: 5, maxTotal: 7 } } : p; };
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const blank = sport => { const p = SPORTS[sport] || SPORTS.epl; return { sport, date: today(), time: p.time || '15:00', tz: p.tz ?? 0, moonOverride: '', custom: { draws: true, ptsWin: 3, ptsDraw: 1, stat: 'goals' }, home: { name: '', aliases: '', city: '', firstGame: '' }, away: { name: '', aliases: '', city: '', firstGame: '' }, phrases: [], people: [], records: [], keyDates: [], numbers: [] }; };
+const blank = sport => { const p = SPORTS[sport] || SPORTS.epl; return { sport, date: today(), time: p.time || '15:00', tz: p.tz ?? 0, custom: { draws: true, ptsWin: 3, ptsDraw: 1, stat: 'goals' }, home: { name: '', aliases: '', city: '', firstGame: '' }, away: { name: '', aliases: '', city: '', firstGame: '' }, phrases: [], people: [], records: [], keyDates: [], numbers: [] }; };
 ;
 /* js/data/library.js */
 /* Phrase library: words and names checked in every decode */

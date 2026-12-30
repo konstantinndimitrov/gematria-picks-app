@@ -1875,7 +1875,7 @@ const COACH_COUNTS = {
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 5,
+ "v": 6,
  "log": [
   {
    "v": 1,
@@ -1917,6 +1917,13 @@ const RULES = {
    "won": 530,
    "lost": 495,
    "why": "The user chose the order pair by pair and asked for the picks to follow it. In three NHL seasons 530 games won back and 495 lost, slightly ahead in each season but not proof; there is no NBA season to test on"
+  },
+  {
+   "v": 6,
+   "date": "2026-12-30",
+   "what": "The Sun and Moon no longer count: signs, phases, lunations, lunar and sidereal months, and the Sun and Moon as rulers of Sunday and Monday",
+   "test": "NOT RUN",
+   "why": "The user asked for it, without a test on past seasons"
   }
  ]
 };
@@ -2276,7 +2283,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T12:30:00.000Z"
  },
  "aston-villa-liverpool-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "draw",
@@ -2288,15 +2295,15 @@ const OFFICIAL = {
    "away": "Liverpool win"
   },
   "proj": {
-   "home": 0.409,
-   "draw": 0.328,
-   "away": 0.263
+   "home": 0.422,
+   "draw": 0.339,
+   "away": 0.239
   },
   "gap": 10,
   "z": {
-   "home": 0.958,
-   "draw": 0.404,
-   "away": -0.143
+   "home": 1.035,
+   "draw": 0.482,
+   "away": -0.385
   },
   "lean": "home",
   "pass": false,
@@ -2313,7 +2320,6 @@ const OFFICIAL = {
    ],
    "away": [
     "datec",
-    "sky",
     "num",
     "custom",
     "chain",
@@ -2337,7 +2343,7 @@ const OFFICIAL = {
   "scorePick": "2-1",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T00:01:30Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-30T20:15:00.000Z"
  },
  "atalanta-napoli-2026-12-20": {
@@ -2593,7 +2599,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T19:30:00.000Z"
  },
  "boston-bruins-edmonton-oilers-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "away"
@@ -2603,13 +2609,13 @@ const OFFICIAL = {
    "away": "Edmonton Oilers win"
   },
   "proj": {
-   "home": 0.424,
-   "away": 0.576
+   "home": 0.426,
+   "away": 0.574
   },
   "gap": 10,
   "z": {
-   "home": -1.323,
-   "away": -0.559
+   "home": -1.315,
+   "away": -0.565
   },
   "lean": "away",
   "pass": false,
@@ -2625,6 +2631,7 @@ const OFFICIAL = {
     "chain",
     "ev_soc",
     "ev_s911",
+    "ev_pap",
     "ev_pi",
     "ev_trag",
     "ev_hist",
@@ -2635,11 +2642,9 @@ const OFFICIAL = {
    ],
    "home": [
     "lib",
-    "sky",
     "num",
     "doy",
     "echo",
-    "ev_pap",
     "ev_ecl",
     "ev_moon"
    ]
@@ -2649,7 +2654,7 @@ const OFFICIAL = {
   "solid": [
    "David Pastrnak"
   ],
-  "at": "2026-12-30T00:01:30Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-31T00:30:00.000Z"
  },
  "boston-bruins-florida-panthers-2026-12-15": {
@@ -3843,7 +3848,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T01:00:00.000Z"
  },
  "chicago-bulls-boston-celtics-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "away"
@@ -3853,20 +3858,19 @@ const OFFICIAL = {
    "away": "Boston Celtics win"
   },
   "proj": {
-   "home": 0.485,
-   "away": 0.515
+   "home": 0.486,
+   "away": 0.514
   },
   "gap": 10,
   "z": {
-   "home": 0.641,
-   "away": 0.787
+   "home": 0.651,
+   "away": 0.795
   },
   "lean": "away",
   "pass": false,
   "fav": {
    "home": [
     "team",
-    "sky",
     "num",
     "doy",
     "chain",
@@ -3896,7 +3900,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T03:00:50Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-31T01:00:00.000Z"
  },
  "chicago-bulls-detroit-pistons-2026-12-26": {
@@ -4346,7 +4350,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:00:00.000Z"
  },
  "coventry-brentford-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "draw",
@@ -4358,15 +4362,15 @@ const OFFICIAL = {
    "away": "Brentford win"
   },
   "proj": {
-   "home": 0.183,
-   "draw": 0.484,
-   "away": 0.334
+   "home": 0.193,
+   "draw": 0.467,
+   "away": 0.34
   },
   "gap": 10,
   "z": {
-   "home": 0.173,
+   "home": 0.396,
    "draw": 2.609,
-   "away": 1.682
+   "away": 1.811
   },
   "lean": "draw",
   "pass": false,
@@ -4374,7 +4378,6 @@ const OFFICIAL = {
    "draw": [
     "team",
     "datec",
-    "sky",
     "num",
     "ann",
     "chain",
@@ -4407,7 +4410,7 @@ const OFFICIAL = {
   "scorePick": "1-1",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T00:01:30Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "coventry-chelsea-2026-12-27": {
@@ -4537,7 +4540,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T19:00:00.000Z"
  },
  "crystal-palace-bournemouth-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "draw",
@@ -4549,15 +4552,15 @@ const OFFICIAL = {
    "away": "AFC Bournemouth win"
   },
   "proj": {
-   "home": 0.158,
-   "draw": 0.213,
-   "away": 0.629
+   "home": 0.203,
+   "draw": 0.225,
+   "away": 0.572
   },
   "gap": 10,
   "z": {
-   "home": -0.373,
-   "draw": 0.378,
-   "away": 3.082
+   "home": -0.158,
+   "draw": 0.098,
+   "away": 2.432
   },
   "lean": "away",
   "pass": false,
@@ -4566,7 +4569,6 @@ const OFFICIAL = {
     "team",
     "lib",
     "datec",
-    "sky",
     "ann",
     "chain",
     "ev_s911",
@@ -4596,7 +4598,7 @@ const OFFICIAL = {
   "scorePick": "1-3",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T00:01:30Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "dallas-mavericks-miami-heat-2026-12-29": {
@@ -4937,7 +4939,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T20:00:00.000Z"
  },
  "detroit-pistons-new-orleans-pelicans-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "away"
@@ -4947,13 +4949,13 @@ const OFFICIAL = {
    "away": "New Orleans Pelicans win"
   },
   "proj": {
-   "home": 0.617,
-   "away": 0.383
+   "home": 0.61,
+   "away": 0.39
   },
   "gap": 10,
   "z": {
-   "home": 0.472,
-   "away": -0.721
+   "home": 0.425,
+   "away": -0.696
   },
   "lean": "home",
   "pass": false,
@@ -4972,7 +4974,6 @@ const OFFICIAL = {
    ],
    "home": [
     "datec",
-    "sky",
     "bday",
     "teamdate",
     "chain",
@@ -4988,7 +4989,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Michael Porter Jr.",
   "solid": [],
-  "at": "2026-12-30T00:01:30Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-31T00:00:00.000Z"
  },
  "detroit-pistons-portland-trail-blazers-2026-12-27": {
@@ -5422,7 +5423,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T11:30:00.000Z"
  },
  "florida-panthers-buffalo-sabres-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "away"
@@ -5432,13 +5433,13 @@ const OFFICIAL = {
    "away": "Buffalo Sabres win"
   },
   "proj": {
-   "home": 0.471,
-   "away": 0.529
+   "home": 0.472,
+   "away": 0.528
   },
   "gap": 10,
   "z": {
-   "home": -0.994,
-   "away": -0.707
+   "home": -0.971,
+   "away": -0.688
   },
   "lean": "away",
   "pass": false,
@@ -5457,7 +5458,6 @@ const OFFICIAL = {
     "name",
     "lib",
     "datec",
-    "sky",
     "phrase",
     "num",
     "age",
@@ -5478,7 +5478,7 @@ const OFFICIAL = {
    "Sam Bennett",
    "Brady Tkachuk"
   ],
-  "at": "2026-12-30T00:01:30Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-31T00:00:00.000Z"
  },
  "florida-panthers-calgary-flames-2026-12-19": {
@@ -5685,7 +5685,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T17:30:00.000Z"
  },
  "fulham-arsenal-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "draw",
@@ -5697,15 +5697,15 @@ const OFFICIAL = {
    "away": "Arsenal win"
   },
   "proj": {
-   "home": 0.401,
-   "draw": 0.27,
-   "away": 0.329
+   "home": 0.428,
+   "draw": 0.221,
+   "away": 0.351
   },
   "gap": 10,
   "z": {
-   "home": 1.729,
-   "draw": 0.739,
-   "away": 1.239
+   "home": 2.021,
+   "draw": 0.376,
+   "away": 1.525
   },
   "lean": "home",
   "pass": false,
@@ -5727,7 +5727,6 @@ const OFFICIAL = {
    ],
    "draw": [
     "name",
-    "sky",
     "bday",
     "age",
     "custom",
@@ -5746,7 +5745,7 @@ const OFFICIAL = {
   "scorePick": "4-1",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T00:01:30Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "fulham-brighton-2026-12-26": {
@@ -5951,7 +5950,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T03:30:00.000Z"
  },
  "golden-state-warriors-houston-rockets-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "away"
@@ -5961,13 +5960,13 @@ const OFFICIAL = {
    "away": "Houston Rockets win"
   },
   "proj": {
-   "home": 0.593,
-   "away": 0.407
+   "home": 0.596,
+   "away": 0.404
   },
   "gap": 10,
   "z": {
-   "home": 0.378,
-   "away": -0.564
+   "home": 0.383,
+   "away": -0.589
   },
   "lean": "home",
   "pass": false,
@@ -5975,7 +5974,6 @@ const OFFICIAL = {
    "away": [
     "team",
     "name",
-    "sky",
     "phrase",
     "num",
     "age",
@@ -6000,7 +5998,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Alperen Sengun",
   "solid": [],
-  "at": "2026-12-30T06:30:45Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-31T03:00:00.000Z"
  },
  "golden-state-warriors-minnesota-timberwolves-2026-12-27": {
@@ -6356,7 +6354,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T15:00:00.000Z"
  },
  "ipswich-chelsea-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "draw",
@@ -6368,15 +6366,15 @@ const OFFICIAL = {
    "away": "Chelsea win"
   },
   "proj": {
-   "home": 0.298,
+   "home": 0.315,
    "draw": 0.319,
-   "away": 0.383
+   "away": 0.366
   },
   "gap": 10,
   "z": {
-   "home": -0.52,
-   "draw": -0.347,
-   "away": 0.108
+   "home": -0.409,
+   "draw": -0.374,
+   "away": -0.033
   },
   "lean": "away",
   "pass": false,
@@ -6396,7 +6394,6 @@ const OFFICIAL = {
    ],
    "away": [
     "datec",
-    "sky",
     "teamdate",
     "ev_s911",
     "ev_pap",
@@ -6415,7 +6412,7 @@ const OFFICIAL = {
   "scorePick": "1-4",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T00:01:30Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-30T20:15:00.000Z"
  },
  "la-clippers-golden-state-warriors-2026-12-23": {
@@ -6676,7 +6673,7 @@ const OFFICIAL = {
   "kick": "2026-12-19T17:30:00.000Z"
  },
  "los-angeles-kings-toronto-maple-leafs-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "away"
@@ -6686,13 +6683,13 @@ const OFFICIAL = {
    "away": "Toronto Maple Leafs win"
   },
   "proj": {
-   "home": 0.636,
-   "away": 0.364
+   "home": 0.635,
+   "away": 0.365
   },
   "gap": 10,
   "z": {
-   "home": 0.544,
-   "away": -0.846
+   "home": 0.541,
+   "away": -0.848
   },
   "lean": "home",
   "pass": false,
@@ -6701,7 +6698,6 @@ const OFFICIAL = {
     "team",
     "name",
     "lib",
-    "sky",
     "bday",
     "echo",
     "ev_soc",
@@ -6726,13 +6722,13 @@ const OFFICIAL = {
     "club"
    ]
   },
-  "scorePick": "5-2",
+  "scorePick": "7-2",
   "scorer": "John Tavares",
   "solid": [
    "Easton Cowan",
    "Alex Laferriere"
   ],
-  "at": "2026-12-30T06:01:08Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-31T03:00:00.000Z"
  },
  "los-angeles-kings-utah-mammoth-2026-12-26": {
@@ -7115,7 +7111,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T16:30:00.000Z"
  },
  "manchester-united-sunderland-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "draw",
@@ -7127,15 +7123,15 @@ const OFFICIAL = {
    "away": "Sunderland win"
   },
   "proj": {
-   "home": 0.39,
-   "draw": 0.262,
-   "away": 0.349
+   "home": 0.381,
+   "draw": 0.258,
+   "away": 0.361
   },
   "gap": 10,
   "z": {
-   "home": 0.33,
-   "draw": -0.666,
-   "away": 0.051
+   "home": 0.248,
+   "draw": -0.73,
+   "away": 0.116
   },
   "lean": "home",
   "pass": false,
@@ -7155,7 +7151,6 @@ const OFFICIAL = {
    ],
    "draw": [
     "lib",
-    "sky",
     "phrase",
     "ev_hist",
     "season"
@@ -7175,7 +7170,7 @@ const OFFICIAL = {
   "scorePick": "3-2",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T00:01:30Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "memphis-grizzlies-san-antonio-spurs-2026-12-29": {
@@ -8464,7 +8459,7 @@ const OFFICIAL = {
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "new-york-islanders-washington-capitals-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "away"
@@ -8474,13 +8469,13 @@ const OFFICIAL = {
    "away": "Washington Capitals win"
   },
   "proj": {
-   "home": 0.279,
-   "away": 0.721
+   "home": 0.261,
+   "away": 0.739
   },
   "gap": 10,
   "z": {
-   "home": -0.1,
-   "away": 2.27
+   "home": -0.089,
+   "away": 2.507
   },
   "lean": "away",
   "pass": false,
@@ -8505,7 +8500,6 @@ const OFFICIAL = {
    "home": [
     "name",
     "datec",
-    "sky",
     "num",
     "echo",
     "ev_soc",
@@ -8518,7 +8512,7 @@ const OFFICIAL = {
   "solid": [
    "Tom Wilson"
   ],
-  "at": "2026-12-30T00:01:30Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-30T21:00:00.000Z"
  },
  "new-york-knicks-brooklyn-nets-2026-12-27": {
@@ -8898,7 +8892,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T20:00:00.000Z"
  },
  "newcastle-nottingham-forest-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "draw",
@@ -8910,15 +8904,15 @@ const OFFICIAL = {
    "away": "Nottingham Forest win"
   },
   "proj": {
-   "home": 0.278,
-   "draw": 0.352,
-   "away": 0.371
+   "home": 0.274,
+   "draw": 0.356,
+   "away": 0.37
   },
   "gap": 10,
   "z": {
-   "home": 0.218,
-   "draw": 0.806,
-   "away": 0.937
+   "home": 0.151,
+   "draw": 0.802,
+   "away": 0.903
   },
   "lean": "away",
   "pass": false,
@@ -8926,7 +8920,6 @@ const OFFICIAL = {
    "home": [
     "team",
     "lib",
-    "sky",
     "phrase",
     "num",
     "ann",
@@ -8956,7 +8949,7 @@ const OFFICIAL = {
   "scorePick": "1-4",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T00:01:30Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "nottingham-forest-everton-2026-12-20": {
@@ -9538,7 +9531,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T02:00:00.000Z"
  },
  "phoenix-suns-philadelphia-76ers-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "away"
@@ -9548,13 +9541,13 @@ const OFFICIAL = {
    "away": "Philadelphia 76ers win"
   },
   "proj": {
-   "home": 0.279,
-   "away": 0.721
+   "home": 0.277,
+   "away": 0.723
   },
   "gap": 10,
   "z": {
-   "home": -1.084,
-   "away": 1.292
+   "home": -1.088,
+   "away": 1.307
   },
   "lean": "away",
   "pass": false,
@@ -9585,9 +9578,9 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": "Miles Bridges",
+  "scorer": null,
   "solid": [],
-  "at": "2026-12-30T05:31:24Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-31T02:00:00.000Z"
  },
  "pittsburgh-penguins-buffalo-sabres-2026-12-22": {
@@ -10771,7 +10764,7 @@ const OFFICIAL = {
   "kick": "2026-12-29T00:30:00.000Z"
  },
  "toronto-raptors-washington-wizards-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "away"
@@ -10786,8 +10779,8 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": -0.562,
-   "away": 0.474
+   "home": -0.557,
+   "away": 0.483
   },
   "lean": "away",
   "pass": false,
@@ -10796,7 +10789,6 @@ const OFFICIAL = {
     "team",
     "name",
     "datec",
-    "sky",
     "echo",
     "ev_soc",
     "ev_ecl",
@@ -10822,7 +10814,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "RJ Barrett",
   "solid": [],
-  "at": "2026-12-30T00:01:30Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-31T00:30:00.000Z"
  },
  "tottenham-bournemouth-2026-12-26": {
@@ -11014,7 +11006,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T22:00:00.000Z"
  },
  "utah-jazz-new-york-knicks-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "away"
@@ -11029,8 +11021,8 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": -0.307,
-   "away": 0.106
+   "home": -0.302,
+   "away": 0.114
   },
   "lean": "away",
   "pass": false,
@@ -11038,8 +11030,6 @@ const OFFICIAL = {
    "home": [
     "team",
     "datec",
-    "sky",
-    "ev_pap",
     "ev_trag",
     "ev_hist",
     "ev_hol",
@@ -11056,6 +11046,7 @@ const OFFICIAL = {
     "echo",
     "ev_soc",
     "ev_s911",
+    "ev_pap",
     "ev_ecl",
     "ev_pi",
     "ev_sport",
@@ -11065,7 +11056,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Ace Bailey",
   "solid": [],
-  "at": "2026-12-30T00:01:30Z",
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-31T02:00:00.000Z"
  },
  "utah-mammoth-carolina-hurricanes-2026-12-17": {
@@ -11264,7 +11255,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T03:00:00.000Z"
  },
  "vancouver-canucks-seattle-kraken-2026-12-30": {
-  "v": 5,
+  "v": 6,
   "outs": [
    "home",
    "away"
@@ -11279,8 +11270,8 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": 2.434,
-   "away": 0.113
+   "home": 2.44,
+   "away": 0.118
   },
   "lean": "home",
   "pass": false,
@@ -11288,7 +11279,6 @@ const OFFICIAL = {
    "away": [
     "team",
     "datec",
-    "sky",
     "phrase",
     "doy",
     "ev_soc",
@@ -11314,8 +11304,10 @@ const OFFICIAL = {
   },
   "scorePick": "5-2",
   "scorer": "Matty Beniers",
-  "solid": [],
-  "at": "2026-12-30T05:31:24Z",
+  "solid": [
+   "Ryan Winterton"
+  ],
+  "at": "2026-12-30T11:05:26Z",
   "kick": "2026-12-31T02:30:00.000Z"
  },
  "vancouver-canucks-utah-mammoth-2026-12-21": {
@@ -12382,7 +12374,7 @@ ${inp('jersey', 'Jersey #', 'number', p.jersey)}${st ? inp('gs', `${cap(st)} thi
     ${field('date', 'Date', 'date')}${field('time', 'Kickoff time (local)', 'time')}</div>
     <details style="margin-top:8px"><summary>More match options</summary><div class="grid" style="margin-top:8px">
       ${field('home.aliases', 'Home nicknames')}${field('home.city', 'Home city')}${field('away.aliases', 'Away nicknames')}${field('away.city', 'Away city')}
-      ${field('tz', 'UTC offset at venue', 'number', 'step="0.5"')}<label>Moon sign<select data-path="moonOverride"><option value="">Auto: ${esc(R?.sky?.moon || '')}</option>${GE.SIGNS.map(s => `<option${g.moonOverride === s ? ' selected' : ''}>${s}</option>`).join('')}</select></label></div>
+      ${field('tz', 'UTC offset at venue', 'number', 'step="0.5"')}</div>
       ${g.sport === 'other' ? `<div class="grid" style="margin-top:10px"><label class="checks"><span style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" data-path="custom.draws"${g.custom?.draws ? ' checked' : ''}>Draws possible</span></label>${field('custom.ptsWin', 'Points for a win', 'number')}${field('custom.ptsDraw', 'Points for a draw', 'number')}${field('custom.stat', 'Scoring stat (e.g. goals)')}</div>` : ''}
     </details></div>
   <div class="card">${stepHead(2, 'Players and coaches', st ? `Names, birthdays and ${st}. Fill in ${st} to get a scorer pick. Each player is decoded only with his own name, dates and numbers, plus the match day.` : 'Names and birthdays.', (g.people || []).some(p => p.name))}
@@ -12552,7 +12544,7 @@ function renderPrediction() {
   if (!ready()) { body.innerHTML = emptyMatch('No match loaded', 'Load a match file I prepared, or pick two teams in Setup. The decode appears here.'); return; }
   if (!R || R.error) { body.innerHTML = `<div class="card"><div class="empty-state"><h2>This match can't be decoded yet</h2><p class="muted">${esc(R?.error || 'Check the date and teams in Setup.')}</p><a href="#setup" tabindex="-1"><button class="pri">Open Setup</button></a></div></div>`; return; }
   const hasRec = R.outcomes[R.outs[0]].entries.length, top = R.outcomes[R.ranked[0]], g = S.game;
-  const chips = [`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span class="chip">${esc(x)}</span>`).join('');
+  const chips = [R.weekday + (R.ruler ? `, ruled by ${R.ruler}` : ''), `Day ${R.doy} of the year`].map(x => `<span class="chip">${esc(x)}</span>`).join('');
   const [tw] = sword(top.z);
   const tested = SEAS.filter(s => s.report), tk = tested.reduce((x, s) => x + s.report.lean.k, 0), tn = tested.reduce((x, s) => x + s.report.lean.n, 0), tm = tested.reduce((x, s) => x + s.report.lean.mu, 0);
   const honest = `<p class="honest">${tn ? `Past seasons: leans right ${pc(tk / tn)}, guessing ${pc(tm / tn)}.` : 'For fun: strength is not a win chance.'}</p>`;
@@ -12586,7 +12578,7 @@ function renderPrediction() {
     ${hasRec ? patternsHTML() + anchorTrialHTML() : ''}
     ${hasRec ? nfHTML() : ''}
     ${hasRec ? plotHTML() : ''}
-    <section class="dash">${more('More', null, `<div class="dx-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    <section class="dash">${more('More', null, `<div class="dx-sky">${[R.weekday + (R.ruler ? `, ruled by ${R.ruler}` : ''), `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('')}</div>
     ${hasRec && hasNext ? more('Next match', null, '<div id="chainBox"></div>') : ''}
     ${checks.length ? more('Checks on this pick', checks.length, dxChecksHTML(checks)) : ''}
     ${hasRec && R.scoresAll?.length ? more('Score map', null, scoreMap()) : ''}
@@ -13031,7 +13023,7 @@ function savePick() {
 }
 function writeup() {
   const top = R.outcomes[R.ranked[0]];
-  const L = [`${R.dateLabel}: ${nm('home')} vs ${nm('away')}`, `${R.weekday} · Moon in ${S.game.moonOverride || R.sky.moon} · Sun in ${R.sky.sun}`, R.lean ? `Strongest connection: ${top.label} (${pc(top.proj)} of the connection strength)` : `Pass: ${(R.doubts || []).join(', ')}`, R.outs.map(o => `${R.outcomes[o].label} ${pc(R.outcomes[o].proj)}`).join(' · '), ''];
+  const L = [`${R.dateLabel}: ${nm('home')} vs ${nm('away')}`, R.weekday, R.lean ? `Strongest connection: ${top.label} (${pc(top.proj)} of the connection strength)` : `Pass: ${(R.doubts || []).join(', ')}`, R.outs.map(o => `${R.outcomes[o].label} ${pc(R.outcomes[o].proj)}`).join(' · '), ''];
   for (const o of R.outs) { const x = R.outcomes[o]; L.push(`${x.label}: ${pc(x.proj)}, ${sword(x.z)[0].toLowerCase()}`); for (const m of x.matches.slice(0, 6)) { L.push(`• ${m.e.t}`); for (const h of m.sc.hits.slice(0, 3)) L.push(`   ${h.t}${h.chain.length ? ' → ' + h.chain.join(' → ') : ''}`); } L.push(''); }
   if (R.scorePick) L.push(`Score pick: ${R.scorePick.label}`, '');
   if (R.findings.length) { L.push('Key findings:'); for (const f of R.findings.slice(0, 6)) L.push(`• ${f.text}`); L.push(''); }
@@ -13097,7 +13089,7 @@ function matchPhrases() {
   for (const p of g.people || []) { const fs = S.set.nameForms !== false ? GE.nameForms(p.name) : [{ t: p.name, form: 'full' }]; fs.forEach(f => push(f.t, 'player')); String(p.aliases || '').split(',').forEach(a => push(a, 'player')); if (W1 && p.name) { push(`${p.name} ${W1}`, 'player'); const su = fs.find(f => f.form === 'surname'); if (su) push(`${su.t} ${W1}`, 'player'); } }
   for (const f of S.set.twins !== false ? S.set.famous || [] : []) push(f.name, 'famous person');
   for (const p of g.phrases || []) push(p, 'match phrase');
-  if (R && !R.error) { push(R.weekday, 'date'); push(g.moonOverride || R.sky.moon, 'moon'); push(R.sky.sun, 'sun'); }
+  if (R && !R.error) { push(R.weekday, 'date'); }
   for (const p of S.set.library || []) push(p, 'library');
   return out;
 }
@@ -13152,7 +13144,6 @@ function cleanGame(raw) {
   const team = t => ({ name: cleanStr(t?.name), aliases: cleanStr(t?.aliases), city: cleanStr(t?.city), ...Object.fromEntries(TEAM_DATES.map(k => [k, cleanDate(t?.[k])])), next: { opp: cleanStr(t?.next?.opp), date: cleanDate(t?.next?.date), venue: t?.next?.venue === 'away' ? 'away' : 'home' } });
   const side = v => v === 'away' ? 'away' : 'home';
   return { ...b, sport, date: cleanDate(g.date) || b.date, time: /^\d{1,2}:\d{2}$/.test(g.time || '') ? g.time : b.time, tz: cleanNum(g.tz) === '' ? b.tz : +g.tz,
-    moonOverride: GE.SIGNS.includes(g.moonOverride) ? g.moonOverride : '',
     custom: { draws: !!g.custom?.draws, ptsWin: cleanNum(g.custom?.ptsWin) || 0, ptsDraw: cleanNum(g.custom?.ptsDraw) || 0, stat: cleanStr(g.custom?.stat ?? 'goals', 30), league: cleanStr(g.custom?.league ?? '', 60) },
     home: team(g.home), away: team(g.away),
     phrases: cleanList(g.phrases, 60, p => cleanStr(p)),
@@ -13187,7 +13178,7 @@ function routeText(text) { let o = null; try { o = JSON.parse(text); } catch (e)
 // Season file: { "format": "gematria-picks-backtest", "version": 1, "league": "...", "matches": [ { "title", "game": {...}, "result": { "home": 2, "away": 1, "scorers": ["..."] } } ] }
 const BT_FORMAT = 'gematria-picks-backtest';
 const FORMS = ['d', 'md', 'wd', 'w', 'm', 'yd', 'ymd', 'ywd', 'fm', 'fw', 'lm', 'sm'];
-const FORMN = { d: 'days', md: 'months & days', wd: 'weeks & days', w: 'weeks', m: 'months', yd: 'years & days', ymd: 'years, months & days', ywd: 'years, weeks & days', fm: 'full months', fw: 'full weeks', lm: 'lunar months', sm: 'sidereal months' };
+const FORMN = { d: 'days', md: 'months & days', wd: 'weeks & days', w: 'weeks', m: 'months', yd: 'years & days', ymd: 'years, months & days', ywd: 'years, weeks & days', fm: 'full months', fw: 'full weeks' };
 const KINDS = ['c', 'c2', 'w', 'd', 'l', 'p', 'o', 't', 'g'];
 const KINDN = { c: 'W-D-L', c2: 'W-L', w: 'wins', d: 'draws', l: 'losses', p: 'points', o: 'OT losses', t: 'ties', g: 'goals' };
 const GRPS = [['season', 'Season record'], ['venue', 'Home or road record'], ['weekday', 'Weekday record'], ['h2h', 'Head-to-head record'], ['coach', "Coach's record"], ['other', 'Other record'],
@@ -13259,7 +13250,7 @@ const CATK = () => Object.keys(GE.CATS), CKK = () => Object.keys(GE.CIPHERS);
 function sigLabel(b) {
   let t = String(b.t).replace(/\s*\([^()]*→[^()]*\)/g, '');
   if (b.ck) t = t.replace(/ = -?\d+ \(/, ' (');
-  else if (b.form) t = t.replace(/^(?:exactly )?\d+ (?:full |lunar |sidereal )?[a-z]+(?:, \d+ [a-z]+)*\s+/i, '');
+  else if (b.form) t = t.replace(/^(?:exactly )?\d+ (?:full )?[a-z]+(?:, \d+ [a-z]+)*\s+/i, '');
   return t;
 }
 function sigText(n, label, form, ck) { return form ? `${n} (${FORMN[FORMS[form - 1]] || ''}) ${label}` : ck ? label.replace(/" \(/, `" = ${n} (`) : label; }
@@ -13928,7 +13919,7 @@ function renderSettings() {
   ${group('scoring', 'Scoring', flags([
     ['ruleConf', 'Rule record', 'From 20 graded matches, rules that beat guessing count more, the rest less'],
     ['rarity', 'Rare numbers', 'Common two-digit numbers count less, long ones more'],
-    ['spanTiers', 'Span tiers', 'Days and lunar cycles, then weeks, then months'],
+    ['spanTiers', 'Span tiers', 'Days, then weeks, then months'],
     ['evDecay', 'Event age', 'Events within 90 days or on their exact anniversary count more'],
     ['twoCiphers', 'Two ciphers', 'Without one number hit by two words in two ciphers, a pick is a close call']]))}
   ${group('picks', 'Picks', `<div class="fld-row">
@@ -14957,18 +14948,7 @@ function cxAddHist() {
 const cxISO = t => new Date(t).toISOString().slice(0, 10);
 const cxIntl = (t, cal) => { try { return new Intl.DateTimeFormat(`en-u-ca-${cal}`, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(t)); } catch (e) { return ''; } };
 function cxIsoWeek(t) { const d = new Date(t), wd = (d.getUTCDay() + 6) % 7, th = t - wd * GE.DAY + 3 * GE.DAY, y = new Date(th).getUTCFullYear(); return 1 + Math.floor((th - Date.UTC(y, 0, 4) + ((new Date(Date.UTC(y, 0, 4)).getUTCDay() + 6) % 7) * GE.DAY) / (7 * GE.DAY)); }
-function cxNextMoons(t) {
-  let nm = null, fm = null, prev = GE.sky(t);
-  for (let i = 1; i <= 31 && (!nm || !fm); i++) {
-    const s = GE.sky(t + i * GE.DAY);
-    if (!nm && s.age < prev.age) nm = t + i * GE.DAY;
-    if (!fm && prev.illum >= 97 && s.illum < prev.illum) fm = t + (i - 1) * GE.DAY;
-    prev = s;
-  }
-  return { nm, fm };
-}
-const RULERS = { Sunday: 'Sun', Monday: 'Moon', Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' };
-const SIGN_RULERS = { Aries: 'Mars', Taurus: 'Venus', Gemini: 'Mercury', Cancer: 'Moon', Leo: 'Sun', Virgo: 'Mercury', Libra: 'Venus', Scorpio: 'Pluto', Sagittarius: 'Jupiter', Capricorn: 'Saturn', Aquarius: 'Uranus', Pisces: 'Neptune' };
+const RULERS = { Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' };
 function renderAstro() {
   if (!CX.dA) CX.dA = today(); if (!CX.dB) CX.dB = S.game?.date && S.game.date !== CX.dA ? S.game.date : today();
   let picks = []; try { picks = ready() ? datePicks() : [['Today', today()]]; } catch (e) { picks = [['Today', today()]]; }
@@ -14979,24 +14959,17 @@ function renderAstro() {
     </div><div id="cxAstro"></div>`;
   cxAstroOut();
 }
-function cxMoon(age) {
-  const f = (age + .5) / 29.530588853, k = Math.cos(2 * Math.PI * f), r = 20, rx = Math.abs(k) * r, wax = f < .5;
-  const lit = wax ? `M0,-${r} A${r},${r} 0 0 1 0,${r} A${rx.toFixed(2)},${r} 0 0 ${k > 0 ? 0 : 1} 0,-${r}Z` : `M0,-${r} A${r},${r} 0 0 0 0,${r} A${rx.toFixed(2)},${r} 0 0 ${k > 0 ? 1 : 0} 0,-${r}Z`;
-  return `<svg class="cx-moon" viewBox="-24 -24 48 48" aria-hidden="true"><circle r="${r}" class="dk"/><path d="${lit}" class="lt"/><circle r="${r}" class="rim"/></svg>`;
-}
 function cxDay(t, label) {
-  const d = new Date(t), wd = GE.WD[d.getUTCDay()], sk = GE.sky(t + GE.DAY / 2), doy = GE.diff(Date.UTC(d.getUTCFullYear(), 0, 1), t) + 1;
-  const diy = GE.diff(Date.UTC(d.getUTCFullYear(), 0, 1), Date.UTC(d.getUTCFullYear() + 1, 0, 1)), mn = cxNextMoons(t), ruler = RULERS[wd];
+  const d = new Date(t), wd = GE.WD[d.getUTCDay()], doy = GE.diff(Date.UTC(d.getUTCFullYear(), 0, 1), t) + 1;
+  const diy = GE.diff(Date.UTC(d.getUTCFullYear(), 0, 1), Date.UTC(d.getUTCFullYear() + 1, 0, 1)), ruler = RULERS[wd];
   const fact = (l, v, n) => `<div><span>${l}</span><b>${n != null ? `<button class="cx-nv" data-num="${n}">${esc(v)}</button>` : esc(v)}</b></div>`;
-  const words = [wd, GE.MONTHS[d.getUTCMonth()], ruler, sk.sun, sk.moon, SIGN_RULERS[sk.moon], sk.phase].filter((x, i, a) => x && a.indexOf(x) === i);
+  const words = [wd, GE.MONTHS[d.getUTCMonth()], ruler].filter((x, i, a) => x && a.indexOf(x) === i);
   const keys = cxOn().slice(0, 4);
   return `<section class="cx-panel cx-day">
-    <div class="cx-dh">${cxMoon(sk.age)}
-      <div><span class="cx-eq">${esc(label)}</span><b class="cx-date">${wd}, ${d.getUTCDate()} ${GE.MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}</b>
-      <span class="cx-cn">${esc(sk.phase)} · ${sk.illum}% lit · Sun in ${esc(sk.sun)} · Moon in ${esc(sk.moon)}</span></div></div>
-    <div class="cx-facts">${fact('Day of year', doy, doy)}${fact('Days left', diy - doy, diy - doy)}${fact('ISO week', cxIsoWeek(t), cxIsoWeek(t))}${fact('Day ruler', ruler)}
-      ${fact('Lunation (Brown)', GE.bln(t), GE.bln(t))}${fact('Moon age', `${sk.age} days`, sk.age)}${fact('Julian Day', Math.floor(t / GE.DAY + 2440588))}
-      ${mn.fm ? fact('Next full moon', `${GE.fmt(mn.fm)} · in ${GE.diff(t, mn.fm)} days`, GE.diff(t, mn.fm)) : ''}${mn.nm ? fact('Next new moon', `${GE.fmt(mn.nm)} · in ${GE.diff(t, mn.nm)} days`, GE.diff(t, mn.nm)) : ''}
+    <div class="cx-dh">
+      <div><span class="cx-eq">${esc(label)}</span><b class="cx-date">${wd}, ${d.getUTCDate()} ${GE.MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}</b></div></div>
+    <div class="cx-facts">${fact('Day of year', doy, doy)}${fact('Days left', diy - doy, diy - doy)}${fact('ISO week', cxIsoWeek(t), cxIsoWeek(t))}${ruler ? fact('Day ruler', ruler) : ''}
+      ${fact('Julian Day', Math.floor(t / GE.DAY + 2440588))}
       ${fact('Hebrew', cxIntl(t, 'hebrew'))}${fact('Islamic', cxIntl(t, 'islamic-umalqura'))}</div>
     <div class="cx-cols"><div><h3>Date numerology</h3><table class="cx-nt">${GE.dateNums(t).map(r => `<tr><td>${esc(r.t)}</td><td><button class="cx-nv" data-num="${r.n}">${r.n}</button></td></tr>`).join('')}</table></div>
       <div><h3>Words of the day</h3><table class="cx-nt"><thead><tr><th></th>${keys.map(k => `<th style="--h:${cxHue(k)}">${esc(cxName(k))}</th>`).join('')}</tr></thead>${words.map(x => `<tr><td>${esc(x)}</td>${keys.map(k => `<td><button class="cx-nv" style="--h:${cxHue(k)}" data-num="${cxVal(x, k)}">${cxVal(x, k)}</button></td>`).join('')}</tr>`).join('')}</table>
@@ -15277,7 +15250,7 @@ function gcTeam(g, side) {
 // what names the match day: weekday, its ruler, the date, the venue
 function gcDay(g) {
   const d = new Date(GE.pd(g.date)), wd = GE.WD[d.getUTCDay()], mo = GE.MONTHS[d.getUTCMonth()], n = d.getUTCDate();
-  return gcUniq([{ ph: wd, what: 'weekday' }, { ph: { Sunday: 'Sun', Monday: 'Moon', Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' }[wd], what: `ruler of ${wd}` },
+  return gcUniq([{ ph: wd, what: 'weekday' }, { ph: { Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' }[wd], what: `ruler of ${wd}` },
     { ph: `${mo} ${GE.ord(n)}`, what: 'match date' }, { ph: `${mo} ${n}`, what: 'match date' }, { ph: (g.phrases || [])[0], what: 'venue' }]);
 }
 const gcLib = () => gcUniq([...LIB_DEFAULT.map(ph => ({ ph, what: 'library' })), ...STORY_THEMES.flatMap(T => T.phrases.map(ph => ({ ph, what: T.name.split(/ \/| \(/)[0] })))]);
@@ -15305,7 +15278,7 @@ function themeOnDate(T, t, ks) {
     const e = GE.pd(ds); if (e > t) continue;
     const same = md.has(ds.slice(5)); md.add(ds.slice(5));
     if (new Date(e).getUTCMonth() + 1 === M && new Date(e).getUTCDate() === D) { if (same) continue; push(5, `${label}: exactly ${d.getUTCFullYear() - new Date(e).getUTCFullYear()} years ago today`); continue; }
-    for (const s of GE.spansX(e, t)) if (['d', 'w', 'm', 'lm', 'sm'].includes(s.form)) { if (keys.has(s.n)) push(3, `${s.t} since ${label} (${keys.get(s.n)})`); else if (pv.has(s.n)) push(1, `${s.t} since ${label} ↔ ${pv.get(s.n)}`); }
+    for (const s of GE.spansX(e, t)) if (['d', 'w', 'm'].includes(s.form)) { if (keys.has(s.n)) push(3, `${s.t} since ${label} (${keys.get(s.n)})`); else if (pv.has(s.n)) push(1, `${s.t} since ${label} ↔ ${pv.get(s.n)}`); }
     if (same) continue;
     const an = GE.anniv(e, t), after = GE.diff(an.last, t), before = GE.diff(t, an.next);
     for (const [n, w] of [[after, 'after'], [before, 'before']]) { if (n < 10) continue; if (keys.has(n)) push(3, `${n} days ${w} the anniversary of ${label} (${keys.get(n)})`); else if (pv.has(n)) push(1, `${n} days ${w} the anniversary of ${label} ↔ ${pv.get(n)}`); }
@@ -15669,7 +15642,7 @@ function tmCodesView(el) {
 }
 
 /* ---- what if: the same match decoded again with some sources switched off ---- */
-const TM_SRC = [['team', 'Team names', ['team']], ['late', 'Coach and arena', []], ['date', 'Match date', ['datec', 'num', 'doy']], ['sky', 'Moon and Sun', ['sky']], ['ev', 'Events', ['ev']], ['lib', 'Phrase library', ['lib']],
+const TM_SRC = [['team', 'Team names', ['team']], ['late', 'Coach and arena', []], ['date', 'Match date', ['datec', 'num', 'doy']], ['ev', 'Events', ['ev']], ['lib', 'Phrase library', ['lib']],
   ['td', 'Last wins and losses', ['teamdate']], ['season', 'Season start', ['season']], ['club', 'Club history', ['club']], ['custom', 'Standings', ['custom']], ['ahead', 'Next match', ['ahead']]];
 const TM_REC = [['pts', 'Points'], ['ot', 'OT/SO'], ['all', 'All-time records']];
 function tmTrial(off) { // the match and settings of one trial
@@ -15953,7 +15926,7 @@ function csFrame(t) {
     else T.forEach((r, i) => { const y = tall ? H * (.46 + i * .11) : H * (.5 + (i - (T.length - 1) / 2) * .155), sx = tall ? W * .12 : W * .47, lost = decNow().lean && r.lean !== decNow().lean, on = Math.min(1, Math.max(0, age * 2.4 - i * .5)), a = lay[5] * on;
       const g = x.createLinearGradient(p.x, 0, sx, 0); x.globalAlpha = a * .5; g.addColorStop(0, csHex(CS_COL[top], .7)); g.addColorStop(1, csHex(CS_COL[top], .12)); x.strokeStyle = g; x.lineWidth = 1 + (base - r.p) * 40; if (!tall) { x.beginPath(); x.moveTo(p.x + p.r, p.y); x.quadraticCurveTo((p.x + p.r + sx) / 2, y, sx - 14, y); x.stroke(); }
       x.globalCompositeOperation = 'lighter'; spr(CS.glow[top], sx, y, 16 + (base - r.p) * 130, a); x.globalCompositeOperation = 'source-over';
-      text(`Without ${r.l.charAt(0).toLowerCase() + r.l.slice(1)}`.replace('oT/SO', 'OT/SO').replace('moon and Sun', 'the Moon and Sun'), sx + (tall ? 28 : 48), y - 3, tall ? 15 : 20, { al: 'left', w: 700, a }); text(`${pc(base)} drops to ${pc(r.p)}${decNow().lean ? (lost ? ', no longer the pick' : ', still the pick') : ''}`, sx + (tall ? 28 : 48), y + 19, tall ? 13 : 15, { al: 'left', w: 500, c: lost ? '#FFB3A8' : CS_INK2, a }); });
+      text(`Without ${r.l.charAt(0).toLowerCase() + r.l.slice(1)}`.replace('oT/SO', 'OT/SO'), sx + (tall ? 28 : 48), y - 3, tall ? 15 : 20, { al: 'left', w: 700, a }); text(`${pc(base)} drops to ${pc(r.p)}${decNow().lean ? (lost ? ', no longer the pick' : ', still the pick') : ''}`, sx + (tall ? 28 : 48), y + 19, tall ? 13 : 15, { al: 'left', w: 500, c: lost ? '#FFB3A8' : CS_INK2, a }); });
   }
   x.globalAlpha = 1;
 }

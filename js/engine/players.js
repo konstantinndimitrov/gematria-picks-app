@@ -8,9 +8,9 @@ function decodePlayers(ctx) {
   // events reach players only from Skull and Bones (and its Bonesmen, Yale, Russell, Taft) and 9/11 (WTC, bin Laden); every other event stays with the teams
   const PLAYER_EV = /skull and bones|bonesm[ae]n|yale founded|huntington russell|alphonso taft|9\/11|world trade center|\bwtc\b|bin laden/i;
   // a player's decode uses only his own sources (birthday, goals, games, jersey, milestones, his spans) and the match day itself
-  // (weekday, date numerology, day of year, Moon and Sun, the phrase library, Skull and Bones / 9/11 events). Nothing about the teams:
+  // (weekday, date numerology, day of year, the phrase library, Skull and Bones / 9/11 events). Nothing about the teams:
   // no team names, venue, team results, club history, season start, key dates, coaches or team records.
-  const DAY_CATS = new Set(['datec', 'doy', 'num', 'sky', 'lib', 'venue']);
+  const DAY_CATS = new Set(['datec', 'doy', 'num', 'lib', 'venue']);
   // wider ties (user's choice, 18 Dec 2026, Gematrinator-style touchdown decodes): his own team's name and city, its founding date,
   // and every event reach the player too. Off with s.playerWide === false (back to Skull and Bones / 9/11 only, no team sources)
   const wide = s.playerWide !== false, evPass = b => wide || PLAYER_EV.test(b.t || '');
@@ -23,7 +23,7 @@ function decodePlayers(ctx) {
   const kindAt = (n, kind, ok) => (baseByN.get(n) || []).some(b => b.cat === kind && ok(b));
   // rarity = share of the 30 nearest numbers that also have a source of this kind (0 = only this number, 1 = everywhere)
   const rarity = (n, kind, ok) => { let c = 0, t = 0; for (let k = Math.max(1, n - 15); k <= n + 15; k++) { if (k === n) continue; t++; if (kindAt(k, kind, ok)) c++; } return t ? c / t : 1; };
-  // gold needs a direct match with a source about this match; events, library words and the sky stay bronze, prime/composite steps reach silver at most
+  // gold needs a direct match with a source about this match; events and library words stay bronze, prime/composite steps reach silver at most
   const CORE = new Set(['team', 'name', 'datec', 'doy', 'num', 'season', 'teamdate', 'club', 'pmile', 'bday', 'kin', 'drought', 'count', 'jersey', 'phrase', 'venue']);
   const LEVEL = (r, cat, hop) => !CORE.has(cat) ? 'bronze' : hop ? (r < 0.1 ? 'silver' : 'bronze') : r < 0.1 ? 'gold' : r < 0.3 ? 'silver' : 'bronze';
   const isPlayer = p => roleOf(p) === 'player';
