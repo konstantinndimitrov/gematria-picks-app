@@ -4026,6 +4026,59 @@ const OFFICIAL = {
   "at": "2026-12-25T06:49:24Z",
   "kick": "2026-12-26T03:30:00.000Z"
  },
+ "golden-state-warriors-houston-rockets-2026-12-30": {
+  "v": 5,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Golden State Warriors win",
+   "away": "Houston Rockets win"
+  },
+  "proj": {
+   "home": 0.593,
+   "away": 0.407
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.378,
+   "away": -0.564
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "sky",
+    "phrase",
+    "num",
+    "age",
+    "ev_soc",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_trag",
+    "season"
+   ],
+   "home": [
+    "lib",
+    "datec",
+    "teamdate",
+    "chain",
+    "ev_moon",
+    "ev_hist",
+    "ev_sport",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Alperen Sengun",
+  "solid": [],
+  "at": "2026-12-30T06:30:45Z",
+  "kick": "2026-12-31T03:00:00.000Z"
+ },
  "golden-state-warriors-minnesota-timberwolves-2026-12-27": {
   "v": 3,
   "outs": [

@@ -246,5 +246,6 @@ const TRACK_RESULTS = [
   {"id": "portland-trail-blazers-brooklyn-nets-2026-12-29", "h": 132, "a": 118, "scorers": ["Deni Avdija"]},
   {"id": "sacramento-kings-philadelphia-76ers-2026-12-29", "h": 85, "a": 128, "scorers": ["Dominick Barlow"]},
   {"id": "seattle-kraken-philadelphia-flyers-2026-12-29", "h": 3, "a": 1, "scorers": ["Jordan Eberle", "Jared McCann", "Christian Dvorak", "Kaapo Kakko"]},
-  {"id": "anaheim-ducks-toronto-maple-leafs-2026-12-29", "h": 2, "a": 5, "scorers": ["Easton Cowan", "Jackson LaCombe", "Brandon Duhaime", "Judd Caulfield", "Gavin McKenna", "Nick Paul"]}
+  {"id": "anaheim-ducks-toronto-maple-leafs-2026-12-29", "h": 2, "a": 5, "scorers": ["Easton Cowan", "Jackson LaCombe", "Brandon Duhaime", "Judd Caulfield", "Gavin McKenna", "Nick Paul"]},
+  {"id": "los-angeles-lakers-houston-rockets-2026-12-29", "h": 131, "a": 113, "scorers": ["Luka Doncic"]}
 ];

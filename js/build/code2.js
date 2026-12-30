@@ -305,7 +305,8 @@ const TRACK_RESULTS = [
   {"id": "portland-trail-blazers-brooklyn-nets-2026-12-29", "h": 132, "a": 118, "scorers": ["Deni Avdija"]},
   {"id": "sacramento-kings-philadelphia-76ers-2026-12-29", "h": 85, "a": 128, "scorers": ["Dominick Barlow"]},
   {"id": "seattle-kraken-philadelphia-flyers-2026-12-29", "h": 3, "a": 1, "scorers": ["Jordan Eberle", "Jared McCann", "Christian Dvorak", "Kaapo Kakko"]},
-  {"id": "anaheim-ducks-toronto-maple-leafs-2026-12-29", "h": 2, "a": 5, "scorers": ["Easton Cowan", "Jackson LaCombe", "Brandon Duhaime", "Judd Caulfield", "Gavin McKenna", "Nick Paul"]}
+  {"id": "anaheim-ducks-toronto-maple-leafs-2026-12-29", "h": 2, "a": 5, "scorers": ["Easton Cowan", "Jackson LaCombe", "Brandon Duhaime", "Judd Caulfield", "Gavin McKenna", "Nick Paul"]},
+  {"id": "los-angeles-lakers-houston-rockets-2026-12-29", "h": 131, "a": 113, "scorers": ["Luka Doncic"]}
 ];
 ;
 /* js/data/strong.js */
@@ -5948,6 +5949,59 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-25T06:49:24Z",
   "kick": "2026-12-26T03:30:00.000Z"
+ },
+ "golden-state-warriors-houston-rockets-2026-12-30": {
+  "v": 5,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Golden State Warriors win",
+   "away": "Houston Rockets win"
+  },
+  "proj": {
+   "home": 0.593,
+   "away": 0.407
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.378,
+   "away": -0.564
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "sky",
+    "phrase",
+    "num",
+    "age",
+    "ev_soc",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_trag",
+    "season"
+   ],
+   "home": [
+    "lib",
+    "datec",
+    "teamdate",
+    "chain",
+    "ev_moon",
+    "ev_hist",
+    "ev_sport",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Alperen Sengun",
+  "solid": [],
+  "at": "2026-12-30T06:30:45Z",
+  "kick": "2026-12-31T03:00:00.000Z"
  },
  "golden-state-warriors-minnesota-timberwolves-2026-12-27": {
   "v": 3,
