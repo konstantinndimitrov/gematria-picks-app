@@ -64,7 +64,7 @@ function renderSettings() {
     ['patLead', 'Patterns lead', 'NHL: the pick goes to the side most patterns point to; only the rested team comes first'],
     ['lateCA', 'Coach and arena last', 'They count half, after records, team names and points'],
     ['scoresOn', 'Score decode', 'Read a final score'],
-    ['affinity', 'Own-name bonus', 'A team’s names count more for itself'],
+    ['affinity', 'Own-name bonus', 'Football: a team’s names count more for itself'],
     ['tune', 'Fit percentages', 'Spread the shares to match your results']])}`)}
   ${group('sources', 'Result sources', `${flags([
     ['teamUsesCoaches', 'Coaches', 'Names and dates'],
