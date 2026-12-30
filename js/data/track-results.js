@@ -247,5 +247,10 @@ const TRACK_RESULTS = [
   {"id": "sacramento-kings-philadelphia-76ers-2026-12-29", "h": 85, "a": 128, "scorers": ["Dominick Barlow"]},
   {"id": "seattle-kraken-philadelphia-flyers-2026-12-29", "h": 3, "a": 1, "scorers": ["Jordan Eberle", "Jared McCann", "Christian Dvorak", "Kaapo Kakko"]},
   {"id": "anaheim-ducks-toronto-maple-leafs-2026-12-29", "h": 2, "a": 5, "scorers": ["Easton Cowan", "Jackson LaCombe", "Brandon Duhaime", "Judd Caulfield", "Gavin McKenna", "Nick Paul"]},
-  {"id": "los-angeles-lakers-houston-rockets-2026-12-29", "h": 131, "a": 113, "scorers": ["Luka Doncic"]}
+  {"id": "los-angeles-lakers-houston-rockets-2026-12-29", "h": 131, "a": 113, "scorers": ["Luka Doncic"]},
+  {"id": "coventry-brentford-2026-12-30", "h": 1, "a": 3, "scorers": ["Jaidon Anthony", "Jack Rudoni", "Igor Thiago", "Fábio Carvalho"]},
+  {"id": "crystal-palace-bournemouth-2026-12-30", "h": 0, "a": 2, "scorers": ["David Brooks", "Justin Kluivert"]},
+  {"id": "fulham-arsenal-2026-12-30", "h": 1, "a": 2, "scorers": ["Calvin Bassey", "Piero Hincapié", "Christos Tzolis"]},
+  {"id": "manchester-united-sunderland-2026-12-30", "h": 2, "a": 0, "scorers": ["Marcus Rashford", "Bruno Fernandes"]},
+  {"id": "newcastle-nottingham-forest-2026-12-30", "h": 2, "a": 2, "scorers": ["Harvey Barnes", "Liam Delap", "Morgan Gibbs-White"]}
 ];
