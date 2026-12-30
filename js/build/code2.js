@@ -1875,7 +1875,7 @@ const COACH_COUNTS = {
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 8,
+ "v": 9,
  "log": [
   {
    "v": 1,
@@ -1940,6 +1940,15 @@ const RULES = {
    "what": "NHL and NBA: the opponent's name counts more than the team's own and as much as its last win or loss; days, weeks and months count the same; links on one number add up without a bonus",
    "test": "NOT RUN",
    "why": "The user chose it in rounds of one link against another and asked for the engine to follow it, without a test on past seasons"
+  },
+  {
+   "v": 9,
+   "date": "2026-12-30",
+   "what": "The decode learns from the numbers: from 10 finished games, links on numbers that beat guessing count more and the rest less (x0.5 to x1.5)",
+   "test": "NO PROOF",
+   "won": 6,
+   "lost": 4,
+   "why": "The user asked for it. Tested on 231 finished games of the site, each learning only from games at least two days older: 12 picks changed, 6 won back and 4 lost"
   }
  ]
 };
@@ -2299,7 +2308,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T12:30:00.000Z"
  },
  "aston-villa-liverpool-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "draw",
@@ -2311,15 +2320,15 @@ const OFFICIAL = {
    "away": "Liverpool win"
   },
   "proj": {
-   "home": 0.422,
-   "draw": 0.339,
-   "away": 0.239
+   "home": 0.461,
+   "draw": 0.313,
+   "away": 0.226
   },
   "gap": 10,
   "z": {
-   "home": 1.035,
-   "draw": 0.482,
-   "away": -0.385
+   "home": 1.373,
+   "draw": 0.406,
+   "away": -0.406
   },
   "lean": "home",
   "pass": false,
@@ -2359,7 +2368,7 @@ const OFFICIAL = {
   "scorePick": "2-1",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-30T20:15:00.000Z"
  },
  "atalanta-napoli-2026-12-20": {
@@ -2615,7 +2624,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T19:30:00.000Z"
  },
  "boston-bruins-edmonton-oilers-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "away"
@@ -2625,13 +2634,13 @@ const OFFICIAL = {
    "away": "Edmonton Oilers win"
   },
   "proj": {
-   "home": 0.377,
-   "away": 0.623
+   "home": 0.39,
+   "away": 0.61
   },
   "gap": 10,
   "z": {
-   "home": -1.363,
-   "away": -0.108
+   "home": -1.41,
+   "away": -0.29
   },
   "lean": "away",
   "pass": false,
@@ -2670,7 +2679,7 @@ const OFFICIAL = {
   "solid": [
    "David Pastrnak"
   ],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-31T00:30:00.000Z"
  },
  "boston-bruins-florida-panthers-2026-12-15": {
@@ -3864,7 +3873,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T01:00:00.000Z"
  },
  "chicago-bulls-boston-celtics-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "away"
@@ -3874,13 +3883,13 @@ const OFFICIAL = {
    "away": "Boston Celtics win"
   },
   "proj": {
-   "home": 0.5,
-   "away": 0.5
+   "home": 0.498,
+   "away": 0.502
   },
   "gap": 10,
   "z": {
-   "home": 0.602,
-   "away": 0.602
+   "home": 0.549,
+   "away": 0.571
   },
   "lean": "away",
   "pass": false,
@@ -3916,7 +3925,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-31T01:00:00.000Z"
  },
  "chicago-bulls-detroit-pistons-2026-12-26": {
@@ -4366,7 +4375,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:00:00.000Z"
  },
  "coventry-brentford-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "draw",
@@ -4378,15 +4387,15 @@ const OFFICIAL = {
    "away": "Brentford win"
   },
   "proj": {
-   "home": 0.193,
-   "draw": 0.467,
-   "away": 0.34
+   "home": 0.196,
+   "draw": 0.452,
+   "away": 0.352
   },
   "gap": 10,
   "z": {
-   "home": 0.396,
-   "draw": 2.609,
-   "away": 1.811
+   "home": 0.285,
+   "draw": 2.382,
+   "away": 1.755
   },
   "lean": "draw",
   "pass": false,
@@ -4426,7 +4435,7 @@ const OFFICIAL = {
   "scorePick": "1-1",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "coventry-chelsea-2026-12-27": {
@@ -4556,7 +4565,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T19:00:00.000Z"
  },
  "crystal-palace-bournemouth-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "draw",
@@ -4568,15 +4577,15 @@ const OFFICIAL = {
    "away": "AFC Bournemouth win"
   },
   "proj": {
-   "home": 0.203,
-   "draw": 0.225,
-   "away": 0.572
+   "home": 0.214,
+   "draw": 0.228,
+   "away": 0.558
   },
   "gap": 10,
   "z": {
-   "home": -0.158,
-   "draw": 0.098,
-   "away": 2.432
+   "home": -0.252,
+   "draw": -0.085,
+   "away": 2.146
   },
   "lean": "away",
   "pass": false,
@@ -4614,7 +4623,7 @@ const OFFICIAL = {
   "scorePick": "1-3",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "dallas-mavericks-miami-heat-2026-12-29": {
@@ -4955,7 +4964,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T20:00:00.000Z"
  },
  "detroit-pistons-new-orleans-pelicans-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "away"
@@ -4965,13 +4974,13 @@ const OFFICIAL = {
    "away": "New Orleans Pelicans win"
   },
   "proj": {
-   "home": 0.635,
-   "away": 0.365
+   "home": 0.644,
+   "away": 0.356
   },
   "gap": 10,
   "z": {
-   "home": 0.372,
-   "away": -1.012
+   "home": 0.364,
+   "away": -1.122
   },
   "lean": "home",
   "pass": false,
@@ -5005,7 +5014,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Michael Porter Jr.",
   "solid": [],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-31T00:00:00.000Z"
  },
  "detroit-pistons-portland-trail-blazers-2026-12-27": {
@@ -5439,7 +5448,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T11:30:00.000Z"
  },
  "florida-panthers-buffalo-sabres-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "away"
@@ -5449,13 +5458,13 @@ const OFFICIAL = {
    "away": "Buffalo Sabres win"
   },
   "proj": {
-   "home": 0.399,
-   "away": 0.601
+   "home": 0.39,
+   "away": 0.61
   },
   "gap": 10,
   "z": {
-   "home": -0.949,
-   "away": 0.08
+   "home": -1.033,
+   "away": 0.083
   },
   "lean": "away",
   "pass": false,
@@ -5494,7 +5503,7 @@ const OFFICIAL = {
    "Sam Bennett",
    "Brady Tkachuk"
   ],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-31T00:00:00.000Z"
  },
  "florida-panthers-calgary-flames-2026-12-19": {
@@ -5701,7 +5710,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T17:30:00.000Z"
  },
  "fulham-arsenal-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "draw",
@@ -5713,15 +5722,15 @@ const OFFICIAL = {
    "away": "Arsenal win"
   },
   "proj": {
-   "home": 0.428,
-   "draw": 0.221,
-   "away": 0.351
+   "home": 0.492,
+   "draw": 0.189,
+   "away": 0.319
   },
   "gap": 10,
   "z": {
-   "home": 2.021,
-   "draw": 0.376,
-   "away": 1.525
+   "home": 2.515,
+   "draw": 0.126,
+   "away": 1.431
   },
   "lean": "home",
   "pass": false,
@@ -5761,7 +5770,7 @@ const OFFICIAL = {
   "scorePick": "4-1",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "fulham-brighton-2026-12-26": {
@@ -5966,7 +5975,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T03:30:00.000Z"
  },
  "golden-state-warriors-houston-rockets-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "away"
@@ -5976,13 +5985,13 @@ const OFFICIAL = {
    "away": "Houston Rockets win"
   },
   "proj": {
-   "home": 0.597,
-   "away": 0.403
+   "home": 0.62,
+   "away": 0.38
   },
   "gap": 10,
   "z": {
-   "home": 0.428,
-   "away": -0.555
+   "home": 0.604,
+   "away": -0.616
   },
   "lean": "home",
   "pass": false,
@@ -6014,7 +6023,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Alperen Sengun",
   "solid": [],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-31T03:00:00.000Z"
  },
  "golden-state-warriors-minnesota-timberwolves-2026-12-27": {
@@ -6370,7 +6379,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T15:00:00.000Z"
  },
  "ipswich-chelsea-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "draw",
@@ -6382,15 +6391,15 @@ const OFFICIAL = {
    "away": "Chelsea win"
   },
   "proj": {
-   "home": 0.315,
-   "draw": 0.319,
-   "away": 0.366
+   "home": 0.317,
+   "draw": 0.331,
+   "away": 0.352
   },
   "gap": 10,
   "z": {
-   "home": -0.409,
-   "draw": -0.374,
-   "away": -0.033
+   "home": -0.512,
+   "draw": -0.402,
+   "away": -0.253
   },
   "lean": "away",
   "pass": false,
@@ -6428,7 +6437,7 @@ const OFFICIAL = {
   "scorePick": "1-4",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-30T20:15:00.000Z"
  },
  "la-clippers-golden-state-warriors-2026-12-23": {
@@ -6689,7 +6698,7 @@ const OFFICIAL = {
   "kick": "2026-12-19T17:30:00.000Z"
  },
  "los-angeles-kings-toronto-maple-leafs-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "away"
@@ -6699,13 +6708,13 @@ const OFFICIAL = {
    "away": "Toronto Maple Leafs win"
   },
   "proj": {
-   "home": 0.62,
-   "away": 0.38
+   "home": 0.619,
+   "away": 0.381
   },
   "gap": 10,
   "z": {
-   "home": 0.654,
-   "away": -0.565
+   "home": 0.491,
+   "away": -0.723
   },
   "lean": "home",
   "pass": false,
@@ -6744,7 +6753,7 @@ const OFFICIAL = {
    "Easton Cowan",
    "Alex Laferriere"
   ],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-31T03:00:00.000Z"
  },
  "los-angeles-kings-utah-mammoth-2026-12-26": {
@@ -7127,7 +7136,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T16:30:00.000Z"
  },
  "manchester-united-sunderland-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "draw",
@@ -7139,15 +7148,15 @@ const OFFICIAL = {
    "away": "Sunderland win"
   },
   "proj": {
-   "home": 0.381,
-   "draw": 0.258,
-   "away": 0.361
+   "home": 0.364,
+   "draw": 0.287,
+   "away": 0.349
   },
   "gap": 10,
   "z": {
-   "home": 0.248,
-   "draw": -0.73,
-   "away": 0.116
+   "home": 0.013,
+   "draw": -0.581,
+   "away": -0.093
   },
   "lean": "home",
   "pass": false,
@@ -7186,7 +7195,7 @@ const OFFICIAL = {
   "scorePick": "3-2",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "memphis-grizzlies-san-antonio-spurs-2026-12-29": {
@@ -8475,7 +8484,7 @@ const OFFICIAL = {
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "new-york-islanders-washington-capitals-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "away"
@@ -8485,13 +8494,13 @@ const OFFICIAL = {
    "away": "Washington Capitals win"
   },
   "proj": {
-   "home": 0.246,
-   "away": 0.754
+   "home": 0.249,
+   "away": 0.751
   },
   "gap": 10,
   "z": {
-   "home": -0.296,
-   "away": 2.506
+   "home": -0.384,
+   "away": 2.372
   },
   "lean": "away",
   "pass": false,
@@ -8528,7 +8537,7 @@ const OFFICIAL = {
   "solid": [
    "Tom Wilson"
   ],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-30T21:00:00.000Z"
  },
  "new-york-knicks-brooklyn-nets-2026-12-27": {
@@ -8908,7 +8917,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T20:00:00.000Z"
  },
  "newcastle-nottingham-forest-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "draw",
@@ -8920,15 +8929,15 @@ const OFFICIAL = {
    "away": "Nottingham Forest win"
   },
   "proj": {
-   "home": 0.274,
+   "home": 0.295,
    "draw": 0.356,
-   "away": 0.37
+   "away": 0.349
   },
   "gap": 10,
   "z": {
-   "home": 0.151,
-   "draw": 0.802,
-   "away": 0.903
+   "home": 0.334,
+   "draw": 0.8,
+   "away": 0.747
   },
   "lean": "away",
   "pass": false,
@@ -8965,7 +8974,7 @@ const OFFICIAL = {
   "scorePick": "1-4",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "nottingham-forest-everton-2026-12-20": {
@@ -9547,7 +9556,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T02:00:00.000Z"
  },
  "phoenix-suns-philadelphia-76ers-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "away"
@@ -9557,13 +9566,13 @@ const OFFICIAL = {
    "away": "Philadelphia 76ers win"
   },
   "proj": {
-   "home": 0.24,
-   "away": 0.76
+   "home": 0.238,
+   "away": 0.762
   },
   "gap": 10,
   "z": {
-   "home": -1.404,
-   "away": 1.482
+   "home": -1.458,
+   "away": 1.453
   },
   "lean": "away",
   "pass": false,
@@ -9596,7 +9605,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-31T02:00:00.000Z"
  },
  "pittsburgh-penguins-buffalo-sabres-2026-12-22": {
@@ -10780,7 +10789,7 @@ const OFFICIAL = {
   "kick": "2026-12-29T00:30:00.000Z"
  },
  "toronto-raptors-washington-wizards-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "away"
@@ -10790,13 +10799,13 @@ const OFFICIAL = {
    "away": "Washington Wizards win"
   },
   "proj": {
-   "home": 0.39,
-   "away": 0.61
+   "home": 0.388,
+   "away": 0.612
   },
   "gap": 10,
   "z": {
-   "home": -0.75,
-   "away": 0.37
+   "home": -0.73,
+   "away": 0.411
   },
   "lean": "away",
   "pass": false,
@@ -10830,7 +10839,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "RJ Barrett",
   "solid": [],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-31T00:30:00.000Z"
  },
  "tottenham-bournemouth-2026-12-26": {
@@ -11022,7 +11031,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T22:00:00.000Z"
  },
  "utah-jazz-new-york-knicks-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "away"
@@ -11037,8 +11046,8 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": -0.663,
-   "away": -0.432
+   "home": -0.637,
+   "away": -0.406
   },
   "lean": "away",
   "pass": false,
@@ -11072,7 +11081,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Ace Bailey",
   "solid": [],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-31T02:00:00.000Z"
  },
  "utah-mammoth-carolina-hurricanes-2026-12-17": {
@@ -11271,7 +11280,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T03:00:00.000Z"
  },
  "vancouver-canucks-seattle-kraken-2026-12-30": {
-  "v": 8,
+  "v": 9,
   "outs": [
    "home",
    "away"
@@ -11281,13 +11290,13 @@ const OFFICIAL = {
    "away": "Seattle Kraken win"
   },
   "proj": {
-   "home": 0.697,
-   "away": 0.303
+   "home": 0.705,
+   "away": 0.295
   },
   "gap": 10,
   "z": {
-   "home": 1.712,
-   "away": -0.372
+   "home": 1.698,
+   "away": -0.48
   },
   "lean": "home",
   "pass": false,
@@ -11323,7 +11332,7 @@ const OFFICIAL = {
   "solid": [
    "Ryan Winterton"
   ],
-  "at": "2026-12-30T15:27:35Z",
+  "at": "2026-12-30T18:31:15Z",
   "kick": "2026-12-31T02:30:00.000Z"
  },
  "vancouver-canucks-utah-mammoth-2026-12-21": {
@@ -11984,9 +11993,9 @@ function ruleStats(rows, st = {}) { // rows: { outs, result, fav }
   }
   return st;
 }
-function ruleWeightsOf(st) {
+function ruleWeightsOf(st, min = RULE_MIN) {
   const W = {};
-  for (const c in st) { const { n, w, base } = st[c], g = base / n; if (n >= RULE_MIN) W[c] = Math.min(RULE_HIGH, Math.max(RULE_LOW, (w + RULE_PULL * g) / (n + RULE_PULL) / g)); }
+  for (const c in st) { const { n, w, base } = st[c], g = base / n; if (n >= min) W[c] = Math.min(RULE_HIGH, Math.max(RULE_LOW, (w + RULE_PULL * g) / (n + RULE_PULL) / g)); }
   return W;
 }
 function learn(list) { // list: only these picks (Track record by sport); none = every pick, plus the back-test
@@ -12204,7 +12213,7 @@ function addNewDefaults(st) {
   st.events = st.events || []; for (const e of EVENTS_DEFAULT) if (/^(ig|pi)\d$/.test(e.id) && !st.events.some(x => x.id === e.id)) st.events.push({ ...e });
   st.library = st.library || []; for (const w of ['Ignatius of Loyola', 'Loyola', 'Pi Day', 'Three point one four']) if (!st.library.some(x => x.toLowerCase() === w.toLowerCase())) st.library.push(w);
 }
-const engineSettings = official => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, patSide: ptLead(S.game), library: libUsed(st), draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.ruleConf !== false ? ruleWeights(S.game.date, official === true) : {}, temp: st.tune === true ? CAL.T : 2.5, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: (st.seasonStarts || {})[S.game.sport] || [],
+const engineSettings = official => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, patSide: ptLead(S.game), numW: st.numLearn !== false ? numWeights(S.game.date) : null, library: libUsed(st), draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.ruleConf !== false ? ruleWeights(S.game.date, official === true) : {}, temp: st.tune === true ? CAL.T : 2.5, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: (st.seasonStarts || {})[S.game.sport] || [],
   events: st.useEvents ? (st.events || []).filter(e => e.on !== false && (st.evGroups || {})[e.group] !== false) : [] }; };
 const ready = () => S.game.home.name && S.game.away.name;
 function run() {
@@ -13934,6 +13943,7 @@ function renderSettings() {
     ['inclusive', 'Count the end day', 'Day spans include the match day']])}`)}
   ${group('scoring', 'Scoring', flags([
     ['ruleConf', 'Rule record', 'From 20 graded matches, rules that beat guessing count more, the rest less'],
+    ['numLearn', 'Numbers learn', 'From 10 finished games, numbers that beat guessing count more, the rest less'],
     ['rarity', 'Rare numbers', 'Common two-digit numbers count less, long ones more'],
     ['spanTiers', 'Span tiers', 'Days, then weeks, then months'],
     ['evDecay', 'Event age', 'Events within 90 days or on their exact anniversary count more'],
@@ -14314,35 +14324,53 @@ document.addEventListener('click', e => {
 /* js/app/number-record.js */
 /* ---------- Numbers: how often each number pointed to the real result ----------
    Reads the 7 strongest links of every result in each finished match (missSlim in misses.js). A number counts once per match,
-   and only when it stood for one result alone. Display only: no pick, weight or setting reads this. */
+   and only when it stood for one result alone. The decode learns from the same record (numWeights): from NUM_MIN matches a number
+   that beats guessing counts more and one that doesn't counts less, pulled towards x1 while its record is short, as rule types are. */
 const NUM = { sport: 'all', all: new Set() }, NUM_MIN = 10; // fewer matches than this say nothing yet
+// the numbers of one match that stood for one result alone: number -> [that result, its first link]
+function numMarks(x) {
+  const at = new Map(); if (!x.result || !x.nums) return at;
+  for (const o of x.X.outs) for (const [n, t, why] of x.nums[o] || []) { if (!at.has(n)) at.set(n, {}); at.get(n)[o] ||= { t, why }; }
+  for (const [n, os] of at) { const k = Object.keys(os); if (k.length === 1) at.set(n, [k[0], os[k[0]]]); else at.delete(n); }
+  return at;
+}
+// what the decode learns from, one row per match: [date, how many results, numbers that hit, numbers that missed] (js/data/number-learn.js, written by tools/build_misses.py)
+function numRowsOf(reads) {
+  return reads.map(x => { const h = [], m = []; for (const [n, [o]] of numMarks(x)) (o === x.result ? h : m).push(n); return [x.g.date, x.X.outs.length, h.sort((a, b) => a - b), m.sort((a, b) => a - b)]; })
+    .filter(r => r[2].length + r[3].length).sort((a, b) => JSON.stringify(a) < JSON.stringify(b) ? -1 : 1);
+}
+// each number's weight for a match on this date. Only matches at least two days older count: they are all finished before the
+// morning build, so the pick saved in the morning and the one on the page learn from the same matches
+function numWeights(date) {
+  if (typeof NUMBER_LEARN !== 'object' || !date) return null;
+  const last = new Date(Date.parse(date + 'T00:00Z') - 2 * 864e5).toISOString().slice(0, 10), st = {};
+  for (const [d, k, H, M] of NUMBER_LEARN) if (d <= last) for (const [L, w] of [[H, 1], [M, 0]]) for (const n of L) { const s = st[n] ||= { n: 0, w: 0, base: 0 }; s.n++; s.w += w; s.base += 1 / k; }
+  return ruleWeightsOf(st, NUM_MIN);
+}
 function numStats(reads) {
   const by = new Map();
   for (const x of reads) {
-    if (!x.result || !x.nums) continue;
-    const at = new Map(); // number -> { result it stood for: its first link }
-    for (const o of x.X.outs) for (const [n, t, why] of x.nums[o] || []) { if (!at.has(n)) at.set(n, {}); at.get(n)[o] ||= { t, why }; }
-    for (const [n, os] of at) {
-      const k = Object.keys(os); if (k.length !== 1) continue;
-      const s = by.get(n) || by.set(n, { n, w: 0, c: 0, base: 0, L: [] }).get(n), hit = k[0] === x.result;
-      s.c++; s.w += hit; s.base += 1 / x.X.outs.length; s.L.push({ hit, g: x.g, score: x.score, ...os[k[0]] });
+    for (const [n, [o, link]] of numMarks(x)) {
+      const s = by.get(n) || by.set(n, { n, w: 0, c: 0, base: 0, L: [] }).get(n), hit = o === x.result;
+      s.c++; s.w += hit; s.base += 1 / x.X.outs.length; s.L.push({ hit, g: x.g, score: x.score, ...link });
     }
   }
   return [...by.values()].map(s => ({ ...s, edge: (s.w - s.base) / Math.sqrt(s.c) })); // edge: how far from guessing, for its number of matches
 }
 function numRow(s) {
   return `<details class="nb"><summary><b>${s.n}</b><div class="tr"><div class="fl" style="width:${(s.w / s.c * 100).toFixed(1)}%"></div><div class="mid" style="left:${(s.base / s.c * 100).toFixed(1)}%"></div></div><span>${s.w} hit, ${s.c - s.w} missed</span></summary>
-    <ul class="ms-links">${(NUM.all.has(s.n) ? s.L : s.L.slice(0, 10)).map(l => `<li><div class="ms-lk"><b>${esc(nice(l.g.date).replace(/ \d{4}$/, ''))}, ${esc(l.g.home.name)} ${esc(l.score || 'vs')} ${esc(l.g.away.name)}</b><span class="td-hit ${l.hit ? 'ok">✓ Hit' : 'no">✗ Missed'}</span></div><div class="ms-why">${esc(l.t)}${l.why ? `<br>${esc(l.why)}` : ''}</div></li>`).join('')}</ul>${s.L.length > 10 && !NUM.all.has(s.n) ? `<button type="button" data-nb-all="${s.n}">Show all</button>` : ''}</details>`;
+    ${NUM.w?.[s.n] ? `<p class="nb-w">Its links count ×${NUM.w[s.n].toFixed(2)} in the picks, from its record in all sports.</p>` : ''}<ul class="ms-links">${(NUM.all.has(s.n) ? s.L : s.L.slice(0, 10)).map(l => `<li><div class="ms-lk"><b>${esc(nice(l.g.date).replace(/ \d{4}$/, ''))}, ${esc(l.g.home.name)} ${esc(l.score || 'vs')} ${esc(l.g.away.name)}</b><span class="td-hit ${l.hit ? 'ok">✓ Hit' : 'no">✗ Missed'}</span></div><div class="ms-why">${esc(l.t)}${l.why ? `<br>${esc(l.why)}` : ''}</div></li>`).join('')}</ul>${s.L.length > 10 && !NUM.all.has(s.n) ? `<button type="button" data-nb-all="${s.n}">Show all</button>` : ''}</details>`;
 }
 function renderNumbers() {
   const body = $('numBody'); if (!body) return;
   const all = missReads(body); if (!all) return;
+  NUM.w = S.set.numLearn !== false ? numWeights(new Date().toISOString().slice(0, 10)) : null;
   const sec = x => sectionOf(x.g.sport), sports = Object.keys(SECTIONS).filter(k => all.some(x => sec(x) === k));
   const L = numStats(NUM.sport === 'all' ? all : all.filter(x => sec(x) === NUM.sport)), ok = L.filter(s => s.c >= NUM_MIN);
   const up = ok.filter(s => s.edge > 0).sort((a, b) => b.edge - a.edge).slice(0, 8), down = ok.filter(s => s.edge < 0).sort((a, b) => a.edge - b.edge).slice(0, 8);
   const list = (t, l) => `<div class="card"><h2 class="sec-title">${t}</h2>${l.map(numRow).join('') || '<p class="empty">Not enough finished matches yet.</p>'}</div>`;
   body.innerHTML = `${sports.length > 1 ? `<div class="pills" role="tablist" aria-label="Sport">${[['all', 'All sports'], ...sports.map(k => [k, SECTIONS[k]])].map(([k, l]) => `<button type="button" role="tab" data-nb="${k}" aria-selected="${NUM.sport === k}">${esc(l)}</button>`).join('')}</div>` : ''}
-    <p class="nb-note">A number hits when its link pointed to the real result. The line on each bar is what guessing would get. With this many numbers some look hot by luck, so they don’t change the picks.</p>
+    <p class="nb-note">A number hits when its link pointed to the real result. The line on each bar is what guessing would get. The decode learns from this: numbers that hit count more in the next picks, numbers that miss count less.</p>
     <div class="nb-two">${list('Hitting', up)}${list('Missing', down)}</div>
     <details class="more"><summary>All numbers</summary><div class="more-in">${ok.sort((a, b) => a.n - b.n).map(numRow).join('')}</div></details>
     <details class="more"><summary>Too early to say</summary><div class="more-in">${L.filter(s => s.c < NUM_MIN).sort((a, b) => a.n - b.n).map(numRow).join('')}</div></details>`;
@@ -16341,6 +16369,259 @@ document.addEventListener('input', e => { if (e.target.id !== 'nfIn') return; nf
 /* js/data/patterns.js */
 /* Patterns in past games, made by tools/patterns.py: pattern -> [times seen, times it came true, 1: that team won, -1: the other team won]. Do not edit by hand. */
 const PATTERNS = {"nhl":{"dW.oW + xL.oW":[48,27,-1],"dW.oL":[136,76,-1],"fG.own + ~nW.oW":[94,55,1],"nW.oW + ~fG.own":[94,55,-1],"dW.oW + nW.oW":[51,31,-1],"dL.oW":[207,115,1],"xL.oL + ~fG.own":[47,26,1],"fG.own + xL.oL":[47,26,-1],"fG.own + ~xL.oL":[47,26,-1],"sW.oW":[349,201,1],"nL.oL":[514,287,-1],"nL.oL + nL.oW":[66,38,-1],"dW.oW + ~nW.oW":[48,27,-1],"nW.oW + ~dW.oW":[48,27,1],"gp.date + xL.oL":[51,29,-1],"gp.date + ~nW.oW":[115,64,1],"gp.date + ~xL.oL":[51,29,-1],"xL.oL + xL.oW":[126,75,1],"xL.oL + ~nW.oL":[63,35,1],"xL.oL + ~xL.oW":[126,75,-1],"xL.oW + ~xL.oL":[126,75,1],"nW.oL + xL.oL":[63,35,-1],"nW.oL + ~xL.oL":[63,35,-1],"nW.oW + ~gp.date":[115,64,-1],"xL.oL + ~gp.date":[51,29,1],"nW.oW + ~dL.oW":[44,25,-1],"xL.oW + ~nL.oL":[87,51,1],"dL.oW + ~nW.oW":[44,25,1],"gp.date + nW.oL":[40,23,1],"nL.oL + nW.oW":[144,83,-1],"nL.oL + ~xL.oW":[87,51,-1],"xL.oW + ~dW.oW":[42,24,1],"dW.oW + ~xL.oW":[42,24,-1],"fG.own + xL.oW":[65,38,1],"xL.oW + ~sW.oW":[63,41,-1],"dL.oW + sW.oW":[42,25,1],"sW.oW + ~xL.oW":[63,41,1],"dW.oW + nL.oW":[44,25,-1],"xL.oW + ~fG.own":[63,37,1],"fG.own + ~xL.oW":[63,37,-1],"fG.opp + nL.oW":[58,32,-1],"fG.own + nL.oW":[48,27,1],"nL.oL + xL.oW":[76,47,-1],"vL.oW":[61,34,1],"nL.oW + ~nL.oL":[53,33,1],"nL.oL + ~nL.oW":[53,33,-1],"sW.oW + xL.oW":[83,48,1],"sW.oW + ~nW.oL":[43,24,1],"nW.oL + ~sW.oW":[43,24,-1],"sW.oW + ~nL.oW":[50,31,1],"nL.oW + ~sW.oW":[50,31,-1],"vW.own":[191,112,1],"gp.own + nL.oW":[59,33,1],"gp.own + xL.oW":[73,49,1],"vW.own + ~vL.opp":[191,112,1],"vL.opp":[191,112,-1],"vL.opp + ~vW.own":[191,112,-1],"gp.opp + ~nW.opp":[45,27,-1],"nW.oW + ~gp.own":[92,51,-1],"gp.own + nW.opp":[51,30,1],"gp.own + ~nW.oW":[92,51,1],"nW.opp + ~gp.opp":[45,27,1],"gp.date + gp.own":[42,24,-1],"fG.opp + nW.oW":[85,48,-1],"fG.own + gp.own":[42,28,1],"nW.oW + nW.opp":[49,29,-1],"nL.oW + ~xL.date":[54,31,-1],"xL.date + ~nL.oW":[54,31,1],"gp.opp + xL.oL":[44,25,1],"gp.opp + ~xL.oL":[44,25,1],"xL.oL + ~gp.opp":[44,25,-1],"dW.date":[133,79,-1],"gp.opp + nW.date":[65,36,-1],"xL.oW + ~gp.opp":[59,35,1],"gp.opp + ~xL.oW":[59,35,-1],"nW.own + ~gp.own":[44,30,1],"gp.own + ~nW.own":[44,30,-1],"nL.date + ~gp.opp":[61,37,1],"gp.opp + ~nL.date":[61,37,-1],"gp.opp + xL.oW":[63,37,1],"xL.date + ~gp.opp":[57,36,1],"gp.opp + ~xL.date":[57,36,-1],"gp.opp + gp.own":[54,39,1],"xL.oW + ~nL.date":[48,29,1],"nL.date + nW.opp":[45,26,1],"nL.date + ~xL.oW":[48,29,-1],"nL.date + nW.oW":[63,35,-1],"nW.date + xL.date":[50,29,1],"nL.oW + ~nL.date":[52,32,1],"nL.date + ~nL.oW":[52,32,-1],"nW.oW + xL.date":[85,49,1],"nW.oW + ~xL.date":[76,46,-1],"xL.date + ~nW.oW":[76,46,1],"nW.oW + ~nL.date":[68,40,1],"nL.date + ~nW.oW":[68,40,-1],"gp.own + nW.own":[49,29,1],"vL.dom":[49,29,1],"vL.dom + ~vW.dom":[49,29,1],"vW.dom":[49,29,-1],"vW.dom + ~vL.dom":[49,29,-1],"nW.date + ~xL.own":[41,26,-1],"xL.own + ~nW.date":[41,26,1],"gp.own + xL.date":[60,33,1],"xL.date + ~gp.own":[70,39,-1],"gp.own + ~xL.date":[70,39,1],"nW.opp + ~gp.own":[49,28,1],"gp.own + ~nW.opp":[49,28,-1],"nL.own + nW.oW":[43,25,1],"nL.own + xL.date":[40,24,1],"nW.own + xL.date":[43,25,1],"gp.own + ~nL.date":[60,38,1],"gp.opp + nL.date":[52,32,-1],"nL.date + ~gp.own":[60,38,-1],"nL.date + ~nW.date":[48,27,-1],"nW.date + ~nL.date":[48,27,1],"gp.own + nW.date":[62,35,-1],"nW.date + xL.opp":[41,23,-1],"nW.own + ~gp.opp":[44,29,1],"gp.opp + ~nW.own":[44,29,-1],"nL.oW + sW.date":[45,29,-1],"nL.date + nL.oL":[42,24,-1],"nL.oL + ~xL.date":[42,24,-1],"xL.date + ~nL.oL":[42,24,1],"gp.own + ~nL.oL":[41,23,1],"nL.oL + ~gp.own":[41,23,-1],"gp.opp + ~sW.date":[53,30,-1],"nW.opp + sW.date":[43,25,1],"sW.date + ~gp.opp":[53,30,1],"nW.oW + ~sW.date":[52,35,1],"gp.opp + sW.date":[51,30,-1],"sW.date + ~nW.oW":[52,35,-1],"sW.date + ~nW.date":[45,25,1],"nW.date + ~sW.date":[45,25,-1],"sW.date + ~xL.date":[64,40,1],"xL.date + ~sW.date":[64,40,-1],"gp.own + sW.date":[47,27,1],"nW.oW + sW.date":[46,26,-1],"nL.date + nW.date":[46,26,1],"nW.own + ~nL.date":[40,24,1],"nL.date + ~nW.own":[40,24,-1],"fG.dom":[59,37,-1]},"since":"2026-12-23"};
+;
+/* js/data/number-learn.js */
+/* Which numbers hit and missed in each finished match: [date, how many results, hit, missed]. Written by tools/build_misses.py. */
+const NUMBER_LEARN = [
+["2026-11-27",3,[12,36,37,76],[8,10,14,17,19,32]],
+["2026-11-28",3,[12,15,21,33,36],[11,23,31,32,34,46,48]],
+["2026-11-28",3,[12,30,33],[13,14,18,21,28,36,42,43]],
+["2026-11-28",3,[13,20,46,141],[21,22,32,42,51,71]],
+["2026-11-29",3,[11,14,17,23,31,43,62],[10,12,13,16,21,32,37,44,69,112]],
+["2026-12-01",3,[43,51,58],[9,13,14,15,24,36,49,57]],
+["2026-12-02",3,[10,22,23,31,33,63],[8,9,11,14,21,24,25,32,34,41,64,75,421]],
+["2026-12-02",3,[11,14,31,52,91,421],[10,13,16,20,23,29,32,42,51,92]],
+["2026-12-02",3,[11,25,36,43],[8,10,12,14,15,21,23,29,34,37,44,53,223]],
+["2026-12-02",3,[13,15,19,42,66,115],[11,14,16,17,24,29,32,33,39,56,57,124]],
+["2026-12-02",3,[25,28,32,72],[12,14,27,34,37,62,63,124]],
+["2026-12-02",3,[8,15,20,26,51,223],[9,11,12,13,21,22,23,24,32,41,42,62,73]],
+["2026-12-02",3,[8,19,22,34,54,157],[11,12,13,17,26,43,44,133,142]],
+["2026-12-02",3,[9,44],[12,15,16,20,33,34,43,373]],
+["2026-12-05",3,[10,11,21,32,33,53,64],[8,12,14,18,19,23,24,25,31,43,44,63,73,421]],
+["2026-12-05",3,[16,38,40,43,63],[13,20,21,25,30,31,37,47,54,347]],
+["2026-12-05",3,[8,15,19,22,43,125],[11,12,16,18,21,23,25,32,44,53,215,233,2111]],
+["2026-12-11",2,[11,14,18,30,31,1117],[8,13,15,32]],
+["2026-12-11",2,[14,18,59],[15,17]],
+["2026-12-11",2,[8,12,24,26,51,84],[9,11,15,23,93,113]],
+["2026-12-11",2,[9,15,18,28,75],[8,19,84]],
+["2026-12-12",2,[10,12,13,18],[14,17,97,971]],
+["2026-12-12",2,[10,12,15,24,26,152,247],[8,9,14,23,30,49]],
+["2026-12-12",2,[10,12,28,512],[9,14,27,30]],
+["2026-12-12",2,[12,16,78,104],[13,87,95]],
+["2026-12-12",2,[12,20,43],[17,19,41]],
+["2026-12-12",2,[13,28,37],[12,19,39]],
+["2026-12-12",2,[14,16,50,82],[13,21,73]],
+["2026-12-12",2,[8,15,68],[9,31]],
+["2026-12-12",2,[8,22,25,37,115],[9,10,20,21,39,249]],
+["2026-12-12",2,[8,9,17,20,58,126],[11,14,18,39,40,67]],
+["2026-12-12",2,[9,10,13,17,20,102],[11,14,16,21,24,111]],
+["2026-12-12",2,[9,14,16,199],[8,10,46,104,1117]],
+["2026-12-12",2,[9,14,17,98],[13,15,16,21,39,85,107]],
+["2026-12-12",3,[12,39,42,223],[9,15,19,33,38,48,55,56]],
+["2026-12-12",3,[16,23,24,28,51,76],[15,18,22,30,34,52,61,205]],
+["2026-12-12",3,[26,31,124],[10,11,16,21,22,53,223]],
+["2026-12-12",3,[9,23,32,73],[8,10,13,25,28,33,42,64,74]],
+["2026-12-13",2,[12,14,17],[11,15,87]],
+["2026-12-13",2,[13,15,18,25,53,75],[8,12,19,26,51,123]],
+["2026-12-13",2,[8,10,12,14,38,85],[11,13,39,76,135]],
+["2026-12-13",2,[9,12,29],[8,10,13,15,31]],
+["2026-12-13",3,[10,12,31],[8,13,16,18,19,20,21,43,59,69,503]],
+["2026-12-14",2,[10,13,16,35,727],[8,9,12,26,98]],
+["2026-12-14",2,[10,13,19,22],[9,11,14,21,39]],
+["2026-12-14",2,[12,15,22,27,35,95],[8,14,21,29,239]],
+["2026-12-14",2,[12,17,24,40,78,153,248],[9,16,34,39,69,162]],
+["2026-12-14",2,[17,20,77,117],[10,18,21,68,683]],
+["2026-12-14",3,[8,14,24,35,55],[11,12,22,26,32,53,54]],
+["2026-12-15",2,[11,16,19,37,78],[9,10,12,17]],
+["2026-12-15",2,[12,18,20,24,42,127],[8,14,17,21,26,219]],
+["2026-12-15",2,[13,16,17,27,76],[8,14,18,85,1018]],
+["2026-12-15",2,[13,17,26,29,30,1321],[8,12,16,25,88]],
+["2026-12-15",2,[14,18,28,69,259,691],[8,11,15,17,26,37]],
+["2026-12-15",2,[8,10,13,15,17,66,86],[9,14,18,43,95]],
+["2026-12-15",2,[8,14,18,1811],[10,13,19,28,42,1319]],
+["2026-12-15",2,[8,17,127],[9,16,18,27,39]],
+["2026-12-15",2,[8,20,117,128],[10,14,21,119,2110]],
+["2026-12-15",2,[9,11,15,19,94],[8,10,12,13,20,1412]],
+["2026-12-15",2,[9,12,18,21,23,52,92],[8,13,17,22,75,1317]],
+["2026-12-16",2,[13,15,32,2262],[12,14,18,19,78]],
+["2026-12-16",2,[28,87],[78]],
+["2026-12-16",2,[9,12,21,94,112],[10,16,103]],
+["2026-12-16",2,[9,17,23,199,233],[8,16,20,25,421]],
+["2026-12-17",2,[10,13,20,77,101,133,1331],[14,19,29,42,78,100]],
+["2026-12-17",2,[11,14,19,115],[8,12,15,18,22,41,106]],
+["2026-12-17",2,[14,16,89],[9,15,17,18,77]],
+["2026-12-17",2,[14,17,98,1217],[10,11,19,27,58]],
+["2026-12-17",2,[14,18,129],[15,17,26,59]],
+["2026-12-17",2,[8,11,20,84,105],[21,24,52,93,96]],
+["2026-12-17",2,[9,12,18,26,30,66],[10,14,17,29,75,226,1789]],
+["2026-12-17",2,[9,15,17,89,191,204],[10,14,16,18,48,192,1613]],
+["2026-12-18",2,[10,11,21,25,46,113,143],[9,12,13,22,26,122,229]],
+["2026-12-18",2,[10,16,19,105,199,233,1998],[8,11,13,15,20,421,1513]],
+["2026-12-18",2,[10,20,28,1320],[9,21,23,3011]],
+["2026-12-18",2,[12,16,18,38,43,104],[9,11,13,17,19,95,3129]],
+["2026-12-18",2,[15,18,67,191,204],[14,16,37,76,89]],
+["2026-12-18",2,[17,24,247,1012],[8,21,23,109]],
+["2026-12-18",2,[8,17,39,40,88],[9,11,12,14,24,37]],
+["2026-12-18",2,[9,12,14,29,68],[13,31,77,88]],
+["2026-12-18",3,[11,17,41,107,111],[12,14,26,31,32,34,101]],
+["2026-12-18",3,[13,27,42,70],[28,30,39,40,60,84,94]],
+["2026-12-18",3,[17,19,29,50,52,55],[13,15,20,22,23,26,40,41,43,54,71,72,421]],
+["2026-12-19",2,[11,14,78,101,115],[9,13,21,77,102,106]],
+["2026-12-19",2,[11,29,215],[14,17,28,314,1219]],
+["2026-12-19",2,[12,14,18,41,85,106,194],[9,11,17,21,40,97]],
+["2026-12-19",2,[14,21,104],[9,34,95,1024]],
+["2026-12-19",2,[78,1628],[40,69]],
+["2026-12-19",2,[8,12,24,114,1812],[13,17,56,105,112]],
+["2026-12-19",2,[87,99,863],[15,18,96]],
+["2026-12-19",2,[9,11,14,96,613],[8,12,18]],
+["2026-12-19",2,[9,16,39,54,76],[10,14,20,26,85,1789]],
+["2026-12-19",3,[13,16,23,32,65,116],[11,12,15,17,18,22,25,26,33,42,66,75,206]],
+["2026-12-19",3,[13,18,27,73,277],[9,11,12,14,15,22,24,26,36,40,41,44]],
+["2026-12-19",3,[15,25,63,75],[8,13,14,18,22,23,26,28,41,51,66,72]],
+["2026-12-19",3,[8,15,20,24,42,56],[9,11,12,13,21,26,32,33,65,73,233]],
+["2026-12-19",3,[9,10,20,24,31,61,64],[11,13,17,18,25,27,28,33,51,52,73,83,84,673]],
+["2026-12-20",2,[10,12,17,238],[9,11,14,20,26,237]],
+["2026-12-20",2,[12,19,58,278],[10,21,39]],
+["2026-12-20",2,[13,18,98],[89,96,229]],
+["2026-12-20",2,[13,21,89,116],[14,22,98,107]],
+["2026-12-20",2,[16,26,55,114],[9,18,28,43,174]],
+["2026-12-20",2,[8,11,12,17,18,38],[9,10,15,16,19,69]],
+["2026-12-20",2,[9,12,13,31,44,191],[11,15,19,190,1219]],
+["2026-12-20",2,[9,12,15,41,95],[8,11,14,19,24]],
+["2026-12-20",2,[9,12,15,67,191,204,229],[10,11,13,21,50,76,113]],
+["2026-12-20",3,[10,12,16,25,53,75],[9,15,22,39,43,49,65,66]],
+["2026-12-20",3,[10,12,17,24,29,52,269],[11,14,21,22,28,32,38,42,56]],
+["2026-12-20",3,[10,12,19,94],[13,15,16,27,28,49,51,84,85]],
+["2026-12-20",3,[10,14,23,36,66,144],[11,13,15,20,21,29,39,54,56,57]],
+["2026-12-20",3,[11,18,46,112],[14,21,23,36,45,144,151,433]],
+["2026-12-20",3,[12,15,17,20,38],[8,11,18,21,24,25,48,171]],
+["2026-12-20",3,[12,17,21,27,68],[8,13,14,18,19,36,43,58,59]],
+["2026-12-20",3,[13,15,18,21,36,41,56],[11,12,14,17,20,23,42,51,57,60,102]],
+["2026-12-20",3,[13,16,37,110,116],[8,11,15,19,25,27,28,29,34,43,149]],
+["2026-12-20",3,[14,23,43,46,72,143],[8,11,20,32,40,41,55,63]],
+["2026-12-20",3,[14,24,27,82],[10,15,17,21,22,33,35,72]],
+["2026-12-20",3,[15,28,42,49],[10,12,27,32,33,37,39]],
+["2026-12-20",3,[17,22,26,33,52,75,103],[8,11,13,14,15,21,27,30,42,74,84,94]],
+["2026-12-20",3,[17,41,48,72],[11,20,21,22,32,38,47,57,60]],
+["2026-12-20",3,[19,24,149,168,214],[10,13,15,16,17,18,28,57,58,158]],
+["2026-12-20",3,[19,26,35,69],[12,13,14,34,44,59]],
+["2026-12-20",3,[22,36,71],[12,19,20,24,34,35,38,54,60,271]],
+["2026-12-20",3,[8,12,19,25,32,58],[10,11,21,24,34,56,67,233]],
+["2026-12-20",3,[8,17,24,34,59],[10,15,18,20,33,43,58,68,134,211]],
+["2026-12-20",3,[9,15,21,42,65],[8,11,14,20,22,24,25,33,43,52,56,66,75]],
+["2026-12-20",3,[9,17,25,51,57,92],[8,10,14,15,18,20,24,34,41,42,56,66,82,83]],
+["2026-12-20",3,[9,19,34,57,59],[12,16,20,24,25,35,47,48,58,68,224]],
+["2026-12-21",2,[10,12,14,15,19,30],[9,13,16,18,36,1931]],
+["2026-12-21",2,[14,20,21,44],[9,15,79,114,241]],
+["2026-12-21",2,[8,11,14,85,114,208,421],[9,15,19,28,153,199,233]],
+["2026-12-21",2,[8,15,18],[10,16,107,863]],
+["2026-12-21",2,[8,15,29,78,101],[16,21,30,77,102]],
+["2026-12-21",3,[15,16,41,63,79],[9,11,13,17,22,24,26,31,32,37,42]],
+["2026-12-21",3,[15,31,42,74,94],[12,13,16,18,24,25,32,33,34,41,51,64,65]],
+["2026-12-22",2,[10,12,14,21,67,1221],[13,17,19,76,1319]],
+["2026-12-22",2,[11,14,98,116],[12,15,2112]],
+["2026-12-22",2,[11,16,19,54,55,195],[12,17,25,28,127,1271]],
+["2026-12-22",2,[11,43,98],[16,18,89]],
+["2026-12-22",2,[12,19,77,88],[9,13,20,79]],
+["2026-12-22",2,[13,109,115],[9,12,19]],
+["2026-12-22",2,[14,20,22,1669],[8,11,15,21]],
+["2026-12-22",2,[15,19,105],[8,16,18,22]],
+["2026-12-22",2,[9,10,15,17,24,97],[11,14,25,112,1013]],
+["2026-12-22",2,[9,14,37,191,204],[12,13,16,107,192,812]],
+["2026-12-22",2,[9,20,22,233],[10,17,19,21,88,104,421]],
+["2026-12-23",2,[10,11,12,18,98],[13,17,20,69]],
+["2026-12-23",2,[10,12,16,23,104,106],[9,13,15,24,97,113,246]],
+["2026-12-23",2,[11,14,19,26,266,411],[10,12,13,18,25,133,1218]],
+["2026-12-23",2,[15,23,77,823,2224],[12,14,16,24,86,412]],
+["2026-12-23",2,[8,10,13,17,20,78],[9,12,14,21,69,1218]],
+["2026-12-23",2,[8,10,13,22,122],[9,18,21,116,219]],
+["2026-12-23",2,[8,11,14,18,25,86,214],[12,13,17,24,77,313,1712]],
+["2026-12-23",2,[8,11,22,86,116],[9,10,12,21,77,125,219]],
+["2026-12-23",2,[8,12,15,23,59],[10,11,14,16,24,611]],
+["2026-12-23",2,[8,13,86,1811],[12,77,115]],
+["2026-12-23",2,[8,16,24,89],[10,14,23,710]],
+["2026-12-23",2,[9,11,14,17,59,69],[8,10,12,13,18,19,78]],
+["2026-12-23",2,[9,13,17,79,2012],[8,10,14,16,18,88]],
+["2026-12-23",2,[9,13,21,27,113],[8,12,20,26,104]],
+["2026-12-23",2,[9,14,15,18,39],[10,13,16,19,48,1019]],
+["2026-12-25",2,[11,13,20,23,77,238],[9,10,12,21,22,86,123]],
+["2026-12-25",2,[12,17,104],[13,113]],
+["2026-12-25",2,[27,78,276],[14,26,87,143]],
+["2026-12-25",2,[9,14,99],[15,16,22]],
+["2026-12-25",2,[9,20,23,95,105],[12,19,24,86,114]],
+["2026-12-26",2,[10,11,13,22,24,133,1415],[9,12,23,69,124,2112]],
+["2026-12-26",2,[10,12,16,79,101],[11,21,78,102]],
+["2026-12-26",2,[10,13,20,105],[11,12,19,114]],
+["2026-12-26",2,[11,13,18,116],[9,14,17,79,107]],
+["2026-12-26",2,[11,18,117,421,1222],[41,108,233,1221]],
+["2026-12-26",2,[11,20,30,59,286],[10,13,16,19,277]],
+["2026-12-26",2,[12,18,30,34,88,1669],[9,14,21,79]],
+["2026-12-26",2,[12,19,22,88,1222,1912],[9,13,18,21,77,79]],
+["2026-12-26",2,[15,20,24,104],[11,16,19,1013]],
+["2026-12-26",2,[15,20,89,109],[16,17,19]],
+["2026-12-26",2,[8,10,12,19,25,511],[9,20,24,59,887]],
+["2026-12-26",2,[8,11,19,115],[9,10,12,18,106]],
+["2026-12-26",2,[8,12,18,87,1249],[10,11,19,96]],
+["2026-12-26",2,[8,13,20,117],[9,14,19,2811]],
+["2026-12-26",2,[8,17,24,313],[10,12,18,23,2012]],
+["2026-12-26",2,[8,9,11,13,22,115],[10,21,107,191,2112]],
+["2026-12-26",2,[8,9,12,14,17,79,108],[10,11,13,18,21,117]],
+["2026-12-26",2,[9,11,12,14,16,19,49],[10,13,15,18,610]],
+["2026-12-26",2,[9,20,69,96],[11,18,78,87]],
+["2026-12-26",3,[10,13,15,33],[11,12,16,24,37,94,223,224,287]],
+["2026-12-26",3,[10,23,42,98,153],[11,12,20,21,26,32,56,65,115]],
+["2026-12-26",3,[12,32,48,171],[13,15,16,19,21,24,31,39,41,46,56]],
+["2026-12-26",3,[13,17,24,32,74],[11,12,19,21,26,30,33,42,63]],
+["2026-12-26",3,[14,24,25,34,42,76],[8,11,23,26,28,31,32,33,75]],
+["2026-12-26",3,[15,25,30,36,360],[24,27,29,31,42,65,74,84,93,106]],
+["2026-12-26",3,[19,26,63],[10,12,15,22,28,31,33,77]],
+["2026-12-27",2,[10,12,15,16,21,127],[11,14,17,19,28,215]],
+["2026-12-27",2,[10,13,18,28,134,286],[12,19,27,115,125,1912]],
+["2026-12-27",2,[10,22,1450],[8,9,11,117]],
+["2026-12-27",2,[11,25,105,625,2946],[9,12,20,24,96,2012]],
+["2026-12-27",2,[14,18,109],[8,15,17,23,152]],
+["2026-12-27",2,[16,114],[10,17,22,105,123]],
+["2026-12-27",2,[16,20],[13,17,19]],
+["2026-12-27",2,[17,28,59,115],[16,27,214,410]],
+["2026-12-27",2,[21,33,43,54,87],[12,15,20,78,175]],
+["2026-12-27",2,[8,10,16,28,288],[9,11,15,19,39]],
+["2026-12-27",2,[8,11,13,19,23],[10,12,14,18,24,89]],
+["2026-12-27",2,[8,12,13,22,24,134],[9,14,23,106,143]],
+["2026-12-27",2,[8,12,14,18,66,2013],[9,13,15,17,57]],
+["2026-12-27",2,[8,12,15,17,21,108],[9,11,13,14,18,20]],
+["2026-12-27",2,[8,19,96],[10,23,105,2312]],
+["2026-12-27",2,[9,10,13,15,19,109],[11,14,78,118]],
+["2026-12-27",2,[9,11,14,18,21,99],[13,16,17,22,28]],
+["2026-12-27",2,[9,11,15,24,26,215,426],[8,12,14,25,314,825]],
+["2026-12-27",2,[9,13,20,59,1460],[11,14,19,21,1219,1249]],
+["2026-12-27",3,[10,11,12,16,26,34,104],[9,13,15,17,23,24,25,54,88,89,105,114,224]],
+["2026-12-27",3,[13,25,38,41],[14,15,35,37,51,124,271]],
+["2026-12-27",3,[14,18,25,33,205],[9,10,13,21,24,29,46,56,115,224,233]],
+["2026-12-28",2,[10,17,31,316],[9,18,30,98]],
+["2026-12-28",2,[18,22,67,124],[11,19,21,76,1912]],
+["2026-12-28",2,[23,26,115],[10,116,124,2212]],
+["2026-12-28",2,[8,10,12,18,24,248,510],[9,13,16,23,69,133]],
+["2026-12-28",2,[8,11,19,26],[9,10,12,20,25,79,887]],
+["2026-12-28",2,[8,16,18,22,224],[9,15,19,117,912]],
+["2026-12-28",2,[8,9,89],[10,12,15,1716]],
+["2026-12-28",2,[9,11,20,25,421],[21,24,105,233]],
+["2026-12-28",2,[9,15,21,34,119],[8,17,36,40,173,298]],
+["2026-12-28",2,[9,15,29,45,61],[8,10,13,21,28,143]],
+["2026-12-28",2,[9,19,45,79],[8,11,13,118]],
+["2026-12-29",2,[10,12,15,18,21,1221],[9,13,16,17,20,77]],
+["2026-12-29",2,[10,12,22,25,87,125,258],[9,23,24,96,3677]],
+["2026-12-29",2,[10,13,19,21,77],[12,18,20,22,31,43]],
+["2026-12-29",2,[10,14,21,45,710,1461],[8,9,13,17,89,137]],
+["2026-12-29",2,[11,15,21,79,102,113],[10,12,13,16,20,80,101]],
+["2026-12-29",2,[11,16,22,27,115,216],[10,12,15,21,26,106,315]],
+["2026-12-29",2,[12,16,20,1222,1669],[11,34,89]],
+["2026-12-29",2,[14,22,86,233],[15,20,225,421]],
+["2026-12-29",2,[15,18,26,77,115,2014],[8,14,19,25,68,214]],
+["2026-12-29",2,[15,30,31,154],[14,16,61,109,297]],
+["2026-12-29",2,[20,78,125],[19,21,2112]],
+["2026-12-29",2,[8,10,12,14,204,435],[9,11,39,191,205]],
+["2026-12-29",2,[9,10,26,29,116],[12,14,28,125]],
+["2026-12-29",2,[9,11,14,16,19,29,95],[8,10,15,18,28,86]],
+["2026-12-29",2,[9,12,15,99],[10,13,19,135]],
+["2026-12-29",2,[9,13,16,21,23,992],[8,11,12,15,22,123]],
+["2026-12-29",2,[9,13,16,22,29,162],[8,10,12,23,28,287,2312]],
+["2026-12-29",2,[9,13,19,79],[8,18,88]],
+["2026-12-29",2,[9,13,20],[8,10,12,18,21]],
+["2026-12-29",2,[9,13,21,22,24,47],[12,23,105,2312]],
+["2026-12-29",3,[12,15,19,84],[10,16,18,21,27,40,56,74]],
+["2026-12-29",3,[13,24,32,35,373],[11,12,14,18,21,33,34,48,52,57,104,113]],
+["2026-12-29",3,[8,16,24,28,42],[11,14,17,23,26,27,33,36,41,44,53]]
+];
 ;
 /* js/data/anchors.js */
 /* Special dates from Gematrinator's posts (59 read on 25 Dec 2026), each day checked against Wikipedia. Kept apart from events.js,

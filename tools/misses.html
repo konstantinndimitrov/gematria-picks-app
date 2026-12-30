@@ -20,7 +20,7 @@ const READ = `async (old) => {
     if (x) { items[s.id] = { key: k, x }; made++; }
     await new Promise(r => setTimeout(r, 0));
   }
-  return { ver: MISS_VER, made, items };
+  return { ver: MISS_VER, made, items, learn: numRowsOf(Object.values(items).map(i => i.x)) };
 }`;
 const done = (o, ok) => { document.title = ok ? 'MISSES OK' : 'MISSES FAIL'; document.getElementById('out').textContent = JSON.stringify(o); };
 document.getElementById('app').addEventListener('load', () => setTimeout(async () => {

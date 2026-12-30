@@ -1,7 +1,7 @@
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 8,
+ "v": 9,
  "log": [
   {
    "v": 1,
@@ -66,6 +66,15 @@ const RULES = {
    "what": "NHL and NBA: the opponent's name counts more than the team's own and as much as its last win or loss; days, weeks and months count the same; links on one number add up without a bonus",
    "test": "NOT RUN",
    "why": "The user chose it in rounds of one link against another and asked for the engine to follow it, without a test on past seasons"
+  },
+  {
+   "v": 9,
+   "date": "2026-12-30",
+   "what": "The decode learns from the numbers: from 10 finished games, links on numbers that beat guessing count more and the rest less (x0.5 to x1.5)",
+   "test": "NO PROOF",
+   "won": 6,
+   "lost": 4,
+   "why": "The user asked for it. Tested on 231 finished games of the site, each learning only from games at least two days older: 12 picks changed, 6 won back and 4 lost"
   }
  ]
 };

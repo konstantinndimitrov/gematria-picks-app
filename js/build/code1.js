@@ -770,6 +770,16 @@ function analyze(g, s) {
       if (v && v.length) O.pct = (v.filter(x => x < O.C).length + v.filter(x => x === O.C).length / 2) / v.length;
     }
   }
+  // numbers learn (since 30 Dec 2026, the user's choice): every link on a number counts more or less by that number's record in finished
+  // games (s.numW, js/app/number-record.js). The chance level stays as it was, so a number that keeps missing pulls its result down
+  if (s.numW) for (const o of outs) {
+    const O = outcomes[o]; let add = 0;
+    for (const m of O.matches) { const f = s.numW[m.e.n], v = m.str?.v || 0; if (!f || !v) continue; m.str = { ...m.str, v: v * f, numW: f }; add += v * (f - 1); }
+    if (!add) continue;
+    O.C += add; O.learned = add; O.matches.sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0));
+    const v = bvals[o]; O.z = O.sd > 0 ? (O.C - O.mu) / O.sd : 0;
+    if (v && v.length) O.pct = (v.filter(x => x < O.C).length + v.filter(x => x === O.C).length / 2) / v.length;
+  }
   // Peak links count in the decode (user's choice, 15 Dec 2026): the record a Peak link lands on counts again, times s.peakW
   const peaks = peakLinks({ outs, outcomes }, g), pW = s.peakW ?? 1;
   if (pW > 0) {
@@ -1505,7 +1515,7 @@ const FIRST_PHRASES = ['First goal', 'First goal of the game', 'First Goal Score
 /* js/app/state.js */
 /* Default settings and app state */
 const DEF_SET = { birthLinks: true, nameTrans: true, playerWide: true, playerSpans: true, tune: false, strengthMix: true, composites: true, goalPhrases: true, primeChain: true, teamUsesPlayers: false, teamUsesCoaches: true, useEvents: true, events: EVENTS_DEFAULT.map(e => ({ ...e })), evGroups: {}, chains: true, scoresOn: true, figurate: false, perm: false, ciphers: { ord: true, red: true, rev: true, rred: true }, cats: {}, hops: 1, concat: true, dropZeros: true, digitSum: false, mirror: false, inclusive: false, minNum: 8, margin: 2, scorerMargin: 2, learn: true, useLib: true, affinity: true, leanGap: 10, drawGap: 10, minZ: 1, scorerZ: 1.5, library: LIB_DEFAULT.slice(), nameForms: true, nameDay: true, twins: true, stories: true, myThemes: [], linkWeight: 0.75, peakW: 1, formDays: 45, clubsOn: true, clubs: JSON.parse(JSON.stringify(CLUBS_DEFAULT)), famous: FAMOUS_DEFAULT.map(f => ({ ...f })), seasonStarts: JSON.parse(JSON.stringify(SEASON_STARTS)), satMin: 300,
-  ruleConf: true, rarity: true, twoCiphers: true, tiredPass: true, patLead: true, lateCA: true, passMargin: 10, evDecay: true, spanTiers: true, skipGeneric: true, libKeep: [] };
+  ruleConf: true, rarity: true, twoCiphers: true, tiredPass: true, patLead: true, numLearn: true, lateCA: true, passMargin: 10, evDecay: true, spanTiers: true, skipGeneric: true, libKeep: [] };
 const DEF_DC = { a: '', b: '', units: { d: true }, incl: false };
 
 let S = { game: blank('epl'), set: clone(DEF_SET), picks: [], dc: clone(DEF_DC) };

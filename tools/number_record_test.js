@@ -2,6 +2,9 @@
 const fs = require('fs'), path = require('path'), assert = require('assert');
 const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'app', 'number-record.js'), 'utf8');
 const numStats = new Function('document', `${src}; return numStats;`)({ addEventListener() {} });
+const lrn = fs.readFileSync(path.join(__dirname, '..', 'js', 'app', 'learning.js'), 'utf8');
+const weights = rows => new Function('document', 'NUMBER_LEARN', `${lrn}; ${src}; return numWeights;`)({ addEventListener() {} }, rows);
+const rowsOf = new Function('document', `${src}; return numRowsOf;`)({ addEventListener() {} });
 const g = { date: '2026-12-01', sport: 'epl', home: { name: 'A' }, away: { name: 'B' } };
 const read = (result, nums, outs = ['home', 'away']) => ({ result, nums, g, score: '2-1', X: { outs } });
 const L = (...ns) => ns.map((n, i) => [n, `link ${i}`, `why ${i}`]), three = ['home', 'draw', 'away'];
@@ -18,7 +21,15 @@ const tests = {
   'matches add up, each with its own guess rate': () => {
     const s = of(40, read('home', { home: L(40), away: [] }), read('away', { home: L(40), draw: [], away: [] }, three));
     same(s, 1, 2, 1 / 2 + 1 / 3); assert.ok(Math.abs(s.edge - (1 - 5 / 6) / Math.sqrt(2)) < 1e-9); assert.deepStrictEqual(s.L.map(l => l.hit), [true, false]);
-  }
+  },
+  'learning: only matches two days older or more, from 10 of them, and never past x0.5 to x1.5': () => {
+    const row = (d, h, m) => [d, 2, h, m], ten = d => Array.from({ length: 10 }, () => row(d, [40], [57]));
+    const W = (date, rows) => weights(rows)(date);
+    const a = W('2026-12-10', ten('2026-12-08')); assert.ok(a[40] > 1 && a[40] <= 1.5 && a[57] < 1 && a[57] >= 0.5);
+    assert.deepStrictEqual(W('2026-12-09', ten('2026-12-08')), {}); assert.deepStrictEqual(W('2026-12-10', ten('2026-12-08').slice(1)), {});
+    const even = Array.from({ length: 20 }, (_, i) => i % 2 ? row('2026-12-01', [40], []) : row('2026-12-01', [], [40])); assert.ok(Math.abs(W('2026-12-10', even)[40] - 1) < 1e-9);
+  },
+  'learning rows: hit and missed numbers of a match': () => assert.deepStrictEqual(rowsOf([read('home', { home: L(40, 12), away: L(57, 12) })]), [['2026-12-01', 2, [40], [57]]])
 };
 let bad = 0; for (const [t, f] of Object.entries(tests)) try { f(); } catch (e) { bad++; console.log('WRONG', t, e.message); }
 const n = Object.keys(tests).length; console.log(`${n - bad} of ${n} counting rules hold`); process.exit(bad ? 1 : 0);

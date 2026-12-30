@@ -27,9 +27,9 @@ function ruleStats(rows, st = {}) { // rows: { outs, result, fav }
   }
   return st;
 }
-function ruleWeightsOf(st) {
+function ruleWeightsOf(st, min = RULE_MIN) {
   const W = {};
-  for (const c in st) { const { n, w, base } = st[c], g = base / n; if (n >= RULE_MIN) W[c] = Math.min(RULE_HIGH, Math.max(RULE_LOW, (w + RULE_PULL * g) / (n + RULE_PULL) / g)); }
+  for (const c in st) { const { n, w, base } = st[c], g = base / n; if (n >= min) W[c] = Math.min(RULE_HIGH, Math.max(RULE_LOW, (w + RULE_PULL * g) / (n + RULE_PULL) / g)); }
   return W;
 }
 function learn(list) { // list: only these picks (Track record by sport); none = every pick, plus the back-test

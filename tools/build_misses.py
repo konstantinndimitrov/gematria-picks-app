@@ -23,6 +23,11 @@ except Exception:
     print('misses page did not finish:', (m.group(1)[:200] if m else dom[:500]))
     sys.exit(1)
 made = out.pop('made', 0)
+learn = out.pop('learn', None)  # what the decode learns from the numbers (js/app/number-record.js, numWeights)
+if learn:
+    with open(os.path.join(ROOT, 'js', 'data', 'number-learn.js'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write('/* Which numbers hit and missed in each finished match: [date, how many results, hit, missed]. Written by tools/build_misses.py. */\nconst NUMBER_LEARN = [\n'
+                + ',\n'.join(json.dumps(r, separators=(',', ':')) for r in learn) + '\n];\n')
 p = os.path.join(ROOT, 'data', 'misses.json')
 old = open(p, encoding='utf-8').read() if os.path.exists(p) else ''
 new = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
