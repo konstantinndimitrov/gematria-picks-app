@@ -4353,7 +4353,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:00:00.000Z"
  },
  "coventry-brentford-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "draw",
@@ -4365,55 +4365,44 @@ const OFFICIAL = {
    "away": "Brentford win"
   },
   "proj": {
-   "home": 0.196,
-   "draw": 0.452,
-   "away": 0.352
+   "home": 0.188,
+   "draw": 0.55,
+   "away": 0.261
   },
   "gap": 10,
   "z": {
-   "home": 0.285,
-   "draw": 2.382,
-   "away": 1.755
+   "home": -0.401,
+   "draw": 2.278,
+   "away": 0.416
   },
   "lean": "draw",
   "pass": false,
   "fav": {
    "draw": [
     "team",
+    "lib",
     "datec",
     "num",
     "ann",
-    "chain",
-    "ev_soc",
-    "ev_s911",
-    "ev_pi",
-    "ev_hol",
     "season"
    ],
    "home": [
     "name",
-    "lib",
     "doy",
-    "bday",
-    "ev_ecl",
-    "ev_moon",
-    "ev_trag"
+    "bday"
    ],
    "away": [
     "phrase",
     "teamdate",
     "age",
     "custom",
-    "ev_pap",
-    "ev_hist",
-    "ev_sport",
     "club"
    ]
   },
   "scorePick": "1-1",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:14:07Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "coventry-chelsea-2026-12-27": {
@@ -4543,7 +4532,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T19:00:00.000Z"
  },
  "crystal-palace-bournemouth-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "draw",
@@ -4555,31 +4544,23 @@ const OFFICIAL = {
    "away": "AFC Bournemouth win"
   },
   "proj": {
-   "home": 0.214,
-   "draw": 0.228,
-   "away": 0.558
+   "home": 0.267,
+   "draw": 0.265,
+   "away": 0.468
   },
   "gap": 10,
   "z": {
-   "home": -0.252,
-   "draw": -0.085,
-   "away": 2.146
+   "home": 0.276,
+   "draw": 0.263,
+   "away": 1.684
   },
   "lean": "away",
   "pass": false,
   "fav": {
    "away": [
     "team",
-    "lib",
     "datec",
-    "ann",
-    "chain",
-    "ev_s911",
-    "ev_pap",
-    "ev_ecl",
-    "ev_trag",
-    "ev_hist",
-    "ev_hol"
+    "ann"
    ],
    "home": [
     "name",
@@ -4587,21 +4568,18 @@ const OFFICIAL = {
     "bday",
     "teamdate",
     "custom",
-    "echo",
-    "ev_pi",
-    "ev_moon",
-    "ev_sport"
+    "echo"
    ],
    "draw": [
+    "lib",
     "num",
-    "ev_soc",
     "club"
    ]
   },
   "scorePick": "1-3",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:14:07Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "dallas-mavericks-miami-heat-2026-12-29": {
@@ -5668,7 +5646,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T17:30:00.000Z"
  },
  "fulham-arsenal-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "draw",
@@ -5680,55 +5658,44 @@ const OFFICIAL = {
    "away": "Arsenal win"
   },
   "proj": {
-   "home": 0.492,
-   "draw": 0.189,
-   "away": 0.319
+   "home": 0.345,
+   "draw": 0.244,
+   "away": 0.411
   },
   "gap": 10,
   "z": {
-   "home": 2.515,
-   "draw": 0.126,
-   "away": 1.431
+   "home": 1.501,
+   "draw": 0.633,
+   "away": 1.941
   },
-  "lean": "home",
+  "lean": "away",
   "pass": false,
   "fav": {
    "home": [
     "team",
-    "lib",
     "phrase",
     "num",
     "teamdate",
-    "chain",
+    "custom",
     "echo",
-    "ev_soc",
-    "ev_pap",
-    "ev_ecl",
-    "ev_moon",
-    "ev_hist",
     "club"
    ],
    "draw": [
     "name",
+    "lib",
     "bday",
-    "age",
-    "custom",
-    "ev_s911"
+    "age"
    ],
    "away": [
     "datec",
     "doy",
-    "ann",
-    "ev_pi",
-    "ev_trag",
-    "ev_sport",
-    "ev_hol"
+    "ann"
    ]
   },
-  "scorePick": "4-1",
+  "scorePick": "1-4",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:14:07Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "fulham-brighton-2026-12-26": {
@@ -7061,7 +7028,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T16:30:00.000Z"
  },
  "manchester-united-sunderland-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "draw",
@@ -7073,15 +7040,15 @@ const OFFICIAL = {
    "away": "Sunderland win"
   },
   "proj": {
-   "home": 0.364,
-   "draw": 0.287,
-   "away": 0.349
+   "home": 0.48,
+   "draw": 0.266,
+   "away": 0.254
   },
   "gap": 10,
   "z": {
-   "home": 0.013,
-   "draw": -0.581,
-   "away": -0.093
+   "home": 0.922,
+   "draw": -0.555,
+   "away": -0.667
   },
   "lean": "home",
   "pass": false,
@@ -7089,20 +7056,13 @@ const OFFICIAL = {
    "away": [
     "team",
     "name",
+    "lib",
     "datec",
     "doy",
-    "ev_s911",
-    "ev_ecl",
-    "ev_moon",
-    "ev_trag",
-    "ev_sport",
-    "ev_hol",
     "club"
    ],
    "draw": [
-    "lib",
     "phrase",
-    "ev_hist",
     "season"
    ],
    "home": [
@@ -7111,16 +7071,13 @@ const OFFICIAL = {
     "teamdate",
     "custom",
     "chain",
-    "echo",
-    "ev_soc",
-    "ev_pap",
-    "ev_pi"
+    "echo"
    ]
   },
   "scorePick": "3-2",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:14:07Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "memphis-grizzlies-san-antonio-spurs-2026-12-29": {
@@ -8834,7 +8791,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T20:00:00.000Z"
  },
  "newcastle-nottingham-forest-2026-12-30": {
-  "v": 9,
+  "v": 10,
   "outs": [
    "home",
    "draw",
@@ -8846,52 +8803,44 @@ const OFFICIAL = {
    "away": "Nottingham Forest win"
   },
   "proj": {
-   "home": 0.295,
-   "draw": 0.356,
-   "away": 0.349
+   "home": 0.309,
+   "draw": 0.347,
+   "away": 0.344
   },
   "gap": 10,
   "z": {
-   "home": 0.334,
-   "draw": 0.8,
-   "away": 0.747
+   "home": 0.788,
+   "draw": 1.082,
+   "away": 1.058
   },
   "lean": "away",
   "pass": false,
   "fav": {
-   "home": [
+   "away": [
     "team",
+    "datec",
+    "age",
+    "custom"
+   ],
+   "draw": [
+    "name",
+    "bday",
+    "teamdate"
+   ],
+   "home": [
     "lib",
     "phrase",
     "num",
     "ann",
     "chain",
-    "ev_soc",
-    "ev_moon",
-    "ev_trag",
     "season",
     "club"
-   ],
-   "draw": [
-    "name",
-    "bday",
-    "teamdate",
-    "ev_pap",
-    "ev_ecl",
-    "ev_pi"
-   ],
-   "away": [
-    "datec",
-    "age",
-    "custom",
-    "ev_s911",
-    "ev_hist"
    ]
   },
   "scorePick": "1-4",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T18:31:15Z",
+  "at": "2026-12-30T20:14:07Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "nottingham-forest-everton-2026-12-20": {

@@ -336,6 +336,17 @@
 },
 "lean": "draw",
 "pass": false
+},
+{
+"v": 9,
+"at": "2026-12-30T18:31:15Z",
+"proj": {
+"home": 0.196,
+"draw": 0.452,
+"away": 0.352
+},
+"lean": "draw",
+"pass": false
 }
 ],
 "crystal-palace-arsenal-2026-12-27": [
@@ -392,6 +403,17 @@
 "home": 0.203,
 "draw": 0.225,
 "away": 0.572
+},
+"lean": "away",
+"pass": false
+},
+{
+"v": 9,
+"at": "2026-12-30T18:31:15Z",
+"proj": {
+"home": 0.214,
+"draw": 0.228,
+"away": 0.558
 },
 "lean": "away",
 "pass": false
@@ -578,6 +600,17 @@
 "home": 0.428,
 "draw": 0.221,
 "away": 0.351
+},
+"lean": "home",
+"pass": false
+},
+{
+"v": 9,
+"at": "2026-12-30T18:31:15Z",
+"proj": {
+"home": 0.492,
+"draw": 0.189,
+"away": 0.319
 },
 "lean": "home",
 "pass": false
@@ -884,6 +917,17 @@
 },
 "lean": "home",
 "pass": false
+},
+{
+"v": 9,
+"at": "2026-12-30T18:31:15Z",
+"proj": {
+"home": 0.364,
+"draw": 0.287,
+"away": 0.349
+},
+"lean": "home",
+"pass": false
 }
 ],
 "memphis-grizzlies-san-antonio-spurs-2026-12-29": [
@@ -1119,6 +1163,17 @@
 "home": 0.274,
 "draw": 0.356,
 "away": 0.37
+},
+"lean": "away",
+"pass": false
+},
+{
+"v": 9,
+"at": "2026-12-30T18:31:15Z",
+"proj": {
+"home": 0.295,
+"draw": 0.356,
+"away": 0.349
 },
 "lean": "away",
 "pass": false

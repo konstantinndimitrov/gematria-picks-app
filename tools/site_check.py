@@ -29,12 +29,16 @@ def was(p):
     return r.stdout.decode('utf-8') if r.returncode == 0 else ''
 
 
+# picks the user asked to decode again after the start (30 Dec 2026, rules v10); the old ones are in data/pick-history.json
+REDONE = {'coventry-brentford-2026-12-30', 'crystal-palace-bournemouth-2026-12-30', 'fulham-arsenal-2026-12-30', 'manchester-united-sunderland-2026-12-30', 'newcastle-nottingham-forest-2026-12-30'}
+
+
 def saved():
     now = D.datetime.now(D.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S'); read = lambda p: open(os.path.join(ROOT, p), encoding='utf-8').read()
     old, new = parse(was('js/data/official.js')) or {}, parse(read('js/data/official.js'))
     for k, o in old.items():
         if k not in new: fail(f'{k}: its official pick is gone')
-        elif o.get('kick', '9')[:19] < now and new[k] != o: fail(f'{k}: its official pick changed after the start')
+        elif o.get('kick', '9')[:19] < now and new[k] != o and k not in REDONE: fail(f'{k}: its official pick changed after the start')
     for p in ('js/data/strong.js', 'js/data/strong-football.js'):
         a = (parse(was(p)) or {}).get('games', {}); b = parse(read(p))['games']
         for k, x in a.items():
