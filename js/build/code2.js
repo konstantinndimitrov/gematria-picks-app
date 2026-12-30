@@ -1875,7 +1875,7 @@ const COACH_COUNTS = {
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 6,
+ "v": 7,
  "log": [
   {
    "v": 1,
@@ -1924,6 +1924,15 @@ const RULES = {
    "what": "The Sun and Moon no longer count: signs, phases, lunations, lunar and sidereal months, and the Sun and Moon as rulers of Sunday and Monday",
    "test": "NOT RUN",
    "why": "The user asked for it, without a test on past seasons"
+  },
+  {
+   "v": 7,
+   "date": "2026-12-30",
+   "what": "NHL: the side most of the match's patterns point to is the pick, ahead of the links; only the rested team comes first",
+   "test": "NO PROOF",
+   "won": 203,
+   "lost": 196,
+   "why": "The user asked for it. Tested with patterns learnt only from earlier seasons: 399 picks changed in 2024-25 and 2025-26, 203 won back and 196 lost. The past-season rule test cannot judge it, because those seasons taught the patterns, so ptLead skips them"
   }
  ]
 };
@@ -2283,7 +2292,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T12:30:00.000Z"
  },
  "aston-villa-liverpool-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "draw",
@@ -2343,7 +2352,7 @@ const OFFICIAL = {
   "scorePick": "2-1",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-30T20:15:00.000Z"
  },
  "atalanta-napoli-2026-12-20": {
@@ -2599,7 +2608,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T19:30:00.000Z"
  },
  "boston-bruins-edmonton-oilers-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "away"
@@ -2654,7 +2663,7 @@ const OFFICIAL = {
   "solid": [
    "David Pastrnak"
   ],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-31T00:30:00.000Z"
  },
  "boston-bruins-florida-panthers-2026-12-15": {
@@ -3848,7 +3857,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T01:00:00.000Z"
  },
  "chicago-bulls-boston-celtics-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "away"
@@ -3900,7 +3909,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-31T01:00:00.000Z"
  },
  "chicago-bulls-detroit-pistons-2026-12-26": {
@@ -4350,7 +4359,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:00:00.000Z"
  },
  "coventry-brentford-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "draw",
@@ -4410,7 +4419,7 @@ const OFFICIAL = {
   "scorePick": "1-1",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "coventry-chelsea-2026-12-27": {
@@ -4540,7 +4549,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T19:00:00.000Z"
  },
  "crystal-palace-bournemouth-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "draw",
@@ -4598,7 +4607,7 @@ const OFFICIAL = {
   "scorePick": "1-3",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "dallas-mavericks-miami-heat-2026-12-29": {
@@ -4939,7 +4948,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T20:00:00.000Z"
  },
  "detroit-pistons-new-orleans-pelicans-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "away"
@@ -4989,7 +4998,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Michael Porter Jr.",
   "solid": [],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-31T00:00:00.000Z"
  },
  "detroit-pistons-portland-trail-blazers-2026-12-27": {
@@ -5423,7 +5432,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T11:30:00.000Z"
  },
  "florida-panthers-buffalo-sabres-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "away"
@@ -5478,7 +5487,7 @@ const OFFICIAL = {
    "Sam Bennett",
    "Brady Tkachuk"
   ],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-31T00:00:00.000Z"
  },
  "florida-panthers-calgary-flames-2026-12-19": {
@@ -5685,7 +5694,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T17:30:00.000Z"
  },
  "fulham-arsenal-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "draw",
@@ -5745,7 +5754,7 @@ const OFFICIAL = {
   "scorePick": "4-1",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "fulham-brighton-2026-12-26": {
@@ -5950,7 +5959,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T03:30:00.000Z"
  },
  "golden-state-warriors-houston-rockets-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "away"
@@ -5998,7 +6007,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Alperen Sengun",
   "solid": [],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-31T03:00:00.000Z"
  },
  "golden-state-warriors-minnesota-timberwolves-2026-12-27": {
@@ -6354,7 +6363,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T15:00:00.000Z"
  },
  "ipswich-chelsea-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "draw",
@@ -6412,7 +6421,7 @@ const OFFICIAL = {
   "scorePick": "1-4",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-30T20:15:00.000Z"
  },
  "la-clippers-golden-state-warriors-2026-12-23": {
@@ -6673,7 +6682,7 @@ const OFFICIAL = {
   "kick": "2026-12-19T17:30:00.000Z"
  },
  "los-angeles-kings-toronto-maple-leafs-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "away"
@@ -6728,7 +6737,7 @@ const OFFICIAL = {
    "Easton Cowan",
    "Alex Laferriere"
   ],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-31T03:00:00.000Z"
  },
  "los-angeles-kings-utah-mammoth-2026-12-26": {
@@ -7111,7 +7120,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T16:30:00.000Z"
  },
  "manchester-united-sunderland-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "draw",
@@ -7170,7 +7179,7 @@ const OFFICIAL = {
   "scorePick": "3-2",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "memphis-grizzlies-san-antonio-spurs-2026-12-29": {
@@ -8459,7 +8468,7 @@ const OFFICIAL = {
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "new-york-islanders-washington-capitals-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "away"
@@ -8512,7 +8521,7 @@ const OFFICIAL = {
   "solid": [
    "Tom Wilson"
   ],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-30T21:00:00.000Z"
  },
  "new-york-knicks-brooklyn-nets-2026-12-27": {
@@ -8892,7 +8901,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T20:00:00.000Z"
  },
  "newcastle-nottingham-forest-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "draw",
@@ -8949,7 +8958,7 @@ const OFFICIAL = {
   "scorePick": "1-4",
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-30T19:30:00.000Z"
  },
  "nottingham-forest-everton-2026-12-20": {
@@ -9531,7 +9540,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T02:00:00.000Z"
  },
  "phoenix-suns-philadelphia-76ers-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "away"
@@ -9580,7 +9589,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-31T02:00:00.000Z"
  },
  "pittsburgh-penguins-buffalo-sabres-2026-12-22": {
@@ -10764,7 +10773,7 @@ const OFFICIAL = {
   "kick": "2026-12-29T00:30:00.000Z"
  },
  "toronto-raptors-washington-wizards-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "away"
@@ -10814,7 +10823,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "RJ Barrett",
   "solid": [],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-31T00:30:00.000Z"
  },
  "tottenham-bournemouth-2026-12-26": {
@@ -11006,7 +11015,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T22:00:00.000Z"
  },
  "utah-jazz-new-york-knicks-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "away"
@@ -11056,7 +11065,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Ace Bailey",
   "solid": [],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-31T02:00:00.000Z"
  },
  "utah-mammoth-carolina-hurricanes-2026-12-17": {
@@ -11255,7 +11264,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T03:00:00.000Z"
  },
  "vancouver-canucks-seattle-kraken-2026-12-30": {
-  "v": 6,
+  "v": 7,
   "outs": [
    "home",
    "away"
@@ -11307,7 +11316,7 @@ const OFFICIAL = {
   "solid": [
    "Ryan Winterton"
   ],
-  "at": "2026-12-30T11:05:26Z",
+  "at": "2026-12-30T14:36:53Z",
   "kick": "2026-12-31T02:30:00.000Z"
  },
  "vancouver-canucks-utah-mammoth-2026-12-21": {
@@ -12161,7 +12170,7 @@ function engWorker() {
   if (ENG_W !== null) return ENG_W;
   try {
     const src = document.querySelector('script[src*="build/code1.js"]')?.src; if (!src || typeof Worker === 'undefined') return (ENG_W = false);
-    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); if (e.data.slim && r && r.outs) r = { outs: r.outs, lean: r.lean, pass: r.pass, doubts: r.doubts, tired: r.tired, error: r.error, scorerPick: r.scorerPick ? { name: r.scorerPick.name } : null, scorePick: r.scorePick ? { label: r.scorePick.label } : null, outcomes: Object.fromEntries(r.outs.map(o => [o, { label: r.outcomes[o].label, proj: r.outcomes[o].proj, z: r.outcomes[o].z, raw: r.outcomes[o].raw, best: (m => m ? { n: m.e.n, t: m.e.t, hit: m.sc.hits[0]?.t || '', v: m.str?.v || 0 } : null)((r.outcomes[o].matches || []).filter(m => !m.sc.hits.every(h => h.late)).sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0))[0]) }])) }; } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
+    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); if (e.data.slim && r && r.outs) r = { outs: r.outs, lean: r.lean, pass: r.pass, doubts: r.doubts, tired: r.tired, moved: r.moved, error: r.error, scorerPick: r.scorerPick ? { name: r.scorerPick.name } : null, scorePick: r.scorePick ? { label: r.scorePick.label } : null, outcomes: Object.fromEntries(r.outs.map(o => [o, { label: r.outcomes[o].label, proj: r.outcomes[o].proj, z: r.outcomes[o].z, raw: r.outcomes[o].raw, best: (m => m ? { n: m.e.n, t: m.e.t, hit: m.sc.hits[0]?.t || '', v: m.str?.v || 0 } : null)((r.outcomes[o].matches || []).filter(m => !m.sc.hits.every(h => h.late)).sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0))[0]) }])) }; } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
     ENG_W = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
     ENG_W.onmessage = e => { const q = ENG_Q.get(e.data.id); if (!q) return; ENG_Q.delete(e.data.id); e.data.err ? q.bad(new Error(e.data.err)) : q.ok(e.data.r); };
     ENG_W.onerror = () => { for (const q of ENG_Q.values()) q.bad(new Error('worker')); ENG_Q.clear(); ENG_W = false; };
@@ -12188,7 +12197,7 @@ function addNewDefaults(st) {
   st.events = st.events || []; for (const e of EVENTS_DEFAULT) if (/^(ig|pi)\d$/.test(e.id) && !st.events.some(x => x.id === e.id)) st.events.push({ ...e });
   st.library = st.library || []; for (const w of ['Ignatius of Loyola', 'Loyola', 'Pi Day', 'Three point one four']) if (!st.library.some(x => x.toLowerCase() === w.toLowerCase())) st.library.push(w);
 }
-const engineSettings = official => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, library: libUsed(st), draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.ruleConf !== false ? ruleWeights(S.game.date, official === true) : {}, temp: st.tune === true ? CAL.T : 2.5, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: (st.seasonStarts || {})[S.game.sport] || [],
+const engineSettings = official => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, patSide: ptLead(S.game), library: libUsed(st), draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.ruleConf !== false ? ruleWeights(S.game.date, official === true) : {}, temp: st.tune === true ? CAL.T : 2.5, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: (st.seasonStarts || {})[S.game.sport] || [],
   events: st.useEvents ? (st.events || []).filter(e => e.on !== false && (st.evGroups || {})[e.group] !== false) : [] }; };
 const ready = () => S.game.home.name && S.game.away.name;
 function run() {
@@ -13234,7 +13243,7 @@ function cfgFor(g) {
 }
 function btSettings(g, trials, tuned, starts) {
   const c = cfgFor(g), st = S.set;
-  return { ...st, library: libUsed(st), bt: null, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: [...((st.seasonStarts || {})[g.sport] || []), ...(starts || [])], draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: tuned ? ruleWeights(g.date) : {}, temp: tuned ? CAL.T : 2.5, trials,
+  return { ...st, patSide: ptLead(g), library: libUsed(st), bt: null, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: [...((st.seasonStarts || {})[g.sport] || []), ...(starts || [])], draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: tuned ? ruleWeights(g.date) : {}, temp: tuned ? CAL.T : 2.5, trials,
     events: st.useEvents ? (st.events || []).filter(e => e.on !== false && (st.evGroups || {})[e.group] !== false) : [] };
 }
 function btRow(m, R) {
@@ -13932,6 +13941,7 @@ function renderSettings() {
       ${sel('peakW', 'Peak links', [[0, 'Marked only'], [1, 'Count twice (default)'], [2, 'Count three times']], st.peakW ?? 1)}</div>
     ${flags([
     ['tiredPass', 'Rested team first', 'NHL: when only the leader played yesterday, the pick moves to the rested team'],
+    ['patLead', 'Patterns lead', 'NHL: the pick goes to the side most patterns point to; only the rested team comes first'],
     ['lateCA', 'Coach and arena last', 'They count half, after records, team names and points'],
     ['scoresOn', 'Score decode', 'Read a final score'],
     ['affinity', 'Own-name bonus', 'A team’s names count more for itself'],
@@ -14675,7 +14685,7 @@ function dxVerdictHTML(R, c) {
 function dxChecks(R) {
   const top = R.outcomes[R.ranked[0]], x = R.outcomes[R.lean || R.ranked[0]], nx = R.outcomes[R.outs.length > 1 ? R.ranked.find(k => R.outcomes[k] !== x) : R.ranked[0]], ncr = noClearRead(), out = [], add = (k, v) => out.push([k, v]);
   if (R.saved) add('Saved pick', 'from before kickoff; later rule changes do not move it');
-  if (R.doubts?.length) add(R.tired ? 'Rested team' : R.lean ? 'Close call' : 'Pass', esc(R.tired ? R.doubts[0] : R.doubts.join(', ')));
+  if (R.doubts?.length) add(R.tired ? 'Rested team' : R.moved ? 'Patterns' : R.lean ? 'Close call' : 'Pass', esc(R.moved ? R.doubts[0] : R.doubts.join(', ')));
   if (R.outcomes.draw && R.outcomes.draw.proj > top.proj) add('Draw', `needs a ${S.set.drawGap ?? 10}-point lead`);
   if (ncr && R.lean) add('No clear read', `${esc(ncr)}. The pick itself is unchanged`);
   if (nx && nx !== x) add('Numbers linked', `${esc(x.label)} ${x.matched} of ${x.total}, ${esc(nx.label)} ${nx.matched} of ${nx.total}`);
@@ -14745,7 +14755,7 @@ function dxPastStat(X) {
   return { any: feats.length > 0, me, top: labRate(feats.filter(f => { const s = labSit(f); return s.side === me.side && s.split === me.split && s.lean === me.lean; }), f => f.top) };
 }
 function dxPastHTML(R) {
-  if (R.tired) return ''; // past games are sorted by the leader, and here the pick is the other team
+  if (R.moved) return ''; // past games are sorted by the leader, and here the pick is the other team
   const P = dxPastStat(R), box = h => `<aside class="dx-past"><h3>Similar past games</h3>${h}</aside>`;
   if (!P) return box('<div class="skel" aria-hidden="true"><i></i><i></i></div>');
   if (!P.any) return ''; if (!P.top.n) return box('<p class="ps-none">None yet</p>');
@@ -15616,7 +15626,7 @@ function tmWhy(el) {
     ${row('One source on several numbers', x => tmN(x.web || 0))}${O.some(([, x]) => x.peak) ? row('Peak links, counted again', x => tmN(x.peak || 0)) : ''}
     ${row('Total strength', (x, v, o) => tmN(mix[k.indexOf(o)]), 'sum')}${row('What chance alone gives', x => tmN(x.mu))}${row('Above chance', x => `${x.C >= x.mu ? '+' : ''}${x.mu > 0 ? Math.round((x.C / x.mu - 1) * 100) : 0}%`)}
     ${row('Share', x => pc(x.proj), 'sum')}</tbody></table></div>
-    <h3>${decNow().lean ? `Pick: ${esc(decNow().outcomes[decNow().lean].label)}` : 'Pass'}</h3><p class="tm-note">${decNow().doubts?.length ? `${decNow().tired ? '' : 'Close call: '}${esc(decNow().doubts.join(', '))}.` : 'It is ahead on every check the decode makes.'}</p>
+    <h3>${decNow().lean ? `Pick: ${esc(decNow().outcomes[decNow().lean].label)}` : 'Pass'}</h3><p class="tm-note">${decNow().doubts?.length ? `${decNow().moved ? '' : 'Close call: '}${esc(decNow().doubts.join(', '))}.` : 'It is ahead on every check the decode makes.'}</p>
     ${O.map(([o, x]) => `<h3 style="color:${OC[o]}">${esc(x.label)}: top 7 links</h3><div class="tm-tw"><table class="tm-t"><tbody>${mByPts(x.matches || []).filter(m => mPts(m) > 0).slice(0, 7).map(m => `<tr><td class="r">${tmN(mPts(m))}</td><td><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 2).map(dxHit).join('<br>')}</small></td></tr>`).join('')}</tbody></table></div>`).join('')}</div>`;
 }
 
@@ -15675,7 +15685,7 @@ function tmBars(X, busy) {
   if (!el.children.length || el.dataset.n !== decNow().outs.join()) { el.dataset.n = decNow().outs.join(); el.innerHTML = decNow().outs.map(o => `<div class="tm-bar" data-o="${o}" style="--c:${OC[o]};--w:${decNow().outcomes[o].proj}"><span>${esc(decNow().outcomes[o].label)}</span><span><b></b><em></em></span><i></i></div>`).join('') + '<p></p>'; }
   if (busy) { el.querySelector('p').textContent = 'Decoding again…'; return; }
   for (const o of decNow().outs) { const b = el.querySelector(`[data-o="${o}"]`), was = decNow().outcomes[o].proj, now = Y.outcomes[o].proj, d = Math.round(now * 100) - Math.round(was * 100); b.style.setProperty('--w', now); b.querySelector('b').textContent = pc(now); b.querySelector('em').textContent = X ? (d ? `${d > 0 ? '+' : ''}${d}, was ${pc(was)}` : 'no change') : ''; }
-  el.querySelector('p').textContent = `Pick: ${decNow().outcomes[Y.lean || top].label}${Y.doubts?.length ? `. ${Y.tired ? '' : 'Close call: '}${Y.doubts.join(', ')}` : ''}`;
+  el.querySelector('p').textContent = `Pick: ${decNow().outcomes[Y.lean || top].label}${Y.doubts?.length ? `. ${Y.moved ? '' : 'Close call: '}${Y.doubts.join(', ')}` : ''}`;
 }
 function tmRunTrial() {
   const gen = ++tmGen, r0 = R; if (!TM.off.size) { tmBars(null); return; }
@@ -15814,7 +15824,7 @@ const CS_STEPS = [
   ['Big stars pull harder', () => 'The more codes hit a number, the bigger its star. These are the strongest ones for each result.'],
   ['Luck is taken away', () => 'The dust ring is what random numbers would give. Only the light that reaches past the ring counts.'],
   ['The brighter side pulls the comet', () => 'More light past the ring means more pull. The closer the comet, the higher the percentage.'],
-  ['The leader is the pick', () => { const g = CS.gates.find(x => !x.ok), n = csName(decNow().ranked[0]); return decNow().tired ? `${csName(decNow().tired)} is ahead but played yesterday. ${n} is rested, so the pick goes to ${n}.` : g ? `${n} is ahead, so that is the pick. But the comet stops at “${g.l}”, which makes it a close call.` : `The comet gets through every gate, so the pick is a clear one: ${decNow().lean === 'draw' ? 'a draw' : `${n} to win`}.`; }],
+  ['The leader is the pick', () => { const g = CS.gates.find(x => !x.ok), n = csName(decNow().ranked[0]); return decNow().tired ? `${csName(decNow().tired)} is ahead but played yesterday. ${n} is rested, so the pick goes to ${n}.` : decNow().moved ? `${csName(decNow().moved)} is ahead, but the patterns point to ${n}, so the pick goes to ${n}.` : g ? `${n} is ahead, so that is the pick. But the comet stops at “${g.l}”, which makes it a close call.` : `The comet gets through every gate, so the pick is a clear one: ${decNow().lean === 'draw' ? 'a draw' : `${n} to win`}.`; }],
   ['What holds it up', () => { const T = csTrialRows(), n = csName(decNow().ranked[0]); if (!T) return 'Decoding the match again, leaving out one thing at a time.'; if (!T.length) return `Nothing here weakens ${n} when it is left out.`; const b = T.find(x => decNow().lean && x.lean !== decNow().lean); return b ? `Leave out ${b.l.toLowerCase().replace('ot/so', 'OT/SO')} and the pick changes. These are the things ${n} leans on most.` : `These are the things ${n} leans on most.${decNow().lean ? ' Without any one of them it is still the pick.' : ''}`; }]];
 
 function csView(el) {
@@ -16343,18 +16353,25 @@ function ptFind(g) {
 }
 // the side most of them point to ('' when they are split)
 const ptSide = L => { const d = L.reduce((s, x) => s + (x.to === 'home' ? 1 : -1), 0); return d > 0 ? 'home' : d < 0 ? 'away' : ''; };
-// the live trial: finished games after the patterns were learnt
+// the side that leads the pick. Only for matches after the patterns were learnt: earlier ones taught them, so there they would "predict" what they saw
+const ptLead = g => typeof PATTERNS === 'object' && g?.date > PATTERNS.since ? ptSide(ptFind(g)) : '';
+// the live record: finished games after the patterns were learnt
 let PT_TRIAL = null;
 function ptTrial() {
   if (PT_TRIAL) return PT_TRIAL; const res = new Map((typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS : []).map(r => [r.id, r])); let n = 0, k = 0;
   for (const p of PRESETS) { const r = res.get(p.id), g = p.game; if (!r || g.date <= PATTERNS.since || !PATTERNS[g.sport]) continue; const s = ptSide(ptFind(g)); if (s) { n++; k += s === (r.h > r.a ? 'home' : 'away'); } }
   return PT_TRIAL = { n, k };
 }
+function ptNote(to) {
+  const g = S.game, y = GE.playedYesterday(g), o = to === 'home' ? 'away' : 'home';
+  if (g.date <= PATTERNS.since) return 'This match helped teach the pattern, so it proves nothing here.';
+  return !to ? 'They are split, so the pick stays with the links.' : R.lean === to ? 'The pick follows the patterns.' : y[to] && !y[o] ? 'The pick stays with the rested team, which comes first.' : R.saved ? 'The pick was saved before patterns counted.' : 'Patterns are off in Settings.';
+}
 function patternsHTML() {
   const g = S.game, L = ptFind(g); if (!L.length) return ''; const to = ptSide(L), T = ptTrial();
   return `<section class="pt" aria-label="Patterns"><h2>Pattern recognised</h2><p>${to ? `Points to <b style="--c:${OC[to]}">${esc(g[to].name)}</b>` : 'Points both ways'}</p>
     <ul>${L.slice(0, 3).map(x => `<li>${x.t.map(s => `<div><span class="sg-n num">${s.n}</span><b>${esc(s.who)}: ${esc(s.t)}</b></div>`).join('')}<small>Came true in ${x.k} of ${x.n} past games.</small></li>`).join('')}</ul>
-    <p>${g.date <= PATTERNS.since ? 'This match helped teach the pattern, so it proves nothing here.' : 'On trial, so it doesn’t change the pick.'}${T.n ? ` Right in ${T.k} of ${T.n} games so far.` : ''}</p></section>`;
+    <p>${ptNote(to)}${T.n ? ` Right in ${T.k} of ${T.n} games so far.` : ''}</p></section>`;
 }
 ;
 /* js/app/anchors.js */
@@ -16676,12 +16693,12 @@ function dkMain() {
   const bar = proj('home') == null ? '' : `<div class="dk-bar" role="img" aria-label="${esc(order.map(o => `${name(o)} ${pc(proj(o))}`).join(', '))}">${order.map(o => `<i style="flex:${proj(o)};background:var(--${o})"></i>`).join('')}</div>${outs.includes('draw') ? `<p class="dk-draw">Draw ${pc(proj('draw'))}</p>` : ''}`;
   const won = r?.fin && pk ? dkWon(r, pk.F) : null, over = won && lean ? (won === lean ? '<span class="ok">Right</span>' : '<span class="no">Missed</span>') : '';
   const head = !top ? '' : lean ? `Pick: ${esc(name(lean))} ${over}` : 'Pass';
-  const why = [lean && outs.includes('draw') && lean !== 'draw' && proj('draw') > proj(lean) ? `Close call: the draw has ${pc(proj('draw'))}, but needs a 10-point lead to be the pick.` : X?.tired ? `${X.doubts[0]}.` : X?.doubts?.length && (lean ? `Close call: ${X.doubts[0]}.` : cap(X.doubts.join(', ')) + '.'),
+  const why = [lean && outs.includes('draw') && lean !== 'draw' && proj('draw') > proj(lean) ? `Close call: the draw has ${pc(proj('draw'))}, but needs a 10-point lead to be the pick.` : X?.moved ? `${cap(X.doubts[0])}.` : X?.doubts?.length && (lean ? `Close call: ${X.doubts[0]}.` : cap(X.doubts.join(', ')) + '.'),
     lean && isFootball(sp) && 'Football picks are on trial: they have not beaten guessing yet.'].filter(Boolean).join(' ');
   const main = `<div class="dk-vs">${tm('home')}<div class="dk-mid">${mid}</div>${tm('away')}</div>${bar}<div class="dk-pick"><h2>${head}</h2>${why ? `<p>${esc(why)}</p>` : ''}</div>`;
   if (!X) { el.innerHTML = `<section class="dk-p">${main}<div class="skel" aria-label="Decoding"><i></i><i></i><i></i></div></section><aside class="dk-p"><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></aside>`; return; }
   el.innerHTML = dkWith(() => {
-    const c = cfg(), s = X.scorerPick, opp = X.ranked.find(o => o !== top), past = X.tired ? null : dxPastStat(X), sw = isFootball(sp) || sp === 'nhl' ? swRead(p.id) : null, mn = moneyOn(top);
+    const c = cfg(), s = X.scorerPick, opp = X.ranked.find(o => o !== top), past = X.moved ? null : dxPastStat(X), sw = isFootball(sp) || sp === 'nhl' ? swRead(p.id) : null, mn = moneyOn(top);
     const kv = [X.scorePick && ['Predicted score', esc(X.scorePick.label)], past?.top.n && ['Similar games won', `${pc(past.top.k / past.top.n)} of ${past.top.n.toLocaleString()}`], mn != null && [`Money on ${esc(name(top))}`, mn + '%'],
       sw?.sure && ['Strong winner', `${esc(name(sw.top))}, ${Math.round(sw.share * 100)}%`]].filter(Boolean);
     const L = dkLinks(top, 4), A = opp && dkLinks(opp, 2);
@@ -16850,9 +16867,10 @@ function lockR(X, g) { // the decode of g with its saved pick in place of a new 
   const outcomes = {}; for (const o of X.outs) outcomes[o] = { ...X.outcomes[o], proj: v.proj[o], z: v.z?.[o] ?? X.outcomes[o].z };
   const top = pickTop(v, 10), ranked = [top, ...X.outs.filter(o => o !== top).sort((a, b) => v.proj[b] - v.proj[a])];
   const gap = ranked.length > 1 ? (v.proj[top] - v.proj[ranked[1]]) * 100 : 0, lean = v.lean || null;
-  const tired = lean && v.pass === false && g.sport === 'nhl' ? X.outs.find(o => o !== lean && v.proj[o] > v.proj[lean]) || null : null; // the pick went to the rested team
-  const doubts = tired ? [`${g[tired].name} played yesterday, so the pick goes to the rested team`] : lean ? [] : [gap < 10 ? 'share lead under 10 points' : 'it did not pass every check before kickoff']; // saved as a Pass before 27 Dec 2026: stays one
-  return { ...X, outcomes, ranked, gap, lean, clear: null, tired, pass: !lean, doubts, saved: true, now: X,
+  const moved = lean && v.pass === false && g.sport === 'nhl' ? X.outs.find(o => o !== lean && v.proj[o] > v.proj[lean]) || null : null; // the pick went to the rested team or to the patterns' side
+  const y = GE.playedYesterday(g), tired = moved && y[moved] && !y[lean] ? moved : null;
+  const doubts = tired ? [`${g[tired].name} played yesterday, so the pick goes to the rested team`] : moved ? [`the patterns point to ${g[lean].name}, so the pick goes there`] : lean ? [] : [gap < 10 ? 'share lead under 10 points' : 'it did not pass every check before kickoff']; // saved as a Pass before 27 Dec 2026: stays one
+  return { ...X, outcomes, ranked, gap, lean, clear: null, tired, moved, pass: !lean, doubts, saved: true, now: X,
     scorePick: v.scorePick ? (X.scoresAll || []).find(s => s.label === v.scorePick) || { label: v.scorePick } : null,
     scorerPick: v.scorer ? (X.scorers || []).find(s => s.name === v.scorer) || null : null };
 }

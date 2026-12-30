@@ -49,16 +49,23 @@ function ptFind(g) {
 }
 // the side most of them point to ('' when they are split)
 const ptSide = L => { const d = L.reduce((s, x) => s + (x.to === 'home' ? 1 : -1), 0); return d > 0 ? 'home' : d < 0 ? 'away' : ''; };
-// the live trial: finished games after the patterns were learnt
+// the side that leads the pick. Only for matches after the patterns were learnt: earlier ones taught them, so there they would "predict" what they saw
+const ptLead = g => typeof PATTERNS === 'object' && g?.date > PATTERNS.since ? ptSide(ptFind(g)) : '';
+// the live record: finished games after the patterns were learnt
 let PT_TRIAL = null;
 function ptTrial() {
   if (PT_TRIAL) return PT_TRIAL; const res = new Map((typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS : []).map(r => [r.id, r])); let n = 0, k = 0;
   for (const p of PRESETS) { const r = res.get(p.id), g = p.game; if (!r || g.date <= PATTERNS.since || !PATTERNS[g.sport]) continue; const s = ptSide(ptFind(g)); if (s) { n++; k += s === (r.h > r.a ? 'home' : 'away'); } }
   return PT_TRIAL = { n, k };
 }
+function ptNote(to) {
+  const g = S.game, y = GE.playedYesterday(g), o = to === 'home' ? 'away' : 'home';
+  if (g.date <= PATTERNS.since) return 'This match helped teach the pattern, so it proves nothing here.';
+  return !to ? 'They are split, so the pick stays with the links.' : R.lean === to ? 'The pick follows the patterns.' : y[to] && !y[o] ? 'The pick stays with the rested team, which comes first.' : R.saved ? 'The pick was saved before patterns counted.' : 'Patterns are off in Settings.';
+}
 function patternsHTML() {
   const g = S.game, L = ptFind(g); if (!L.length) return ''; const to = ptSide(L), T = ptTrial();
   return `<section class="pt" aria-label="Patterns"><h2>Pattern recognised</h2><p>${to ? `Points to <b style="--c:${OC[to]}">${esc(g[to].name)}</b>` : 'Points both ways'}</p>
     <ul>${L.slice(0, 3).map(x => `<li>${x.t.map(s => `<div><span class="sg-n num">${s.n}</span><b>${esc(s.who)}: ${esc(s.t)}</b></div>`).join('')}<small>Came true in ${x.k} of ${x.n} past games.</small></li>`).join('')}</ul>
-    <p>${g.date <= PATTERNS.since ? 'This match helped teach the pattern, so it proves nothing here.' : 'On trial, so it doesn’t change the pick.'}${T.n ? ` Right in ${T.k} of ${T.n} games so far.` : ''}</p></section>`;
+    <p>${ptNote(to)}${T.n ? ` Right in ${T.k} of ${T.n} games so far.` : ''}</p></section>`;
 }

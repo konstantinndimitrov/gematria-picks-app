@@ -792,11 +792,14 @@ function analyze(g, s) {
   // three NHL seasons such a leader was right 42% of the time (174 of 410), the rested team 58%
   const ty = s.tiredPass !== false ? playedYesterday(g) : null, tp = ranked[0], op = tp === 'home' ? 'away' : 'home';
   const tired = ty && ty[tp] && !ty[op] && outs.includes(op) ? tp : null; if (tired) { ranked.splice(ranked.indexOf(op), 1); ranked.unshift(op); }
+  /* patterns next (since 30 Dec 2026, the user's choice): the side most of the match's patterns point to is the pick (s.patSide, NHL), whoever
+     leads the links. Only the rested team stands above them: over three seasons it beat the patterns in 69 of 126 games where they disagreed */
+  const pt = s.patLead !== false && s.patSide, turned = pt && !tired && pt !== tp && outs.includes(pt) && !(ty && ty[pt] && !ty[tp]) ? tp : null; if (turned) { ranked.splice(ranked.indexOf(pt), 1); ranked.unshift(pt); }
   const gap = ranked.length > 1 ? (outcomes[ranked[0]].proj - outcomes[ranked[1]].proj) * 100 : 0;
   const topO = outcomes[ranked[0]];
   /* differential scoring: every result has its own weighted total (C) and its own chance level (mu, the same records with random
      nearby numbers), so home, draw and away compare fairly although they hold different numbers of records. The
-     leading result, or the rested team, is always the pick (since 27 Dec 2026 there is no Pass); the checks it fails are kept as its doubts, and a
+     leading result, the rested team or the patterns' side, is always the pick (since 27 Dec 2026 there is no Pass); the checks it fails are kept as its doubts, and a
      pick without any is a clear one. */
   for (const o of outs) {
     const O = outcomes[o]; O.wsum = O.C; O.lift = O.mu > 0 ? O.C / O.mu : 1;
@@ -810,7 +813,7 @@ function analyze(g, s) {
     }
   }
   const nextLift = Math.max(...outs.filter(o => o !== ranked[0]).map(o => outcomes[o].lift)), margin = topO && nextLift > 0 ? (topO.lift / nextLift - 1) * 100 : 0;
-  const doubts = tired ? [`${g[tired].name} played yesterday, so the pick goes to the rested team`] : [];
+  const doubts = tired ? [`${g[tired].name} played yesterday, so the pick goes to the rested team`] : turned ? [`the patterns point to ${g[ranked[0]].name}, so the pick goes there`] : [];
   if (topO?.entries.length) {
     if (gap < (s.leanGap ?? 10)) doubts.push(`share lead under ${s.leanGap ?? 10} points`);
     if (topO.z < (s.minZ ?? 1)) doubts.push('links no stronger than chance');
@@ -920,7 +923,7 @@ function analyze(g, s) {
   }
   keyNums.sort((x, y) => y.w - x.w || x.n - y.n);
   for (const o of outs) outcomes[o].keys = keyNums.filter(k => k.outs.length === 1 && k.outs[0] === o).length;
-  return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, clear, tired, pass: false, doubts, margin, gap, peaks, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
+  return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, clear, tired, moved: tired || turned, pass: false, doubts, margin, gap, peaks, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
     ruler, weekday: wd, dateLabel: fmt(gt), doy: dy, left };
 }
 
@@ -1500,7 +1503,7 @@ const FIRST_PHRASES = ['First goal', 'First goal of the game', 'First Goal Score
 /* js/app/state.js */
 /* Default settings and app state */
 const DEF_SET = { birthLinks: true, nameTrans: true, playerWide: true, playerSpans: true, tune: false, strengthMix: true, composites: true, goalPhrases: true, primeChain: true, teamUsesPlayers: false, teamUsesCoaches: true, useEvents: true, events: EVENTS_DEFAULT.map(e => ({ ...e })), evGroups: {}, chains: true, scoresOn: true, figurate: false, perm: false, ciphers: { ord: true, red: true, rev: true, rred: true }, cats: {}, hops: 1, concat: true, dropZeros: true, digitSum: false, mirror: false, inclusive: false, minNum: 8, margin: 2, scorerMargin: 2, learn: true, useLib: true, affinity: true, leanGap: 10, drawGap: 10, minZ: 1, scorerZ: 1.5, library: LIB_DEFAULT.slice(), nameForms: true, nameDay: true, twins: true, stories: true, myThemes: [], linkWeight: 0.75, peakW: 1, formDays: 45, clubsOn: true, clubs: JSON.parse(JSON.stringify(CLUBS_DEFAULT)), famous: FAMOUS_DEFAULT.map(f => ({ ...f })), seasonStarts: JSON.parse(JSON.stringify(SEASON_STARTS)), satMin: 300,
-  ruleConf: true, rarity: true, twoCiphers: true, tiredPass: true, lateCA: true, passMargin: 10, evDecay: true, spanTiers: true, skipGeneric: true, libKeep: [] };
+  ruleConf: true, rarity: true, twoCiphers: true, tiredPass: true, patLead: true, lateCA: true, passMargin: 10, evDecay: true, spanTiers: true, skipGeneric: true, libKeep: [] };
 const DEF_DC = { a: '', b: '', units: { d: true }, incl: false };
 
 let S = { game: blank('epl'), set: clone(DEF_SET), picks: [], dc: clone(DEF_DC) };

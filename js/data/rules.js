@@ -1,7 +1,7 @@
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 6,
+ "v": 7,
  "log": [
   {
    "v": 1,
@@ -50,6 +50,15 @@ const RULES = {
    "what": "The Sun and Moon no longer count: signs, phases, lunations, lunar and sidereal months, and the Sun and Moon as rulers of Sunday and Monday",
    "test": "NOT RUN",
    "why": "The user asked for it, without a test on past seasons"
+  },
+  {
+   "v": 7,
+   "date": "2026-12-30",
+   "what": "NHL: the side most of the match's patterns point to is the pick, ahead of the links; only the rested team comes first",
+   "test": "NO PROOF",
+   "won": 203,
+   "lost": 196,
+   "why": "The user asked for it. Tested with patterns learnt only from earlier seasons: 399 picks changed in 2024-25 and 2025-26, 203 won back and 196 lost. The past-season rule test cannot judge it, because those seasons taught the patterns, so ptLead skips them"
   }
  ]
 };
