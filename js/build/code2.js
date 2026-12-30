@@ -293,7 +293,10 @@ const TRACK_RESULTS = [
   {"id": "montreal-canadiens-columbus-blue-jackets-2026-12-29", "h": 3, "a": 4, "scorers": ["Kent Johnson", "Charlie Coyle", "Cole Caufield", "Ivan Provorov", "Alexandre Carrier", "Jack Williams", "Lane Hutson"]},
   {"id": "new-york-rangers-detroit-red-wings-2026-12-29", "h": 5, "a": 4, "scorers": ["Vladimir Tarasenko", "Vladislav Gavrikov", "Ben Chiarot", "Pavel Dorofeyev", "Alexis Lafrenière", "Nate Danielson", "Alex DeBrincat", "Justin Faulk"]},
   {"id": "ottawa-senators-dallas-stars-2026-12-29", "h": 5, "a": 2, "scorers": ["Shane Pinto", "Andre Burakovsky", "Tim Stützle", "Wyatt Johnston", "Claude Giroux", "Hayden Hodgson"]},
-  {"id": "pittsburgh-penguins-carolina-hurricanes-2026-12-29", "h": 4, "a": 7, "scorers": ["Ville Koivunen", "Alexander Nikishin", "William Carrier", "Seth Jarvis", "Sidney Crosby", "K'Andre Miller", "Tommy Novak", "Taylor Hall", "Andrei Svechnikov"]}
+  {"id": "pittsburgh-penguins-carolina-hurricanes-2026-12-29", "h": 4, "a": 7, "scorers": ["Ville Koivunen", "Alexander Nikishin", "William Carrier", "Seth Jarvis", "Sidney Crosby", "K'Andre Miller", "Tommy Novak", "Taylor Hall", "Andrei Svechnikov"]},
+  {"id": "memphis-grizzlies-san-antonio-spurs-2026-12-29", "h": 104, "a": 123, "scorers": ["Victor Wembanyama"]},
+  {"id": "oklahoma-city-thunder-milwaukee-bucks-2026-12-29", "h": 116, "a": 104, "scorers": ["Shai Gilgeous-Alexander"]},
+  {"id": "tampa-bay-lightning-nashville-predators-2026-12-29", "h": 4, "a": 5, "scorers": ["Lucas Mercuri", "Alexander Kerfoot", "Scott Sabourin", "Brayden Point", "Jayden Struble", "Steven Stamkos", "Filip Forsberg"]}
 ];
 ;
 /* js/data/strong.js */
