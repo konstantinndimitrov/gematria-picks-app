@@ -7500,6 +7500,59 @@ const OFFICIAL = {
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T02:00:00.000Z"
  },
+ "phoenix-suns-philadelphia-76ers-2026-12-30": {
+  "v": 5,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Phoenix Suns win",
+   "away": "Philadelphia 76ers win"
+  },
+  "proj": {
+   "home": 0.279,
+   "away": 0.721
+  },
+  "gap": 10,
+  "z": {
+   "home": -1.084,
+   "away": 1.292
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "phrase",
+    "teamdate",
+    "ev_s911",
+    "ev_trag",
+    "ev_hol",
+    "season"
+   ],
+   "home": [
+    "lib",
+    "datec",
+    "num",
+    "bday",
+    "chain",
+    "ev_soc",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "ev_sport",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Miles Bridges",
+  "solid": [],
+  "at": "2026-12-30T05:31:24Z",
+  "kick": "2026-12-31T02:00:00.000Z"
+ },
  "pittsburgh-penguins-buffalo-sabres-2026-12-22": {
   "outs": [
    "home",
@@ -9172,6 +9225,61 @@ const OFFICIAL = {
   ],
   "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-20T03:00:00.000Z"
+ },
+ "vancouver-canucks-seattle-kraken-2026-12-30": {
+  "v": 5,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Vancouver Canucks win",
+   "away": "Seattle Kraken win"
+  },
+  "proj": {
+   "home": 0.717,
+   "away": 0.283
+  },
+  "gap": 10,
+  "z": {
+   "home": 2.434,
+   "away": 0.113
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "datec",
+    "sky",
+    "phrase",
+    "doy",
+    "ev_soc",
+    "ev_s911",
+    "ev_pi",
+    "ev_moon",
+    "ev_trag"
+   ],
+   "home": [
+    "name",
+    "lib",
+    "num",
+    "teamdate",
+    "age",
+    "chain",
+    "ev_pap",
+    "ev_ecl",
+    "ev_hist",
+    "ev_sport",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": "5-2",
+  "scorer": "Matty Beniers",
+  "solid": [],
+  "at": "2026-12-30T05:31:24Z",
+  "kick": "2026-12-31T02:30:00.000Z"
  },
  "vancouver-canucks-utah-mammoth-2026-12-21": {
   "outs": [
