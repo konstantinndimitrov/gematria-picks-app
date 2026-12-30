@@ -56,6 +56,17 @@
 },
 "lean": "home",
 "pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
+"proj": {
+"home": 0.422,
+"draw": 0.339,
+"away": 0.239
+},
+"lean": "home",
+"pass": false
 }
 ],
 "atlanta-hawks-chicago-bulls-2026-12-29": [
@@ -97,6 +108,16 @@
 "proj": {
 "home": 0.426,
 "away": 0.574
+},
+"lean": "away",
+"pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
+"proj": {
+"home": 0.377,
+"away": 0.623
 },
 "lean": "away",
 "pass": false
@@ -192,6 +213,16 @@
 },
 "lean": "away",
 "pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
+"proj": {
+"home": 0.5,
+"away": 0.5
+},
+"lean": "away",
+"pass": false
 }
 ],
 "cleveland-cavaliers-washington-wizards-2026-12-27": [
@@ -263,6 +294,17 @@
 },
 "lean": "draw",
 "pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
+"proj": {
+"home": 0.193,
+"draw": 0.467,
+"away": 0.34
+},
+"lean": "draw",
+"pass": false
 }
 ],
 "crystal-palace-arsenal-2026-12-27": [
@@ -304,6 +346,17 @@
 {
 "v": 7,
 "at": "2026-12-30T14:36:53Z",
+"proj": {
+"home": 0.203,
+"draw": 0.225,
+"away": 0.572
+},
+"lean": "away",
+"pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
 "proj": {
 "home": 0.203,
 "draw": 0.225,
@@ -367,6 +420,16 @@
 },
 "lean": "home",
 "pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
+"proj": {
+"home": 0.635,
+"away": 0.365
+},
+"lean": "home",
+"pass": false
 }
 ],
 "detroit-pistons-portland-trail-blazers-2026-12-27": [
@@ -411,6 +474,16 @@
 },
 "lean": "away",
 "pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
+"proj": {
+"home": 0.399,
+"away": 0.601
+},
+"lean": "away",
+"pass": false
 }
 ],
 "fulham-arsenal-2026-12-30": [
@@ -439,6 +512,17 @@
 {
 "v": 7,
 "at": "2026-12-30T14:36:53Z",
+"proj": {
+"home": 0.428,
+"draw": 0.221,
+"away": 0.351
+},
+"lean": "home",
+"pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
 "proj": {
 "home": 0.428,
 "draw": 0.221,
@@ -487,6 +571,16 @@
 "proj": {
 "home": 0.596,
 "away": 0.404
+},
+"lean": "home",
+"pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
+"proj": {
+"home": 0.597,
+"away": 0.403
 },
 "lean": "home",
 "pass": false
@@ -561,6 +655,17 @@
 },
 "lean": "away",
 "pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
+"proj": {
+"home": 0.315,
+"draw": 0.319,
+"away": 0.366
+},
+"lean": "away",
+"pass": false
 }
 ],
 "la-clippers-philadelphia-76ers-2026-12-27": [
@@ -602,6 +707,16 @@
 "proj": {
 "home": 0.635,
 "away": 0.365
+},
+"lean": "home",
+"pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
+"proj": {
+"home": 0.62,
+"away": 0.38
 },
 "lean": "home",
 "pass": false
@@ -669,6 +784,17 @@
 {
 "v": 7,
 "at": "2026-12-30T14:36:53Z",
+"proj": {
+"home": 0.381,
+"draw": 0.258,
+"away": 0.361
+},
+"lean": "home",
+"pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
 "proj": {
 "home": 0.381,
 "draw": 0.258,
@@ -812,6 +938,16 @@
 },
 "lean": "away",
 "pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
+"proj": {
+"home": 0.246,
+"away": 0.754
+},
+"lean": "away",
+"pass": false
 }
 ],
 "new-york-knicks-brooklyn-nets-2026-12-27": [
@@ -876,6 +1012,17 @@
 {
 "v": 7,
 "at": "2026-12-30T14:36:53Z",
+"proj": {
+"home": 0.274,
+"draw": 0.356,
+"away": 0.37
+},
+"lean": "away",
+"pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
 "proj": {
 "home": 0.274,
 "draw": 0.356,
@@ -948,6 +1095,16 @@
 "proj": {
 "home": 0.277,
 "away": 0.723
+},
+"lean": "away",
+"pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
+"proj": {
+"home": 0.24,
+"away": 0.76
 },
 "lean": "away",
 "pass": false
@@ -1079,6 +1236,16 @@
 },
 "lean": "away",
 "pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
+"proj": {
+"home": 0.39,
+"away": 0.61
+},
+"lean": "away",
+"pass": false
 }
 ],
 "utah-jazz-new-york-knicks-2026-12-30": [
@@ -1108,6 +1275,16 @@
 "proj": {
 "home": 0.459,
 "away": 0.541
+},
+"lean": "away",
+"pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
+"proj": {
+"home": 0.477,
+"away": 0.523
 },
 "lean": "away",
 "pass": false
@@ -1152,6 +1329,16 @@
 "proj": {
 "home": 0.717,
 "away": 0.283
+},
+"lean": "home",
+"pass": false
+},
+{
+"v": 8,
+"at": "2026-12-30T15:27:35Z",
+"proj": {
+"home": 0.697,
+"away": 0.303
 },
 "lean": "home",
 "pass": false

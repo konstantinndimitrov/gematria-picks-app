@@ -47,6 +47,7 @@ function renderSettings() {
     ['inclusive', 'Count the end day', 'Day spans include the match day']])}`)}
   ${group('scoring', 'Scoring', flags([
     ['ruleConf', 'Rule record', 'From 20 graded matches, rules that beat guessing count more, the rest less'],
+    ['numLearn', 'Numbers learn', 'From 10 finished games, numbers that beat guessing count more, the rest less'],
     ['rarity', 'Rare numbers', 'Common two-digit numbers count less, long ones more'],
     ['spanTiers', 'Span tiers', 'Days, then weeks, then months'],
     ['evDecay', 'Event age', 'Events within 90 days or on their exact anniversary count more'],

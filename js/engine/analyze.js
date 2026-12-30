@@ -497,6 +497,16 @@ function analyze(g, s) {
       if (v && v.length) O.pct = (v.filter(x => x < O.C).length + v.filter(x => x === O.C).length / 2) / v.length;
     }
   }
+  // numbers learn (since 30 Dec 2026, the user's choice): every link on a number counts more or less by that number's record in finished
+  // games (s.numW, js/app/number-record.js). The chance level stays as it was, so a number that keeps missing pulls its result down
+  if (s.numW) for (const o of outs) {
+    const O = outcomes[o]; let add = 0;
+    for (const m of O.matches) { const f = s.numW[m.e.n], v = m.str?.v || 0; if (!f || !v) continue; m.str = { ...m.str, v: v * f, numW: f }; add += v * (f - 1); }
+    if (!add) continue;
+    O.C += add; O.learned = add; O.matches.sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0));
+    const v = bvals[o]; O.z = O.sd > 0 ? (O.C - O.mu) / O.sd : 0;
+    if (v && v.length) O.pct = (v.filter(x => x < O.C).length + v.filter(x => x === O.C).length / 2) / v.length;
+  }
   // Peak links count in the decode (user's choice, 15 Dec 2026): the record a Peak link lands on counts again, times s.peakW
   const peaks = peakLinks({ outs, outcomes }, g), pW = s.peakW ?? 1;
   if (pW > 0) {
