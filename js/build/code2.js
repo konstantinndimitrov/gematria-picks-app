@@ -311,7 +311,9 @@ const TRACK_RESULTS = [
   {"id": "crystal-palace-bournemouth-2026-12-30", "h": 0, "a": 2, "scorers": ["David Brooks", "Justin Kluivert"]},
   {"id": "fulham-arsenal-2026-12-30", "h": 1, "a": 2, "scorers": ["Calvin Bassey", "Piero Hincapié", "Christos Tzolis"]},
   {"id": "manchester-united-sunderland-2026-12-30", "h": 2, "a": 0, "scorers": ["Marcus Rashford", "Bruno Fernandes"]},
-  {"id": "newcastle-nottingham-forest-2026-12-30", "h": 2, "a": 2, "scorers": ["Harvey Barnes", "Liam Delap", "Morgan Gibbs-White"]}
+  {"id": "newcastle-nottingham-forest-2026-12-30", "h": 2, "a": 2, "scorers": ["Harvey Barnes", "Liam Delap", "Morgan Gibbs-White"]},
+  {"id": "aston-villa-liverpool-2026-12-30", "h": 2, "a": 5, "scorers": ["Pau Torres", "John McGinn", "Trey Nyoni", "Alexis Mac Allister", "Federico Chiesa", "Lewis Koumas", "Florian Wirtz"]},
+  {"id": "ipswich-chelsea-2026-12-30", "h": 0, "a": 4, "scorers": ["Moisés Caicedo", "Morgan Rogers", "João Pedro"]}
 ];
 ;
 /* js/data/strong.js */
@@ -1588,6 +1590,7 @@ const MATCH_FACTS = {
 "aston-villa-crystal-palace-2026-12-05": {"goals": [["13", "away", "Jean-Philippe Mateta", 14, null], ["35", "away", "Yeremy Pino", 10, null], ["42", "away", "Jean-Philippe Mateta", 14, null], ["79", "home", "Alysson", 47, null], ["84", "home", "Brian Madjo", 39, null], ["90'+5", "home", "Ibrahim Mbaye", 19, null]]},
 "aston-villa-everton-2026-12-02": {"goals": [["7", "away", "Jake O'Brien", 15, null], ["60", "home", "Joao Gomes", 35, null], ["75", "home", "Brian Madjo", 39, null]]},
 "aston-villa-leeds-2026-12-26": {"goals": [["16", "home", "Nicolas Jackson", 11, null], ["28", "home", "Ilia Gruev (own goal)", 44, null]]},
+"aston-villa-liverpool-2026-12-30": {"goals": [["21", "home", "Pau Torres", 14, null], ["26", "home", "John McGinn", 7, null], ["45'+8", "away", "Trey Nyoni", 42, null], ["62", "away", "Alexis Mac Allister", 10, null], ["71", "away", "Federico Chiesa", 14, null], ["87", "away", "Lewis Koumas", 67, null], ["89", "away", "Florian Wirtz", 7, null]]},
 "atalanta-napoli-2026-12-20": {"goals": [["15", "away", "Rasmus Hjlund", 19, null], ["40", "home", "Franck Kessie", 19, null], ["45'+1", "away", "Scott McTominay", 8, null], ["65", "home", "Nikola Krstovic", 90, null]]},
 "athletic-club-real-betis-2026-12-21": {"goals": [["10", "away", "Nelson Deossa", 18, null], ["49", "home", "Robert Navarro", 23, null], ["66", "home", "Nico Williams", 10, null]]},
 "boston-bruins-edmonton-oilers-2026-12-30": {"no": 639},
@@ -1674,6 +1677,7 @@ const MATCH_FACTS = {
 "hull-tottenham-2026-12-14": {"goals": [["10", "home", "Antonin Kinsky (own goal)", 31, null], ["21", "home", "Oliver McBurnie", 9, null]]},
 "ipswich-aston-villa-2026-11-28": {"goals": [["16", "away", "Alysson", 47, null], ["18", "home", "Emersonn", 19, null], ["26", "away", "Joao Gomes", 35, null], ["56", "home", "Leif Davis", 3, null]]},
 "ipswich-brentford-2026-12-26": {"goals": []},
+"ipswich-chelsea-2026-12-30": {"goals": [["37", "away", "Moises Caicedo", 25, null], ["50", "away", "Moises Caicedo", 25, null], ["78", "away", "Morgan Rogers", 17, null], ["83", "away", "Joao Pedro", 9, null]]},
 "ipswich-newcastle-2026-12-12": {"goals": [["1", "away", "Matias Fernandez-Pardo", 20, null], ["7", "away", "Matias Fernandez-Pardo", 20, null], ["9", "away", "Dara O'Shea (own goal)", 26, null]]},
 "leeds-coventry-2026-11-28": {"goals": [["40", "home", "Dominic Calvert-Lewin", 9, null], ["45", "home", "Sean Longstaff", 8, null], ["66", "home", "Sean Longstaff", 8, null]]},
 "leeds-fulham-2026-12-19": {"goals": [["78", "home", "Dominic Calvert-Lewin", 9, null], ["86", "home", "Daniel James", 7, null], ["90'+2", "home", "Dominic Calvert-Lewin", 9, null]]},
@@ -16358,11 +16362,13 @@ const NUMBER_LEARN = [
 ["2026-12-29",3,[13,19,24,32,35],[8,11,12,14,18,21,34,48,52,57,104,113]],
 ["2026-12-29",3,[15,19,84],[10,21,27,40]],
 ["2026-12-29",3,[24,28,42],[11,14,17,23,26,33,36,41,67,108]],
+["2026-12-30",3,[13,24,1028],[14,16,23,26,35,68,98]],
 ["2026-12-30",3,[14,16,29,31],[9,11,13,22,26,45,58,77,105]],
 ["2026-12-30",3,[14,19,76,105],[9,12,15,25,34,48,113,145,439]],
 ["2026-12-30",3,[21,43],[10,18,19,25,34,48,235]],
 ["2026-12-30",3,[26,44,216],[16,23,24,34,35,93,181]],
-["2026-12-30",3,[29,51],[14,15,25,38,112,135,271]]
+["2026-12-30",3,[29,51],[14,15,25,38,112,135,271]],
+["2026-12-30",3,[9,13,51,74,93],[14,15,29,30,32]]
 ];
 ;
 /* js/app/patterns.js */

@@ -252,5 +252,7 @@ const TRACK_RESULTS = [
   {"id": "crystal-palace-bournemouth-2026-12-30", "h": 0, "a": 2, "scorers": ["David Brooks", "Justin Kluivert"]},
   {"id": "fulham-arsenal-2026-12-30", "h": 1, "a": 2, "scorers": ["Calvin Bassey", "Piero Hincapié", "Christos Tzolis"]},
   {"id": "manchester-united-sunderland-2026-12-30", "h": 2, "a": 0, "scorers": ["Marcus Rashford", "Bruno Fernandes"]},
-  {"id": "newcastle-nottingham-forest-2026-12-30", "h": 2, "a": 2, "scorers": ["Harvey Barnes", "Liam Delap", "Morgan Gibbs-White"]}
+  {"id": "newcastle-nottingham-forest-2026-12-30", "h": 2, "a": 2, "scorers": ["Harvey Barnes", "Liam Delap", "Morgan Gibbs-White"]},
+  {"id": "aston-villa-liverpool-2026-12-30", "h": 2, "a": 5, "scorers": ["Pau Torres", "John McGinn", "Trey Nyoni", "Alexis Mac Allister", "Federico Chiesa", "Lewis Koumas", "Florian Wirtz"]},
+  {"id": "ipswich-chelsea-2026-12-30", "h": 0, "a": 4, "scorers": ["Moisés Caicedo", "Morgan Rogers", "João Pedro"]}
 ];
