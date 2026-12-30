@@ -76,6 +76,7 @@ const OFFICIALS = {
 "new-york-islanders-boston-bruins-2026-12-22": [["Frederick L'Ecuyer", "Referee", 17], ["Alex Lepkowski", "Referee", 44], ["Anthony Lapointe", "Linesman", 63], ["Dan Kelly", "Linesman", 98]],
 "new-york-islanders-new-york-rangers-2026-12-20": [["Thomas John Luxmore", "Referee", 21], ["Mike Sullivan", "Referee", 47], ["Anthony Lapointe", "Linesman", 63], ["Matt MacPherson", "Linesman", 83]],
 "new-york-islanders-ottawa-senators-2026-12-27": [["Francois St-Laurent", "Referee", 8], ["Mitch Dunning", "Referee", 20], ["Shawn Oliver", "Linesman", 66], ["Mark Shewchyk", "Linesman", 92]],
+"new-york-islanders-washington-capitals-2026-12-30": [["Thomas John Luxmore", "Referee", 21], ["Stephen Hiff", "Referee", 33], ["Tommy Hughes", "Linesman", 65], ["Kilian McNamara", "Linesman", 93]],
 "new-york-rangers-columbus-blue-jackets-2026-12-13": [["Jean Hebert", "Referee", 15], ["Tom Chmielewski", "Referee", 18], ["Julien Fournier", "Linesman", 56], ["Ben O'Quinn", "Linesman", 91]],
 "new-york-rangers-detroit-red-wings-2026-12-29": [["Thomas John Luxmore", "Referee", 21], ["Beau Halkidis", "Referee", 22], ["Chris Martenet", "Linesman", 78], ["Mark Shewchyk", "Linesman", 92]],
 "new-york-rangers-nashville-predators-2026-12-18": [["Garrett Rank", "Referee", 7], ["Carter Sandlak", "Referee", 29], ["Scott Cherrey", "Linesman", 50], ["Shawn Oliver", "Linesman", 66]],
