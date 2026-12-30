@@ -110,11 +110,11 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Genoa league position",
-    "value": 14
+    "value": 13
    },
    {
     "label": "Udinese league position",
-    "value": 18
+    "value": 20
    },
    {
     "label": "Genoa points",
@@ -122,7 +122,7 @@ PRESETS.push({
    },
    {
     "label": "Udinese points",
-    "value": 12
+    "value": 9
    }
   ]
  }

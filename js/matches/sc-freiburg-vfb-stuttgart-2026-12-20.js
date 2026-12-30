@@ -130,15 +130,15 @@ PRESETS.push({
   "numbers": [
    {
     "label": "SC Freiburg league position",
-    "value": 2
+    "value": 4
    },
    {
     "label": "VfB Stuttgart league position",
-    "value": 13
+    "value": 11
    },
    {
     "label": "SC Freiburg points",
-    "value": 30
+    "value": 27
    },
    {
     "label": "VfB Stuttgart points",

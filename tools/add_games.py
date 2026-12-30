@@ -218,11 +218,13 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
             sheet[g['id']] = {'homeTeam': hand_sheet(h, lineup[h], get(f'{NHL}/club-stats/{h}/{SEASON}/2')), 'awayTeam': hand_sheet(a, lineup[a], get(f'{NHL}/club-stats/{a}/{SEASON}/2'))}
             byhand.add(g['id']); todo.append(g)
             continue
+        started = g.get('gameState') not in ('FUT', 'PRE') or g.get('startTimeUTC', '') <= dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        if old and started:  # not even with --force: the records would already include this game
+            continue
         if old and not force:
             # rebuild once the NHL game sheet lists who dressed, but only before puck drop:
             # after that the official pick is frozen, so the page must keep the frozen version
-            started = g.get('gameState') not in ('FUT', 'PRE') or g.get('startTimeUTC', '') <= dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-            if NHL_PENDING not in old.get('notes', '') or started:
+            if NHL_PENDING not in old.get('notes', ''):
                 continue
             pg = get(f"{NHL}/gamecenter/{g['id']}/boxscore").get('playerByGameStats') or {}
             if all(pg.get(s, {}).get('forwards') and pg.get(s, {}).get('goalies') for s in ('homeTeam', 'awayTeam')):
@@ -502,6 +504,8 @@ def epl_day(DATE, force, no_new=False, sp='epl'):
         comp = {c['homeAway']: c['team'] for c in e['competitions'][0]['competitors']}
         hn, an = fold(comp['home']['displayName']), fold(comp['away']['displayName'])
         old = existing(sp, DATE, hn, an)
+        if old and e['status']['type']['state'] != 'pre':  # not even with --force: the table would already include this game
+            continue
         if (old and not force) or (not old and no_new):  # football files carry no players, so there are no line-ups to swap in
             continue
         S = get(f"{ESPN}/summary?event={e['id']}")

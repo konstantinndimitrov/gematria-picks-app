@@ -118,11 +118,11 @@ PRESETS.push({
    },
    {
     "label": "Go Ahead Eagles points",
-    "value": 21
+    "value": 20
    },
    {
     "label": "Ajax Amsterdam points",
-    "value": 36
+    "value": 35
    }
   ]
  }

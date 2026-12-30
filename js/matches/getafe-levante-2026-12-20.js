@@ -110,15 +110,15 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Getafe league position",
-    "value": 16
-   },
-   {
-    "label": "Levante league position",
     "value": 18
    },
    {
+    "label": "Levante league position",
+    "value": 17
+   },
+   {
     "label": "Getafe points",
-    "value": 16
+    "value": 13
    },
    {
     "label": "Levante points",

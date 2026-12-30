@@ -110,7 +110,7 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Rayo Vallecano league position",
-    "value": 11
+    "value": 14
    },
    {
     "label": "Malaga league position",
@@ -118,7 +118,7 @@ PRESETS.push({
    },
    {
     "label": "Rayo Vallecano points",
-    "value": 21
+    "value": 18
    },
    {
     "label": "Malaga points",

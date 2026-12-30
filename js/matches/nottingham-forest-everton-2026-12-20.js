@@ -165,15 +165,15 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Nottingham Forest league position",
-    "value": 13
+    "value": 15
    },
    {
     "label": "Everton league position",
-    "value": 14
+    "value": 13
    },
    {
     "label": "Nottingham Forest points",
-    "value": 18
+    "value": 15
    },
    {
     "label": "Everton points",

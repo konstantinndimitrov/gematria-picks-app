@@ -640,7 +640,7 @@ PRESETS.push({
    },
    {
     "label": "Newcastle United league position",
-    "value": 6
+    "value": 10
    },
    {
     "label": "Brentford points",
@@ -648,7 +648,7 @@ PRESETS.push({
    },
    {
     "label": "Newcastle United points",
-    "value": 25
+    "value": 22
    }
   ]
  }

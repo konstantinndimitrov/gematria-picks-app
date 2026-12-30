@@ -176,19 +176,19 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Sunderland league position",
-    "value": 16
+    "value": 17
    },
    {
     "label": "Crystal Palace league position",
-    "value": 18
+    "value": 20
    },
    {
     "label": "Sunderland points",
-    "value": 14
+    "value": 13
    },
    {
     "label": "Crystal Palace points",
-    "value": 12
+    "value": 11
    },
    {
     "label": "Sunderland Premier League goals all-time",

@@ -110,15 +110,15 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Torino league position",
-    "value": 11
-   },
-   {
-    "label": "Cagliari league position",
     "value": 13
    },
    {
+    "label": "Cagliari league position",
+    "value": 12
+   },
+   {
     "label": "Torino points",
-    "value": 19
+    "value": 16
    },
    {
     "label": "Cagliari points",

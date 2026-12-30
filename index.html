@@ -23,7 +23,7 @@
 try{var L=localStorage,l=L.getItem('gp-look');if(l){if(l!=='space'){var th=L.getItem('gp-theme-space')==='light'?'light':'dark';document.documentElement.dataset.theme=th;L.setItem('gp-theme',th)}
 ['gp-look','gp-theme-space','gp-theme-poster','gp-theme-organic'].forEach(function(k){L.removeItem(k)})}}catch(e){}</script>
 <!--BUILT-CSS-->
-<link rel="stylesheet" href="css/build.css?v=b7aea15fb99">
+<link rel="stylesheet" href="css/build.css?v=bffa92161e2">
 <!--CSS-SRC
 <link rel="stylesheet" href="css/fonts.css?v=181">
 <link rel="stylesheet" href="css/app.css?v=181">
@@ -166,7 +166,7 @@ CSS-SRC-->
  <section class="view" id="v-league" hidden><div id="leagueBody"></div></section>
  <section class="view" id="v-research" hidden><header class="pagehead"><h1>Research</h1></header><div id="resBody"></div></section>
 
- <section class="view" id="v-tracker" hidden><header class="pagehead"><h1>Results</h1><nav class="tabs" aria-label="Results"><a href="#record" aria-current="page">Picks</a><a href="#misses">Misses</a></nav></header>
+ <section class="view" id="v-tracker" hidden><header class="pagehead"><h1>Results</h1><nav class="tabs" aria-label="Results"><a href="#record" aria-current="page">Picks</a><a href="#misses">Misses</a><a href="#numbers">Numbers</a></nav></header>
   <div class="pills tr-sport" id="trSport" role="tablist" aria-label="Sport"></div>
   <div class="kpis kpis-l" id="kpis"></div>
   <div class="card tr-list"><div class="tr-hd"><h2 class="sec-title">Picks</h2><button type="button" class="link" id="trEdit"></button></div><div class="scroll"><table><thead id="histHd"></thead><tbody id="hist"></tbody></table></div><button type="button" id="trAll" hidden>Show all</button></div>
@@ -176,7 +176,8 @@ CSS-SRC-->
   <details class="more"><summary>Which rules work</summary><div class="more-in"><p class="muted small">How often each rule type was right. The dashed line is guessing.</p><div class="bars" id="bars"></div></div></details>
  </section>
 
- <section class="view" id="v-misses" hidden><header class="pagehead"><h1>Results</h1><nav class="tabs" aria-label="Results"><a href="#record">Picks</a><a href="#misses" aria-current="page">Misses</a></nav></header><div id="missBody"></div></section>
+ <section class="view" id="v-misses" hidden><header class="pagehead"><h1>Results</h1><nav class="tabs" aria-label="Results"><a href="#record">Picks</a><a href="#misses" aria-current="page">Misses</a><a href="#numbers">Numbers</a></nav></header><div id="missBody"></div></section>
+ <section class="view" id="v-numbers" hidden><header class="pagehead"><h1>Results</h1><nav class="tabs" aria-label="Results"><a href="#record">Picks</a><a href="#misses">Misses</a><a href="#numbers" aria-current="page">Numbers</a></nav></header><div id="numBody"></div></section>
  <section class="view" id="v-live" hidden><header class="pagehead"><h1>Games</h1></header><div id="liveBody"></div></section>
  <section class="view" id="v-feed" hidden><header class="pagehead"><h1>Feed</h1></header><div id="feedBody"></div><details class="more"><summary>Check the numbers in a post</summary><div class="more-in" id="postCheck"></div></details></section>
 
@@ -228,8 +229,8 @@ CSS-SRC-->
 
 <!--BUILT-JS-->
 <script src="js/build/code1.js?v=bd739a517c6"></script>
-<script src="js/build/matches.js?v=b77455d4d31"></script>
-<script src="js/build/code2.js?v=bcc5832e52b"></script>
+<script src="js/build/matches.js?v=b318ebac81b"></script>
+<script src="js/build/code2.js?v=b22c297cc4f"></script>
 <!--JS-SRC
 <script src="js/engine/ciphers.js?v=181"></script>
 <script src="js/engine/numbers.js?v=181"></script>
@@ -575,6 +576,7 @@ CSS-SRC-->
 <script src="js/app/event-library.js?v=181"></script>
 <script src="js/app/settings.js?v=181"></script>
 <script src="js/app/misses.js?v=181"></script>
+<script src="js/app/number-record.js?v=181"></script>
 <script src="js/app/feed.js?v=181"></script>
 <script src="js/app/livepage.js?v=181"></script>
 <script src="js/app/lab.js?v=181"></script>
