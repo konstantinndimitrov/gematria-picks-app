@@ -1918,6 +1918,63 @@ const OFFICIAL = {
   "at": "2026-12-29T15:01:16Z",
   "kick": "2026-12-30T01:00:00.000Z"
  },
+ "chicago-bulls-boston-celtics-2026-12-30": {
+  "v": 5,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Chicago Bulls win",
+   "away": "Boston Celtics win"
+  },
+  "proj": {
+   "home": 0.485,
+   "away": 0.515
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.641,
+   "away": 0.787
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "sky",
+    "num",
+    "doy",
+    "chain",
+    "ev_pap",
+    "ev_pi",
+    "ev_hist",
+    "ev_sport"
+   ],
+   "away": [
+    "name",
+    "lib",
+    "datec",
+    "bday",
+    "teamdate",
+    "age",
+    "echo",
+    "ev_soc",
+    "ev_s911",
+    "ev_ecl",
+    "ev_moon",
+    "ev_trag",
+    "ev_hol",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-30T03:00:50Z",
+  "kick": "2026-12-31T01:00:00.000Z"
+ },
  "chicago-bulls-detroit-pistons-2026-12-26": {
   "v": 2,
   "outs": [

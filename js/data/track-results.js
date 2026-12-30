@@ -228,5 +228,11 @@ const TRACK_RESULTS = [
   {"id": "hull-leeds-2026-12-29", "h": 0, "a": 5, "scorers": ["Dominic Calvert-Lewin", "James Justin", "Nico Elvedi", "Anton Stach"]},
   {"id": "tottenham-brighton-2026-12-29", "h": 1, "a": 1, "scorers": ["Omar Marmoush", "Charalambos Kostoulas"]},
   {"id": "everton-manchester-city-2026-12-29", "h": 0, "a": 0, "scorers": []},
-  {"id": "charlotte-hornets-orlando-magic-2026-12-29", "h": 102, "a": 79, "scorers": ["Naz Reid"]}
+  {"id": "charlotte-hornets-orlando-magic-2026-12-29", "h": 102, "a": 79, "scorers": ["Naz Reid"]},
+  {"id": "atlanta-hawks-chicago-bulls-2026-12-29", "h": 112, "a": 111, "scorers": ["Nickeil Alexander-Walker"]},
+  {"id": "indiana-pacers-la-clippers-2026-12-29", "h": 120, "a": 118, "scorers": ["Pascal Siakam"]},
+  {"id": "montreal-canadiens-columbus-blue-jackets-2026-12-29", "h": 3, "a": 4, "scorers": ["Kent Johnson", "Charlie Coyle", "Cole Caufield", "Ivan Provorov", "Alexandre Carrier", "Jack Williams", "Lane Hutson"]},
+  {"id": "new-york-rangers-detroit-red-wings-2026-12-29", "h": 5, "a": 4, "scorers": ["Vladimir Tarasenko", "Vladislav Gavrikov", "Ben Chiarot", "Pavel Dorofeyev", "Alexis Lafrenière", "Nate Danielson", "Alex DeBrincat", "Justin Faulk"]},
+  {"id": "ottawa-senators-dallas-stars-2026-12-29", "h": 5, "a": 2, "scorers": ["Shane Pinto", "Andre Burakovsky", "Tim Stützle", "Wyatt Johnston", "Claude Giroux", "Hayden Hodgson"]},
+  {"id": "pittsburgh-penguins-carolina-hurricanes-2026-12-29", "h": 4, "a": 7, "scorers": ["Ville Koivunen", "Alexander Nikishin", "William Carrier", "Seth Jarvis", "Sidney Crosby", "K'Andre Miller", "Tommy Novak", "Taylor Hall", "Andrei Svechnikov"]}
 ];
