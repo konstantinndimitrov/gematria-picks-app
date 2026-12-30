@@ -61,6 +61,7 @@ function renderSettings() {
       ${sel('peakW', 'Peak links', [[0, 'Marked only'], [1, 'Count twice (default)'], [2, 'Count three times']], st.peakW ?? 1)}</div>
     ${flags([
     ['tiredPass', 'Rested team first', 'NHL: when only the leader played yesterday, the pick moves to the rested team'],
+    ['patLead', 'Patterns lead', 'NHL: the pick goes to the side most patterns point to; only the rested team comes first'],
     ['lateCA', 'Coach and arena last', 'They count half, after records, team names and points'],
     ['scoresOn', 'Score decode', 'Read a final score'],
     ['affinity', 'Own-name bonus', 'A team’s names count more for itself'],
