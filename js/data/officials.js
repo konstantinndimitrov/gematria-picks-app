@@ -48,6 +48,7 @@ const OFFICIALS = {
 "edmonton-oilers-anaheim-ducks-2026-12-20": [["Eric Furlatt", "Referee", 27], ["Stephen Hiff", "Referee", 33], ["Caleb Apperson", "Linesman", 77], ["Mark Shewchyk", "Linesman", 92]],
 "edmonton-oilers-dallas-stars-2026-12-17": [["Cody Beach", "Referee", 12], ["Graham Skilliter", "Referee", 24], ["Trent Knorr", "Linesman", 74], ["Travis Toomey", "Linesman", 90]],
 "edmonton-oilers-utah-mammoth-2026-12-19": [["Corey Syvret", "Referee", 23], ["Stephen Hiff", "Referee", 33], ["Trent Knorr", "Linesman", 74], ["Mark Shewchyk", "Linesman", 92]],
+"florida-panthers-buffalo-sabres-2026-12-30": [["Furman South", "Referee", 13], ["Frederick L'Ecuyer", "Referee", 17], ["Kyle Flemington", "Linesman", 55], ["Jeremy Faucher", "Linesman", 97]],
 "florida-panthers-calgary-flames-2026-12-19": [["Gord Dwyer", "Referee", 19], ["Michael Markovic", "Referee", 31], ["Kyle Flemington", "Linesman", 55], ["Tyson Baker", "Linesman", 88]],
 "florida-panthers-nashville-predators-2026-12-28": [["Frederick L'Ecuyer", "Referee", 17], ["Jake Brenk", "Referee", 26], ["Ben O'Quinn", "Linesman", 91], ["Jeremy Faucher", "Linesman", 97]],
 "florida-panthers-st-louis-blues-2026-12-21": [["Francois St-Laurent", "Referee", 8], ["Gord Dwyer", "Referee", 19], ["Julien Fournier", "Linesman", 56], ["Kilian McNamara", "Linesman", 93]],
