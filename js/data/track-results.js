@@ -237,5 +237,8 @@ const TRACK_RESULTS = [
   {"id": "pittsburgh-penguins-carolina-hurricanes-2026-12-29", "h": 4, "a": 7, "scorers": ["Ville Koivunen", "Alexander Nikishin", "William Carrier", "Seth Jarvis", "Sidney Crosby", "K'Andre Miller", "Tommy Novak", "Taylor Hall", "Andrei Svechnikov"]},
   {"id": "memphis-grizzlies-san-antonio-spurs-2026-12-29", "h": 104, "a": 123, "scorers": ["Victor Wembanyama"]},
   {"id": "oklahoma-city-thunder-milwaukee-bucks-2026-12-29", "h": 116, "a": 104, "scorers": ["Shai Gilgeous-Alexander"]},
-  {"id": "tampa-bay-lightning-nashville-predators-2026-12-29", "h": 4, "a": 5, "scorers": ["Lucas Mercuri", "Alexander Kerfoot", "Scott Sabourin", "Brayden Point", "Jayden Struble", "Steven Stamkos", "Filip Forsberg"]}
+  {"id": "tampa-bay-lightning-nashville-predators-2026-12-29", "h": 4, "a": 5, "scorers": ["Lucas Mercuri", "Alexander Kerfoot", "Scott Sabourin", "Brayden Point", "Jayden Struble", "Steven Stamkos", "Filip Forsberg"]},
+  {"id": "calgary-flames-san-jose-sharks-2026-12-29", "h": 5, "a": 1, "scorers": ["Simon Nemec", "Jonathan Castagna", "Matt Coronato", "Matvei Gridin", "Will Smith"]},
+  {"id": "chicago-blackhawks-vegas-golden-knights-2026-12-29", "h": 2, "a": 5, "scorers": ["Ryan Donato", "William Karlsson", "Brayden McNabb", "Mark Stone", "Jonas Rondbjerg"]},
+  {"id": "dallas-mavericks-miami-heat-2026-12-29", "h": 115, "a": 99, "scorers": ["Cooper Flagg"]}
 ];
