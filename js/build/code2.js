@@ -286,7 +286,8 @@ const TRACK_RESULTS = [
   {"id": "denver-nuggets-minnesota-timberwolves-2026-12-28", "h": 101, "a": 113, "scorers": ["Nikola Jokic"]},
   {"id": "hull-leeds-2026-12-29", "h": 0, "a": 5, "scorers": ["Dominic Calvert-Lewin", "James Justin", "Nico Elvedi", "Anton Stach"]},
   {"id": "tottenham-brighton-2026-12-29", "h": 1, "a": 1, "scorers": ["Omar Marmoush", "Charalambos Kostoulas"]},
-  {"id": "everton-manchester-city-2026-12-29", "h": 0, "a": 0, "scorers": []}
+  {"id": "everton-manchester-city-2026-12-29", "h": 0, "a": 0, "scorers": []},
+  {"id": "charlotte-hornets-orlando-magic-2026-12-29", "h": 102, "a": 79, "scorers": ["Naz Reid"]}
 ];
 ;
 /* js/data/strong.js */
@@ -1401,6 +1402,7 @@ const SWF_DATA = {
 /* Referees and linesmen by match, written by tools/officials.py: [name, role, shirt number] */
 const OFFICIALS = {
 "anaheim-ducks-colorado-avalanche-2026-12-27": [["Tom Chmielewski", "Referee", 18], ["Liam Maaskant", "Referee", 45], ["Ryan Jackson", "Linesman", 84], ["Joe Mahon", "Linesman", 89]],
+"anaheim-ducks-toronto-maple-leafs-2026-12-29": [["Trevor Hanson", "Referee", 14], ["Brandon Schrader", "Referee", 34], ["Caleb Apperson", "Linesman", 77], ["Travis Toomey", "Linesman", 90]],
 "anaheim-ducks-vancouver-canucks-2026-12-16": [["Jordan Samuels Thomas", "Referee", 37], ["Peter MacDougall", "Referee", 38], ["Ryan Gibbons", "Linesman", 58], ["Tommy Hughes", "Linesman", 65]],
 "anaheim-ducks-vegas-golden-knights-2026-12-22": [["Trevor Hanson", "Referee", 14], ["Ben Betker", "Referee", 42], ["Ryan Gibbons", "Linesman", 58], ["Brandon Gawryletz", "Linesman", 64]],
 "boston-bruins-florida-panthers-2026-12-15": [["Frederick L'Ecuyer", "Referee", 17], ["Jake Brenk", "Referee", 26], ["Jonathan Deschamps", "Linesman", 80], ["Mark Shewchyk", "Linesman", 92]],
@@ -1497,6 +1499,7 @@ const OFFICIALS = {
 "san-jose-sharks-vancouver-canucks-2026-12-14": [["Wes McCauley", "Referee", 4], ["Ben Betker", "Referee", 42], ["Brandon Gawryletz", "Linesman", 64], ["Joe Mahon", "Linesman", 89]],
 "san-jose-sharks-vegas-golden-knights-2026-12-26": [["Kyle Rehman", "Referee", 10], ["Jordan Samuels Thomas", "Referee", 37], ["Ryan Jackson", "Linesman", 84], ["Joe Mahon", "Linesman", 89]],
 "seattle-kraken-nashville-predators-2026-12-12": [["Francis Charron", "Referee", 6], ["Francois St-Laurent", "Referee", 8], ["Brandon Gawryletz", "Linesman", 64], ["Kiel Murchison", "Linesman", 79]],
+"seattle-kraken-philadelphia-flyers-2026-12-29": [["Corey Syvret", "Referee", 23], ["Pierre Lambert", "Referee", 25], ["CJ Murray", "Linesman", 68], ["Trent Knorr", "Linesman", 74]],
 "seattle-kraken-san-jose-sharks-2026-12-22": [["Graham Skilliter", "Referee", 24], ["Graedy Hamilton", "Referee", 41], ["Trent Knorr", "Linesman", 74], ["Kiel Murchison", "Linesman", 79]],
 "st-louis-blues-new-york-rangers-2026-12-27": [["Wes McCauley", "Referee", 4], ["Ben Betker", "Referee", 42], ["Bevan Mills", "Linesman", 53], ["Jesse Marquis", "Linesman", 86]],
 "st-louis-blues-tampa-bay-lightning-2026-12-13": [["Gord Dwyer", "Referee", 19], ["Brandon Blandina", "Referee", 39], ["Onni Hautamaeki", "Linesman", 62], ["Travis Toomey", "Linesman", 90]],
