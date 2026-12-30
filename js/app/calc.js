@@ -188,7 +188,7 @@ function cxDay(t, label) {
 }
 function cxEvents(t) {
   const d = new Date(t), md = `${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
-  const ev = (S.set.events?.length ? S.set.events : EVENTS_DEFAULT).map(e => Array.isArray(e) ? { name: e[0], date: e[1] } : e).filter(e => e.date && e.date.slice(5) === md && e.date < cxISO(t));
+  const ev = [...(S.set.events || []), ...EVENTS_DEFAULT].map(e => Array.isArray(e) ? { name: e[0], date: e[1] } : e).filter(e => e.date && e.date.slice(5) === md && e.date < cxISO(t));
   return ev.length ? `<h3>Anniversaries</h3><ul class="cx-ml">${ev.map(e => { const y = d.getUTCFullYear() - +e.date.slice(0, 4); return `<li><span class="cx-evn">${esc(e.name)}</span><span>${esc(e.date.slice(0, 4))} · <button class="cx-nv" data-num="${y}">${y}</button> years</span></li>`; }).join('')}</ul>` : '';
 }
 function cxAstroOut() {

@@ -1,48 +1,13 @@
 /* ---------- Plot: story links that are tied to the teams (shown on its own; never changes the pick) ---------- */
-const PROV = ['Alberta', 'British Columbia', 'Manitoba', 'Ontario', 'Quebec', 'Nova Scotia', 'Saskatchewan'];
-const EV_KEYS = Object.keys(EVENT_TIES).sort((a, b) => b.length - a.length);
-const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-// everything that names a team: name, nicknames, city, state, country, arena and league
-function teamWords(side) {
-  const g = S.game, t = g[side], city = t.city || '', venue = side === 'home' ? (g.phrases || [])[0] || '' : '';
-  const country = PROV.some(p => city.includes(p)) ? 'Canada' : /England|Scotland|Wales/.test(city) ? 'England' : '';
-  return [t.name, t.aliases, city, country, venue, SPORTS[g.sport]?.label || ''].join(' | ');
-}
-function plotTie() {
-  const words = { home: teamWords('home'), away: teamWords('away') };
-  return ev => { for (const side of ['home', 'away']) for (const tag of EVENT_TIES[ev].tags) if (new RegExp(`\\b${reEsc(tag)}\\b`, 'i').test(words[side])) return { side, tag, note: EVENT_TIES[ev].notes?.[tag] || '' }; return null; };
-}
-// Plot runs its own check with every tagged event switched on, so the event settings can't hide a story.
-// It's display only: the main decode (R) is left as it is. That second decode runs in the background thread
-// (plotWarm) and is kept on R, so drawing the Decode page never waits for it.
-function plotSettings() {
-  const tie = plotTie(), names = new Set(), evs = [];
-  for (const e of [...(S.set.events || []), ...EVENTS_DEFAULT]) if (EVENT_TIES[e.name] && !names.has(e.name) && tie(e.name)) { names.add(e.name); evs.push({ ...e, on: true }); }
-  return { ...engineSettings(), useEvents: true, evGroups: {}, events: evs };
-}
-function plotWarm() {
-  const r = R, g = S.game; if (!r || r.__plotP || r.__plotBusy) return; Object.defineProperty(r, '__plotBusy', { value: true, configurable: true });
-  const done = P => { if (R !== r) return; Object.defineProperty(r, '__plotP', { value: P || r, configurable: true });
-    const box = $('plotBox'); if (box) { const tmp = document.createElement('div'); tmp.innerHTML = plotHTML(); box.replaceWith(tmp.firstElementChild); } };
-  (typeof analyzeAsync === 'function' ? analyzeAsync(clone(g), plotSettings()) : Promise.resolve().then(() => GE.analyze(clone(g), plotSettings()))).then(done, () => done(null));
-}
 function plotLinks() {
-  const g = S.game, seen = new Set(), out = [], tie = plotTie();
+  const g = S.game, seen = new Set(), out = [];
   const coaches = (g.people || []).filter(p => p.role === 'coach' && p.name).map(p => ({ p, last: p.name.trim().split(/\s+/).slice(-1)[0] }));
-  const P = R.__plotP || R;
-  for (const k of R.ranked) for (const m of P.outcomes[k]?.matches || []) for (const h of m.sc.hits || []) {
+  for (const k of R.ranked) for (const m of R.outcomes[k]?.matches || []) for (const h of m.sc.hits || []) {
     if (h.hop) continue; // only exact links
-    let kind = '', why = '';
-    if (/^ev_/.test(h.cat)) {
-      const ev = EV_KEYS.find(e => h.t.includes(e)); const t = ev && tie(ev); if (!t) continue;
-      kind = 'event'; why = `${nm(t.side)}: ${t.note || t.tag}`;
-    } else {
-      const c = coaches.find(c => h.t.includes(c.p.name) || h.t.includes(`"${c.last}"`));
-      if (c) { kind = 'coach'; why = `${c.p.name}, ${nm(c.p.side)} coach`; }
-      else if (h.cat === 'team' && /^"/.test(h.t) && h.owner) { kind = 'name'; why = `${nm(h.owner)}'s name`; }
-      else continue;
-    }
+    const c = coaches.find(c => h.t.includes(c.p.name) || h.t.includes(`"${c.last}"`)); let kind = '', why = '';
+    if (c) { kind = 'coach'; why = `${c.p.name}, ${nm(c.p.side)} coach`; }
+    else if (h.cat === 'team' && /^"/.test(h.t) && h.owner) { kind = 'name'; why = `${nm(h.owner)}'s name`; }
+    else continue;
     const key = m.e.t + '|' + h.t; if (seen.has(key)) continue; seen.add(key);
     out.push({ o: k, kind, n: m.e.n, rec: m.e.t, link: h.t, why });
   }
@@ -50,17 +15,16 @@ function plotLinks() {
 }
 let plotOpen = false, plTab = 'teams';
 function plotHTML() {
-  const ready = !!R.__plotP; if (!ready) plotWarm();
-  const L = ready ? plotLinks() : [], K = { event: 'Event', coach: 'Coach', name: 'Name' }, order = { event: 0, name: 1, coach: 2 };
+  const L = plotLinks(), K = { coach: 'Coach', name: 'Name' }, order = { name: 0, coach: 1 };
   const by = R.ranked.map(o => ({ o, rows: L.filter(x => x.o === o).sort((a, b) => order[a.kind] - order[b.kind]) })).filter(x => x.rows.length);
   const pk = (() => { try { return pagePeaks().length; } catch (e) { return 0; } })(); const ot = (() => { try { return otPoints().length; } catch (e) { return 0; } })();
   return `<details class="plot" id="plotBox"${plotOpen ? ' open' : ''}>
-    <summary><span class="pl-t">Plot</span><span class="pl-c">${!ready ? '<i>reading…</i>' : L.length + pk + ot ? '' : '<i>none found</i>'}</span></summary>
-    <div class="pl-body">${plotOpen && ready ? plotBodyHTML(L, by, K) : ''}</div></details>`;
+    <summary><span class="pl-t">Plot</span><span class="pl-c">${L.length + pk + ot ? '' : '<i>none found</i>'}</span></summary>
+    <div class="pl-body">${plotOpen ? plotBodyHTML(L, by, K) : ''}</div></details>`;
 }
 // the body (in tabs: teams, players, the people around the match, numbers and, once it is played, the result) is only built when the box is opened
 function plotBodyHTML(L, by, K) {
-  const teams = () => `${themeHTML()}${peakHTML()}${otHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares. An event only appears when it belongs to one of the teams (its city, state, country, nickname or arena).</p>
+  const teams = () => `${peakHTML()}${otHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares.</p>
     ${by.map(({ o, rows }) => `<h3 style="--c:${OC[o]}">If ${esc(R.outcomes[o].label)}</h3><ul class="pl-list">${rows.map(x => `<li class="pk-${x.kind}">
       <span class="pl-k">${K[x.kind]}</span><div><b>${esc(x.rec)}</b><span class="pl-l">${esc(x.link)}</span><small>${esc(x.why)}</small></div></li>`).join('')}</ul>`).join('') || '<p class="muted">No story links for this match yet.</p>'}
     ${anchorsHTML()}${doublesHTML()}`;
@@ -70,7 +34,7 @@ function plotBodyHTML(L, by, K) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-pltab]'); if (!b) return; plTab = b.dataset.pltab; const box = $('plotBox'), tmp = document.createElement('div'); tmp.innerHTML = plotHTML(); box.replaceWith(tmp.firstElementChild); $('plotBox').querySelector(`[data-pltab="${plTab}"]`)?.focus({ preventScroll: true }); });
 document.addEventListener('toggle', e => { if (e.target.id !== 'plotBox') return; plotOpen = e.target.open; const b = e.target.querySelector('.pl-body');
-  if (plotOpen && b && !b.childElementCount && R?.__plotP) { const tmp = document.createElement('div'); tmp.innerHTML = plotHTML(); e.target.replaceWith(tmp.firstElementChild); } }, true);
+  if (plotOpen && b && !b.childElementCount && R) { const tmp = document.createElement('div'); tmp.innerHTML = plotHTML(); e.target.replaceWith(tmp.firstElementChild); } }, true);
 
 /* ---------- Player stories: a player's or coach's next milestone checked against the story themes ---------- */
 const ST_DAY = 864e5, stD = s => new Date(s + 'T12:00:00Z');

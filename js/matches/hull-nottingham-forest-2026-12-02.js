@@ -30,7 +30,7 @@ PRESETS.push({
   },
   "away": {
    "name": "Nottingham Forest",
-   "aliases": "Forest, Nottm Forest",
+   "aliases": "Forest",
    "city": "Nottingham, England",
    "firstGame": "2026-08-22",
    "lastWin": "2026-11-27",

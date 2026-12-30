@@ -107,7 +107,7 @@ function renderPrediction() {
     <section class="dash">${hasRec ? `${storyHTML(R)}
     <details class="more" id="ptAll"><summary>All links</summary><div class="more-in">${dxLinksHTML(R)}</div></details>` : ''}</section>
     ${hasRec ? signsHTML() : ''}
-    ${hasRec ? patternsHTML() + anchorTrialHTML() : ''}
+    ${hasRec ? patternsHTML() : ''}
     ${hasRec ? nfHTML() : ''}
     ${hasRec ? plotHTML() : ''}
     <section class="dash">${more('More', null, `<div class="dx-sky">${[R.weekday + (R.ruler ? `, ruled by ${R.ruler}` : ''), `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('')}</div>

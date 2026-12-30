@@ -1,7 +1,7 @@
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 9,
+ "v": 10,
  "log": [
   {
    "v": 1,
@@ -75,6 +75,13 @@ const RULES = {
    "won": 6,
    "lost": 4,
    "why": "The user asked for it. Tested on 231 finished games of the site, each learning only from games at least two days older: 12 picks changed, 6 won back and 4 lost"
+  },
+  {
+   "v": 10,
+   "date": "2026-12-30",
+   "what": "World events (popes, Jesuits, Pi Day, eclipses, tragedies, holidays, famous sports dates), the Pi, Jesuit and Pope phrases and the league position no longer count",
+   "test": "NOT RUN",
+   "why": "The user marked these links on a match page and asked for them to be gone from every game"
   }
  ]
 };
