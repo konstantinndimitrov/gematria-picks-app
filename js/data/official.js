@@ -4698,6 +4698,66 @@ const OFFICIAL = {
   "at": "2026-12-19T16:43:33Z",
   "kick": "2026-12-19T17:30:00.000Z"
  },
+ "los-angeles-kings-toronto-maple-leafs-2026-12-30": {
+  "v": 5,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Los Angeles Kings win",
+   "away": "Toronto Maple Leafs win"
+  },
+  "proj": {
+   "home": 0.636,
+   "away": 0.364
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.544,
+   "away": -0.846
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "lib",
+    "sky",
+    "bday",
+    "echo",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "ev_hist",
+    "ev_sport"
+   ],
+   "home": [
+    "datec",
+    "phrase",
+    "num",
+    "doy",
+    "teamdate",
+    "chain",
+    "ev_trag",
+    "ev_hol",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": "5-2",
+  "scorer": "John Tavares",
+  "solid": [
+   "Easton Cowan",
+   "Alex Laferriere"
+  ],
+  "at": "2026-12-30T06:01:08Z",
+  "kick": "2026-12-31T03:00:00.000Z"
+ },
  "los-angeles-kings-utah-mammoth-2026-12-26": {
   "v": 2,
   "outs": [

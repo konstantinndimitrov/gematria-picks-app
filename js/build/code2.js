@@ -304,7 +304,8 @@ const TRACK_RESULTS = [
   {"id": "utah-mammoth-new-jersey-devils-2026-12-29", "h": 5, "a": 2, "scorers": ["Nico Hischier", "Logan Cooley", "Luke Evangelista", "Nick Schmaltz", "Yegor Borikov", "Anders Lee", "Dylan Guenther"]},
   {"id": "portland-trail-blazers-brooklyn-nets-2026-12-29", "h": 132, "a": 118, "scorers": ["Deni Avdija"]},
   {"id": "sacramento-kings-philadelphia-76ers-2026-12-29", "h": 85, "a": 128, "scorers": ["Dominick Barlow"]},
-  {"id": "seattle-kraken-philadelphia-flyers-2026-12-29", "h": 3, "a": 1, "scorers": ["Jordan Eberle", "Jared McCann", "Christian Dvorak", "Kaapo Kakko"]}
+  {"id": "seattle-kraken-philadelphia-flyers-2026-12-29", "h": 3, "a": 1, "scorers": ["Jordan Eberle", "Jared McCann", "Christian Dvorak", "Kaapo Kakko"]},
+  {"id": "anaheim-ducks-toronto-maple-leafs-2026-12-29", "h": 2, "a": 5, "scorers": ["Easton Cowan", "Jackson LaCombe", "Brandon Duhaime", "Judd Caulfield", "Gavin McKenna", "Nick Paul"]}
 ];
 ;
 /* js/data/strong.js */
@@ -313,7 +314,7 @@ const SW_DATA = {
  "season": {
   "n": 82,
   "k": 63,
-  "games": 635
+  "games": 636
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -331,6 +332,10 @@ const SW_DATA = {
   "anaheim-ducks-vegas-golden-knights-2026-12-22": {
    "p": 0.5437,
    "at": "2026-12-22T14:49:49Z"
+  },
+  "boston-bruins-edmonton-oilers-2026-12-30": {
+   "p": 0.4648,
+   "at": "2026-12-30T06:00:50Z"
   },
   "boston-bruins-florida-panthers-2026-12-15": {
    "p": 0.6059,
@@ -508,6 +513,10 @@ const SW_DATA = {
    "p": 0.6174,
    "at": null
   },
+  "florida-panthers-buffalo-sabres-2026-12-30": {
+   "p": 0.5454,
+   "at": "2026-12-30T06:00:50Z"
+  },
   "florida-panthers-calgary-flames-2026-12-19": {
    "p": 0.6576,
    "at": null
@@ -523,6 +532,10 @@ const SW_DATA = {
   "florida-panthers-tampa-bay-lightning-2026-12-26": {
    "p": 0.5276,
    "at": "2026-12-26T00:01:38Z"
+  },
+  "los-angeles-kings-toronto-maple-leafs-2026-12-30": {
+   "p": 0.6698,
+   "at": "2026-12-30T06:00:50Z"
   },
   "los-angeles-kings-utah-mammoth-2026-12-26": {
    "p": 0.5117,
@@ -619,6 +632,10 @@ const SW_DATA = {
   "new-york-islanders-ottawa-senators-2026-12-27": {
    "p": 0.4034,
    "at": "2026-12-27T18:36:29Z"
+  },
+  "new-york-islanders-washington-capitals-2026-12-30": {
+   "p": 0.4764,
+   "at": "2026-12-30T06:00:50Z"
   },
   "new-york-rangers-columbus-blue-jackets-2026-12-13": {
    "p": 0.6122,
@@ -779,6 +796,10 @@ const SW_DATA = {
   "vancouver-canucks-san-jose-sharks-2026-12-19": {
    "p": 0.4238,
    "at": null
+  },
+  "vancouver-canucks-seattle-kraken-2026-12-30": {
+   "p": 0.4773,
+   "at": "2026-12-30T06:00:50Z"
   },
   "vancouver-canucks-utah-mammoth-2026-12-21": {
    "p": 0.3315,
@@ -1553,7 +1574,7 @@ const MATCH_FACTS = {
 "1-fc-union-berlin-tsg-hoffenheim-2026-12-20": {"goals": [["6", "away", "Adam Daghim", 14, null], ["14", "away", "Adam Hlozek", 10, null], ["43", "away", "Adam Daghim", 14, null], ["64", "away", "Vladimir Coufal", 34, null], ["79", "home", "Leopold Querfeld", 14, null], ["90", "away", "Valentin Lassig", 47, null]]},
 "alaves-elche-2026-12-20": {"goals": [["59", "home", "Toni Martinez", 11, null], ["71", "home", "Lucas Boye", 15, null]]},
 "anaheim-ducks-colorado-avalanche-2026-12-27": {"no": 618, "goals": [["1 02:55", "home", "Mikael Granlund", 64, 11], ["2 00:24", "away", "Nathan MacKinnon", 29, 13], ["2 01:17", "home", "Tristan Luneau", 67, 6], ["2 17:33", "away", "Brock Nelson", 11, 14], ["3 01:13", "home", "Leo Carlsson", 91, 12], ["3 16:19", "home", "Cutter Gauthier", 61, 32], ["3 19:34", "away", "Nathan MacKinnon", 29, 14]]},
-"anaheim-ducks-toronto-maple-leafs-2026-12-29": {"no": 636},
+"anaheim-ducks-toronto-maple-leafs-2026-12-29": {"no": 636, "goals": [["1 03:59", "away", "Easton Cowan", 53, 11], ["1 09:23", "home", "Jackson LaCombe", 2, 3], ["1 10:38", "away", "Easton Cowan", 53, 12], ["2 09:01", "away", "Brandon Duhaime", 24, 4], ["2 15:12", "home", "Judd Caulfield", 28, 9], ["2 16:11", "away", "Gavin McKenna", 92, 10], ["3 16:47", "away", "Nick Paul", 20, 5]]},
 "anaheim-ducks-vancouver-canucks-2026-12-16": {"no": 549, "goals": [["1 05:43", "home", "Nikita Nesterenko", 13, 7], ["1 09:42", "away", "Luke Schenn", 2, 2], ["2 01:41", "home", "Beckett Sennecke", 45, 18], ["2 07:22", "away", "Brendan Gallagher", 7, 1], ["3 02:54", "home", "Cutter Gauthier", 61, 29], ["3 18:24", "home", "Alex Killorn", 17, 7]]},
 "anaheim-ducks-vegas-golden-knights-2026-12-22": {"no": 600, "goals": [["1 08:11", "home", "Cutter Gauthier", 61, 30], ["1 15:54", "home", "Cutter Gauthier", 61, 31], ["1 16:54", "away", "Tomas Hertl", 48, 14], ["3 18:12", "home", "Leo Carlsson", 91, 11]]},
 "arsenal-manchester-united-2026-12-20": {"goals": [["7", "home", "Christos Tzolis", 17, null], ["32", "home", "Piero Hincapie", 5, null], ["45'+4", "away", "Bruno Fernandes", 8, null], ["49", "home", "Kai Havertz", 29, null], ["52", "away", "Bruno Fernandes", 8, null]]},
@@ -1650,6 +1671,7 @@ const MATCH_FACTS = {
 "liverpool-leeds-2026-12-12": {"goals": []},
 "liverpool-sunderland-2026-12-02": {"goals": [["9", "home", "Florian Wirtz", 7, null], ["33", "away", "Wilson Isidor", 18, null], ["90'+5", "home", "Bradley Barcola", 29, null]]},
 "liverpool-tottenham-2026-12-19": {"goals": [["37", "home", "Cody Gakpo", 18, null], ["55", "away", "James Maddison", 10, null], ["83", "home", "Cody Gakpo", 18, null]]},
+"los-angeles-kings-toronto-maple-leafs-2026-12-30": {"no": 641},
 "los-angeles-kings-utah-mammoth-2026-12-26": {"no": 610, "goals": [["1 19:04", "home", "Kevin Fiala", 22, 5], ["2 15:56", "home", "Kevin Fiala", 22, 6], ["3 07:54", "home", "Adrian Kempe", 9, 14], ["3 16:28", "home", "Adrian Kempe", 9, 15]]},
 "los-angeles-kings-vancouver-canucks-2026-12-12": {"no": 525, "goals": [["1 05:28", "away", "Drew O'Connor", 18, 5], ["2 00:42", "home", "Alex Laferriere", 14, 11], ["2 06:28", "away", "Elias Pettersson", 25, 4], ["2 16:59", "home", "Adrian Kempe", 9, 9], ["3 14:22", "away", "Marco Rossi", 23, 8]]},
 "man-city-chelsea-2026-12-12": {"goals": [["20", "away", "Levi Colwill", 6, null], ["52", "home", "Erling Haaland", 9, null], ["62", "home", "Iliman Ndiaye", 7, null], ["74", "away", "Morgan Rogers", 17, null], ["78", "away", "Cole Palmer", 10, null], ["84", "home", "Levi Colwill (own goal)", 6, null]]},
@@ -6598,6 +6620,66 @@ const OFFICIAL = {
   ],
   "at": "2026-12-19T16:43:33Z",
   "kick": "2026-12-19T17:30:00.000Z"
+ },
+ "los-angeles-kings-toronto-maple-leafs-2026-12-30": {
+  "v": 5,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Los Angeles Kings win",
+   "away": "Toronto Maple Leafs win"
+  },
+  "proj": {
+   "home": 0.636,
+   "away": 0.364
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.544,
+   "away": -0.846
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "lib",
+    "sky",
+    "bday",
+    "echo",
+    "ev_soc",
+    "ev_s911",
+    "ev_pap",
+    "ev_ecl",
+    "ev_pi",
+    "ev_moon",
+    "ev_hist",
+    "ev_sport"
+   ],
+   "home": [
+    "datec",
+    "phrase",
+    "num",
+    "doy",
+    "teamdate",
+    "chain",
+    "ev_trag",
+    "ev_hol",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": "5-2",
+  "scorer": "John Tavares",
+  "solid": [
+   "Easton Cowan",
+   "Alex Laferriere"
+  ],
+  "at": "2026-12-30T06:01:08Z",
+  "kick": "2026-12-31T03:00:00.000Z"
  },
  "los-angeles-kings-utah-mammoth-2026-12-26": {
   "v": 2,

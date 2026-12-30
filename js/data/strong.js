@@ -3,7 +3,7 @@ const SW_DATA = {
  "season": {
   "n": 82,
   "k": 63,
-  "games": 635
+  "games": 636
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -21,6 +21,10 @@ const SW_DATA = {
   "anaheim-ducks-vegas-golden-knights-2026-12-22": {
    "p": 0.5437,
    "at": "2026-12-22T14:49:49Z"
+  },
+  "boston-bruins-edmonton-oilers-2026-12-30": {
+   "p": 0.4648,
+   "at": "2026-12-30T06:00:50Z"
   },
   "boston-bruins-florida-panthers-2026-12-15": {
    "p": 0.6059,
@@ -198,6 +202,10 @@ const SW_DATA = {
    "p": 0.6174,
    "at": null
   },
+  "florida-panthers-buffalo-sabres-2026-12-30": {
+   "p": 0.5454,
+   "at": "2026-12-30T06:00:50Z"
+  },
   "florida-panthers-calgary-flames-2026-12-19": {
    "p": 0.6576,
    "at": null
@@ -213,6 +221,10 @@ const SW_DATA = {
   "florida-panthers-tampa-bay-lightning-2026-12-26": {
    "p": 0.5276,
    "at": "2026-12-26T00:01:38Z"
+  },
+  "los-angeles-kings-toronto-maple-leafs-2026-12-30": {
+   "p": 0.6698,
+   "at": "2026-12-30T06:00:50Z"
   },
   "los-angeles-kings-utah-mammoth-2026-12-26": {
    "p": 0.5117,
@@ -309,6 +321,10 @@ const SW_DATA = {
   "new-york-islanders-ottawa-senators-2026-12-27": {
    "p": 0.4034,
    "at": "2026-12-27T18:36:29Z"
+  },
+  "new-york-islanders-washington-capitals-2026-12-30": {
+   "p": 0.4764,
+   "at": "2026-12-30T06:00:50Z"
   },
   "new-york-rangers-columbus-blue-jackets-2026-12-13": {
    "p": 0.6122,
@@ -469,6 +485,10 @@ const SW_DATA = {
   "vancouver-canucks-san-jose-sharks-2026-12-19": {
    "p": 0.4238,
    "at": null
+  },
+  "vancouver-canucks-seattle-kraken-2026-12-30": {
+   "p": 0.4773,
+   "at": "2026-12-30T06:00:50Z"
   },
   "vancouver-canucks-utah-mammoth-2026-12-21": {
    "p": 0.3315,
