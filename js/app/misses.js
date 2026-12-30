@@ -7,7 +7,7 @@ const MISS = { cache: new Map(), filter: 'all', sport: 'all', busy: false, pre: 
 // this browser. Reads are tied to the engine build (code1.js), so an engine change reads everything again.
 const MISS_VER = (() => { const s = document.querySelector('script[src*="build/code1.js"]'); return (s && /v=([\w]+)/.exec(s.src)?.[1]) || 'dev'; })();
 const MISS_LS = 'gp-miss';
-const missKey = s => JSON.stringify([s.h, s.a, s.res || null, s.scorers || null]);
+const missKey = s => JSON.stringify([s.h, s.a, s.res || null, s.scorers || null, 'nums2']); // 'nums2': reads made before the Numbers page are read again
 function missStore() { try { const d = JSON.parse(localStorage.getItem(MISS_LS) || 'null'); return d && d.ver === MISS_VER ? d : { ver: MISS_VER, items: {} }; } catch (e) { return { ver: MISS_VER, items: {} }; } }
 function missKeep(id, key, slim) { const d = missStore(); d.items[id] = { key, x: slim }; try { localStorage.setItem(MISS_LS, JSON.stringify(d)); } catch (e) {} }
 function missLoadPre() {
@@ -22,7 +22,9 @@ function missSlim(x) {
   const L = m => m && m.e ? { e: { n: m.e.n, t: m.e.t, key: m.e.key }, str: { v: mPts(m) }, sc: { hits: mHits(m).slice(0, 2).map(hit), raw: {} } } : null;
   const O = {}; for (const k of x.X.outs) { const o = x.X.outcomes[k]; O[k] = { label: o.label, proj: o.proj, matched: o.matched, total: o.total, score: o.score, best: mPts(mByPts(o.matches)[0] || {}) }; }
   const g = x.g;
-  return { ...x, g: { date: g.date, sport: g.sport, home: { name: g.home.name }, away: { name: g.away.name } },
+  // the 7 strongest links of each result, for the Numbers page: [number, what it is, why]
+  const nums = Object.fromEntries(x.X.outs.map(k => [k, mByPts(x.X.outcomes[k].matches).filter(m => mPts(m) > 0).slice(0, 7).map(m => [m.e.n, m.e.t, (h => h ? [h.t, ...(h.chain || [])].join(', ') : '')(mHits(m)[0])])]));
+  return { ...x, nums, g: { date: g.date, sport: g.sport, home: { name: g.home.name }, away: { name: g.away.name } },
     X: { outs: x.X.outs, outcomes: O, scorePick: x.X.scorePick ? { label: x.X.scorePick.label } : null },
     topLinks: (x.topLinks || []).map(l => ({ m: L(l.m), shared: l.shared })), resLinks: (x.resLinks || []).map(L), shared: (x.shared || []).map(L),
     unmatched: (x.unmatched || []).map(e => ({ t: e.t })), wouldLink: [],
@@ -261,28 +263,34 @@ function missSummary(P, list) {
       <ul class="ms-find"><li>Best link of the players who scored, by group: ${cl(P.bestCat)}.</li><li>Best link of the missed scorer picks, by group: ${cl(P.pickCat)}.</li>
       <li>In <b>${P.sameLink} of ${P.scorer}</b> missed scorer picks, the pick's best link also carried a player who scored.</li></ul></div>` : ''}`;
 }
-function renderMisses() {
-  const body = $('missBody'); if (!body) return;
-  if (!MISS.pre) { body.innerHTML = '<div class="card"><p class="muted">Loading the misses…</p></div>'; missLoadPre().then(() => { if (view === 'misses') renderMisses(); }); return; }
+// every finished match, read; null while it is still loading (the page is drawn again when done). Misses and Numbers share it
+const msDraw = () => view === 'misses' ? renderMisses() : view === 'numbers' ? renderNumbers() : null;
+function missReads(body) {
+  if (!MISS.pre) { body.innerHTML = '<div class="card"><p class="muted">Loading the finished matches…</p></div>'; missLoadPre().then(msDraw); return null; }
   const src = missSources();
   // shipped and saved reads first (the page reads the official decode, so they hold for every browser)
   const mine = missStore();
-  for (const s of src) { if (MISS.cache.has(s.id)) continue; const k = missKey(s), it = MISS.pre.items?.[s.id] || mine.items[s.id]; if (it && it.key === k) MISS.cache.set(s.id, it.x); }
-  if (!src.length) { body.innerHTML = '<div class="card"><p class="empty">No finished matches yet. Results added to the Track record show up here.</p></div>'; return; }
+  for (const s of src) { if (MISS.cache.has(s.id)) continue; const k = missKey(s), it = [MISS.pre.items?.[s.id], mine.items[s.id]].find(q => q && q.key === k); if (it) MISS.cache.set(s.id, it.x); }
+  if (!src.length) { body.innerHTML = '<div class="card"><p class="empty">No finished matches yet. Results added to the Track record show up here.</p></div>'; return null; }
   const todo = src.filter(s => !MISS.cache.has(s.id));
   if (todo.length) {
-    body.innerHTML = `<div class="card"><p class="muted">Reading ${src.length - todo.length} of ${src.length} finished matches…</p></div>`;
-    if (MISS.busy) return; MISS.busy = true;
+    const say = () => `Reading ${src.length - todo.length} of ${src.length} finished matches…`;
+    body.innerHTML = `<div class="card"><p class="muted" data-ms-wait>${say()}</p></div>`;
+    if (MISS.busy) return null; MISS.busy = true;
     const step = () => {
       const s = todo.shift();
       let x = null; try { x = missSlim(missAnalyze(s)); } catch (e) {}
       MISS.cache.set(s.id, x); if (x) missKeep(s.id, missKey(s), x);
-      if (todo.length && view === 'misses') { const p = body.querySelector('.muted'); if (p) p.textContent = `Reading ${src.length - todo.length} of ${src.length} finished matches…`; setTimeout(step, 0); }
-      else { MISS.busy = false; if (view === 'misses') renderMisses(); }
+      if (todo.length && ['misses', 'numbers'].includes(view)) { document.querySelectorAll('[data-ms-wait]').forEach(p => { p.textContent = say(); }); setTimeout(step, 0); }
+      else { MISS.busy = false; msDraw(); }
     };
-    setTimeout(step, 0); return;
+    setTimeout(step, 0); return null;
   }
-  const all = src.map(s => MISS.cache.get(s.id)).filter(Boolean);
+  return src.map(s => MISS.cache.get(s.id)).filter(Boolean);
+}
+function renderMisses() {
+  const body = $('missBody'); if (!body) return;
+  const all = missReads(body); if (!all) return;
   const sports = [...new Set(all.map(x => x.g.sport))];
   if (MISS.sport !== 'all' && !sports.includes(MISS.sport)) MISS.sport = 'all';
   const inSport = all.filter(x => MISS.sport === 'all' || x.g.sport === MISS.sport);

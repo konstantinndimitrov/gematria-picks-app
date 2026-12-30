@@ -110,7 +110,7 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Alaves league position",
-    "value": 9
+    "value": 10
    },
    {
     "label": "Elche league position",
@@ -118,7 +118,7 @@ PRESETS.push({
    },
    {
     "label": "Alaves points",
-    "value": 24
+    "value": 21
    },
    {
     "label": "Elche points",

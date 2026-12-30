@@ -122,7 +122,7 @@ PRESETS.push({
    },
    {
     "label": "FC Twente points",
-    "value": 33
+    "value": 30
    }
   ]
  }

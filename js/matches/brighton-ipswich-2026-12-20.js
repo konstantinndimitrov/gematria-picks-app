@@ -155,15 +155,15 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Brighton & Hove Albion league position",
-    "value": 3
+    "value": 4
    },
    {
     "label": "Ipswich Town league position",
-    "value": 19
+    "value": 18
    },
    {
     "label": "Brighton & Hove Albion points",
-    "value": 30
+    "value": 27
    },
    {
     "label": "Ipswich Town points",

@@ -110,7 +110,7 @@ PRESETS.push({
   "numbers": [
    {
     "label": "NEC Nijmegen league position",
-    "value": 8
+    "value": 9
    },
    {
     "label": "ADO Den Haag league position",
@@ -118,7 +118,7 @@ PRESETS.push({
    },
    {
     "label": "NEC Nijmegen points",
-    "value": 23
+    "value": 20
    },
    {
     "label": "ADO Den Haag points",

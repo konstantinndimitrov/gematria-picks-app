@@ -124,7 +124,7 @@ PRESETS.push({
    },
    {
     "label": "TSG Hoffenheim league position",
-    "value": 9
+    "value": 14
    },
    {
     "label": "1. FC Union Berlin points",
@@ -132,7 +132,7 @@ PRESETS.push({
    },
    {
     "label": "TSG Hoffenheim points",
-    "value": 19
+    "value": 16
    },
    {
     "label": "TSG Hoffenheim Bundesliga goals all-time",

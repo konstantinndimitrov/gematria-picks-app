@@ -184,7 +184,7 @@ PRESETS.push({
    },
    {
     "label": "Arsenal points",
-    "value": 37
+    "value": 34
    },
    {
     "label": "Manchester United points",

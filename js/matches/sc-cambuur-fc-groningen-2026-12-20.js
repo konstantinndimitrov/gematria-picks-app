@@ -114,7 +114,7 @@ PRESETS.push({
    },
    {
     "label": "FC Groningen league position",
-    "value": 9
+    "value": 8
    },
    {
     "label": "SC Cambuur points",
@@ -122,7 +122,7 @@ PRESETS.push({
    },
    {
     "label": "FC Groningen points",
-    "value": 23
+    "value": 20
    }
   ]
  }

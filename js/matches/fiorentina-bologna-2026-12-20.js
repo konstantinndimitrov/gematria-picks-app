@@ -122,7 +122,7 @@ PRESETS.push({
    },
    {
     "label": "Bologna points",
-    "value": 25
+    "value": 22
    }
   ]
  }

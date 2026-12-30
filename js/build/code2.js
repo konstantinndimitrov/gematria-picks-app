@@ -14004,7 +14004,7 @@ const MISS = { cache: new Map(), filter: 'all', sport: 'all', busy: false, pre: 
 // this browser. Reads are tied to the engine build (code1.js), so an engine change reads everything again.
 const MISS_VER = (() => { const s = document.querySelector('script[src*="build/code1.js"]'); return (s && /v=([\w]+)/.exec(s.src)?.[1]) || 'dev'; })();
 const MISS_LS = 'gp-miss';
-const missKey = s => JSON.stringify([s.h, s.a, s.res || null, s.scorers || null]);
+const missKey = s => JSON.stringify([s.h, s.a, s.res || null, s.scorers || null, 'nums2']); // 'nums2': reads made before the Numbers page are read again
 function missStore() { try { const d = JSON.parse(localStorage.getItem(MISS_LS) || 'null'); return d && d.ver === MISS_VER ? d : { ver: MISS_VER, items: {} }; } catch (e) { return { ver: MISS_VER, items: {} }; } }
 function missKeep(id, key, slim) { const d = missStore(); d.items[id] = { key, x: slim }; try { localStorage.setItem(MISS_LS, JSON.stringify(d)); } catch (e) {} }
 function missLoadPre() {
@@ -14019,7 +14019,9 @@ function missSlim(x) {
   const L = m => m && m.e ? { e: { n: m.e.n, t: m.e.t, key: m.e.key }, str: { v: mPts(m) }, sc: { hits: mHits(m).slice(0, 2).map(hit), raw: {} } } : null;
   const O = {}; for (const k of x.X.outs) { const o = x.X.outcomes[k]; O[k] = { label: o.label, proj: o.proj, matched: o.matched, total: o.total, score: o.score, best: mPts(mByPts(o.matches)[0] || {}) }; }
   const g = x.g;
-  return { ...x, g: { date: g.date, sport: g.sport, home: { name: g.home.name }, away: { name: g.away.name } },
+  // the 7 strongest links of each result, for the Numbers page: [number, what it is, why]
+  const nums = Object.fromEntries(x.X.outs.map(k => [k, mByPts(x.X.outcomes[k].matches).filter(m => mPts(m) > 0).slice(0, 7).map(m => [m.e.n, m.e.t, (h => h ? [h.t, ...(h.chain || [])].join(', ') : '')(mHits(m)[0])])]));
+  return { ...x, nums, g: { date: g.date, sport: g.sport, home: { name: g.home.name }, away: { name: g.away.name } },
     X: { outs: x.X.outs, outcomes: O, scorePick: x.X.scorePick ? { label: x.X.scorePick.label } : null },
     topLinks: (x.topLinks || []).map(l => ({ m: L(l.m), shared: l.shared })), resLinks: (x.resLinks || []).map(L), shared: (x.shared || []).map(L),
     unmatched: (x.unmatched || []).map(e => ({ t: e.t })), wouldLink: [],
@@ -14258,28 +14260,34 @@ function missSummary(P, list) {
       <ul class="ms-find"><li>Best link of the players who scored, by group: ${cl(P.bestCat)}.</li><li>Best link of the missed scorer picks, by group: ${cl(P.pickCat)}.</li>
       <li>In <b>${P.sameLink} of ${P.scorer}</b> missed scorer picks, the pick's best link also carried a player who scored.</li></ul></div>` : ''}`;
 }
-function renderMisses() {
-  const body = $('missBody'); if (!body) return;
-  if (!MISS.pre) { body.innerHTML = '<div class="card"><p class="muted">Loading the misses…</p></div>'; missLoadPre().then(() => { if (view === 'misses') renderMisses(); }); return; }
+// every finished match, read; null while it is still loading (the page is drawn again when done). Misses and Numbers share it
+const msDraw = () => view === 'misses' ? renderMisses() : view === 'numbers' ? renderNumbers() : null;
+function missReads(body) {
+  if (!MISS.pre) { body.innerHTML = '<div class="card"><p class="muted">Loading the finished matches…</p></div>'; missLoadPre().then(msDraw); return null; }
   const src = missSources();
   // shipped and saved reads first (the page reads the official decode, so they hold for every browser)
   const mine = missStore();
-  for (const s of src) { if (MISS.cache.has(s.id)) continue; const k = missKey(s), it = MISS.pre.items?.[s.id] || mine.items[s.id]; if (it && it.key === k) MISS.cache.set(s.id, it.x); }
-  if (!src.length) { body.innerHTML = '<div class="card"><p class="empty">No finished matches yet. Results added to the Track record show up here.</p></div>'; return; }
+  for (const s of src) { if (MISS.cache.has(s.id)) continue; const k = missKey(s), it = [MISS.pre.items?.[s.id], mine.items[s.id]].find(q => q && q.key === k); if (it) MISS.cache.set(s.id, it.x); }
+  if (!src.length) { body.innerHTML = '<div class="card"><p class="empty">No finished matches yet. Results added to the Track record show up here.</p></div>'; return null; }
   const todo = src.filter(s => !MISS.cache.has(s.id));
   if (todo.length) {
-    body.innerHTML = `<div class="card"><p class="muted">Reading ${src.length - todo.length} of ${src.length} finished matches…</p></div>`;
-    if (MISS.busy) return; MISS.busy = true;
+    const say = () => `Reading ${src.length - todo.length} of ${src.length} finished matches…`;
+    body.innerHTML = `<div class="card"><p class="muted" data-ms-wait>${say()}</p></div>`;
+    if (MISS.busy) return null; MISS.busy = true;
     const step = () => {
       const s = todo.shift();
       let x = null; try { x = missSlim(missAnalyze(s)); } catch (e) {}
       MISS.cache.set(s.id, x); if (x) missKeep(s.id, missKey(s), x);
-      if (todo.length && view === 'misses') { const p = body.querySelector('.muted'); if (p) p.textContent = `Reading ${src.length - todo.length} of ${src.length} finished matches…`; setTimeout(step, 0); }
-      else { MISS.busy = false; if (view === 'misses') renderMisses(); }
+      if (todo.length && ['misses', 'numbers'].includes(view)) { document.querySelectorAll('[data-ms-wait]').forEach(p => { p.textContent = say(); }); setTimeout(step, 0); }
+      else { MISS.busy = false; msDraw(); }
     };
-    setTimeout(step, 0); return;
+    setTimeout(step, 0); return null;
   }
-  const all = src.map(s => MISS.cache.get(s.id)).filter(Boolean);
+  return src.map(s => MISS.cache.get(s.id)).filter(Boolean);
+}
+function renderMisses() {
+  const body = $('missBody'); if (!body) return;
+  const all = missReads(body); if (!all) return;
   const sports = [...new Set(all.map(x => x.g.sport))];
   if (MISS.sport !== 'all' && !sports.includes(MISS.sport)) MISS.sport = 'all';
   const inSport = all.filter(x => MISS.sport === 'all' || x.g.sport === MISS.sport);
@@ -14302,6 +14310,49 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-ms]'); if (!b) return;
   MISS[b.dataset.ms] = b.dataset.k; renderMisses();
 });
+;
+/* js/app/number-record.js */
+/* ---------- Numbers: how often each number pointed to the real result ----------
+   Reads the 7 strongest links of every result in each finished match (missSlim in misses.js). A number counts once per match,
+   and only when it stood for one result alone. Display only: no pick, weight or setting reads this. */
+const NUM = { sport: 'all', all: new Set() }, NUM_MIN = 10; // fewer matches than this say nothing yet
+function numStats(reads) {
+  const by = new Map();
+  for (const x of reads) {
+    if (!x.result || !x.nums) continue;
+    const at = new Map(); // number -> { result it stood for: its first link }
+    for (const o of x.X.outs) for (const [n, t, why] of x.nums[o] || []) { if (!at.has(n)) at.set(n, {}); at.get(n)[o] ||= { t, why }; }
+    for (const [n, os] of at) {
+      const k = Object.keys(os); if (k.length !== 1) continue;
+      const s = by.get(n) || by.set(n, { n, w: 0, c: 0, base: 0, L: [] }).get(n), hit = k[0] === x.result;
+      s.c++; s.w += hit; s.base += 1 / x.X.outs.length; s.L.push({ hit, g: x.g, score: x.score, ...os[k[0]] });
+    }
+  }
+  return [...by.values()].map(s => ({ ...s, edge: (s.w - s.base) / Math.sqrt(s.c) })); // edge: how far from guessing, for its number of matches
+}
+function numRow(s) {
+  return `<details class="nb"><summary><b>${s.n}</b><div class="tr"><div class="fl" style="width:${(s.w / s.c * 100).toFixed(1)}%"></div><div class="mid" style="left:${(s.base / s.c * 100).toFixed(1)}%"></div></div><span>${s.w} hit, ${s.c - s.w} missed</span></summary>
+    <ul class="ms-links">${(NUM.all.has(s.n) ? s.L : s.L.slice(0, 10)).map(l => `<li><div class="ms-lk"><b>${esc(nice(l.g.date).replace(/ \d{4}$/, ''))}, ${esc(l.g.home.name)} ${esc(l.score || 'vs')} ${esc(l.g.away.name)}</b><span class="td-hit ${l.hit ? 'ok">✓ Hit' : 'no">✗ Missed'}</span></div><div class="ms-why">${esc(l.t)}${l.why ? `<br>${esc(l.why)}` : ''}</div></li>`).join('')}</ul>${s.L.length > 10 && !NUM.all.has(s.n) ? `<button type="button" data-nb-all="${s.n}">Show all</button>` : ''}</details>`;
+}
+function renderNumbers() {
+  const body = $('numBody'); if (!body) return;
+  const all = missReads(body); if (!all) return;
+  const sec = x => sectionOf(x.g.sport), sports = Object.keys(SECTIONS).filter(k => all.some(x => sec(x) === k));
+  const L = numStats(NUM.sport === 'all' ? all : all.filter(x => sec(x) === NUM.sport)), ok = L.filter(s => s.c >= NUM_MIN);
+  const up = ok.filter(s => s.edge > 0).sort((a, b) => b.edge - a.edge).slice(0, 8), down = ok.filter(s => s.edge < 0).sort((a, b) => a.edge - b.edge).slice(0, 8);
+  const list = (t, l) => `<div class="card"><h2 class="sec-title">${t}</h2>${l.map(numRow).join('') || '<p class="empty">Not enough finished matches yet.</p>'}</div>`;
+  body.innerHTML = `${sports.length > 1 ? `<div class="pills" role="tablist" aria-label="Sport">${[['all', 'All sports'], ...sports.map(k => [k, SECTIONS[k]])].map(([k, l]) => `<button type="button" role="tab" data-nb="${k}" aria-selected="${NUM.sport === k}">${esc(l)}</button>`).join('')}</div>` : ''}
+    <p class="nb-note">A number hits when its link pointed to the real result. The line on each bar is what guessing would get. With this many numbers some look hot by luck, so they don’t change the picks.</p>
+    <div class="nb-two">${list('Hitting', up)}${list('Missing', down)}</div>
+    <details class="more"><summary>All numbers</summary><div class="more-in">${ok.sort((a, b) => a.n - b.n).map(numRow).join('')}</div></details>
+    <details class="more"><summary>Too early to say</summary><div class="more-in">${L.filter(s => s.c < NUM_MIN).sort((a, b) => a.n - b.n).map(numRow).join('')}</div></details>`;
+}
+document.addEventListener('click', e => { // the rest of one number's matches, without closing what is open
+  const b = e.target.closest('[data-nb-all]'); if (!b) return; const n = +b.dataset.nbAll, d = b.closest('.nb'), all = missReads($('numBody')); if (!all) return;
+  NUM.all.add(n); const s = numStats(NUM.sport === 'all' ? all : all.filter(x => sectionOf(x.g.sport) === NUM.sport)).find(x => x.n === n);
+  d.outerHTML = numRow(s).replace('<details class="nb"', '<details class="nb" open');
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-nb]'); if (!b) return; NUM.sport = b.dataset.nb; renderNumbers(); });
 ;
 /* js/app/feed.js */
 /* ---------- feed: X accounts that post decodes ----------
@@ -15089,10 +15140,10 @@ document.addEventListener('keydown', e => {
 ;
 /* js/app/views.js */
 /* ---------- views: the top sections, Match has three sub-pages ---------- */
-const VIEWS = ['today', 'live', 'setup', 'prediction', 'players', 'league', 'tracker', 'misses', 'feed', 'research', 'calc', 'tools', 'settings'];
+const VIEWS = ['today', 'live', 'setup', 'prediction', 'players', 'league', 'tracker', 'misses', 'numbers', 'feed', 'research', 'calc', 'tools', 'settings'];
 const ALIAS = { home: 'today', teams: 'league', decode: 'prediction', record: 'tracker', library: 'tools' };
 const isMatch = v => ['setup', 'prediction', 'players'].includes(v); // the pages of the loaded match, opened from Today
-const GROUP = { today: 'today', live: 'live', setup: 'today', prediction: 'today', players: 'today', league: 'league', research: 'research', tracker: 'record', misses: 'record', feed: 'feed', tools: 'library', calc: 'calc', settings: 'settings' };
+const GROUP = { today: 'today', live: 'live', setup: 'today', prediction: 'today', players: 'today', league: 'league', research: 'research', tracker: 'record', misses: 'record', numbers: 'record', feed: 'feed', tools: 'library', calc: 'calc', settings: 'settings' };
 let view = 'setup', lastSub = null;
 try { lastSub = localStorage.getItem(LS + '-sub'); } catch (e) {}
 function renderCtx() {
@@ -15120,7 +15171,7 @@ function showView() {
   $('strip').hidden = view !== 'setup' || !(setOpen ?? !ready());
   $('mswRow').hidden = !isMatch(view); mswSync();
   renderCtx();
-  if (view === 'today') renderToday(); if (view === 'setup' && vDrawn.setup !== vKeyS()) renderSetup(); if (view === 'prediction' && vDrawn.prediction !== vKey()) renderPrediction(); if (view === 'players' && vDrawn.players !== vKey()) renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'misses') renderMisses(); if (view === 'feed') renderFeed(); if (view === 'live') renderLive(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'calc') renderCalc(); if (view === 'settings') renderSettings();
+  if (view === 'today') renderToday(); if (view === 'setup' && vDrawn.setup !== vKeyS()) renderSetup(); if (view === 'prediction' && vDrawn.prediction !== vKey()) renderPrediction(); if (view === 'players' && vDrawn.players !== vKey()) renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'misses') renderMisses(); if (view === 'numbers') renderNumbers(); if (view === 'feed') renderFeed(); if (view === 'live') renderLive(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'calc') renderCalc(); if (view === 'settings') renderSettings();
   renderStrip(); updateSteps(); renderSportSw();
   if (prev !== view) window.scrollTo(0, 0);
   const vEl = $('v-' + view); if (!motionOff() && prev !== view) { vEl.classList.remove('enter'); requestAnimationFrame(() => vEl.classList.add('enter')); } // no forced layout: the fade starts on the next frame

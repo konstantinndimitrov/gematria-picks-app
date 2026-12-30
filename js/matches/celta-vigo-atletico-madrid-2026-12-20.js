@@ -110,7 +110,7 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Celta Vigo league position",
-    "value": 17
+    "value": 16
    },
    {
     "label": "Atletico Madrid league position",
@@ -122,7 +122,7 @@ PRESETS.push({
    },
    {
     "label": "Atletico Madrid points",
-    "value": 38
+    "value": 35
    }
   ]
  }

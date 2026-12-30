@@ -110,11 +110,11 @@ PRESETS.push({
   "numbers": [
    {
     "label": "Venezia league position",
-    "value": 19
+    "value": 18
    },
    {
     "label": "Monza league position",
-    "value": 12
+    "value": 14
    },
    {
     "label": "Venezia points",
@@ -122,7 +122,7 @@ PRESETS.push({
    },
    {
     "label": "Monza points",
-    "value": 19
+    "value": 16
    }
   ]
  }
