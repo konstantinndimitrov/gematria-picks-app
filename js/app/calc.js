@@ -158,18 +158,7 @@ function cxAddHist() {
 const cxISO = t => new Date(t).toISOString().slice(0, 10);
 const cxIntl = (t, cal) => { try { return new Intl.DateTimeFormat(`en-u-ca-${cal}`, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(t)); } catch (e) { return ''; } };
 function cxIsoWeek(t) { const d = new Date(t), wd = (d.getUTCDay() + 6) % 7, th = t - wd * GE.DAY + 3 * GE.DAY, y = new Date(th).getUTCFullYear(); return 1 + Math.floor((th - Date.UTC(y, 0, 4) + ((new Date(Date.UTC(y, 0, 4)).getUTCDay() + 6) % 7) * GE.DAY) / (7 * GE.DAY)); }
-function cxNextMoons(t) {
-  let nm = null, fm = null, prev = GE.sky(t);
-  for (let i = 1; i <= 31 && (!nm || !fm); i++) {
-    const s = GE.sky(t + i * GE.DAY);
-    if (!nm && s.age < prev.age) nm = t + i * GE.DAY;
-    if (!fm && prev.illum >= 97 && s.illum < prev.illum) fm = t + (i - 1) * GE.DAY;
-    prev = s;
-  }
-  return { nm, fm };
-}
-const RULERS = { Sunday: 'Sun', Monday: 'Moon', Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' };
-const SIGN_RULERS = { Aries: 'Mars', Taurus: 'Venus', Gemini: 'Mercury', Cancer: 'Moon', Leo: 'Sun', Virgo: 'Mercury', Libra: 'Venus', Scorpio: 'Pluto', Sagittarius: 'Jupiter', Capricorn: 'Saturn', Aquarius: 'Uranus', Pisces: 'Neptune' };
+const RULERS = { Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' };
 function renderAstro() {
   if (!CX.dA) CX.dA = today(); if (!CX.dB) CX.dB = S.game?.date && S.game.date !== CX.dA ? S.game.date : today();
   let picks = []; try { picks = ready() ? datePicks() : [['Today', today()]]; } catch (e) { picks = [['Today', today()]]; }
@@ -180,24 +169,17 @@ function renderAstro() {
     </div><div id="cxAstro"></div>`;
   cxAstroOut();
 }
-function cxMoon(age) {
-  const f = (age + .5) / 29.530588853, k = Math.cos(2 * Math.PI * f), r = 20, rx = Math.abs(k) * r, wax = f < .5;
-  const lit = wax ? `M0,-${r} A${r},${r} 0 0 1 0,${r} A${rx.toFixed(2)},${r} 0 0 ${k > 0 ? 0 : 1} 0,-${r}Z` : `M0,-${r} A${r},${r} 0 0 0 0,${r} A${rx.toFixed(2)},${r} 0 0 ${k > 0 ? 1 : 0} 0,-${r}Z`;
-  return `<svg class="cx-moon" viewBox="-24 -24 48 48" aria-hidden="true"><circle r="${r}" class="dk"/><path d="${lit}" class="lt"/><circle r="${r}" class="rim"/></svg>`;
-}
 function cxDay(t, label) {
-  const d = new Date(t), wd = GE.WD[d.getUTCDay()], sk = GE.sky(t + GE.DAY / 2), doy = GE.diff(Date.UTC(d.getUTCFullYear(), 0, 1), t) + 1;
-  const diy = GE.diff(Date.UTC(d.getUTCFullYear(), 0, 1), Date.UTC(d.getUTCFullYear() + 1, 0, 1)), mn = cxNextMoons(t), ruler = RULERS[wd];
+  const d = new Date(t), wd = GE.WD[d.getUTCDay()], doy = GE.diff(Date.UTC(d.getUTCFullYear(), 0, 1), t) + 1;
+  const diy = GE.diff(Date.UTC(d.getUTCFullYear(), 0, 1), Date.UTC(d.getUTCFullYear() + 1, 0, 1)), ruler = RULERS[wd];
   const fact = (l, v, n) => `<div><span>${l}</span><b>${n != null ? `<button class="cx-nv" data-num="${n}">${esc(v)}</button>` : esc(v)}</b></div>`;
-  const words = [wd, GE.MONTHS[d.getUTCMonth()], ruler, sk.sun, sk.moon, SIGN_RULERS[sk.moon], sk.phase].filter((x, i, a) => x && a.indexOf(x) === i);
+  const words = [wd, GE.MONTHS[d.getUTCMonth()], ruler].filter((x, i, a) => x && a.indexOf(x) === i);
   const keys = cxOn().slice(0, 4);
   return `<section class="cx-panel cx-day">
-    <div class="cx-dh">${cxMoon(sk.age)}
-      <div><span class="cx-eq">${esc(label)}</span><b class="cx-date">${wd}, ${d.getUTCDate()} ${GE.MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}</b>
-      <span class="cx-cn">${esc(sk.phase)} · ${sk.illum}% lit · Sun in ${esc(sk.sun)} · Moon in ${esc(sk.moon)}</span></div></div>
-    <div class="cx-facts">${fact('Day of year', doy, doy)}${fact('Days left', diy - doy, diy - doy)}${fact('ISO week', cxIsoWeek(t), cxIsoWeek(t))}${fact('Day ruler', ruler)}
-      ${fact('Lunation (Brown)', GE.bln(t), GE.bln(t))}${fact('Moon age', `${sk.age} days`, sk.age)}${fact('Julian Day', Math.floor(t / GE.DAY + 2440588))}
-      ${mn.fm ? fact('Next full moon', `${GE.fmt(mn.fm)} · in ${GE.diff(t, mn.fm)} days`, GE.diff(t, mn.fm)) : ''}${mn.nm ? fact('Next new moon', `${GE.fmt(mn.nm)} · in ${GE.diff(t, mn.nm)} days`, GE.diff(t, mn.nm)) : ''}
+    <div class="cx-dh">
+      <div><span class="cx-eq">${esc(label)}</span><b class="cx-date">${wd}, ${d.getUTCDate()} ${GE.MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}</b></div></div>
+    <div class="cx-facts">${fact('Day of year', doy, doy)}${fact('Days left', diy - doy, diy - doy)}${fact('ISO week', cxIsoWeek(t), cxIsoWeek(t))}${ruler ? fact('Day ruler', ruler) : ''}
+      ${fact('Julian Day', Math.floor(t / GE.DAY + 2440588))}
       ${fact('Hebrew', cxIntl(t, 'hebrew'))}${fact('Islamic', cxIntl(t, 'islamic-umalqura'))}</div>
     <div class="cx-cols"><div><h3>Date numerology</h3><table class="cx-nt">${GE.dateNums(t).map(r => `<tr><td>${esc(r.t)}</td><td><button class="cx-nv" data-num="${r.n}">${r.n}</button></td></tr>`).join('')}</table></div>
       <div><h3>Words of the day</h3><table class="cx-nt"><thead><tr><th></th>${keys.map(k => `<th style="--h:${cxHue(k)}">${esc(cxName(k))}</th>`).join('')}</tr></thead>${words.map(x => `<tr><td>${esc(x)}</td>${keys.map(k => `<td><button class="cx-nv" style="--h:${cxHue(k)}" data-num="${cxVal(x, k)}">${cxVal(x, k)}</button></td>`).join('')}</tr>`).join('')}</table>

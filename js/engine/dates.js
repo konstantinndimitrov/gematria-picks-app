@@ -17,7 +17,7 @@ function anniv(orig, game) { // last occurrence <= game, next > game
   let next = at(y); if (next <= game) next = at(y + 1);
   return { last, next, yearsLast: new Date(last).getUTCFullYear() - o.getUTCFullYear(), yearsNext: new Date(next).getUTCFullYear() - o.getUTCFullYear() };
 }
-// "count the end day" moves the end of the span one day on, once, for every form (days, weeks, months, years, lunar), like durations()
+// "count the end day" moves the end of the span one day on, once, for every form (days, weeks, months, years), like durations()
 function spans(a, b, inclusive) { // a < b
   if (inclusive) b += DAY;
   const days = diff(a, b);
@@ -29,7 +29,7 @@ function spans(a, b, inclusive) { // a < b
   if (w > 0 && wd === 0) out.push({ n: w, t: `exactly ${w} weeks`, form: 'w' });
   return out;
 }
-// longer spans: also years+days, years-months-days, exact lunar and sidereal months
+// longer spans: also years+days, years-months-days
 function spansX(a, b, inclusive) {
   if (inclusive) b += DAY;
   const out = spans(a, b), days = diff(a, b), [m, d] = md(a, b), y = Math.floor(m / 12);
@@ -43,14 +43,10 @@ function spansX(a, b, inclusive) {
     if (yw > 0) out.push({ n: +`${y}${yw}${ywd || ''}`, t: `${pl(y, 'year')}, ${pl(yw, 'week')}${ywd ? ', ' + pl(ywd, 'day') : ''}`, form: 'ywd' });
   }
   // only exact counts: no "full months" / "full weeks" (those drop the leftover days).
-  // Lunar and sidereal months are never a whole number of days, so they count only on the day nearest k months (off by under half a day)
-  const lm = Math.round(days / 29.530588853); if (lm >= 1 && Math.abs(days - lm * 29.530588853) < 0.5) out.push({ n: lm, t: `exactly ${lm} lunar months`, form: 'lm' });
-  // sidereal months only when the span is a whole number of them: the nearest day to k × 27.321661 days (off by under half a day)
-  const sm = Math.round(days / 27.321661); if (sm >= 1 && Math.abs(days - sm * 27.321661) < 0.5) out.push({ n: sm, t: `exactly ${sm} sidereal months`, form: 'sm' });
   return out;
 }
-// span tiers: exact day counts and lunar cycles first, then exact weeks / years, weeks + days, then month counts
-const SPAN_TIER = { d: 1.25, lm: 1.25, sm: 1.25, w: 0.9, wd: 0.9, y: 0.9, yd: 0.9, m: 0.75, md: 0.75, ymd: 0.75, ywd: 0.75 };
+// span tiers: exact day counts first, then exact weeks / years, weeks + days, then month counts
+const SPAN_TIER = { d: 1.25, w: 0.9, wd: 0.9, y: 0.9, yd: 0.9, m: 0.75, md: 0.75, ymd: 0.75, ywd: 0.75 };
 // event age: full extra weight within 90 days of the match, then fading to half (about 1.0 at 90 days, 0.68 after a further year)
 const EV_NEAR = 90, evAge = days => days <= EV_NEAR ? 1.5 : 0.5 + 0.5 * Math.exp(-(days - EV_NEAR) / 365);
 function dateNums(t) {

@@ -121,12 +121,6 @@
 .cx-dh{display:flex;align-items:center;gap:var(--s4);margin-bottom:var(--s4)}
 .cx-dh>div{display:grid;gap:2px;min-width:0}
 .cx-date{font-size:clamp(22px,3vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
-.cx-moon{width:64px;height:64px;flex:none}
-.cx-moon .dk{fill:var(--bg-3)}
-.cx-moon .lt{fill:#F2EEDC}
-.cx-moon .rim{fill:none;stroke:var(--line-2);stroke-width:.8}
-:root[data-theme=light] .cx-moon .dk{fill:#2A2D3A}
-:root[data-theme=light] .cx-moon .lt{fill:#FFF8DC}
 .cx-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
 .cx-nt{width:100%;border-collapse:collapse;font-size:var(--t-13);margin-bottom:var(--s4)}
 .cx-nt td,.cx-nt th{padding:5px 6px;border-bottom:1px solid var(--line)}

@@ -76,7 +76,7 @@ function renderPrediction() {
   if (!ready()) { body.innerHTML = emptyMatch('No match loaded', 'Load a match file I prepared, or pick two teams in Setup. The decode appears here.'); return; }
   if (!R || R.error) { body.innerHTML = `<div class="card"><div class="empty-state"><h2>This match can't be decoded yet</h2><p class="muted">${esc(R?.error || 'Check the date and teams in Setup.')}</p><a href="#setup" tabindex="-1"><button class="pri">Open Setup</button></a></div></div>`; return; }
   const hasRec = R.outcomes[R.outs[0]].entries.length, top = R.outcomes[R.ranked[0]], g = S.game;
-  const chips = [`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span class="chip">${esc(x)}</span>`).join('');
+  const chips = [R.weekday + (R.ruler ? `, ruled by ${R.ruler}` : ''), `Day ${R.doy} of the year`].map(x => `<span class="chip">${esc(x)}</span>`).join('');
   const [tw] = sword(top.z);
   const tested = SEAS.filter(s => s.report), tk = tested.reduce((x, s) => x + s.report.lean.k, 0), tn = tested.reduce((x, s) => x + s.report.lean.n, 0), tm = tested.reduce((x, s) => x + s.report.lean.mu, 0);
   const honest = `<p class="honest">${tn ? `Past seasons: leans right ${pc(tk / tn)}, guessing ${pc(tm / tn)}.` : 'For fun: strength is not a win chance.'}</p>`;
@@ -110,7 +110,7 @@ function renderPrediction() {
     ${hasRec ? patternsHTML() + anchorTrialHTML() : ''}
     ${hasRec ? nfHTML() : ''}
     ${hasRec ? plotHTML() : ''}
-    <section class="dash">${more('More', null, `<div class="dx-sky">${[`${R.weekday}, ruled by ${R.ruler}`, `Moon in ${g.moonOverride || R.sky.moon}`, `${R.sky.phase}, ${R.sky.illum}% lit`, `Sun in ${R.sky.sun}`, `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    <section class="dash">${more('More', null, `<div class="dx-sky">${[R.weekday + (R.ruler ? `, ruled by ${R.ruler}` : ''), `Day ${R.doy} of the year`].map(x => `<span>${esc(x)}</span>`).join('')}</div>
     ${hasRec && hasNext ? more('Next match', null, '<div id="chainBox"></div>') : ''}
     ${checks.length ? more('Checks on this pick', checks.length, dxChecksHTML(checks)) : ''}
     ${hasRec && R.scoresAll?.length ? more('Score map', null, scoreMap()) : ''}

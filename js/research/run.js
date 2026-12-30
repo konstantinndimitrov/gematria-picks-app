@@ -21,7 +21,7 @@ const CATK = () => Object.keys(GE.CATS), CKK = () => Object.keys(GE.CIPHERS);
 function sigLabel(b) {
   let t = String(b.t).replace(/\s*\([^()]*→[^()]*\)/g, '');
   if (b.ck) t = t.replace(/ = -?\d+ \(/, ' (');
-  else if (b.form) t = t.replace(/^(?:exactly )?\d+ (?:full |lunar |sidereal )?[a-z]+(?:, \d+ [a-z]+)*\s+/i, '');
+  else if (b.form) t = t.replace(/^(?:exactly )?\d+ (?:full )?[a-z]+(?:, \d+ [a-z]+)*\s+/i, '');
   return t;
 }
 function sigText(n, label, form, ck) { return form ? `${n} (${FORMN[FORMS[form - 1]] || ''}) ${label}` : ck ? label.replace(/" \(/, `" = ${n} (`) : label; }

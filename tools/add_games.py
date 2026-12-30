@@ -387,7 +387,7 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
         old = existing('nhl', DATE, hn, an); pid = old['id'] if old else pid
         runs = [{'side': sd, 'who': who, 'wins': s['streakCount'] if s.get('streakCode') == 'W' else 0, 'losses': s['streakCount'] if s.get('streakCode') == 'L' else 0}
                 for sd, who, s in (('home', hn, hs), ('away', an, as_))]
-        game = {'sport': 'nhl', 'date': DATE, 'time': tm, 'tz': tz, 'moonOverride': '', 'custom': {'draws': False, 'ptsWin': 2, 'ptsDraw': 0, 'stat': 'goals'},
+        game = {'sport': 'nhl', 'date': DATE, 'time': tm, 'tz': tz, 'custom': {'draws': False, 'ptsWin': 2, 'ptsDraw': 0, 'stat': 'goals'},
                 'home': team(h, gh, a), 'away': team(a, ga, h), 'phrases': [venue], 'people': people, 'records': recs, 'streaks': runs, 'keyDates': [], 'numbers': []}
         write(pid, f'{hn} vs {an} · {dayname(DATE)}', notes, game)
         made.append(pid)
@@ -587,7 +587,7 @@ def epl_game(DATE, e, S, comp, confirmed, old, sp='epl'):
              + "Coach league records at the club count ESPN's league results since the appointment date. Head-to-head dates not filled. "
              + (f"Coach not filled for {', '.join(cnote)} (no earlier match file). " if cnote else "Coaches carried over from each team's previous match file. ")
              + "Added automatically by the daily job.")
-    game = {'sport': sp, 'date': DATE, 'time': tm, 'tz': tz, 'moonOverride': '', 'custom': {'draws': True, 'ptsWin': 3, 'ptsDraw': 1, 'stat': 'goals'},
+    game = {'sport': sp, 'date': DATE, 'time': tm, 'tz': tz, 'custom': {'draws': True, 'ptsWin': 3, 'ptsDraw': 1, 'stat': 'goals'},
             'home': team(hn, H), 'away': team(an, A), 'phrases': [venue] if venue else [], 'people': people, 'records': recs, 'streaks': runs,
             'keyDates': [{'label': f"{c['name']} appointed at {NAME[hid] if c['side'] == 'home' else NAME[aid]}", 'date': c['signed']} for c in people if c['role'] == 'coach' and c.get('signed')],
             'numbers': nums}
@@ -713,7 +713,7 @@ def nba_day(DATE, force, no_new=False):
                  f"Season points, shirts and birthdays are from ESPN; career points are not filled. Records and result dates are counted from ESPN's regular-season results (head-to-head dates cover {y - 3}-{(y - 2) % 100:02d} onward; the NBA Cup final does not count). "
                  "All-time franchise records and coach career records are Wikipedia's to the end of 2025-26 plus this season. Added automatically by the daily job.")
         old = existing('nba', DATE, hn, an); pid = old['id'] if old else re.sub(r'[^a-z0-9]+', '-', f'{hn} {an}'.lower()).strip('-') + '-' + DATE
-        game = {'sport': 'nba', 'date': DATE, 'time': tm, 'tz': tz, 'moonOverride': '', 'custom': {'draws': False, 'ptsWin': 0, 'ptsDraw': 0, 'stat': 'points'},
+        game = {'sport': 'nba', 'date': DATE, 'time': tm, 'tz': tz, 'custom': {'draws': False, 'ptsWin': 0, 'ptsDraw': 0, 'stat': 'points'},
                 'home': team(hid, aid), 'away': team(aid, hid), 'phrases': [venue], 'people': people, 'records': recs, 'streaks': runs, 'keyDates': [], 'numbers': []}
         write(pid, f'{hn} vs {an} · {dayname(DATE)}', notes, game)
         made.append(pid)

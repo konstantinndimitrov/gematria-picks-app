@@ -48,7 +48,7 @@ function tmCodesView(el) {
 }
 
 /* ---- what if: the same match decoded again with some sources switched off ---- */
-const TM_SRC = [['team', 'Team names', ['team']], ['late', 'Coach and arena', []], ['date', 'Match date', ['datec', 'num', 'doy']], ['sky', 'Moon and Sun', ['sky']], ['ev', 'Events', ['ev']], ['lib', 'Phrase library', ['lib']],
+const TM_SRC = [['team', 'Team names', ['team']], ['late', 'Coach and arena', []], ['date', 'Match date', ['datec', 'num', 'doy']], ['ev', 'Events', ['ev']], ['lib', 'Phrase library', ['lib']],
   ['td', 'Last wins and losses', ['teamdate']], ['season', 'Season start', ['season']], ['club', 'Club history', ['club']], ['custom', 'Standings', ['custom']], ['ahead', 'Next match', ['ahead']]];
 const TM_REC = [['pts', 'Points'], ['ot', 'OT/SO'], ['all', 'All-time records']];
 function tmTrial(off) { // the match and settings of one trial

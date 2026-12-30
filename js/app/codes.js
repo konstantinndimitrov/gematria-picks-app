@@ -25,7 +25,7 @@ function gcTeam(g, side) {
 // what names the match day: weekday, its ruler, the date, the venue
 function gcDay(g) {
   const d = new Date(GE.pd(g.date)), wd = GE.WD[d.getUTCDay()], mo = GE.MONTHS[d.getUTCMonth()], n = d.getUTCDate();
-  return gcUniq([{ ph: wd, what: 'weekday' }, { ph: { Sunday: 'Sun', Monday: 'Moon', Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' }[wd], what: `ruler of ${wd}` },
+  return gcUniq([{ ph: wd, what: 'weekday' }, { ph: { Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' }[wd], what: `ruler of ${wd}` },
     { ph: `${mo} ${GE.ord(n)}`, what: 'match date' }, { ph: `${mo} ${n}`, what: 'match date' }, { ph: (g.phrases || [])[0], what: 'venue' }]);
 }
 const gcLib = () => gcUniq([...LIB_DEFAULT.map(ph => ({ ph, what: 'library' })), ...STORY_THEMES.flatMap(T => T.phrases.map(ph => ({ ph, what: T.name.split(/ \/| \(/)[0] })))]);
@@ -53,7 +53,7 @@ function themeOnDate(T, t, ks) {
     const e = GE.pd(ds); if (e > t) continue;
     const same = md.has(ds.slice(5)); md.add(ds.slice(5));
     if (new Date(e).getUTCMonth() + 1 === M && new Date(e).getUTCDate() === D) { if (same) continue; push(5, `${label}: exactly ${d.getUTCFullYear() - new Date(e).getUTCFullYear()} years ago today`); continue; }
-    for (const s of GE.spansX(e, t)) if (['d', 'w', 'm', 'lm', 'sm'].includes(s.form)) { if (keys.has(s.n)) push(3, `${s.t} since ${label} (${keys.get(s.n)})`); else if (pv.has(s.n)) push(1, `${s.t} since ${label} ↔ ${pv.get(s.n)}`); }
+    for (const s of GE.spansX(e, t)) if (['d', 'w', 'm'].includes(s.form)) { if (keys.has(s.n)) push(3, `${s.t} since ${label} (${keys.get(s.n)})`); else if (pv.has(s.n)) push(1, `${s.t} since ${label} ↔ ${pv.get(s.n)}`); }
     if (same) continue;
     const an = GE.anniv(e, t), after = GE.diff(an.last, t), before = GE.diff(t, an.next);
     for (const [n, w] of [[after, 'after'], [before, 'before']]) { if (n < 10) continue; if (keys.has(n)) push(3, `${n} days ${w} the anniversary of ${label} (${keys.get(n)})`); else if (pv.has(n)) push(1, `${n} days ${w} the anniversary of ${label} ↔ ${pv.get(n)}`); }

@@ -70,16 +70,8 @@ function analyze(g, s) {
   // the date itself
   const d = new Date(gt), wd = WD[d.getUTCDay()], mo = MONTHS[d.getUTCMonth()], dn = d.getUTCDate(), M = d.getUTCMonth() + 1;
   phrase(wd, 'datec'); phrase(`${mo} ${ord(dn)}`, 'datec'); phrase(`${mo} ${dn}`, 'datec');
-  const ruler = RULER[wd]; phrase(ruler, 'datec'); for (const k of cips) if (satOK(k, gem(ruler, k))) add(gem(ruler, k), `${wd} is ruled by ${ruler}: "${ruler}" = ${gem(ruler, k)} (${CIPHERS[k].short})`, 'datec', null, `"${ruler}"`);
+  const ruler = RULER[wd]; if (ruler) phrase(ruler, 'datec'); if (ruler) for (const k of cips) if (satOK(k, gem(ruler, k))) add(gem(ruler, k), `${wd} is ruled by ${ruler}: "${ruler}" = ${gem(ruler, k)} (${CIPHERS[k].short})`, 'datec', null, `"${ruler}"`);
   dateAsNum(gt, 'match date', 'datec');
-  let ms = gt; const tm = /^(\d{1,2}):(\d{2})$/.exec(g.time || '');
-  if (tm) ms += (+tm[1] * 60 + +tm[2]) * 6e4 - (+g.tz || 0) * 36e5;
-  const sk = sky(ms), moonSign = g.moonOverride || sk.moon;
-  phrase(moonSign, 'sky'); phrase(sk.sun, 'sky'); phrase(sk.phase, 'sky');
-  const mRuler = SIGN_RULER[moonSign]; if (mRuler) for (const k of cips) if (satOK(k, gem(mRuler, k))) add(gem(mRuler, k), `the Moon is in ${moonSign}, ruled by ${mRuler}: "${mRuler}" = ${gem(mRuler, k)} (${CIPHERS[k].short})`, 'sky', null, `"${mRuler}"`, null, null, { ph: mRuler, ck: k });
-  // the Moon's % lit is shown with the sky info but never connected
-  // the Moon's age is a fraction of days cut to a whole number, so like % lit it is shown but never connected
-  add(bln(ms), `Brown Lunation #${bln(ms)}`, 'sky');
   (g.phrases || []).forEach((p, i) => { curLate = i === 0; phrase(p, 'phrase'); }); // the first phrase is the venue
   curLate = true;
   // a neutral-site venue (VENUES): its city, country and words, shared by both teams
@@ -182,7 +174,6 @@ function analyze(g, s) {
     if (!e.annual) {
       if (et < gt) spanFam(et, gt, `since ${e.name} (${fmt(et)} → ${fmt(gt)})`, e.cat, null, true);
       else if (et > gt) spanFam(gt, et, `before ${e.name} (${fmt(gt)} → ${fmt(et)})`, e.cat, null, true);
-      if (et >= Date.UTC(1923, 0, 17)) add(bln(et), `${e.name} fell in Brown Lunation #${bln(et)}`, e.cat);
     }
     if (et < gt || e.annual) {
       const an = anniv(et, gt);
@@ -321,7 +312,7 @@ function analyze(g, s) {
 
   // jersey numbers checked against the match date (directly or one prime/composite step) and the player's own record
   const dayWords = new Map();
-  for (const w of [wd, ruler, moonSign, sk.sun, SIGN_RULER[moonSign]].filter(Boolean)) for (const k of cips) { const v = gem(w, k); if (satOK(k, v) && !dayWords.has(v)) dayWords.set(v, `"${w}" = ${v} (${CIPHERS[k].short})`); }
+  for (const w of [wd, ruler].filter(Boolean)) for (const k of cips) { const v = gem(w, k); if (satOK(k, v) && !dayWords.has(v)) dayWords.set(v, `"${w}" = ${v} (${CIPHERS[k].short})`); }
   const dayFact = n => facts.get(n) || dayWords.get(n) || null;
   const jerseys = [];
   for (const p of g.people || []) {
@@ -640,7 +631,7 @@ function analyze(g, s) {
   /* key numbers (triangulation): a record or score number reached by 3+ different KINDS of source,
      e.g. a name in a cipher + a date span + the date numerology. Prime/composite steps count as a bridge.
      Shown as a marker and in the Story; it does not change the shares. */
-  const KIND = x => x.nw ? 'Number words' : x.ph ? 'Gematria' : x.fam != null ? 'Date spans' : (x.cat === 'num' || x.cat === 'doy' || x.cat === 'datec') ? 'Date numerology' : x.cat === 'sky' ? 'Moon' : /^ev_|^ann$|^club$|^season$/.test(x.cat) ? 'Event dates' : 'Counts';
+  const KIND = x => x.nw ? 'Number words' : x.ph ? 'Gematria' : x.fam != null ? 'Date spans' : (x.cat === 'num' || x.cat === 'doy' || x.cat === 'datec') ? 'Date numerology' : /^ev_|^ann$|^club$|^season$/.test(x.cat) ? 'Event dates' : 'Counts';
   const feedsOf = new Map(), feed = (n, f) => { if (!feedsOf.has(n)) feedsOf.set(n, []); feedsOf.get(n).push(f); };
   for (const o of outs) for (const e of outcomes[o].entries) feed(e.n, { o, label: outcomes[o].label, t: e.t, rec: true });
   for (const sc of scores) { const hi = Math.max(sc.h, sc.a), lo = Math.min(sc.h, sc.a), n1 = +`${hi}${lo}`, n2 = +`${sc.h}${sc.a}`; feed(n1, { o: sc.o, label: `${sc.label} score`, t: `${hi}-${lo} read as ${n1}` }); if (n2 !== n1) feed(n2, { o: sc.o, label: `${sc.label} score`, t: `${sc.h}-${sc.a} (home first) read as ${n2}` }); }
@@ -657,7 +648,7 @@ function analyze(g, s) {
   keyNums.sort((x, y) => y.w - x.w || x.n - y.n);
   for (const o of outs) outcomes[o].keys = keyNums.filter(k => k.outs.length === 1 && k.outs[0] === o).length;
   return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, clear, tired, pass: false, doubts, margin, gap, peaks, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
-    sky: sk, moonSign, ruler, weekday: wd, dateLabel: fmt(gt), doy: dy, left, bln: bln(ms) };
+    ruler, weekday: wd, dateLabel: fmt(gt), doy: dy, left };
 }
 
 /* ---------- Peak links (rules from the 11 and 12 Dec results) ----------

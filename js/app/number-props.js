@@ -6,7 +6,7 @@ function matchPhrases() {
   for (const p of g.people || []) { const fs = S.set.nameForms !== false ? GE.nameForms(p.name) : [{ t: p.name, form: 'full' }]; fs.forEach(f => push(f.t, 'player')); String(p.aliases || '').split(',').forEach(a => push(a, 'player')); if (W1 && p.name) { push(`${p.name} ${W1}`, 'player'); const su = fs.find(f => f.form === 'surname'); if (su) push(`${su.t} ${W1}`, 'player'); } }
   for (const f of S.set.twins !== false ? S.set.famous || [] : []) push(f.name, 'famous person');
   for (const p of g.phrases || []) push(p, 'match phrase');
-  if (R && !R.error) { push(R.weekday, 'date'); push(g.moonOverride || R.sky.moon, 'moon'); push(R.sky.sun, 'sun'); }
+  if (R && !R.error) { push(R.weekday, 'date'); }
   for (const p of S.set.library || []) push(p, 'library');
   return out;
 }
