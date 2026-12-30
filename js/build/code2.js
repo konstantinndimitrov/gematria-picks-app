@@ -299,7 +299,9 @@ const TRACK_RESULTS = [
   {"id": "tampa-bay-lightning-nashville-predators-2026-12-29", "h": 4, "a": 5, "scorers": ["Lucas Mercuri", "Alexander Kerfoot", "Scott Sabourin", "Brayden Point", "Jayden Struble", "Steven Stamkos", "Filip Forsberg"]},
   {"id": "calgary-flames-san-jose-sharks-2026-12-29", "h": 5, "a": 1, "scorers": ["Simon Nemec", "Jonathan Castagna", "Matt Coronato", "Matvei Gridin", "Will Smith"]},
   {"id": "chicago-blackhawks-vegas-golden-knights-2026-12-29", "h": 2, "a": 5, "scorers": ["Ryan Donato", "William Karlsson", "Brayden McNabb", "Mark Stone", "Jonas Rondbjerg"]},
-  {"id": "dallas-mavericks-miami-heat-2026-12-29", "h": 115, "a": 99, "scorers": ["Cooper Flagg"]}
+  {"id": "dallas-mavericks-miami-heat-2026-12-29", "h": 115, "a": 99, "scorers": ["Cooper Flagg"]},
+  {"id": "colorado-avalanche-st-louis-blues-2026-12-29", "h": 5, "a": 3, "scorers": ["Nicolas Roy", "Mason McTavish", "Nazem Kadri", "Alexey Toropchenko", "Nathan MacKinnon", "Robert Thomas", "Cale Makar", "Martin Necas"]},
+  {"id": "utah-mammoth-new-jersey-devils-2026-12-29", "h": 5, "a": 2, "scorers": ["Nico Hischier", "Logan Cooley", "Luke Evangelista", "Nick Schmaltz", "Yegor Borikov", "Anders Lee", "Dylan Guenther"]}
 ];
 ;
 /* js/data/strong.js */
@@ -308,7 +310,7 @@ const SW_DATA = {
  "season": {
   "n": 82,
   "k": 63,
-  "games": 632
+  "games": 634
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -1591,7 +1593,7 @@ const MATCH_FACTS = {
 "colorado-avalanche-carolina-hurricanes-2026-12-18": {"no": 565, "goals": [["2 01:19", "home", "Devon Toews", 7, 12], ["2 10:34", "away", "Jordan Staal", 11, 3], ["2 16:13", "home", "T.J. Hughes", 13, 6], ["3 00:52", "away", "Sean Walker", 26, 8], ["3 03:15", "away", "Sebastian Aho", 20, 19], ["3 19:43", "home", "Cale Makar", 8, 8], ["4 04:47", "away", "Shayne Gostisbehere", 4, 5]]},
 "colorado-avalanche-new-york-islanders-2026-12-16": {"no": 548, "goals": [["1 10:29", "away", "Matias Maccelli", 63, 4], ["1 16:19", "home", "Nicolas Roy", 10, 5], ["2 09:14", "home", "Nicolas Roy", 10, 6], ["2 13:47", "home", "Parker Kelly", 17, 7], ["3 02:30", "away", "Jean-Gabriel Pageau", 44, 3], ["3 10:01", "home", "Nicolas Roy", 10, 7], ["3 13:59", "away", "Matthew Kessel", 4, 1], ["3 19:28", "home", "Artturi Lehkonen", 62, 21]]},
 "colorado-avalanche-seattle-kraken-2026-12-20": {"no": 584, "goals": [["1 10:16", "home", "Nathan MacKinnon", 29, 11], ["1 13:43", "away", "Matthew Wood", 71, 7], ["1 15:06", "away", "Brandon Montour", 62, 9], ["2 08:03", "home", "Zachary L'Heureux", 68, 1], ["2 10:42", "home", "Sam Malinski", 70, 1], ["3 00:23", "away", "Jared McCann", 19, 4], ["3 06:27", "away", "Matty Beniers", 10, 13], ["3 19:36", "home", "Nathan MacKinnon", 29, 12], ["4 02:03", "home", "Nazem Kadri", 91, 10]]},
-"colorado-avalanche-st-louis-blues-2026-12-29": {"no": 633},
+"colorado-avalanche-st-louis-blues-2026-12-29": {"no": 633, "goals": [["1 13:16", "home", "Nicolas Roy", 10, 8], ["1 17:54", "away", "Mason McTavish", 83, 13], ["1 19:57", "home", "Nazem Kadri", 91, 11], ["2 05:16", "away", "Alexey Toropchenko", 13, 3], ["3 01:11", "home", "Nathan MacKinnon", 29, 15], ["3 07:58", "away", "Robert Thomas", 18, 9], ["3 13:42", "home", "Cale Makar", 8, 9], ["3 18:18", "home", "Martin Necas", 88, 13]]},
 "colorado-avalanche-utah-mammoth-2026-12-14": {"no": 534, "goals": [["1 06:27", "away", "Dmitri Simashev", 26, 8], ["2 13:21", "away", "Dmitri Simashev", 26, 9], ["2 15:54", "home", "Devon Toews", 7, 11], ["3 14:10", "home", "Brock Nelson", 11, 13], ["4 01:39", "away", "Dylan Guenther", 11, 10]]},
 "colorado-avalanche-washington-capitals-2026-12-12": {"no": 524, "goals": [["2 03:58", "away", "Ilya Protas", 62, 5], ["3 11:35", "away", "Tom Wilson", 43, 5]]},
 "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {"no": 541, "goals": [["1 03:11", "away", "Jackson Blake", 53, 13], ["1 07:02", "away", "Nikolaj Ehlers", 27, 7], ["1 08:31", "home", "Damon Severson", 78, 4], ["1 08:53", "away", "Jaccob Slavin", 74, 3], ["1 16:04", "away", "Logan Stankoven", 22, 13], ["1 17:57", "home", "Luca Del Bel Belluz", 93, 5], ["2 02:53", "away", "K'Andre Miller", 19, 2], ["2 11:53", "away", "Seth Jarvis", 24, 5], ["3 00:58", "away", "Sebastian Aho", 20, 18], ["3 19:03", "away", "Jackson Blake", 53, 14]]},
@@ -1724,7 +1726,7 @@ const MATCH_FACTS = {
 "tottenham-bournemouth-2026-12-26": {"goals": [["12", "home", "James Maddison", 10, null]]},
 "tottenham-brighton-2026-12-29": {"goals": [["4", "home", "Omar Marmoush", 22, null], ["33", "away", "Charalambos Kostoulas", 19, null]]},
 "utah-mammoth-carolina-hurricanes-2026-12-17": {"no": 558, "goals": [["2 05:25", "home", "Logan Cooley", 92, 18]]},
-"utah-mammoth-new-jersey-devils-2026-12-29": {"no": 634},
+"utah-mammoth-new-jersey-devils-2026-12-29": {"no": 634, "goals": [["1 11:37", "away", "Nico Hischier", 13, 20], ["1 18:22", "home", "Logan Cooley", 92, 19], ["2 04:39", "away", "Luke Evangelista", 77, 9], ["3 08:07", "home", "Nick Schmaltz", 8, 12], ["3 10:21", "home", "Yegor Borikov", 65, 2], ["3 12:58", "home", "Anders Lee", 72, 8], ["3 16:49", "home", "Dylan Guenther", 11, 12]]},
 "utah-mammoth-new-york-islanders-2026-12-15": {"no": 545, "goals": [["1 01:24", "away", "Brayden Schenn", 10, 8], ["2 02:25", "home", "Anders Lee", 72, 7], ["2 16:50", "home", "Nick Schmaltz", 8, 11], ["3 08:56", "away", "Bo Horvat", 14, 12], ["4 03:05", "away", "Bo Horvat", 14, 13]]},
 "vancouver-canucks-los-angeles-kings-2026-12-28": {"no": 625, "goals": [["1 02:55", "away", "Artemi Panarin", 10, 15], ["1 07:32", "home", "Liam Ohgren", 92, 10], ["1 16:59", "home", "Drew O'Connor", 18, 6], ["3 03:19", "away", "Adrian Kempe", 9, 16], ["3 11:11", "away", "Drew Doughty", 8, 2]]},
 "vancouver-canucks-san-jose-sharks-2026-12-19": {"no": 575, "goals": [["1 09:59", "away", "Ivar Stenberg", 41, 15], ["2 06:01", "home", "Brendan Gallagher", 7, 2], ["2 19:03", "away", "Cam Lund", 46, 1]]},

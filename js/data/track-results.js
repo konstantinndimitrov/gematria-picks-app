@@ -240,5 +240,7 @@ const TRACK_RESULTS = [
   {"id": "tampa-bay-lightning-nashville-predators-2026-12-29", "h": 4, "a": 5, "scorers": ["Lucas Mercuri", "Alexander Kerfoot", "Scott Sabourin", "Brayden Point", "Jayden Struble", "Steven Stamkos", "Filip Forsberg"]},
   {"id": "calgary-flames-san-jose-sharks-2026-12-29", "h": 5, "a": 1, "scorers": ["Simon Nemec", "Jonathan Castagna", "Matt Coronato", "Matvei Gridin", "Will Smith"]},
   {"id": "chicago-blackhawks-vegas-golden-knights-2026-12-29", "h": 2, "a": 5, "scorers": ["Ryan Donato", "William Karlsson", "Brayden McNabb", "Mark Stone", "Jonas Rondbjerg"]},
-  {"id": "dallas-mavericks-miami-heat-2026-12-29", "h": 115, "a": 99, "scorers": ["Cooper Flagg"]}
+  {"id": "dallas-mavericks-miami-heat-2026-12-29", "h": 115, "a": 99, "scorers": ["Cooper Flagg"]},
+  {"id": "colorado-avalanche-st-louis-blues-2026-12-29", "h": 5, "a": 3, "scorers": ["Nicolas Roy", "Mason McTavish", "Nazem Kadri", "Alexey Toropchenko", "Nathan MacKinnon", "Robert Thomas", "Cale Makar", "Martin Necas"]},
+  {"id": "utah-mammoth-new-jersey-devils-2026-12-29", "h": 5, "a": 2, "scorers": ["Nico Hischier", "Logan Cooley", "Luke Evangelista", "Nick Schmaltz", "Yegor Borikov", "Anders Lee", "Dylan Guenther"]}
 ];
