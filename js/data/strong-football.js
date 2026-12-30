@@ -3,7 +3,7 @@ const SWF_DATA = {
  "season": {
   "n": 120,
   "k": 95,
-  "games": 905
+  "games": 908
  },
  "games": {
   "1-fc-union-berlin-tsg-hoffenheim-2026-12-20": {
@@ -53,6 +53,14 @@ const SWF_DATA = {
     0.2283
    ],
    "at": "2026-12-26T00:01:38Z"
+  },
+  "aston-villa-liverpool-2026-12-30": {
+   "p": [
+    0.4166,
+    0.2792,
+    0.3043
+   ],
+   "at": "2026-12-30T00:01:22Z"
   },
   "atalanta-napoli-2026-12-20": {
    "p": [
@@ -150,6 +158,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "coventry-brentford-2026-12-30": {
+   "p": [
+    0.1747,
+    0.2474,
+    0.5779
+   ],
+   "at": "2026-12-30T00:01:22Z"
+  },
   "coventry-chelsea-2026-12-27": {
    "p": [
     0.2422,
@@ -173,6 +189,14 @@ const SWF_DATA = {
     0.6567
    ],
    "at": "2026-12-27T00:01:00Z"
+  },
+  "crystal-palace-bournemouth-2026-12-30": {
+   "p": [
+    0.2767,
+    0.2752,
+    0.4481
+   ],
+   "at": "2026-12-30T00:01:22Z"
   },
   "deportivo-real-madrid-2026-12-20": {
    "p": [
@@ -229,6 +253,14 @@ const SWF_DATA = {
     0.3206
    ],
    "at": null
+  },
+  "fulham-arsenal-2026-12-30": {
+   "p": [
+    0.1413,
+    0.2348,
+    0.6239
+   ],
+   "at": "2026-12-30T00:01:22Z"
   },
   "fulham-brentford-2026-12-12": {
    "p": [
@@ -317,6 +349,14 @@ const SWF_DATA = {
     0.582
    ],
    "at": "2026-12-26T00:01:38Z"
+  },
+  "ipswich-chelsea-2026-12-30": {
+   "p": [
+    0.2206,
+    0.2641,
+    0.5152
+   ],
+   "at": "2026-12-30T00:01:22Z"
   },
   "ipswich-newcastle-2026-12-12": {
    "p": [
@@ -414,6 +454,14 @@ const SWF_DATA = {
    ],
    "at": "2026-12-27T00:01:00Z"
   },
+  "manchester-united-sunderland-2026-12-30": {
+   "p": [
+    0.5155,
+    0.2623,
+    0.2221
+   ],
+   "at": "2026-12-30T00:01:22Z"
+  },
   "nec-nijmegen-ado-den-haag-2026-12-20": {
    "p": [
     0.6689,
@@ -437,6 +485,14 @@ const SWF_DATA = {
     0.4716
    ],
    "at": "2026-12-26T00:01:38Z"
+  },
+  "newcastle-nottingham-forest-2026-12-30": {
+   "p": [
+    0.493,
+    0.2689,
+    0.2381
+   ],
+   "at": "2026-12-30T00:01:22Z"
   },
   "nottingham-forest-everton-2026-12-20": {
    "p": [
