@@ -2727,7 +2727,7 @@ const OFFICIAL = {
   "solid": [
    "Nickeil Alexander-Walker"
   ],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "bayern-munich-werder-bremen-2026-12-18": {
@@ -3677,7 +3677,7 @@ const OFFICIAL = {
    "Mark Scheifele",
    "Kyle Connor"
   ],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "carolina-hurricanes-pittsburgh-penguins-2026-12-26": {
@@ -3918,7 +3918,7 @@ const OFFICIAL = {
   "solid": [
    "Stephon Castle"
   ],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2026-12-31T18:00:00.000Z"
  },
  "chelsea-aston-villa-2026-12-21": {
@@ -4232,7 +4232,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "cleveland-cavaliers-washington-wizards-2026-12-27": {
@@ -4671,9 +4671,10 @@ const OFFICIAL = {
   "scorePick": "7-1",
   "scorer": "Charlie Coyle",
   "solid": [
-   "Matthew Knies"
+   "Matthew Knies",
+   "Pierre-Luc Dubois"
   ],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "coventry-brentford-2026-12-30": {
@@ -5117,7 +5118,7 @@ const OFFICIAL = {
    "Will Cuylle",
    "Wyatt Johnston"
   ],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2027-01-01T02:00:00.000Z"
  },
  "dallas-stars-washington-capitals-2026-12-15": {
@@ -5434,7 +5435,7 @@ const OFFICIAL = {
    "Mark Jankowski",
    "Alex DeBrincat"
   ],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "detroit-red-wings-los-angeles-kings-2026-12-15": {
@@ -6690,7 +6691,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Jay Huff",
   "solid": [],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "ipswich-brentford-2026-12-26": {
@@ -7858,7 +7859,7 @@ const OFFICIAL = {
   "solid": [
    "Jamal Murray"
   ],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2026-12-31T21:00:00.000Z"
  },
  "minnesota-timberwolves-oklahoma-city-thunder-2026-12-25": {
@@ -8712,7 +8713,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Zion Williamson",
   "solid": [],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23": {
@@ -9461,7 +9462,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "oklahoma-city-thunder-milwaukee-bucks-2026-12-29": {
@@ -9809,7 +9810,7 @@ const OFFICIAL = {
   "scorePick": "5-1",
   "scorer": "Michael Amadio",
   "solid": [],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "philadelphia-76ers-houston-rockets-2026-12-23": {
@@ -10096,7 +10097,7 @@ const OFFICIAL = {
   "solid": [
    "Jalen Brunson"
   ],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2027-01-01T02:00:00.000Z"
  },
  "phoenix-suns-philadelphia-76ers-2026-12-30": {
@@ -10489,7 +10490,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2026-12-31T23:00:00.000Z"
  },
  "sacramento-kings-dallas-mavericks-2026-12-23": {
@@ -11156,7 +11157,7 @@ const OFFICIAL = {
   "solid": [
    "Brayden Point"
   ],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "tampa-bay-lightning-nashville-predators-2026-12-29": {
@@ -11756,9 +11757,11 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "1-3",
-  "scorer": null,
-  "solid": [],
-  "at": "2026-12-31T09:24:51Z",
+  "scorer": "Lawson Crouse",
+  "solid": [
+   "Nick Schmaltz"
+  ],
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2026-12-31T23:00:00.000Z"
  },
  "utah-mammoth-new-jersey-devils-2026-12-29": {
@@ -12129,7 +12132,7 @@ const OFFICIAL = {
   "solid": [
    "Ivan Barbashev"
   ],
-  "at": "2026-12-31T09:24:51Z",
+  "at": "2026-12-31T15:47:33Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "venezia-monza-2026-12-20": {
@@ -13373,6 +13376,46 @@ function playerLinks(p, spans = t => t) {
   return { top, more: out.filter(l => !top.includes(l)).slice(0, 8) };
 }
 ;
+/* js/app/same-number.js */
+/* ---------- the same number again and again (NHL player page, display only) ----------
+   One number that a player can reach tonight with a goal or a point, that is also an exact day count or the matchup number,
+   and that comes back at least once more: his shirt, a game number, his name, a team name. Nothing here changes a ranking.
+   sameNumbers(game, player, engine, season start) -> [{ n, items: [text] }], the number that comes back most first */
+function playerReach(g, p) { // what he can reach tonight: [number, text, kind]
+  const t = p.tot, has = v => v !== '' && v != null, me = g[p.side].name, nick = nickOf(g[p.side]), opp = nickOf(g[p.side === 'home' ? 'away' : 'home']), at = p.side === 'home' ? 'home' : 'road', L = [];
+  const add = (v, f, kind) => { if (has(v)) L.push([+v + 1, f(ordTh(+v + 1)), kind]); }, moved = t && t.gpT < +p.cg; // his team's numbers only when he has played for another one
+  add(p.gs, n => `${n} goal this season`, 'goal'); add(p.ga, n => `${n} career goal`, 'goal'); if (moved) add(t.gT, n => `${n} goal for the ${nick}`, 'goal');
+  add(p.gaHR, n => `${n} career ${at} goal`, 'goal'); add(p.gaVs, n => `${n} career goal vs the ${opp}`, 'goal');
+  if (t) { add(t.pts, n => `${n} point this season`, 'point'); add(t.ptsC, n => `${n} career point`, 'point'); if (moved) add(t.ptsT, n => `${n} point for the ${nick}`, 'point'); }
+  add(p.gp, n => `${n} game this season`, 'game'); add(p.cg, n => `${n} career game`, 'game'); if (moved) add(t.gpT, n => `${n} game for the ${nick}`, 'game');
+  return L;
+}
+const ordTh = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const nickOf = t => String(t.aliases || '').split(',')[0].trim() || t.name;
+function playerDays(g, p, start) { // exact day counts to the match, and the matchup numbers
+  const D = s => Date.parse(s + 'T00:00Z') / 864e5, day = D(g.date), L = [], add = (n, t) => { if (Number.isInteger(n) && n > 0) L.push([n, t, 'day']); };
+  const since = (d, t) => { if (d) add(day - D(d), `${(day - D(d)).toLocaleString('en-US')} days since ${t}`); };
+  since(start, 'the season started'); if (g.seasonEnd) add(D(g.seasonEnd) - day, `${D(g.seasonEnd) - day} days before the season ends`);
+  since(p.lastGoal, 'his last goal'); since(p.careerDebut, 'his NHL debut'); since(p.careerFirstGoal, 'his first NHL goal');
+  if (/^\d{4}-/.test(p.born || '')) {
+    const y = +g.date.slice(0, 4), b = [y - 1, y, y + 1].map(k => D(k + p.born.slice(4))).filter(Number.isFinite), last = b.filter(x => x < day).pop(), next = b.find(x => x > day);
+    if (last) add(day - last, `${day - last} days after his birthday`); if (next) add(next - day, `${next - day} days before his birthday`);
+  }
+  if (g.meet) { add(g.meet[0], `${ordTh(g.meet[0])} matchup of these teams`); add(g.meet[1], `their ${ordTh(g.meet[1])} matchup on this weekday`); }
+  return L;
+}
+function sameNumbers(g, p, E, start) {
+  if (g.sport !== 'nhl' || p.role !== 'player' || p.gaHR == null) return [];
+  const opp = g[p.side === 'home' ? 'away' : 'home'], sur = E.nameForms(p.name).find(f => f.form === 'surname')?.t || p.name;
+  const words = [['me', [p.name, sur, `${p.name} Goal`, `${sur} Goal`]], ['team', [g[p.side].name, nickOf(g[p.side])]], ['opp', [opp.name, nickOf(opp)]], ['goal', ['Goal']]];
+  const all = [...playerReach(g, p), ...playerDays(g, p, start)]; if (p.jersey) all.push([+p.jersey, `he wears #${p.jersey}`, 'shirt']);
+  for (const [k, W] of words) for (const w of new Set(W)) for (const c of ['ord', 'red', 'rev', 'rred']) all.push([E.gem(w, c), `${w} = ${E.gem(w, c)}`, 'w-' + k]);
+  const by = new Map();
+  for (const [n, t, kind] of all) { if (n < 10) continue; const x = by.get(n) || by.set(n, { n, items: [], kinds: new Set() }).get(n); // small numbers match too easily
+    if (kind !== 'day' && x.kinds.has(kind)) continue; /* his 21st point this season and for his team is one point, not two */ x.kinds.add(kind); if (!x.items.includes(t)) x.items.push(t); }
+  return [...by.values()].filter(x => x.items.length > 2 && x.kinds.has('day') && (x.kinds.has('goal') || x.kinds.has('point'))).sort((a, b) => b.items.length - a.items.length || b.n - a.n).map(({ n, items }) => ({ n, items }));
+}
+;
 /* js/app/players.js */
 /* ---------- players: decoded separately from the match result ---------- */
 let selPlayer = null, afterOpen = false;
@@ -13491,9 +13534,12 @@ function renderPlayerDetail() {
   const p = R.scorers.find(x => x.name === selPlayer), el = $('pDetail'); if (!p || !el) return;
   const who = (S.game.people || []).find(x => x.name === p.name) || {}, st = cfg().stat || 'goals', has = v => v !== '' && v != null, w1 = one(st);
   const fdate = d => { const x = new Date(d + 'T12:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
-  const facts = [has(who.gs) && `${who.gs} ${+who.gs === 1 ? w1 : st} this season`, has(who.ga) && `${who.ga} in his career`, who.lastGoal && `last ${w1} ${fdate(who.lastGoal)}`, who.born && `born ${fdate(who.born)}`].filter(Boolean).map(f => f.replace(/ /g, '\u00a0')).join(' · ');
+  const tot = who.tot, line = a => a.filter(Boolean).map(f => f.replace(/ /g, '\u00a0')).join(' · ');
+  const facts = [line([has(who.gs) && `${who.gs} ${+who.gs === 1 ? w1 : st} this season`, has(who.ga) && `${who.ga} in his career`, tot && tot.gpT < who.cg && `${tot.gT} in ${tot.gpT} games for this team`, who.lastGoal && `last ${w1} ${fdate(who.lastGoal)}`]),
+    line([tot && `${tot.pts} ${tot.pts === 1 ? 'point' : 'points'} this season`, tot && `${tot.ptsC} in his career`, who.born && `born ${fdate(who.born)}`, tot && S.game.seasonEnd && `season ends in ${(Date.parse(S.game.seasonEnd) - Date.parse(S.game.date)) / 864e5} days`])].filter(Boolean);
   const tag = R.scorerPick === p ? `<em class="ps-tag">${scorerWord()} pick</em>` : '', rank = [...R.scorers].sort((a, b) => b.pct - a.pct).indexOf(p) + 1;
   const odds = oddsOf(p.name);
+  const same = sameNumbers(S.game, who, GE, LEAGUES.nhl.start).slice(0, 3);
   const { top, more } = playerLinks(p, npDates), row = l => `<li><span class="num">${nb(l.n)}</span><div><b>${esc(l.a)}</b><p>${esc(l.b)}</p></div></li>`;
   el.style.setProperty('--c', R.scorerPick === p ? 'var(--pick)' : 'var(--ink)');
   el.innerHTML = `<header class="ps-head">
@@ -13501,7 +13547,8 @@ function renderPlayerDetail() {
       <div class="ps-who"><h2 id="psTitle">${esc(p.name)}</h2><p>${esc(nm(p.side))}${tag}</p></div>
       <button class="ps-x" data-psclose aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </header>
-    <div class="ps-str"><p><span>Strength</span><b class="num">${Math.round(p.pct * 100)}</b><span>· ${GE.ord(rank)} of ${R.scorers.length} players</span></p><i><u style="width:${Math.round(p.pct * 100)}%"></u></i>${odds ? `<p class="ps-odds"><span>Odds to score anytime</span><b class="num">${odds}</b><span>· DraftKings</span></p>` : ''}${facts ? `<p class="ps-facts">${esc(cap(facts))}</p>` : ''}</div>
+    <div class="ps-str"><p><span>Strength</span><b class="num">${Math.round(p.pct * 100)}</b><span>· ${GE.ord(rank)} of ${R.scorers.length} players</span></p><i><u style="width:${Math.round(p.pct * 100)}%"></u></i>${odds ? `<p class="ps-odds"><span>Odds to score anytime</span><b class="num">${odds}</b><span>· DraftKings</span></p>` : ''}${facts.length ? `<p class="ps-facts">${facts.map(f => esc(cap(f))).join('<br>')}</p>` : ''}</div>
+    ${same.length ? `<section class="ps-same"><h3>Same number</h3><ul class="ps-links">${same.map(x => `<li><span class="num">${nb(x.n)}</span><p>${x.items.map(t => esc(cap(t))).join('<br>')}</p></li>`).join('')}</ul></section>` : ''}
     ${top.length ? `<section><h3>Why he could score</h3><ul class="ps-links">${top.map(row).join('')}</ul></section>` : '<p class="muted">None of his numbers connect yet.</p>'}
     ${more.length ? `<details class="ps-more"><summary>More links</summary><ul class="ps-links">${more.map(row).join('')}</ul></details>` : ''}`;
 }

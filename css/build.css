@@ -2126,6 +2126,7 @@ html{scrollbar-gutter:stable}
 .ps-links .nb{min-width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font-size:var(--t-24);text-align:left}
 .ps-links b{font-size:var(--t-16);font-weight:600;line-height:1.4}
 .ps-links p{margin:2px 0 0;font-size:var(--t-14);line-height:1.5;color:var(--ink-2)}
+.ps-same p{margin:0;color:var(--ink);line-height:1.7}
 .ps-more>summary{cursor:pointer;padding:var(--s2) 0;font-size:var(--t-14);font-weight:600;color:var(--ink-2)}
 
 /* team page (js/app/team-page.js) */

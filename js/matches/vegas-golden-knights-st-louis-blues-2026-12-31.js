@@ -13,7 +13,10 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
-  "meet": [34, 7],
+  "meet": [
+   34,
+   7
+  ],
   "home": {
    "name": "Vegas Golden Knights",
    "aliases": "Golden Knights, Knights",
@@ -130,7 +133,14 @@ PRESETS.push({
     "cg": 803,
     "cgVs": 32,
     "cgVenue": 413,
-    "gaHR": 158
+    "gaHR": 158,
+    "tot": {
+     "pts": 34,
+     "ptsC": 741,
+     "ptsT": 430,
+     "gT": 152,
+     "gpT": 437
+    }
    },
    {
     "name": "William Karlsson",
@@ -164,7 +174,14 @@ PRESETS.push({
     "cg": 793,
     "cgVs": 33,
     "cgVenue": 403,
-    "gaHR": 111
+    "gaHR": 111,
+    "tot": {
+     "pts": 23,
+     "ptsC": 476,
+     "ptsT": 426,
+     "gT": 180,
+     "gpT": 610
+    }
    },
    {
     "name": "Jack Eichel",
@@ -198,7 +215,14 @@ PRESETS.push({
     "cg": 731,
     "cgVs": 22,
     "cgVenue": 359,
-    "gaHR": 158
+    "gaHR": 158,
+    "tot": {
+     "pts": 47,
+     "ptsC": 745,
+     "ptsT": 390,
+     "gT": 141,
+     "gpT": 356
+    }
    },
    {
     "name": "Tomas Hertl",
@@ -232,7 +256,14 @@ PRESETS.push({
     "cg": 914,
     "cgVs": 36,
     "cgVenue": 449,
-    "gaHR": 150
+    "gaHR": 150,
+    "tot": {
+     "pts": 30,
+     "ptsC": 637,
+     "ptsT": 153,
+     "gT": 72,
+     "gpT": 202
+    }
    },
    {
     "name": "Trevor Connelly",
@@ -266,7 +297,14 @@ PRESETS.push({
     "cg": 41,
     "cgVs": 1,
     "cgVenue": 20,
-    "gaHR": 5
+    "gaHR": 5,
+    "tot": {
+     "pts": 27,
+     "ptsC": 27,
+     "ptsT": 27,
+     "gT": 11,
+     "gpT": 41
+    }
    },
    {
     "name": "Mitch Marner",
@@ -300,7 +338,14 @@ PRESETS.push({
     "cg": 777,
     "cgVs": 18,
     "cgVenue": 392,
-    "gaHR": 127
+    "gaHR": 127,
+    "tot": {
+     "pts": 47,
+     "ptsC": 868,
+     "ptsT": 127,
+     "gT": 33,
+     "gpT": 120
+    }
    },
    {
     "name": "Ivan Barbashev",
@@ -334,7 +379,14 @@ PRESETS.push({
     "cg": 708,
     "cgVs": 11,
     "cgVenue": 345,
-    "gaHR": 93
+    "gaHR": 93,
+    "tot": {
+     "pts": 26,
+     "ptsC": 377,
+     "ptsT": 199,
+     "gT": 78,
+     "gpT": 298
+    }
    },
    {
     "name": "Braeden Bowman",
@@ -368,7 +420,14 @@ PRESETS.push({
     "cg": 94,
     "cgVs": 4,
     "cgVenue": 46,
-    "gaHR": 7
+    "gaHR": 7,
+    "tot": {
+     "pts": 15,
+     "ptsC": 41,
+     "ptsT": 41,
+     "gT": 15,
+     "gpT": 94
+    }
    },
    {
     "name": "Shea Theodore",
@@ -402,7 +461,14 @@ PRESETS.push({
     "cg": 675,
     "cgVs": 28,
     "cgVenue": 328,
-    "gaHR": 45
+    "gaHR": 45,
+    "tot": {
+     "pts": 15,
+     "ptsC": 417,
+     "ptsT": 400,
+     "gT": 89,
+     "gpT": 622
+    }
    },
    {
     "name": "Raphael Lavoie",
@@ -436,7 +502,14 @@ PRESETS.push({
     "cg": 43,
     "cgVs": 1,
     "cgVenue": 23,
-    "gaHR": 3
+    "gaHR": 3,
+    "tot": {
+     "pts": 8,
+     "ptsC": 8,
+     "ptsT": 8,
+     "gT": 3,
+     "gpT": 36
+    }
    },
    {
     "name": "Jeremy Lauzon",
@@ -470,7 +543,14 @@ PRESETS.push({
     "cg": 425,
     "cgVs": 11,
     "cgVenue": 211,
-    "gaHR": 10
+    "gaHR": 10,
+    "tot": {
+     "pts": 7,
+     "ptsC": 65,
+     "ptsT": 20,
+     "gT": 4,
+     "gpT": 109
+    }
    },
    {
     "name": "Noah Hanifin",
@@ -504,7 +584,14 @@ PRESETS.push({
     "cg": 858,
     "cgVs": 28,
     "cgVenue": 429,
-    "gaHR": 38
+    "gaHR": 38,
+    "tot": {
+     "pts": 7,
+     "ptsC": 360,
+     "ptsT": 86,
+     "gT": 18,
+     "gpT": 199
+    }
    },
    {
     "name": "Brayden McNabb",
@@ -538,7 +625,14 @@ PRESETS.push({
     "cg": 926,
     "cgVs": 40,
     "cgVenue": 476,
-    "gaHR": 20
+    "gaHR": 20,
+    "tot": {
+     "pts": 14,
+     "ptsC": 205,
+     "ptsT": 155,
+     "gT": 33,
+     "gpT": 688
+    }
    },
    {
     "name": "Nic Dowd",
@@ -572,7 +666,14 @@ PRESETS.push({
     "cg": 697,
     "cgVs": 18,
     "cgVenue": 342,
-    "gaHR": 44
+    "gaHR": 44,
+    "tot": {
+     "pts": 7,
+     "ptsC": 204,
+     "ptsT": 12,
+     "gT": 3,
+     "gpT": 60
+    }
    },
    {
     "name": "Jonas Rondbjerg",
@@ -606,7 +707,14 @@ PRESETS.push({
     "cg": 89,
     "cgVs": 2,
     "cgVenue": 48,
-    "gaHR": 2
+    "gaHR": 2,
+    "tot": {
+     "pts": 3,
+     "ptsC": 14,
+     "ptsT": 14,
+     "gT": 5,
+     "gpT": 89
+    }
    },
    {
     "name": "Marc Gatcomb",
@@ -640,7 +748,14 @@ PRESETS.push({
     "cg": 126,
     "cgVs": 2,
     "cgVenue": 64,
-    "gaHR": 6
+    "gaHR": 6,
+    "tot": {
+     "pts": 5,
+     "ptsC": 21,
+     "ptsT": 5,
+     "gT": 1,
+     "gpT": 38
+    }
    },
    {
     "name": "Dylan Coghlan",
@@ -674,7 +789,14 @@ PRESETS.push({
     "cg": 142,
     "cgVs": 4,
     "cgVenue": 68,
-    "gaHR": 0
+    "gaHR": 0,
+    "tot": {
+     "pts": 4,
+     "ptsC": 26,
+     "ptsT": 23,
+     "gT": 6,
+     "gpT": 118
+    }
    },
    {
     "name": "Parker Wotherspoon",
@@ -708,7 +830,14 @@ PRESETS.push({
     "cg": 216,
     "cgVs": 4,
     "cgVenue": 108,
-    "gaHR": 3
+    "gaHR": 3,
+    "tot": {
+     "pts": 2,
+     "ptsC": 48,
+     "ptsT": 2,
+     "gT": 0,
+     "gpT": 28
+    }
    },
    {
     "name": "Joel Hofer",
@@ -776,7 +905,14 @@ PRESETS.push({
     "cg": 115,
     "cgVs": 4,
     "cgVenue": 57,
-    "gaHR": 16
+    "gaHR": 16,
+    "tot": {
+     "pts": 34,
+     "ptsC": 89,
+     "ptsT": 89,
+     "gT": 43,
+     "gpT": 115
+    }
    },
    {
     "name": "Dylan Holloway",
@@ -810,7 +946,14 @@ PRESETS.push({
     "cg": 266,
     "cgVs": 9,
     "cgVenue": 132,
-    "gaHR": 35
+    "gaHR": 35,
+    "tot": {
+     "pts": 30,
+     "ptsC": 162,
+     "ptsT": 144,
+     "gT": 61,
+     "gpT": 177
+    }
    },
    {
     "name": "Mason McTavish",
@@ -844,7 +987,14 @@ PRESETS.push({
     "cg": 345,
     "cgVs": 13,
     "cgVenue": 168,
-    "gaHR": 40
+    "gaHR": 40,
+    "tot": {
+     "pts": 22,
+     "ptsC": 203,
+     "ptsT": 22,
+     "gT": 13,
+     "gpT": 41
+    }
    },
    {
     "name": "Jake Neighbours",
@@ -878,7 +1028,14 @@ PRESETS.push({
     "cg": 321,
     "cgVs": 10,
     "cgVenue": 163,
-    "gaHR": 43
+    "gaHR": 43,
+    "tot": {
+     "pts": 27,
+     "ptsC": 159,
+     "ptsT": 159,
+     "gT": 81,
+     "gpT": 321
+    }
    },
    {
     "name": "Robert Thomas",
@@ -912,7 +1069,14 @@ PRESETS.push({
     "cg": 569,
     "cgVs": 28,
     "cgVenue": 280,
-    "gaHR": 70
+    "gaHR": 70,
+    "tot": {
+     "pts": 42,
+     "ptsC": 502,
+     "ptsT": 502,
+     "gT": 141,
+     "gpT": 569
+    }
    },
    {
     "name": "Pius Suter",
@@ -946,7 +1110,14 @@ PRESETS.push({
     "cg": 469,
     "cgVs": 13,
     "cgVenue": 240,
-    "gaHR": 46
+    "gaHR": 46,
+    "tot": {
+     "pts": 19,
+     "ptsC": 210,
+     "ptsT": 48,
+     "gT": 22,
+     "gpT": 105
+    }
    },
    {
     "name": "Philip Broberg",
@@ -980,7 +1151,14 @@ PRESETS.push({
     "cg": 271,
     "cgVs": 10,
     "cgVenue": 134,
-    "gaHR": 9
+    "gaHR": 9,
+    "tot": {
+     "pts": 27,
+     "ptsC": 103,
+     "ptsT": 90,
+     "gT": 22,
+     "gpT": 190
+    }
    },
    {
     "name": "Pavel Buchnevich",
@@ -1014,7 +1192,14 @@ PRESETS.push({
     "cg": 710,
     "cgVs": 20,
     "cgVenue": 350,
-    "gaHR": 106
+    "gaHR": 106,
+    "tot": {
+     "pts": 21,
+     "ptsC": 527,
+     "ptsT": 332,
+     "gT": 131,
+     "gpT": 409
+    }
    },
    {
     "name": "Justin Barron",
@@ -1048,7 +1233,14 @@ PRESETS.push({
     "cg": 246,
     "cgVs": 8,
     "cgVenue": 124,
-    "gaHR": 8
+    "gaHR": 8,
+    "tot": {
+     "pts": 20,
+     "ptsC": 72,
+     "ptsT": 20,
+     "gT": 6,
+     "gpT": 38
+    }
    },
    {
     "name": "Jonatan Berggren",
@@ -1082,7 +1274,14 @@ PRESETS.push({
     "cg": 243,
     "cgVs": 9,
     "cgVenue": 123,
-    "gaHR": 19
+    "gaHR": 19,
+    "tot": {
+     "pts": 17,
+     "ptsC": 97,
+     "ptsT": 33,
+     "gT": 12,
+     "gpT": 74
+    }
    },
    {
     "name": "Connor McMichael",
@@ -1116,7 +1315,14 @@ PRESETS.push({
     "cg": 351,
     "cgVs": 8,
     "cgVenue": 178,
-    "gaHR": 31
+    "gaHR": 31,
+    "tot": {
+     "pts": 17,
+     "ptsC": 171,
+     "ptsT": 17,
+     "gT": 5,
+     "gpT": 36
+    }
    },
    {
     "name": "Colton Parayko",
@@ -1150,7 +1356,14 @@ PRESETS.push({
     "cg": 839,
     "cgVs": 29,
     "cgVenue": 418,
-    "gaHR": 39
+    "gaHR": 39,
+    "tot": {
+     "pts": 14,
+     "ptsC": 327,
+     "ptsT": 327,
+     "gT": 86,
+     "gpT": 839
+    }
    },
    {
     "name": "Aleksanteri Kaskimaki",
@@ -1184,7 +1397,14 @@ PRESETS.push({
     "cg": 35,
     "cgVs": 1,
     "cgVenue": 16,
-    "gaHR": 2
+    "gaHR": 2,
+    "tot": {
+     "pts": 11,
+     "ptsC": 11,
+     "ptsT": 11,
+     "gT": 4,
+     "gpT": 35
+    }
    },
    {
     "name": "Alexey Toropchenko",
@@ -1218,7 +1438,14 @@ PRESETS.push({
     "cg": 355,
     "cgVs": 12,
     "cgVenue": 176,
-    "gaHR": 22
+    "gaHR": 22,
+    "tot": {
+     "pts": 9,
+     "ptsC": 80,
+     "ptsT": 80,
+     "gT": 37,
+     "gpT": 355
+    }
    },
    {
     "name": "Logan Mailloux",
@@ -1252,7 +1479,14 @@ PRESETS.push({
     "cg": 99,
     "cgVs": 1,
     "cgVenue": 47,
-    "gaHR": 5
+    "gaHR": 5,
+    "tot": {
+     "pts": 12,
+     "ptsC": 30,
+     "ptsT": 25,
+     "gT": 7,
+     "gpT": 91
+    }
    },
    {
     "name": "Brandon Carlo",
@@ -1286,7 +1520,14 @@ PRESETS.push({
     "cg": 730,
     "cgVs": 14,
     "cgVenue": 362,
-    "gaHR": 17
+    "gaHR": 17,
+    "tot": {
+     "pts": 7,
+     "ptsC": 126,
+     "ptsT": 7,
+     "gT": 2,
+     "gpT": 38
+    }
    },
    {
     "name": "Otto Stenberg",
@@ -1320,7 +1561,14 @@ PRESETS.push({
     "cg": 47,
     "cgVs": 3,
     "cgVenue": 22,
-    "gaHR": 1
+    "gaHR": 1,
+    "tot": {
+     "pts": 6,
+     "ptsC": 16,
+     "ptsT": 16,
+     "gT": 4,
+     "gpT": 47
+    }
    },
    {
     "name": "Ross Johnston",
@@ -1354,7 +1602,14 @@ PRESETS.push({
     "cg": 333,
     "cgVs": 14,
     "cgVenue": 167,
-    "gaHR": 6
+    "gaHR": 6,
+    "tot": {
+     "pts": 2,
+     "ptsC": 48,
+     "ptsT": 2,
+     "gT": 1,
+     "gpT": 26
+    }
    },
    {
     "name": "Cam Fowler",
@@ -1388,7 +1643,14 @@ PRESETS.push({
     "cg": 1165,
     "cgVs": 35,
     "cgVenue": 582,
-    "gaHR": 53
+    "gaHR": 53,
+    "tot": {
+     "pts": 10,
+     "ptsC": 533,
+     "ptsT": 76,
+     "gT": 13,
+     "gpT": 174
+    }
    }
   ],
   "records": [
@@ -1474,6 +1736,7 @@ PRESETS.push({
    }
   ],
   "keyDates": [],
-  "numbers": []
+  "numbers": [],
+  "seasonEnd": "2027-04-10"
  }
 });
