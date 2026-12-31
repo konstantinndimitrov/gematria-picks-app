@@ -36,7 +36,7 @@ p{margin:0 0 var(--s2);max-width:72ch}
 a{color:var(--accent)}
 .wrap{max-width:1280px;margin:0 auto;padding:0 max(var(--s4),3vw)}
 .muted{color:var(--ink-2)}.small{font-size:var(--t-14)}
-::selection{background:var(--accent-soft)}
+::selection{background:color-mix(in srgb,var(--ink) 30%,transparent)}
 
 /* every number uses the tabular mono face */
 .num,.pct,.n,.kpi b,.big,.bign,.fbig,.tot,.rn,.span,.vars b,.look b,.legend b,.pchip,.lrow span,.nb,td.n,.ro-num,.oc .pct,.dres .span,.ntab td.n,.xr .num,.find .num,.reach .rn{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}

@@ -41,7 +41,7 @@ p{margin:0 0 var(--s2);max-width:72ch}
 a{color:var(--accent)}
 .wrap{max-width:1280px;margin:0 auto;padding:0 max(var(--s4),3vw)}
 .muted{color:var(--ink-2)}.small{font-size:var(--t-14)}
-::selection{background:var(--accent-soft)}
+::selection{background:color-mix(in srgb,var(--ink) 30%,transparent)}
 
 /* every number uses the tabular mono face */
 .num,.pct,.n,.kpi b,.big,.bign,.fbig,.tot,.rn,.span,.vars b,.look b,.legend b,.pchip,.lrow span,.nb,td.n,.ro-num,.oc .pct,.dres .span,.ntab td.n,.xr .num,.find .num,.reach .rn{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
@@ -2141,7 +2141,7 @@ html{scrollbar-gutter:stable}
 .tp-more{margin-top:var(--s4)}
 .tcard footer{flex-wrap:wrap}.tcard footer a.tc-btn{flex:1 0 100%;justify-content:center;padding:0;min-height:36px}
 /* X card (js/app/x-card.js) */
-.xc-title{margin:0 0 var(--s4);font-weight:600;user-select:all}
+.xc-title{margin:0 0 var(--s4);font-weight:600;cursor:pointer;-webkit-user-select:text;user-select:text}.xc-title:focus-visible{box-shadow:var(--focus);border-radius:var(--r1)}
 .xc-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s4);align-items:start}.xc-in img{width:100%;height:auto;display:block;border-radius:var(--r2)}
 .xc-l{display:flex;gap:var(--s2);align-items:flex-start;padding:8px 0;line-height:1.45;font-size:var(--t-14);cursor:pointer}.xc-l input{flex:none;margin-top:2px}
 @media (max-width:720px){.xc-in{grid-template-columns:minmax(0,1fr)}}
