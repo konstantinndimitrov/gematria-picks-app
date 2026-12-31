@@ -199,6 +199,18 @@ def hand_sheet(t, nums, season_stats):
     return out
 
 
+def nhl_totals(logs, cs, t):  # points this season and in his career; points, goals and games for the team he plays for now
+    mine = [x for x in logs if x['teamAbbrev'] == t]
+    return {'pts': sum(x['points'] for x in cs), 'ptsC': sum(x['points'] for x in logs), 'ptsT': sum(x['points'] for x in mine), 'gT': sum(x['goals'] for x in mine), 'gpT': len(mine)}
+
+
+def nhl_season_end(date):  # last day of the regular season
+    try:
+        return get(f'{NHL}/schedule/{date}').get('regularSeasonEndDate') or ''
+    except Exception:
+        return ''
+
+
 def nhl_day(DATE, force, no_new=False, lineup=None):
     games = [g for g in get(f'{NHL}/score/{DATE}').get('games', []) if g.get('gameType') in (2, 3) and g.get('gameDate') == DATE]
     if not games:
@@ -210,7 +222,7 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
     stand = {x['teamAbbrev']['default']: x for x in get(f'{NHL}/standings/now')['standings']}
     AB = {a: fold(s['teamName']['default']) for a, s in stand.items()}
     prev = (dt.date.fromisoformat(DATE) - dt.timedelta(1)).isoformat()
-    busy = {x[s]['abbrev'] for x in get(f'{NHL}/score/{prev}').get('games', []) if x.get('gameState') not in ('OFF', 'FINAL') for s in ('homeTeam', 'awayTeam')}
+    busy = {x[s]['abbrev'] for x in get(f'{NHL}/score/{prev}').get('games', []) if x.get('gameState') != 'OFF' for s in ('homeTeam', 'awayTeam')}  # OFF = official: right after the final horn the player logs still miss the game
     todo, sheet, byhand = [], {}, set()
     for g in games:
         h, a = g['homeTeam']['abbrev'], g['awayTeam']['abbrev']
@@ -290,6 +302,7 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
                 pass
         return pid, (L, [x for x in logs if x['gameDate'] < DATE])
     P = dict(pmap(plog, pick))
+    end = nhl_season_end(DATE)
 
     def played(t):
         out = {}
@@ -337,16 +350,17 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
                 cs = [x for x in logs if str(x['gameId']).startswith(SEASON[:4])]
                 vs = [x for x in logs if x['opponentAbbrev'] == o]
                 p = {x: '' for x in PK}
-                p.update(name=name, role='player', side=side, jersey=Ld.get('sweaterNumber') or '', born=Ld.get('birthDate', ''), draft=(Ld.get('draftDetails') or {}).get('overallPick') or '', gp=row['gamesPlayed'], careerDebut=min((x['gameDate'] for x in logs), default=''),
+                p.update(name=name, role='player', side=side, jersey=Ld.get('sweaterNumber') or '', born=Ld.get('birthDate', ''), draft=(Ld.get('draftDetails') or {}).get('overallPick') or '', gp=len(cs), careerDebut=min((x['gameDate'] for x in logs), default=''),
                          cg=len(logs), cgVs=len(vs), cgVenue=sum(x['homeRoadFlag'] == ven for x in logs))
                 if kind == 'G':
                     p.update(gs=0, gsVs=0, gaVs=0, gw=sum(x.get('decision') == 'W' for x in logs))
                     goalie[side] = (name, row)
                 else:
                     gl = [x['gameDate'] for x in logs if x['goals'] > 0]; glv = [x['gameDate'] for x in vs if x['goals'] > 0]
-                    p.update(gs=row['goals'], ga=sum(x['goals'] for x in logs), gsVs=sum(x['goals'] for x in cs if x['opponentAbbrev'] == o),
+                    p.update(gs=sum(x['goals'] for x in cs), ga=sum(x['goals'] for x in logs), gsVs=sum(x['goals'] for x in cs if x['opponentAbbrev'] == o),
                              gaVs=sum(x['goals'] for x in vs), gaHR=sum(x['goals'] for x in logs if x['homeRoadFlag'] == ven),
-                             lastGoal=max(gl) if gl else '', lastVs=max(glv) if glv else '', careerFirstGoal=min(gl) if gl else '')
+                             lastGoal=max(gl) if gl else '', lastVs=max(glv) if glv else '', careerFirstGoal=min(gl) if gl else '',
+                             tot=nhl_totals(logs, cs, t))  # shown on the player page only (js/app/same-number.js); the decode does not read it
                 people.append(p)
         hs, as_ = stand[h], stand[a]
         gh, ga = played(h), played(a)
@@ -391,7 +405,7 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
         runs = [{'side': sd, 'who': who, 'wins': s['streakCount'] if s.get('streakCode') == 'W' else 0, 'losses': s['streakCount'] if s.get('streakCode') == 'L' else 0}
                 for sd, who, s in (('home', hn, hs), ('away', an, as_))]
         game = {'sport': 'nhl', 'date': DATE, 'time': tm, 'tz': tz, 'custom': {'draws': False, 'ptsWin': 2, 'ptsDraw': 0, 'stat': 'goals'}, 'meet': matchups.meet(h, a, DATE, gh),
-                'home': team(h, gh, a), 'away': team(a, ga, h), 'phrases': [venue], 'people': people, 'records': recs, 'streaks': runs, 'keyDates': [], 'numbers': []}
+                'home': team(h, gh, a), 'away': team(a, ga, h), 'phrases': [venue], 'people': people, 'records': recs, 'streaks': runs, 'keyDates': [], 'numbers': [], 'seasonEnd': end}
         write(pid, f'{hn} vs {an} · {dayname(DATE)}', notes, game)
         made.append(pid)
     return made

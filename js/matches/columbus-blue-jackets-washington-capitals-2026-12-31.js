@@ -1,7 +1,7 @@
 PRESETS.push({
  "id": "columbus-blue-jackets-washington-capitals-2026-12-31",
  "title": "Columbus Blue Jackets vs Washington Capitals · Thu 31 Dec 2026",
- "notes": "NHL, Thu 31 Dec 2026 2pm ET at Nationwide Arena. Columbus Blue Jackets 19-18-2 (40 pts, 6th Metropolitan), 5-4-1 in the last 10, won 1 straight; Washington Capitals 22-15-0 (44 pts, 5th Metropolitan), 8-2-0 in the last 10, won 4 straight. Last meeting: Washington Capitals 6-4 Columbus Blue Jackets on 26 Dec 2026. Goalies not confirmed: listed the goalie with the most starts this season, Jet Greaves (8-12-0, .887 save %) for Columbus Blue Jackets and Logan Thompson (17-10-0, .893 save %) for Washington Capitals. Skaters are everyone each team dressed in its last three games and still has on its roster (forwards and defence); lineup changes for this game were not checked; the file is rebuilt when the NHL game sheet lists who dressed. Records, standings, schedules, rosters, birth dates and every player number (season and career goals and games, vs the opponent, at home/on the road, last goal dates) are counted from the official NHL API game logs before this game; head-to-head dates cover 2022-23 onward. Coach career games and wins carried over from the previous match file, brought up to date with this season's NHL results. Added automatically by the daily job.",
+ "notes": "NHL, Thu 31 Dec 2026 2pm ET at Nationwide Arena. Columbus Blue Jackets 19-18-2 (40 pts, 6th Metropolitan), 5-4-1 in the last 10, won 1 straight; Washington Capitals 22-15-0 (44 pts, 5th Metropolitan), 8-2-0 in the last 10, won 4 straight. Last meeting: Washington Capitals 6-4 Columbus Blue Jackets on 26 Dec 2026. Goalies not confirmed: listed the goalie with the most starts this season, Jet Greaves (8-12-0, .887 save %) for Columbus Blue Jackets and Logan Thompson (18-10-0, .893 save %) for Washington Capitals. Skaters are everyone each team dressed in its last three games and still has on its roster (forwards and defence); lineup changes for this game were not checked; the file is rebuilt when the NHL game sheet lists who dressed. Records, standings, schedules, rosters, birth dates and every player number (season and career goals and games, vs the opponent, at home/on the road, last goal dates) are counted from the official NHL API game logs before this game; head-to-head dates cover 2022-23 onward. Coach career games and wins carried over from the previous match file, brought up to date with this season's NHL results. Added automatically by the daily job.",
  "game": {
   "sport": "nhl",
   "date": "2026-12-31",
@@ -13,7 +13,10 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
-  "meet": [64, 11],
+  "meet": [
+   64,
+   11
+  ],
   "home": {
    "name": "Columbus Blue Jackets",
    "aliases": "Blue Jackets, Jackets",
@@ -130,7 +133,14 @@ PRESETS.push({
     "cg": 313,
     "cgVs": 13,
     "cgVenue": 160,
-    "gaHR": 29
+    "gaHR": 29,
+    "tot": {
+     "pts": 34,
+     "ptsC": 172,
+     "ptsT": 172,
+     "gT": 67,
+     "gpT": 313
+    }
    },
    {
     "name": "Matthew Knies",
@@ -164,7 +174,14 @@ PRESETS.push({
     "cg": 279,
     "cgVs": 10,
     "cgVenue": 139,
-    "gaHR": 41
+    "gaHR": 41,
+    "tot": {
+     "pts": 28,
+     "ptsC": 188,
+     "ptsT": 28,
+     "gT": 13,
+     "gpT": 39
+    }
    },
    {
     "name": "Charlie Coyle",
@@ -198,7 +215,14 @@ PRESETS.push({
     "cg": 1071,
     "cgVs": 35,
     "cgVenue": 535,
-    "gaHR": 117
+    "gaHR": 117,
+    "tot": {
+     "pts": 27,
+     "ptsC": 570,
+     "ptsT": 85,
+     "gT": 32,
+     "gpT": 121
+    }
    },
    {
     "name": "Adam Fantilli",
@@ -232,7 +256,14 @@ PRESETS.push({
     "cg": 249,
     "cgVs": 11,
     "cgVenue": 127,
-    "gaHR": 39
+    "gaHR": 39,
+    "tot": {
+     "pts": 18,
+     "ptsC": 158,
+     "ptsT": 158,
+     "gT": 79,
+     "gpT": 249
+    }
    },
    {
     "name": "Zach Werenski",
@@ -266,7 +297,14 @@ PRESETS.push({
     "cg": 681,
     "cgVs": 30,
     "cgVenue": 343,
-    "gaHR": 88
+    "gaHR": 88,
+    "tot": {
+     "pts": 35,
+     "ptsC": 500,
+     "ptsT": 500,
+     "gT": 144,
+     "gpT": 681
+    }
    },
    {
     "name": "Cole Sillinger",
@@ -300,7 +338,14 @@ PRESETS.push({
     "cg": 406,
     "cgVs": 20,
     "cgVenue": 205,
-    "gaHR": 40
+    "gaHR": 40,
+    "tot": {
+     "pts": 17,
+     "ptsC": 157,
+     "ptsT": 157,
+     "gT": 60,
+     "gpT": 406
+    }
    },
    {
     "name": "Luca Del Bel Belluz",
@@ -334,7 +379,14 @@ PRESETS.push({
     "cg": 60,
     "cgVs": 2,
     "cgVenue": 25,
-    "gaHR": 5
+    "gaHR": 5,
+    "tot": {
+     "pts": 15,
+     "ptsC": 25,
+     "ptsT": 25,
+     "gT": 10,
+     "gpT": 60
+    }
    },
    {
     "name": "Damon Severson",
@@ -368,7 +420,14 @@ PRESETS.push({
     "cg": 892,
     "cgVs": 44,
     "cgVenue": 439,
-    "gaHR": 36
+    "gaHR": 36,
+    "tot": {
+     "pts": 19,
+     "ptsC": 367,
+     "ptsT": 104,
+     "gT": 29,
+     "gpT": 245
+    }
    },
    {
     "name": "Denton Mateychuk",
@@ -402,7 +461,14 @@ PRESETS.push({
     "cg": 155,
     "cgVs": 7,
     "cgVenue": 81,
-    "gaHR": 13
+    "gaHR": 13,
+    "tot": {
+     "pts": 13,
+     "ptsC": 57,
+     "ptsT": 57,
+     "gT": 22,
+     "gpT": 155
+    }
    },
    {
     "name": "Valeri Nichushkin",
@@ -436,7 +502,14 @@ PRESETS.push({
     "cg": 666,
     "cgVs": 14,
     "cgVenue": 335,
-    "gaHR": 79
+    "gaHR": 79,
+    "tot": {
+     "pts": 24,
+     "ptsC": 381,
+     "ptsT": 24,
+     "gT": 4,
+     "gpT": 39
+    }
    },
    {
     "name": "Ivan Provorov",
@@ -470,7 +543,14 @@ PRESETS.push({
     "cg": 806,
     "cgVs": 44,
     "cgVenue": 403,
-    "gaHR": 51
+    "gaHR": 51,
+    "tot": {
+     "pts": 8,
+     "ptsC": 321,
+     "ptsT": 104,
+     "gT": 25,
+     "gpT": 274
+    }
    },
    {
     "name": "Sean Monahan",
@@ -504,7 +584,14 @@ PRESETS.push({
     "cg": 930,
     "cgVs": 29,
     "cgVenue": 464,
-    "gaHR": 159
+    "gaHR": 159,
+    "tot": {
+     "pts": 12,
+     "ptsC": 643,
+     "ptsT": 105,
+     "gT": 34,
+     "gpT": 166
+    }
    },
    {
     "name": "Jake Christiansen",
@@ -538,7 +625,14 @@ PRESETS.push({
     "cg": 183,
     "cgVs": 5,
     "cgVenue": 93,
-    "gaHR": 3
+    "gaHR": 3,
+    "tot": {
+     "pts": 8,
+     "ptsC": 26,
+     "ptsT": 26,
+     "gT": 4,
+     "gpT": 183
+    }
    },
    {
     "name": "Isac Lundeström",
@@ -572,7 +666,14 @@ PRESETS.push({
     "cg": 424,
     "cgVs": 12,
     "cgVenue": 207,
-    "gaHR": 21
+    "gaHR": 21,
+    "tot": {
+     "pts": 5,
+     "ptsC": 101,
+     "ptsT": 17,
+     "gT": 6,
+     "gpT": 87
+    }
    },
    {
     "name": "Conor Garland",
@@ -606,7 +707,14 @@ PRESETS.push({
     "cg": 581,
     "cgVs": 13,
     "cgVenue": 292,
-    "gaHR": 60
+    "gaHR": 60,
+    "tot": {
+     "pts": 6,
+     "ptsC": 330,
+     "ptsT": 13,
+     "gT": 6,
+     "gpT": 46
+    }
    },
    {
     "name": "Jack Williams",
@@ -640,7 +748,14 @@ PRESETS.push({
     "cg": 26,
     "cgVs": 1,
     "cgVenue": 13,
-    "gaHR": 0
+    "gaHR": 0,
+    "tot": {
+     "pts": 4,
+     "ptsC": 4,
+     "ptsT": 4,
+     "gT": 1,
+     "gpT": 26
+    }
    },
    {
     "name": "Mikael Pyyhtia",
@@ -674,7 +789,14 @@ PRESETS.push({
     "cg": 88,
     "cgVs": 3,
     "cgVenue": 43,
-    "gaHR": 2
+    "gaHR": 2,
+    "tot": {
+     "pts": 3,
+     "ptsC": 14,
+     "ptsT": 14,
+     "gT": 6,
+     "gpT": 88
+    }
    },
    {
     "name": "Dante Fabbro",
@@ -708,7 +830,14 @@ PRESETS.push({
     "cg": 478,
     "cgVs": 15,
     "cgVenue": 240,
-    "gaHR": 18
+    "gaHR": 18,
+    "tot": {
+     "pts": 2,
+     "ptsC": 111,
+     "ptsT": 39,
+     "gT": 14,
+     "gpT": 163
+    }
    },
    {
     "name": "Erik Gudbranson",
@@ -742,7 +871,14 @@ PRESETS.push({
     "cg": 869,
     "cgVs": 40,
     "cgVenue": 432,
-    "gaHR": 19
+    "gaHR": 19,
+    "tot": {
+     "pts": 1,
+     "ptsC": 141,
+     "ptsT": 47,
+     "gT": 8,
+     "gpT": 228
+    }
    },
    {
     "name": "Ryan Lomberg",
@@ -776,7 +912,14 @@ PRESETS.push({
     "cg": 417,
     "cgVs": 13,
     "cgVenue": 212,
-    "gaHR": 25
+    "gaHR": 25,
+    "tot": {
+     "pts": 0,
+     "ptsC": 72,
+     "ptsT": 0,
+     "gT": 0,
+     "gpT": 23
+    }
    },
    {
     "name": "Logan Thompson",
@@ -791,7 +934,7 @@ PRESETS.push({
     "gaVs": 0,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 29,
+    "gp": 30,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "",
@@ -807,10 +950,10 @@ PRESETS.push({
     "careerDebut": "2021-03-10",
     "careerFirstGoal": "",
     "draft": "",
-    "cg": 233,
+    "cg": 234,
     "cgVs": 8,
-    "cgVenue": 108,
-    "gw": 135
+    "cgVenue": 109,
+    "gw": 136
    },
    {
     "name": "Alex Tuch",
@@ -819,16 +962,16 @@ PRESETS.push({
     "side": "away",
     "jersey": 89,
     "born": "1996-05-10",
-    "gs": 19,
-    "ga": 219,
+    "gs": 20,
+    "ga": 220,
     "gsVs": 3,
     "gaVs": 8,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 36,
+    "gp": 37,
     "gpVs": "",
     "tallies": "",
-    "lastGoal": "2026-12-26",
+    "lastGoal": "2026-12-30",
     "lastVs": "2026-12-26",
     "lastHome": "",
     "lastAway": "",
@@ -841,10 +984,17 @@ PRESETS.push({
     "careerDebut": "2017-02-04",
     "careerFirstGoal": "2017-10-15",
     "draft": 18,
-    "cg": 651,
+    "cg": 652,
     "cgVs": 19,
-    "cgVenue": 326,
-    "gaHR": 114
+    "cgVenue": 327,
+    "gaHR": 115,
+    "tot": {
+     "pts": 30,
+     "ptsC": 478,
+     "ptsT": 30,
+     "gT": 20,
+     "gpT": 37
+    }
    },
    {
     "name": "Cole Hutson",
@@ -859,7 +1009,7 @@ PRESETS.push({
     "gaVs": 0,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 36,
+    "gp": 37,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-12-15",
@@ -875,10 +1025,17 @@ PRESETS.push({
     "careerDebut": "2026-03-18",
     "careerFirstGoal": "2026-03-18",
     "draft": 43,
-    "cg": 50,
+    "cg": 51,
     "cgVs": 2,
-    "cgVenue": 24,
-    "gaHR": 11
+    "cgVenue": 25,
+    "gaHR": 11,
+    "tot": {
+     "pts": 35,
+     "ptsC": 45,
+     "ptsT": 45,
+     "gT": 17,
+     "gpT": 51
+    }
    },
    {
     "name": "Ryan Leonard",
@@ -893,7 +1050,7 @@ PRESETS.push({
     "gaVs": 0,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 36,
+    "gp": 37,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-12-21",
@@ -909,10 +1066,58 @@ PRESETS.push({
     "careerDebut": "2025-04-01",
     "careerFirstGoal": "2025-04-04",
     "draft": 8,
-    "cg": 120,
+    "cg": 121,
     "cgVs": 6,
-    "cgVenue": 60,
-    "gaHR": 14
+    "cgVenue": 61,
+    "gaHR": 14,
+    "tot": {
+     "pts": 31,
+     "ptsC": 77,
+     "ptsT": 77,
+     "gT": 35,
+     "gpT": 121
+    }
+   },
+   {
+    "name": "Pierre-Luc Dubois",
+    "role": "player",
+    "aliases": "",
+    "side": "away",
+    "jersey": 80,
+    "born": "1998-06-24",
+    "gs": 10,
+    "ga": 180,
+    "gsVs": 0,
+    "gaVs": 3,
+    "gsVenue": "",
+    "gaVenue": "",
+    "gp": 32,
+    "gpVs": "",
+    "tallies": "",
+    "lastGoal": "2026-12-30",
+    "lastVs": "2024-02-20",
+    "lastHome": "",
+    "lastAway": "",
+    "lastOther": "",
+    "signed": "",
+    "debut": "",
+    "firstGoal": "",
+    "gpClub": "",
+    "gsClub": "",
+    "careerDebut": "2017-10-06",
+    "careerFirstGoal": "2017-10-06",
+    "draft": 3,
+    "cg": 659,
+    "cgVs": 11,
+    "cgVenue": 331,
+    "gaHR": 92,
+    "tot": {
+     "pts": 23,
+     "ptsC": 450,
+     "ptsT": 108,
+     "gT": 35,
+     "gpT": 143
+    }
    },
    {
     "name": "Dylan Strome",
@@ -927,7 +1132,7 @@ PRESETS.push({
     "gaVs": 5,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 36,
+    "gp": 37,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-12-19",
@@ -943,29 +1148,36 @@ PRESETS.push({
     "careerDebut": "2016-10-18",
     "careerFirstGoal": "2017-12-02",
     "draft": 3,
-    "cg": 634,
+    "cg": 635,
     "cgVs": 29,
-    "cgVenue": 324,
-    "gaHR": 86
+    "cgVenue": 325,
+    "gaHR": 86,
+    "tot": {
+     "pts": 30,
+     "ptsC": 472,
+     "ptsT": 302,
+     "gT": 106,
+     "gpT": 362
+    }
    },
    {
-    "name": "Pierre-Luc Dubois",
+    "name": "Aliaksei Protas",
     "role": "player",
     "aliases": "",
     "side": "away",
-    "jersey": 80,
-    "born": "1998-06-24",
-    "gs": 8,
-    "ga": 178,
-    "gsVs": 0,
-    "gaVs": 3,
+    "jersey": 21,
+    "born": "2001-01-06",
+    "gs": 7,
+    "ga": 75,
+    "gsVs": 1,
+    "gaVs": 7,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 31,
+    "gp": 37,
     "gpVs": "",
     "tallies": "",
-    "lastGoal": "2026-12-05",
-    "lastVs": "2024-02-20",
+    "lastGoal": "2026-12-30",
+    "lastVs": "2026-12-26",
     "lastHome": "",
     "lastAway": "",
     "lastOther": "",
@@ -974,13 +1186,20 @@ PRESETS.push({
     "firstGoal": "",
     "gpClub": "",
     "gsClub": "",
-    "careerDebut": "2017-10-06",
-    "careerFirstGoal": "2017-10-06",
-    "draft": 3,
-    "cg": 658,
-    "cgVs": 11,
-    "cgVenue": 330,
-    "gaHR": 90
+    "careerDebut": "2021-11-01",
+    "careerFirstGoal": "2021-11-28",
+    "draft": 91,
+    "cg": 358,
+    "cgVs": 14,
+    "cgVenue": 179,
+    "gaHR": 33,
+    "tot": {
+     "pts": 23,
+     "ptsC": 194,
+     "ptsT": 194,
+     "gT": 75,
+     "gpT": 358
+    }
    },
    {
     "name": "Ilya Protas",
@@ -995,7 +1214,7 @@ PRESETS.push({
     "gaVs": 0,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 36,
+    "gp": 37,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-12-28",
@@ -1011,44 +1230,17 @@ PRESETS.push({
     "careerDebut": "2026-04-08",
     "careerFirstGoal": "2026-04-11",
     "draft": 75,
-    "cg": 40,
+    "cg": 41,
     "cgVs": 2,
-    "cgVenue": 19,
-    "gaHR": 5
-   },
-   {
-    "name": "Aliaksei Protas",
-    "role": "player",
-    "aliases": "",
-    "side": "away",
-    "jersey": 21,
-    "born": "2001-01-06",
-    "gs": 6,
-    "ga": 74,
-    "gsVs": 1,
-    "gaVs": 7,
-    "gsVenue": "",
-    "gaVenue": "",
-    "gp": 36,
-    "gpVs": "",
-    "tallies": "",
-    "lastGoal": "2026-12-28",
-    "lastVs": "2026-12-26",
-    "lastHome": "",
-    "lastAway": "",
-    "lastOther": "",
-    "signed": "",
-    "debut": "",
-    "firstGoal": "",
-    "gpClub": "",
-    "gsClub": "",
-    "careerDebut": "2021-11-01",
-    "careerFirstGoal": "2021-11-28",
-    "draft": 91,
-    "cg": 357,
-    "cgVs": 14,
-    "cgVenue": 178,
-    "gaHR": 32
+    "cgVenue": 20,
+    "gaHR": 5,
+    "tot": {
+     "pts": 22,
+     "ptsC": 26,
+     "ptsT": 26,
+     "gT": 8,
+     "gpT": 41
+    }
    },
    {
     "name": "Jordan Kyrou",
@@ -1063,7 +1255,7 @@ PRESETS.push({
     "gaVs": 5,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 24,
+    "gp": 25,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-12-17",
@@ -1079,10 +1271,17 @@ PRESETS.push({
     "careerDebut": "2018-10-04",
     "careerFirstGoal": "2018-12-09",
     "draft": 35,
-    "cg": 512,
+    "cg": 513,
     "cgVs": 11,
-    "cgVenue": 250,
-    "gaHR": 85
+    "cgVenue": 251,
+    "gaHR": 85,
+    "tot": {
+     "pts": 16,
+     "ptsC": 394,
+     "ptsT": 16,
+     "gT": 6,
+     "gpT": 25
+    }
    },
    {
     "name": "Tom Wilson",
@@ -1097,7 +1296,7 @@ PRESETS.push({
     "gaVs": 7,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 36,
+    "gp": 37,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-12-12",
@@ -1113,10 +1312,17 @@ PRESETS.push({
     "careerDebut": "2013-10-01",
     "careerFirstGoal": "2013-11-05",
     "draft": 16,
-    "cg": 943,
+    "cg": 944,
     "cgVs": 44,
-    "cgVenue": 476,
-    "gaHR": 102
+    "cgVenue": 477,
+    "gaHR": 102,
+    "tot": {
+     "pts": 15,
+     "ptsC": 472,
+     "ptsT": 472,
+     "gT": 214,
+     "gpT": 944
+    }
    },
    {
     "name": "Justin Sourdif",
@@ -1131,7 +1337,7 @@ PRESETS.push({
     "gaVs": 1,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 34,
+    "gp": 35,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-12-21",
@@ -1147,10 +1353,17 @@ PRESETS.push({
     "careerDebut": "2023-10-16",
     "careerFirstGoal": "2025-02-25",
     "draft": 87,
-    "cg": 116,
+    "cg": 117,
     "cgVs": 5,
-    "cgVenue": 58,
-    "gaHR": 10
+    "cgVenue": 59,
+    "gaHR": 10,
+    "tot": {
+     "pts": 12,
+     "ptsC": 48,
+     "ptsT": 47,
+     "gT": 20,
+     "gpT": 113
+    }
    },
    {
     "name": "Jakob Chychrun",
@@ -1165,7 +1378,7 @@ PRESETS.push({
     "gaVs": 7,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 25,
+    "gp": 26,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-12-28",
@@ -1181,10 +1394,17 @@ PRESETS.push({
     "careerDebut": "2016-10-15",
     "careerFirstGoal": "2016-10-20",
     "draft": 16,
-    "cg": 646,
+    "cg": 647,
     "cgVs": 17,
-    "cgVenue": 321,
-    "gaHR": 59
+    "cgVenue": 322,
+    "gaHR": 59,
+    "tot": {
+     "pts": 17,
+     "ptsC": 340,
+     "ptsT": 124,
+     "gT": 50,
+     "gpT": 180
+    }
    },
    {
     "name": "Anthony Beauvillier",
@@ -1199,7 +1419,7 @@ PRESETS.push({
     "gaVs": 4,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 35,
+    "gp": 36,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-12-28",
@@ -1215,10 +1435,17 @@ PRESETS.push({
     "careerDebut": "2016-10-13",
     "careerFirstGoal": "2016-10-18",
     "draft": 28,
-    "cg": 748,
+    "cg": 749,
     "cgVs": 31,
-    "cgVenue": 370,
-    "gaHR": 67
+    "cgVenue": 371,
+    "gaHR": 67,
+    "tot": {
+     "pts": 11,
+     "ptsC": 310,
+     "ptsT": 44,
+     "gT": 21,
+     "gpT": 136
+    }
    },
    {
     "name": "Alex Ovechkin",
@@ -1233,7 +1460,7 @@ PRESETS.push({
     "gaVs": 28,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 36,
+    "gp": 37,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-12-15",
@@ -1249,10 +1476,17 @@ PRESETS.push({
     "careerDebut": "2005-10-05",
     "careerFirstGoal": "2005-10-05",
     "draft": 1,
-    "cg": 1609,
+    "cg": 1610,
     "cgVs": 55,
-    "cgVenue": 805,
-    "gaHR": 478
+    "cgVenue": 806,
+    "gaHR": 478,
+    "tot": {
+     "pts": 13,
+     "ptsC": 1700,
+     "ptsT": 1700,
+     "gT": 932,
+     "gpT": 1610
+    }
    },
    {
     "name": "Matt Roy",
@@ -1267,7 +1501,7 @@ PRESETS.push({
     "gaVs": 0,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 30,
+    "gp": 31,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-12-10",
@@ -1283,10 +1517,17 @@ PRESETS.push({
     "careerDebut": "2019-02-16",
     "careerFirstGoal": "2019-03-21",
     "draft": 194,
-    "cg": 547,
+    "cg": 548,
     "cgVs": 16,
-    "cgVenue": 275,
-    "gaHR": 17
+    "cgVenue": 276,
+    "gaHR": 17,
+    "tot": {
+     "pts": 12,
+     "ptsC": 161,
+     "ptsT": 55,
+     "gT": 8,
+     "gpT": 179
+    }
    },
    {
     "name": "Ivan Miroshnichenko",
@@ -1301,7 +1542,7 @@ PRESETS.push({
     "gaVs": 0,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 13,
+    "gp": 14,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-11-25",
@@ -1317,10 +1558,17 @@ PRESETS.push({
     "careerDebut": "2023-12-20",
     "careerFirstGoal": "2024-03-07",
     "draft": 20,
-    "cg": 65,
+    "cg": 66,
     "cgVs": 4,
-    "cgVenue": 33,
-    "gaHR": 5
+    "cgVenue": 34,
+    "gaHR": 5,
+    "tot": {
+     "pts": 5,
+     "ptsC": 18,
+     "ptsT": 18,
+     "gT": 7,
+     "gpT": 66
+    }
    },
    {
     "name": "Rasmus Sandin",
@@ -1335,7 +1583,7 @@ PRESETS.push({
     "gaVs": 2,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 9,
+    "gp": 10,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-12-26",
@@ -1351,10 +1599,17 @@ PRESETS.push({
     "careerDebut": "2019-10-02",
     "careerFirstGoal": "2020-01-27",
     "draft": 29,
-    "cg": 391,
+    "cg": 392,
     "cgVs": 15,
-    "cgVenue": 192,
-    "gaHR": 16
+    "cgVenue": 193,
+    "gaHR": 16,
+    "tot": {
+     "pts": 5,
+     "ptsC": 150,
+     "ptsT": 102,
+     "gT": 17,
+     "gpT": 252
+    }
    },
    {
     "name": "Ethen Frank",
@@ -1388,7 +1643,14 @@ PRESETS.push({
     "cg": 96,
     "cgVs": 5,
     "cgVenue": 48,
-    "gaHR": 13
+    "gaHR": 13,
+    "tot": {
+     "pts": 3,
+     "ptsC": 34,
+     "ptsT": 34,
+     "gT": 18,
+     "gpT": 96
+    }
    },
    {
     "name": "Timothy Liljegren",
@@ -1422,7 +1684,14 @@ PRESETS.push({
     "cg": 343,
     "cgVs": 12,
     "cgVenue": 169,
-    "gaHR": 10
+    "gaHR": 10,
+    "tot": {
+     "pts": 3,
+     "ptsC": 96,
+     "ptsT": 3,
+     "gT": 1,
+     "gpT": 36
+    }
    },
    {
     "name": "Martin Fehérváry",
@@ -1437,7 +1706,7 @@ PRESETS.push({
     "gaVs": 3,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 36,
+    "gp": 37,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-04-08",
@@ -1453,10 +1722,17 @@ PRESETS.push({
     "careerDebut": "2019-10-02",
     "careerFirstGoal": "2021-10-23",
     "draft": 46,
-    "cg": 416,
+    "cg": 417,
     "cgVs": 19,
-    "cgVenue": 207,
-    "gaHR": 13
+    "cgVenue": 208,
+    "gaHR": 13,
+    "tot": {
+     "pts": 10,
+     "ptsC": 112,
+     "ptsT": 112,
+     "gT": 27,
+     "gpT": 417
+    }
    },
    {
     "name": "Vincent Desharnais",
@@ -1471,7 +1747,7 @@ PRESETS.push({
     "gaVs": 0,
     "gsVenue": "",
     "gaVenue": "",
-    "gp": 21,
+    "gp": 22,
     "gpVs": "",
     "tallies": "",
     "lastGoal": "2026-01-19",
@@ -1487,10 +1763,17 @@ PRESETS.push({
     "careerDebut": "2023-01-11",
     "careerFirstGoal": "2023-10-29",
     "draft": 183,
-    "cg": 239,
+    "cg": 240,
     "cgVs": 7,
-    "cgVenue": 119,
-    "gaHR": 1
+    "cgVenue": 120,
+    "gaHR": 1,
+    "tot": {
+     "pts": 7,
+     "ptsC": 33,
+     "ptsT": 7,
+     "gT": 0,
+     "gpT": 22
+    }
    }
   ],
   "records": [
@@ -1553,12 +1836,12 @@ PRESETS.push({
     "side": "away",
     "who": "Washington Capitals",
     "split": "all-time",
-    "w": 1934,
+    "w": 1935,
     "d": "",
     "l": 1628,
     "o": 214,
     "t": 303,
-    "pts": 4385
+    "pts": 4387
    }
   ],
   "streaks": [
@@ -1576,6 +1859,7 @@ PRESETS.push({
    }
   ],
   "keyDates": [],
-  "numbers": []
+  "numbers": [],
+  "seasonEnd": "2027-04-10"
  }
 });
