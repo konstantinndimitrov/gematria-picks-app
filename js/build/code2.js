@@ -12618,6 +12618,7 @@ async function seedRest(rest, fold) {
 ;
 /* js/app/helpers.js */
 /* ---------- helpers ---------- */
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* motion: numbers count from their last value, bars grow from their last width, views and cards ease in */
 const MOT = { vals: new Map(), widths: new Map() };
 const motionOff = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13155,10 +13156,6 @@ $('setupBody').addEventListener('click', e => {
 ;
 /* js/app/prediction.js */
 /* ---------- prediction ---------- */
-const reason = h => `<li>${h.hop === 0 ? '<span class="tag">exact</span>' : `<span class="tag ${h.hop === 1 ? 'l' : 'l2'}">via ${h.hop === 1 ? 'link' : '2 links'}</span>`}${h.chainWith ? '<span class="tag ch">chain</span>' : ''}<b>${esc(h.t)}</b>${h.chain.length ? ' → ' + esc(h.chain.join(' → ')) : ''}${h.chainWith ? ` <span class="muted">(the same span also gives ${h.chainWith.x.n}, ${esc(h.chainWith.fact)})</span>` : ''}</li>`;
-const connItem = m => `<div class="conn"><div class="num">${nb(m.e.n)}</div><div><b>${esc(m.e.t)}</b>
-  <div class="muted small">${m.sc.hits.length} connection${m.sc.hits.length > 1 ? 's' : ''}${m.str && m.str.k > 1 ? ` from ${m.str.k} different kinds of source` : ''}</div>
-  <ul>${m.sc.hits.slice(0, 3).map(reason).join('')}</ul>${m.sc.hits.length > 3 ? `<details><summary>${m.sc.hits.length - 3} more</summary><ul>${m.sc.hits.slice(3).map(reason).join('')}</ul></details>` : ''}</div></div>`;
 function emptyMatch(title, text) { return `<div class="card"><div class="empty-state"><h2>${title}</h2><p class="muted">${text}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" data-act="upload">Load a match file</button><a href="#setup" tabindex="-1"><button>Open Setup</button></a></div></div></div>`; }
 // result orbit: one arc per result, sized by its share; tap an arc to open it on the connection map
 function orbit() {
@@ -13337,178 +13334,31 @@ $('predBody').addEventListener('click', e => {
   if (e.target.id === 'saveBtn') savePick();
   if (e.target.closest?.('#copyBtn')) copyWriteup();
 });
-
-const mapHTML = (label, player) => `<div class="webwrap">${mapBar(player)}<div class="wtip" hidden></div><div class="fig"><svg role="img" aria-label="Connection map for ${esc(label)}"></svg></div><div class="focus" hidden></div></div>`;
 ;
-/* js/app/connection-map.js */
-/* ---------- connection map: animated, click to zoom into a connection ---------- */
-const mapRoot = () => document.querySelector('body > .webwrap.full, #pSheet > .webwrap.full') || document.querySelector('#pSheet[open] .webwrap') || document.querySelector(`#v-${typeof view === 'undefined' ? '' : view} .webwrap`);
-let webData = null, webFocus = null, webVB = null, webAnim = 0, webGeo = null, webDrawn = '';
-// map filters: exact links only, one team's sources only
-let webExact = false, webSide = 'all';
-const webKeep = h => (!webExact || !h.hop) && (webSide === 'all' || webData?.ctx === 'player' || h.owner === webSide);
-const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-function setVB(svg, vb) { webVB = vb; svg.setAttribute('viewBox', vb.map(v => v.toFixed(1)).join(' ')); }
-// cubic-bezier(.32,.72,0,1): the drawer curve, solved for x → y
-const bezier = (x1, y1, x2, y2) => t => { let u = t; for (let i = 0; i < 8; i++) { const x = 3 * (1 - u) ** 2 * u * x1 + 3 * (1 - u) * u * u * x2 + u ** 3 - t, dx = 3 * (1 - u) ** 2 * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u * u * (1 - x2); if (Math.abs(x) < 1e-5 || !dx) break; u = Math.min(1, Math.max(0, u - x / dx)); } return 3 * (1 - u) ** 2 * u * y1 + 3 * (1 - u) * u * u * y2 + u ** 3; };
-const easeDrawer = bezier(0.32, 0.72, 0, 1);
-function animVB(svg, to, ms = 400) {
-  cancelAnimationFrame(webAnim);
-  const from = webVB || to.slice();
-  if (reduceMotion()) { setVB(svg, to); return; }
-  const t0 = performance.now();
-  const step = now => { const k = Math.min(1, (now - t0) / ms), e = easeDrawer(k); setVB(svg, from.map((v, i) => v + (to[i] - v) * e)); if (k < 1) webAnim = requestAnimationFrame(step); };
-  webAnim = requestAnimationFrame(step);
+/* js/app/player-links.js */
+/* ---------- a player's links in plain words: { n, a: what it is, b: what it fits }, strongest kind first ---------- */
+function playerLinks(p, spans = t => t) {
+  const sur = p.name.split(' ').slice(1).join(' ') || p.name, out = [], seen = new Set();
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  const say = t => cap(spans(String(t || '')).split(p.name).join(sur).replace(/s's\b/g, "s'").trim()
+    .replace(/"([^"]+)" = (\d+) \([^()]*\)/g, '“$1” = $2').replace(/^(?:\d+ )?date numerology:?(?: \d+)? \(?(.*?)\)?$/, (_, x) => `the date: ${x}`)
+    .replace(/date numerology (\d+)$/, 'the date ($1)').replace(' → ', ' = ')
+    .replace(/anniversary of (.+?) (?:awarded|founded)$/, 'anniversary of the $1 franchise'));
+  const goal = t => cap(spans(t).replace(`${p.name} `, '').replace(/^can (?:score|reach) /, ''));
+  const mine = t => t.startsWith('"') ? say(t) : goal(t), weak = t => /date numerology|of the month|left in the year|day of (the )?year|the match day|was born after|"(\w+day|Mercury|Venus|Mars|Jupiter|Saturn)"/.test(t);
+  // a translated first name (Miguel for Michael) comes after his real one
+  const real = p.name.split(' ')[0], tr = new Set((p.forms || []).filter(f => f.form === 'trans' && !f.t.startsWith(real)).map(f => f.t));
+  const add = (r, n, a, b, src) => { const k = n + '|' + spans(src).replace(/ (at home|away|on the road)$/, ''); if (/ pick in his draft/.test(a) || seen.has(k)) return; seen.add(k); out.push({ r: weak(src) ? 6 : tr.has(/“(.+?)”/.exec(a)?.[1]) ? 5.5 : r, n, a, b, src }); };
+  if (p.jersey) for (const w of p.jersey.why) add(/matchup/.test(w) ? 0 : 2, p.jersey.jersey, `He wears #${p.jersey.jersey}`, say(w.replace(/^#\d+ (?:= |matches )/, '')), w);
+  for (const x of p.dayName) add(/matchup/.test(x.day) ? 0 : x.rank <= 0 ? 3 : 6, x.n, `“${x.reads[0].t}” = ${x.reads[0].v}${x.how ? `, or ${x.n} without zeros` : ''}`, say(x.day), x.day);
+  for (const m of p.matches) for (const h of m.sc.hits) if (h.hop < 2 && h.t !== m.e.t) add(h.cat === 'meet' ? 0 : ['lib', 'num', 'doy'].includes(h.cat) ? 6 : h.hop ? 5 : 1, m.e.n, goal(m.e.t), say(h.t) + (h.hop ? `, and ${h.chain[0]}` : ''), h.t);
+  for (const x of p.levels.list) if (x.level !== 'bronze') add(x.level === 'gold' ? 4 : 5, x.n, mine(x.mine), say(x.src) + (x.via ? `, and ${x.via}` : ''), x.src);
+  out.sort((a, b) => a.r - b.r);
+  // up front: at most four, one per number and one per source; date sums and theme phrases only when little else fits
+  const top = [], ns = new Set(), ss = new Set();
+  for (const l of out) if (top.length < (l.r < 6 ? 4 : 2) && !ns.has(l.n) && !ss.has(l.src)) { top.push(l); ns.add(l.n); ss.add(l.src); }
+  return { top, more: out.filter(l => !top.includes(l)).slice(0, 8) };
 }
-function drawWeb() {
-  const fig = mapRoot()?.querySelector('.fig'); if (!fig || !webData) return;
-  const svg = fig.querySelector('svg'), Wd = fig.clientWidth; if (!Wd) return;
-  const wrap = mapRoot(), big = !!wrap?.classList.contains('full');
-  const pkS = sr => webData.ctx === 'result' && typeof isPeak === 'function' && (sr.edges || sr.sc.hits.map(h => ({ hit: h }))).some(e => R.outs.some(o => R.outcomes[o].label === webData.label && isPeak(o, e.hit)));
-  const ms = webData.matches.filter(m => m.sc.hits.some(webKeep)).sort((a, b) => pkS(b) - pkS(a)).slice(0, webMore ? 16 : 8), srcMap = new Map();
-  if (!ms.length) { svg.innerHTML = ''; svg.setAttribute('height', 90); fig.style.height = '90px'; fig.dataset.empty = 'No links match these filters'; webGeo = null; return; }
-  delete fig.dataset.empty;
-  ms.forEach((m, i) => { const seen = new Set(); for (const h of m.sc.hits) { if (!webKeep(h) || seen.has(h.key)) continue; seen.add(h.key); if (!srcMap.has(h.key)) srcMap.set(h.key, { key: h.key, owner: h.owner, edges: [], w: 0, hit: h }); const so = srcMap.get(h.key); so.edges.push({ i, hop: h.hop, hit: h }); so.w += h.wt; } });
-  const srcs = [...srcMap.values()].sort((a, b) => pkS(b) - pkS(a) || b.edges.length - a.edges.length || b.w - a.w).slice(0, webMore ? 28 : 14);
-  const narrow = Wd < 560, rowH = narrow ? 40 : big ? 54 : 46, rows = Math.max(srcs.length, ms.length), H = rows * rowH + 24;
-  const xs = narrow ? Wd * 0.6 : Wd * 0.4, xn = narrow ? Wd * 0.84 : Wd * 0.53, xr = xn + 26;
-  const yS = i => 12 + (i + 0.5) * (rows * rowH / Math.max(srcs.length, 1)), yN = i => 12 + (i + 0.5) * (rows * rowH / ms.length);
-  const col = o => o === 'home' ? 'var(--home)' : o === 'away' ? 'var(--away)' : 'var(--draw)';
-  const fs = narrow ? 14 : 16, fit = (t, px) => { const m = Math.max(6, Math.floor(px / (fs * 0.47))); return t.length > m ? t.slice(0, m - 1) + '…' : t; };
-  webGeo = { W: Wd, H, xs, xn, xr, narrow, srcs, ms, yS, yN };
-  const sig = `${webData.label}|${webExact}|${webSide}|${Wd}|${ms.map(m => m.e.n).join(',')}`, fresh = sig.split('|')[0] + ms.map(m => m.e.n).join(',') !== webDrawn;
-  webDrawn = sig.split('|')[0] + ms.map(m => m.e.n).join(',');
-  let edges = '', nodes = '';
-  let d = 0;
-  srcs.forEach((sr, si) => { for (const e of sr.edges) { const y1 = yS(si), y2 = yN(e.i), mx = (xs + xn) / 2;
-    edges += `<path class="edge${fresh ? ' draw' : ''}" data-s="${si}" data-n="${e.i}" data-hop="${e.hop}" d="M${xs + 7},${y1} C${mx},${y1} ${mx},${y2} ${xn - 22},${y2}" fill="none" stroke="${col(sr.owner)}" stroke-width="${e.hop ? 1.8 : 3}" pathLength="100" style="--d:${(d++ * 0.03).toFixed(2)}s"/>`; } });
-  srcs.forEach((sr, si) => { const y = yS(si); nodes += `<g class="snode node" data-focus="src:${si}" tabindex="0" role="button" aria-label="${esc(short(sr.key))}: show how it connects" style="--d:${(si * 0.04).toFixed(2)}s"><rect x="0" y="${y - 18}" width="${xs + 12}" height="36" rx="6" class="hit" fill="transparent"/><circle cx="${xs}" cy="${y}" r="7" fill="${col(sr.owner)}"/>${pkS(sr) ? `<circle cx="${xs}" cy="${y}" r="11" fill="none" stroke="#f5c76b" stroke-width="2.5"/>` : ''}<text x="${xs - 14}" y="${y + 5.5}" text-anchor="end" font-size="${fs}" fill="currentColor">${pkS(sr) ? '<tspan fill="#f5c76b" font-weight="700">PEAK · </tspan>' : ''}${esc(fit(short(sr.key), xs - 14 - (pkS(sr) ? 70 : 0)))}</text></g>`; });
-  ms.forEach((m, i) => { const y = yN(i); nodes += `<g class="nnode node" data-focus="num:${i}" tabindex="0" role="button" aria-label="${m.e.n}: ${esc(m.e.t)}. Show how it connects" style="--d:${(0.25 + i * 0.05).toFixed(2)}s"><circle class="halo" cx="${xn}" cy="${y}" r="28" fill="var(--accent)" opacity="0"/><circle cx="${xn}" cy="${y}" r="21" fill="var(--node)" stroke="var(--accent-line)" stroke-width="1.5"/><text x="${xn}" y="${y + 5}" text-anchor="middle" font-size="${narrow ? 13 : 15}" font-weight="700" fill="var(--node-ink)" style="stroke:none;font-family:var(--font-num)">${m.e.n}</text>${narrow ? '' : `<text class="rlab" x="${xr + 6}" y="${y + 5.5}" font-size="${fs}" fill="currentColor">${esc(fit(m.e.t, Wd - xr - 4))}</text>`}</g>`; });
-  svg.innerHTML = `<rect class="bg" x="-5000" y="-5000" width="10000" height="10000" fill="transparent"/><g class="edges">${edges}</g><g class="nodes">${nodes}</g>`;
-  svg.setAttribute('height', H); fig.style.height = H + 'px';
-  // always start from the whole map at its new size; a selected number re-zooms below (applyFocus)
-  cancelAnimationFrame(webAnim); setVB(svg, [0, 0, Wd, H]);
-  svg.classList.toggle('fresh', fresh);
-  if (fresh && !reduceMotion()) setTimeout(() => { svg.classList.remove('fresh'); svg.querySelectorAll('.edge.draw').forEach(p => { p.classList.remove('draw'); settleEdge(p); }); }, 1400);
-  else svg.querySelectorAll('.edge').forEach(p => { p.classList.remove('draw'); settleEdge(p); });
-  if (webFocus) applyFocus(false);
-}
-function settleEdge(p) { p.removeAttribute('pathLength'); const hop = +p.dataset.hop; if (hop === 1) p.setAttribute('stroke-dasharray', '6 4'); else if (hop === 2) p.setAttribute('stroke-dasharray', '2 4'); else p.removeAttribute('stroke-dasharray'); }
-function focusBox(sIdx, nIdx) {
-  const G = webGeo, ys = [...sIdx.map(G.yS), ...nIdx.map(G.yN)];
-  const panelW = G.narrow ? 0 : Math.min(480, G.W * 0.5), vw = G.W - panelW, H = G.H;
-  const cx0 = 0, cx1 = G.xn + 34, cy0 = Math.min(...ys) - 40, cy1 = Math.max(...ys) + 40;
-  const sc = Math.max(1, Math.min(vw / (cx1 - cx0), H / (cy1 - cy0), 2.2));
-  const w = G.W / sc, h = H / sc;
-  return [(cx0 + cx1) / 2 - (vw / 2) / sc, (cy0 + cy1) / 2 - h / 2, w, h];
-}
-function applyFocus(animate = true) {
-  const wrap = mapRoot(), fig = wrap?.querySelector('.fig'), svg = fig?.querySelector('svg'); if (!svg || !webGeo) return;
-  const panel = wrap.querySelector('.focus');
-  if (!webFocus) {
-    wrap.classList.remove('focused'); svg.querySelectorAll('.dim,.hot,.flow,.sel').forEach(el => el.classList.remove('dim', 'hot', 'flow', 'sel'));
-    panel.classList.remove('on'); setTimeout(() => { if (!webFocus) panel.hidden = true; }, reduceMotion() ? 0 : 450);
-    animVB(svg, [0, 0, webGeo.W, webGeo.H]); return;
-  }
-  const [type, idx] = webFocus.split(':'), i = +idx, G = webGeo;
-  if ((type === 'num' && !G.ms[i]) || (type === 'src' && !G.srcs[i])) { webFocus = null; return applyFocus(animate); }
-  let sIdx = [], nIdx = [];
-  if (type === 'num') { nIdx = [i]; G.srcs.forEach((s, si) => { if (s.edges.some(e => e.i === i)) sIdx.push(si); }); }
-  else { sIdx = [i]; nIdx = [...new Set(G.srcs[i].edges.map(e => e.i))]; }
-  svg.querySelectorAll('.edge').forEach(p => { const on = type === 'num' ? +p.dataset.n === i : +p.dataset.s === i; p.classList.toggle('dim', !on); p.classList.toggle('flow', on); });
-  svg.querySelectorAll('.snode').forEach(g => { const si = +g.dataset.focus.split(':')[1]; g.classList.toggle('dim', !sIdx.includes(si)); g.classList.toggle('sel', type === 'src' && si === i); });
-  svg.querySelectorAll('.nnode').forEach(g => { const ni = +g.dataset.focus.split(':')[1]; g.classList.toggle('dim', !nIdx.includes(ni)); g.classList.toggle('sel', type === 'num' && ni === i); });
-  wrap.classList.add('focused');
-  panel.innerHTML = type === 'num' ? focusNum(i) : focusSrc(i);
-  panel.hidden = false; requestAnimationFrame(() => panel.classList.add('on')); panel.scrollTop = 0;
-  if (animate) animVB(svg, focusBox(sIdx, nIdx)); else setVB(svg, focusBox(sIdx, nIdx));
-}
-function letterRow(ph, ck) {
-  const L = GE.letters(ph, ck), digits = (String(ph).match(/\d+/g) || []).map(Number);
-  return `<div class="lrow">${L.map(([c, v]) => `<span><b>${esc(c)}</b><i>${v}</i></span>`).join('')}${digits.map(n => `<span><b>${n}</b><i>${n}</i></span>`).join('')}</div>`;
-}
-function explainHit(h) {
-  const kind = h.hop === 0 ? 'Exact match' : h.hop === 1 ? 'One step away' : 'Two steps away';
-  let body = '';
-  if (h.ph) body = `<p class="xs"><b>"${esc(h.ph)}"</b> = <b class="xv">${GE.gem(h.ph, h.ck)}</b> <span class="muted">in ${esc(GE.CIPHERS[h.ck]?.name || '')}</span></p>${letterRow(h.ph, h.ck)}`;
-  else if (h.span) body = `<p class="xs">From <b>${esc(GE.fmt(h.span.from))}</b> to <b>${esc(GE.fmt(h.span.to))}</b> is <b class="xv">${esc(h.span.read)}</b></p>`;
-  else body = `<p class="xs">${esc(h.t)}</p>`;
-  const steps = h.chain.length ? `<ol class="steps">${h.chain.map(c => `<li>${esc(c)}</li>`).join('')}</ol>` : '';
-  const where = [GE.CATS[h.cat] || h.cat, h.owner ? `${nm(h.owner)}${h.person ? ` (${h.person})` : ''}` : ''].filter(Boolean).join(' · ');
-  const ch = h.chainWith ? `<p class="chainp"><span class="tag ch">chain</span> The same span also gives <b>${h.chainWith.x.n}</b> (${esc(h.chainWith.x.t.split(' (')[0])}), which is ${esc(h.chainWith.fact)}.</p>` : '';
-  return `<div class="xh"><div class="xk"><span class="tag ${h.hop === 0 ? '' : h.hop === 1 ? 'l' : 'l2'}">${kind}</span><span class="xw">${esc(where)}</span></div>${body}${steps}${ch}</div>`;
-}
-function focusNum(i) {
-  const m = webGeo.ms[i], o = webData, n = m.sc.hits.length;
-  return `<div class="fhd"><button class="link" data-back>← Back to the map</button><button data-num="${m.e.n}">Number properties</button></div>
-    <div class="fbig">${m.e.n}</div><h3>${esc(m.e.t)}</h3><p class="fsub">${o.ctx === 'player' ? `If ${esc(o.label)} scores` : `If it's a ${esc(o.label)}`} · ${n} connection${n > 1 ? 's' : ''}</p>
-    ${m.sc.hits.map(explainHit).join('')}`;
-}
-function focusSrc(si) {
-  const s = webGeo.srcs[si], nums = [...new Set(s.edges.map(e => e.i))];
-  return `<div class="fhd"><button class="link" data-back>← Back to the map</button></div>
-    <h3 style="font-size:24px">${esc(short(s.key))}</h3>${explainHit(s.hit)}
-    <h3 style="margin-top:14px">Reaches ${nums.length} number${nums.length > 1 ? 's' : ''} for ${esc(webData.ctx === 'player' ? webData.label : webData.label)}</h3>
-    ${nums.map(n => { const m = webGeo.ms[n]; return `<button class="reach" data-focus="num:${n}"><span class="rn">${m.e.n}</span><span>${esc(m.e.t)}</span></button>`; }).join('')}`;
-}
-let webMore = false;
-function setFocus(f) { webFocus = f; applyFocus(true); }
-document.addEventListener('click', e => {
-  const wrap = e.target.closest('.webwrap'); if (!wrap) return;
-  const f = e.target.closest('[data-focus]'); if (f) { e.preventDefault(); setFocus(f.dataset.focus === webFocus ? null : f.dataset.focus); return; }
-  if (e.target.closest('[data-back]') || e.target.classList?.contains('bg')) { setFocus(null); }
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && webFocus && $('drawer').hidden) { e.preventDefault(); setFocus(null); return; }
-  if (e.key === 'Escape' && document.querySelector('.webwrap.full')) { e.preventDefault(); setFull(document.querySelector('.webwrap.full'), false); return; }
-  const f = e.target.closest?.('.webwrap [data-focus]'); if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setFocus(f.dataset.focus); }
-});
-document.addEventListener('mouseover', e => {
-  const svg = e.target.closest?.('.webwrap svg'); if (!svg || webFocus) return;
-  svg.querySelectorAll('.hot').forEach(x => x.classList.remove('hot'));
-  const g = e.target.closest('[data-focus]'); svg.classList.toggle('hovering', !!g); if (!g) return;
-  const [t, i] = g.dataset.focus.split(':');
-  const es = [...svg.querySelectorAll(`.edge[data-${t === 'num' ? 'n' : 's'}="${i}"]`)]; es.forEach(p => p.classList.add('hot'));
-  const on = new Set([g.dataset.focus, ...es.map(p => t === 'num' ? 'src:' + p.dataset.s : 'num:' + p.dataset.n)]);
-  svg.querySelectorAll('.node').forEach(n => n.classList.toggle('hot', on.has(n.dataset.focus)));
-  showTip(g, t, +i, es.length);
-});
-document.addEventListener('mouseout', e => { const g = e.target.closest?.('.webwrap [data-focus]'); if (g && !g.contains(e.relatedTarget)) hideTip(); });
-document.addEventListener('mousemove', e => { const tip = document.querySelector('.webwrap .wtip:not([hidden])'); if (!tip) return; const r = tip.parentElement.getBoundingClientRect(); let x = e.clientX - r.left + 16, y = e.clientY - r.top + 16; if (x + tip.offsetWidth > r.width - 8) x = e.clientX - r.left - tip.offsetWidth - 12; tip.style.transform = `translate(${x}px,${y + tip.parentElement.scrollTop}px)`; });
-function showTip(g, t, i, shown) {
-  const wrap = g.closest('.webwrap'), tip = wrap?.querySelector('.wtip'); if (!tip || !webGeo) return;
-  if (t === 'num') { const m = webGeo.ms[i]; if (!m) return; const n = m.sc.hits.filter(webKeep).length; tip.innerHTML = `<b>${m.e.n}</b> ${esc(m.e.t)}<span>${n} connection${n > 1 ? 's' : ''}${n > shown ? ` (${shown} on the map)` : ''} · click for all</span>`; }
-  else { const s = webGeo.srcs[i]; if (!s) return; const k = new Set(s.edges.map(e => e.i)).size; tip.innerHTML = `<b>${esc(short(s.key))}</b><span>reaches ${k} number${k > 1 ? 's' : ''} · click for details</span>`; }
-  tip.hidden = false;
-}
-function hideTip() { document.querySelectorAll('.webwrap .wtip').forEach(t => { t.hidden = true; }); document.querySelectorAll('.webwrap svg .node.hot').forEach(n => n.classList.remove('hot')); }
-// toolbar: filters and full screen
-function mapBar(player) {
-  const b = (attr, v, label, on) => `<button type="button" data-${attr}="${v}" aria-pressed="${on}">${esc(label)}</button>`;
-  return `<div class="webbar"><div class="seg" role="group" aria-label="Which links">${b('mf', 'all', 'All links', !webExact)}${b('mf', 'exact', 'Exact only', webExact)}</div>
-    ${player ? '' : `<div class="seg" role="group" aria-label="Which team">${b('ms', 'all', 'Both teams', webSide === 'all')}${b('ms', 'home', nm('home'), webSide === 'home')}${b('ms', 'away', nm('away'), webSide === 'away')}</div>`}
-    <button type="button" class="wfull" data-full aria-pressed="false">Full screen</button></div>`;
-}
-function setFull(wrap, on) {
-  // full screen lifts the map to <body>, out of the page's layers, and puts it back on close
-  if (on && !wrap._ph) { wrap._ph = document.createComment('map'); wrap.before(wrap._ph); (wrap.closest('#pSheet') || document.body).append(wrap); }
-  if (!on && wrap._ph) { wrap._ph.replaceWith(wrap); wrap._ph = null; }
-  wrap.classList.toggle('full', on); document.body.classList.toggle('mapfull', on);
-  const b = wrap.querySelector('[data-full]'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? 'Close full screen' : 'Full screen'; }
-  webVB = null; webDrawn = ''; requestAnimationFrame(() => drawWeb());
-}
-document.addEventListener('click', e => {
-  const wrap = e.target.closest('.webwrap'); if (!wrap) return;
-  const mf = e.target.closest('[data-mf]'), msd = e.target.closest('[data-ms]');
-  if (mf || msd) { if (mf) webExact = mf.dataset.mf === 'exact'; if (msd) webSide = msd.dataset.ms;
-    wrap.querySelectorAll('[data-mf]').forEach(x => x.setAttribute('aria-pressed', (x.dataset.mf === 'exact') === webExact));
-    wrap.querySelectorAll('[data-ms]').forEach(x => x.setAttribute('aria-pressed', x.dataset.ms === webSide));
-    webFocus = null; hideTip(); cancelAnimationFrame(webAnim); wrap.classList.remove('focused'); const pn = wrap.querySelector('.focus'); if (pn) { pn.classList.remove('on'); pn.hidden = true; }
-    webVB = null; webDrawn = ''; drawWeb(); return; }
-  if (e.target.closest('[data-full]')) setFull(wrap, !wrap.classList.contains('full'));
-}, true);
-const webRO = new ResizeObserver(() => drawWeb()); webRO.observe($('predBody')); webRO.observe($('playersBody'));
 ;
 /* js/app/players.js */
 /* ---------- players: decoded separately from the match result ---------- */
@@ -13522,7 +13372,7 @@ function renderPlayers() {
   if (!ps.length) { body.innerHTML = `<div class="card"><div class="empty-state"><h2>No players yet</h2><p class="muted">Add players with their ${esc(c.stat)} in Setup, step 2. Each one is decoded with his own name, birthday, goal dates and jersey.</p><a href="#setup" tabindex="-1" onclick="setOpen=true;vDrawn.setup=null"><button class="pri">Add players in Setup</button></a></div></div>`; return; }
   if (selPlayer && !ps.some(p => p.name === selPlayer)) selPlayer = null;
   if (!selPlayer && $('pSheet')?.open) { $('pSheet').close(); document.documentElement.classList.remove('ps-lock'); }
-  const sp = R.scorerPick, shirt = p => g0(p.name)?.jersey, g0 = n => (S.game.people || []).find(x => x.name === n);
+  const sp = R.scorerPick, best = sp && playerLinks(sp, npDates).top[0], teaser = best ? `${best.a}: ${best.b.charAt(0).toLowerCase()}${best.b.slice(1)}` : '', shirt = p => g0(p.name)?.jersey, g0 = n => (S.game.people || []).find(x => x.name === n);
   // strength 0-100: records, name links and season goals ranked in this match (or share of random sets beaten, if the mix is off)
   const str = p => `<span class="pc-str"><i><u style="width:${Math.round(p.pct * 100)}%"></u></i><b class="num">${Math.round(p.pct * 100)}</b></span>`;
   const card = p => { const open = p.name === selPlayer, j = shirt(p);
@@ -13533,7 +13383,7 @@ function renderPlayers() {
         ${str(p)}<span class="pc-chev" aria-hidden="true"></span></button></div>`; };
   const mt = S.game.meet, mtl = mt && [`${GE.ord(mt[0])} matchup, ${GE.ord(mt[1])} on a ${new Date(GE.pd(S.game.date)).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' })}`, ...R.base.filter(b => b.cat === 'lib' && mt.includes(b.n)).map(b => b.t)].join(' · ');
   const team = sd => { const tp = ps.filter(p => p.side === sd); return tp.length ? `<section class="pteam"><header><b>${esc(nm(sd))}</b></header>${tp.sort((a, b) => b.pct - a.pct).slice(0, 5).map(card).join('')}${tp.length > 5 ? `<details class="more"><summary>All players</summary><div class="more-in">${tp.slice(5).map(card).join('')}</div></details>` : ''}</section>` : ''; };
-  body.innerHTML = `${sp ? `<button class="pbanner" data-player="${esc(sp.name)}" style="--c:var(--pick)"><span class="pb-sh num">#${esc(shirt(sp) ?? '–')}</span><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">${esc(sp.name)}</span><span class="pb-top">${esc(npDates(pTeaser(sp.findings[0]?.text) || ''))}</span></span></button>` : `<div class="pbanner none"><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">No clear pick</span></span></div>`}
+  body.innerHTML = `${sp ? `<button class="pbanner" data-player="${esc(sp.name)}" style="--c:var(--pick)"><span class="pb-sh num">#${esc(shirt(sp) ?? '–')}</span><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">${esc(sp.name)}</span><span class="pb-top">${esc(teaser)}</span></span></button>` : `<div class="pbanner none"><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">No clear pick</span></span></div>`}
     ${mt ? `<p class="small muted" style="margin:12px 2px 0">${esc(mtl)}</p>` : ''}<div class="pcols">${team('home')}${team('away')}</div>
     <details class="more after-d"${afterOpen ? ' open' : ''}><summary>Add the final score</summary><div class="more-in" id="afterBox"></div></details>`;
   renderAfter(); if ($('pSheet')?.open) renderPlayerDetail(); animateIn(body); stagger(body, '.pc');
@@ -13581,18 +13431,6 @@ $('playersBody').addEventListener('change', e => {
 /* ---------- ask Claude (needs the sample permission; hidden when not available) ---------- */
 let SAMPLE = null; const askReady = (async () => { try { SAMPLE = window.claude?.use ? await window.claude.use('sample') : null; } catch (e) { SAMPLE = null; } document.body.classList.toggle('can-ask', !!SAMPLE); })();
 const askErr = e => e?.code === 'not_granted' ? 'Claude is switched off for this page (Permissions menu).' : e?.code === 'rate_limited' ? 'Too many requests. Try again in a minute.' : 'Claude did not answer. Try again.';
-async function askStory(btn) {
-  const p = R?.scorers.find(x => x.name === selPlayer), out = $('storyOut'); if (!p || !SAMPLE || !out) return;
-  const lang = $('storyLang')?.value === 'bg' ? 'Bulgarian' : 'English', g = S.game;
-  const facts = [...p.findings.map(f => f.text), ...(p.all || []).slice(0, 25).map(x => `"${x.read.t}" = ${x.n} (${GE.CIPHERS[x.read.ck].short}) = ${x.src}`)];
-  const prompt = `You write short gematria decodes of football matches in the style of Gematrinator: a story that ties a player's name to the date and events. Write in ${lang}, plain words, 120-180 words, no emoji, no betting advice. Use ONLY the facts below; do not invent numbers or dates. End with one sentence saying these links were found by the app and are not predictions.
-Match: ${nm('home')} vs ${nm('away')}, ${g.date}. Player: ${p.name} (${nm(p.side)}).
-Facts:
-- ${facts.join('\n- ')}`;
-  btn.disabled = true; out.textContent = 'Thinking…';
-  try { const r = await SAMPLE(prompt, { onText: ({ text }) => { out.textContent = text; }, cache: false }); out.textContent = r.text; }
-  catch (e) { out.textContent = askErr(e); } finally { btn.disabled = false; }
-}
 async function askFill(i, btn) {
   const g = S.game, p = g.people?.[i]; if (!p?.name || !SAMPLE) return toast(p?.name ? 'Ask Claude is not available here' : 'Type the name first');
   const st = cfg().stat || 'goals', club = nm(p.side === 'away' ? 'away' : 'home');
@@ -13609,40 +13447,13 @@ async function askFill(i, btn) {
     touch(); renderSetup(); toast(filled.length ? `Filled ${filled.length} fields from Claude's memory. Check them: recent stats can be out of date` : 'Claude was not sure of anything new');
   } catch (e) { toast(askErr(e)); } finally { btn.disabled = false; btn.textContent = old; }
 }
-// links by level: gold = rare and about this match, silver = fairly rare or one prime/composite step, bronze = common
-// each link is one row: his phrase | the number | what it matches
-const lvSplit = t => { const m = /^"(.+)" = (\d+) \((.+)\)$/.exec(t || ''); return m ? { main: m[1], n: +m[2], sub: m[3] } : null; };
-function lvSide(t) {
-  const q = lvSplit(t); if (q) return `<span class="lvq">${esc(q.main)}</span><span class="lvsub">${esc(q.sub)}</span>`;
-  const d = /^(.*?) \(([^()]*→[^()]*)\)$/.exec(t || '');
-  return d ? `<span class="lvt">${esc(d[1])}</span><span class="lvsub">${esc(d[2])}</span>` : `<span class="lvt">${esc(t)}</span>`;
-}
-// one link as a plain sentence: NAME "phrase" (cipher) / MATCHES what it equals
-function levelsHTML(p) {
-  const L = p.levels; if (!L || !L.list.length) return '';
-  const side = (t, lab) => { const q = lvSplit(t), d = !q && /^(.*?) \(([^()]*→[^()]*)\)$/.exec(t || '');
-    return `<div class="lvline"><span class="lvlab">${lab}</span><span class="lvbody">${q ? `<span class="lvq">“${esc(q.main)}”</span> <span class="lvpill">${esc(q.sub)}</span>` : `<span class="lvt">${esc(d ? d[1] : t)}</span>${d ? `<span class="lvsub">${esc(d[2])}</span>` : ''}`}</span></div>`; };
-  const row = x => { const m = lvSplit(x.mine);
-    return `<li class="lvrow lv-${x.level[0]}"><div class="lvn">${m ? m.n : x.n}</div><div class="lvbodies">${side(x.mine, m ? 'His name' : 'His number')}${side(x.src, 'Matches')}${x.via ? `<div class="lvline"><span class="lvlab">Via</span><span class="lvbody lvsub">${esc(x.via)}</span></div>` : ''}</div></li>`; };
-  const pick = l => { const seen = new Set(); return L.list.filter(x => x.level === l && !seen.has(x.n + x.mine) && seen.add(x.n + x.mine)); };
-  const g = pick('gold').slice(0, 12), s = pick('silver').slice(0, 12), b = pick('bronze').slice(0, 30);
-  const first = g.length ? 'g' : s.length ? 's' : 'b';
-  const tab = (k, lab, n, shown) => !n ? '' : !shown ? `<span class="lvc lv-off" title="Common links are counted but not listed">${n} ${lab}</span>` : `<button class="lvc lv-${k}${k === first ? ' on' : ''}" data-lvtab="${k}" aria-pressed="${k === first}">${n} ${lab}${shown < n ? ` <small>(top ${shown})</small>` : ''}</button>`;
-  return `<section class="lvbox" data-show="${first}"><header class="lvhead"><div><b>Strongest links</b><div class="psub">Where a reading of his name equals a number from this match.</div></div></header>
-    <div class="lvcounts" role="group" aria-label="Link level">${tab('g', 'gold', L.gold, g.length)}${tab('s', 'silver', L.silver, s.length)}${tab('b', 'bronze', L.bronze, b.length)}</div>
-    <p class="lvlegend"><b>Gold</b> rare and about this match · <b>Silver</b> fairly rare · <b>Bronze</b> common</p>
-    <ul class="lvrows">${[...g, ...s, ...b].map(row).join('')}</ul></section>`;
-}
-const pSec = (title, sub, n, body, open, id) => body ? `<details class="psec"${open ? ' open' : ''}${id ? ` id="${id}"` : ''}><summary><span class="psec-t"><b>${title}</b>${n != null ? `<span class="pcount">${n}</span>` : ''}</span>${sub ? `<span class="psub">${sub}</span>` : ''}</summary><div class="psec-b">${body}</div></details>` : '';
-// the card's one-line teaser: "phrase" = n → what it matches
-function pTeaser(t) { const m = /^"(.+)" = (\d+) \(([^)]+)\) matches (.+?)(?: \([^()]*→[^()]*\))?$/.exec(t || ''); return m ? `“${m[1]}” = ${m[2]} → ${m[4]}` : t; }
 // the player sheet: a centred panel over the page (a full-height sheet on phones); closing puts him back in the list
 function pSheet() {
   let d = $('pSheet'); if (d) return d;
   d = document.createElement('dialog'); d.id = 'pSheet'; d.className = 'psheet'; d.setAttribute('aria-labelledby', 'psTitle');
-  d.innerHTML = '<div class="ps-card" id="pDetail"></div>'; document.body.appendChild(d); webRO.observe(d);
-  d.addEventListener('cancel', e => { e.preventDefault(); if (($('drawer') && !$('drawer').hidden) || d.querySelector('.webwrap.full')) return; closePlayer(); });
-  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-psclose]')) { closePlayer(); return; } pClick(e); });
+  d.innerHTML = '<div class="ps-card" id="pDetail"></div>'; document.body.appendChild(d);
+  d.addEventListener('cancel', e => { e.preventDefault(); if ($('drawer') && !$('drawer').hidden) return; closePlayer(); });
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-psclose]')) { closePlayer(); return; } });
   return d;
 }
 function openPlayer(name, from) {
@@ -13655,8 +13466,7 @@ function openPlayer(name, from) {
 function closePlayer() {
   const d = $('pSheet'); if (!d?.open || d.classList.contains('closing')) return; const name = selPlayer;
   const done = () => { const dr = $('drawer'); if (dr && dr.parentElement === d) { dr.classList.remove('on'); dr.hidden = true; document.body.appendChild(dr); }
-    const fm = d.querySelector('.webwrap.full'); if (fm) setFull(fm, false);
-    d.classList.remove('closing'); d.close(); document.documentElement.classList.remove('ps-lock'); selPlayer = null; webFocus = null;
+    d.classList.remove('closing'); d.close(); document.documentElement.classList.remove('ps-lock'); selPlayer = null;
     const head = [...document.querySelectorAll('#playersBody [data-player]')].find(x => x.dataset.player === name && x.classList.contains('pc-head'));
     if (head) { head.focus({ preventScroll: true }); head.scrollIntoView?.({ behavior: 'auto', block: 'nearest' }); const pc = head.closest('.pc'); pc?.classList.remove('back'); void pc?.offsetWidth; pc?.classList.add('back'); } };
   if (motionOff() || reduceMotion()) { done(); return; }
@@ -13664,60 +13474,22 @@ function closePlayer() {
 }
 function renderPlayerDetail() {
   const p = R.scorers.find(x => x.name === selPlayer), el = $('pDetail'); if (!p || !el) return;
-  const [w] = sword(p.z), who = (S.game.people || []).find(x => x.name === p.name) || {}, st = cfg().stat || 'goals', col = OC[p.side] || 'var(--draw)';
-  const rank = [...R.scorers].sort((a, b) => b.pct - a.pct).indexOf(p) + 1, score = Math.round(p.pct * 100);
+  const who = (S.game.people || []).find(x => x.name === p.name) || {}, st = cfg().stat || 'goals', has = v => v !== '' && v != null, w1 = one(st);
   const fdate = d => { const x = new Date(d + 'T12:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
-  const one = st === 'goals' ? 'goal' : st.replace(/s$/, '');
-  const facts = [who.gs !== '' && who.gs != null && `${who.gs} ${st} this season`, who.ga !== '' && who.ga != null && `${who.ga} career`, who.lastGoal && `Last ${one} ${fdate(who.lastGoal)}`, who.born && `Born ${fdate(who.born)}`].filter(Boolean);
-  const badge = R.scorerPick === p ? '<em class="ps-tag">' + scorerWord() + ' pick</em>' : p.solid ? '<em class="ps-tag solid">Solid</em>' : p.form === false ? `<em class="ps-tag cold">${p.gs > 0 ? `No ${one} in ${p.drought} days` : `No ${one} this season`}</em>` : '';
-  const R2 = 30, C = 2 * Math.PI * R2;
-  const ring = `<svg class="ps-ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${R2}" fill="none" stroke="var(--line)" stroke-width="6"/><circle cx="36" cy="36" r="${R2}" fill="none" stroke="var(--c)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C * p.pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 36 36)"/></svg>`;
-  const tile = (lab, v, note) => `<div class="ps-tile"><span>${lab}</span><b class="num">${Math.round(v * 100)}</b><i style="--v:${Math.round(v * 100)}%"></i>${note ? `<small>${note}</small>` : ''}</div>`;
-  const tiles = p.mix ? `<div class="ps-tiles">${tile('Records', p.mix.rec, `${p.matches.length} of ${p.entries.length} linked`)}${tile('Name links', p.mix.links, `${p.levels.gold} gold, ${p.levels.silver} silver`)}${tile(`Season ${st}`, p.mix.goals, `${p.gs} ${p.gs === 1 ? one : st}`)}</div>` : '';
-  const why = (p.findings || []).slice(0, 3);
-  const reach = p.matches.slice(0, 3);
-  const special = [
-    p.dayName?.length ? `<div class="jbox"><span class="jnum">${p.dayName[0].n}</span><div><b>His name fits the day</b>${p.dayName.slice(0, 6).map(x => `<div>${esc(x.reads.slice(0, 3).map(r => `"${r.t}" = ${r.v} (${GE.CIPHERS[r.ck].short})`).join(', '))}${esc(x.how || '')} matches ${esc(x.day)}</div>`).join('')}</div></div>` : '',
-    p.spanDay?.length ? `<div class="jbox"><span class="jnum">${p.spanDay[0].n}</span><div><b>His span fits the day</b>${p.spanDay.slice(0, 4).map(x => `<div>${esc(x.text)}</div>`).join('')}</div></div>` : '',
-    p.jersey ? `<div class="jbox"><span class="jnum">#${p.jersey.jersey}</span><div><b>Jersey decode</b>${p.jersey.why.map(x => `<div>${esc(x)}</div>`).join('')}</div></div>` : ''].join('');
-  const nSpecial = [p.dayName?.length, p.spanDay?.length, p.jersey].filter(Boolean).length;
-  const unlinked = p.entries.filter(e => !p.matches.some(m => m.e === e));
-  el.style.setProperty('--c', col);
+  const facts = [has(who.gs) && `${who.gs} ${+who.gs === 1 ? w1 : st} this season`, has(who.ga) && `${who.ga} in his career`, who.lastGoal && `last ${w1} ${fdate(who.lastGoal)}`, who.born && `born ${fdate(who.born)}`].filter(Boolean).map(f => f.replace(/ /g, '\u00a0')).join(' · ');
+  const tag = R.scorerPick === p ? `<em class="ps-tag">${scorerWord()} pick</em>` : '', rank = [...R.scorers].sort((a, b) => b.pct - a.pct).indexOf(p) + 1;
+  const { top, more } = playerLinks(p, npDates), row = l => `<li><span class="num">${nb(l.n)}</span><div><b>${esc(l.a)}</b><p>${esc(l.b)}</p></div></li>`;
+  el.style.setProperty('--c', R.scorerPick === p ? 'var(--pick)' : 'var(--ink)');
   el.innerHTML = `<header class="ps-head">
-      <span class="ps-sh num">${who.jersey !== '' && who.jersey != null ? esc(who.jersey) : '–'}</span>
-      <div class="ps-who"><h2 id="psTitle">${esc(p.name)}</h2><p>${esc(nm(p.side))}${badge}</p></div>
+      <span class="ps-sh num">${has(who.jersey) ? esc(who.jersey) : '–'}</span>
+      <div class="ps-who"><h2 id="psTitle">${esc(p.name)}</h2><p>${esc(nm(p.side))}${tag}</p></div>
       <button class="ps-x" data-psclose aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </header>
-    <section class="ps-hero">
-      <div class="ps-score">${ring}<b class="num">${score}</b></div>
-      <div class="ps-say"><b>${esc(w)}</b><span>#${rank} of ${R.scorers.length} players</span></div>
-      ${tiles}
-    </section>
-    ${facts.length ? `<div class="ps-facts">${facts.map(f => `<span>${esc(f)}</span>`).join('')}</div>` : ''}
-    ${why.length ? `<section class="ps-sec"><h3>Best links</h3>${why.map(f => `<div class="ps-row"><b class="num">${esc(f.n)}</b><span>${esc(f.text)}</span></div>`).join('')}</section>` : '<p class="muted ps-none">None of his numbers connect yet.</p>'}
-    ${reach.length ? `<section class="ps-sec"><h3>He can reach today</h3>${reach.map(m => `<div class="ps-row"><b class="num">${m.e.n}</b><span>${esc(m.e.t)}</span><small>${m.sc?.hits?.length ?? 0} links</small></div>`).join('')}</section>` : ''}
-    <details class="ps-more"><summary>All details</summary><div class="ps-more-b">
-      ${levelsHTML(p)}
-      ${pSec('Special links', '', nSpecial, special, false)}
-      ${pSec('Every decode', '', p.findings.length, p.findings.map(f => `<div class="find"><span class="num">${nb(f.n)}</span><div class="t">${esc(f.text)}</div></div>`).join(''), false)}
-      ${pSec('Connection map', '', null, p.matches.length ? mapHTML(p.name, true) : '', false, 'pMapSec')}
-      ${pSec('Every record he can reach', '', p.matches.length, p.matches.map(connItem).join(''), false)}
-      ${pSec('Numbers equal to his name', '', p.all?.length, p.all?.length ? `<ul class="small">${p.all.slice(0, 80).map(x => `<li>${esc(`"${x.read.t}" = ${x.read.v} (${GE.CIPHERS[x.read.ck].short})`)} <span class="muted">=</span> ${esc(x.src)}</li>`).join('')}</ul>` : '', false)}
-      ${pSec('Numbers with no link', '', unlinked.length, unlinked.length ? `<ul class="small">${unlinked.map(e => `<li>${esc(e.t)}</li>`).join('')}</ul>` : '', false)}
-      <div class="askrow"><button data-ask="story">Ask Claude for the story</button><select id="storyLang" aria-label="Language"><option value="en">English</option><option value="bg">Български</option></select></div><div id="storyOut" class="small" style="white-space:pre-wrap;margin:8px 0" aria-live="polite"></div>
-    </div></details>`;
-  if (webData?.label !== p.name) webFocus = null;
-  webData = p.matches.length ? { label: p.name, matches: p.matches, ctx: 'player' } : null; webVB = null;
-  $('pMapSec')?.addEventListener('toggle', e => { if (e.target.open) drawWeb(); });
-}
-// clicks inside the list or the sheet
-function pClick(e) {
-  const lt = e.target.closest('[data-lvtab]'); if (lt) { const box = lt.closest('.lvbox'); box.dataset.show = lt.dataset.lvtab; box.querySelectorAll('[data-lvtab]').forEach(x => { x.classList.toggle('on', x === lt); x.setAttribute('aria-pressed', x === lt); }); return true; }
-  const ab = e.target.closest('[data-ask="story"]'); if (ab) { askStory(ab); return true; }
-  return false;
+    <div class="ps-str"><p><span>Strength</span><b class="num">${Math.round(p.pct * 100)}</b><span>· ${GE.ord(rank)} of ${R.scorers.length} players</span></p><i><u style="width:${Math.round(p.pct * 100)}%"></u></i>${facts ? `<p class="ps-facts">${esc(cap(facts))}</p>` : ''}</div>
+    ${top.length ? `<section><h3>Why he could score</h3><ul class="ps-links">${top.map(row).join('')}</ul></section>` : '<p class="muted">None of his numbers connect yet.</p>'}
+    ${more.length ? `<details class="ps-more"><summary>More links</summary><ul class="ps-links">${more.map(row).join('')}</ul></details>` : ''}`;
 }
 $('playersBody').addEventListener('click', e => {
-  if (pClick(e)) return;
   const b = e.target.closest('[data-player]'); if (!b) return;
   openPlayer(b.dataset.player, b.closest('.pc') || b);
 });
