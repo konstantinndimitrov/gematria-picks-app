@@ -24,7 +24,7 @@ function nameForms(name) {
 }
 const FORM_LABEL = { full: 'full name', surname: 'surname', short: 'short first name', long: 'long first name', goal: 'name + stat', alias: 'nickname' };
 // goalscorer phrases for football: full name, surname and every nickname / full legal name, each with these endings
-const GOAL_ENDS = ['Goal', 'Goalscorer', 'Goal Scorer', 'First Goalscorer', 'First Goal Scorer', 'Anytime Goalscorer', 'To Score', 'Scores', 'Scores First'];
+const GOAL_ENDS = ['Goal', 'Goalscorer', 'Goal Scorer', 'Anytime Goalscorer', 'To Score', 'Scores'];
 const goalPhrases = (p, forms) => [...new Set([...forms.filter(f => f.form === 'full' || f.form === 'surname').map(f => f.t), ...String(p.aliases || '').split(',').map(x => x.trim()).filter(Boolean)])]
   .flatMap(b => GOAL_ENDS.map(e => `${b} ${e}`));
 

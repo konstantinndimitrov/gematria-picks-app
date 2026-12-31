@@ -12,7 +12,7 @@ html{hanging-punctuation:first last}
 
 /* 13 no text below 11px */
 .pchip small{font-size:12px}
-.pk-story .pl-k,.pk-first .pl-k,.pk-ot .pl-k,.pl-c .pk-ot{font-size:12px}
+.pk-story .pl-k,.pk-ot .pl-k,.pl-c .pk-ot{font-size:12px}
 
 /* 15 full-height panels use the small viewport height (mobile browser bars) */
 .plist{max-height:calc(100svh - var(--appbar-h) - 96px)}

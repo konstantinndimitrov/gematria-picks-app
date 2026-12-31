@@ -18,7 +18,7 @@ function renderSettings() {
   <details class="set-adv" id="setAdv"${setAdv ? ' open' : ''}><summary><b>Advanced</b><small>How the decode counts</small></summary>
   ${group('players', 'Players', flags([
     ['nameForms', 'Name forms', 'Surname alone, Alex or Alexander, name + goal'],
-    ['goalPhrases', 'Goalscorer phrases', '“First Goalscorer”, “To Score”, zeros dropped'],
+    ['goalPhrases', 'Goalscorer phrases', '“Goalscorer”, “To Score”, zeros dropped'],
     ['strengthMix', 'Mixed strength', 'Records, name links and goals, a third each'],
     ['nameDay', 'Match-day boost', 'Name equals a date number or his span'],
     ['playerSpans', 'Need a timespan', 'Words alone don’t count'],

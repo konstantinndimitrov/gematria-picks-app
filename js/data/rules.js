@@ -1,7 +1,7 @@
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 13,
+ "v": 14,
  "log": [
   {
    "v": 1,
@@ -103,6 +103,13 @@ const RULES = {
    "what": "NHL players: the number of this matchup of the two teams, and of it on this weekday, count in the player decodes (shirt, name, goal number). The team result does not use them",
    "test": "NOT RUN",
    "why": "The user asked for it, after a post that called Joel Armia, #40, in the 40th Wednesday matchup. Scorer picks can move, results do not"
+  },
+  {
+   "v": 14,
+   "date": "2026-12-31",
+   "what": "Players: \"First Goalscorer\", \"First Goal Scorer\" and \"Scores First\" no longer count with a player's name",
+   "test": "NOT RUN",
+   "why": "The user asked for these words to be removed. Scorer picks can move, results do not"
   }
  ]
 };

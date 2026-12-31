@@ -122,6 +122,16 @@
 },
 "lean": "home",
 "pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
+"proj": {
+"home": 0.628,
+"away": 0.372
+},
+"lean": "home",
+"pass": false
 }
 ],
 "boston-bruins-edmonton-oilers-2026-12-30": [
@@ -230,6 +240,16 @@
 },
 "lean": "home",
 "pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
+"proj": {
+"home": 0.288,
+"away": 0.712
+},
+"lean": "home",
+"pass": false
 }
 ],
 "charlotte-hornets-orlando-magic-2026-12-29": [
@@ -268,6 +288,16 @@
 {
 "v": 12,
 "at": "2026-12-31T09:02:32Z",
+"proj": {
+"home": 0.588,
+"away": 0.412
+},
+"lean": "home",
+"pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
 "proj": {
 "home": 0.588,
 "away": 0.412
@@ -382,6 +412,16 @@
 },
 "lean": "home",
 "pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
+"proj": {
+"home": 0.802,
+"away": 0.198
+},
+"lean": "home",
+"pass": false
 }
 ],
 "cleveland-cavaliers-washington-wizards-2026-12-27": [
@@ -444,6 +484,16 @@
 {
 "v": 12,
 "at": "2026-12-31T09:02:32Z",
+"proj": {
+"home": 0.523,
+"away": 0.477
+},
+"lean": "home",
+"pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
 "proj": {
 "home": 0.523,
 "away": 0.477
@@ -621,6 +671,16 @@
 },
 "lean": "away",
 "pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
+"proj": {
+"home": 0.691,
+"away": 0.309
+},
+"lean": "away",
+"pass": false
 }
 ],
 "denver-nuggets-indiana-pacers-2026-12-27": [
@@ -723,6 +783,16 @@
 {
 "v": 12,
 "at": "2026-12-31T09:02:32Z",
+"proj": {
+"home": 0.707,
+"away": 0.293
+},
+"lean": "away",
+"pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
 "proj": {
 "home": 0.707,
 "away": 0.293
@@ -964,6 +1034,16 @@
 {
 "v": 12,
 "at": "2026-12-31T09:02:32Z",
+"proj": {
+"home": 0.567,
+"away": 0.433
+},
+"lean": "home",
+"pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
 "proj": {
 "home": 0.567,
 "away": 0.433
@@ -1240,6 +1320,16 @@
 },
 "lean": "away",
 "pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
+"proj": {
+"home": 0.379,
+"away": 0.621
+},
+"lean": "away",
+"pass": false
 }
 ],
 "minnesota-timberwolves-oklahoma-city-thunder-2026-12-25": [
@@ -1324,6 +1414,16 @@
 {
 "v": 12,
 "at": "2026-12-31T09:02:32Z",
+"proj": {
+"home": 0.87,
+"away": 0.13
+},
+"lean": "home",
+"pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
 "proj": {
 "home": 0.87,
 "away": 0.13
@@ -1529,6 +1629,16 @@
 },
 "lean": "away",
 "pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
+"proj": {
+"home": 0.405,
+"away": 0.595
+},
+"lean": "away",
+"pass": false
 }
 ],
 "oklahoma-city-thunder-milwaukee-bucks-2026-12-29": [
@@ -1597,6 +1707,16 @@
 },
 "lean": "home",
 "pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
+"proj": {
+"home": 0.54,
+"away": 0.46
+},
+"lean": "home",
+"pass": false
 }
 ],
 "phoenix-suns-new-york-knicks-2026-12-31": [
@@ -1623,6 +1743,16 @@
 {
 "v": 12,
 "at": "2026-12-31T09:02:32Z",
+"proj": {
+"home": 0.428,
+"away": 0.572
+},
+"lean": "away",
+"pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
 "proj": {
 "home": 0.428,
 "away": 0.572
@@ -1737,6 +1867,16 @@
 },
 "lean": "away",
 "pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
+"proj": {
+"home": 0.479,
+"away": 0.521
+},
+"lean": "away",
+"pass": false
 }
 ],
 "sacramento-kings-philadelphia-76ers-2026-12-29": [
@@ -1823,6 +1963,16 @@
 {
 "v": 12,
 "at": "2026-12-31T09:02:32Z",
+"proj": {
+"home": 0.462,
+"away": 0.538
+},
+"lean": "away",
+"pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
 "proj": {
 "home": 0.462,
 "away": 0.538
@@ -1977,6 +2127,16 @@
 },
 "lean": "away",
 "pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
+"proj": {
+"home": 0.733,
+"away": 0.267
+},
+"lean": "away",
+"pass": false
 }
 ],
 "utah-mammoth-new-jersey-devils-2026-12-29": [
@@ -2067,6 +2227,16 @@
 {
 "v": 12,
 "at": "2026-12-31T09:02:32Z",
+"proj": {
+"home": 0.341,
+"away": 0.659
+},
+"lean": "away",
+"pass": false
+},
+{
+"v": 13,
+"at": "2026-12-31T09:17:15Z",
 "proj": {
 "home": 0.341,
 "away": 0.659

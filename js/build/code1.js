@@ -231,7 +231,7 @@ function nameForms(name) {
 }
 const FORM_LABEL = { full: 'full name', surname: 'surname', short: 'short first name', long: 'long first name', goal: 'name + stat', alias: 'nickname' };
 // goalscorer phrases for football: full name, surname and every nickname / full legal name, each with these endings
-const GOAL_ENDS = ['Goal', 'Goalscorer', 'Goal Scorer', 'First Goalscorer', 'First Goal Scorer', 'Anytime Goalscorer', 'To Score', 'Scores', 'Scores First'];
+const GOAL_ENDS = ['Goal', 'Goalscorer', 'Goal Scorer', 'Anytime Goalscorer', 'To Score', 'Scores'];
 const goalPhrases = (p, forms) => [...new Set([...forms.filter(f => f.form === 'full' || f.form === 'surname').map(f => f.t), ...String(p.aliases || '').split(',').map(x => x.trim()).filter(Boolean)])]
   .flatMap(b => GOAL_ENDS.map(e => `${b} ${e}`));
 
@@ -1347,9 +1347,6 @@ const STORY_THEMES = [
     phrases: ['Freemason', 'Freemasons', 'Freemasonry', 'Mason', 'Masonic', 'Scottish Rite', 'Thirty-third degree', 'Grand Lodge', 'Square and Compass', 'Hiram Abiff', "Solomon's Temple"],
     dates: [['United Grand Lodge of England founded', '1717-06-24'], ['Scottish Rite Supreme Council founded', '1801-05-31']] }
 ];
-
-// Phrases for scoring the first goal of the game: checked against each player's name, numbers and the story themes
-const FIRST_PHRASES = ['First goal', 'First goal of the game', 'First Goal Scorer', 'Score first', 'Scores first', 'First to score', 'Opening goal', 'Opener', 'Goal number one', 'First tally', 'Opening tally', 'Breaks the ice', 'Icebreaker', 'Strike first', 'First blood'];
 ;
 /* js/app/state.js */
 /* Default settings and app state */
