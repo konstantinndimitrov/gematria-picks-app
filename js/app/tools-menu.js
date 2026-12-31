@@ -48,7 +48,7 @@ function tmCodesView(el) {
 }
 
 /* ---- what if: the same match decoded again with some sources switched off ---- */
-const TM_SRC = [['team', 'Team names', ['team']], ['late', 'Coach and arena', []], ['date', 'Match date', ['datec', 'num', 'doy']], ['ev', 'Events', ['ev']], ['lib', 'Phrase library', ['lib']],
+const TM_SRC = [['team', 'Team names', ['team']], ['late', 'Coach and arena', []], ['date', 'Match date', ['datec', 'num', 'doy']], ['lib', 'Phrase library', ['lib']],
   ['td', 'Last wins and losses', ['teamdate']], ['season', 'Season start', ['season']], ['club', 'Club history', ['club']], ['custom', 'Standings', ['custom']], ['ahead', 'Next match', ['ahead']]];
 const TM_REC = [['pts', 'Points'], ['ot', 'OT/SO'], ['all', 'All-time records']];
 function tmTrial(off) { // the match and settings of one trial
@@ -56,7 +56,6 @@ function tmTrial(off) { // the match and settings of one trial
   for (const k of off) {
     if (k.startsWith('key:')) st.dropKeys.push(k.slice(4));
     else if (k === 'late') st.dropLate = true;
-    else if (k === 'ev') { st.useEvents = false; st.events = []; }
     else if (k === 'pts') g.records = (g.records || []).map(r => ({ ...r, noPts: true }));
     else if (k === 'ot') st.otl = false;
     else if (k === 'all') g.records = (g.records || []).filter(r => !/all-time/i.test(r.split || ''));
@@ -65,7 +64,7 @@ function tmTrial(off) { // the match and settings of one trial
   return { g, st };
 }
 function tmGroups() { // the sources and records this match has
-  const H = decNow().outs.flatMap(o => (decNow().outcomes[o].matches || []).flatMap(mHits)), hasCat = c => c === 'ev' ? H.some(h => /^ev_/.test(h.cat)) : H.some(h => h.cat === c), E = decNow().outs.flatMap(o => decNow().outcomes[o].entries);
+  const H = decNow().outs.flatMap(o => (decNow().outcomes[o].matches || []).flatMap(mHits)), hasCat = c => H.some(h => h.cat === c), E = decNow().outs.flatMap(o => decNow().outcomes[o].entries);
   const src = TM_SRC.filter(([k, , c]) => k === 'late' ? H.some(h => h.late) : c.some(hasCat)), rec = TM_REC.filter(([k]) => k === 'pts' ? E.some(e => e.key.split('|')[1] === 'p') : k === 'ot' ? cfg().otl && E.some(e => e.key.split('|')[1] === 'o') : (S.game.records || []).some(r => /all-time/i.test(r.split || '')));
   return { src, rec };
 }

@@ -22,11 +22,9 @@ function renderSettings() {
     ['strengthMix', 'Mixed strength', 'Records, name links and goals, a third each'],
     ['nameDay', 'Match-day boost', 'Name equals a date number or his span'],
     ['playerSpans', 'Need a timespan', 'Words alone don’t count'],
-    ['playerWide', 'Wider sources', 'Own team name, founding date, all events'],
-    ['birthLinks', 'Birth ties', 'Born N days after his coach or an event birth; draft pick'],
+    ['playerWide', 'Wider sources', 'Own team name and founding date'],
+    ['birthLinks', 'Birth ties', 'Born N days before or after his coach; draft pick'],
     ['nameTrans', 'Name translations', 'George = Jorge, John = Juan'],
-    ['stories', 'Name stories', 'A symbol in the name brings its words and dates'],
-    ['twins', 'Birthday twins', 'Famous people born the same day'],
     ['clubsOn', 'Club history', 'Founded, stadium, trophies (also feeds the result)']]))}
   ${group('linking', 'Linking', `<div class="fld-row">
       ${sel('hops', 'Link depth', [[0, 'Exact only'], [1, '1 step (146 → 111)'], [2, '2 steps (146 → 111 → 81)']], st.hops)}
@@ -48,7 +46,6 @@ function renderSettings() {
     ['numLearn', 'Numbers learn', 'From 10 finished games, numbers that beat guessing count more, the rest less'],
     ['rarity', 'Rare numbers', 'Common two-digit numbers count less, long ones more'],
     ['spanTiers', 'Span tiers', 'Days, then weeks, then months'],
-    ['evDecay', 'Event age', 'Events within 90 days or on their exact anniversary count more'],
     ['twoCiphers', 'Two ciphers', 'Without one number hit by two words in two ciphers, a pick is a close call']]))}
   ${group('picks', 'Picks', `<div class="fld-row">
       ${num('leanGap', 'Close call: lead under (pts)', st.leanGap)}
@@ -68,8 +65,7 @@ function renderSettings() {
   ${group('sources', 'Result sources', `${flags([
     ['teamUsesCoaches', 'Coaches', 'Names and dates'],
     ['teamUsesPlayers', 'Players', 'Names and dates'],
-    ['useLib', 'Phrase library', 'Your saved phrases'],
-    ['useEvents', 'Event library', 'Anniversaries and spans']])}
+    ['useLib', 'Phrase library', 'Your saved phrases']])}
     <details class="setmore"><summary>Rule types</summary><div class="tg-grid">${Object.entries(GE.CATS).map(([k, l]) => tg(`data-cat="${k}"`, st.cats[k] !== false, l + (st.ruleConf !== false && LW[k] ? ` <span class="muted small num">×${LW[k].toFixed(2)}</span>` : ''), '')).join('')}</div></details>`)}</details></div>`;
 }
 document.addEventListener('toggle', e => { if (e.target.id === 'setAdv') setAdv = e.target.open; }, true);
@@ -85,7 +81,7 @@ $('setBody').addEventListener('click', e => {
   } else if (b.dataset.sact === 'restore') { $('restoreFile').click();
   } else if (b.dataset.sact === 'reset') {
     if (!resetArmed) { resetArmed = true; renderSettings(); clearTimeout(resetT); resetT = setTimeout(() => { resetArmed = false; if (view === 'settings') renderSettings(); }, 4000); return; }
-    resetArmed = false; const keep = { library: S.set.library, libKeep: S.set.libKeep || [], events: S.set.events, famous: S.set.famous, clubs: S.set.clubs, myThemes: S.set.myThemes, seasonStarts: S.set.seasonStarts, rules: S.set.rules, bt: S.set.bt, useBt: S.set.useBt };
+    resetArmed = false; const keep = { library: S.set.library, libKeep: S.set.libKeep || [], clubs: S.set.clubs, seasonStarts: S.set.seasonStarts, rules: S.set.rules, bt: S.set.bt, useBt: S.set.useBt };
     S.set = { ...clone(DEF_SET), ...keep }; persist(); run(); renderSettings(); toast('Settings reset');
   }
 });

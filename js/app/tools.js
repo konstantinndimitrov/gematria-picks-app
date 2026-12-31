@@ -1,9 +1,9 @@
 /* ---------- tools: date calculator, library ---------- */
-const TOOLS = [['library', 'Phrases'], ['events', 'Events'], ['clubs', 'Clubs'], ['themes', 'Name themes'], ['famous', 'Famous people'], ['seasons', 'Seasons'], ['lookup', 'Ciphers & number lookup'], ['dates', 'Date calculator']];
+const TOOLS = [['library', 'Phrases'], ['clubs', 'Clubs'], ['seasons', 'Seasons'], ['lookup', 'Ciphers & number lookup'], ['dates', 'Date calculator']];
 function renderTools() {
   $('toolTabs').innerHTML = TOOLS.map(([k, l]) => `<button role="tab" data-tool="${k}" aria-selected="${toolTab === k}">${l}</button>`).join('');
   for (const [k] of TOOLS) $('tool-' + k).hidden = k !== toolTab;
-  if (toolTab === 'dates') renderDates(); if (toolTab === 'library') renderLib(); if (toolTab === 'events') renderEvents(); if (toolTab === 'famous') renderFamous(); if (toolTab === 'clubs') renderClubs(); if (toolTab === 'themes') renderThemes(); if (toolTab === 'seasons') renderSeasons();
+  if (toolTab === 'dates') renderDates(); if (toolTab === 'library') renderLib(); if (toolTab === 'clubs') renderClubs(); if (toolTab === 'seasons') renderSeasons();
 }
 $('toolTabs').addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) { toolTab = b.dataset.tool; renderTools(); } });
 function datePicks() {
@@ -22,11 +22,14 @@ function dateCard(w) {
     <label>Or fill from<select data-pick="${w}"><option value="">Choose…</option>${datePicks().map(([l, d]) => `<option value="${esc(d)}">${esc(l)} · ${esc(d)}</option>`).join('')}</select></label>`;
 }
 const numTable = t => `<div><h3 class="dn-h">${esc(GE.fmt(t))}</h3><table class="ntab">${GE.dateNums(t).map(r => `<tr class="${r.kind || ''}"><td>${esc(r.t)}</td><td class="n">${nb(r.n)}</td></tr>`).join('')}</table></div>`;
-function renderDates() {
+function renderDates(typed) {
   // until you pick a date yourself, the first follows the open match and the second follows today (so a new day moves it on)
   const dc = S.dc; if (dc.aMine === undefined) dc.aMine = !!dc.a && dc.a !== S.game.date; // older saves: a first date other than the match's was picked by you
   if (!dc.aMine || !dc.a) { dc.a = S.game.date || today(); dc.aMine = false; } if (!dc.bMine || !dc.b) { dc.b = today(); dc.bMine = false; }
-  $('dcA').innerHTML = dateCard('a'); $('dcB').innerHTML = dateCard('b');
+  for (const w of ['a', 'b']) { // a field you are typing in is kept, so the cursor moves on from month to day to year
+    const el = $(w === 'a' ? 'dcA' : 'dcB'), big = w === typed && el.querySelector('.big');
+    if (big) big.textContent = GE.fmt(GE.pd(dc[w])); else el.innerHTML = dateCard(w);
+  }
   const a = GE.pd(dc.a), b = GE.pd(dc.b);
   if (isNaN(a) || isNaN(b)) { $('dRes').innerHTML = '<p class="empty">Pick two dates.</p>'; $('dTabs').innerHTML = ''; return; }
   const [lo, hi] = a <= b ? [a, b] : [b, a], bd = GE.breakdown(lo, hi, dc.units, dc.incl), D = GE.durations(lo, hi, dc.incl);
@@ -38,10 +41,10 @@ function renderDates() {
   $('dTabs').innerHTML = numTable(a) + numTable(b);
 }
 $('tool-dates').addEventListener('change', e => {
-  const t = e.target;
+  const t = e.target; if (t.dataset.dc && !t.value) return; // half typed
   if (t.dataset.dc) { S.dc[t.dataset.dc] = t.value; S.dc[t.dataset.dc + 'Mine'] = !!t.value; } else if (t.dataset.pick && t.value) { S.dc[t.dataset.pick] = t.value; S.dc[t.dataset.pick + 'Mine'] = true; }
   else if (t.dataset.unit) S.dc.units[t.dataset.unit] = t.checked; else if (t.id === 'dcIncl') S.dc.incl = t.checked; else return;
-  renderDates(); persist();
+  renderDates(t.dataset.dc); persist();
 });
 // a page left open past midnight: the second date moves on to the new day when you come back to it
 let dcDay = today(); const dcRoll = () => { if (dcDay === today()) return; dcDay = today(); const el = $('tool-dates'); if (el && !el.hidden && el.offsetParent) renderDates(); };

@@ -1945,7 +1945,7 @@ const COACH_COUNTS = {
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 11,
+ "v": 12,
  "log": [
   {
    "v": 1,
@@ -2033,6 +2033,13 @@ const RULES = {
    "what": "NHL and NBA: arenas, cities and states no longer count; the place in the team's name (\"New York\" in New York Knicks) counts as a team name",
    "test": "NOT RUN",
    "why": "The user asked for it, on the advice of the sports decoder they follow, without a test on past seasons"
+  },
+  {
+   "v": 12,
+   "date": "2026-12-31",
+   "what": "Event dates, name themes and birthday twins of famous people no longer count in any decode",
+   "test": "NOT RUN",
+   "why": "The user asked for these Library sections to be removed. They fed only the player decodes, so results do not move; scorer picks can"
   }
  ]
 };
@@ -2666,7 +2673,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T00:00:00.000Z"
  },
  "atlanta-hawks-milwaukee-bucks-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -2706,7 +2713,7 @@ const OFFICIAL = {
   "solid": [
    "Nickeil Alexander-Walker"
   ],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "bayern-munich-werder-bremen-2026-12-18": {
@@ -3612,7 +3619,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T03:00:00.000Z"
  },
  "calgary-flames-winnipeg-jets-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -3654,9 +3661,9 @@ const OFFICIAL = {
   "scorer": "Matt Coronato",
   "solid": [
    "Mark Scheifele",
-   "Joel Farabee"
+   "Gabriel Vilardi"
   ],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "carolina-hurricanes-pittsburgh-penguins-2026-12-26": {
@@ -3858,7 +3865,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "charlotte-hornets-san-antonio-spurs-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -3897,7 +3904,7 @@ const OFFICIAL = {
   "solid": [
    "Stephon Castle"
   ],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2026-12-31T18:00:00.000Z"
  },
  "chelsea-aston-villa-2026-12-21": {
@@ -4172,7 +4179,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T01:00:00.000Z"
  },
  "cleveland-cavaliers-la-clippers-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -4209,9 +4216,9 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": "James Harden",
+  "scorer": null,
   "solid": [],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "cleveland-cavaliers-washington-wizards-2026-12-27": {
@@ -4608,7 +4615,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:00:00.000Z"
  },
  "columbus-blue-jackets-washington-capitals-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -4652,7 +4659,7 @@ const OFFICIAL = {
   "solid": [
    "Charlie Coyle"
   ],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "coventry-brentford-2026-12-30": {
@@ -5053,7 +5060,7 @@ const OFFICIAL = {
   "kick": "2026-12-23T01:00:00.000Z"
  },
  "dallas-stars-new-york-rangers-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -5091,12 +5098,12 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "1-4",
-  "scorer": "Will Cuylle",
+  "scorer": "Roope Hintz",
   "solid": [
-   "Roope Hintz",
+   "Will Cuylle",
    "Wyatt Johnston"
   ],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2027-01-01T02:00:00.000Z"
  },
  "dallas-stars-washington-capitals-2026-12-15": {
@@ -5370,7 +5377,7 @@ const OFFICIAL = {
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "detroit-red-wings-carolina-hurricanes-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -5410,10 +5417,10 @@ const OFFICIAL = {
   "scorePick": "2-7",
   "scorer": "Mark Jankowski",
   "solid": [
-   "Logan Stankoven",
-   "Emmitt Finnie"
+   "Emmitt Finnie",
+   "Jackson Blake"
   ],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "detroit-red-wings-los-angeles-kings-2026-12-15": {
@@ -6631,7 +6638,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "indiana-pacers-orlando-magic-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -6669,7 +6676,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Jay Huff",
   "solid": [],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "ipswich-brentford-2026-12-26": {
@@ -7795,7 +7802,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T01:00:00.000Z"
  },
  "minnesota-timberwolves-denver-nuggets-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -7834,8 +7841,10 @@ const OFFICIAL = {
   },
   "scorePick": null,
   "scorer": "Nikola Jokic",
-  "solid": [],
-  "at": "2026-12-31T07:19:20Z",
+  "solid": [
+   "Jamal Murray"
+  ],
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2026-12-31T21:00:00.000Z"
  },
  "minnesota-timberwolves-oklahoma-city-thunder-2026-12-25": {
@@ -8649,7 +8658,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:30:00.000Z"
  },
  "new-orleans-pelicans-los-angeles-lakers-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -8687,9 +8696,9 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": null,
+  "scorer": "Zion Williamson",
   "solid": [],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23": {
@@ -9399,7 +9408,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T14:00:00.000Z"
  },
  "oklahoma-city-thunder-miami-heat-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -9438,7 +9447,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "oklahoma-city-thunder-milwaukee-bucks-2026-12-29": {
@@ -9746,7 +9755,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "ottawa-senators-pittsburgh-penguins-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -9784,11 +9793,11 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "5-1",
-  "scorer": "Tommy Novak",
+  "scorer": "Michael Amadio",
   "solid": [
-   "Michael Amadio"
+   "Tommy Novak"
   ],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "philadelphia-76ers-houston-rockets-2026-12-23": {
@@ -10038,7 +10047,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T02:00:00.000Z"
  },
  "phoenix-suns-new-york-knicks-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -10075,7 +10084,7 @@ const OFFICIAL = {
   "solid": [
    "Jalen Brunson"
   ],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2027-01-01T02:00:00.000Z"
  },
  "phoenix-suns-philadelphia-76ers-2026-12-30": {
@@ -10430,7 +10439,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T13:00:00.000Z"
  },
  "sacramento-kings-brooklyn-nets-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -10468,7 +10477,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2026-12-31T23:00:00.000Z"
  },
  "sacramento-kings-dallas-mavericks-2026-12-23": {
@@ -11092,7 +11101,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:00:00.000Z"
  },
  "tampa-bay-lightning-montreal-canadiens-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -11134,9 +11143,9 @@ const OFFICIAL = {
   "scorer": "Brayden Point",
   "solid": [
    "Cole Caufield",
-   "Jake Guentzel"
+   "Oliver Kapanen"
   ],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "tampa-bay-lightning-nashville-predators-2026-12-29": {
@@ -11697,7 +11706,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T02:00:00.000Z"
  },
  "utah-mammoth-colorado-avalanche-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -11736,11 +11745,11 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "1-3",
-  "scorer": "Logan Cooley",
+  "scorer": "Lawson Crouse",
   "solid": [
-   "Lawson Crouse"
+   "Logan Cooley"
   ],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2026-12-31T23:00:00.000Z"
  },
  "utah-mammoth-new-jersey-devils-2026-12-29": {
@@ -12068,7 +12077,7 @@ const OFFICIAL = {
   "kick": "2026-12-17T03:00:00.000Z"
  },
  "vegas-golden-knights-st-louis-blues-2026-12-31": {
-  "v": 11,
+  "v": 12,
   "outs": [
    "home",
    "away"
@@ -12112,7 +12121,7 @@ const OFFICIAL = {
    "Tomas Hertl",
    "Trevor Connelly"
   ],
-  "at": "2026-12-31T07:19:20Z",
+  "at": "2026-12-31T09:02:32Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "venezia-monza-2026-12-20": {
@@ -12879,13 +12888,12 @@ const applyTheme = () => { document.documentElement.dataset.sport = sectionOf(S.
 // one-time changes to settings saved by an older version
 function addNewDefaults(st) {
   if (st.playerSpans === undefined) st.playerSpans = true; if (st.playerWide === undefined) st.playerWide = true;
-  if (!st.noWorld) { // one time, 30 Dec 2026: world events and the Pi, Jesuit and Pope phrases are no source; what you added yourself stays
-    st.noWorld = true; const ev = new Set([...EVENTS_DEFAULT.map(e => e.name), 'Skull and Bones founded']), ph = new Set(LIB_GONE.map(x => x.toLowerCase()));
-    st.events = (st.events || []).filter(e => !ev.has(e.name)); st.library = (st.library || []).filter(x => !ph.has(String(x).toLowerCase()));
+  if (!st.noWorld) { // one time, 30 Dec 2026: the Pi, Jesuit and Pope phrases are no source; what you added yourself stays
+    st.noWorld = true; const ph = new Set(LIB_GONE.map(x => x.toLowerCase()));
+    st.library = (st.library || []).filter(x => !ph.has(String(x).toLowerCase()));
   }
 }
-const engineSettings = official => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, patSide: ptLead(S.game), numW: st.numLearn !== false ? numWeights(S.game.date) : null, library: libUsed(st), draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.ruleConf !== false ? ruleWeights(S.game.date, official === true) : {}, temp: st.tune === true ? CAL.T : 2.5, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: (st.seasonStarts || {})[S.game.sport] || [],
-  events: st.useEvents ? (st.events || []).filter(e => e.on !== false && (st.evGroups || {})[e.group] !== false) : [] }; };
+const engineSettings = official => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, patSide: ptLead(S.game), numW: st.numLearn !== false ? numWeights(S.game.date) : null, library: libUsed(st), draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.ruleConf !== false ? ruleWeights(S.game.date, official === true) : {}, temp: st.tune === true ? CAL.T : 2.5, seasonStarts: (st.seasonStarts || {})[S.game.sport] || [] }; };
 const ready = () => S.game.home.name && S.game.away.name;
 function run() {
   LW = ruleWeightsOf(learn()); calibrate();
@@ -13567,7 +13575,7 @@ const askErr = e => e?.code === 'not_granted' ? 'Claude is switched off for this
 async function askStory(btn) {
   const p = R?.scorers.find(x => x.name === selPlayer), out = $('storyOut'); if (!p || !SAMPLE || !out) return;
   const lang = $('storyLang')?.value === 'bg' ? 'Bulgarian' : 'English', g = S.game;
-  const facts = [...p.findings.map(f => f.text), ...(p.story || []).slice(0, 8).map(x => x.text), ...(p.echo || []).map(e => `"${e.mine.t}" = ${e.n}, same as "${e.theirs.t}"`), ...(p.all || []).slice(0, 25).map(x => `"${x.read.t}" = ${x.n} (${GE.CIPHERS[x.read.ck].short}) = ${x.src}`)];
+  const facts = [...p.findings.map(f => f.text), ...(p.all || []).slice(0, 25).map(x => `"${x.read.t}" = ${x.n} (${GE.CIPHERS[x.read.ck].short}) = ${x.src}`)];
   const prompt = `You write short gematria decodes of football matches in the style of Gematrinator: a story that ties a player's name to the date and events. Write in ${lang}, plain words, 120-180 words, no emoji, no betting advice. Use ONLY the facts below; do not invent numbers or dates. End with one sentence saying these links were found by the app and are not predictions.
 Match: ${nm('home')} vs ${nm('away')}, ${g.date}. Player: ${p.name} (${nm(p.side)}).
 Facts:
@@ -13660,13 +13668,10 @@ function renderPlayerDetail() {
   const why = (p.findings || []).slice(0, 3);
   const reach = p.matches.slice(0, 3);
   const special = [
-    p.story?.length || p.echo?.length ? `<div class="jbox jstory"><span class="jnum">${(p.story[0] || p.echo[0]).n}</span><div><b>The story in his name</b><div class="muted small">${esc(p.story[0]?.theme || '')}</div>${[...new Set(p.echo.map(e => e.n))].map(n => { const es = p.echo.filter(e => e.n === n); return `<div>${esc(`${es[0].mine.ck ? `"${es[0].mine.t}" = ${n} (${GE.CIPHERS[es[0].mine.ck].short})` : `${es[0].mine.t} = ${n}`}, the same as ${es.map(e => `"${e.theirs.t}" (${GE.CIPHERS[e.theirs.ck].short})`).join(', ')}`)}</div>`; }).join('')}${p.story.slice(0, 8).map(x => `<div>${esc(x.text)}</div>`).join('')}</div></div>` : '',
-    p.deep?.length ? `<div class="jbox jstory"><span class="jnum">${p.deep[0].n}</span><div><b>Deep link</b><div class="muted small">${esc(p.deep[0].theme)}</div>${p.deep.slice(0, 4).map(x => `<div><b class="num">${x.n}</b>: ${x.ties.map(esc).join(' · ')}</div>`).join('')}</div></div>` : '',
     p.dayName?.length ? `<div class="jbox"><span class="jnum">${p.dayName[0].n}</span><div><b>His name fits the day</b>${p.dayName.slice(0, 6).map(x => `<div>${esc(x.reads.slice(0, 3).map(r => `"${r.t}" = ${r.v} (${GE.CIPHERS[r.ck].short})`).join(', '))}${esc(x.how || '')} matches ${esc(x.day)}</div>`).join('')}</div></div>` : '',
     p.spanDay?.length ? `<div class="jbox"><span class="jnum">${p.spanDay[0].n}</span><div><b>His span fits the day</b>${p.spanDay.slice(0, 4).map(x => `<div>${esc(x.text)}</div>`).join('')}</div></div>` : '',
-    p.twins?.length ? `<div class="jbox"><span class="jnum">${p.twins[0].n}</span><div><b>Birthday twin</b>${p.twins.slice(0, 4).map(x => `<div>${esc(`"${x.mine[0].t}" = ${x.n} (${GE.CIPHERS[x.mine[0].ck].short}) and "${x.theirs[0].t}" = ${x.n} (${GE.CIPHERS[x.theirs[0].ck].short}). The match is ${x.n} days ${x.how} ${x.famous}'s birthday (born ${x.born}).`)}</div>`).join('')}</div></div>` : '',
     p.jersey ? `<div class="jbox"><span class="jnum">#${p.jersey.jersey}</span><div><b>Jersey decode</b>${p.jersey.why.map(x => `<div>${esc(x)}</div>`).join('')}</div></div>` : ''].join('');
-  const nSpecial = [p.story?.length || p.echo?.length, p.deep?.length, p.dayName?.length, p.spanDay?.length, p.twins?.length, p.jersey].filter(Boolean).length;
+  const nSpecial = [p.dayName?.length, p.spanDay?.length, p.jersey].filter(Boolean).length;
   const unlinked = p.entries.filter(e => !p.matches.some(m => m.e === e));
   el.style.setProperty('--c', col);
   el.innerHTML = `<header class="ps-head">
@@ -13783,7 +13788,6 @@ function matchPhrases() {
   const push = (p, src) => { p = String(p || '').trim(); if (p) out.push([p, src]); };
   for (const sd of ['home', 'away']) { push(g[sd].name, 'team'); String(g[sd].aliases || '').split(',').forEach(a => push(a, 'team')); GE.ordered(g.sport) ? push(GE.placeOf(g[sd]), 'team') : push(g[sd].city, 'city'); }
   for (const p of g.people || []) { const fs = S.set.nameForms !== false ? GE.nameForms(p.name) : [{ t: p.name, form: 'full' }]; fs.forEach(f => push(f.t, 'player')); String(p.aliases || '').split(',').forEach(a => push(a, 'player')); if (W1 && p.name) { push(`${p.name} ${W1}`, 'player'); const su = fs.find(f => f.form === 'surname'); if (su) push(`${su.t} ${W1}`, 'player'); } }
-  for (const f of S.set.twins !== false ? S.set.famous || [] : []) push(f.name, 'famous person');
   for (const p of (g.phrases || []).slice(GE.ordered(g.sport) ? 1 : 0)) push(p, 'match phrase');
   if (R && !R.error) { push(R.weekday, 'date'); }
   for (const p of S.set.library || []) push(p, 'library');
@@ -13930,8 +13934,7 @@ function cfgFor(g) {
 }
 function btSettings(g, trials, tuned, starts) {
   const c = cfgFor(g), st = S.set;
-  return { ...st, patSide: ptLead(g), library: libUsed(st), bt: null, themes: [...SYMBOLS, ...(st.myThemes || [])], seasonStarts: [...((st.seasonStarts || {})[g.sport] || []), ...(starts || [])], draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: tuned ? ruleWeights(g.date) : {}, temp: tuned ? CAL.T : 2.5, trials,
-    events: st.useEvents ? (st.events || []).filter(e => e.on !== false && (st.evGroups || {})[e.group] !== false) : [] };
+  return { ...st, patSide: ptLead(g), library: libUsed(st), bt: null, seasonStarts: [...((st.seasonStarts || {})[g.sport] || []), ...(starts || [])], draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: tuned ? ruleWeights(g.date) : {}, temp: tuned ? CAL.T : 2.5, trials };
 }
 function btRow(m, R) {
   const r = m.result, outs = R.outs;
@@ -14374,11 +14377,11 @@ BOOT.push(seasonsLoad);
 ;
 /* js/app/tools.js */
 /* ---------- tools: date calculator, library ---------- */
-const TOOLS = [['library', 'Phrases'], ['events', 'Events'], ['clubs', 'Clubs'], ['themes', 'Name themes'], ['famous', 'Famous people'], ['seasons', 'Seasons'], ['lookup', 'Ciphers & number lookup'], ['dates', 'Date calculator']];
+const TOOLS = [['library', 'Phrases'], ['clubs', 'Clubs'], ['seasons', 'Seasons'], ['lookup', 'Ciphers & number lookup'], ['dates', 'Date calculator']];
 function renderTools() {
   $('toolTabs').innerHTML = TOOLS.map(([k, l]) => `<button role="tab" data-tool="${k}" aria-selected="${toolTab === k}">${l}</button>`).join('');
   for (const [k] of TOOLS) $('tool-' + k).hidden = k !== toolTab;
-  if (toolTab === 'dates') renderDates(); if (toolTab === 'library') renderLib(); if (toolTab === 'events') renderEvents(); if (toolTab === 'famous') renderFamous(); if (toolTab === 'clubs') renderClubs(); if (toolTab === 'themes') renderThemes(); if (toolTab === 'seasons') renderSeasons();
+  if (toolTab === 'dates') renderDates(); if (toolTab === 'library') renderLib(); if (toolTab === 'clubs') renderClubs(); if (toolTab === 'seasons') renderSeasons();
 }
 $('toolTabs').addEventListener('click', e => { const b = e.target.closest('[data-tool]'); if (b) { toolTab = b.dataset.tool; renderTools(); } });
 function datePicks() {
@@ -14397,11 +14400,14 @@ function dateCard(w) {
     <label>Or fill from<select data-pick="${w}"><option value="">Choose…</option>${datePicks().map(([l, d]) => `<option value="${esc(d)}">${esc(l)} · ${esc(d)}</option>`).join('')}</select></label>`;
 }
 const numTable = t => `<div><h3 class="dn-h">${esc(GE.fmt(t))}</h3><table class="ntab">${GE.dateNums(t).map(r => `<tr class="${r.kind || ''}"><td>${esc(r.t)}</td><td class="n">${nb(r.n)}</td></tr>`).join('')}</table></div>`;
-function renderDates() {
+function renderDates(typed) {
   // until you pick a date yourself, the first follows the open match and the second follows today (so a new day moves it on)
   const dc = S.dc; if (dc.aMine === undefined) dc.aMine = !!dc.a && dc.a !== S.game.date; // older saves: a first date other than the match's was picked by you
   if (!dc.aMine || !dc.a) { dc.a = S.game.date || today(); dc.aMine = false; } if (!dc.bMine || !dc.b) { dc.b = today(); dc.bMine = false; }
-  $('dcA').innerHTML = dateCard('a'); $('dcB').innerHTML = dateCard('b');
+  for (const w of ['a', 'b']) { // a field you are typing in is kept, so the cursor moves on from month to day to year
+    const el = $(w === 'a' ? 'dcA' : 'dcB'), big = w === typed && el.querySelector('.big');
+    if (big) big.textContent = GE.fmt(GE.pd(dc[w])); else el.innerHTML = dateCard(w);
+  }
   const a = GE.pd(dc.a), b = GE.pd(dc.b);
   if (isNaN(a) || isNaN(b)) { $('dRes').innerHTML = '<p class="empty">Pick two dates.</p>'; $('dTabs').innerHTML = ''; return; }
   const [lo, hi] = a <= b ? [a, b] : [b, a], bd = GE.breakdown(lo, hi, dc.units, dc.incl), D = GE.durations(lo, hi, dc.incl);
@@ -14413,10 +14419,10 @@ function renderDates() {
   $('dTabs').innerHTML = numTable(a) + numTable(b);
 }
 $('tool-dates').addEventListener('change', e => {
-  const t = e.target;
+  const t = e.target; if (t.dataset.dc && !t.value) return; // half typed
   if (t.dataset.dc) { S.dc[t.dataset.dc] = t.value; S.dc[t.dataset.dc + 'Mine'] = !!t.value; } else if (t.dataset.pick && t.value) { S.dc[t.dataset.pick] = t.value; S.dc[t.dataset.pick + 'Mine'] = true; }
   else if (t.dataset.unit) S.dc.units[t.dataset.unit] = t.checked; else if (t.id === 'dcIncl') S.dc.incl = t.checked; else return;
-  renderDates(); persist();
+  renderDates(t.dataset.dc); persist();
 });
 // a page left open past midnight: the second date moves on to the new day when you come back to it
 let dcDay = today(); const dcRoll = () => { if (dcDay === today()) return; dcDay = today(); const el = $('tool-dates'); if (el && !el.hidden && el.offsetParent) renderDates(); };
@@ -14469,58 +14475,6 @@ $('clubBody').addEventListener('click', e => {
   else if (t.id === 'clubReset') { S.set.clubs = clone(CLUBS_DEFAULT); renderClubs(); touch(); toast('Club data reset'); }
 });
 ;
-/* js/app/themes.js */
-/* ---------- name themes: a word in a player's name opens its own words and dates ---------- */
-const evLines = evs => (evs || []).map(e => `${e.name}, ${e.annual ? e.date.slice(5) : e.date}`).join('\n');
-function parseEvLines(t) { return String(t || '').split('\n').map(l => { const m = /^(.*?),?\s*(\d{4}-\d{2}-\d{2}|\d{2}-\d{2})\s*$/.exec(l.trim()); if (!m || !m[1].trim()) return null; const annual = m[2].length === 5; return { name: m[1].trim().replace(/,$/, ''), date: annual ? '2000-' + m[2] : m[2], series: '', annual }; }).filter(Boolean).map((e, _, a) => ({ ...e, series: !e.annual && a.filter(x => x.name === e.name).length > 1 ? e.name : '' })); }
-const csv = t => String(t || '').split(',').map(x => x.trim()).filter(Boolean);
-function renderThemes() {
-  const my = S.set.myThemes || (S.set.myThemes = []);
-  const card = (th, i) => `<div class="item"${i == null ? '' : ` data-theme="${i}"`}><div class="row">
-    <label class="wide">Theme name<input data-tk="name" value="${esc(th.name)}"${i == null ? ' readonly' : ''}></label>
-    <label class="wide">Names that open it (comma separated, part of a name is enough; * = every player, shown only, not scored)<input data-tk="triggers" value="${esc(th.triggers.join(', '))}"${i == null ? ' readonly' : ''}></label>
-    <label class="wide">Words to check (comma separated)<textarea rows="2" data-tk="words"${i == null ? ' readonly' : ''}>${esc(th.words.join(', '))}</textarea></label>
-    <label class="wide">Dates, one per line: "What, YYYY-MM-DD" (or "What, MM-DD" for every year)<textarea rows="4" data-tk="events"${i == null ? ' readonly' : ''}>${esc(evLines(th.events))}</textarea></label></div>
-    ${i == null ? '<p class="small muted">Built in. Copy it to make your own version.</p>' : `<div class="act"><span></span><button class="link" data-thdel="${i}">Remove theme</button></div>`}</div>`;
-  $('themeBody').innerHTML = `<div class="checks"><label><input type="checkbox" id="thUse"${S.set.stories !== false ? ' checked' : ''}>Use name themes in player decodes</label></div>
-    <h3 style="margin:14px 0 6px">My themes</h3>${my.map((t, i) => card(t, i)).join('') || '<p class="small muted">None yet.</p>'}
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="thAdd">New theme</button>${SYMBOLS.map((t, i) => `<button data-thcopy="${i}">Copy "${esc(t.name)}"</button>`).join('')}</div>
-    <h3 style="margin:18px 0 6px">Built in</h3>${SYMBOLS.map(t => card(t, null)).join('')}`;
-}
-$('themeBody').addEventListener('change', e => {
-  const t = e.target, my = S.set.myThemes;
-  if (t.id === 'thUse') { S.set.stories = t.checked; touch(); return; }
-  const it = t.closest('[data-theme]'); if (!it || !t.dataset.tk) return; const th = my[+it.dataset.theme];
-  const k = t.dataset.tk; th[k] = k === 'name' ? t.value.trim() : k === 'events' ? parseEvLines(t.value) : k === 'triggers' ? csv(t.value).map(x => x.toLowerCase()) : csv(t.value);
-  touch(); if (k === 'events') { const n = th.events.length; toast(`${n} date${n === 1 ? '' : 's'} read`); }
-});
-$('themeBody').addEventListener('click', e => {
-  const t = e.target, my = S.set.myThemes;
-  if (t.id === 'thAdd') { my.push({ name: 'My theme', triggers: [], words: [], events: [] }); renderThemes(); touch(); }
-  else if (t.dataset.thcopy) { const s0 = SYMBOLS[+t.dataset.thcopy]; my.push(clone({ ...s0, name: s0.name + ' (mine)' })); renderThemes(); touch(); }
-  else if (t.dataset.thdel) { my.splice(+t.dataset.thdel, 1); renderThemes(); touch(); }
-});
-;
-/* js/app/famous.js */
-/* ---------- famous people (birthday twins) ---------- */
-function renderFamous() {
-  const st = S.set, list = st.famous || [], f = ($('famFind')?.value || '').trim(), fn = /^\d+$/.test(f) ? +f : null, cs = onCiphers();
-  const rows = list.map((p, i) => [p, i, cs.map(([k]) => GE.gem(p.name, k))]).filter(([p, , v]) => !f || (fn != null ? v.includes(fn) : p.name.toLowerCase().includes(f.toLowerCase())));
-  $('famBody').innerHTML = `<div class="checks"><label><input type="checkbox" id="famUse"${st.twins !== false ? ' checked' : ''}>Look for birthday twins in player decodes</label></div>
-    <div class="grid" style="margin:12px 0"><input id="famName" placeholder="Name" aria-label="Famous person's name"><input id="famBorn" type="date" aria-label="Birthday"><div style="display:flex;gap:8px"><button id="famAdd" class="pri">Add person</button><button id="famReset">Reset list</button></div></div>
-    <input id="famFind" placeholder="Search by name or number" aria-label="Search famous people" value="${esc(f)}" style="max-width:320px">
-    <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Name</th><th>Born</th>${cs.map(([, x]) => `<th class="n">${esc(x.short)}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map(([p, i, vals]) => `<tr><td>${esc(p.name)}</td><td class="num" style="white-space:nowrap">${esc(p.born)}</td>${vals.map(v => `<td class="n">${nb(v)}</td>`).join('')}<td><button class="link" data-famdel="${i}" aria-label="Remove ${esc(p.name)}">Remove</button></td></tr>`).join('')}</tbody></table></div>
-    <p class="small muted" style="margin-top:8px">${list.length} people. Surname values count too.</p>`;
-}
-$('famBody').addEventListener('click', e => {
-  const t = e.target, st = S.set;
-  if (t.id === 'famAdd') { const name = $('famName').value.trim(), born = $('famBorn').value; if (!name || !born) return toast('Add a name and a birthday'); st.famous = st.famous || []; if (!st.famous.some(x => x.name.toLowerCase() === name.toLowerCase())) st.famous.push({ name, born }); renderFamous(); touch(); }
-  else if (t.dataset.famdel) { st.famous.splice(+t.dataset.famdel, 1); renderFamous(); touch(); }
-  else if (t.id === 'famReset') { st.famous = FAMOUS_DEFAULT.map(x => ({ ...x })); renderFamous(); touch(); toast('Famous people reset'); }
-});
-$('famBody').addEventListener('change', e => { if (e.target.id === 'famUse') { S.set.twins = e.target.checked; touch(); } });
-$('famBody').addEventListener('input', e => { if (e.target.id === 'famFind') { const pos = e.target.selectionStart; renderFamous(); const x = $('famFind'); x.focus(); x.setSelectionRange(pos, pos); } });
-;
 /* js/app/season-starts.js */
 /* ---------- season start dates per league ---------- */
 function renderSeasons() {
@@ -14535,33 +14489,6 @@ $('seaBody').addEventListener('click', e => {
   if (t.dataset.seaadd) { const k = t.dataset.seaadd, v = document.querySelector(`[data-seanew="${k}"]`).value; if (!v) return toast('Pick a date'); ss[k] = [...new Set([...(ss[k] || []), v])]; renderSeasons(); touch(); }
   else if (t.dataset.seadel) { const [k, d] = t.dataset.seadel.split('|'); ss[k] = (ss[k] || []).filter(x => x !== d); renderSeasons(); touch(); }
   else if (t.id === 'seaReset') { S.set.seasonStarts = clone(SEASON_STARTS); renderSeasons(); touch(); toast('Season dates reset'); }
-});
-;
-/* js/app/event-library.js */
-/* ---------- event library ---------- */
-function renderEvents() {
-  const st = S.set, G = GE.EV_GROUPS, evs = st.events || [], f = ($('evFind')?.value || '').trim().toLowerCase();
-  const cnt = k => evs.filter(e => e.group === k).length;
-  $('evBody').innerHTML = `<div class="checks"><label><input type="checkbox" id="evUse"${st.useEvents ? ' checked' : ''}>Use event dates in predictions</label></div>
-    <h3 style="margin:12px 0 6px">Groups</h3><div class="checks">${Object.entries(G).filter(([k]) => k === 'mine' || cnt(k)).map(([k, l]) => `<label><input type="checkbox" data-evg="${k}"${(st.evGroups || {})[k] !== false ? ' checked' : ''}>${l} <span class="muted small">(${cnt(k)})</span></label>`).join('')}</div>
-    <h3 style="margin:16px 0 6px">Add an event</h3><div class="grid"><label>Name<input id="evName" placeholder="e.g. Club's last title"></label><label>Date<input id="evDate" type="date"></label>
-      <label>Group<select id="evGroup">${Object.entries(G).map(([k, l]) => `<option value="${k}"${k === 'mine' ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
-      <div style="align-self:end;display:flex;gap:10px;align-items:center"><label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" id="evAnnual">Every year</label><button class="pri" id="evAdd">Add</button></div></div>
-    <div class="grid" style="margin-top:14px"><input id="evFind" placeholder="Search events" value="${esc(f)}" aria-label="Search events"><div><button id="evReset">Remove all events</button></div></div>
-    ${Object.entries(G).map(([k, l]) => { const rows = evs.map((e, i) => [e, i]).filter(([e]) => e.group === k && (!f || e.name.toLowerCase().includes(f))); if (!rows.length) return '';
-      return `<h3 style="margin:16px 0 4px">${l}</h3><div class="scroll"><table><tbody>${rows.map(([e, i]) => `<tr><td style="width:44px"><input type="checkbox" data-evon="${i}"${e.on !== false ? ' checked' : ''} aria-label="Use ${esc(e.name)}"></td><td>${esc(e.name)}</td><td class="n">${e.annual ? 'Every ' + esc(String(e.date).slice(5)) : esc(e.date)}</td><td class="n"><button class="link" data-evdel="${i}">Remove</button></td></tr>`).join('')}</tbody></table></div>`; }).join('')}`;
-}
-$('evBody').addEventListener('change', e => {
-  const t = e.target, st = S.set;
-  if (t.id === 'evUse') st.useEvents = t.checked; else if (t.dataset.evg) { st.evGroups = st.evGroups || {}; st.evGroups[t.dataset.evg] = t.checked; } else if (t.dataset.evon) st.events[+t.dataset.evon].on = t.checked; else return;
-  touch();
-});
-$('evBody').addEventListener('input', e => { if (e.target.id === 'evFind') { const pos = e.target.selectionStart; renderEvents(); const f = $('evFind'); f.focus(); f.setSelectionRange(pos, pos); } });
-$('evBody').addEventListener('click', e => {
-  const t = e.target;
-  if (t.id === 'evAdd') { const name = $('evName').value.trim(), date = $('evDate').value; if (!name || !date) return toast('Add a name and a date'); S.set.events.push({ id: 'u' + Date.now().toString(36), name, date, group: $('evGroup').value, on: true, annual: $('evAnnual').checked }); renderEvents(); touch(); toast('Event added'); }
-  if (t.dataset.evdel) { S.set.events.splice(+t.dataset.evdel, 1); renderEvents(); touch(); }
-  if (t.id === 'evReset') { S.set.events = []; S.set.evGroups = {}; renderEvents(); touch(); toast('Event list cleared'); }
 });
 ;
 /* js/app/settings.js */
@@ -14589,11 +14516,9 @@ function renderSettings() {
     ['strengthMix', 'Mixed strength', 'Records, name links and goals, a third each'],
     ['nameDay', 'Match-day boost', 'Name equals a date number or his span'],
     ['playerSpans', 'Need a timespan', 'Words alone don’t count'],
-    ['playerWide', 'Wider sources', 'Own team name, founding date, all events'],
-    ['birthLinks', 'Birth ties', 'Born N days after his coach or an event birth; draft pick'],
+    ['playerWide', 'Wider sources', 'Own team name and founding date'],
+    ['birthLinks', 'Birth ties', 'Born N days before or after his coach; draft pick'],
     ['nameTrans', 'Name translations', 'George = Jorge, John = Juan'],
-    ['stories', 'Name stories', 'A symbol in the name brings its words and dates'],
-    ['twins', 'Birthday twins', 'Famous people born the same day'],
     ['clubsOn', 'Club history', 'Founded, stadium, trophies (also feeds the result)']]))}
   ${group('linking', 'Linking', `<div class="fld-row">
       ${sel('hops', 'Link depth', [[0, 'Exact only'], [1, '1 step (146 → 111)'], [2, '2 steps (146 → 111 → 81)']], st.hops)}
@@ -14615,7 +14540,6 @@ function renderSettings() {
     ['numLearn', 'Numbers learn', 'From 10 finished games, numbers that beat guessing count more, the rest less'],
     ['rarity', 'Rare numbers', 'Common two-digit numbers count less, long ones more'],
     ['spanTiers', 'Span tiers', 'Days, then weeks, then months'],
-    ['evDecay', 'Event age', 'Events within 90 days or on their exact anniversary count more'],
     ['twoCiphers', 'Two ciphers', 'Without one number hit by two words in two ciphers, a pick is a close call']]))}
   ${group('picks', 'Picks', `<div class="fld-row">
       ${num('leanGap', 'Close call: lead under (pts)', st.leanGap)}
@@ -14635,8 +14559,7 @@ function renderSettings() {
   ${group('sources', 'Result sources', `${flags([
     ['teamUsesCoaches', 'Coaches', 'Names and dates'],
     ['teamUsesPlayers', 'Players', 'Names and dates'],
-    ['useLib', 'Phrase library', 'Your saved phrases'],
-    ['useEvents', 'Event library', 'Anniversaries and spans']])}
+    ['useLib', 'Phrase library', 'Your saved phrases']])}
     <details class="setmore"><summary>Rule types</summary><div class="tg-grid">${Object.entries(GE.CATS).map(([k, l]) => tg(`data-cat="${k}"`, st.cats[k] !== false, l + (st.ruleConf !== false && LW[k] ? ` <span class="muted small num">×${LW[k].toFixed(2)}</span>` : ''), '')).join('')}</div></details>`)}</details></div>`;
 }
 document.addEventListener('toggle', e => { if (e.target.id === 'setAdv') setAdv = e.target.open; }, true);
@@ -14652,7 +14575,7 @@ $('setBody').addEventListener('click', e => {
   } else if (b.dataset.sact === 'restore') { $('restoreFile').click();
   } else if (b.dataset.sact === 'reset') {
     if (!resetArmed) { resetArmed = true; renderSettings(); clearTimeout(resetT); resetT = setTimeout(() => { resetArmed = false; if (view === 'settings') renderSettings(); }, 4000); return; }
-    resetArmed = false; const keep = { library: S.set.library, libKeep: S.set.libKeep || [], events: S.set.events, famous: S.set.famous, clubs: S.set.clubs, myThemes: S.set.myThemes, seasonStarts: S.set.seasonStarts, rules: S.set.rules, bt: S.set.bt, useBt: S.set.useBt };
+    resetArmed = false; const keep = { library: S.set.library, libKeep: S.set.libKeep || [], clubs: S.set.clubs, seasonStarts: S.set.seasonStarts, rules: S.set.rules, bt: S.set.bt, useBt: S.set.useBt };
     S.set = { ...clone(DEF_SET), ...keep }; persist(); run(); renderSettings(); toast('Settings reset');
   }
 });
@@ -14756,18 +14679,15 @@ function missNarrow() {
   if ((+st.hops || 0) < D.hops) out.push(['hops', 'Link depth is set to exact matches only, so one-step links are not checked (173 is the 40th prime, so "Canadiens" = 173 reaches 40)']);
   if (D.composites && st.composites === false) out.push(['composites', 'Composite links are off (57 is the 40th composite)']);
   if (D.primeChain && st.primeChain === false) out.push(['primeChain', 'Prime chains are off']);
-  if (D.useEvents && !st.useEvents) out.push(['useEvents', 'Events are switched off, so no event links are checked']);
-  else { const g = Object.entries(st.evGroups || {}).filter(([, v]) => v === false).map(([k]) => GE.EV_GROUPS[k] || k); if (g.length) out.push(['evGroups', `Event groups switched off: ${g.join(', ')}`]); }
   const ci = Object.keys(D.ciphers).filter(k => D.ciphers[k] && !(st.ciphers || {})[k]).map(k => GE.CIPHERS[k]?.name || k); if (ci.length) out.push(['ciphers', `Ciphers switched off: ${ci.join(', ')}`]);
   const ca = Object.entries(st.cats || {}).filter(([, v]) => v === false).map(([k]) => GE.CATS[k] || k); if (ca.length) out.push(['cats', `Sources switched off: ${ca.join(', ')}`]);
   return out;
 }
-// the same match with the default linking (your own library, events and themes kept)
+// the same match with the default linking (your own library kept)
 function missDefaultSettings(g) {
   const b = btSettings(g, S.set.trials || 300, false, []), D = DEF_SET;
-  return { ...b, hops: Math.max(+b.hops || 0, D.hops), composites: b.composites !== false || D.composites, primeChain: b.primeChain !== false || D.primeChain, useEvents: true,
-    ciphers: { ...(b.ciphers || {}), ...Object.fromEntries(Object.entries(D.ciphers).filter(([, v]) => v)) }, cats: Object.fromEntries(Object.entries(b.cats || {}).filter(([, v]) => v !== false)),
-    events: (S.set.events || []).filter(e => e.on !== false) };
+  return { ...b, hops: Math.max(+b.hops || 0, D.hops), composites: b.composites !== false || D.composites, primeChain: b.primeChain !== false || D.primeChain,
+    ciphers: { ...(b.ciphers || {}), ...Object.fromEntries(Object.entries(D.ciphers).filter(([, v]) => v)) }, cats: Object.fromEntries(Object.entries(b.cats || {}).filter(([, v]) => v !== false)) };
 }
 
 // the analysis of one finished match
@@ -15053,73 +14973,6 @@ document.addEventListener('click', e => { // the rest of one number's matches, w
   d.outerHTML = numRow(s).replace('<details class="nb"', '<details class="nb" open');
 });
 document.addEventListener('click', e => { const b = e.target.closest('[data-nb]'); if (!b) return; NUM.sport = b.dataset.nb; renderNumbers(); });
-;
-/* js/app/feed.js */
-/* ---------- feed: X accounts that post decodes ----------
-   X no longer serves profile timelines to embeds ("Rate limit exceeded"), so the feed holds posts you paste:
-   each one shows as X's own embedded post, filed under its account. Everything is kept in this browser. */
-const FEED_KEY = 'gp-feed', FEED_POSTS = 'gp-feed-posts';
-const feedGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? d; } catch (e) { return d; } };
-const feedPut = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-function feedList() { const a = feedGet(FEED_KEY, []); return Array.isArray(a) ? a : []; }
-function feedSave(a) { feedPut(FEED_KEY, a); }
-function feedPosts() { const o = feedGet(FEED_POSTS, {}); return o && typeof o === 'object' ? o : {}; }
-let feedSel = 'all', feedJs = null;
-function feedWidgets() {
-  if (window.twttr?.widgets) return Promise.resolve(window.twttr);
-  if (!feedJs) feedJs = new Promise((ok, bad) => { const s = document.createElement('script'); s.src = 'https://platform.twitter.com/widgets.js'; s.async = true; s.charset = 'utf-8'; s.onload = () => (window.twttr?.ready ? twttr.ready(ok) : ok(window.twttr)); s.onerror = () => { feedJs = null; bad(); }; document.head.appendChild(s); });
-  return feedJs;
-}
-// "x.com/name/status/123", "@name" or "name" → { h, id }
-function feedParse(txt) {
-  const t = String(txt || '').trim(), m = t.match(/(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status(?:es)?\/(\d{1,25})/i);
-  if (m) return { h: m[1], id: m[2] };
-  const p = t.replace(/^@/, '').replace(/^https?:\/\/(www\.|mobile\.)?(x|twitter)\.com\//i, '').split(/[/?#]/)[0];
-  return /^[A-Za-z0-9_]{1,15}$/.test(p) ? { h: p } : null;
-}
-const feedNewest = (a, b) => (b.length - a.length) || (b < a ? -1 : b > a ? 1 : 0); // post ids grow over time
-function feedAddPost(h, id) {
-  const list = feedList(); let acc = list.find(x => x.toLowerCase() === h.toLowerCase());
-  if (!acc) { acc = h; list.push(h); feedSave(list); }
-  const P = feedPosts(), arr = P[acc] || []; if (arr.includes(id)) return 'have';
-  P[acc] = [id, ...arr].sort(feedNewest); feedPut(FEED_POSTS, P); return acc;
-}
-function renderFeed() {
-  renderPostCheck();
-  const list = feedList(), P = feedPosts(), el = $('feedBody'); if (!el) return;
-  if (feedSel !== 'all' && !list.includes(feedSel)) feedSel = 'all';
-  const shown = feedSel === 'all' ? list : [feedSel], total = list.reduce((n, h) => n + (P[h] || []).length, 0);
-  const post = (h, id) => `<div class="feed-post" data-feed-post="${id}"><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><a href="https://twitter.com/${encodeURIComponent(h)}/status/${id}">Loading post…</a></blockquote>
-    <div class="feed-post-foot"><a href="https://x.com/${encodeURIComponent(h)}/status/${id}" target="_blank" rel="noopener">Open on X ↗</a><button type="button" class="feed-rm" data-feed-rm="${esc(h)}|${id}">Remove</button></div></div>`;
-  el.innerHTML = `<div class="card feed-top"><form class="feed-add" data-feed-add><label class="fld"><span>Add an account or paste a post link</span><div class="feed-in"><input name="h" placeholder="@handle or x.com/…/status/…" maxlength="200" autocomplete="off" spellcheck="false"></div></label><button type="submit">Add</button></form>
-    ${list.length ? `<div class="feed-acc" role="group" aria-label="Accounts"><button type="button" data-feed-sel="all" class="${feedSel === 'all' ? 'on' : ''}">All</button>${list.map(h => `<span class="feed-chip${feedSel === h ? ' on' : ''}"><button type="button" data-feed-sel="${esc(h)}">@${esc(h)}</button><button type="button" class="feed-x" data-feed-del="${esc(h)}" aria-label="Remove @${esc(h)} and its posts">×</button></span>`).join('')}</div>` : ''}</div>
-    ${list.length ? `<div class="feed-grid${feedSel === 'all' ? '' : ' one'}">${shown.map(h => { const ids = P[h] || []; return `<section class="card feed-card"><header><b>@${esc(h)}</b><a href="https://x.com/${encodeURIComponent(h)}" target="_blank" rel="noopener">Profile on X ↗</a></header>
-      <form class="feed-add feed-add-in" data-feed-add data-feed-for="${esc(h)}"><input name="h" placeholder="Paste a post link from @${esc(h)}" maxlength="200" autocomplete="off" spellcheck="false" aria-label="Paste a post link from @${esc(h)}"><button type="submit">Add</button></form>
-      <div class="feed-posts">${ids.length ? ids.map(id => post(h, id)).join('') : `<p class="small muted feed-none">No posts yet. Paste a link above.</p>`}</div></section>`; }).join('')}</div>`
-    : '<p class="muted">No accounts yet. Paste a post link and its account is added for you.</p>'}`;
-  const grid = el.querySelector('.feed-grid'); if (!grid || !grid.querySelector('.twitter-tweet')) return;
-  feedWidgets().then(tw => tw.widgets.load(grid)).catch(() => grid.querySelectorAll('.twitter-tweet a').forEach(a => { a.textContent = 'X did not load this post. Open it on X ↗'; }));
-}
-document.addEventListener('submit', e => {
-  const f = e.target.closest('[data-feed-add]'); if (!f) return; e.preventDefault();
-  const r = feedParse(f.h.value), forH = f.dataset.feedFor;
-  if (!r) { toast('Paste an X handle or a post link'); return; }
-  if (r.id) {
-    if (forH && r.h.toLowerCase() !== forH.toLowerCase()) toast(`That post is by @${r.h}: filed under @${r.h}`);
-    const acc = feedAddPost(r.h, r.id); if (acc === 'have') { toast('That post is already in the feed'); return; }
-    if (!forH || forH.toLowerCase() === r.h.toLowerCase()) toast('Post added under @' + acc);
-  } else {
-    if (forH) { toast('Paste a post link (x.com/…/status/…)'); return; }
-    const list = feedList(); if (list.some(x => x.toLowerCase() === r.h.toLowerCase())) { toast('@' + r.h + ' is already in the feed'); return; }
-    list.push(r.h); feedSave(list); toast('Added @' + r.h);
-  }
-  renderFeed();
-});
-document.addEventListener('click', e => {
-  const s = e.target.closest('[data-feed-sel]'); if (s) { feedSel = s.dataset.feedSel; renderFeed(); return; }
-  const d = e.target.closest('[data-feed-del]'); if (d) { const h = d.dataset.feedDel; feedSave(feedList().filter(x => x !== h)); const P = feedPosts(); delete P[h]; feedPut(FEED_POSTS, P); renderFeed(); toast('Removed @' + h); return; }
-  const r = e.target.closest('[data-feed-rm]'); if (r) { const [h, id] = r.dataset.feedRm.split('|'), P = feedPosts(); P[h] = (P[h] || []).filter(x => x !== id); feedPut(FEED_POSTS, P); renderFeed(); toast('Post removed'); }
-});
 ;
 /* js/app/livepage.js */
 /* ---------- Live: every game of the day in the leagues we cover, straight from ESPN's public scoreboards, with
@@ -15584,14 +15437,12 @@ function cxVal(p, k) {
 const cxLetters = (p, k) => k !== 'cus' ? GE.letters(p, k) : [...cxFold(p)].map(ch => { const i = 'abcdefghijklmnopqrstuvwxyz'.indexOf(ch.toLowerCase()); return i >= 0 ? [ch, +CX.custom.vals[i] || 0] : null; }).filter(Boolean);
 const cxNumOnly = v => /^[\d\s,]+$/.test(v) && /\d/.test(v);
 
-/* words to search: library, events, famous people, every team and person in the prepared matches */
+/* words to search: library, every team and person in the prepared matches */
 let cxIdx = null;
 function cxIndex() {
   if (cxIdx) return cxIdx;
   const m = new Map(), add = (t, src) => { t = String(t || '').trim(); if (t && t.length < 60 && !m.has(t.toLowerCase())) m.set(t.toLowerCase(), { t, src }); };
   for (const p of S.set.library || []) add(p, 'Phrase');
-  for (const e of S.set.events || []) add(Array.isArray(e) ? e[0] : e.name, 'Event');
-  for (const f of S.set.famous || []) add(f.name, 'Famous');
   for (const p of typeof PRESETS !== 'undefined' ? PRESETS : []) {
     const g = p.game || {};
     for (const sd of ['home', 'away']) { const t = g[sd] || {}; add(t.name, 'Team'); String(t.aliases || '').split(/[,|]/).forEach(a => add(a, 'Team')); add(t.city, 'City'); }
@@ -15745,7 +15596,7 @@ function cxDay(t, label) {
 }
 function cxEvents(t) {
   const d = new Date(t), md = `${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
-  const ev = [...(S.set.events || []), ...EVENTS_DEFAULT].map(e => Array.isArray(e) ? { name: e[0], date: e[1] } : e).filter(e => e.date && e.date.slice(5) === md && e.date < cxISO(t));
+  const ev = EVENTS_DEFAULT.map(e => Array.isArray(e) ? { name: e[0], date: e[1] } : e).filter(e => e.date && e.date.slice(5) === md && e.date < cxISO(t));
   return ev.length ? `<h3>Anniversaries</h3><ul class="cx-ml">${ev.map(e => { const y = d.getUTCFullYear() - +e.date.slice(0, 4); return `<li><span class="cx-evn">${esc(e.name)}</span><span>${esc(e.date.slice(0, 4))} · <button class="cx-nv" data-num="${y}">${y}</button> years</span></li>`; }).join('')}</ul>` : '';
 }
 function cxAstroOut() {
@@ -15839,10 +15690,10 @@ document.addEventListener('keydown', e => {
 ;
 /* js/app/views.js */
 /* ---------- views: the top sections, Match has three sub-pages ---------- */
-const VIEWS = ['today', 'live', 'setup', 'prediction', 'players', 'league', 'tracker', 'misses', 'numbers', 'feed', 'research', 'calc', 'tools', 'settings'];
+const VIEWS = ['today', 'live', 'setup', 'prediction', 'players', 'league', 'tracker', 'misses', 'numbers', 'research', 'calc', 'tools', 'settings'];
 const ALIAS = { home: 'today', teams: 'league', decode: 'prediction', record: 'tracker', library: 'tools' };
 const isMatch = v => ['setup', 'prediction', 'players'].includes(v); // the pages of the loaded match, opened from Today
-const GROUP = { today: 'today', live: 'live', setup: 'today', prediction: 'today', players: 'today', league: 'league', research: 'research', tracker: 'record', misses: 'record', numbers: 'record', feed: 'feed', tools: 'library', calc: 'calc', settings: 'settings' };
+const GROUP = { today: 'today', live: 'live', setup: 'today', prediction: 'today', players: 'today', league: 'league', research: 'research', tracker: 'record', misses: 'record', numbers: 'record', tools: 'library', calc: 'calc', settings: 'settings' };
 let view = 'setup', lastSub = null;
 try { lastSub = localStorage.getItem(LS + '-sub'); } catch (e) {}
 function renderCtx() {
@@ -15870,7 +15721,7 @@ function showView() {
   $('strip').hidden = view !== 'setup' || !(setOpen ?? !ready());
   $('mswRow').hidden = !isMatch(view); mswSync();
   renderCtx();
-  if (view === 'today') renderToday(); if (view === 'setup' && vDrawn.setup !== vKeyS()) renderSetup(); if (view === 'prediction' && vDrawn.prediction !== vKey()) renderPrediction(); if (view === 'players' && vDrawn.players !== vKey()) renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'misses') renderMisses(); if (view === 'numbers') renderNumbers(); if (view === 'feed') renderFeed(); if (view === 'live') renderLive(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'calc') renderCalc(); if (view === 'settings') renderSettings();
+  if (view === 'today') renderToday(); if (view === 'setup' && vDrawn.setup !== vKeyS()) renderSetup(); if (view === 'prediction' && vDrawn.prediction !== vKey()) renderPrediction(); if (view === 'players' && vDrawn.players !== vKey()) renderPlayers(); if (view === 'league') renderLeague(); if (view === 'tracker') renderTracker(); if (view === 'misses') renderMisses(); if (view === 'numbers') renderNumbers(); if (view === 'live') renderLive(); if (view === 'research') renderResearch(); if (view === 'tools') renderTools(); if (view === 'calc') renderCalc(); if (view === 'settings') renderSettings();
   renderStrip(); updateSteps(); renderSportSw();
   if (prev !== view) window.scrollTo(0, 0);
   const vEl = $('v-' + view); if (!motionOff() && prev !== view) { vEl.classList.remove('enter'); requestAnimationFrame(() => vEl.classList.add('enter')); } // no forced layout: the fade starts on the next frame
@@ -16061,7 +15912,7 @@ function officialsHTML() {
 /* ---------- More number readings (display only, never change the pick) ----------
    Plot: codes carried over from the last match day, the league's game number, spans between two people, captains, general
    managers and retired numbers, and the read after the match. Elsewhere: number dossier (drawer), number of the day (Today),
-   post check (Feed). Data: js/data/match-facts.js (tools/match_facts.py) and officials.js. Every hit is an exact number. */
+   Data: js/data/match-facts.js (tools/match_facts.py) and officials.js. Every hit is an exact number. */
 const gmPre = g => PRESETS.find(p => p.game?.date === g.date && p.game.home?.name === g.home?.name && p.game.away?.name === g.away?.name);
 const gmFacts = g => { const p = gmPre(g); return (p && typeof MATCH_FACTS === 'object' && MATCH_FACTS[p.id]) || {}; };
 let gmResMap = null;
@@ -16333,7 +16184,7 @@ function tmCodesView(el) {
 }
 
 /* ---- what if: the same match decoded again with some sources switched off ---- */
-const TM_SRC = [['team', 'Team names', ['team']], ['late', 'Coach and arena', []], ['date', 'Match date', ['datec', 'num', 'doy']], ['ev', 'Events', ['ev']], ['lib', 'Phrase library', ['lib']],
+const TM_SRC = [['team', 'Team names', ['team']], ['late', 'Coach and arena', []], ['date', 'Match date', ['datec', 'num', 'doy']], ['lib', 'Phrase library', ['lib']],
   ['td', 'Last wins and losses', ['teamdate']], ['season', 'Season start', ['season']], ['club', 'Club history', ['club']], ['custom', 'Standings', ['custom']], ['ahead', 'Next match', ['ahead']]];
 const TM_REC = [['pts', 'Points'], ['ot', 'OT/SO'], ['all', 'All-time records']];
 function tmTrial(off) { // the match and settings of one trial
@@ -16341,7 +16192,6 @@ function tmTrial(off) { // the match and settings of one trial
   for (const k of off) {
     if (k.startsWith('key:')) st.dropKeys.push(k.slice(4));
     else if (k === 'late') st.dropLate = true;
-    else if (k === 'ev') { st.useEvents = false; st.events = []; }
     else if (k === 'pts') g.records = (g.records || []).map(r => ({ ...r, noPts: true }));
     else if (k === 'ot') st.otl = false;
     else if (k === 'all') g.records = (g.records || []).filter(r => !/all-time/i.test(r.split || ''));
@@ -16350,7 +16200,7 @@ function tmTrial(off) { // the match and settings of one trial
   return { g, st };
 }
 function tmGroups() { // the sources and records this match has
-  const H = decNow().outs.flatMap(o => (decNow().outcomes[o].matches || []).flatMap(mHits)), hasCat = c => c === 'ev' ? H.some(h => /^ev_/.test(h.cat)) : H.some(h => h.cat === c), E = decNow().outs.flatMap(o => decNow().outcomes[o].entries);
+  const H = decNow().outs.flatMap(o => (decNow().outcomes[o].matches || []).flatMap(mHits)), hasCat = c => H.some(h => h.cat === c), E = decNow().outs.flatMap(o => decNow().outcomes[o].entries);
   const src = TM_SRC.filter(([k, , c]) => k === 'late' ? H.some(h => h.late) : c.some(hasCat)), rec = TM_REC.filter(([k]) => k === 'pts' ? E.some(e => e.key.split('|')[1] === 'p') : k === 'ot' ? cfg().otl && E.some(e => e.key.split('|')[1] === 'o') : (S.game.records || []).some(r => /all-time/i.test(r.split || '')));
   return { src, rec };
 }
@@ -16631,75 +16481,6 @@ function csRunTrials() {
   step();
 }
 document.addEventListener('keydown', e => { if (!CS || TM.view !== 'cosmos' || !$('lkMenu')?.open || !$('drawer').hidden) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); csNext(e.key === 'ArrowRight' ? 1 : -1); } });
-;
-/* js/app/post-check.js */
-/* ---------- Post check (Feed): paste a decode and every claim in it is worked out again ----------
-   "A = 74", "A = 74 = B", "A = B", "7/26 = 726" and "Aug 24, 2026 to Dec 21, 2026 = 17 weeks" are checked in all ciphers;
-   other lines are left to the reader. Then every number is looked up in our own decode of the same match. Stays in this browser. */
-const pcMON = 'january february march april may june july august september october november december'.split(' ');
-const pcClean = s => s.replace(/[“”„"«»]/g, '').replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').replace(/^[\s\-–—•*:>]+|[\s:;,.!]+$/g, '').trim();
-const pcNum = s => /^#?\d{1,3}(,\d{3})+$|^#?\d+$/.test(s) ? +s.replace(/[#,]/g, '') : null;
-const pcCiph = (ph, n) => Object.keys(GE.CIPHERS).filter(k => GE.gem(ph, k) === n);
-const pcNames = ks => ks.slice(0, 3).map(k => GE.CIPHERS[k].name).join(', ') + (ks.length > 3 ? ` and ${ks.length - 3} more` : '');
-function pcDates(s, md) { // full dates in a line, in order; a day without a year takes the year before the match day
-  const out = [], add = (i, y, m, d) => { if (m >= 1 && m <= 12 && d >= 1 && d <= 31) { if (!y) { y = +md.slice(0, 4); if (`${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}` > md) y--; } out.push({ i, t: Date.UTC(+y, m - 1, d) }); } };
-  for (const x of s.matchAll(/\b([A-Za-z]{3,9})\.? (\d{1,2})(?:st|nd|rd|th)?(?:,? (\d{4}))?\b/g)) { const m = pcMON.findIndex(k => k.startsWith(x[1].toLowerCase())); if (m >= 0) add(x.index, x[3], m + 1, +x[2]); }
-  for (const x of s.matchAll(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/g)) add(x.index, x[3], +x[1], +x[2]);
-  for (const x of s.matchAll(/\b(\d{4})-(\d\d)-(\d\d)\b/g)) add(x.index, x[1], +x[2], +x[3]);
-  return out.sort((a, b) => a.i - b.i).map(x => x.t);
-}
-function pcSpan(s, md) {
-  const u = /\b(\d[\d,]*)\s*(days?|weeks?|wks?|months?|years?|yrs?)\b/i.exec(s); if (!u) return null;
-  const D = pcDates(s, md); if (!D.length) return null; if (D.length === 1) D.push(GE.pd(md));
-  const n = +u[1].replace(/,/g, ''), f = u[2][0].toLowerCase(), [a, b] = D[0] < D[1] ? D : [D[1], D[0]]; if (a === b) return null;
-  const read = t => { const L = GE.spansX(a, t), x = L.find(x => x.form === f); return x ? x.n : null; }, days = GE.diff(a, b), from = `${GE.fmt(a)} to ${GE.fmt(b)}`;
-  if (read(b) === n) return { ok: true, t: `${from} is exactly ${n} ${u[2]}` };
-  if (read(b + GE.DAY) === n) return { ok: true, t: `${from} is ${n} ${u[2]} when the end day is counted` };
-  return { ok: false, t: `${from} is ${days} days${days % 7 ? `, ${Math.floor(days / 7)} weeks and ${days % 7} days` : `, exactly ${days / 7} weeks`}` };
-}
-function pcLine(line, md) {
-  const span = pcSpan(line, md); if (span) return [span];
-  const parts = line.split(/\s*(?:=|≠|→|<->|↔)\s*/).map(pcClean).filter(Boolean); if (parts.length < 2) return [];
-  const nums = [], phr = [];
-  for (const p of parts) { const L = p.split(/\s*(?:,|&|\/|\band\b)\s*/).map(pcNum); if (pcNum(p) != null) nums.push(pcNum(p)); else if (!/\d\/\d/.test(p) && L.length > 1 && L.every(n => n != null)) nums.push(...L); else phr.push(p.replace(/\s+(both|all|also)$/i, '').replace(/\s*\((?:[^)]*(?:ordinal|reduction|reverse|cipher)[^)]*)\)$/i, '')); }
-  const out = [], one = (ph, n) => {
-    const ks = pcCiph(ph, n); if (ks.length) return { ok: true, t: `"${ph}" = ${n} (${pcNames(ks)})` };
-    const d = /\b(\d{1,2})[\/-](\d{1,2})(?:-(\d{1,2}))?\b/.exec(ph); if (d && (+[d[1], d[2], d[3]].filter(Boolean).join('') === n || +`${d[2]}${d[1]}` === n)) return { ok: true, t: `${d[0]} reads ${n}` };
-    const L = ph.split(/\s*(?:,|&|\band\b)\s*/).filter(Boolean); if (L.length > 1 && L.every(x => pcCiph(x, n).length)) return { ok: true, t: L.map(x => `"${x}" = ${n} (${pcNames(pcCiph(x, n))})`).join('; ') };
-    const near = ['ord', 'red', 'rev', 'rred'].map(k => `${GE.gem(ph, k)} (${GE.CIPHERS[k].short})`).join(', '); return { ok: false, t: `"${ph}" is not ${n} in any of the ${Object.keys(GE.CIPHERS).length} ciphers. It is ${near}` };
-  };
-  if (nums.length) for (const p of phr) for (const n of nums) out.push(one(p, n));
-  else for (const b of phr.slice(1)) { const a = phr[0], ks = Object.keys(GE.CIPHERS).filter(k => GE.gem(a, k) > 0 && GE.gem(a, k) === GE.gem(b, k)); out.push(ks.length ? { ok: true, t: `"${a}" and "${b}" are both ${ks.slice(0, 3).map(k => `${GE.gem(a, k)} (${GE.CIPHERS[k].name})`).join(' and ')}` } : { ok: false, t: `"${a}" and "${b}" do not share a value in one cipher` }); }
-  return out;
-}
-// the match a post is about: both teams named, else one of them; the latest such match, else the one open now
-function pcMatch(txt) {
-  const T = ` ${txt.toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `, on = t => [t?.name, ...String(t?.aliases || '').split(',')].some(w => { w = String(w || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); return w.length > 3 && T.includes(` ${w} `); });
-  const L = PRESETS.filter(p => p.game).map(p => ({ p, n: on(p.game.home) + on(p.game.away) })).filter(x => x.n).sort((a, b) => b.n - a.n || (a.p.game.date < b.p.game.date ? 1 : -1)); return L[0]?.p || gmPre(S.game) || null;
-}
-function pcRun(txt) {
-  const p = pcMatch(txt), md = p?.game.date || S.game.date, lines = txt.split(/\n+/).map(s => s.trim()).filter(s => /[a-z0-9]/i.test(s)).slice(0, 80);
-  // in a line with a date span only the length of the span is looked up, not the days and years of its dates
-  return { p, rows: lines.map(l => ({ l, C: pcLine(l, md), N: pcSpan(l, md) ? [+/\b(\d[\d,]*)\s*(?:days?|weeks?|wks?|months?|years?|yrs?)\b/i.exec(l)[1].replace(/,/g, '')].filter(n => n >= 10) : [...new Set([...(l.match(/\d+(?:-\d+)+/g) || []).map(x => +x.replace(/-/g, '')), ...(l.match(/\b\d{1,2}\/\d{1,2}\b(?!\/)/g) || []).map(x => +x.replace('/', '')), ...(l.replace(/\d+(?:[-\/]\d+)+/g, ' ').match(/\d+/g) || []).map(Number)])].filter(n => n >= 10 && n < 100000) })) };
-}
-function pcHTML(X, D) {
-  const all = X.rows.flatMap(r => r.C), ok = all.filter(c => c.ok).length, g = X.p?.game;
-  const ours = n => { if (!D) return ''; const e = D.outs.flatMap(o => D.outcomes[o].entries.filter(e => e.n === n).map(e => e.t))[0], b = D.base.find(b => b.n === n); return e || b?.t || ''; };
-  return `<p class="pc-sum">${all.length ? `<b>${ok} of ${all.length}</b> claims are right` : 'No line has a claim to work out, such as "Name = 74"'}${g ? `. Match: ${esc(g.home.name)} vs ${esc(g.away.name)}, ${esc(g.date)}` : ''}</p>
-    <ul class="pc-list">${X.rows.map(r => { const o = r.N.map(n => [n, ours(n)]).filter(([, t]) => t).slice(0, 3), st = !r.C.length ? 'na' : r.C.every(c => c.ok) ? 'ok' : 'no';
-      return `<li class="${st}"><i aria-hidden="true">${st === 'ok' ? '✓' : st === 'no' ? '✗' : '·'}</i><div><b>${esc(r.l)}</b>${r.C.map(c => `<span${c.ok ? '' : ' class="bad"'}>${esc(c.t)}</span>`).join('')}${o.map(([n, t]) => `<small>${nb(n)} in our decode: ${esc(t)}</small>`).join('')}</div></li>`; }).join('')}</ul>`;
-}
-let pcSeq = 0;
-function renderPostCheck() {
-  const el = $('postCheck'); if (!el || el.childElementCount) return;
-  el.innerHTML = '<form class="card pc-card" data-postcheck><label class="fld"><span>Check a post</span><textarea name="t" rows="5" maxlength="8000" placeholder="Paste the text of a decode, one claim per line"></textarea></label><button type="submit">Check the numbers</button><div class="pc-out" aria-live="polite"></div></form>';
-}
-document.addEventListener('submit', e => {
-  const f = e.target.closest('[data-postcheck]'); if (!f) return; e.preventDefault(); const txt = f.t.value.trim(), out = f.querySelector('.pc-out'); if (!txt) { toast('Paste the text of a post first'); return; }
-  const X = pcRun(txt), id = ++pcSeq; out.innerHTML = pcHTML(X, null); if (!X.p) return;
-  const g = loadGame(clone(X.p.game)), keep = S.game; let st; S.game = g; try { st = engineSettings(); } finally { S.game = keep; }
-  analyzeAsync(g, st).then(D => { if (id === pcSeq && D?.outs) out.innerHTML = pcHTML(X, D); }).catch(() => {});
-});
 ;
 /* js/app/plot.js */
 /* ---------- Plot: story links that are tied to the teams (shown on its own; never changes the pick) ---------- */

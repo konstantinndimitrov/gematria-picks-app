@@ -1,7 +1,7 @@
 /* ---------- More number readings (display only, never change the pick) ----------
    Plot: codes carried over from the last match day, the league's game number, spans between two people, captains, general
    managers and retired numbers, and the read after the match. Elsewhere: number dossier (drawer), number of the day (Today),
-   post check (Feed). Data: js/data/match-facts.js (tools/match_facts.py) and officials.js. Every hit is an exact number. */
+   Data: js/data/match-facts.js (tools/match_facts.py) and officials.js. Every hit is an exact number. */
 const gmPre = g => PRESETS.find(p => p.game?.date === g.date && p.game.home?.name === g.home?.name && p.game.away?.name === g.away?.name);
 const gmFacts = g => { const p = gmPre(g); return (p && typeof MATCH_FACTS === 'object' && MATCH_FACTS[p.id]) || {}; };
 let gmResMap = null;

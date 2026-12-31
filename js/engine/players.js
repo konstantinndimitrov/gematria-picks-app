@@ -1,21 +1,17 @@
 /* ===== Gematria engine · Players: each player's own decode, link levels and strength ===== */
 // called by analyze() (js/engine/analyze.js) with what it has worked out for the match; returns every player and the scorer pick
 function decodePlayers(ctx) {
-  const { PRIMARY, W1, base, baseline, d, dayWords, ents, facts, famous, g, gt, jerseys, label, left, lwOf, makeScore, nameOf, nameVals, outs, phrase, ranked, rd, s, stat, strength, w1 } = ctx;
-  // athletes in the famous people list: a player is never linked to another player's birthday
-  const OTHER_PLAYERS = new Set(['Michael Jordan', 'LeBron James', 'Kobe Bryant', 'Tom Brady', 'Babe Ruth', 'Tiger Woods', 'Roger Federer', 'Serena Williams', 'Pele', 'Diego Maradona', 'Cristiano Ronaldo', 'Lionel Messi', 'David Beckham', 'Wayne Gretzky', 'Mario Lemieux', 'Sidney Crosby', 'Gordie Howe', 'Bobby Orr', 'Jaromir Jagr']);
+  const { PRIMARY, W1, base, baseline, d, dayWords, ents, facts, g, gt, jerseys, label, left, lwOf, makeScore, nameOf, nameVals, outs, phrase, ranked, rd, s, stat, strength, w1 } = ctx;
   const NOT_PERSONAL = new Set(['teamdate', 'ann', 'echo']);
-  // events reach players only from Skull and Bones (and its Bonesmen, Yale, Russell, Taft) and 9/11 (WTC, bin Laden); every other event stays with the teams
-  const PLAYER_EV = /skull and bones|bonesm[ae]n|yale founded|huntington russell|alphonso taft|9\/11|world trade center|\bwtc\b|bin laden/i;
   // a player's decode uses only his own sources (birthday, goals, games, jersey, milestones, his spans) and the match day itself
-  // (weekday, date numerology, day of year, the phrase library, Skull and Bones / 9/11 events). Nothing about the teams:
+  // (weekday, date numerology, day of year, the phrase library). Nothing about the teams:
   // no team names, venue, team results, club history, season start, key dates, coaches or team records.
   const DAY_CATS = new Set(['datec', 'doy', 'num', 'lib', 'venue']);
-  // wider ties (user's choice, 18 Dec 2026, Gematrinator-style touchdown decodes): his own team's name and city, its founding date,
-  // and every event reach the player too. Off with s.playerWide === false (back to Skull and Bones / 9/11 only, no team sources)
-  const wide = s.playerWide !== false, evPass = b => wide || PLAYER_EV.test(b.t || '');
+  // wider ties (user's choice, 18 Dec 2026, Gematrinator-style touchdown decodes): his own team's name and its founding date
+  // reach the player too. Off with s.playerWide === false
+  const wide = s.playerWide !== false;
   // his age never counts toward his goals (user's choice, 27 Dec 2026)
-  const ownOf = p => b => b.person ? b.person === p.name && b.cat !== 'age' : DAY_CATS.has(b.cat) || (String(b.cat || '').startsWith('ev_') && evPass(b))
+  const ownOf = p => b => b.person ? b.person === p.name && b.cat !== 'age' : DAY_CATS.has(b.cat)
     || (wide && b.owner === p.side && (b.cat === 'team' || (b.cat === 'club' && /founded|awarded|approved/.test(b.t || ''))));
   const scorers = [];
   // link levels: numbers by source, to measure how rare a kind of match is around a number
@@ -23,7 +19,7 @@ function decodePlayers(ctx) {
   const kindAt = (n, kind, ok) => (baseByN.get(n) || []).some(b => b.cat === kind && ok(b));
   // rarity = share of the 30 nearest numbers that also have a source of this kind (0 = only this number, 1 = everywhere)
   const rarity = (n, kind, ok) => { let c = 0, t = 0; for (let k = Math.max(1, n - 15); k <= n + 15; k++) { if (k === n) continue; t++; if (kindAt(k, kind, ok)) c++; } return t ? c / t : 1; };
-  // gold needs a direct match with a source about this match; events and library words stay bronze, prime/composite steps reach silver at most
+  // gold needs a direct match with a source about this match; library words stay bronze, prime/composite steps reach silver at most
   const CORE = new Set(['team', 'name', 'datec', 'doy', 'num', 'season', 'teamdate', 'club', 'pmile', 'bday', 'kin', 'drought', 'count', 'jersey', 'phrase', 'venue']);
   const LEVEL = (r, cat, hop) => !CORE.has(cat) ? 'bronze' : hop ? (r < 0.1 ? 'silver' : 'bronze') : r < 0.1 ? 'gold' : r < 0.3 ? 'silver' : 'bronze';
   const isPlayer = p => roleOf(p) === 'player';
@@ -31,7 +27,7 @@ function decodePlayers(ctx) {
   const coachBday = b => b.role === 'coach' && (b.cat === 'bday' || b.cat === 'age');
   // timespan rule (user's choice, 18 Dec 2026): a player can score on any day, so a word or name matching a number proves nothing alone.
   // A player's record or name link only counts when that number is also a timespan to the match day (his birthday, debut, last goal,
-  // a Skull and Bones / 9/11 date, or the day of the year). Off with s.playerSpans === false.
+  // or the day of the year). Off with s.playerSpans === false.
   const spanRule = s.playerSpans !== false;
   const isSpan = b => !!b.span || b.cat === 'doy';
   if (stat) for (const p of g.people || []) {
@@ -54,7 +50,7 @@ function decodePlayers(ctx) {
     const list = L.filter(e => e.n >= 1).map(e => ({ ...e, share: 1, key: e.t }));
     if (!list.length) continue;
     const ow = p.side === 'home' || p.side === 'away' ? p.side : null;
-    // personal decode: only this player's own sources, plus match-day, library, event and team-name sources
+    // personal decode: only this player's own sources, plus match-day, library and team-name sources
     const own = ownOf(p);
     const mine = h => !h.nw && own(h);
     const sfn0 = makeScore(mine), NOPE = { pts: 0, raw: {}, hits: [] };
@@ -80,26 +76,16 @@ function decodePlayers(ctx) {
       rank = 2; dateNums(gt).forEach((x, i) => { if (i <= 5) put(x.n, dnLab(x)); });
       rank = 2.5; for (const [n, l] of facts) put(n, l); dateNums(gt).forEach((x, i) => { if (i > 5) put(x.n, dnLab(x)); });
       rank = 3; for (const [n, l] of dayWords) put(n, `the match day: ${l}`);
-      const evNums = new Map();
-      if (s.goalPhrases !== false) for (const b of base) if (b.fam != null && !b.person && String(b.cat).startsWith('ev_') && own(b) && PRIMARY.has(b.form) && b.n >= 10 && !evNums.has(b.n)) evNums.set(b.n, b.t);
       const seenDN = new Set();
       for (const [n, rs0] of pv) {
         const cands = [[n, '']];
         if (s.dropZeros !== false && n > 100 && /0/.test(String(n))) { const z = +String(n).replace(/0/g, ''); if (z) cands.push([z, `, ${n} without zeros is ${z},`]); }
         for (const [c, how] of cands) {
-          let reads = rs0, day = null, r = 0;
-          if (dayNums.has(c)) { day = dayNums.get(c).l; r = dayNums.get(c).r; }
-          else { reads = rs0.filter(x => x.form === 'goal'); if (reads.length && evNums.has(c)) { day = evNums.get(c); r = 4; } }
-          const k = c + '|' + day; if (!day || seenDN.has(k)) continue; seenDN.add(k);
-          dayName.push({ n: c, reads, how, day, rank: r });
+          if (!dayNums.has(c)) continue; const { l: day, r } = dayNums.get(c), k = c + '|' + day; if (seenDN.has(k)) continue; seenDN.add(k);
+          dayName.push({ n: c, reads: rs0, how, day, rank: r });
         }
       }
       dayName.sort((a, b) => a.rank - b.rank || a.n - b.n);
-    }
-    const twins = [];
-    for (const f of famous) {
-      if (f.name.trim().toLowerCase() === p.name.trim().toLowerCase()) continue;
-      for (const [d, how] of OTHER_PLAYERS.has(f.name) ? [] : [[f.after, 'after'], [f.before, 'before']]) if (d >= 1 && f.vals.has(d) && pv.has(d)) twins.push({ n: d, famous: f.name, born: f.born, how, mine: pv.get(d), theirs: f.vals.get(d) });
     }
     // his own spans (birthday, last goals) that land on a match-day number, directly or without zeros
     const spanDay = [], seenSD = new Set();
@@ -108,47 +94,6 @@ function decodePlayers(ctx) {
       const cands = [[b.n, '']]; if (b.n > 100 && /0/.test(String(b.n))) cands.push([+String(b.n).replace(/0/g, ''), `${b.n} without zeros is `]);
       for (const [c, how] of cands) if (c >= 1 && facts.has(c) && !seenSD.has(b.t)) { seenSD.add(b.t); spanDay.push({ n: c, span: b.t, text: `${cap1(b.t)}: ${how}${c}, ${facts.get(c)}.` }); }
     }
-    // the story in his name: a symbol in the name opens a theme of words and dates
-    const story = [], echo = [], deep = [], seenS = new Set(), low = allForms.map(f => f.t.toLowerCase()).join(' | ');
-    if (s.stories !== false) for (const th of s.themes || []) {
-      const every = (th.triggers || []).includes('*'); // '*' opens the theme for every player, but only his own name or shirt counts
-      if (!every && !(th.triggers || []).some(t => low.includes(t))) continue;
-      const wv = nameVals((th.words || []).map(t => ({ t, form: 'symbol' })));
-      if (!every && has(p.jersey)) for (const r of wv.get(+p.jersey) || []) if (echo.length < 6) echo.push({ n: +p.jersey, mine: { t: `shirt #${p.jersey}` }, theirs: r });
-      if (!every) for (const [v, mine] of pv) for (const r of wv.get(v) || []) if (!mine.some(m => m.t.toLowerCase() === r.t.toLowerCase()) && echo.length < 6 && !echo.some(e => e.theirs.t === r.t)) echo.push({ n: v, mine: mine[0], theirs: r });
-      const evs = [], ser = new Map();
-      for (const e of th.events || []) {
-        if (!wide && !PLAYER_EV.test(e.name || '')) continue;
-        const et = pd(e.date); if (isNaN(et)) continue;
-        if (e.annual) { const an = anniv(et, gt); if (an.last !== gt) evs.push({ name: e.name, t: an.last }); evs.push({ name: e.name, t: an.next }); continue; }
-        if (e.series) { const k = ser.get(e.series) || {}; if (et < gt && (!k.last || et > k.last.t)) k.last = { name: e.name, t: et }; if (et > gt && (!k.next || et < k.next.t)) k.next = { name: e.name, t: et }; ser.set(e.series, k); continue; }
-        if (et !== gt) evs.push({ name: e.name, t: et });
-      }
-      for (const k of ser.values()) { if (k.last) evs.push(k.last); if (k.next) evs.push(k.next); }
-      if (every) {
-        // a theme open to every player needs depth: 4+ kinds of tie on one number, at least one his own and one from the theme
-        const ties = new Map(), tie = (n, kind, text) => { if (!(n >= 10)) return; if (!ties.has(n)) ties.set(n, new Map()); if (!ties.get(n).has(kind)) ties.get(n).set(kind, text); };
-        for (const [v, rs] of pv) tie(v, 'name', rd(rs[0]));
-        if (has(p.jersey)) tie(+p.jersey, 'shirt', `shirt #${p.jersey}`);
-        for (const e of list) tie(e.n, 'goal', e.t);
-        for (const [v, rs] of wv) tie(v, 'word', rd(rs[0]));
-        for (const e of evs) { const past = e.t < gt, [a, b] = past ? [e.t, gt] : [gt, e.t]; for (const x of spansX(a, b, s.inclusive)) tie(x.n, 'date', `${x.t} ${past ? 'after' : 'before'} ${e.name} (${fmt(e.t)})`); }
-        for (const [n, l] of facts) tie(n, 'day', l);
-        dateNums(gt).forEach(x => tie(x.n, 'day', `date numerology ${x.n}`));
-        for (const [n, m] of ties) { const k = [...m.keys()]; if (k.length >= 4 && k.some(x => x === 'name' || x === 'shirt' || x === 'goal') && k.some(x => x === 'word' || x === 'date')) deep.push({ n, theme: th.name, ties: [...m.values()] }); }
-        continue;
-      }
-      for (const e of evs) {
-        const past = e.t < gt, [a, b] = past ? [e.t, gt] : [gt, e.t];
-        for (const x of spansX(a, b, s.inclusive)) {
-          if (x.n < 10) continue;
-          const mine = pv.get(x.n), word = wv.get(x.n), r = mine ? mine[0] : word ? word[0] : null; if (!r) continue;
-          const key = x.n + '|' + r.t + (every ? '|' + e.name : ''); if (seenS.has(key)) continue; seenS.add(key);
-          story.push({ n: x.n, strong: !!mine, every, theme: th.name, text: `${rd(r)}, and the match is ${x.t} ${past ? 'after' : 'before'} ${e.name} (${fmt(e.t)}).` });
-        }
-      }
-    }
-    story.sort((a, b) => b.strong - a.strong || a.n - b.n);
     const all = [], seenA = new Set();
     for (const b of base) {
       if (!pv.has(b.n) || b.n < 10 || !own(b) || (b.person === p.name && b.cat === 'name')) continue;
@@ -178,18 +123,16 @@ function decodePlayers(ctx) {
     const uniq = l => new Set(lv.filter(x => x.level === l).map(x => x.n)).size; // each number counts once per level
     const levels = { gold: uniq('gold'), silver: uniq('silver'), bronze: uniq('bronze'), list: lv.slice(0, 40) };
     levels.score = +(levels.gold + 0.3 * levels.silver).toFixed(2);
-    const nd = (spanRule ? 0 : Math.min(3, new Set(dayName.map(x => x.n)).size)) * 0.4 * lwOf('nameday'), tb = Math.min(2, twins.length) * 0.5 * lwOf('twin');
-    const sdb = Math.min(2, spanDay.length) * 0.3 * lwOf('nameday'), stb = Math.min(1, story.reduce((a, x) => a + (x.every ? 0 : x.strong ? 0.5 : 0.25), 0)) * lwOf('story'); // themes open to every player only show, never score
+    const nd = (spanRule ? 0 : Math.min(3, new Set(dayName.map(x => x.n)).size)) * 0.4 * lwOf('nameday');
+    const sdb = Math.min(2, spanDay.length) * 0.3 * lwOf('nameday');
     matches.sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0));
     const pf = [];
     for (const x of dayName.slice(0, 3)) pf.push({ nameday: true, n: x.n, text: `${x.reads.slice(0, 2).map(rd).join(', ')}${x.how || ''} matches ${x.day}.`, w: 50 });
-    for (const x of story.filter(x => x.strong && !x.every).slice(0, 2)) pf.push({ story: true, n: x.n, text: x.text, w: 70 });
     for (const x of spanDay.slice(0, 2)) pf.push({ spanday: true, n: x.n, text: x.text, w: 55 });
-    for (const x of twins.slice(0, 2)) pf.push({ twin: true, n: x.n, text: `Birthday twin: ${rd(x.mine[0])} and ${rd(x.theirs[0])}, and the match is ${x.n} days ${x.how} ${x.famous}'s birthday (born ${x.born}).`, w: 60 });
     if (jc) pf.push({ jersey: true, n: jc.jersey, text: `${p.name} wears #${jc.jersey}: ${jc.why.join('; ')}.` });
     for (const m of matches) for (const h of m.sc.hits) if (h.hop === 0 || h.chainWith) pf.push({ n: m.e.n, chain: !!h.chainWith, text: h.chainWith ? `${cap1(h.t)}: the same span also gives ${h.chainWith.x.n}, ${h.chainWith.fact}. ${m.e.t}.` : `${cap1(h.t)} → ${m.e.t}`, w: h.chainWith ? 100 : h.wt });
     const lgT = pd(p.lastGoal), drought = isNaN(lgT) ? null : Math.round((gt - lgT) / 864e5);
-    scorers.push({ name: p.name, side: p.side, label: p.name, drought, entries: list, matches, C: st.C, web: st.web, webSrc: st.webSrc, links: st.links, ...bl, zBase: bl.z, z: bl.z + jb + nd + tb + sdb + stb, zRec: bl.z + jb + nd + tb + sdb + stb, pctRec: bl.pct, gs: has(p.gs) ? +p.gs : 0, jersey: jc || null, dayName, twins, spanDay, story, echo, deep: deep.sort((a, b) => b.ties.length - a.ties.length || a.n - b.n), all, levels, forms: allForms, findings: pf.slice(0, 1).concat(pf.slice(1).sort((a, b) => (b.w || 0) - (a.w || 0))).slice(0, 8) });
+    scorers.push({ name: p.name, side: p.side, label: p.name, drought, entries: list, matches, C: st.C, web: st.web, webSrc: st.webSrc, links: st.links, ...bl, zBase: bl.z, z: bl.z + jb + nd + sdb, zRec: bl.z + jb + nd + sdb, pctRec: bl.pct, gs: has(p.gs) ? +p.gs : 0, jersey: jc || null, dayName, spanDay, all, levels, forms: allForms, findings: pf.slice(0, 1).concat(pf.slice(1).sort((a, b) => (b.w || 0) - (a.w || 0))).slice(0, 8) });
   }
   // strength: one third each of record numbers (vs random, with name bonuses), gold/silver name links and season goals,
   // each ranked among this match's players. Over 4 EPL seasons the top player scored 34.9% of the time (records alone 26.5%, random 23.3%)

@@ -47,8 +47,6 @@ function spansX(a, b, inclusive) {
 }
 // span tiers: exact day counts first, then exact weeks / years, weeks + days, then month counts
 const SPAN_TIER = { d: 1.25, w: 0.9, wd: 0.9, y: 0.9, yd: 0.9, m: 0.75, md: 0.75, ymd: 0.75, ywd: 0.75 };
-// event age: full extra weight within 90 days of the match, then fading to half (about 1.0 at 90 days, 0.68 after a further year)
-const EV_NEAR = 90, evAge = days => days <= EV_NEAR ? 1.5 : 0.5 + 0.5 * Math.exp(-(days - EV_NEAR) / 365);
 function dateNums(t) {
   const d = new Date(t), M = d.getUTCMonth() + 1, D = d.getUTCDate(), Y = d.getUTCFullYear(), cc = Math.floor(Y / 100), yy = Y % 100;
   const dg = x => [...String(x)].map(Number), sum = a => a.reduce((x, y) => x + y, 0), j = a => a.join('+');

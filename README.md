@@ -15,7 +15,7 @@ There is no build step. The browser loads each file directly, so a change only t
 | `js/engine/` | The decode, with no page code: `ciphers.js`, `numbers.js` (primes, composites, number links), `dates.js` (spans, date numerology), `sky.js` (Sun, Moon), `names.js` (name forms, goalscorer phrases), `analyze.js` (match decode), `players.js` (each player's decode and strength), `index.js` (the `GE` API) |
 | `js/app/` | The page: setup, prediction, chain, connection map, players, tracker, settings, views and so on. `main.js` starts the app and loads last |
 | `js/research/` | The Research tab: past seasons, statistics, rule tester |
-| `js/data/` | Fixed data: phrase library, events, famous people, club history, name themes, season starts, finished results for the Track record |
+| `js/data/` | Fixed data: phrase library, calculator events, club history, season starts, finished results for the Track record |
 | `js/matches/` | One file per prepared match |
 
 ## Adding a match
