@@ -316,7 +316,10 @@ const TRACK_RESULTS = [
   {"id": "ipswich-chelsea-2026-12-30", "h": 0, "a": 4, "scorers": ["Moisés Caicedo", "Morgan Rogers", "João Pedro"]},
   {"id": "new-york-islanders-washington-capitals-2026-12-30", "h": 2, "a": 4, "scorers": ["Emil Heineman", "Jean-Gabriel Pageau", "Pierre-Luc Dubois", "Alex Tuch", "Aliaksei Protas"]},
   {"id": "detroit-pistons-new-orleans-pelicans-2026-12-30", "h": 115, "a": 97, "scorers": ["Isaiah Joe", "Bennedict Mathurin"]},
-  {"id": "florida-panthers-buffalo-sabres-2026-12-30", "h": 4, "a": 3, "scorers": ["Uvis Balinskis", "Jiri Kulich", "Jason Polin", "Zach Benson", "Sam Reinhart", "Matthew Tkachuk"]}
+  {"id": "florida-panthers-buffalo-sabres-2026-12-30", "h": 4, "a": 3, "scorers": ["Uvis Balinskis", "Jiri Kulich", "Jason Polin", "Zach Benson", "Sam Reinhart", "Matthew Tkachuk"]},
+  {"id": "boston-bruins-edmonton-oilers-2026-12-30", "h": 1, "a": 4, "scorers": ["Evan Bouchard", "Tanner Jeannot", "Justin Brazeau", "Colton Dach", "Vasily Podkolzin"]},
+  {"id": "chicago-bulls-boston-celtics-2026-12-30", "h": 100, "a": 115, "scorers": ["Payton Pritchard"]},
+  {"id": "toronto-raptors-washington-wizards-2026-12-30", "h": 113, "a": 100, "scorers": ["RJ Barrett"]}
 ];
 ;
 /* js/data/strong.js */
@@ -325,7 +328,7 @@ const SW_DATA = {
  "season": {
   "n": 82,
   "k": 63,
-  "games": 638
+  "games": 639
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -1600,7 +1603,7 @@ const MATCH_FACTS = {
 "aston-villa-liverpool-2026-12-30": {"goals": [["21", "home", "Pau Torres", 14, null], ["26", "home", "John McGinn", 7, null], ["45'+8", "away", "Trey Nyoni", 42, null], ["62", "away", "Alexis Mac Allister", 10, null], ["71", "away", "Federico Chiesa", 14, null], ["87", "away", "Lewis Koumas", 67, null], ["89", "away", "Florian Wirtz", 7, null]]},
 "atalanta-napoli-2026-12-20": {"goals": [["15", "away", "Rasmus Hjlund", 19, null], ["40", "home", "Franck Kessie", 19, null], ["45'+1", "away", "Scott McTominay", 8, null], ["65", "home", "Nikola Krstovic", 90, null]]},
 "athletic-club-real-betis-2026-12-21": {"goals": [["10", "away", "Nelson Deossa", 18, null], ["49", "home", "Robert Navarro", 23, null], ["66", "home", "Nico Williams", 10, null]]},
-"boston-bruins-edmonton-oilers-2026-12-30": {"no": 639},
+"boston-bruins-edmonton-oilers-2026-12-30": {"no": 639, "goals": [["1 03:24", "away", "Evan Bouchard", 2, 16], ["1 08:05", "home", "Tanner Jeannot", 84, 3], ["1 08:59", "away", "Justin Brazeau", 15, 2], ["3 08:29", "away", "Colton Dach", 34, 8], ["3 17:23", "away", "Vasily Podkolzin", 92, 20]]},
 "boston-bruins-florida-panthers-2026-12-15": {"no": 536, "goals": [["1 02:02", "away", "Sam Reinhart", 13, 15], ["1 10:20", "home", "Matthew Poitras", 51, 7], ["1 18:58", "away", "Sandis Vilmanis", 95, 5], ["3 01:16", "away", "Brady Tkachuk", 8, 17], ["3 06:44", "home", "Charlie McAvoy", 73, 3], ["3 13:48", "home", "Jonathan Aspirot", 45, 1], ["4 04:57", "home", "JJ Peterka", 10, 10]]},
 "boston-bruins-new-jersey-devils-2026-12-12": {"no": 514, "goals": [["1 02:56", "away", "Marc McLaughlin", 21, 1], ["1 07:19", "home", "Charlie McAvoy", 73, 2], ["1 18:46", "away", "Timo Meier", 28, 13], ["2 04:59", "away", "Jack Hughes", 86, 16], ["2 05:35", "away", "Luke Hughes", 43, 13], ["2 12:46", "home", "Casey Mittelstadt", 11, 12], ["2 16:41", "away", "Timo Meier", 28, 14], ["3 03:34", "home", "Morgan Geekie", 39, 11]]},
 "boston-bruins-new-york-islanders-2026-12-26": {"no": 602, "goals": [["1 01:35", "home", "Pavel Zacha", 18, 9], ["1 11:30", "away", "Simon Holmstrom", 92, 13], ["1 13:17", "home", "James Hagens", 44, 9], ["2 08:27", "home", "Pavel Zacha", 18, 10], ["3 03:07", "home", "Fraser Minten", 93, 12], ["3 16:27", "away", "Adam Pelech", 3, 3], ["3 16:49", "home", "Jonathan Aspirot", 45, 3]]},
@@ -17113,8 +17116,11 @@ const NUMBER_LEARN = [
 ["2026-12-29",3,[15,19,84],[10,21,27,40]],
 ["2026-12-29",3,[24,28,42],[11,14,17,23,26,33,36,41,67,108]],
 ["2026-12-30",2,[10,13,25,26,45],[12,14,23,115,126]],
+["2026-12-30",2,[11,13,20,116,258],[9,10,12,14,24,249]],
 ["2026-12-30",2,[12,13,20,27],[11,14,26]],
+["2026-12-30",2,[14,19,1222],[20,89]],
 ["2026-12-30",2,[9,11,14,19,22,1160],[8,13,16,20,21,107]],
+["2026-12-30",2,[9,11,21,26,29,36,62],[10,14,16,22,60,165]],
 ["2026-12-30",3,[13,24,1028],[14,16,23,26,35,68,98]],
 ["2026-12-30",3,[14,16,29,31],[9,11,13,22,26,45,58,77,105]],
 ["2026-12-30",3,[14,19,76,105],[9,12,15,25,34,48,113,145,439]],
