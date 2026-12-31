@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [119, 36],
   "home": {
    "name": "Nashville Predators",
    "aliases": "Predators, Preds",

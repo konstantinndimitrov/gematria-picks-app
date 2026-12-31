@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [153, 27],
   "home": {
    "name": "Chicago Blackhawks",
    "aliases": "Blackhawks, Hawks",

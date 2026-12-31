@@ -92,6 +92,10 @@ function analyze(g, s) {
   // the match-day numbers spelled out and decoded ("one hundred sixteen")
   for (const [n, l] of [...facts]) if (n >= 10 && n < 10000) { const w = numWords(n); for (const k of cips) { const v = gem(w, k); if (satOK(k, v)) add(v, `${l} in words: "${w}" = ${v} (${CIPHERS[k].short})`, 'num', null, `"${w}"`, null, null, { ph: w, ck: k, nw: true }); } }
 
+  // which meeting of the two teams this is, and which on this weekday (g.meet, NHL; tools/matchups.py). For the players only
+  const meetFacts = new Map();
+  if (s.cats.meet !== false) for (const [n, l] of g.meet ? [[g.meet[0], `the ${ord(g.meet[0])} matchup of these teams`], [g.meet[1], `their ${ord(g.meet[1])} matchup on a ${wd}`]] : []) { add(n, l, 'meet', null, undefined, null, null, { pOnly: true }); if (!meetFacts.has(n)) meetFacts.set(n, l); }
+
   // people
   for (const p of g.people || []) {
     if (!p.name) continue;
@@ -309,14 +313,15 @@ function analyze(g, s) {
   // jersey numbers checked against the match date (directly or one prime/composite step) and the player's own record
   const dayWords = new Map();
   for (const w of [wd, ruler].filter(Boolean)) for (const k of cips) { const v = gem(w, k); if (satOK(k, v) && !dayWords.has(v)) dayWords.set(v, `"${w}" = ${v} (${CIPHERS[k].short})`); }
-  const dayFact = n => facts.get(n) || dayWords.get(n) || null;
+  const dayFact = n => meetFacts.get(n) || facts.get(n) || dayWords.get(n) || null;
   const jerseys = [];
   for (const p of g.people || []) {
     if (!p.name || !has(p.jersey) || s.cats.jersey === false) continue;
     const j = +p.jersey, found = [];
+    if (meetFacts.has(j)) found.push(`#${j} can score in ${meetFacts.get(j)}`);
     for (const b of base) if (b.person === p.name && b.fam != null && b.n === j && PRIMARY.has(b.form) && !found.some(x => x.includes(b.t))) found.push(`#${j} = ${b.t}`);
     { const os = p.side === 'away' ? 'home' : 'away', ot = teams[os] || {}; for (const w of [ot.name, ...String(ot.aliases || '').split(',')].map(x => String(x || '').trim()).filter(Boolean)) for (const k of cips) if (gem(w, k) === j) found.push(`#${j} = opponent "${w}" = ${j} (${CIPHERS[k].short})`); }
-    if (dayFact(j)) found.push(`#${j} matches ${dayFact(j)}`);
+    if (!meetFacts.has(j) && dayFact(j)) found.push(`#${j} matches ${dayFact(j)}`);
     for (const l of links(j, { composites: s.composites })) if (dayFact(l.n)) found.push(`${l.t}, which matches ${dayFact(l.n)}`);
     for (const r of g.records || []) if (r.who && r.who.trim().toLowerCase() === p.name.trim().toLowerCase() && has(r.w) && has(r.l) && +`${r.w}${r.l}` === j) found.push(`#${j} matches his ${r.split || ''} record ${r.w}-${r.l}`.replace('  ', ' '));
     if (found.length) jerseys.push({ name: p.name, side: p.side, jersey: j, why: found.slice(0, 3) });
@@ -581,7 +586,7 @@ function analyze(g, s) {
   const nameVals = (forms) => { const m = new Map(); for (const f of forms) for (const k of cips) { const v = gem(f.t, k); if (v < 1 || !satOK(k, v)) continue; if (!m.has(v)) m.set(v, []); m.get(v).push({ ...f, ck: k, v }); } return m; };
   const rd = r => `"${r.t}" = ${r.v} (${CIPHERS[r.ck].short})`;
   // goalscorers: decoded in js/engine/players.js
-  const { scorers, scorerPick } = decodePlayers({ PRIMARY, W1, base, baseline, d, dayWords, ents, facts, g, gt, jerseys, label, left, lwOf: () => 1, makeScore: f => makeScore(f, true), nameOf, nameVals, outs, phrase, ranked, rd, s, stat, strength, w1 });
+  const { scorers, scorerPick } = decodePlayers({ PRIMARY, W1, base, baseline, d, dayWords, ents, facts, g, gt, jerseys, label, left, lwOf: () => 1, makeScore: f => makeScore(f, true), nameOf, nameVals, outs, phrase, ranked, rd, s, stat, strength, w1, meetFacts });
 
   // key findings, written as sentences: chains first, then the strongest exact matches
   const findings = [];

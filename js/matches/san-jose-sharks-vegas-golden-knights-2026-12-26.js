@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [41, 8],
   "home": {
    "name": "San Jose Sharks",
    "aliases": "Sharks",

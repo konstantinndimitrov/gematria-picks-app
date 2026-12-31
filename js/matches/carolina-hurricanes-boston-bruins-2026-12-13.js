@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [221, 36],
   "home": {
    "name": "Carolina Hurricanes",
    "aliases": "Hurricanes, Canes",

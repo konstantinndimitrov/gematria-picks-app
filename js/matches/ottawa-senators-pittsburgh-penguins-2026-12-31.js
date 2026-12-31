@@ -13,6 +13,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [122, 29],
   "home": {
    "name": "Ottawa Senators",
    "aliases": "Senators, Sens",

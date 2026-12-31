@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [57, 17],
   "home": {
    "name": "Tampa Bay Lightning",
    "aliases": "Lightning, Bolts",

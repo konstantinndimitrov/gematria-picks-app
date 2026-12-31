@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [9, 2],
   "home": {
    "name": "Edmonton Oilers",
    "aliases": "Oilers",

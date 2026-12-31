@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [277, 38],
   "home": {
    "name": "Vancouver Canucks",
    "aliases": "Canucks",

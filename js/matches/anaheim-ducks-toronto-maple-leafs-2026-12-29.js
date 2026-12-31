@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [58, 10],
   "home": {
    "name": "Anaheim Ducks",
    "aliases": "Ducks",

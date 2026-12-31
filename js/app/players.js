@@ -18,9 +18,10 @@ function renderPlayers() {
         <span class="pc-sh num">${j !== '' && j != null ? esc(j) : '–'}</span>
         <span class="pc-main"><span class="pc-nm">${esc(p.name)}${sp === p ? '<em>Pick</em>' : p.solid ? '<em class="solid">Solid</em>' : p.form === false ? `<em class="cold">${p.gs > 0 ? `No recent ${one(c.stat)}` : `No ${one(c.stat)} this season`}</em>` : ''}</span></span>
         ${str(p)}<span class="pc-chev" aria-hidden="true"></span></button></div>`; };
+  const mt = S.game.meet, mtl = mt && [`${GE.ord(mt[0])} matchup, ${GE.ord(mt[1])} on a ${new Date(GE.pd(S.game.date)).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' })}`, ...R.base.filter(b => b.cat === 'lib' && mt.includes(b.n)).map(b => b.t)].join(' · ');
   const team = sd => { const tp = ps.filter(p => p.side === sd); return tp.length ? `<section class="pteam"><header><b>${esc(nm(sd))}</b></header>${tp.sort((a, b) => b.pct - a.pct).slice(0, 5).map(card).join('')}${tp.length > 5 ? `<details class="more"><summary>All players</summary><div class="more-in">${tp.slice(5).map(card).join('')}</div></details>` : ''}</section>` : ''; };
   body.innerHTML = `${sp ? `<button class="pbanner" data-player="${esc(sp.name)}" style="--c:var(--pick)"><span class="pb-sh num">#${esc(shirt(sp) ?? '–')}</span><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">${esc(sp.name)}</span><span class="pb-top">${esc(npDates(pTeaser(sp.findings[0]?.text) || ''))}</span></span></button>` : `<div class="pbanner none"><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">No clear pick</span></span></div>`}
-    <div class="pcols">${team('home')}${team('away')}</div>
+    ${mt ? `<p class="small muted" style="margin:12px 2px 0">${esc(mtl)}</p>` : ''}<div class="pcols">${team('home')}${team('away')}</div>
     <details class="more after-d"${afterOpen ? ' open' : ''}><summary>Add the final score</summary><div class="more-in" id="afterBox"></div></details>`;
   renderAfter(); if ($('pSheet')?.open) renderPlayerDetail(); animateIn(body); stagger(body, '.pc');
 }

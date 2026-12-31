@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [123, 13],
   "home": {
    "name": "Buffalo Sabres",
    "aliases": "Sabres",

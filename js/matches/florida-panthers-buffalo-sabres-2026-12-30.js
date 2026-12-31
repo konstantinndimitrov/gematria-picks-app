@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [125, 12],
   "home": {
    "name": "Florida Panthers",
    "aliases": "Panthers, Cats",

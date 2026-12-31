@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [150, 28],
   "home": {
    "name": "Calgary Flames",
    "aliases": "Flames",

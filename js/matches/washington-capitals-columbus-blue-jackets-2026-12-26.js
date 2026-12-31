@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [63, 16],
   "home": {
    "name": "Washington Capitals",
    "aliases": "Capitals, Caps",

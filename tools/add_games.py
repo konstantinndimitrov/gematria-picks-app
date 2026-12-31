@@ -15,6 +15,7 @@ cities come from the newest match file for each team, then js/data/leagues.js
 (NHL) and tools/teams.json. Finished games and past seasons are cached in .cache/.
 """
 import argparse, concurrent.futures as cf, datetime as dt, glob, hashlib, json, os, re, subprocess, sys, unicodedata
+import matchups
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, '.cache', 'api')
@@ -389,7 +390,7 @@ def nhl_day(DATE, force, no_new=False, lineup=None):
         old = existing('nhl', DATE, hn, an); pid = old['id'] if old else pid
         runs = [{'side': sd, 'who': who, 'wins': s['streakCount'] if s.get('streakCode') == 'W' else 0, 'losses': s['streakCount'] if s.get('streakCode') == 'L' else 0}
                 for sd, who, s in (('home', hn, hs), ('away', an, as_))]
-        game = {'sport': 'nhl', 'date': DATE, 'time': tm, 'tz': tz, 'custom': {'draws': False, 'ptsWin': 2, 'ptsDraw': 0, 'stat': 'goals'},
+        game = {'sport': 'nhl', 'date': DATE, 'time': tm, 'tz': tz, 'custom': {'draws': False, 'ptsWin': 2, 'ptsDraw': 0, 'stat': 'goals'}, 'meet': matchups.meet(h, a, DATE, gh),
                 'home': team(h, gh, a), 'away': team(a, ga, h), 'phrases': [venue], 'people': people, 'records': recs, 'streaks': runs, 'keyDates': [], 'numbers': []}
         write(pid, f'{hn} vs {an} · {dayname(DATE)}', notes, game)
         made.append(pid)

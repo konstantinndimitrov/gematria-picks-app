@@ -1,12 +1,12 @@
 /* ===== Gematria engine · Players: each player's own decode, link levels and strength ===== */
 // called by analyze() (js/engine/analyze.js) with what it has worked out for the match; returns every player and the scorer pick
 function decodePlayers(ctx) {
-  const { PRIMARY, W1, base, baseline, d, dayWords, ents, facts, g, gt, jerseys, label, left, lwOf, makeScore, nameOf, nameVals, outs, phrase, ranked, rd, s, stat, strength, w1 } = ctx;
+  const { PRIMARY, W1, base, baseline, d, dayWords, ents, facts, g, gt, jerseys, label, left, lwOf, makeScore, nameOf, nameVals, outs, phrase, ranked, rd, s, stat, strength, w1, meetFacts } = ctx;
   const NOT_PERSONAL = new Set(['teamdate', 'ann', 'echo']);
   // a player's decode uses only his own sources (birthday, goals, games, jersey, milestones, his spans) and the match day itself
-  // (weekday, date numerology, day of year, the phrase library). Nothing about the teams:
+  // (weekday, date numerology, day of year, the matchup number, the phrase library). Nothing about the teams:
   // no team names, venue, team results, club history, season start, key dates, coaches or team records.
-  const DAY_CATS = new Set(['datec', 'doy', 'num', 'lib', 'venue']);
+  const DAY_CATS = new Set(['datec', 'doy', 'num', 'lib', 'venue', 'meet']);
   // wider ties (user's choice, 18 Dec 2026, Gematrinator-style touchdown decodes): his own team's name and its founding date
   // reach the player too. Off with s.playerWide === false
   const wide = s.playerWide !== false;
@@ -20,16 +20,16 @@ function decodePlayers(ctx) {
   // rarity = share of the 30 nearest numbers that also have a source of this kind (0 = only this number, 1 = everywhere)
   const rarity = (n, kind, ok) => { let c = 0, t = 0; for (let k = Math.max(1, n - 15); k <= n + 15; k++) { if (k === n) continue; t++; if (kindAt(k, kind, ok)) c++; } return t ? c / t : 1; };
   // gold needs a direct match with a source about this match; library words stay bronze, prime/composite steps reach silver at most
-  const CORE = new Set(['team', 'name', 'datec', 'doy', 'num', 'season', 'teamdate', 'club', 'pmile', 'bday', 'kin', 'drought', 'count', 'jersey', 'phrase', 'venue']);
+  const CORE = new Set(['team', 'name', 'datec', 'doy', 'num', 'season', 'teamdate', 'club', 'pmile', 'bday', 'kin', 'drought', 'count', 'jersey', 'phrase', 'venue', 'meet']);
   const LEVEL = (r, cat, hop) => !CORE.has(cat) ? 'bronze' : hop ? (r < 0.1 ? 'silver' : 'bronze') : r < 0.1 ? 'gold' : r < 0.3 ? 'silver' : 'bronze';
   const isPlayer = p => roleOf(p) === 'player';
   // a coach's birthday spans and age only count for team records, never for players
   const coachBday = b => b.role === 'coach' && (b.cat === 'bday' || b.cat === 'age');
   // timespan rule (user's choice, 18 Dec 2026): a player can score on any day, so a word or name matching a number proves nothing alone.
   // A player's record or name link only counts when that number is also a timespan to the match day (his birthday, debut, last goal,
-  // or the day of the year). Off with s.playerSpans === false.
+  // the day of the year or the number of this matchup). Off with s.playerSpans === false.
   const spanRule = s.playerSpans !== false;
-  const isSpan = b => !!b.span || b.cat === 'doy';
+  const isSpan = b => !!b.span || b.cat === 'doy' || b.cat === 'meet';
   if (stat) for (const p of g.people || []) {
     if (!isPlayer(p)) continue;
     if (!p.name) continue;
@@ -67,8 +67,10 @@ function decodePlayers(ctx) {
     const pv = nameVals(allForms);
     const dayName = [];
     if (s.nameDay !== false) {
-      const dayNums = new Map(); let rank = 0; const put = (n, l) => { if (n >= 1 && !dayNums.has(n)) dayNums.set(n, { l, r: rank }); };
-      // his own spans first (birthday, last goals), then the season, then the date itself
+      const dayNums = new Map(); let rank = -1; const put = (n, l) => { if (n >= 1 && !dayNums.has(n)) dayNums.set(n, { l, r: rank }); };
+      // the matchup numbers first, then his own spans (birthday, last goals), then the date itself
+      for (const [n, l] of meetFacts) put(n, l);
+      rank = 0;
       for (const b of base) if (b.fam != null && b.person === p.name && PRIMARY.has(b.form)) put(b.n, b.t);
       rank = 1;
       // the date calculator rows above "Days left in year" first, then "Days left", the day of the month and the rest
@@ -127,10 +129,11 @@ function decodePlayers(ctx) {
     const sdb = Math.min(2, spanDay.length) * 0.3 * lwOf('nameday');
     matches.sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0));
     const pf = [];
-    for (const x of dayName.slice(0, 3)) pf.push({ nameday: true, n: x.n, text: `${x.reads.slice(0, 2).map(rd).join(', ')}${x.how || ''} matches ${x.day}.`, w: 50 });
+    for (const x of dayName.slice(0, 3)) pf.push({ nameday: true, n: x.n, text: `${x.reads.slice(0, 2).map(rd).join(', ')}${x.how || ''} matches ${x.day}.`, w: meetFacts.has(x.n) ? 105 : 50 });
     for (const x of spanDay.slice(0, 2)) pf.push({ spanday: true, n: x.n, text: x.text, w: 55 });
-    if (jc) pf.push({ jersey: true, n: jc.jersey, text: `${p.name} wears #${jc.jersey}: ${jc.why.join('; ')}.` });
-    for (const m of matches) for (const h of m.sc.hits) if (h.hop === 0 || h.chainWith) pf.push({ n: m.e.n, chain: !!h.chainWith, text: h.chainWith ? `${cap1(h.t)}: the same span also gives ${h.chainWith.x.n}, ${h.chainWith.fact}. ${m.e.t}.` : `${cap1(h.t)} → ${m.e.t}`, w: h.chainWith ? 100 : h.wt });
+    if (jc && meetFacts.has(jc.jersey)) pf.unshift({ jersey: true, n: jc.jersey, text: `${jc.why[0]}.` }); // his shirt is the matchup number: shown first
+    else if (jc) pf.push({ jersey: true, n: jc.jersey, text: `${p.name} wears #${jc.jersey}: ${jc.why.join('; ')}.` });
+    for (const m of matches) for (const h of m.sc.hits) if (h.hop === 0 || h.chainWith) pf.push({ n: m.e.n, chain: !!h.chainWith, text: h.chainWith ? `${cap1(h.t)}: the same span also gives ${h.chainWith.x.n}, ${h.chainWith.fact}. ${m.e.t}.` : `${cap1(h.t)} → ${m.e.t}`, w: h.chainWith ? 100 : h.cat === 'meet' ? 105 : h.wt });
     const lgT = pd(p.lastGoal), drought = isNaN(lgT) ? null : Math.round((gt - lgT) / 864e5);
     scorers.push({ name: p.name, side: p.side, label: p.name, drought, entries: list, matches, C: st.C, web: st.web, webSrc: st.webSrc, links: st.links, ...bl, zBase: bl.z, z: bl.z + jb + nd + sdb, zRec: bl.z + jb + nd + sdb, pctRec: bl.pct, gs: has(p.gs) ? +p.gs : 0, jersey: jc || null, dayName, spanDay, all, levels, forms: allForms, findings: pf.slice(0, 1).concat(pf.slice(1).sort((a, b) => (b.w || 0) - (a.w || 0))).slice(0, 8) });
   }

@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [187, 28],
   "home": {
    "name": "New Jersey Devils",
    "aliases": "Devils",

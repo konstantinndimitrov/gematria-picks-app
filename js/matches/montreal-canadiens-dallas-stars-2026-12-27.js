@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [149, 6],
   "home": {
    "name": "Montreal Canadiens",
    "aliases": "Canadiens, Habs",
