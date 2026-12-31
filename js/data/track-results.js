@@ -254,5 +254,6 @@ const TRACK_RESULTS = [
   {"id": "manchester-united-sunderland-2026-12-30", "h": 2, "a": 0, "scorers": ["Marcus Rashford", "Bruno Fernandes"]},
   {"id": "newcastle-nottingham-forest-2026-12-30", "h": 2, "a": 2, "scorers": ["Harvey Barnes", "Liam Delap", "Morgan Gibbs-White"]},
   {"id": "aston-villa-liverpool-2026-12-30", "h": 2, "a": 5, "scorers": ["Pau Torres", "John McGinn", "Trey Nyoni", "Alexis Mac Allister", "Federico Chiesa", "Lewis Koumas", "Florian Wirtz"]},
-  {"id": "ipswich-chelsea-2026-12-30", "h": 0, "a": 4, "scorers": ["Moisés Caicedo", "Morgan Rogers", "João Pedro"]}
+  {"id": "ipswich-chelsea-2026-12-30", "h": 0, "a": 4, "scorers": ["Moisés Caicedo", "Morgan Rogers", "João Pedro"]},
+  {"id": "new-york-islanders-washington-capitals-2026-12-30", "h": 2, "a": 4, "scorers": ["Emil Heineman", "Jean-Gabriel Pageau", "Pierre-Luc Dubois", "Alex Tuch", "Aliaksei Protas"]}
 ];

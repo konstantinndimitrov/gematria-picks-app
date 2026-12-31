@@ -4,6 +4,7 @@ const OFFICIALS = {
 "anaheim-ducks-toronto-maple-leafs-2026-12-29": [["Trevor Hanson", "Referee", 14], ["Brandon Schrader", "Referee", 34], ["Caleb Apperson", "Linesman", 77], ["Travis Toomey", "Linesman", 90]],
 "anaheim-ducks-vancouver-canucks-2026-12-16": [["Jordan Samuels Thomas", "Referee", 37], ["Peter MacDougall", "Referee", 38], ["Ryan Gibbons", "Linesman", 58], ["Tommy Hughes", "Linesman", 65]],
 "anaheim-ducks-vegas-golden-knights-2026-12-22": [["Trevor Hanson", "Referee", 14], ["Ben Betker", "Referee", 42], ["Ryan Gibbons", "Linesman", 58], ["Brandon Gawryletz", "Linesman", 64]],
+"boston-bruins-edmonton-oilers-2026-12-30": [["Francois St-Laurent", "Referee", 8], ["Beau Halkidis", "Referee", 22], ["Andrew Smith", "Linesman", 51], ["Matt MacPherson", "Linesman", 83]],
 "boston-bruins-florida-panthers-2026-12-15": [["Frederick L'Ecuyer", "Referee", 17], ["Jake Brenk", "Referee", 26], ["Jonathan Deschamps", "Linesman", 80], ["Mark Shewchyk", "Linesman", 92]],
 "boston-bruins-new-jersey-devils-2026-12-12": [["Jean Hebert", "Referee", 15], ["Riley Brace", "Referee", 49], ["Scott Cherrey", "Linesman", 50], ["Shawn Oliver", "Linesman", 66]],
 "boston-bruins-new-york-islanders-2026-12-26": [["Chris Rooney", "Referee", 5], ["Jake Brenk", "Referee", 26], ["Matt MacPherson", "Linesman", 83], ["Dan Kelly", "Linesman", 98]],

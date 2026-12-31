@@ -3,7 +3,7 @@ const SWF_DATA = {
  "season": {
   "n": 120,
   "k": 95,
-  "games": 908
+  "games": 915
  },
  "games": {
   "1-fc-union-berlin-tsg-hoffenheim-2026-12-20": {
