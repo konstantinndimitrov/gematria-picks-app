@@ -21,7 +21,7 @@ function xcSource(t, names, date) {
   let m = /^"(.+)" = (\d+) \((.+)\)$/.exec(t); if (m && XC_CIPH[m[3]]) return { word: m[1], n: +m[2], ciph: m[3] };
   m = /^(\d+) date numerology: (.+)$/.exec(t); if (m) return { line: [[`${date}: `, 'gold', 1], [`${m[2]} = `, 'ink'], [m[1], 'num', 1]] };
   m = /^(?:exactly )?((?:\d+ (?:years?|months?|weeks?|days?)(?:, )?)+) (since|after|before|until) (.+?)(?: \(\w+ (\w+) (\d+) (\d{4}) → \w+ (\w+) (\d+) (\d{4})\))?$/.exec(t);
-  if (m) { const from = m[2] === 'since' || m[2] === 'after', d = m[4] && (from ? [m[4], m[5], m[6]] : [m[7], m[8], m[9]]); return { span: m[1].split(', ').map(p => p.split(' ')), top: [[xcShort(`${cap(m[2])} ${m[3]}`, names, true) + (d ? ', ' : ''), 'ink'], ...(d ? [[`${xcMonth(d[0])} ${d[1]}, ${d[2]}`, 'gold', 1]] : [])] }; }
+  if (m) { const from = m[2] === 'since' || m[2] === 'after', d = m[4] && (from ? [m[4], m[5], m[6]] : [m[7], m[8], m[9]]); return { span: m[1].split(', ').map(p => p.split(' ')), top: [[cap(xcShort(m[2] === 'since' ? m[3] : `${m[2]} ${m[3]}`, names, true).replace(/^the /, '')) + (d ? ', ' : ''), 'ink'], ...(d ? [[`${xcMonth(d[0])} ${d[1]}, ${d[2]}`, 'gold', 1]] : [])] }; }
   return { line: [[cap(xcShort(t, names)), 'ink']] };
 }
 const xcMonth = a => ({ Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', Jun: 'June', Jul: 'July', Aug: 'August', Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December' })[a] || a;
@@ -87,8 +87,7 @@ function xcRead({ g, X }) {
   return { L, head: [xcLine(84, [[`${h[1]} vs ${a[1]}`, 'ink', 1]]), xcLine(56, [[o === 'draw' ? 'Draw' : `${(o === 'home' ? h : a)[1]} Win`, 'gold', 1]])],
     title: `${XC_ICON[g.sport] || '⚽'} ${h[0]} vs ${a[0]} | ${day}, ${d.getFullYear()}` };
 }
-const uncap = s => s.charAt(0).toLowerCase() + s.slice(1);
-const xcSay = c => { const s = c.src; return `${s.word ? `${s.word} = ${s.n}` : s.span ? `${s.span.map(p => p.join(' ')).join(', ')} ${uncap(s.top[0][0]).replace(/, $/, '')}` : s.line.map(p => p[0]).join('')}: ${c.results.map(r => r.map(p => p[0]).join('')).join(', ')}`; };
+const xcSay = c => { const s = c.src; return `${s.word ? `${s.word} = ${s.n}` : s.span ? `${s.top[0][0].replace(/, $/, '')}, ${s.span.map(p => p.join(' ')).join(', ')}` : s.line.map(p => p[0]).join('')}: ${c.results.map(r => r.map(p => p[0]).join('')).join(', ')}`; };
 function xcView(el, src) {
   XC.src = src; const { L, title } = xcRead(src); XC.off = new Set(L.slice(4).map((c, i) => i + 4));
   el.innerHTML = `<div class="tm-scroll tm-pad xc"><p class="tm-note">Title for the post</p><p class="xc-title">${esc(title)}</p>
