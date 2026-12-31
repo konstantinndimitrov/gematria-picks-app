@@ -251,6 +251,12 @@ html{scrollbar-gutter:stable}
 .ps-str b{font-size:var(--t-20);color:var(--ink)}
 .ps-str i{display:block;height:4px;margin:var(--s2) 0 var(--s3);border-radius:2px;background:var(--bg-3);overflow:hidden}
 .ps-str u{display:block;height:100%;background:var(--c)}
+.ps-odds{margin-bottom:var(--s2)!important}
+.pc-head{grid-template-columns:36px minmax(0,1fr) auto auto 16px}
+.pc-odds{width:5ch;font-size:var(--t-14);color:var(--ink);text-align:right}
+.pteam header{align-items:baseline}.pt-odds{margin-left:auto}.pt-str{margin-left:auto;width:calc(72px + 2ch + 40px)}.pt-odds+.pt-str{margin-left:var(--s3)}
+.pteam header .pt-odds,.pteam header .pt-str{font-family:var(--font-ui)}
+@media (max-width:700px){.pc-head{grid-template-columns:32px minmax(0,1fr) auto auto 12px}.pc-str i{width:36px}.pt-str{width:calc(36px + 2ch + 32px)}}
 .ps-card h3{margin:0;font-size:var(--t-16);font-weight:600}
 .ps-links{list-style:none;margin:var(--s2) 0 0;padding:0}
 .ps-links li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--s4);align-items:start;padding:14px 0;border-top:1px solid var(--line)}

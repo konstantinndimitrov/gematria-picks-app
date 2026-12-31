@@ -13335,6 +13335,19 @@ $('predBody').addEventListener('click', e => {
   if (e.target.closest?.('#copyBtn')) copyWriteup();
 });
 ;
+/* js/app/scorer-odds.js */
+/* ---------- anytime goalscorer odds (DraftKings via ESPN), shown on the Players page only; the decode never reads them ----------
+   data/scorer-odds.json is written every 30 minutes by tools/scorer_odds.py (the add-games job) */
+let SCORER_ODDS = null;
+async function oddsLoad() {
+  try { const r = await fetch('data/scorer-odds.json?t=' + Math.floor(Date.now() / 6e5), { cache: 'no-cache' }); if (r.ok) SCORER_ODDS = await r.json(); } catch (e) {}
+  if (view === 'players') renderPlayers();
+}
+const oddsGame = () => SCORER_ODDS?.games[gmPre(S.game)?.id];
+const oddsOf = name => oddsGame()?.[name]?.toFixed(2) || '';
+BOOT.push(oddsLoad);
+setInterval(() => { if (!document.hidden) oddsLoad(); }, 10 * 60 * 1000);
+;
 /* js/app/player-links.js */
 /* ---------- a player's links in plain words: { n, a: what it is, b: what it fits }, strongest kind first ---------- */
 function playerLinks(p, spans = t => t) {
@@ -13375,16 +13388,18 @@ function renderPlayers() {
   const sp = R.scorerPick, best = sp && playerLinks(sp, npDates).top[0], teaser = best ? `${best.a}: ${best.b.charAt(0).toLowerCase()}${best.b.slice(1)}` : '', shirt = p => g0(p.name)?.jersey, g0 = n => (S.game.people || []).find(x => x.name === n);
   // strength 0-100: records, name links and season goals ranked in this match (or share of random sets beaten, if the mix is off)
   const str = p => `<span class="pc-str"><i><u style="width:${Math.round(p.pct * 100)}%"></u></i><b class="num">${Math.round(p.pct * 100)}</b></span>`;
+  const og = oddsGame();
   const card = p => { const open = p.name === selPlayer, j = shirt(p);
     return `<div class="pc${open ? ' open' : ''}${sp === p ? ' pick' : ''}" style="--c:var(--${sp === p ? 'pick' : 'side-1'})">
       <button class="pc-head" data-player="${esc(p.name)}" aria-haspopup="dialog">
         <span class="pc-sh num">${j !== '' && j != null ? esc(j) : '–'}</span>
         <span class="pc-main"><span class="pc-nm">${esc(p.name)}${sp === p ? '<em>Pick</em>' : p.solid ? '<em class="solid">Solid</em>' : p.form === false ? `<em class="cold">${p.gs > 0 ? `No recent ${one(c.stat)}` : `No ${one(c.stat)} this season`}</em>` : ''}</span></span>
-        ${str(p)}<span class="pc-chev" aria-hidden="true"></span></button></div>`; };
+        ${og ? `<span class="pc-odds num">${oddsOf(p.name) || '–'}</span>` : ''}${str(p)}<span class="pc-chev" aria-hidden="true"></span></button></div>`; };
   const mt = S.game.meet, mtl = mt && [`${GE.ord(mt[0])} matchup, ${GE.ord(mt[1])} on a ${new Date(GE.pd(S.game.date)).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' })}`, ...R.base.filter(b => b.cat === 'lib' && mt.includes(b.n)).map(b => b.t)].join(' · ');
-  const team = sd => { const tp = ps.filter(p => p.side === sd); return tp.length ? `<section class="pteam"><header><b>${esc(nm(sd))}</b></header>${tp.sort((a, b) => b.pct - a.pct).slice(0, 5).map(card).join('')}${tp.length > 5 ? `<details class="more"><summary>All players</summary><div class="more-in">${tp.slice(5).map(card).join('')}</div></details>` : ''}</section>` : ''; };
+  const team = sd => { const tp = ps.filter(p => p.side === sd); return tp.length ? `<section class="pteam"><header><b>${esc(nm(sd))}</b>${og ? '<span class="pt-odds">Odds</span>' : ''}<span class="pt-str">Strength</span></header>${tp.sort((a, b) => b.pct - a.pct).slice(0, 5).map(card).join('')}${tp.length > 5 ? `<details class="more"><summary>All players</summary><div class="more-in">${tp.slice(5).map(card).join('')}</div></details>` : ''}</section>` : ''; };
   body.innerHTML = `${sp ? `<button class="pbanner" data-player="${esc(sp.name)}" style="--c:var(--pick)"><span class="pb-sh num">#${esc(shirt(sp) ?? '–')}</span><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">${esc(sp.name)}</span><span class="pb-top">${esc(teaser)}</span></span></button>` : `<div class="pbanner none"><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">No clear pick</span></span></div>`}
     ${mt ? `<p class="small muted" style="margin:12px 2px 0">${esc(mtl)}</p>` : ''}<div class="pcols">${team('home')}${team('away')}</div>
+    ${og ? '<p class="small muted" style="margin:12px 2px 0">Odds: DraftKings, to score anytime. They play no part in the decode.</p>' : ''}
     <details class="more after-d"${afterOpen ? ' open' : ''}><summary>Add the final score</summary><div class="more-in" id="afterBox"></div></details>`;
   renderAfter(); if ($('pSheet')?.open) renderPlayerDetail(); animateIn(body); stagger(body, '.pc');
 }
@@ -13478,6 +13493,7 @@ function renderPlayerDetail() {
   const fdate = d => { const x = new Date(d + 'T12:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
   const facts = [has(who.gs) && `${who.gs} ${+who.gs === 1 ? w1 : st} this season`, has(who.ga) && `${who.ga} in his career`, who.lastGoal && `last ${w1} ${fdate(who.lastGoal)}`, who.born && `born ${fdate(who.born)}`].filter(Boolean).map(f => f.replace(/ /g, '\u00a0')).join(' · ');
   const tag = R.scorerPick === p ? `<em class="ps-tag">${scorerWord()} pick</em>` : '', rank = [...R.scorers].sort((a, b) => b.pct - a.pct).indexOf(p) + 1;
+  const odds = oddsOf(p.name);
   const { top, more } = playerLinks(p, npDates), row = l => `<li><span class="num">${nb(l.n)}</span><div><b>${esc(l.a)}</b><p>${esc(l.b)}</p></div></li>`;
   el.style.setProperty('--c', R.scorerPick === p ? 'var(--pick)' : 'var(--ink)');
   el.innerHTML = `<header class="ps-head">
@@ -13485,7 +13501,7 @@ function renderPlayerDetail() {
       <div class="ps-who"><h2 id="psTitle">${esc(p.name)}</h2><p>${esc(nm(p.side))}${tag}</p></div>
       <button class="ps-x" data-psclose aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </header>
-    <div class="ps-str"><p><span>Strength</span><b class="num">${Math.round(p.pct * 100)}</b><span>· ${GE.ord(rank)} of ${R.scorers.length} players</span></p><i><u style="width:${Math.round(p.pct * 100)}%"></u></i>${facts ? `<p class="ps-facts">${esc(cap(facts))}</p>` : ''}</div>
+    <div class="ps-str"><p><span>Strength</span><b class="num">${Math.round(p.pct * 100)}</b><span>· ${GE.ord(rank)} of ${R.scorers.length} players</span></p><i><u style="width:${Math.round(p.pct * 100)}%"></u></i>${odds ? `<p class="ps-odds"><span>Odds to score anytime</span><b class="num">${odds}</b><span>· DraftKings</span></p>` : ''}${facts ? `<p class="ps-facts">${esc(cap(facts))}</p>` : ''}</div>
     ${top.length ? `<section><h3>Why he could score</h3><ul class="ps-links">${top.map(row).join('')}</ul></section>` : '<p class="muted">None of his numbers connect yet.</p>'}
     ${more.length ? `<details class="ps-more"><summary>More links</summary><ul class="ps-links">${more.map(row).join('')}</ul></details>` : ''}`;
 }

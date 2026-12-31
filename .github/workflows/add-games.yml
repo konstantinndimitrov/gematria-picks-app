@@ -112,6 +112,12 @@ jobs:
         continue-on-error: true
         run: python3 tools/splits.py --github
 
+      - name: Anytime scorer odds for the Players page
+        id: odds
+        if: always()
+        continue-on-error: true
+        run: python3 tools/scorer_odds.py --github
+
       - name: Read finished matches for the Misses page
         id: misses
         if: always()
@@ -121,7 +127,7 @@ jobs:
           python3 tools/build_misses.py
 
       - name: Publish
-        if: always() && (steps.build.outputs.added != '' || steps.discord.outputs.posted == '1' || steps.splits.outputs.changed == '1' || steps.misses.outputs.changed == '1' || steps.strong.outputs.changed == '1' || steps.strongfb.outputs.changed == '1' || steps.officials.outputs.changed == '1' || steps.facts.outputs.changed == '1' || (steps.results.outputs.results != '' && steps.results.outputs.results != '0'))
+        if: always() && (steps.build.outputs.added != '' || steps.discord.outputs.posted == '1' || steps.splits.outputs.changed == '1' || steps.odds.outputs.changed == '1' || steps.misses.outputs.changed == '1' || steps.strong.outputs.changed == '1' || steps.strongfb.outputs.changed == '1' || steps.officials.outputs.changed == '1' || steps.facts.outputs.changed == '1' || (steps.results.outputs.results != '' && steps.results.outputs.results != '0'))
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -130,6 +136,7 @@ jobs:
           git add index.html js/matches js/data/official.js js/data/track-results.js js/data/strong.js js/data/strong-football.js js/data/officials.js js/data/match-facts.js js/data/number-learn.js data/strong-ratings.json data/strong-football.json js/build css/build.css
           if [ -f data/discord-posted.json ]; then git add data/discord-posted.json; fi
           if [ -f data/splits.json ]; then git add data/splits.json; fi
+          if [ -f data/scorer-odds.json ]; then git add data/scorer-odds.json; fi
           if [ -f data/pick-history.json ]; then git add data/pick-history.json; fi
           if [ -f data/misses.json ]; then git add data/misses.json; fi
           git diff --cached --quiet && exit 0
@@ -141,17 +148,20 @@ jobs:
             keep=$(mktemp -d); cp -r js/matches "$keep/"; cp js/data/official.js js/data/track-results.js "$keep/"; cp js/data/strong.js js/data/officials.js js/data/match-facts.js data/strong-ratings.json "$keep/"; mkdir "$keep/fb"; cp js/data/strong-football.js data/strong-football.json "$keep/fb/"
             if [ -f data/discord-posted.json ]; then cp data/discord-posted.json "$keep/"; fi
             if [ -f data/splits.json ]; then cp data/splits.json "$keep/"; fi
+            if [ -f data/scorer-odds.json ]; then cp data/scorer-odds.json "$keep/"; fi
             if [ -f data/pick-history.json ]; then cp data/pick-history.json "$keep/"; fi
             if [ -f data/misses.json ]; then cp data/misses.json js/data/number-learn.js "$keep/"; fi
             git reset --hard origin/main
             cp -r "$keep/matches" js/; cp "$keep/strong.js" "$keep/officials.js" "$keep/match-facts.js" js/data/; cp "$keep/strong-ratings.json" data/; cp "$keep/fb/strong-football.js" js/data/; cp "$keep/fb/strong-football.json" data/; python3 tools/merge_data.py "$keep"  # merge, never overwrite: another run may have frozen other games
             if [ -f "$keep/discord-posted.json" ]; then mkdir -p data; cp "$keep/discord-posted.json" data/; fi
             if [ -f "$keep/splits.json" ]; then mkdir -p data; cp "$keep/splits.json" data/; fi
+            if [ -f "$keep/scorer-odds.json" ]; then mkdir -p data; cp "$keep/scorer-odds.json" data/; fi
             if [ -f "$keep/misses.json" ]; then mkdir -p data; cp "$keep/misses.json" data/; cp "$keep/number-learn.js" js/data/; fi
             python3 tools/bundle.py
             git add index.html js/matches js/data/official.js js/data/track-results.js js/data/strong.js js/data/strong-football.js js/data/officials.js js/data/match-facts.js js/data/number-learn.js data/strong-ratings.json data/strong-football.json js/build css/build.css
             if [ -f data/discord-posted.json ]; then git add data/discord-posted.json; fi
             if [ -f data/splits.json ]; then git add data/splits.json; fi
+            if [ -f data/scorer-odds.json ]; then git add data/scorer-odds.json; fi
             if [ -f data/pick-history.json ]; then git add data/pick-history.json; fi
             if [ -f data/misses.json ]; then git add data/misses.json; fi
             git diff --cached --quiet || git commit -m "Auto: ${{ steps.build.outputs.date || 'results' }} (redone on top of main)"
