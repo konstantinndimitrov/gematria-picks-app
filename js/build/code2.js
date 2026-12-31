@@ -319,7 +319,9 @@ const TRACK_RESULTS = [
   {"id": "florida-panthers-buffalo-sabres-2026-12-30", "h": 4, "a": 3, "scorers": ["Uvis Balinskis", "Jiri Kulich", "Jason Polin", "Zach Benson", "Sam Reinhart", "Matthew Tkachuk"]},
   {"id": "boston-bruins-edmonton-oilers-2026-12-30", "h": 1, "a": 4, "scorers": ["Evan Bouchard", "Tanner Jeannot", "Justin Brazeau", "Colton Dach", "Vasily Podkolzin"]},
   {"id": "chicago-bulls-boston-celtics-2026-12-30", "h": 100, "a": 115, "scorers": ["Payton Pritchard"]},
-  {"id": "toronto-raptors-washington-wizards-2026-12-30", "h": 113, "a": 100, "scorers": ["RJ Barrett"]}
+  {"id": "toronto-raptors-washington-wizards-2026-12-30", "h": 113, "a": 100, "scorers": ["RJ Barrett"]},
+  {"id": "phoenix-suns-philadelphia-76ers-2026-12-30", "h": 123, "a": 117, "scorers": ["Devin Booker", "Jaylen Brown"]},
+  {"id": "utah-jazz-new-york-knicks-2026-12-30", "h": 111, "a": 115, "scorers": ["OG Anunoby"]}
 ];
 ;
 /* js/data/strong.js */
@@ -10001,6 +10003,48 @@ const OFFICIAL = {
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T02:00:00.000Z"
  },
+ "phoenix-suns-new-york-knicks-2026-12-31": {
+  "v": 10,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Phoenix Suns win",
+   "away": "New York Knicks win"
+  },
+  "proj": {
+   "home": 0.427,
+   "away": 0.573
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.727,
+   "away": 0.003
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "lib",
+    "teamdate",
+    "club"
+   ],
+   "home": [
+    "datec",
+    "phrase"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Devin Booker",
+  "solid": [
+   "Jalen Brunson"
+  ],
+  "at": "2026-12-31T05:00:52Z",
+  "kick": "2027-01-01T02:00:00.000Z"
+ },
  "phoenix-suns-philadelphia-76ers-2026-12-30": {
   "v": 10,
   "outs": [
@@ -17119,8 +17163,10 @@ const NUMBER_LEARN = [
 ["2026-12-30",2,[11,13,20,116,258],[9,10,12,14,24,249]],
 ["2026-12-30",2,[12,13,20,27],[11,14,26]],
 ["2026-12-30",2,[14,19,1222],[20,89]],
+["2026-12-30",2,[14,925],[10,13,1024]],
 ["2026-12-30",2,[9,11,14,19,22,1160],[8,13,16,20,21,107]],
 ["2026-12-30",2,[9,11,21,26,29,36,62],[10,14,16,22,60,165]],
+["2026-12-30",2,[9,12,16,99],[10,23,125,2311,2526]],
 ["2026-12-30",3,[13,24,1028],[14,16,23,26,35,68,98]],
 ["2026-12-30",3,[14,16,29,31],[9,11,13,22,26,45,58,77,105]],
 ["2026-12-30",3,[14,19,76,105],[9,12,15,25,34,48,113,145,439]],

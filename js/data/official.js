@@ -8005,6 +8005,48 @@ const OFFICIAL = {
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T02:00:00.000Z"
  },
+ "phoenix-suns-new-york-knicks-2026-12-31": {
+  "v": 10,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Phoenix Suns win",
+   "away": "New York Knicks win"
+  },
+  "proj": {
+   "home": 0.427,
+   "away": 0.573
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.727,
+   "away": 0.003
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "lib",
+    "teamdate",
+    "club"
+   ],
+   "home": [
+    "datec",
+    "phrase"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Devin Booker",
+  "solid": [
+   "Jalen Brunson"
+  ],
+  "at": "2026-12-31T05:00:52Z",
+  "kick": "2027-01-01T02:00:00.000Z"
+ },
  "phoenix-suns-philadelphia-76ers-2026-12-30": {
   "v": 10,
   "outs": [

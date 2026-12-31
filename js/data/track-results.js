@@ -260,5 +260,7 @@ const TRACK_RESULTS = [
   {"id": "florida-panthers-buffalo-sabres-2026-12-30", "h": 4, "a": 3, "scorers": ["Uvis Balinskis", "Jiri Kulich", "Jason Polin", "Zach Benson", "Sam Reinhart", "Matthew Tkachuk"]},
   {"id": "boston-bruins-edmonton-oilers-2026-12-30", "h": 1, "a": 4, "scorers": ["Evan Bouchard", "Tanner Jeannot", "Justin Brazeau", "Colton Dach", "Vasily Podkolzin"]},
   {"id": "chicago-bulls-boston-celtics-2026-12-30", "h": 100, "a": 115, "scorers": ["Payton Pritchard"]},
-  {"id": "toronto-raptors-washington-wizards-2026-12-30", "h": 113, "a": 100, "scorers": ["RJ Barrett"]}
+  {"id": "toronto-raptors-washington-wizards-2026-12-30", "h": 113, "a": 100, "scorers": ["RJ Barrett"]},
+  {"id": "phoenix-suns-philadelphia-76ers-2026-12-30", "h": 123, "a": 117, "scorers": ["Devin Booker", "Jaylen Brown"]},
+  {"id": "utah-jazz-new-york-knicks-2026-12-30", "h": 111, "a": 115, "scorers": ["OG Anunoby"]}
 ];
