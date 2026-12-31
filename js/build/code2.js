@@ -13548,6 +13548,7 @@ $('trAll').addEventListener('click', () => { trShowAll = true; renderTracker(); 
 let trSport = null; // the Track record's sport filter: null follows the sport chosen in the sidebar
 const pickSport = p => sectionOf(p.sport || 'epl'); // every football league counts under Football
 function renderTracker() {
+  if (view === 'league' && teamOfHash()) renderLeague(); // an open team page shows newly added results too
   calibrate();
   const ALL = S.picks, counts = {}; ALL.forEach(p => { const k = pickSport(p); counts[k] = (counts[k] || 0) + 1; });
   const sports = Object.keys(SECTIONS).filter(k => counts[k]);
