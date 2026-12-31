@@ -56,6 +56,9 @@ const mLate = m => mHits(m).length > 0 && S.set.lateCA !== false && mHits(m).eve
 // NHL and NBA (hits carry src, the user's order of links): the line with the best single link first; elsewhere the line with the most strength
 const mTop = m => mHits(m)[0]?.src != null ? mHits(m)[0].wt * (m.e.share ?? 1) : mPts(m);
 const mByPts = ms => [...ms].sort((a, b) => mLate(a) - mLate(b) || mTop(b) - mTop(a) || mPts(b) - mPts(a));
+// what the match pages show first in the NHL and NBA: a team name landing on a season win-loss record (user's choice, 31 Dec 2026; display only)
+const mNamed = m => GE.ordered(S.game?.sport) && mHits(m)[0]?.cat === 'team' && /^\d+\|[wlc]/.test(m.e.key) && !/all-time/i.test(m.e.t);
+const mShow = ms => mByPts(ms).sort((a, b) => mNamed(b) - mNamed(a));
 const mHitTxt = h => esc(h.t) + (h.chain?.length ? ` <span class="ms-step">${h.chain.map(esc).join(', ')}</span>` : '');
 // a link = the entry's number plus the reason it matched; the same link can be counted for two outcomes
 const mSig = m => m.e.n + '|' + (mHits(m)[0]?.key || mHits(m)[0]?.t || '');

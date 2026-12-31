@@ -293,22 +293,24 @@ function playedYesterday(g) {
 const LATE_W = 0.5, LATE_DATE = /\b(head coach|coach|manager)\b|\b(arena|stadium|centre|center|garden|park|field|place)\b.*\bopened\b/i;
 /* THE USER'S ORDER OF LINKS, NHL and NBA (29 Dec 2026, chosen pair by pair; tools/link_order_test.js holds the answers): how much
    link h counts on record line e under result o. Sources: a count from the two teams' last meeting, any other last win or loss, a team
-   name, the start of the season; theme phrases, today's date, events, coaches, arenas and cities are weak, except a phrase on an
+   name, the start of the season; theme phrases, today's date, events and coaches are weak, except a phrase on an
    all-time number. Lines: a win-loss record or an all-time win or loss is worth more, points and overtime losses less. Win to win and loss to loss beat a crossed pair. */
-const ORDERED = new Set(['nhl', 'nba']), STRONG_LINK = 1, ALL_TIME = /all-time/i, LOW_LINE = /^[po]$/; // points and overtime losses
-function linkSource(h, e, g) {
+// since 31 Dec 2026 arenas, cities and states are no source here; the place inside the team's name ("New York" in New York Knicks) counts as a team name
+const ORDERED = new Set(['nhl', 'nba']), ARENA_DATE = /\b(arena|stadium|centre|center|garden|park|field|place)\b.*\bopened\b/i, STRONG_LINK = 1, ALL_TIME = /all-time/i, LOW_LINE = /^[po]$/; // points and overtime losses
+const placeOf = t => { const n = String(t?.name || '').trim(), a = String(t?.aliases || '').split(',').map(x => x.trim()).filter(x => x && n.endsWith(' ' + x)).sort((x, y) => y.length - x.length)[0]; return a ? n.slice(0, -a.length).trim() : ''; };
+function linkSource(h, e) {
   if (h.late) return 0.3;
   if (h.cat === 'teamdate') return !h.span ? 0.8 : / vs /.test(h.t) ? 2.4 : 1.4;
-  if (h.cat === 'team') return [g.home?.city, g.away?.city].some(c => c && h.ph && h.ph.toLowerCase() === c.toLowerCase()) ? 0.4 : 1.3;
+  if (h.cat === 'team') return 1.3;
   if (h.cat === 'season') return 1.1;
   if (h.cat === 'club') return 0.8;
   return h.cat === 'lib' && ALL_TIME.test(e.t) && !LOW_LINE.test(e.key.split('|')[1]) ? 1.8 : 0.3;
 }
-function linkOrder(h, e, o, g, tiers = true) {
+function linkOrder(h, e, o, tiers = true) {
   const f = e.key.split('|')[1], last = h.cat === 'teamdate' && h.span ? /'s last (win|loss)\b/.exec(h.t)?.[1] : null;
   const same = last && !LOW_LINE.test(f) && h.owner === e.side && (last === 'win') === (o === e.side);
   // the user's rounds of 30 Dec 2026: the opponent's name beats the team's own and equals the team's last win or loss; days, weeks and months count the same
-  const src = linkSource(h, e, g), opp = h.cat === 'team' && src >= STRONG_LINK && h.owner && h.owner !== e.side, form = tiers && h.fam != null ? 1 / (SPAN_TIER[h.form] || 1) : 1;
+  const src = linkSource(h, e), opp = h.cat === 'team' && src >= STRONG_LINK && h.owner && h.owner !== e.side, form = tiers && h.fam != null ? 1 / (SPAN_TIER[h.form] || 1) : 1;
   return src * (opp ? 1.6 : 1) * form * (LOW_LINE.test(f) ? 0.4 : /^c/.test(f) || ALL_TIME.test(e.t) ? 1.3 : 1) * (same ? 1.5 : 1);
 }
 function analyze(g, s) {
@@ -339,7 +341,7 @@ function analyze(g, s) {
   const dateAsNum = (t, label, cat, owner) => { const [M, D] = md2(t); add(+`${M}${D}`, `${label} ${M}/${D} → ${M}${D}`, cat, owner); if (M !== D) add(+`${D}${M}`, `${label} ${D}/${M} → ${D}${M}`, cat, owner); };
   const teams = { home: g.home || {}, away: g.away || {} };
   const nameOf = side => teams[side].name || (side === 'home' ? 'Home' : 'Away');
-  for (const side of ['home', 'away']) { const t = teams[side], ow = s.nameSwap ? (side === 'home' ? 'away' : 'home') : side; phrase(t.name, 'team', ow); for (const a of String(t.aliases || '').split(',')) phrase(a, 'team', ow); phrase(t.city, 'team', ow); } // nameSwap: each team's names credited to the other (Swap check)
+  for (const side of ['home', 'away']) { const t = teams[side], ow = s.nameSwap ? (side === 'home' ? 'away' : 'home') : side; phrase(t.name, 'team', ow); for (const a of String(t.aliases || '').split(',')) phrase(a, 'team', ow); phrase(ordered ? placeOf(t) : t.city, 'team', ow); } // nameSwap: each team's names credited to the other (Swap check)
   if (s.useLib) for (const p of s.library || []) phrase(p, 'lib');
 
   // the date itself
@@ -347,10 +349,10 @@ function analyze(g, s) {
   phrase(wd, 'datec'); phrase(`${mo} ${ord(dn)}`, 'datec'); phrase(`${mo} ${dn}`, 'datec');
   const ruler = RULER[wd]; if (ruler) phrase(ruler, 'datec'); if (ruler) for (const k of cips) if (satOK(k, gem(ruler, k))) add(gem(ruler, k), `${wd} is ruled by ${ruler}: "${ruler}" = ${gem(ruler, k)} (${CIPHERS[k].short})`, 'datec', null, `"${ruler}"`);
   dateAsNum(gt, 'match date', 'datec');
-  (g.phrases || []).forEach((p, i) => { curLate = i === 0; phrase(p, 'phrase'); }); // the first phrase is the venue
+  (g.phrases || []).forEach((p, i) => { if (ordered && !i) return; curLate = i === 0; phrase(p, 'phrase'); }); // the first phrase is the venue
   curLate = true;
   // a neutral-site venue (VENUES): its city, country and words, shared by both teams
-  const VEN = (s.venueOn !== false && typeof VENUES !== 'undefined') ? VENUES[String((g.phrases || [])[0] || '').trim()] : null;
+  const VEN = (!ordered && s.venueOn !== false && typeof VENUES !== 'undefined') ? VENUES[String((g.phrases || [])[0] || '').trim()] : null;
   if (VEN) for (const w of [VEN.city, VEN.country, ...(VEN.words || [])]) phrase(w, 'venue');
   curLate = false;
   const facts = new Map();
@@ -438,7 +440,7 @@ function analyze(g, s) {
     spanFam(t, gt, `since ${nameOf(side)}'s ${l} (${fmt(t)} → ${fmt(gt)})`, 'teamdate', side, true);
   }
   // key dates and the event library
-  const dated = [...(g.keyDates || []).filter(k => k.label).map(k => ({ name: k.label, date: k.date, cat: 'ann' })), ...(s.events || []).map(e => ({ name: e.name, date: e.date, cat: 'ev_' + (e.group || 'mine'), annual: e.annual })), ...((VEN && VEN.dates) || []).map(x => ({ name: x.label, date: x.date, cat: 'venue' }))];
+  const dated = [...(g.keyDates || []).filter(k => k.label && !(ordered && ARENA_DATE.test(k.label))).map(k => ({ name: k.label, date: k.date, cat: 'ann' })), ...(s.events || []).map(e => ({ name: e.name, date: e.date, cat: 'ev_' + (e.group || 'mine'), annual: e.annual })), ...((VEN && VEN.dates) || []).map(x => ({ name: x.label, date: x.date, cat: 'venue' }))];
   for (const e of dated) {
     const et = pd(e.date); if (isNaN(et)) continue; curLate = e.cat === 'venue' || (e.cat === 'ann' && LATE_DATE.test(e.name));
     // Events library: near events weigh more, old ones less; a match exactly on the anniversary keeps the top weight
@@ -477,11 +479,11 @@ function analyze(g, s) {
   };
   if (s.clubsOn !== false) for (const side of ['home', 'away']) {
     const c = (s.clubs || {})[teams[side].name]; if (!c) continue; const nm0 = nameOf(side);
-    curLate = true; if (c.stadium) phrase(c.stadium, 'club', side); curLate = false;
+    curLate = true; if (c.stadium && !ordered) phrase(c.stadium, 'club', side); curLate = false;
     clubDate(`${nm0} founded`, c.founded, 'club', side);
     { const fy = +String(c.founded || '').slice(0, 4); if (fy > 1000) add(fy, `${nm0} founded in ${fy}`, 'club', side); }
-    curLate = true; if (c.stadium) clubDate(`${c.stadium} opened`, c.opened, 'club', side);
-    for (const x of c.dates || []) if (x.label) { curLate = LATE_DATE.test(x.label); clubDate(x.label, x.date, 'club', side); }
+    curLate = true; if (c.stadium && !ordered) clubDate(`${c.stadium} opened`, c.opened, 'club', side);
+    for (const x of c.dates || []) if (x.label && !(ordered && ARENA_DATE.test(x.label))) { curLate = LATE_DATE.test(x.label); clubDate(x.label, x.date, 'club', side); }
     curLate = false;
   }
   // franchise founding (TEAM_FOUNDED, exact days only): for the player decode only (user's choice, 18 Dec 2026), never the team pick
@@ -676,7 +678,7 @@ function analyze(g, s) {
   const infoCache = new Map();
   // NHL and NBA: the same hits weighed for one record line, strongest first
   const byLine = (e, sfn) => ordered && sfn === scoreNum && !!e.side;
-  const forLine = (sc, e, o) => ({ ...sc, hits: sc.hits.map(h => { const k = linkOrder(h, e, o, g, s.spanTiers !== false); return { ...h, wt: h.wt * k, cw: h.cw * k, src: linkSource(h, e, g) }; }).sort((a, b) => b.wt - a.wt) });
+  const forLine = (sc, e, o) => ({ ...sc, hits: sc.hits.map(h => { const k = linkOrder(h, e, o, s.spanTiers !== false); return { ...h, wt: h.wt * k, cw: h.cw * k, src: linkSource(h, e) }; }).sort((a, b) => b.wt - a.wt) });
   function numInfo(n, win, sfn, e) {
     let m = infoCache.get(sfn); if (!m) infoCache.set(sfn, m = new Map());
     const line = byLine(e, sfn), ck = win + '|' + n + (line ? `|${e.side}|${e.key.split('|')[1]}|${ALL_TIME.test(e.t)}` : ''); if (m.has(ck)) return m.get(ck);
@@ -1211,7 +1213,7 @@ const lc1 = t => t.charAt(0).toLowerCase() + t.slice(1);
 ;
 /* js/engine/index.js */
 /* ===== Gematria engine: the public API the app uses ===== */
-const GE = { peakLinks, EV_GROUPS, numWords, nameForms, FORM_LABEL, spansX, CIPHERS, CATS, gem, letters, analyze, playedYesterday, links, isPrime, ord, dateNums, props, durations, breakdown, anniv, spans, pd, fmt, diff, addM, DAY, MONTHS, WD };
+const GE = { peakLinks, EV_GROUPS, numWords, nameForms, FORM_LABEL, spansX, CIPHERS, CATS, gem, letters, analyze, playedYesterday, placeOf, ordered: sport => ORDERED.has(sport), links, isPrime, ord, dateNums, props, durations, breakdown, anniv, spans, pd, fmt, diff, addM, DAY, MONTHS, WD };
 if (typeof module !== 'undefined') module.exports = GE;
 ;
 /* js/app/util.js */

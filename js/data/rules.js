@@ -1,7 +1,7 @@
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 10,
+ "v": 11,
  "log": [
   {
    "v": 1,
@@ -82,6 +82,13 @@ const RULES = {
    "what": "World events (popes, Jesuits, Pi Day, eclipses, tragedies, holidays, famous sports dates), the Pi, Jesuit and Pope phrases and the league position no longer count",
    "test": "NOT RUN",
    "why": "The user marked these links on a match page and asked for them to be gone from every game"
+  },
+  {
+   "v": 11,
+   "date": "2026-12-31",
+   "what": "NHL and NBA: arenas, cities and states no longer count; the place in the team's name (\"New York\" in New York Knicks) counts as a team name",
+   "test": "NOT RUN",
+   "why": "The user asked for it, on the advice of the sports decoder they follow, without a test on past seasons"
   }
  ]
 };
