@@ -114,8 +114,8 @@ const sndMusicSync = () => { if (SND.on && SND.musicK !== 'none') { if (SND.play
 
 /* ---- the speaker button ---- */
 function sndButton() {
-  let b = $('soundBtn'); const theme = $('themeBtn'); if (!theme) return;
-  if (!b) { b = document.createElement('button'); b.className = 'iconbtn'; b.id = 'soundBtn'; b.type = 'button'; theme.before(b); b.addEventListener('click', () => sndSet(!SND.on)); }
+  let b = $('soundBtn'); const at = $('sportSw'); if (!at) return;
+  if (!b) { b = document.createElement('button'); b.className = 'iconbtn'; b.id = 'soundBtn'; b.type = 'button'; at.after(b); b.addEventListener('click', () => sndSet(!SND.on)); }
   b.setAttribute('aria-pressed', SND.on); b.setAttribute('aria-label', SND.on ? 'Turn sound off' : 'Turn sound on');
   b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>${SND.on ? '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
 }

@@ -17,9 +17,7 @@
 .pk-event .pl-k{color:#ff8a8a;background:rgba(255,90,90,.12);border-color:rgba(255,90,90,.3)}
 .pk-coach .pl-k{color:#7cc8f8;background:rgba(124,200,248,.12);border-color:rgba(124,200,248,.3)}
 .pk-name .pl-k{color:#B3BFE8;background:rgba(151,167,222,.14);border-color:rgba(151,167,222,.3)}
-:root[data-theme=light] .pk-event .pl-k{color:#b3261e}
-:root[data-theme=light] .pk-coach .pl-k{color:#0a5f99}
-:root[data-theme=light] .pk-name .pl-k{color:#5b3fd0}
+
 .pl-list b{display:block;font-weight:600}
 .pl-l{display:block;margin-top:2px;color:var(--ink-2);font-size:14px}
 .pl-list small{display:block;margin-top:4px;color:var(--ink-3);font-size:12px}
@@ -27,21 +25,21 @@
 .pl-h{margin:16px 0 8px!important;font-size:var(--t-14);color:var(--ink)!important}
 .pl-body>.pl-h:first-child{margin-top:4px!important}
 .pk-story .pl-k{color:#f5c76b;background:rgba(245,199,107,.13);font-size:12px;line-height:1.2;padding:4px 2px}
-:root[data-theme=light] .pk-story .pl-k{color:#8a5a00}
+
 .pl-sub{margin:6px 0 0;padding-left:18px;color:var(--ink-2);font-size:13px;display:grid;gap:3px}
 .pl-sub li{line-height:1.4}
 .pk-first .pl-k{color:#7ee0a1;background:rgba(126,224,161,.13);font-size:12px;line-height:1.2;padding:4px 2px}
-:root[data-theme=light] .pk-first .pl-k{color:#1d7a43}
+
 .pk-peak .pl-k{color:#f5c76b;background:rgba(245,199,107,.15);border-color:rgba(245,199,107,.45)}
 .pk-peak{border-color:rgba(245,199,107,.45)!important}
-:root[data-theme=light] .pk-peak .pl-k{color:#8a5a00}
+
 .pl-goal{color:var(--ink-2)}
 .pl-sub li.gn{color:#f5c76b}
 
 .pk-ot .pl-k{color:#8fc7ff;background:rgba(143,199,255,.14);font-size:12px}
-:root[data-theme=light] .pk-ot .pl-k{color:#1f5f99}
+
 .pk-theme .pl-k,.pk-dbl .pl-k,.pk-off .pl-k{color:#B3BFE8;background:rgba(151,167,222,.14);font-size:12px;line-height:1.2;padding:4px 2px}
-:root[data-theme=light] :is(.pk-theme,.pk-dbl,.pk-off) .pl-k{color:#2f4594}
+
 .pl-tabs{display:flex;gap:4px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:4px;margin:12px 0 4px;border:1px solid var(--line);border-radius:var(--r2);background:var(--bg-0)}
 .pl-tabs::-webkit-scrollbar{display:none}
 .pl-tabs button{flex:none;border:0;background:none;box-shadow:none;color:var(--ink-2);font-size:13px;font-weight:600;padding:8px 14px;border-radius:var(--r2);min-height:36px}

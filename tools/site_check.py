@@ -7,7 +7,7 @@ daily job runs the quick part (--data) before it publishes.
 1. Saved picks: a game that has started keeps its official pick, its strong winner and its result.
 2. The joined files (js/build, css/build.css) match their sources.
 3. The rules: a fixed sample of games decodes to the same shares as the current rules version.
-4. The site: every page opens without an error in the dark and the light theme, and a game shows the same pick on its card,
+4. The site: every page opens without an error and a game shows the same pick on its card,
    in Setup and on the Decode page.
 """
 import datetime as D, json, os, re, subprocess, sys
@@ -61,17 +61,16 @@ def built():
 def site():
     import headless
     from rules import moved
-    themes = ['dark', 'light']
-    r = headless.run([{'job': 'sample', 'threads': 3}] + [{'job': 'site', 'theme': l} for l in themes], timeout=600, at_once=2)
+    r = headless.run([{'job': 'sample', 'threads': 3}] + [{'job': 'site'}], timeout=600, at_once=2)
     want = json.load(open(os.path.join(ROOT, 'data', 'rules-sample.json'), encoding='utf-8'))['shares']
     if not r[0] or r[0].get('error'): fail(f'the rules sample did not finish: {r[0]}')
     else:
         m = moved(want, r[0]); print(f'rules: {len(want)} sample games decoded, {len(m)} moved')
         if m: fail(f"the rules changed ({len(m)} of {len(want)} sample games moved, e.g. {', '.join(m[:3])}): run tools/rule_test.py, then tools/rules.py bump")
-    for l, x in zip(themes, r[1:]):
-        if not x or x.get('error'): fail(f'{l} theme: the check did not finish: {x}'); continue
-        print(f"{l} theme: {x['pages']} pages opened, {x['games']} games compared")
-        for b in x['bad']: fail(f'{l} theme, {b}')
+    x = r[1]
+    if not x or x.get('error'): fail(f'the page check did not finish: {x}'); return
+    print(f"site: {x['pages']} pages opened, {x['games']} games compared")
+    for b in x['bad']: fail(b)
 
 
 saved()

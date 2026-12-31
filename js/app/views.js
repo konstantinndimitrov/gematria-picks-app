@@ -9,12 +9,12 @@ function renderCtx() {
   const el = $('ctx'); if (!el) return;
   el.innerHTML = ready() ? `<b>${esc(nm('home'))} vs ${esc(nm('away'))}</b><span>${esc(kickLabel(S.game))}</span>` : '<b>No match loaded</b><span>Load a match file or pick two teams</span>';
 }
-// Decode and Players are drawn from the decode (R), your settings and the theme: when none changed since the page was
+// Decode and Players are drawn from the decode (R) and your settings: when neither changed since the page was
 // last drawn, switching back just shows it again instead of rebuilding it
 const vDrawn = {};
-const vKey = () => R ? [R.__vid || Object.defineProperty(R, '__vid', { value: Math.random().toString(36).slice(2) }).__vid, mySig(), document.documentElement.dataset.theme].join('|') : '';
-// Setup edits change the page in place, so it only needs rebuilding when another match is loaded or settings/theme change
-const vKeyS = () => [S.game && (S.game.__vid || Object.defineProperty(S.game, '__vid', { value: Math.random().toString(36).slice(2) }).__vid), mySig(), document.documentElement.dataset.theme].join('|');
+const vKey = () => R ? [R.__vid || Object.defineProperty(R, '__vid', { value: Math.random().toString(36).slice(2) }).__vid, mySig()].join('|') : '';
+// Setup edits change the page in place, so it only needs rebuilding when another match is loaded or settings change
+const vKeyS = () => [S.game && (S.game.__vid || Object.defineProperty(S.game, '__vid', { value: Math.random().toString(36).slice(2) }).__vid), mySig()].join('|');
 function showView() {
   const h = location.hash.slice(1).split('/')[0], prev = view;
   let v = ALIAS[h] || h;
@@ -35,15 +35,6 @@ function showView() {
   if (prev !== view) window.scrollTo(0, 0);
   const vEl = $('v-' + view); if (!motionOff() && prev !== view) { vEl.classList.remove('enter'); requestAnimationFrame(() => vEl.classList.add('enter')); } // no forced layout: the fade starts on the next frame
 }
-function setTheme(t) {
-  const th = t === 'light' ? 'light' : 'dark'; document.documentElement.dataset.theme = th;
-  for (const i of document.querySelectorAll('img[src*="/teamlogos/"]')) if (!i.closest('.tc-mono') && !i.src.includes('/soccer/')) { const u = i.src.replace(/\/500(-dark)?\//, th === 'light' ? '/500/' : '/500-dark/'); if (u !== i.src) i.src = u; }
-  try { localStorage.setItem('gp-theme', th); } catch (e) {}
-  const b = $('themeBtn'); if (b) b.setAttribute('aria-label', th === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  if (webData) { webDrawn = ''; drawWeb(); }
-}
-$('themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
-setTheme(document.documentElement.dataset.theme);
 document.addEventListener('click', e => { const u = e.target.closest('[data-act="upload"]'); if (u && !u.closest('#setupBody')) $('fileIn').click(); });
 window.addEventListener('hashchange', showView);
 function renderAllViews() { run(); showView(); }
