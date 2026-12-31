@@ -48,6 +48,7 @@ function renderPlayerDetail() {
   const fdate = d => { const x = new Date(d + 'T12:00:00Z'); return isNaN(x) ? d : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
   const facts = [has(who.gs) && `${who.gs} ${+who.gs === 1 ? w1 : st} this season`, has(who.ga) && `${who.ga} in his career`, who.lastGoal && `last ${w1} ${fdate(who.lastGoal)}`, who.born && `born ${fdate(who.born)}`].filter(Boolean).map(f => f.replace(/ /g, '\u00a0')).join(' · ');
   const tag = R.scorerPick === p ? `<em class="ps-tag">${scorerWord()} pick</em>` : '', rank = [...R.scorers].sort((a, b) => b.pct - a.pct).indexOf(p) + 1;
+  const odds = oddsOf(p.name);
   const { top, more } = playerLinks(p, npDates), row = l => `<li><span class="num">${nb(l.n)}</span><div><b>${esc(l.a)}</b><p>${esc(l.b)}</p></div></li>`;
   el.style.setProperty('--c', R.scorerPick === p ? 'var(--pick)' : 'var(--ink)');
   el.innerHTML = `<header class="ps-head">
@@ -55,7 +56,7 @@ function renderPlayerDetail() {
       <div class="ps-who"><h2 id="psTitle">${esc(p.name)}</h2><p>${esc(nm(p.side))}${tag}</p></div>
       <button class="ps-x" data-psclose aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </header>
-    <div class="ps-str"><p><span>Strength</span><b class="num">${Math.round(p.pct * 100)}</b><span>· ${GE.ord(rank)} of ${R.scorers.length} players</span></p><i><u style="width:${Math.round(p.pct * 100)}%"></u></i>${facts ? `<p class="ps-facts">${esc(cap(facts))}</p>` : ''}</div>
+    <div class="ps-str"><p><span>Strength</span><b class="num">${Math.round(p.pct * 100)}</b><span>· ${GE.ord(rank)} of ${R.scorers.length} players</span></p><i><u style="width:${Math.round(p.pct * 100)}%"></u></i>${odds ? `<p class="ps-odds"><span>Odds to score anytime</span><b class="num">${odds}</b><span>· DraftKings</span></p>` : ''}${facts ? `<p class="ps-facts">${esc(cap(facts))}</p>` : ''}</div>
     ${top.length ? `<section><h3>Why he could score</h3><ul class="ps-links">${top.map(row).join('')}</ul></section>` : '<p class="muted">None of his numbers connect yet.</p>'}
     ${more.length ? `<details class="ps-more"><summary>More links</summary><ul class="ps-links">${more.map(row).join('')}</ul></details>` : ''}`;
 }
