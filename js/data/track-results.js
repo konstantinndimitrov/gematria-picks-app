@@ -265,5 +265,10 @@ const TRACK_RESULTS = [
   {"id": "utah-jazz-new-york-knicks-2026-12-30", "h": 111, "a": 115, "scorers": ["OG Anunoby"]},
   {"id": "golden-state-warriors-houston-rockets-2026-12-30", "h": 106, "a": 105, "scorers": ["Jabari Smith Jr."]},
   {"id": "vancouver-canucks-seattle-kraken-2026-12-30", "h": 3, "a": 1, "scorers": ["Drew O'Connor", "Brendan Gallagher", "Matthew Wood", "Liam Ohgren"]},
-  {"id": "los-angeles-kings-toronto-maple-leafs-2026-12-30", "h": 3, "a": 2, "scorers": ["Jack Roslovic", "John Tavares", "Alex Laferriere", "Joel Armia"]}
+  {"id": "los-angeles-kings-toronto-maple-leafs-2026-12-30", "h": 3, "a": 2, "scorers": ["Jack Roslovic", "John Tavares", "Alex Laferriere", "Joel Armia"]},
+  {"id": "charlotte-hornets-san-antonio-spurs-2026-12-31", "h": 93, "a": 115, "scorers": ["Victor Wembanyama"]},
+  {"id": "columbus-blue-jackets-washington-capitals-2026-12-31", "h": 3, "a": 8, "scorers": ["Pierre-Luc Dubois", "Cole Hutson", "Charlie Coyle", "Alex Ovechkin", "Aliaksei Protas", "Dylan Strome", "Cole Sillinger", "Alex Tuch"]},
+  {"id": "detroit-red-wings-carolina-hurricanes-2026-12-31", "h": 3, "a": 5, "scorers": ["Jaccob Slavin", "Logan Stankoven", "Jordan Martinook", "Moritz Seider", "Anton Johansson", "Keegan Kolesar", "William Carrier", "Sebastian Aho"]},
+  {"id": "ottawa-senators-pittsburgh-penguins-2026-12-31", "h": 6, "a": 3, "scorers": ["Claude Giroux", "Drake Batherson", "Shane Pinto", "Fabian Zetterlund", "Spencer Stastney", "Sidney Crosby", "Elmer Soderblom", "Michael Amadio"]},
+  {"id": "tampa-bay-lightning-montreal-canadiens-2026-12-31", "h": 1, "a": 4, "scorers": ["Jake Guentzel", "David Reinbacher", "Lane Hutson", "Josh Anderson", "Cole Caufield"]}
 ];
