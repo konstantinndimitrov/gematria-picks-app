@@ -59,13 +59,14 @@ function teamCard(sp, [n, alias, city]) {
   const coach = t.coach ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b>${esc(t.coach)}</b></span></div>` : L ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b class="muted">Vacant</b></span></div>` : '';
   const dl = [t.born && [`${coachW} born`, `${nice(t.born)}${age != null ? ` (${age})` : ''}`], t.hired && ['In charge since', `${nice(t.hired)}${days != null ? ` (${days.toLocaleString()} days)` : ''}`], t.opened && [`${L ? L.venueWord : 'Stadium'} opened`, nice(t.opened)], t.founded && ['Founded', nice(t.founded)]].filter(Boolean);
   return `<article class="tcard${on ? ' on' : ''}" style="--h:${hueOf(n)}">
-    <header><span class="tc-mono${teamLogo(sp, n, true) ? ' has-logo' : ''}" aria-hidden="true">${teamLogo(sp, n, true) ? `<img src="${teamLogo(sp, n, true)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-logo');this.remove()">` : ''}<i>${esc(mono)}</i></span><div><h3>${esc(n)}</h3><p>${esc(city || '')}</p></div>${on ? `<span class="tc-tag">${on === 'home' ? 'Home' : 'Away'}</span>` : ''}</header>
+    <header><span class="tc-mono${teamLogo(sp, n, true) ? ' has-logo' : ''}" aria-hidden="true">${teamLogo(sp, n, true) ? `<img src="${teamLogo(sp, n, true)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-logo');this.remove()">` : ''}<i>${esc(mono)}</i></span><div><h3>${teamA(n, sp)}</h3><p>${esc(city || '')}</p></div>${on ? `<span class="tc-tag">${on === 'home' ? 'Home' : 'Away'}</span>` : ''}</header>
     ${coach}
     ${t.venue ? `<div class="tc-row"><span class="tc-k">${L ? L.venueWord : 'Stadium'}</span><span class="tc-v"><b>${esc(t.venue)}</b></span></div>` : ''}
     ${dl.length ? `<details class="tc-more"><summary>Dates</summary>${dl.map(([k, v]) => `<div class="tc-row"><span class="tc-k">${k}</span><span class="tc-v"><b>${esc(v)}</b></span></div>`).join('')}</details>` : ''}
-    <footer><button class="tc-btn" data-pick="home" data-team="${esc(n)}">Set as home</button><button class="tc-btn" data-pick="away" data-team="${esc(n)}">Set as away</button></footer></article>`;
+    <footer><a class="btn tc-btn" href="${teamHref(n, sp)}">Past picks</a><button class="tc-btn" data-pick="home" data-team="${esc(n)}">Set as home</button><button class="tc-btn" data-pick="away" data-team="${esc(n)}">Set as away</button></footer></article>`;
 }
 function renderLeague() {
+  const T = teamOfHash(); if (T) return renderTeamPage(T); TP.slug = '';
   const sp = curSport(), L = LEAGUES[sp], teams = [...(SPORTS[sp].teams || [])].sort((a, b) => a[0].localeCompare(b[0]));
   const q = teamQ.trim().toLowerCase(), shown = teams.filter(([n, a, c]) => !q || `${n} ${a} ${c} ${teamInfo(sp, n).coach || ''} ${teamInfo(sp, n).venue || ''}`.toLowerCase().includes(q));
   const ss = (S.set.seasonStarts || SEASON_STARTS)[sp] || [], start = L?.start || [...ss].sort().filter(d => d <= today()).pop();

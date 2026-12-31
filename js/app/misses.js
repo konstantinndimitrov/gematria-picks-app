@@ -264,7 +264,7 @@ function missSummary(P, list) {
       <li>In <b>${P.sameLink} of ${P.scorer}</b> missed scorer picks, the pick's best link also carried a player who scored.</li></ul></div>` : ''}`;
 }
 // every finished match, read; null while it is still loading (the page is drawn again when done). Misses and Numbers share it
-const msDraw = () => view === 'misses' ? renderMisses() : view === 'numbers' ? renderNumbers() : null;
+const msDraw = () => view === 'misses' ? renderMisses() : view === 'numbers' ? renderNumbers() : view === 'league' && teamOfHash() ? renderLeague() : null;
 function missReads(body) {
   if (!MISS.pre) { body.innerHTML = '<div class="card"><p class="muted">Loading the finished matches…</p></div>'; missLoadPre().then(msDraw); return null; }
   const src = missSources();
@@ -281,7 +281,7 @@ function missReads(body) {
       const s = todo.shift();
       let x = null; try { x = missSlim(missAnalyze(s)); } catch (e) {}
       MISS.cache.set(s.id, x); if (x) missKeep(s.id, missKey(s), x);
-      if (todo.length && ['misses', 'numbers'].includes(view)) { document.querySelectorAll('[data-ms-wait]').forEach(p => { p.textContent = say(); }); setTimeout(step, 0); }
+      if (todo.length && ['misses', 'numbers', 'league'].includes(view)) { document.querySelectorAll('[data-ms-wait]').forEach(p => { p.textContent = say(); }); setTimeout(step, 0); }
       else { MISS.busy = false; msDraw(); }
     };
     setTimeout(step, 0); return null;

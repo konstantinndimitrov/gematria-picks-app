@@ -7,7 +7,9 @@ const TM_TOOLS = [
   ['whatif', 'What if', 'Switch sources off and see the pick move'],
   ['codes', 'Repeated codes', 'One code behind several links'],
   ['cosmos', 'Cosmos', 'Watch how the pick is made, step by step'],
+  ['card', 'X card', 'This match as a picture for a post'],
   ['board', 'Tonight’s board', 'The day’s games in one table']];
+const tmTools = () => TM_TOOLS.filter(t => t[0] !== 'card' || XC.on); // the X card shows only in the owner's browser (x-card.js)
 let TM = { view: 'home', off: new Set(), day: '', lg: 'all', sort: 'time', dir: 1 }, tmGen = 0, tmMatch = null;
 const tmHas = () => !!(R && !decNow().error && decNow().outs && ready());
 const tmN = v => (Math.round(v * 10) / 10).toFixed(1), tmPlural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -134,13 +136,13 @@ function tmFillBoard() { // the strongest link of each game's closest result, on
 }
 
 /* ---- the menu ---- */
-function tmShow(v) {
+function tmShow(v, src) {
   const d = $('lkMenu'), t = TM_TOOLS.find(x => x[0] === v), el = d.querySelector('.tm-body'), has = tmHas(); tmGen++; TM.view = v; d.classList.toggle('tm-full', v === 'cosmos');
   if (has && tmMatch !== S.game) { tmMatch = S.game; TM.off.clear(); } // another match: What if starts from everything on
-  d.querySelector('.lm-top').innerHTML = `<h2 tabindex="-1">${t ? t[1] : 'Tools'}</h2>${v === 'board' || !has ? '' : `<p>${esc(nm('home'))} vs ${esc(nm('away'))}${R.saved && ['why', 'whatif', 'cosmos'].includes(v) ? '. Worked out with today’s rules; the saved pick stays as it was' : ''}</p>`}`;
+  d.querySelector('.lm-top').innerHTML = `<h2 tabindex="-1">${t ? t[1] : 'Tools'}</h2>${v === 'board' || v === 'card' || !has ? '' : `<p>${esc(nm('home'))} vs ${esc(nm('away'))}${R.saved && ['why', 'whatif', 'cosmos'].includes(v) ? '. Worked out with today’s rules; the saved pick stays as it was' : ''}</p>`}`;
   d.querySelector('[data-tm-home]').hidden = !t;
-  if (!t) el.innerHTML = `<div class="tm-scroll"><div class="tm-grid">${TM_TOOLS.map(([k, l, s]) => `<button type="button" data-tm="${k}"${has || k === 'board' ? '' : ' disabled'}><b>${l}</b><span>${has || k === 'board' ? s : 'Open a match first'}</span></button>`).join('')}</div></div>`;
-  else if (v === 'links') lmView(el); else if (v === 'why') tmWhy(el); else if (v === 'whatif') tmWhatIf(el); else if (v === 'codes') tmCodesView(el); else if (v === 'cosmos') csView(el); else { tmBoard(el); tmFillBoard(); }
+  if (!t) el.innerHTML = `<div class="tm-scroll"><div class="tm-grid">${tmTools().map(([k, l, s]) => `<button type="button" data-tm="${k}"${has || k === 'board' ? '' : ' disabled'}><b>${l}</b><span>${has || k === 'board' ? s : 'Open a match first'}</span></button>`).join('')}</div></div>`;
+  else if (v === 'links') lmView(el); else if (v === 'why') tmWhy(el); else if (v === 'whatif') tmWhatIf(el); else if (v === 'codes') tmCodesView(el); else if (v === 'cosmos') csView(el); else if (v === 'card') xcView(el, src || { g: S.game, X: R }); else { tmBoard(el); tmFillBoard(); }
   (v === 'cosmos' ? d.querySelector('[data-cs="1"]') : t ? d.querySelector('.lm-top h2') : d.querySelector('.tm-grid button:not(:disabled)'))?.focus({ preventScroll: true });
 }
 function tmClick(e) {

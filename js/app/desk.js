@@ -63,7 +63,7 @@ function dkMain() {
   const outs = X?.outs || pk?.F.outs || ['home', 'away'], proj = o => X ? X.outcomes[o].proj : pk?.F.proj[o], top = X ? X.lean || X.ranked[0] : pk?.top, lean = X ? X.lean : pk && !mixedOf(pk.F) ? pk.top : null;
   pickInk(X || (pk && { outs, lean, ranked: [top] }));
   const pct = o => proj(o) == null ? '' : `<b class="num" style="color:var(--${o})">${pc(proj(o))}</b>`;
-  const tm = sd => `<div class="dk-tm">${todayLogo(sp, g[sd].name, 'dk-logo')}<div><span>${esc(g[sd].name)}${tiredMark(g, sd)}</span>${pct(sd)}</div></div>`;
+  const tm = sd => `<div class="dk-tm">${todayLogo(sp, g[sd].name, 'dk-logo')}<div><span>${teamA(g[sd].name, sp)}${tiredMark(g, sd)}</span>${pct(sd)}</div></div>`;
   const mid = r ? `<span>${esc(r.txt)}</span><b class="num">${r.hs}–${r.as}</b>` : `<span>${todayDay(x.t)}</span><b class="num">${todayTime(x.t)}</b>`;
   const order = ['home', 'draw', 'away'].filter(o => outs.includes(o)), name = o => o === 'draw' ? 'Draw' : g[o].name;
   const bar = proj('home') == null ? '' : `<div class="dk-bar" role="img" aria-label="${esc(order.map(o => `${name(o)} ${pc(proj(o))}`).join(', '))}">${order.map(o => `<i style="flex:${proj(o)};background:var(--${o})"></i>`).join('')}</div>${outs.includes('draw') ? `<p class="dk-draw">Draw ${pc(proj('draw'))}</p>` : ''}`;
@@ -84,7 +84,7 @@ function dkMain() {
       <aside class="dk-p">${c.stat ? `<h3>${sp === 'nba' ? 'Top scorer' : 'Likely scorer'}</h3>${s ? `<button type="button" class="dk-sc" data-dk-pl="${esc(s.name)}">${esc(s.name)}</button><p>${esc(g[s.side]?.name || '')}</p>` : '<p>No clear pick</p>'}` : ''}
         ${kv.length ? `<dl>${kv.map(([k, v]) => `<div><dt>${k}</dt><dd class="num">${v}</dd></div>`).join('')}</dl>` : ''}
         ${A ? `<h3>For ${esc(name(opp))}</h3><ul class="dk-l">${A}</ul>` : ''}
-        <button type="button" class="pri dk-cta" data-dk-go="story">Read the full story</button></aside>
+        <button type="button" class="pri dk-cta" data-dk-go="story">Read the full story</button>${XC.on ? '<button type="button" class="dk-cta" data-dk-go="card">X card</button>' : ''}</aside>
       ${H || W ? `<section class="dk-p dk-w">${H}${W}</section>` : ''}`;
   });
 }
@@ -124,7 +124,7 @@ document.addEventListener('toggle', e => { if (e.target.id === 'dkMore' && e.tar
 document.addEventListener('click', e => {
   const t = e.target, box = $('dkRes'); if (box && !t.closest('.dk-find')) box.hidden = true;
   const lg = t.closest('[data-dk-lg]'); if (lg) { DK.lg = lg.dataset.dkLg; $('dkStrip').scrollLeft = 0; return dkStrip(todayGames().list); }
-  const go = t.closest('[data-dk-go]'); if (go) { const w = go.dataset.dkGo; vDrawn.prediction = null; dkOpenMatch('decode'); return setTimeout(() => ptGo(w), 60); }
+  const go = t.closest('[data-dk-go]'); if (go) { const w = go.dataset.dkGo; if (w === 'card') return DK.X && xcOpen(DK.g, DK.X); vDrawn.prediction = null; dkOpenMatch('decode'); return setTimeout(() => ptGo(w), 60); }
   const n = t.closest('[data-dk-n]'); if (n) { nfQ = n.dataset.dkN; vDrawn.prediction = null; box.hidden = true; dkOpenMatch('decode'); return setTimeout(() => $('nfIn')?.scrollIntoView({ block: 'center' }), 60); }
   const pl = t.closest('[data-dk-pl]'); if (pl) { dkOpenMatch('players'); return setTimeout(() => openPlayer(pl.dataset.dkPl), 60); }
   const c = t.closest('[data-today]'); if (!c) return; if (box) box.hidden = true;
