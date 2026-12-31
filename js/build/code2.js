@@ -14660,7 +14660,7 @@ function missSummary(P, list) {
       <li>In <b>${P.sameLink} of ${P.scorer}</b> missed scorer picks, the pick's best link also carried a player who scored.</li></ul></div>` : ''}`;
 }
 // every finished match, read; null while it is still loading (the page is drawn again when done). Misses and Numbers share it
-const msDraw = () => view === 'misses' ? renderMisses() : view === 'numbers' ? renderNumbers() : null;
+const msDraw = () => view === 'misses' ? renderMisses() : view === 'numbers' ? renderNumbers() : view === 'league' && teamOfHash() ? renderLeague() : null;
 function missReads(body) {
   if (!MISS.pre) { body.innerHTML = '<div class="card"><p class="muted">Loading the finished matches…</p></div>'; missLoadPre().then(msDraw); return null; }
   const src = missSources();
@@ -14677,7 +14677,7 @@ function missReads(body) {
       const s = todo.shift();
       let x = null; try { x = missSlim(missAnalyze(s)); } catch (e) {}
       MISS.cache.set(s.id, x); if (x) missKeep(s.id, missKey(s), x);
-      if (todo.length && ['misses', 'numbers'].includes(view)) { document.querySelectorAll('[data-ms-wait]').forEach(p => { p.textContent = say(); }); setTimeout(step, 0); }
+      if (todo.length && ['misses', 'numbers', 'league'].includes(view)) { document.querySelectorAll('[data-ms-wait]').forEach(p => { p.textContent = say(); }); setTimeout(step, 0); }
       else { MISS.busy = false; msDraw(); }
     };
     setTimeout(step, 0); return null;
@@ -14766,7 +14766,7 @@ function renderNumbers() {
 }
 document.addEventListener('click', e => { // the rest of one number's matches, without closing what is open
   const b = e.target.closest('[data-nb-all]'); if (!b) return; const n = +b.dataset.nbAll, d = b.closest('.nb'), all = missReads($('numBody')); if (!all) return;
-  NUM.all.add(n); const s = numStats(NUM.sport === 'all' ? all : all.filter(x => sectionOf(x.g.sport) === NUM.sport)).find(x => x.n === n);
+  NUM.all.add(n); const T = view === 'league' && teamOfHash(), s = numStats(T ? teamGames(all, T) : NUM.sport === 'all' ? all : all.filter(x => sectionOf(x.g.sport) === NUM.sport)).find(x => x.n === n);
   d.outerHTML = numRow(s).replace('<details class="nb"', '<details class="nb" open');
 });
 document.addEventListener('click', e => { const b = e.target.closest('[data-nb]'); if (!b) return; NUM.sport = b.dataset.nb; renderNumbers(); });
@@ -15533,6 +15533,58 @@ function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on
 // the sidebar shows the everyday pages; More opens the rest (a page you are on always shows)
 $('navMore').addEventListener('click', e => { const b = e.currentTarget, on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); b.closest('.nav').classList.toggle('nav-all', on); b.querySelector('span').textContent = on ? 'Less' : 'More'; });
 ;
+/* js/app/team-page.js */
+/* ---------- Team page (#teams/boston-bruins): the next game, every finished game with the decode's pick, and the numbers
+   that keep coming back in that team's games. Picks are the saved ones, as on the Results page (S.picks); numbers come from
+   the same reads as the Numbers page (missReads). ---------- */
+const TP = { slug: '', all: false };
+const teamSlug = n => mFold(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const teamIs = (t, n) => t[0] === n || String(t[1] || '').split(',').some(a => a.trim() === n); // match files may use an alias (AFC Bournemouth)
+// football teams are looked up in every league: a few early matches from other leagues were saved as EPL
+const tpSame = (a, b) => sectionOf(a || 'epl') === sectionOf(b);
+function teamFind(n, sp) { for (const s of Object.keys(SPORTS).filter(k => tpSame(k, sp)).sort((a, b) => (b === sp) - (a === sp))) { const t = (SPORTS[s].teams || []).find(x => teamIs(x, n)); if (t) return { sp: s, t }; } return null; }
+const teamHref = (n, sp) => { const f = teamFind(n, sp); return f ? '#teams/' + f.sp + '/' + teamSlug(f.t[0]) : ''; };
+const teamA = (n, sp) => { const u = teamHref(n, sp); return u ? `<a class="tp-a" href="${u}">${esc(n)}</a>` : esc(n); };
+function teamOfHash() {
+  const [h, sp, s] = location.hash.slice(1).split('/'); if (!['teams', 'league'].includes(h) || !s || !SPORTS[sp]) return null;
+  const t = (SPORTS[sp].teams || []).find(x => teamSlug(x[0]) === s); return t ? { sp, t } : null;
+}
+const teamGames = (all, { sp, t }) => all.filter(x => tpSame(x.g.sport, sp) && (teamIs(t, x.g.home.name) || teamIs(t, x.g.away.name)));
+// one finished pick (S.picks) seen from the team's side: score with its own goals first; pick is null for an old Pass, which is not counted
+function teamGameRow(p, t) {
+  const side = teamIs(t, p.home) ? 'home' : 'away', other = side === 'home' ? 'away' : 'home', sc = /^(\d+)\s*-\s*(\d+)$/.exec(p.finalScore || '');
+  return { p, side, opp: p[other], res: p.result === side ? 'won' : p.result === other ? 'lost' : 'drew', score: !sc ? '' : side === 'home' ? `${sc[1]}-${sc[2]}` : `${sc[2]}-${sc[1]}`,
+    pick: !p.lean ? null : p.lean === side ? 'for' : p.lean === other ? 'against' : 'draw', right: p.lean === p.result };
+}
+function renderTeamPage(T) {
+  const { sp, t } = T, n = t[0], body = $('leagueBody'), slug = sp + '/' + teamSlug(n);
+  if (TP.slug !== slug) { TP.slug = slug; TP.all = false; NUM.all.clear(); window.scrollTo(0, 0); }
+  const next = todayGames().all.filter(x => x.t > Date.now() && tpSame(x.p.game.sport, sp) && (teamIs(t, x.p.game.home.name) || teamIs(t, x.p.game.away.name))).sort((a, b) => a.t - b.t)[0], pk = next && todayPick(next);
+  const vs = (home, opp) => `${home ? 'vs' : 'at'} ${esc(opp)}`, nh = next && teamIs(t, next.p.game.home.name);
+  body.innerHTML = `<a class="tp-back" href="#teams">All teams</a>
+    <header class="tp-hd">${todayLogo(sp, n, 'dk-logo')}<h2>${esc(n)}</h2></header>
+    <section class="dk-p"><h2>Next game</h2>${next ? `<button type="button" class="tp-next" data-today="${esc(next.p.id)}"><b>${vs(nh, next.p.game[nh ? 'away' : 'home'].name)}</b><span>${esc(todayDay(next.t))}, ${todayTime(next.t)}</span>${pk ? `<span>Pick: ${esc(pk.label)}, ${Math.round(pk.share * 100)}%</span>` : ''}</button>` : '<p class="tp-sum">Not on the site yet. Games are added shortly before they are played.</p>'}</section>
+    <section class="dk-p"><h2>Past picks</h2>${teamPast(T)}</section>
+    <section class="dk-p"><h2>Numbers that keep coming back</h2><div id="tpNums"></div></section>`;
+  const el = $('tpNums'), all = missReads(el); if (!all) return;
+  const nums = numStats(teamGames(all, T)).filter(s => s.c >= 3).sort((a, b) => b.c - a.c || b.w - a.w || a.n - b.n).slice(0, 8);
+  NUM.w = S.set.numLearn !== false ? numWeights(new Date().toISOString().slice(0, 10)) : null;
+  el.innerHTML = nums.length ? `<p class="tp-sum">A number hits when its link pointed to the real result of the game. Tap one to see the games.</p>${nums.map(numRow).join('')}` : '<p class="tp-sum">No number has come back in three finished games yet.</p>';
+}
+function teamPast({ sp, t }) {
+  const rows = S.picks.filter(p => tpSame(p.sport, sp) && p.result && (teamIs(t, p.home) || teamIs(t, p.away))).map(p => teamGameRow(p, t)); if (!rows.length) return '<p class="tp-sum">No finished games on the site yet.</p>';
+  const of = k => { const r = rows.filter(y => k ? y.pick === k : y.pick); return [r.filter(y => y.right).length, r.length]; }, [w, n] = of();
+  const say = [['Picked to win', of('for')], ['Picked to lose', of('against')], ['Picked to draw', of('draw')]].filter(([, v]) => v[1]);
+  const id = p => PRESETS.find(q => q.game.date === p.date && q.game.home.name === p.home && q.game.away.name === p.away)?.id;
+  const row = y => { const g = `${y.side === 'home' ? 'vs' : 'at'} ${esc(y.opp)}`, i = id(y.p); return `<tr><td>${esc(nice(y.p.date).replace(/ \d{4}$/, ''))}</td><td>${i ? `<button type="button" data-today="${esc(i)}">${g}</button>` : g}<small>${cap(y.res)} ${esc(y.score)}</small></td>
+    <td>${y.pick ? esc({ draw: 'Draw', for: t[0], against: y.opp }[y.pick]) : 'Pass'}</td><td>${!y.pick ? '' : y.right ? '<span class="td-hit ok">Right</span>' : '<span class="td-hit no">Missed</span>'}</td></tr>`; };
+  return `${n ? `<p class="tp-sum">The decode was right in <b>${w} of ${n}</b> games.</p><dl class="tp-dl">${say.map(([k, v]) => `<div><dt>${k}</dt><dd class="num">${v[0]} of ${v[1]} right</dd></div>`).join('')}</dl>` : ''}
+    <table class="tp-t"><thead><tr><th>Date</th><th>Game</th><th>Pick</th><th></th></tr></thead><tbody>${(TP.all ? rows : rows.slice(0, 10)).map(row).join('')}</tbody></table>
+    ${!TP.all && rows.length > 10 ? '<button type="button" class="tp-more" data-tp-all>Show all games</button>' : ''}`;
+}
+$('leagueBody').addEventListener('click', e => { if (e.target.closest('[data-tp-all]')) { TP.all = true; const T = teamOfHash(); if (T) renderTeamPage(T); } });
+document.addEventListener('click', e => { if (e.target.closest('#sportSw [data-sport]') && teamOfHash()) location.hash = 'teams'; }); // another sport: back to the list
+;
 /* js/app/league.js */
 /* ---------- sport sections (Football, Hockey, Basketball, American football, Baseball) and the Teams page ---------- */
 const SECTIONS = { epl: 'Football', nhl: 'Hockey', nba: 'Basketball', nfl: 'American football', mlb: 'Baseball' };
@@ -15595,13 +15647,14 @@ function teamCard(sp, [n, alias, city]) {
   const coach = t.coach ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b>${esc(t.coach)}</b></span></div>` : L ? `<div class="tc-row"><span class="tc-k">${coachW}</span><span class="tc-v"><b class="muted">Vacant</b></span></div>` : '';
   const dl = [t.born && [`${coachW} born`, `${nice(t.born)}${age != null ? ` (${age})` : ''}`], t.hired && ['In charge since', `${nice(t.hired)}${days != null ? ` (${days.toLocaleString()} days)` : ''}`], t.opened && [`${L ? L.venueWord : 'Stadium'} opened`, nice(t.opened)], t.founded && ['Founded', nice(t.founded)]].filter(Boolean);
   return `<article class="tcard${on ? ' on' : ''}" style="--h:${hueOf(n)}">
-    <header><span class="tc-mono${teamLogo(sp, n, true) ? ' has-logo' : ''}" aria-hidden="true">${teamLogo(sp, n, true) ? `<img src="${teamLogo(sp, n, true)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-logo');this.remove()">` : ''}<i>${esc(mono)}</i></span><div><h3>${esc(n)}</h3><p>${esc(city || '')}</p></div>${on ? `<span class="tc-tag">${on === 'home' ? 'Home' : 'Away'}</span>` : ''}</header>
+    <header><span class="tc-mono${teamLogo(sp, n, true) ? ' has-logo' : ''}" aria-hidden="true">${teamLogo(sp, n, true) ? `<img src="${teamLogo(sp, n, true)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.remove('has-logo');this.remove()">` : ''}<i>${esc(mono)}</i></span><div><h3>${teamA(n, sp)}</h3><p>${esc(city || '')}</p></div>${on ? `<span class="tc-tag">${on === 'home' ? 'Home' : 'Away'}</span>` : ''}</header>
     ${coach}
     ${t.venue ? `<div class="tc-row"><span class="tc-k">${L ? L.venueWord : 'Stadium'}</span><span class="tc-v"><b>${esc(t.venue)}</b></span></div>` : ''}
     ${dl.length ? `<details class="tc-more"><summary>Dates</summary>${dl.map(([k, v]) => `<div class="tc-row"><span class="tc-k">${k}</span><span class="tc-v"><b>${esc(v)}</b></span></div>`).join('')}</details>` : ''}
-    <footer><button class="tc-btn" data-pick="home" data-team="${esc(n)}">Set as home</button><button class="tc-btn" data-pick="away" data-team="${esc(n)}">Set as away</button></footer></article>`;
+    <footer><a class="btn tc-btn" href="${teamHref(n, sp)}">Past picks</a><button class="tc-btn" data-pick="home" data-team="${esc(n)}">Set as home</button><button class="tc-btn" data-pick="away" data-team="${esc(n)}">Set as away</button></footer></article>`;
 }
 function renderLeague() {
+  const T = teamOfHash(); if (T) return renderTeamPage(T); TP.slug = '';
   const sp = curSport(), L = LEAGUES[sp], teams = [...(SPORTS[sp].teams || [])].sort((a, b) => a[0].localeCompare(b[0]));
   const q = teamQ.trim().toLowerCase(), shown = teams.filter(([n, a, c]) => !q || `${n} ${a} ${c} ${teamInfo(sp, n).coach || ''} ${teamInfo(sp, n).venue || ''}`.toLowerCase().includes(q));
   const ss = (S.set.seasonStarts || SEASON_STARTS)[sp] || [], start = L?.start || [...ss].sort().filter(d => d <= today()).pop();
@@ -15930,6 +15983,122 @@ function lmClick(e) {
   if (k === 'exact') LM.exact = !LM.exact; else LM[k] = b.dataset.v; lmDraw(); $('lkMenu').querySelector('.lm-list').scrollTop = 0;
 }
 ;
+/* js/app/x-card.js */
+/* ---------- X card: a match's pick and its best links as one picture for a post ----------
+   Only shown in a browser that was opened once with the owner's private link (#card/<key>). The site keeps just the key's
+   SHA-256, so the link can't be worked out from the code. The numbers on a card are the ones every visitor sees in the decode. */
+const XC_HASH = '117bbf0040b0711f88b05918c15169ad90a976e98898109e6eea3f6f74fd5c6b', XC_LS = 'gp-card', XC = { on: false, src: null, off: new Set(), url: '', n: 0 };
+const XC_COL = { page: '#131314', card: '#060606', edge: '#4b4b4d', cell: '#1c1c1c', cell2: '#141414', gold: '#ffa51e', num: '#add8e6', let: '#ee9a5c', ink: '#ffffff' };
+const XC_CIPH = { Ordinal: ['ord', '#00ba00'], Reduction: ['red', '#587dfe'], Reverse: ['rev', '#50eb15'], 'Rev Reduction': ['rred', '#64e2e2'] };
+const XC_ICON = { nhl: '🏒', nba: '🏀', nfl: '🏈', mlb: '⚾' };
+
+/* ---- wording: each line is a list of [text, colour, bold] ---- */
+function xcShort(t, names, the) { for (const [full, short] of names) t = t.split(full).join((the && full !== short ? 'the ' : '') + short); return t.replace(/s's\b/g, "s'"); }
+// "Ottawa Senators (at home) can improve to 14-4 (wins-losses)" -> Senators can improve to | 14-4 at home
+function xcResult(t, names) {
+  const m = /^(.*?)(?: \(([^)]*)\))? can (.*)$/.exec(t); if (!m) return [[xcShort(t, names), 'ink', 1]];
+  const i = m[3].search(/\d/), head = i < 0 ? m[3] : m[3].slice(0, i); let tail = i < 0 ? '' : m[3].slice(i).replace(/ \(wins-[^)]*\)/, '');
+  const word = { 'at home': 'home', 'on the road': 'road', 'all-time': 'all-time' }[m[2]], count = /^(\d+) (.+)$/.exec(tail);
+  if (word) tail = count ? `${count[1]} ${word} ${count[2]}` : `${tail} ${m[2]}`; else if (m[2] && m[2] !== 'season') tail += ` (${m[2]})`;
+  return [[xcShort(`${m[1]} can ${head}`, names), 'ink', 1], [xcShort(tail, names), 'gold', 1]];
+}
+// what a link stands on: a word with its letters, a stretch of time, or a plain line
+function xcSource(t, names, date) {
+  let m = /^"(.+)" = (\d+) \((.+)\)$/.exec(t); if (m && XC_CIPH[m[3]]) return { word: m[1], n: +m[2], ciph: m[3] };
+  m = /^(\d+) date numerology: (.+)$/.exec(t); if (m) return { line: [[`${date}: `, 'gold', 1], [`${m[2]} = `, 'ink'], [m[1], 'num', 1]] };
+  m = /^(?:exactly )?((?:\d+ (?:years?|months?|weeks?|days?)(?:, )?)+) (since|after|before|until) (.+?)(?: \(\w+ (\w+) (\d+) (\d{4}) → \w+ (\w+) (\d+) (\d{4})\))?$/.exec(t);
+  if (m) { const from = m[2] === 'since' || m[2] === 'after', d = m[4] && (from ? [m[4], m[5], m[6]] : [m[7], m[8], m[9]]); return { span: m[1].split(', ').map(p => p.split(' ')), top: [[xcShort(`${cap(m[2])} ${m[3]}`, names, true) + (d ? ', ' : ''), 'ink'], ...(d ? [[`${xcMonth(d[0])} ${d[1]}, ${d[2]}`, 'gold', 1]] : [])] }; }
+  return { line: [[cap(xcShort(t, names)), 'ink']] };
+}
+const xcMonth = a => ({ Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', Jun: 'June', Jul: 'July', Aug: 'August', Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December' })[a] || a;
+function xcStep(t) { // the number the step lands on stands out: "31 is the 11th prime", "the 13th composite is 22"
+  const m = /^(\d+ is the )(\d+\w\w)( .+)$/.exec(t) || /^(.+ )(\d+)()$/.exec(t); return m ? [[cap(m[1]), 'ink'], [m[2], 'num', 1], [m[3], 'ink']] : [[cap(t), 'ink']];
+}
+// links that stand on the same source share one card: [{ key, src, steps, results }]
+function xcGroups(matches, names, date) {
+  const L = [];
+  for (const m of matches) {
+    const H = m.sc?.hits || [], id = h => h.t + '|' + (h.chain || []).join(); if (!H.length) continue;
+    const res = xcResult(m.e.t, names), old = L.find(c => H.some(h => id(h) === c.key));
+    if (old) { if (old.results.length < 3 && !old.results.some(r => String(r) === String(res))) old.results.push(res); continue; }
+    L.push({ key: id(H[0]), src: xcSource(H[0].t, names, date), steps: (H[0].chain || []).map(xcStep), results: [res] });
+  }
+  return L;
+}
+
+/* ---- drawing, 1600 wide ---- */
+const xcFont = (px, b) => `${b ? 700 : 400} ${px}px Calibri, Carlito, "Instrument Sans", sans-serif`;
+function xcLine(size, parts, h = size + 14) { // one centred line, made smaller when it would not fit
+  return { h, draw(c, y) {
+    const w = k => parts.reduce((s, [t, , b, px]) => { c.font = xcFont((px || size) * k, b); return s + c.measureText(t).width; }, 0), k = Math.min(1, 1440 / w(1)); let x = 800 - w(k) / 2;
+    c.textAlign = 'left'; c.textBaseline = 'alphabetic'; for (const [t, col, b, px] of parts) { c.font = xcFont((px || size) * k, b); c.fillStyle = XC_COL[col]; c.fillText(t, x, y + h - 14); x += c.measureText(t).width; }
+  } };
+}
+function xcWord({ word, n, ciph }) { // every letter over its value, each word's sum, the total
+  const [key, col] = XC_CIPH[ciph], ws = word.split(' ').map(w => ({ sum: GE.gem(w, key), L: (w.match(/\d+|\D/g) || []).map(ch => [ch, /\d/.test(ch) ? +ch : GE.gem(ch, key) || '']) }));
+  return { h: 180, draw(c, y) {
+    const mw = (t, px, b) => { c.font = xcFont(px, b); return c.measureText(String(t)).width; };
+    const size = k => { const L = ws.map(w => w.L.map(([ch, v]) => Math.max(46 * k, mw(ch, 44 * k, 1) + 14 * k, mw(v, 42 * k) + 16 * k))), S = ws.map(w => ws.length > 1 ? mw(w.sum, 56 * k) + 26 * k : 0), E = mw(n, 84 * k, 1) + 44 * k; return { L, S, E, full: L.flat().reduce((a, b) => a + b, 0) + S.reduce((a, b) => a + b, 0) + E + 16 * k * ws.length }; };
+    let k = 1, z = size(1); while (z.full > 1440 && k > .3) z = size(k -= .02);
+    const put = (t, px, b, colr, x, yy, base = 'alphabetic') => { c.font = xcFont(px * k, b); c.fillStyle = colr; c.textAlign = 'center'; c.textBaseline = base; c.fillText(String(t), x, yy); };
+    let x = 800 - z.full / 2; const h = 108 * k; c.fillStyle = XC_COL.cell2; c.fillRect(x, y, z.full, h);
+    ws.forEach((w, i) => {
+      const ww = z.L[i].reduce((a, b) => a + b, 0) + 16 * k; c.fillStyle = XC_COL.cell; c.fillRect(x, y, ww, h); x += 8 * k;
+      w.L.forEach(([ch, v], j) => { const lw = z.L[i][j]; put(ch, 44, 1, XC_COL.let, x + lw / 2, y + 46 * k); put(v, 42, 0, XC_COL.ink, x + lw / 2, y + 94 * k); x += lw; });
+      x += 8 * k; if (z.S[i]) { put(w.sum, 56, 0, col, x + z.S[i] / 2, y + h / 2, 'middle'); x += z.S[i]; }
+    });
+    c.fillStyle = XC_COL.cell; c.fillRect(x, y, z.E, h); put(n, 84, 1, col, x + z.E / 2, y + h / 2, 'middle');
+    k = 1; put(ciph.replace('Rev ', 'Reverse '), 44, 1, col, 800, y + h + 42);
+  } };
+}
+function xcBlocks(g) {
+  const s = g.src, top = s.word ? [xcWord(s)] : s.span ? [xcLine(44, s.top), xcLine(92, s.span.flatMap(([n, u], i) => [[n, 'num', 1], [` ${u}${i < s.span.length - 1 ? ',  ' : ''}`, 'ink', 0, 50]]))] : [xcLine(44, s.line)];
+  return [...top, ...g.steps.map(p => xcLine(44, p)), ...g.results.map(r => xcLine(50, r))];
+}
+function xcDraw(cards) {
+  const gap = 26, hs = cards.map(b => b.reduce((s, x) => s + x.h, 0) + 14 * (b.length - 1) + 52), cv = document.createElement('canvas'); cv.width = 1600; cv.height = Math.round(hs.reduce((a, b) => a + b, 0) + gap * (cards.length + 1));
+  const c = cv.getContext('2d'); c.fillStyle = XC_COL.page; c.fillRect(0, 0, cv.width, cv.height); let y = gap;
+  cards.forEach((b, i) => {
+    c.beginPath(); c.roundRect(gap + 2, y + 2, 1600 - 2 * gap - 4, hs[i] - 4, 24); c.fillStyle = XC_COL.card; c.fill(); c.lineWidth = 4; c.strokeStyle = XC_COL.edge; c.stroke();
+    let yy = y + 26; for (const x of b) { x.draw(c, yy); yy += x.h + 14; } y += hs[i] + gap;
+  });
+  return cv;
+}
+
+/* ---- the view in the tools menu ---- */
+function xcRead({ g, X }) {
+  const name = sd => { const n = g[sd].name, f = teamFind(n, g.sport); return [n, !isFootball(g.sport) && f?.t[1] ? f.t[1].split(',')[0].trim() : n]; };
+  const h = name('home'), a = name('away'), o = X.lean || X.ranked[0], d = new Date(g.date + 'T12:00'), day = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+  const L = xcGroups(mShow(X.outcomes[o].matches || []).filter(m => mPts(m) > 0), [h, a], day).slice(0, 8);
+  return { L, head: [xcLine(84, [[`${h[1]} vs ${a[1]}`, 'ink', 1]]), xcLine(56, [[o === 'draw' ? 'Draw' : `${(o === 'home' ? h : a)[1]} Win`, 'gold', 1]])],
+    title: `${XC_ICON[g.sport] || '⚽'} ${h[0]} vs ${a[0]} | ${day}, ${d.getFullYear()}` };
+}
+const uncap = s => s.charAt(0).toLowerCase() + s.slice(1);
+const xcSay = c => { const s = c.src; return `${s.word ? `${s.word} = ${s.n}` : s.span ? `${s.span.map(p => p.join(' ')).join(', ')} ${uncap(s.top[0][0]).replace(/, $/, '')}` : s.line.map(p => p[0]).join('')}: ${c.results.map(r => r.map(p => p[0]).join('')).join(', ')}`; };
+function xcView(el, src) {
+  XC.src = src; const { L, title } = xcRead(src); XC.off = new Set(L.slice(4).map((c, i) => i + 4));
+  el.innerHTML = `<div class="tm-scroll tm-pad xc"><p class="tm-note">Title for the post</p><p class="xc-title">${esc(title)}</p>
+    <div class="xc-in"><img id="xcImg" alt="${esc(title)}"><div><p class="tm-note">Hold the picture, or right-click it, to save it. Choose what goes on it:</p>
+    ${L.map((c, i) => `<label class="xc-l"><input type="checkbox" data-xc="${i}"${XC.off.has(i) ? '' : ' checked'}><span>${esc(xcSay(c))}</span></label>`).join('')}</div></div></div>`;
+  el.querySelector('.xc').addEventListener('change', e => { const i = e.target.dataset.xc; if (i == null) return; e.target.checked ? XC.off.delete(+i) : XC.off.add(+i); xcPaint(); });
+  xcPaint();
+}
+async function xcPaint() {
+  const src = XC.src, n = ++XC.n; try { await Promise.all([document.fonts.load('400 50px "Instrument Sans"'), document.fonts.load('700 50px "Instrument Sans"')]); } catch (e) {}
+  if (n !== XC.n || !$('xcImg')) return; const { L, head } = xcRead(src);
+  xcDraw([head, ...L.filter((c, i) => !XC.off.has(i)).map(xcBlocks)]).toBlob(b => { const im = $('xcImg'); if (!im || !b || n !== XC.n) return; if (XC.url) URL.revokeObjectURL(XC.url); im.src = XC.url = URL.createObjectURL(b); }, 'image/png');
+}
+function xcOpen(g, X) { if (!$('lkMenu')?.open) tmToggle(); tmShow('card', { g, X }); }
+
+/* ---- the private link ---- */
+async function xcUnlock() {
+  const m = /^#card\/([\w-]+)$/.exec(location.hash); let k = m?.[1]; try { k ||= localStorage.getItem(XC_LS); } catch (e) {} if (!k || !crypto.subtle) return;
+  const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(k)))].map(b => b.toString(16).padStart(2, '0')).join(''); if (h !== XC_HASH) return;
+  XC.on = true; if (m) { try { localStorage.setItem(XC_LS, k); } catch (e) {} history.replaceState(null, '', '#today'); showView(); toast('X cards are on in this browser'); }
+  if (view === 'today') dkMain();
+}
+BOOT.push(xcUnlock); addEventListener('hashchange', () => { if (location.hash.startsWith('#card/')) xcUnlock(); });
+;
 /* js/app/tools-menu.js */
 /* ---------- Tools menu (hidden): Left Shift three times opens it, three times again closes it ----------
    Choose a tool with a button: Links (link-menu.js), Why this pick, What if, Repeated codes, Tonight's board.
@@ -15940,7 +16109,9 @@ const TM_TOOLS = [
   ['whatif', 'What if', 'Switch sources off and see the pick move'],
   ['codes', 'Repeated codes', 'One code behind several links'],
   ['cosmos', 'Cosmos', 'Watch how the pick is made, step by step'],
+  ['card', 'X card', 'This match as a picture for a post'],
   ['board', 'Tonight’s board', 'The day’s games in one table']];
+const tmTools = () => TM_TOOLS.filter(t => t[0] !== 'card' || XC.on); // the X card shows only in the owner's browser (x-card.js)
 let TM = { view: 'home', off: new Set(), day: '', lg: 'all', sort: 'time', dir: 1 }, tmGen = 0, tmMatch = null;
 const tmHas = () => !!(R && !decNow().error && decNow().outs && ready());
 const tmN = v => (Math.round(v * 10) / 10).toFixed(1), tmPlural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -16067,13 +16238,13 @@ function tmFillBoard() { // the strongest link of each game's closest result, on
 }
 
 /* ---- the menu ---- */
-function tmShow(v) {
+function tmShow(v, src) {
   const d = $('lkMenu'), t = TM_TOOLS.find(x => x[0] === v), el = d.querySelector('.tm-body'), has = tmHas(); tmGen++; TM.view = v; d.classList.toggle('tm-full', v === 'cosmos');
   if (has && tmMatch !== S.game) { tmMatch = S.game; TM.off.clear(); } // another match: What if starts from everything on
-  d.querySelector('.lm-top').innerHTML = `<h2 tabindex="-1">${t ? t[1] : 'Tools'}</h2>${v === 'board' || !has ? '' : `<p>${esc(nm('home'))} vs ${esc(nm('away'))}${R.saved && ['why', 'whatif', 'cosmos'].includes(v) ? '. Worked out with today’s rules; the saved pick stays as it was' : ''}</p>`}`;
+  d.querySelector('.lm-top').innerHTML = `<h2 tabindex="-1">${t ? t[1] : 'Tools'}</h2>${v === 'board' || v === 'card' || !has ? '' : `<p>${esc(nm('home'))} vs ${esc(nm('away'))}${R.saved && ['why', 'whatif', 'cosmos'].includes(v) ? '. Worked out with today’s rules; the saved pick stays as it was' : ''}</p>`}`;
   d.querySelector('[data-tm-home]').hidden = !t;
-  if (!t) el.innerHTML = `<div class="tm-scroll"><div class="tm-grid">${TM_TOOLS.map(([k, l, s]) => `<button type="button" data-tm="${k}"${has || k === 'board' ? '' : ' disabled'}><b>${l}</b><span>${has || k === 'board' ? s : 'Open a match first'}</span></button>`).join('')}</div></div>`;
-  else if (v === 'links') lmView(el); else if (v === 'why') tmWhy(el); else if (v === 'whatif') tmWhatIf(el); else if (v === 'codes') tmCodesView(el); else if (v === 'cosmos') csView(el); else { tmBoard(el); tmFillBoard(); }
+  if (!t) el.innerHTML = `<div class="tm-scroll"><div class="tm-grid">${tmTools().map(([k, l, s]) => `<button type="button" data-tm="${k}"${has || k === 'board' ? '' : ' disabled'}><b>${l}</b><span>${has || k === 'board' ? s : 'Open a match first'}</span></button>`).join('')}</div></div>`;
+  else if (v === 'links') lmView(el); else if (v === 'why') tmWhy(el); else if (v === 'whatif') tmWhatIf(el); else if (v === 'codes') tmCodesView(el); else if (v === 'cosmos') csView(el); else if (v === 'card') xcView(el, src || { g: S.game, X: R }); else { tmBoard(el); tmFillBoard(); }
   (v === 'cosmos' ? d.querySelector('[data-cs="1"]') : t ? d.querySelector('.lm-top h2') : d.querySelector('.tm-grid button:not(:disabled)'))?.focus({ preventScroll: true });
 }
 function tmClick(e) {
@@ -17082,7 +17253,7 @@ function dkMain() {
   const outs = X?.outs || pk?.F.outs || ['home', 'away'], proj = o => X ? X.outcomes[o].proj : pk?.F.proj[o], top = X ? X.lean || X.ranked[0] : pk?.top, lean = X ? X.lean : pk && !mixedOf(pk.F) ? pk.top : null;
   pickInk(X || (pk && { outs, lean, ranked: [top] }));
   const pct = o => proj(o) == null ? '' : `<b class="num" style="color:var(--${o})">${pc(proj(o))}</b>`;
-  const tm = sd => `<div class="dk-tm">${todayLogo(sp, g[sd].name, 'dk-logo')}<div><span>${esc(g[sd].name)}${tiredMark(g, sd)}</span>${pct(sd)}</div></div>`;
+  const tm = sd => `<div class="dk-tm">${todayLogo(sp, g[sd].name, 'dk-logo')}<div><span>${teamA(g[sd].name, sp)}${tiredMark(g, sd)}</span>${pct(sd)}</div></div>`;
   const mid = r ? `<span>${esc(r.txt)}</span><b class="num">${r.hs}–${r.as}</b>` : `<span>${todayDay(x.t)}</span><b class="num">${todayTime(x.t)}</b>`;
   const order = ['home', 'draw', 'away'].filter(o => outs.includes(o)), name = o => o === 'draw' ? 'Draw' : g[o].name;
   const bar = proj('home') == null ? '' : `<div class="dk-bar" role="img" aria-label="${esc(order.map(o => `${name(o)} ${pc(proj(o))}`).join(', '))}">${order.map(o => `<i style="flex:${proj(o)};background:var(--${o})"></i>`).join('')}</div>${outs.includes('draw') ? `<p class="dk-draw">Draw ${pc(proj('draw'))}</p>` : ''}`;
@@ -17103,7 +17274,7 @@ function dkMain() {
       <aside class="dk-p">${c.stat ? `<h3>${sp === 'nba' ? 'Top scorer' : 'Likely scorer'}</h3>${s ? `<button type="button" class="dk-sc" data-dk-pl="${esc(s.name)}">${esc(s.name)}</button><p>${esc(g[s.side]?.name || '')}</p>` : '<p>No clear pick</p>'}` : ''}
         ${kv.length ? `<dl>${kv.map(([k, v]) => `<div><dt>${k}</dt><dd class="num">${v}</dd></div>`).join('')}</dl>` : ''}
         ${A ? `<h3>For ${esc(name(opp))}</h3><ul class="dk-l">${A}</ul>` : ''}
-        <button type="button" class="pri dk-cta" data-dk-go="story">Read the full story</button></aside>
+        <button type="button" class="pri dk-cta" data-dk-go="story">Read the full story</button>${XC.on ? '<button type="button" class="dk-cta" data-dk-go="card">X card</button>' : ''}</aside>
       ${H || W ? `<section class="dk-p dk-w">${H}${W}</section>` : ''}`;
   });
 }
@@ -17143,7 +17314,7 @@ document.addEventListener('toggle', e => { if (e.target.id === 'dkMore' && e.tar
 document.addEventListener('click', e => {
   const t = e.target, box = $('dkRes'); if (box && !t.closest('.dk-find')) box.hidden = true;
   const lg = t.closest('[data-dk-lg]'); if (lg) { DK.lg = lg.dataset.dkLg; $('dkStrip').scrollLeft = 0; return dkStrip(todayGames().list); }
-  const go = t.closest('[data-dk-go]'); if (go) { const w = go.dataset.dkGo; vDrawn.prediction = null; dkOpenMatch('decode'); return setTimeout(() => ptGo(w), 60); }
+  const go = t.closest('[data-dk-go]'); if (go) { const w = go.dataset.dkGo; if (w === 'card') return DK.X && xcOpen(DK.g, DK.X); vDrawn.prediction = null; dkOpenMatch('decode'); return setTimeout(() => ptGo(w), 60); }
   const n = t.closest('[data-dk-n]'); if (n) { nfQ = n.dataset.dkN; vDrawn.prediction = null; box.hidden = true; dkOpenMatch('decode'); return setTimeout(() => $('nfIn')?.scrollIntoView({ block: 'center' }), 60); }
   const pl = t.closest('[data-dk-pl]'); if (pl) { dkOpenMatch('players'); return setTimeout(() => openPlayer(pl.dataset.dkPl), 60); }
   const c = t.closest('[data-today]'); if (!c) return; if (box) box.hidden = true;

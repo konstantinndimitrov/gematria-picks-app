@@ -53,7 +53,7 @@ function renderNumbers() {
 }
 document.addEventListener('click', e => { // the rest of one number's matches, without closing what is open
   const b = e.target.closest('[data-nb-all]'); if (!b) return; const n = +b.dataset.nbAll, d = b.closest('.nb'), all = missReads($('numBody')); if (!all) return;
-  NUM.all.add(n); const s = numStats(NUM.sport === 'all' ? all : all.filter(x => sectionOf(x.g.sport) === NUM.sport)).find(x => x.n === n);
+  NUM.all.add(n); const T = view === 'league' && teamOfHash(), s = numStats(T ? teamGames(all, T) : NUM.sport === 'all' ? all : all.filter(x => sectionOf(x.g.sport) === NUM.sport)).find(x => x.n === n);
   d.outerHTML = numRow(s).replace('<details class="nb"', '<details class="nb" open');
 });
 document.addEventListener('click', e => { const b = e.target.closest('[data-nb]'); if (!b) return; NUM.sport = b.dataset.nb; renderNumbers(); });
