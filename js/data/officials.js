@@ -54,6 +54,7 @@ const OFFICIALS = {
 "florida-panthers-nashville-predators-2026-12-28": [["Frederick L'Ecuyer", "Referee", 17], ["Jake Brenk", "Referee", 26], ["Ben O'Quinn", "Linesman", 91], ["Jeremy Faucher", "Linesman", 97]],
 "florida-panthers-st-louis-blues-2026-12-21": [["Francois St-Laurent", "Referee", 8], ["Gord Dwyer", "Referee", 19], ["Julien Fournier", "Linesman", 56], ["Kilian McNamara", "Linesman", 93]],
 "florida-panthers-tampa-bay-lightning-2026-12-26": [["Jean Hebert", "Referee", 15], ["Thomas John Luxmore", "Referee", 21], ["Julien Fournier", "Linesman", 56], ["Kilian McNamara", "Linesman", 93]],
+"los-angeles-kings-toronto-maple-leafs-2026-12-30": [["Cody Beach", "Referee", 12], ["Tom Chmielewski", "Referee", 18], ["Caleb Apperson", "Linesman", 77], ["Travis Toomey", "Linesman", 90]],
 "los-angeles-kings-utah-mammoth-2026-12-26": [["Trevor Hanson", "Referee", 14], ["Brandon Schrader", "Referee", 34], ["Ryan Gibbons", "Linesman", 58], ["Brandon Gawryletz", "Linesman", 64]],
 "los-angeles-kings-vancouver-canucks-2026-12-12": [["Wes McCauley", "Referee", 4], ["Brandon Schrader", "Referee", 34], ["Travis Gawryletz", "Linesman", 67], ["Joe Mahon", "Linesman", 89]],
 "minnesota-wild-anaheim-ducks-2026-12-18": [["Furman South", "Referee", 13], ["Jake Brenk", "Referee", 26], ["Devin Berg", "Linesman", 87], ["Dan Kelly", "Linesman", 98]],
