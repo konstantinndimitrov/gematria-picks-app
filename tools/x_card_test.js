@@ -10,7 +10,9 @@ assert.equal(res('Ottawa Senators (all-time) can stay on 211 OT losses'), 'Senat
 assert.equal(res('San Antonio Spurs can lose 12 in a row'), 'Spurs can lose |12 in a row');
 assert.deepEqual(xcSource('"Sens" = 12 (Reduction)', N), { word: 'Sens', n: 12, ciph: 'Reduction' });
 const s = xcSource("1 week, 6 days since San Antonio Spurs's last loss (Fri Dec 18 2026 → Thu Dec 31 2026)", N);
-assert.equal(txt(s.top), "Since the Spurs' last loss, |December 18, 2026"); assert.deepEqual(s.span, [['1', 'week'], ['6', 'days']]);
+assert.equal(txt(s.top), "Spurs' last loss, |December 18, 2026"); // the user wants no "Since the"
+assert.equal(txt(xcSource("70 days since San Antonio Spurs's last win vs Ottawa Senators (Thu Oct 22 2026 → Thu Dec 31 2026)", N).top), "Spurs' last win vs the Senators, |October 22, 2026");
+assert.equal(txt(xcSource('93 days since the season started (Tue Sep 29 2026 → Thu Dec 31 2026)', N).top), 'Season started, |September 29, 2026'); assert.deepEqual(s.span, [['1', 'week'], ['6', 'days']]);
 assert.equal(txt(xcSource("exactly 2 months before Al Roe's birthday (Fri Nov 27 2026 → Wed Jan 27 2027)", N).top), "Before Al Roe's birthday, |January 27, 2027");
 assert.equal(txt(xcSource('15 date numerology: 1+2 + 3+1 + 2+6', N, 'December 31').line), 'December 31: |1+2 + 3+1 + 2+6 = |15');
 assert.equal(txt(xcStep('31 is the 11th prime')), '31 is the |11th| prime'); assert.equal(txt(xcStep('the 13th composite is 22')), 'The 13th composite is |22|');
