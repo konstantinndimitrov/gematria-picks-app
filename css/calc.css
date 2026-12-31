@@ -1,8 +1,8 @@
 /* ===== Calculator: gematria + astronumeric ===== */
 #v-calc{--cc:hsl(var(--h,262) 82% 74%);--ccs:hsl(var(--h,262) 80% 70% / .13);--ccl:hsl(var(--h,262) 80% 70% / .45)}
-:root[data-theme=light] #v-calc{--cc:hsl(var(--h,262) 62% 38%);--ccs:hsl(var(--h,262) 70% 45% / .09);--ccl:hsl(var(--h,262) 60% 40% / .4)}
+
 #v-calc [style*="--h"]{--cc:hsl(var(--h) 82% 74%);--ccs:hsl(var(--h) 80% 70% / .13);--ccl:hsl(var(--h) 80% 70% / .45)}
-:root[data-theme=light] #v-calc [style*="--h"]{--cc:hsl(var(--h) 62% 38%);--ccs:hsl(var(--h) 70% 45% / .09);--ccl:hsl(var(--h) 60% 40% / .4)}
+
 #v-calc button{font:inherit}
 .cx-tabs{margin-bottom:var(--s5)}
 .cx-note{color:var(--ink-3);font-size:var(--t-12);margin:var(--s2) 0}

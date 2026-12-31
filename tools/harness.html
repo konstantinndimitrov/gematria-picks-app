@@ -46,9 +46,9 @@ const JOBS = {
     for (let i = 0; i < G.length; i++) { out.push(read(G[i])); if (i % 500 === 0) await wait(0); }
     return { signs: out };
   },
-  // every page opens in one theme (dark or light) without an error, and a game shows the same pick on its card, in Setup and on Decode
+  // every page opens without an error, and a game shows the same pick on its card, in Setup and on Decode
   async site() {
-    localStorage.setItem('gp-theme', q.theme); const w = await open_('../index.html#today'), bad = [], E = s => w.eval(s);
+    const w = await open_('../index.html#today'), bad = [], E = s => w.eval(s);
     for (let i = 0; i < 240 && E('(typeof myBusy !== "undefined" && !!myBusy) || (typeof seedBusy !== "undefined" && seedBusy)'); i++) await wait(500);
     await wait(500);
     const pages = E('VIEWS'), seen = [];
@@ -72,7 +72,7 @@ const JOBS = {
       if (!same(c, d)) bad.push(`${id}: card says ${c}, Decode says ${d}`); if (!same(c, s)) bad.push(`${id}: card says ${c}, Setup says ${s}`);
     }
     if (w.__errs.length && !bad.length) bad.push(...w.__errs);
-    return { theme: q.theme, pages: seen.length, games: games.length, bad: [...new Set(bad)] };
+    return { pages: seen.length, games: games.length, bad: [...new Set(bad)] };
   }
 };
 JOBS[q.job]().then(post, e => post({ error: String(e && e.stack || e) }));

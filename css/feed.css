@@ -47,4 +47,4 @@
 .pc-list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r3)}
 .pc-list i{font-style:normal;font-weight:600;color:var(--ink-3)}.pc-list .ok i{color:#3fb27f}.pc-list .no i,.pc-list .bad{color:#e5736b}
 .pc-list b{display:block;overflow-wrap:anywhere}.pc-list span,.pc-list small{display:block;font-size:13px;color:var(--ink-2);margin-top:3px}.pc-list small{color:var(--ink-3)}
-:root[data-theme=light] .pc-list .ok i{color:#1d7a43}:root[data-theme=light] :is(.pc-list .no i,.pc-list .bad){color:#b3261e}
+

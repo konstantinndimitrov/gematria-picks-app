@@ -14568,7 +14568,7 @@ $('evBody').addEventListener('click', e => {
 /* ---------- settings ---------- */
 let setAdv = false;
 function renderSettings() {
-  const st = S.set, theme = document.documentElement.dataset.theme;
+  const st = S.set;
   // one row = short name + one short line + a switch
   const tg = (attr, on, name, hint) => `<label class="tg"><span class="tg-t"><b>${name}</b>${hint ? `<small>${hint}</small>` : ''}</span><input type="checkbox" role="switch" ${attr}${on ? ' checked' : ''}><i class="tg-sw" aria-hidden="true"></i></label>`;
   const flag = (k, name, hint) => tg(`data-flag="${k}"`, st[k], name, hint);
@@ -14580,9 +14580,7 @@ function renderSettings() {
   ${group('ciphers', 'Ciphers', `<div class="cchips">${Object.entries(GE.CIPHERS).map(([k, x]) => `<label class="cchip"><input type="checkbox" data-cip="${k}"${st.ciphers[k] ? ' checked' : ''}><span>${x.name}</span></label>`).join('')}</div>
     <div class="fld-row">${num('satMin', 'Satanic ciphers count from', st.satMin ?? 300, 1, 0)}</div>`)}
   ${typeof sndSettingsHTML === 'function' ? sndSettingsHTML() : ''}
-  ${group('data', 'Data', `<div class="fld-row">
-      <label class="fld"><span>Theme</span><select data-sact="theme"><option value="dark"${theme === 'dark' ? ' selected' : ''}>Dark</option><option value="light"${theme === 'light' ? ' selected' : ''}>Light</option></select></label></div>
-    <div class="set-btns"><button data-sact="backup">Download backup</button><button data-sact="restore">Load backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden><button data-sact="reset" class="${resetArmed ? 'warn' : ''}">${resetArmed ? 'Press again to reset' : 'Reset to defaults'}</button></div>
+  ${group('data', 'Data', `<div class="set-btns"><button data-sact="backup">Download backup</button><button data-sact="restore">Load backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden><button data-sact="reset" class="${resetArmed ? 'warn' : ''}">${resetArmed ? 'Press again to reset' : 'Reset to defaults'}</button></div>
     <p class="small muted set-note">Saved in this browser after every change. Use a backup to move to another device. Reset keeps your picks, matches and seasons.</p>`)}
   <details class="set-adv" id="setAdv"${setAdv ? ' open' : ''}><summary><b>Advanced</b><small>How the decode counts</small></summary>
   ${group('players', 'Players', flags([
@@ -14658,7 +14656,7 @@ $('setBody').addEventListener('click', e => {
     S.set = { ...clone(DEF_SET), ...keep }; persist(); run(); renderSettings(); toast('Settings reset');
   }
 });
-$('setBody').addEventListener('change', e => { const t = e.target; if (t.dataset.sact === 'theme') setTheme(t.value);
+$('setBody').addEventListener('change', e => { const t = e.target;
   if (t.id === 'restoreFile' && t.files[0]) {
     t.files[0].text().then(txt => {
       const o = JSON.parse(txt); if (o.format !== 'gematria-picks-backup' || !o.set) throw new Error('not a backup');
@@ -15090,9 +15088,8 @@ function renderFeed() {
   renderPostCheck();
   const list = feedList(), P = feedPosts(), el = $('feedBody'); if (!el) return;
   if (feedSel !== 'all' && !list.includes(feedSel)) feedSel = 'all';
-  const dark = document.documentElement.dataset.theme !== 'light';
   const shown = feedSel === 'all' ? list : [feedSel], total = list.reduce((n, h) => n + (P[h] || []).length, 0);
-  const post = (h, id) => `<div class="feed-post" data-feed-post="${id}"><blockquote class="twitter-tweet" data-theme="${dark ? 'dark' : 'light'}" data-dnt="true" data-conversation="none"><a href="https://twitter.com/${encodeURIComponent(h)}/status/${id}">Loading post…</a></blockquote>
+  const post = (h, id) => `<div class="feed-post" data-feed-post="${id}"><blockquote class="twitter-tweet" data-theme="dark" data-dnt="true" data-conversation="none"><a href="https://twitter.com/${encodeURIComponent(h)}/status/${id}">Loading post…</a></blockquote>
     <div class="feed-post-foot"><a href="https://x.com/${encodeURIComponent(h)}/status/${id}" target="_blank" rel="noopener">Open on X ↗</a><button type="button" class="feed-rm" data-feed-rm="${esc(h)}|${id}">Remove</button></div></div>`;
   el.innerHTML = `<div class="card feed-top"><form class="feed-add" data-feed-add><label class="fld"><span>Add an account or paste a post link</span><div class="feed-in"><input name="h" placeholder="@handle or x.com/…/status/…" maxlength="200" autocomplete="off" spellcheck="false"></div></label><button type="submit">Add</button></form>
     ${list.length ? `<div class="feed-acc" role="group" aria-label="Accounts"><button type="button" data-feed-sel="all" class="${feedSel === 'all' ? 'on' : ''}">All</button>${list.map(h => `<span class="feed-chip${feedSel === h ? ' on' : ''}"><button type="button" data-feed-sel="${esc(h)}">@${esc(h)}</button><button type="button" class="feed-x" data-feed-del="${esc(h)}" aria-label="Remove @${esc(h)} and its posts">×</button></span>`).join('')}</div>` : ''}</div>
@@ -15852,12 +15849,12 @@ function renderCtx() {
   const el = $('ctx'); if (!el) return;
   el.innerHTML = ready() ? `<b>${esc(nm('home'))} vs ${esc(nm('away'))}</b><span>${esc(kickLabel(S.game))}</span>` : '<b>No match loaded</b><span>Load a match file or pick two teams</span>';
 }
-// Decode and Players are drawn from the decode (R), your settings and the theme: when none changed since the page was
+// Decode and Players are drawn from the decode (R) and your settings: when neither changed since the page was
 // last drawn, switching back just shows it again instead of rebuilding it
 const vDrawn = {};
-const vKey = () => R ? [R.__vid || Object.defineProperty(R, '__vid', { value: Math.random().toString(36).slice(2) }).__vid, mySig(), document.documentElement.dataset.theme].join('|') : '';
-// Setup edits change the page in place, so it only needs rebuilding when another match is loaded or settings/theme change
-const vKeyS = () => [S.game && (S.game.__vid || Object.defineProperty(S.game, '__vid', { value: Math.random().toString(36).slice(2) }).__vid), mySig(), document.documentElement.dataset.theme].join('|');
+const vKey = () => R ? [R.__vid || Object.defineProperty(R, '__vid', { value: Math.random().toString(36).slice(2) }).__vid, mySig()].join('|') : '';
+// Setup edits change the page in place, so it only needs rebuilding when another match is loaded or settings change
+const vKeyS = () => [S.game && (S.game.__vid || Object.defineProperty(S.game, '__vid', { value: Math.random().toString(36).slice(2) }).__vid), mySig()].join('|');
 function showView() {
   const h = location.hash.slice(1).split('/')[0], prev = view;
   let v = ALIAS[h] || h;
@@ -15878,15 +15875,6 @@ function showView() {
   if (prev !== view) window.scrollTo(0, 0);
   const vEl = $('v-' + view); if (!motionOff() && prev !== view) { vEl.classList.remove('enter'); requestAnimationFrame(() => vEl.classList.add('enter')); } // no forced layout: the fade starts on the next frame
 }
-function setTheme(t) {
-  const th = t === 'light' ? 'light' : 'dark'; document.documentElement.dataset.theme = th;
-  for (const i of document.querySelectorAll('img[src*="/teamlogos/"]')) if (!i.closest('.tc-mono') && !i.src.includes('/soccer/')) { const u = i.src.replace(/\/500(-dark)?\//, th === 'light' ? '/500/' : '/500-dark/'); if (u !== i.src) i.src = u; }
-  try { localStorage.setItem('gp-theme', th); } catch (e) {}
-  const b = $('themeBtn'); if (b) b.setAttribute('aria-label', th === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  if (webData) { webDrawn = ''; drawWeb(); }
-}
-$('themeBtn').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
-setTheme(document.documentElement.dataset.theme);
 document.addEventListener('click', e => { const u = e.target.closest('[data-act="upload"]'); if (u && !u.closest('#setupBody')) $('fileIn').click(); });
 window.addEventListener('hashchange', showView);
 function renderAllViews() { run(); showView(); }
@@ -18001,8 +17989,8 @@ const sndMusicSync = () => { if (SND.on && SND.musicK !== 'none') { if (SND.play
 
 /* ---- the speaker button ---- */
 function sndButton() {
-  let b = $('soundBtn'); const theme = $('themeBtn'); if (!theme) return;
-  if (!b) { b = document.createElement('button'); b.className = 'iconbtn'; b.id = 'soundBtn'; b.type = 'button'; theme.before(b); b.addEventListener('click', () => sndSet(!SND.on)); }
+  let b = $('soundBtn'); const at = $('sportSw'); if (!at) return;
+  if (!b) { b = document.createElement('button'); b.className = 'iconbtn'; b.id = 'soundBtn'; b.type = 'button'; at.after(b); b.addEventListener('click', () => sndSet(!SND.on)); }
   b.setAttribute('aria-pressed', SND.on); b.setAttribute('aria-label', SND.on ? 'Turn sound off' : 'Turn sound on');
   b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/>${SND.on ? '<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>' : '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
 }

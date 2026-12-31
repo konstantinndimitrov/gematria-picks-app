@@ -14,7 +14,6 @@
 .st-h{border-bottom:0!important;position:relative;padding:var(--s5) var(--s5) var(--s5)!important;margin-bottom:var(--s5)!important;border-radius:var(--r3);
   background:var(--glass);border:1px solid var(--edge)}
 
-
 /* ---- Links ---- */
 .lk-cols{gap:var(--s4)!important}
 .lk-col{padding:var(--s3);border-radius:var(--r3);background:var(--glass);border:1px solid color-mix(in srgb,var(--c) 26%,var(--line))}
@@ -46,8 +45,6 @@
 .find .num .nb,.conn>.num .nb{width:44px;height:44px;border-radius:50%;font-size:14px !important}
 .tag{border-radius:var(--r2)!important;padding:1px 8px!important}
 
-/* light theme: glass on white */
-html[data-theme=light] .pane{--glass:color-mix(in srgb,#fff 82%,transparent)}
 @media (max-width:640px){
   .lk{grid-template-columns:40px minmax(0,1fr)!important}.lk-p{grid-column:2;justify-self:start}
   .lk-n .nb{width:36px;height:36px;font-size:13px}

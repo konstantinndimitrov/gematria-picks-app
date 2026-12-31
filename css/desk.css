@@ -228,8 +228,8 @@ html{scrollbar-gutter:stable}
 .nb,.find .num .nb{border-bottom:0}
 @media (hover:hover) and (pointer:fine){.nb:hover{color:var(--ink-2)}button.link:hover{text-decoration:none;color:var(--ink-2)}}
 /* gold is only the pick */
-.tired,html[data-theme=light] .tired,.ncr{color:var(--ink-2)}
-.dx-flag,.dx-flag.warn,.dx-flag.mixed,html[data-theme=light] .dx-flag.mixed{padding:0;border:0;background:none;color:var(--ink-2)}
+.tired,.ncr{color:var(--ink-2)}
+.dx-flag,.dx-flag.warn,.dx-flag.mixed{padding:0;border:0;background:none;color:var(--ink-2)}
 /* panels are told apart by their fill, not an outline */
 .ms-card,.ms-warn,.sg,.sg-row,.lv-card.is-on{border-color:transparent}
 .tag.ms-bad,.tag.ms-ok{border-color:transparent;background:var(--bg-2);color:var(--ink-2);font-weight:500}
