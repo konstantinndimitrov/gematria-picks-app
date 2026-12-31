@@ -6613,6 +6613,50 @@ const OFFICIAL = {
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:30:00.000Z"
  },
+ "new-orleans-pelicans-los-angeles-lakers-2026-12-31": {
+  "v": 10,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New Orleans Pelicans win",
+   "away": "Los Angeles Lakers win"
+  },
+  "proj": {
+   "home": 0.892,
+   "away": 0.108
+  },
+  "gap": 10,
+  "z": {
+   "home": 4.021,
+   "away": -1.262
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "datec",
+    "bday",
+    "teamdate",
+    "chain",
+    "club"
+   ],
+   "away": [
+    "name",
+    "num",
+    "age",
+    "season"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-31T03:01:22Z",
+  "kick": "2027-01-01T01:00:00.000Z"
+ },
  "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23": {
   "outs": [
    "home",

@@ -314,7 +314,9 @@ const TRACK_RESULTS = [
   {"id": "newcastle-nottingham-forest-2026-12-30", "h": 2, "a": 2, "scorers": ["Harvey Barnes", "Liam Delap", "Morgan Gibbs-White"]},
   {"id": "aston-villa-liverpool-2026-12-30", "h": 2, "a": 5, "scorers": ["Pau Torres", "John McGinn", "Trey Nyoni", "Alexis Mac Allister", "Federico Chiesa", "Lewis Koumas", "Florian Wirtz"]},
   {"id": "ipswich-chelsea-2026-12-30", "h": 0, "a": 4, "scorers": ["Moisés Caicedo", "Morgan Rogers", "João Pedro"]},
-  {"id": "new-york-islanders-washington-capitals-2026-12-30", "h": 2, "a": 4, "scorers": ["Emil Heineman", "Jean-Gabriel Pageau", "Pierre-Luc Dubois", "Alex Tuch", "Aliaksei Protas"]}
+  {"id": "new-york-islanders-washington-capitals-2026-12-30", "h": 2, "a": 4, "scorers": ["Emil Heineman", "Jean-Gabriel Pageau", "Pierre-Luc Dubois", "Alex Tuch", "Aliaksei Protas"]},
+  {"id": "detroit-pistons-new-orleans-pelicans-2026-12-30", "h": 115, "a": 97, "scorers": ["Isaiah Joe", "Bennedict Mathurin"]},
+  {"id": "florida-panthers-buffalo-sabres-2026-12-30", "h": 4, "a": 3, "scorers": ["Uvis Balinskis", "Jiri Kulich", "Jason Polin", "Zach Benson", "Sam Reinhart", "Matthew Tkachuk"]}
 ];
 ;
 /* js/data/strong.js */
@@ -323,7 +325,7 @@ const SW_DATA = {
  "season": {
   "n": 82,
   "k": 63,
-  "games": 637
+  "games": 638
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -1668,7 +1670,7 @@ const MATCH_FACTS = {
 "everton-sunderland-2026-12-26": {"goals": [["41", "away", "Nilson Angulo", 10, null], ["70", "away", "Noah Sadiki", 27, null]]},
 "feyenoord-rotterdam-fc-twente-2026-12-20": {"goals": [["9", "home", "Gjivai Zechiel", 8, null], ["55", "away", "Daouda Weidmann", 8, null], ["65", "away", "Daouda Weidmann", 8, null], ["71", "away", "Younes Taha", 10, null], ["77", "away", "Kristian Hlynsson", 14, null]]},
 "fiorentina-bologna-2026-12-20": {"goals": [["12", "home", "Mateo Pellegrino", 32, null], ["51", "away", "Matteo Darmian", 36, null], ["66", "away", "Roberto Piccoli", 91, null], ["87", "away", "Jens Odgaard", 21, null]]},
-"florida-panthers-buffalo-sabres-2026-12-30": {"no": 638},
+"florida-panthers-buffalo-sabres-2026-12-30": {"no": 638, "goals": [["1 00:23", "home", "Uvis Balinskis", 26, 1], ["1 08:23", "away", "Jiri Kulich", 20, 7], ["1 09:23", "away", "Jason Polin", 41, 2], ["1 15:17", "away", "Zach Benson", 6, 15], ["2 04:44", "home", "Sam Reinhart", 13, 19], ["2 16:55", "home", "Matthew Tkachuk", 19, 11]]},
 "florida-panthers-calgary-flames-2026-12-19": {"no": 568, "goals": [["1 04:18", "home", "Matthew Tkachuk", 19, 9], ["1 15:21", "home", "Carter Verhaeghe", 23, 14], ["1 17:13", "home", "Sam Reinhart", 13, 16], ["2 01:59", "away", "Matvei Gridin", 92, 7], ["2 13:17", "home", "Seth Jones", 3, 7]]},
 "florida-panthers-nashville-predators-2026-12-28": {"no": 621, "goals": [["2 11:35", "away", "Roman Josi", 59, 9], ["2 16:11", "home", "Aleksander Barkov", 16, 5], ["3 01:17", "home", "Niko Mikkola", 77, 4], ["3 11:04", "away", "Jack Drury", 18, 5], ["4 02:44", "home", "Anton Lundell", 15, 11]]},
 "florida-panthers-st-louis-blues-2026-12-21": {"no": 586, "goals": [["1 06:07", "away", "Pavel Buchnevich", 89, 8], ["1 08:13", "home", "Matthew Tkachuk", 19, 10], ["1 16:37", "home", "Gustav Forsling", 42, 4], ["1 18:05", "away", "Dylan Holloway", 81, 13], ["1 19:14", "away", "Jake Neighbours", 63, 10], ["2 08:09", "away", "Jimmy Snuggerud", 21, 21], ["2 13:13", "home", "Sam Reinhart", 13, 17], ["2 19:18", "home", "Aleksander Barkov", 16, 4], ["3 02:06", "home", "Carter Verhaeghe", 23, 15], ["3 05:01", "away", "Robert Thomas", 18, 8], ["3 15:52", "away", "Connor McMichael", 77, 5], ["3 17:56", "away", "Colton Parayko", 55, 5]]},
@@ -8603,6 +8605,50 @@ const OFFICIAL = {
   ],
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:30:00.000Z"
+ },
+ "new-orleans-pelicans-los-angeles-lakers-2026-12-31": {
+  "v": 10,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New Orleans Pelicans win",
+   "away": "Los Angeles Lakers win"
+  },
+  "proj": {
+   "home": 0.892,
+   "away": 0.108
+  },
+  "gap": 10,
+  "z": {
+   "home": 4.021,
+   "away": -1.262
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "datec",
+    "bday",
+    "teamdate",
+    "chain",
+    "club"
+   ],
+   "away": [
+    "name",
+    "num",
+    "age",
+    "season"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-31T03:01:22Z",
+  "kick": "2027-01-01T01:00:00.000Z"
  },
  "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23": {
   "outs": [
@@ -17066,6 +17112,8 @@ const NUMBER_LEARN = [
 ["2026-12-29",3,[13,19,24,32,35],[8,11,12,14,18,21,34,48,52,57,104,113]],
 ["2026-12-29",3,[15,19,84],[10,21,27,40]],
 ["2026-12-29",3,[24,28,42],[11,14,17,23,26,33,36,41,67,108]],
+["2026-12-30",2,[10,13,25,26,45],[12,14,23,115,126]],
+["2026-12-30",2,[12,13,20,27],[11,14,26]],
 ["2026-12-30",2,[9,11,14,19,22,1160],[8,13,16,20,21,107]],
 ["2026-12-30",3,[13,24,1028],[14,16,23,26,35,68,98]],
 ["2026-12-30",3,[14,16,29,31],[9,11,13,22,26,45,58,77,105]],

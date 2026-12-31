@@ -255,5 +255,7 @@ const TRACK_RESULTS = [
   {"id": "newcastle-nottingham-forest-2026-12-30", "h": 2, "a": 2, "scorers": ["Harvey Barnes", "Liam Delap", "Morgan Gibbs-White"]},
   {"id": "aston-villa-liverpool-2026-12-30", "h": 2, "a": 5, "scorers": ["Pau Torres", "John McGinn", "Trey Nyoni", "Alexis Mac Allister", "Federico Chiesa", "Lewis Koumas", "Florian Wirtz"]},
   {"id": "ipswich-chelsea-2026-12-30", "h": 0, "a": 4, "scorers": ["Moisés Caicedo", "Morgan Rogers", "João Pedro"]},
-  {"id": "new-york-islanders-washington-capitals-2026-12-30", "h": 2, "a": 4, "scorers": ["Emil Heineman", "Jean-Gabriel Pageau", "Pierre-Luc Dubois", "Alex Tuch", "Aliaksei Protas"]}
+  {"id": "new-york-islanders-washington-capitals-2026-12-30", "h": 2, "a": 4, "scorers": ["Emil Heineman", "Jean-Gabriel Pageau", "Pierre-Luc Dubois", "Alex Tuch", "Aliaksei Protas"]},
+  {"id": "detroit-pistons-new-orleans-pelicans-2026-12-30", "h": 115, "a": 97, "scorers": ["Isaiah Joe", "Bennedict Mathurin"]},
+  {"id": "florida-panthers-buffalo-sabres-2026-12-30", "h": 4, "a": 3, "scorers": ["Uvis Balinskis", "Jiri Kulich", "Jason Polin", "Zach Benson", "Sam Reinhart", "Matthew Tkachuk"]}
 ];
