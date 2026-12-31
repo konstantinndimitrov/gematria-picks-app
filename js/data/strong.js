@@ -1,9 +1,9 @@
 /* Strong winner (NHL), written by tools/strong.py: p = the home team's share, at = when it was saved (null: worked out later). */
 const SW_DATA = {
  "season": {
-  "n": 82,
-  "k": 63,
-  "games": 640
+  "n": 83,
+  "k": 64,
+  "games": 641
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -77,6 +77,10 @@ const SW_DATA = {
   "calgary-flames-vancouver-canucks-2026-12-26": {
    "p": 0.6216,
    "at": "2026-12-26T00:01:38Z"
+  },
+  "calgary-flames-winnipeg-jets-2026-12-31": {
+   "p": 0.4516,
+   "at": "2026-12-31T06:00:59Z"
   },
   "carolina-hurricanes-boston-bruins-2026-12-13": {
    "p": 0.721,
@@ -158,9 +162,17 @@ const SW_DATA = {
    "p": 0.5502,
    "at": null
   },
+  "columbus-blue-jackets-washington-capitals-2026-12-31": {
+   "p": 0.5327,
+   "at": "2026-12-31T06:00:59Z"
+  },
   "dallas-stars-calgary-flames-2026-12-22": {
    "p": 0.6944,
    "at": "2026-12-22T14:49:49Z"
+  },
+  "dallas-stars-new-york-rangers-2026-12-31": {
+   "p": 0.6141,
+   "at": "2026-12-31T06:00:59Z"
   },
   "dallas-stars-st-louis-blues-2026-12-12": {
    "p": 0.5917,
@@ -169,6 +181,10 @@ const SW_DATA = {
   "dallas-stars-washington-capitals-2026-12-15": {
    "p": 0.5802,
    "at": null
+  },
+  "detroit-red-wings-carolina-hurricanes-2026-12-31": {
+   "p": 0.3192,
+   "at": "2026-12-31T06:00:59Z"
   },
   "detroit-red-wings-florida-panthers-2026-12-12": {
    "p": 0.3594,
@@ -358,6 +374,10 @@ const SW_DATA = {
    "p": 0.5247,
    "at": null
   },
+  "ottawa-senators-pittsburgh-penguins-2026-12-31": {
+   "p": 0.641,
+   "at": "2026-12-31T06:00:59Z"
+  },
   "philadelphia-flyers-calgary-flames-2026-12-11": {
    "p": 0.628,
    "at": null
@@ -438,6 +458,10 @@ const SW_DATA = {
    "p": 0.6645,
    "at": null
   },
+  "tampa-bay-lightning-montreal-canadiens-2026-12-31": {
+   "p": 0.5384,
+   "at": "2026-12-31T06:00:59Z"
+  },
   "tampa-bay-lightning-nashville-predators-2026-12-29": {
    "p": 0.5541,
    "at": "2026-12-29T05:30:38Z"
@@ -469,6 +493,10 @@ const SW_DATA = {
   "utah-mammoth-carolina-hurricanes-2026-12-17": {
    "p": 0.3633,
    "at": null
+  },
+  "utah-mammoth-colorado-avalanche-2026-12-31": {
+   "p": 0.4073,
+   "at": "2026-12-31T06:00:59Z"
   },
   "utah-mammoth-new-jersey-devils-2026-12-29": {
    "p": 0.4428,
@@ -505,6 +533,10 @@ const SW_DATA = {
   "vegas-golden-knights-san-jose-sharks-2026-12-16": {
    "p": 0.6641,
    "at": null
+  },
+  "vegas-golden-knights-st-louis-blues-2026-12-31": {
+   "p": 0.5509,
+   "at": "2026-12-31T06:00:59Z"
   },
   "washington-capitals-columbus-blue-jackets-2026-12-26": {
    "p": 0.5929,
