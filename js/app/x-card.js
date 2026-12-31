@@ -90,11 +90,16 @@ function xcRead({ g, X }) {
 const xcSay = c => { const s = c.src; return `${s.word ? `${s.word} = ${s.n}` : s.span ? `${s.top[0][0].replace(/, $/, '')}, ${s.span.map(p => p.join(' ')).join(', ')}` : s.line.map(p => p[0]).join('')}: ${c.results.map(r => r.map(p => p[0]).join('')).join(', ')}`; };
 function xcView(el, src) {
   XC.src = src; const { L, title } = xcRead(src); XC.off = new Set(L.slice(4).map((c, i) => i + 4));
-  el.innerHTML = `<div class="tm-scroll tm-pad xc"><p class="tm-note">Title for the post</p><p class="xc-title">${esc(title)}</p>
+  el.innerHTML = `<div class="tm-scroll tm-pad xc"><p class="tm-note" id="xcSay" aria-live="polite">Title for the post. Tap it to copy.</p><p class="xc-title" role="button" tabindex="0">${esc(title)}</p>
     <div class="xc-in"><img id="xcImg" alt="${esc(title)}"><div><p class="tm-note">Hold the picture, or right-click it, to save it. Choose what goes on it:</p>
     ${L.map((c, i) => `<label class="xc-l"><input type="checkbox" data-xc="${i}"${XC.off.has(i) ? '' : ' checked'}><span>${esc(xcSay(c))}</span></label>`).join('')}</div></div></div>`;
   el.querySelector('.xc').addEventListener('change', e => { const i = e.target.dataset.xc; if (i == null) return; e.target.checked ? XC.off.delete(+i) : XC.off.add(+i); xcPaint(); });
+  const t = el.querySelector('.xc-title'); t.addEventListener('click', () => xcCopy(title)); t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); xcCopy(title); } });
   xcPaint();
+}
+async function xcCopy(t) {
+  let ok = true; try { await navigator.clipboard.writeText(t); } catch (e) { ok = false; }
+  const s = $('xcSay'); if (s) s.textContent = ok ? 'Title copied.' : 'Your browser blocked copying. Select the title and copy it yourself.';
 }
 async function xcPaint() {
   const src = XC.src, n = ++XC.n; try { await Promise.all([document.fonts.load('400 50px "Instrument Sans"'), document.fonts.load('700 50px "Instrument Sans"')]); } catch (e) {}

@@ -2141,7 +2141,7 @@ html{scrollbar-gutter:stable}
 .tp-more{margin-top:var(--s4)}
 .tcard footer{flex-wrap:wrap}.tcard footer a.tc-btn{flex:1 0 100%;justify-content:center;padding:0;min-height:36px}
 /* X card (js/app/x-card.js) */
-.xc-title{margin:0 0 var(--s4);font-weight:600;user-select:all}
+.xc-title{margin:0 0 var(--s4);font-weight:600;cursor:pointer;-webkit-user-select:text;user-select:text}.xc-title:focus-visible{box-shadow:var(--focus);border-radius:var(--r1)}
 .xc-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s4);align-items:start}.xc-in img{width:100%;height:auto;display:block;border-radius:var(--r2)}
 .xc-l{display:flex;gap:var(--s2);align-items:flex-start;padding:8px 0;line-height:1.45;font-size:var(--t-14);cursor:pointer}.xc-l input{flex:none;margin-top:2px}
 @media (max-width:720px){.xc-in{grid-template-columns:minmax(0,1fr)}}
