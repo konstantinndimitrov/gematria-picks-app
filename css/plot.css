@@ -28,7 +28,6 @@
 
 .pl-sub{margin:6px 0 0;padding-left:18px;color:var(--ink-2);font-size:13px;display:grid;gap:3px}
 .pl-sub li{line-height:1.4}
-.pk-first .pl-k{color:#7ee0a1;background:rgba(126,224,161,.13);font-size:12px;line-height:1.2;padding:4px 2px}
 
 .pk-peak .pl-k{color:#f5c76b;background:rgba(245,199,107,.15);border-color:rgba(245,199,107,.45)}
 .pk-peak{border-color:rgba(245,199,107,.45)!important}

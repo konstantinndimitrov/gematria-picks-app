@@ -1945,7 +1945,7 @@ const COACH_COUNTS = {
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 13,
+ "v": 14,
  "log": [
   {
    "v": 1,
@@ -2047,6 +2047,13 @@ const RULES = {
    "what": "NHL players: the number of this matchup of the two teams, and of it on this weekday, count in the player decodes (shirt, name, goal number). The team result does not use them",
    "test": "NOT RUN",
    "why": "The user asked for it, after a post that called Joel Armia, #40, in the 40th Wednesday matchup. Scorer picks can move, results do not"
+  },
+  {
+   "v": 14,
+   "date": "2026-12-31",
+   "what": "Players: \"First Goalscorer\", \"First Goal Scorer\" and \"Scores First\" no longer count with a player's name",
+   "test": "NOT RUN",
+   "why": "The user asked for these words to be removed. Scorer picks can move, results do not"
   }
  ]
 };
@@ -2680,7 +2687,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T00:00:00.000Z"
  },
  "atlanta-hawks-milwaukee-bucks-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -2720,7 +2727,7 @@ const OFFICIAL = {
   "solid": [
    "Nickeil Alexander-Walker"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "bayern-munich-werder-bremen-2026-12-18": {
@@ -3626,7 +3633,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T03:00:00.000Z"
  },
  "calgary-flames-winnipeg-jets-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -3668,9 +3675,9 @@ const OFFICIAL = {
   "scorer": "Matt Coronato",
   "solid": [
    "Mark Scheifele",
-   "Gabriel Vilardi"
+   "Kyle Connor"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "carolina-hurricanes-pittsburgh-penguins-2026-12-26": {
@@ -3872,7 +3879,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "charlotte-hornets-san-antonio-spurs-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -3911,7 +3918,7 @@ const OFFICIAL = {
   "solid": [
    "Stephon Castle"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T18:00:00.000Z"
  },
  "chelsea-aston-villa-2026-12-21": {
@@ -4186,7 +4193,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T01:00:00.000Z"
  },
  "cleveland-cavaliers-la-clippers-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -4225,7 +4232,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "cleveland-cavaliers-washington-wizards-2026-12-27": {
@@ -4622,7 +4629,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:00:00.000Z"
  },
  "columbus-blue-jackets-washington-capitals-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -4662,11 +4669,11 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "7-1",
-  "scorer": "Matthew Knies",
+  "scorer": "Charlie Coyle",
   "solid": [
-   "Charlie Coyle"
+   "Matthew Knies"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "coventry-brentford-2026-12-30": {
@@ -5067,7 +5074,7 @@ const OFFICIAL = {
   "kick": "2026-12-23T01:00:00.000Z"
  },
  "dallas-stars-new-york-rangers-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -5105,11 +5112,12 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "1-4",
-  "scorer": "Will Cuylle",
+  "scorer": "Roope Hintz",
   "solid": [
-   "Roope Hintz"
+   "Will Cuylle",
+   "Wyatt Johnston"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2027-01-01T02:00:00.000Z"
  },
  "dallas-stars-washington-capitals-2026-12-15": {
@@ -5383,7 +5391,7 @@ const OFFICIAL = {
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "detroit-red-wings-carolina-hurricanes-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -5421,12 +5429,12 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "2-7",
-  "scorer": "Mark Jankowski",
+  "scorer": "Emmitt Finnie",
   "solid": [
-   "Emmitt Finnie",
-   "Jackson Blake"
+   "Mark Jankowski",
+   "Alex DeBrincat"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "detroit-red-wings-los-angeles-kings-2026-12-15": {
@@ -6644,7 +6652,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "indiana-pacers-orlando-magic-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -6682,7 +6690,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Jay Huff",
   "solid": [],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "ipswich-brentford-2026-12-26": {
@@ -7808,7 +7816,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T01:00:00.000Z"
  },
  "minnesota-timberwolves-denver-nuggets-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -7850,7 +7858,7 @@ const OFFICIAL = {
   "solid": [
    "Jamal Murray"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T21:00:00.000Z"
  },
  "minnesota-timberwolves-oklahoma-city-thunder-2026-12-25": {
@@ -8664,7 +8672,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:30:00.000Z"
  },
  "new-orleans-pelicans-los-angeles-lakers-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -8704,7 +8712,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Zion Williamson",
   "solid": [],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23": {
@@ -9414,7 +9422,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T14:00:00.000Z"
  },
  "oklahoma-city-thunder-miami-heat-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -9453,7 +9461,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "oklahoma-city-thunder-milwaukee-bucks-2026-12-29": {
@@ -9761,7 +9769,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "ottawa-senators-pittsburgh-penguins-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -9800,11 +9808,8 @@ const OFFICIAL = {
   },
   "scorePick": "5-1",
   "scorer": "Michael Amadio",
-  "solid": [
-   "Tommy Novak",
-   "Tim Stützle"
-  ],
-  "at": "2026-12-31T09:17:15Z",
+  "solid": [],
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "philadelphia-76ers-houston-rockets-2026-12-23": {
@@ -10054,7 +10059,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T02:00:00.000Z"
  },
  "phoenix-suns-new-york-knicks-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -10091,7 +10096,7 @@ const OFFICIAL = {
   "solid": [
    "Jalen Brunson"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2027-01-01T02:00:00.000Z"
  },
  "phoenix-suns-philadelphia-76ers-2026-12-30": {
@@ -10446,7 +10451,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T13:00:00.000Z"
  },
  "sacramento-kings-brooklyn-nets-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -10484,7 +10489,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T23:00:00.000Z"
  },
  "sacramento-kings-dallas-mavericks-2026-12-23": {
@@ -11108,7 +11113,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:00:00.000Z"
  },
  "tampa-bay-lightning-montreal-canadiens-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -11151,7 +11156,7 @@ const OFFICIAL = {
   "solid": [
    "Brayden Point"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "tampa-bay-lightning-nashville-predators-2026-12-29": {
@@ -11712,7 +11717,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T02:00:00.000Z"
  },
  "utah-mammoth-colorado-avalanche-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -11751,11 +11756,9 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "1-3",
-  "scorer": "Lawson Crouse",
-  "solid": [
-   "Logan Cooley"
-  ],
-  "at": "2026-12-31T09:17:15Z",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T23:00:00.000Z"
  },
  "utah-mammoth-new-jersey-devils-2026-12-29": {
@@ -12083,7 +12086,7 @@ const OFFICIAL = {
   "kick": "2026-12-17T03:00:00.000Z"
  },
  "vegas-golden-knights-st-louis-blues-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -12124,10 +12127,9 @@ const OFFICIAL = {
   "scorePick": "1-7",
   "scorer": "Mark Stone",
   "solid": [
-   "William Karlsson",
-   "Tomas Hertl"
+   "Ivan Barbashev"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "venezia-monza-2026-12-20": {
@@ -14519,7 +14521,7 @@ function renderSettings() {
   <details class="set-adv" id="setAdv"${setAdv ? ' open' : ''}><summary><b>Advanced</b><small>How the decode counts</small></summary>
   ${group('players', 'Players', flags([
     ['nameForms', 'Name forms', 'Surname alone, Alex or Alexander, name + goal'],
-    ['goalPhrases', 'Goalscorer phrases', '“First Goalscorer”, “To Score”, zeros dropped'],
+    ['goalPhrases', 'Goalscorer phrases', '“Goalscorer”, “To Score”, zeros dropped'],
     ['strengthMix', 'Mixed strength', 'Records, name links and goals, a third each'],
     ['nameDay', 'Match-day boost', 'Name equals a date number or his span'],
     ['playerSpans', 'Need a timespan', 'Words alone don’t count'],
@@ -16520,7 +16522,7 @@ function plotBodyHTML(L, by, K) {
     ${by.map(({ o, rows }) => `<h3 style="--c:${OC[o]}">If ${esc(R.outcomes[o].label)}</h3><ul class="pl-list">${rows.map(x => `<li class="pk-${x.kind}">
       <span class="pl-k">${K[x.kind]}</span><div><b>${esc(x.rec)}</b><span class="pl-l">${esc(x.link)}</span><small>${esc(x.why)}</small></div></li>`).join('')}</ul>`).join('') || '<p class="muted">No story links for this match yet.</p>'}
     ${anchorsHTML()}${doublesHTML()}`;
-  const after = gmAfterHTML(), tabs = [['teams', 'Teams', teams], ['players', 'Players', () => storiesHTML() + firstHTML()], ['people', 'People', gmPeopleHTML], ['numbers', 'Numbers', gmNumbersHTML], ...(after ? [['after', 'After the match', () => after]] : [])];
+  const after = gmAfterHTML(), tabs = [['teams', 'Teams', teams], ['players', 'Players', () => storiesHTML() || '<p class="muted">No player stories for this match.</p>'], ['people', 'People', gmPeopleHTML], ['numbers', 'Numbers', gmNumbersHTML], ...(after ? [['after', 'After the match', () => after]] : [])];
   const on = tabs.find(t => t[0] === plTab) || tabs[0];
   return `<div class="pl-tabs" role="tablist" aria-label="Plot">${tabs.map(t => `<button type="button" role="tab" data-pltab="${t[0]}" aria-selected="${t === on}">${t[1]}</button>`).join('')}</div><div role="tabpanel">${on[2]()}</div>`;
 }
@@ -16613,43 +16615,7 @@ function storiesHTML() {
     <b>${esc(s.head)}</b>${s.game ? `<span class="pl-l">Span: ${esc(s.game.t.split(':')[0])} to ${esc(s.game.t.split(': ').slice(1).join(': '))}</span>` : ''}<small>${esc(nm(s.p.side))}</small><ul class="pl-sub">${s.links.slice(0, 4).map(l => `<li${l.gn ? ' class="gn"' : ''}>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
 }
 
-/* ---------- First goalscorer: first-goal phrases checked against each player (display only) ---------- */
-const big = k => !/red/i.test(k) && !/red/i.test(CIPHERS[k]?.name || '');
-function firstScorerStories() {
-  const g = S.game, ks = storyCiphers(), out = [];
-  const fp = FIRST_PHRASES.map(ph => ({ ph, v: Object.fromEntries(ks.map(k => [k, gem(ph, k)])) }));
-  const themeVals = STORY_THEMES.flatMap(T => [...T.phrases.flatMap(ph => ks.map(k => ({ n: gem(ph, k), k, ph, T }))), ...T.keys.map(([n, lab]) => ({ n, k: null, ph: lab, T }))]);
-  for (const p of (g.people || []).filter(p => p.role === 'player' && p.name && (p.gw == null || p.gw === ''))) {
-    if (+p.ga === 0 && p.ga !== '' && p.ga != null && !(+p.gs > 0)) continue; // goalies kept as ga 0 in older files
-    const forms = [...new Set([p.name, p.name.split(/\s+/).slice(-1)[0], ...String(p.aliases || '').split(',').map(s => s.trim())].filter(s => s && s.length > 2))];
-    const nums = personNumbers(p, g.sport).filter(x => x.n >= 10);
-    const nameBig = forms.flatMap(f => ks.filter(big).map(k => ({ n: gem(f, k), k, f }))).filter(v => v.n >= 60);
-    const links = [], seen = new Set(), push = (t, w) => { if (!seen.has(t)) { seen.add(t); links.push({ t, w }); } };
-    for (const f of fp) {
-      for (const nf of forms) {
-        const same = ks.filter(k => f.v[k] >= 20 && f.v[k] === gem(nf, k));
-        if (same.length >= 2) push(`"${f.ph}" = "${nf}" in ${same.length} ciphers (${same.map(k => `${cn(k)} ${f.v[k]}`).join(', ')})`, 4);
-        // single matches only count in the big-number ciphers (reductions collide too often)
-        else for (const k of ks.filter(big)) for (const k2 of ks.filter(big)) if (f.v[k] >= 60 && f.v[k] === gem(nf, k2)) push(`"${f.ph}" = ${f.v[k]} (${cn(k)}) = "${nf}" (${cn(k2)})`, 2);
-        // the same two numbers in swapped ciphers
-        for (const [a, b] of [['red', 'rred'], ['ord', 'rev']]) if (ks.includes(a) && ks.includes(b) && f.v[a] >= 20 && f.v[a] === gem(nf, b) && f.v[b] === gem(nf, a)) push(`"${f.ph}" and "${nf}" swap the same pair: ${f.v[a]} / ${f.v[b]} (${cn(a)} ↔ ${cn(b)})`, 3);
-      }
-      for (const x of nums) for (const k of ks) if (f.v[k] === x.n && (big(k) || x.n === +p.jersey)) push(`"${f.ph}" = ${x.n} (${cn(k)}) ↔ ${x.what}`, x.game ? 2 : 1);
-      // a theme only joins in when the phrase, the theme and the player's own name all share the number
-      for (const t of themeVals) for (const k of ks.filter(big)) { const own = nameBig.find(v => v.n === t.n); if (own && f.v[k] === t.n && (!t.k || big(t.k))) push(`"${f.ph}" = ${t.n} (${cn(k)}) = ${t.k ? `"${t.ph}" (${cn(t.k)})` : t.ph} = "${own.f}" (${cn(own.k)}) · ${t.T.name}`, 1); }
-    }
-    const score = links.reduce((s, l) => s + l.w, 0), strong = links.filter(l => l.w >= 3).length, name = links.filter(l => l.w >= 2).length;
-    if (strong >= 1 && name >= 3) out.push({ p, links: links.sort((a, b) => b.w - a.w), score });
-  }
-  return out.sort((a, b) => b.score - a.score);
-}
-function firstHTML() {
-  if (S.game.sport === 'nba') return ''; // first-goal phrases are about goals
-  let L = []; try { L = firstScorerStories(); } catch (e) {}
-  if (!L.length) return '';
-  return `<h3 class="pl-h">First goalscorer</h3><ul class="pl-list">${L.slice(0, 4).map(s => `<li class="pk-first"><span class="pl-k">First goal</span><div>
-    <b>${esc(s.p.name)} to score first</b><small>${esc(nm(s.p.side))}</small><ul class="pl-sub">${s.links.slice(0, 4).map(l => `<li>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
-}
+const big = k => !/red/i.test(k) && !/red/i.test(CIPHERS[k]?.name || ''); // the ciphers with big numbers (codes.js)
 
 /* ---------- Peak links: the rule lives in the engine (js/engine/analyze.js) and counts in the decode ---------- */
 function pagePeaks(RR = R) { if (!RR || !RR.outcomes) return []; return RR.peaks || GE.peakLinks(RR, S.game); }

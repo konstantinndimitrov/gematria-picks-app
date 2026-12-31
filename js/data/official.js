@@ -626,7 +626,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T00:00:00.000Z"
  },
  "atlanta-hawks-milwaukee-bucks-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -666,7 +666,7 @@ const OFFICIAL = {
   "solid": [
    "Nickeil Alexander-Walker"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "bayern-munich-werder-bremen-2026-12-18": {
@@ -1572,7 +1572,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T03:00:00.000Z"
  },
  "calgary-flames-winnipeg-jets-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -1614,9 +1614,9 @@ const OFFICIAL = {
   "scorer": "Matt Coronato",
   "solid": [
    "Mark Scheifele",
-   "Gabriel Vilardi"
+   "Kyle Connor"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "carolina-hurricanes-pittsburgh-penguins-2026-12-26": {
@@ -1818,7 +1818,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "charlotte-hornets-san-antonio-spurs-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -1857,7 +1857,7 @@ const OFFICIAL = {
   "solid": [
    "Stephon Castle"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T18:00:00.000Z"
  },
  "chelsea-aston-villa-2026-12-21": {
@@ -2132,7 +2132,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T01:00:00.000Z"
  },
  "cleveland-cavaliers-la-clippers-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -2171,7 +2171,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "cleveland-cavaliers-washington-wizards-2026-12-27": {
@@ -2568,7 +2568,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:00:00.000Z"
  },
  "columbus-blue-jackets-washington-capitals-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -2608,11 +2608,11 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "7-1",
-  "scorer": "Matthew Knies",
+  "scorer": "Charlie Coyle",
   "solid": [
-   "Charlie Coyle"
+   "Matthew Knies"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "coventry-brentford-2026-12-30": {
@@ -3013,7 +3013,7 @@ const OFFICIAL = {
   "kick": "2026-12-23T01:00:00.000Z"
  },
  "dallas-stars-new-york-rangers-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -3051,11 +3051,12 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "1-4",
-  "scorer": "Will Cuylle",
+  "scorer": "Roope Hintz",
   "solid": [
-   "Roope Hintz"
+   "Will Cuylle",
+   "Wyatt Johnston"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2027-01-01T02:00:00.000Z"
  },
  "dallas-stars-washington-capitals-2026-12-15": {
@@ -3329,7 +3330,7 @@ const OFFICIAL = {
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "detroit-red-wings-carolina-hurricanes-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -3367,12 +3368,12 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "2-7",
-  "scorer": "Mark Jankowski",
+  "scorer": "Emmitt Finnie",
   "solid": [
-   "Emmitt Finnie",
-   "Jackson Blake"
+   "Mark Jankowski",
+   "Alex DeBrincat"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "detroit-red-wings-los-angeles-kings-2026-12-15": {
@@ -4590,7 +4591,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "indiana-pacers-orlando-magic-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -4628,7 +4629,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Jay Huff",
   "solid": [],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "ipswich-brentford-2026-12-26": {
@@ -5754,7 +5755,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T01:00:00.000Z"
  },
  "minnesota-timberwolves-denver-nuggets-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -5796,7 +5797,7 @@ const OFFICIAL = {
   "solid": [
    "Jamal Murray"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T21:00:00.000Z"
  },
  "minnesota-timberwolves-oklahoma-city-thunder-2026-12-25": {
@@ -6610,7 +6611,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:30:00.000Z"
  },
  "new-orleans-pelicans-los-angeles-lakers-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -6650,7 +6651,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Zion Williamson",
   "solid": [],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23": {
@@ -7360,7 +7361,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T14:00:00.000Z"
  },
  "oklahoma-city-thunder-miami-heat-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -7399,7 +7400,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "oklahoma-city-thunder-milwaukee-bucks-2026-12-29": {
@@ -7707,7 +7708,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "ottawa-senators-pittsburgh-penguins-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -7746,11 +7747,8 @@ const OFFICIAL = {
   },
   "scorePick": "5-1",
   "scorer": "Michael Amadio",
-  "solid": [
-   "Tommy Novak",
-   "Tim Stützle"
-  ],
-  "at": "2026-12-31T09:17:15Z",
+  "solid": [],
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "philadelphia-76ers-houston-rockets-2026-12-23": {
@@ -8000,7 +7998,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T02:00:00.000Z"
  },
  "phoenix-suns-new-york-knicks-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -8037,7 +8035,7 @@ const OFFICIAL = {
   "solid": [
    "Jalen Brunson"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2027-01-01T02:00:00.000Z"
  },
  "phoenix-suns-philadelphia-76ers-2026-12-30": {
@@ -8392,7 +8390,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T13:00:00.000Z"
  },
  "sacramento-kings-brooklyn-nets-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -8430,7 +8428,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T23:00:00.000Z"
  },
  "sacramento-kings-dallas-mavericks-2026-12-23": {
@@ -9054,7 +9052,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:00:00.000Z"
  },
  "tampa-bay-lightning-montreal-canadiens-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -9097,7 +9095,7 @@ const OFFICIAL = {
   "solid": [
    "Brayden Point"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "tampa-bay-lightning-nashville-predators-2026-12-29": {
@@ -9658,7 +9656,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T02:00:00.000Z"
  },
  "utah-mammoth-colorado-avalanche-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -9697,11 +9695,9 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "1-3",
-  "scorer": "Lawson Crouse",
-  "solid": [
-   "Logan Cooley"
-  ],
-  "at": "2026-12-31T09:17:15Z",
+  "scorer": null,
+  "solid": [],
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T23:00:00.000Z"
  },
  "utah-mammoth-new-jersey-devils-2026-12-29": {
@@ -10029,7 +10025,7 @@ const OFFICIAL = {
   "kick": "2026-12-17T03:00:00.000Z"
  },
  "vegas-golden-knights-st-louis-blues-2026-12-31": {
-  "v": 13,
+  "v": 14,
   "outs": [
    "home",
    "away"
@@ -10070,10 +10066,9 @@ const OFFICIAL = {
   "scorePick": "1-7",
   "scorer": "Mark Stone",
   "solid": [
-   "William Karlsson",
-   "Tomas Hertl"
+   "Ivan Barbashev"
   ],
-  "at": "2026-12-31T09:17:15Z",
+  "at": "2026-12-31T09:24:51Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "venezia-monza-2026-12-20": {
