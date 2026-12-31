@@ -273,5 +273,6 @@ const TRACK_RESULTS = [
   {"id": "tampa-bay-lightning-montreal-canadiens-2026-12-31", "h": 1, "a": 4, "scorers": ["Jake Guentzel", "David Reinbacher", "Lane Hutson", "Josh Anderson", "Cole Caufield"]},
   {"id": "atlanta-hawks-milwaukee-bucks-2026-12-31", "h": 128, "a": 111, "scorers": ["Nickeil Alexander-Walker"]},
   {"id": "cleveland-cavaliers-la-clippers-2026-12-31", "h": 135, "a": 123, "scorers": ["Donovan Mitchell"]},
-  {"id": "indiana-pacers-orlando-magic-2026-12-31", "h": 110, "a": 135, "scorers": ["Desmond Bane"]}
+  {"id": "indiana-pacers-orlando-magic-2026-12-31", "h": 110, "a": 135, "scorers": ["Desmond Bane"]},
+  {"id": "vegas-golden-knights-st-louis-blues-2026-12-31", "h": 2, "a": 4, "scorers": ["Mitch Marner", "Connor McMichael", "Braeden Bowman", "Philip Broberg", "Dylan Holloway", "Aleksanteri Kaskimaki"]}
 ];
