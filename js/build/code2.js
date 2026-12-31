@@ -329,7 +329,10 @@ const TRACK_RESULTS = [
   {"id": "columbus-blue-jackets-washington-capitals-2026-12-31", "h": 3, "a": 8, "scorers": ["Pierre-Luc Dubois", "Cole Hutson", "Charlie Coyle", "Alex Ovechkin", "Aliaksei Protas", "Dylan Strome", "Cole Sillinger", "Alex Tuch"]},
   {"id": "detroit-red-wings-carolina-hurricanes-2026-12-31", "h": 3, "a": 5, "scorers": ["Jaccob Slavin", "Logan Stankoven", "Jordan Martinook", "Moritz Seider", "Anton Johansson", "Keegan Kolesar", "William Carrier", "Sebastian Aho"]},
   {"id": "ottawa-senators-pittsburgh-penguins-2026-12-31", "h": 6, "a": 3, "scorers": ["Claude Giroux", "Drake Batherson", "Shane Pinto", "Fabian Zetterlund", "Spencer Stastney", "Sidney Crosby", "Elmer Soderblom", "Michael Amadio"]},
-  {"id": "tampa-bay-lightning-montreal-canadiens-2026-12-31", "h": 1, "a": 4, "scorers": ["Jake Guentzel", "David Reinbacher", "Lane Hutson", "Josh Anderson", "Cole Caufield"]}
+  {"id": "tampa-bay-lightning-montreal-canadiens-2026-12-31", "h": 1, "a": 4, "scorers": ["Jake Guentzel", "David Reinbacher", "Lane Hutson", "Josh Anderson", "Cole Caufield"]},
+  {"id": "atlanta-hawks-milwaukee-bucks-2026-12-31", "h": 128, "a": 111, "scorers": ["Nickeil Alexander-Walker"]},
+  {"id": "cleveland-cavaliers-la-clippers-2026-12-31", "h": 135, "a": 123, "scorers": ["Donovan Mitchell"]},
+  {"id": "indiana-pacers-orlando-magic-2026-12-31", "h": 110, "a": 135, "scorers": ["Desmond Bane"]}
 ];
 ;
 /* js/data/strong.js */
@@ -1615,6 +1618,7 @@ const OFFICIALS = {
 "toronto-maple-leafs-vegas-golden-knights-2026-12-12": [["Kyle Rehman", "Referee", 10], ["Kelly Sutherland", "Referee", 11], ["Matt MacPherson", "Linesman", 83], ["Kilian McNamara", "Linesman", 93]],
 "toronto-maple-leafs-washington-capitals-2026-12-21": [["Kendrick Nicholson", "Referee", 30], ["Michael Markovic", "Referee", 31], ["Shandor Alphonso", "Linesman", 52], ["Devin Berg", "Linesman", 87]],
 "utah-mammoth-carolina-hurricanes-2026-12-17": [["Trevor Hanson", "Referee", 14], ["Eric Furlatt", "Referee", 27], ["Tommy Hughes", "Linesman", 65], ["Kiel Murchison", "Linesman", 79]],
+"utah-mammoth-colorado-avalanche-2026-12-31": [["Wes McCauley", "Referee", 4], ["Kendrick Nicholson", "Referee", 30], ["Travis Gawryletz", "Linesman", 67], ["Devin Berg", "Linesman", 87]],
 "utah-mammoth-new-jersey-devils-2026-12-29": [["Tom Chmielewski", "Referee", 18], ["Liam Maaskant", "Referee", 45], ["Ryan Jackson", "Linesman", 84], ["Jesse Marquis", "Linesman", 86]],
 "utah-mammoth-new-york-islanders-2026-12-15": [["Francis Charron", "Referee", 6], ["Peter MacDougall", "Referee", 38], ["Libor Suchanek", "Linesman", 60], ["Caleb Apperson", "Linesman", 77]],
 "vancouver-canucks-los-angeles-kings-2026-12-28": [["Chris Schlenker", "Referee", 3], ["Graham Skilliter", "Referee", 24], ["Ryan Gibbons", "Linesman", 58], ["Kiel Murchison", "Linesman", 79]],
@@ -16973,10 +16977,13 @@ const NUMBER_LEARN = [
 ["2026-12-30",3,[26,44,216],[16,23,24,34,35,93,181]],
 ["2026-12-30",3,[29,51],[14,15,25,38,112,135,271]],
 ["2026-12-30",3,[9,13,51,74,93],[14,15,29,30,32]],
+["2026-12-31",2,[10,12,13,17,20,107,117],[8,9,11,14,16,29,98]],
 ["2026-12-31",2,[10,12,15,19,126],[9,11,16,18,20,2018]],
+["2026-12-31",2,[13,15,19,78],[12,16,17,127]],
 ["2026-12-31",2,[13,15,46,124],[14,20,48]],
 ["2026-12-31",2,[14,17,19,30,306],[15,16,18,29,109,163]],
 ["2026-12-31",2,[14,22,25,144],[13,16,21,24]],
+["2026-12-31",2,[8,11,16,27,116,118],[9,10,15,19,26,109]],
 ["2026-12-31",2,[8,19,21,36,65],[10,20,30,37,307]]
 ];
 ;

@@ -270,5 +270,8 @@ const TRACK_RESULTS = [
   {"id": "columbus-blue-jackets-washington-capitals-2026-12-31", "h": 3, "a": 8, "scorers": ["Pierre-Luc Dubois", "Cole Hutson", "Charlie Coyle", "Alex Ovechkin", "Aliaksei Protas", "Dylan Strome", "Cole Sillinger", "Alex Tuch"]},
   {"id": "detroit-red-wings-carolina-hurricanes-2026-12-31", "h": 3, "a": 5, "scorers": ["Jaccob Slavin", "Logan Stankoven", "Jordan Martinook", "Moritz Seider", "Anton Johansson", "Keegan Kolesar", "William Carrier", "Sebastian Aho"]},
   {"id": "ottawa-senators-pittsburgh-penguins-2026-12-31", "h": 6, "a": 3, "scorers": ["Claude Giroux", "Drake Batherson", "Shane Pinto", "Fabian Zetterlund", "Spencer Stastney", "Sidney Crosby", "Elmer Soderblom", "Michael Amadio"]},
-  {"id": "tampa-bay-lightning-montreal-canadiens-2026-12-31", "h": 1, "a": 4, "scorers": ["Jake Guentzel", "David Reinbacher", "Lane Hutson", "Josh Anderson", "Cole Caufield"]}
+  {"id": "tampa-bay-lightning-montreal-canadiens-2026-12-31", "h": 1, "a": 4, "scorers": ["Jake Guentzel", "David Reinbacher", "Lane Hutson", "Josh Anderson", "Cole Caufield"]},
+  {"id": "atlanta-hawks-milwaukee-bucks-2026-12-31", "h": 128, "a": 111, "scorers": ["Nickeil Alexander-Walker"]},
+  {"id": "cleveland-cavaliers-la-clippers-2026-12-31", "h": 135, "a": 123, "scorers": ["Donovan Mitchell"]},
+  {"id": "indiana-pacers-orlando-magic-2026-12-31", "h": 110, "a": 135, "scorers": ["Desmond Bane"]}
 ];
