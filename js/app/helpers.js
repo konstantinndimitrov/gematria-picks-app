@@ -1,4 +1,5 @@
 /* ---------- helpers ---------- */
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* motion: numbers count from their last value, bars grow from their last width, views and cards ease in */
 const MOT = { vals: new Map(), widths: new Map() };
 const motionOff = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

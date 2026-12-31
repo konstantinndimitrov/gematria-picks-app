@@ -18,9 +18,6 @@ html{hanging-punctuation:first last}
 .plist{max-height:calc(100svh - var(--appbar-h) - 96px)}
 
 /* 16 shadows tinted with the page hue instead of plain black */
-.wtip{box-shadow:0 8px 24px hsl(230 45% 4% / .45)}
-.webwrap.full{box-shadow:0 20px 60px hsl(230 50% 3% / .6)}
-
 
 /* ---- second pass: "10 tips to unslop your website" ---- */
 /* 1 the bar under the header repeats the match title; it fades out while the hero headline is on screen */
@@ -29,14 +26,14 @@ html{hanging-punctuation:first last}
 /* 2 fewer boxes: the pick / score / scorer strip is a soft panel like the result rows, not a hairline box */
 .h-stats{border-color:transparent;background:var(--bg-0)}
 /* 5 room to breathe: longer small text gets more leading */
-.hero2 .honest,.h-stat small,.psub,.pg-say,.pl-sub li,.lh-facts small,.wtip,.lvt{line-height:1.55}
+.hero2 .honest,.h-stat small,.psub,.pg-say,.pl-sub li,.lh-facts small{line-height:1.55}
 /* 7 a fine grain over the background gradients so they don't look flat */
 /* 9 the hero comes in piece by piece, pausing after the headline (js/app/polish.js) */
 .hin{animation:riseIn 520ms var(--ease-out) both;animation-delay:var(--hd,0ms)}
 @media (prefers-reduced-motion:reduce){.hin{animation:none}}
 
 /* third pass (Hallmark gate 67 + Unslop "Type"): small labels in sentence case, untracked; no 800 weights */
-.eyebrow,.hero h1 .vs,.tile .tl,.kpi span,th,.cv-l,.pteam header span,.pc-nm em,.lvlab,
+.eyebrow,.hero h1 .vs,.tile .tl,.kpi span,th,.cv-l,.pteam header span,.pc-nm em,
 .lh-kick,.lh-facts dt,.tc-k,.pl-k,.pl-h{text-transform:none;letter-spacing:0}
 th{font-size:12px;font-weight:600}
 .pc-nm em,.lh-kick,.pl-h{font-weight:600}
