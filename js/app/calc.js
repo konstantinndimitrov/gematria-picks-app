@@ -27,14 +27,12 @@ function cxVal(p, k) {
 const cxLetters = (p, k) => k !== 'cus' ? GE.letters(p, k) : [...cxFold(p)].map(ch => { const i = 'abcdefghijklmnopqrstuvwxyz'.indexOf(ch.toLowerCase()); return i >= 0 ? [ch, +CX.custom.vals[i] || 0] : null; }).filter(Boolean);
 const cxNumOnly = v => /^[\d\s,]+$/.test(v) && /\d/.test(v);
 
-/* words to search: library, events, famous people, every team and person in the prepared matches */
+/* words to search: library, every team and person in the prepared matches */
 let cxIdx = null;
 function cxIndex() {
   if (cxIdx) return cxIdx;
   const m = new Map(), add = (t, src) => { t = String(t || '').trim(); if (t && t.length < 60 && !m.has(t.toLowerCase())) m.set(t.toLowerCase(), { t, src }); };
   for (const p of S.set.library || []) add(p, 'Phrase');
-  for (const e of S.set.events || []) add(Array.isArray(e) ? e[0] : e.name, 'Event');
-  for (const f of S.set.famous || []) add(f.name, 'Famous');
   for (const p of typeof PRESETS !== 'undefined' ? PRESETS : []) {
     const g = p.game || {};
     for (const sd of ['home', 'away']) { const t = g[sd] || {}; add(t.name, 'Team'); String(t.aliases || '').split(/[,|]/).forEach(a => add(a, 'Team')); add(t.city, 'City'); }
@@ -188,7 +186,7 @@ function cxDay(t, label) {
 }
 function cxEvents(t) {
   const d = new Date(t), md = `${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
-  const ev = [...(S.set.events || []), ...EVENTS_DEFAULT].map(e => Array.isArray(e) ? { name: e[0], date: e[1] } : e).filter(e => e.date && e.date.slice(5) === md && e.date < cxISO(t));
+  const ev = EVENTS_DEFAULT.map(e => Array.isArray(e) ? { name: e[0], date: e[1] } : e).filter(e => e.date && e.date.slice(5) === md && e.date < cxISO(t));
   return ev.length ? `<h3>Anniversaries</h3><ul class="cx-ml">${ev.map(e => { const y = d.getUTCFullYear() - +e.date.slice(0, 4); return `<li><span class="cx-evn">${esc(e.name)}</span><span>${esc(e.date.slice(0, 4))} · <button class="cx-nv" data-num="${y}">${y}</button> years</span></li>`; }).join('')}</ul>` : '';
 }
 function cxAstroOut() {

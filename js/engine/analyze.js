@@ -20,7 +20,7 @@ function playedYesterday(g) {
 const LATE_W = 0.5, LATE_DATE = /\b(head coach|coach|manager)\b|\b(arena|stadium|centre|center|garden|park|field|place)\b.*\bopened\b/i;
 /* THE USER'S ORDER OF LINKS, NHL and NBA (29 Dec 2026, chosen pair by pair; tools/link_order_test.js holds the answers): how much
    link h counts on record line e under result o. Sources: a count from the two teams' last meeting, any other last win or loss, a team
-   name, the start of the season; theme phrases, today's date, events and coaches are weak, except a phrase on an
+   name, the start of the season; theme phrases, today's date and coaches are weak, except a phrase on an
    all-time number. Lines: a win-loss record or an all-time win or loss is worth more, points and overtime losses less. Win to win and loss to loss beat a crossed pair. */
 // since 31 Dec 2026 arenas, cities and states are no source here; the place inside the team's name ("New York" in New York Knicks) counts as a team name
 const ORDERED = new Set(['nhl', 'nba']), ARENA_DATE = /\b(arena|stadium|centre|center|garden|park|field|place)\b.*\bopened\b/i, STRONG_LINK = 1, ALL_TIME = /all-time/i, LOW_LINE = /^[po]$/; // points and overtime losses
@@ -49,12 +49,12 @@ function analyze(g, s) {
   const base = [], fams = new Map();
   let famId = 0;
   let curLate = false; // reading an arena or a coach date (coach and arena come after records, team names and points)
-  let curPerson = null, curRole = null, curEw = 1; // curEw: age weight of the event being read (evAge)
+  let curPerson = null, curRole = null;
   const add = (n, t, cat, owner = null, key = t, fam = null, form = null, meta = null) => {
     if (!Number.isInteger(n) || n < 1 || s.cats[cat] === false) return; // exact whole numbers only, nothing rounded
     const late = curLate || (!!curPerson && curRole === 'coach');
     if ((late && s.dropLate) || (s.dropKeys && s.dropKeys.includes(key))) return; // What if (tools menu): sources switched off for one trial
-    const x = { n, t, cat, owner, key, fam, form, person: curPerson, role: curPerson ? curRole : null, ...(curEw !== 1 ? { ew: curEw } : {}), ...(late ? { late: true } : {}), ...(meta || {}) };
+    const x = { n, t, cat, owner, key, fam, form, person: curPerson, role: curPerson ? curRole : null, ...(late ? { late: true } : {}), ...(meta || {}) };
     base.push(x); if (fam != null) fams.get(fam).members.push(x);
   };
   const satOK = (k, v) => (k !== 'sat' && k !== 'rsat') || v >= (s.satMin ?? 300);
@@ -130,8 +130,8 @@ function analyze(g, s) {
       spanFam(bt, gt, `since ${p.name} was born (${fmt(bt)} → ${fmt(gt)})`, 'bday', ow, true);
       { const by = new Date(bt).getUTCFullYear(), bd = doy(bt); add(by, `${p.name} was born in ${by}`, 'bday', ow); add(bd, `${p.name} was born on day ${bd} of the year`, 'bday', ow); add(diy(bt) - bd, `${p.name} was born with ${diy(bt) - bd} days left in the year`, 'bday', ow); }
     }
-    // birth ties (user's choice, 19 Dec 2026, Gematrinator-style): a player's birth against his own coach's and every
-    // person born in the event library ("Pope Francis born"), in every unit; and being born on one of their birthdays. Player decode only.
+    // birth ties (user's choice, 19 Dec 2026, Gematrinator-style): a player's birth against his own coach's,
+    // in every unit; and being born on his birthday. Player decode only.
     // Never against another player's birthday (user's choice, 27 Dec 2026).
     if (s.birthLinks !== false && curRole === 'player' && !isNaN(bt)) {
       const P = { pOnly: true }, ties = [];
@@ -139,7 +139,6 @@ function analyze(g, s) {
         if (q === p || !q.name || q.side !== p.side) continue; const qt = pd(q.born); if (isNaN(qt)) continue;
         if (roleOf(q) === 'coach') ties.push([qt, `coach ${q.name}`, true]);
       }
-      if (s.useEvents !== false) for (const e of s.events || []) { const m = /^(.*?)\s+born$/i.exec(String(e.name || '').trim()); const et = pd(e.date); if (m && !isNaN(et) && (s.evGroups || {})[e.group] !== false) ties.push([et, m[1], true]); }
       for (const [qt, who, ext] of ties) {
         if (qt === bt) continue;
         const [a, b] = qt < bt ? [qt, bt] : [bt, qt], rel = qt < bt ? `after ${who}` : `before ${who}`;
@@ -166,30 +165,23 @@ function analyze(g, s) {
     dateAsNum(t, `${nameOf(side)}'s ${l}`, 'teamdate', side);
     spanFam(t, gt, `since ${nameOf(side)}'s ${l} (${fmt(t)} → ${fmt(gt)})`, 'teamdate', side, true);
   }
-  // key dates and the event library
-  const dated = [...(g.keyDates || []).filter(k => k.label && !(ordered && ARENA_DATE.test(k.label))).map(k => ({ name: k.label, date: k.date, cat: 'ann' })), ...(s.events || []).map(e => ({ name: e.name, date: e.date, cat: 'ev_' + (e.group || 'mine'), annual: e.annual })), ...((VEN && VEN.dates) || []).map(x => ({ name: x.label, date: x.date, cat: 'venue' }))];
+  // key dates
+  const dated = [...(g.keyDates || []).filter(k => k.label && !(ordered && ARENA_DATE.test(k.label))).map(k => ({ name: k.label, date: k.date, cat: 'ann' })), ...((VEN && VEN.dates) || []).map(x => ({ name: x.label, date: x.date, cat: 'venue' }))];
   for (const e of dated) {
     const et = pd(e.date); if (isNaN(et)) continue; curLate = e.cat === 'venue' || (e.cat === 'ann' && LATE_DATE.test(e.name));
-    // Events library: near events weigh more, old ones less; a match exactly on the anniversary keeps the top weight
-    if (s.evDecay !== false && e.cat.startsWith('ev_')) {
-      const an = anniv(et, gt), on = an.last === gt && (e.annual || an.yearsLast >= 1);
-      curEw = on ? 1.5 : evAge(e.annual ? Math.min(diff(an.last, gt), diff(gt, an.next)) : Math.abs(diff(et, gt)));
-    }
-    if (!e.annual) {
-      if (et < gt) spanFam(et, gt, `since ${e.name} (${fmt(et)} → ${fmt(gt)})`, e.cat, null, true);
-      else if (et > gt) spanFam(gt, et, `before ${e.name} (${fmt(gt)} → ${fmt(et)})`, e.cat, null, true);
-    }
-    if (et < gt || e.annual) {
+    if (et < gt) spanFam(et, gt, `since ${e.name} (${fmt(et)} → ${fmt(gt)})`, e.cat, null, true);
+    else if (et > gt) spanFam(gt, et, `before ${e.name} (${fmt(gt)} → ${fmt(et)})`, e.cat, null, true);
+    if (et < gt) {
       const an = anniv(et, gt);
-      if (an.last === gt) add(e.annual ? dn : an.yearsLast, e.annual ? `match is on ${e.name}` : `match is on the ${ord(an.yearsLast)} anniversary of ${e.name}`, e.cat, null, undefined, null, null, e.annual ? null : { span: { from: et, to: gt, read: `${an.yearsLast} years` } });
-      else if (e.annual || an.last !== et) spanFam(an.last, gt, `after ${e.annual ? '' : 'the anniversary of '}${e.name} (${fmt(an.last)} → ${fmt(gt)})`, e.cat, null, false);
-      spanFam(gt, an.next, `before ${e.annual ? '' : `the ${ord(an.yearsNext)} anniversary of `}${e.name} (${fmt(gt)} → ${fmt(an.next)})`, e.cat, null, false);
+      if (an.last === gt) add(an.yearsLast, `match is on the ${ord(an.yearsLast)} anniversary of ${e.name}`, e.cat, null, undefined, null, null, { span: { from: et, to: gt, read: `${an.yearsLast} years` } });
+      else if (an.last !== et) spanFam(an.last, gt, `after the anniversary of ${e.name} (${fmt(an.last)} → ${fmt(gt)})`, e.cat, null, false);
+      spanFam(gt, an.next, `before the ${ord(an.yearsNext)} anniversary of ${e.name} (${fmt(gt)} → ${fmt(an.next)})`, e.cat, null, false);
     }
     const eDoy = doy(et), eLeft = diy(et) - eDoy;
     add(eDoy, `${e.name} fell on day ${eDoy} of the year`, e.cat); add(eLeft, `${e.name} fell with ${eLeft} days left in the year`, e.cat);
     dateAsNum(et, e.name, e.cat);
-    if (!e.annual) add(new Date(et).getUTCFullYear(), `${e.name} in ${new Date(et).getUTCFullYear()}`, e.cat);
-    curEw = 1; curLate = false;
+    add(new Date(et).getUTCFullYear(), `${e.name} in ${new Date(et).getUTCFullYear()}`, e.cat);
+    curLate = false;
   }
   // club history: founded, stadium, trophies and other club dates (from the Clubs library)
   const clubDate = (label, ds, cat, owner, person) => {
@@ -302,7 +294,7 @@ function analyze(g, s) {
     for (const h of hits.slice().sort((a, b) => a.hop - b.hop)) {
       if (h.hop > 0 && direct.has(h.t)) continue;
       const key = h.t + '|' + h.hop; if (seen.has(key)) continue; seen.add(key);
-      const wt = plain ? W[h.hop] * (h.dw || 1) : W[h.hop] * srcW(h) * (h.ew || 1) * (s.spanTiers !== false && h.fam != null ? SPAN_TIER[h.form] || 1 : 1) * rar(n) * (s.lateCA !== false && h.late ? LATE_W : 1), ch = chainOf(h);
+      const wt = plain ? W[h.hop] * (h.dw || 1) : W[h.hop] * srcW(h) * (s.spanTiers !== false && h.fam != null ? SPAN_TIER[h.form] || 1 : 1) * rar(n) * (s.lateCA !== false && h.late ? LATE_W : 1), ch = chainOf(h);
       const cw = ch ? 1.5 * (plain ? 1 : lwOf('chain') * (s.lateCA !== false && h.late ? LATE_W : 1)) : 0;
       out.pts += wt; out.raw[h.cat] = (out.raw[h.cat] || 0) + W[h.hop];
       if (ch) { out.pts += cw; out.raw.chain = (out.raw.chain || 0) + 1.5; }
@@ -588,15 +580,8 @@ function analyze(g, s) {
   // name values of a person in every form and cipher: value -> list of readings
   const nameVals = (forms) => { const m = new Map(); for (const f of forms) for (const k of cips) { const v = gem(f.t, k); if (v < 1 || !satOK(k, v)) continue; if (!m.has(v)) m.set(v, []); m.get(v).push({ ...f, ck: k, v }); } return m; };
   const rd = r => `"${r.t}" = ${r.v} (${CIPHERS[r.ck].short})`;
-  // famous people: the game is N days from their birthday, and N is also one of their name values
-  const famous = [];
-  if (s.twins !== false) for (const f of s.famous || []) {
-    const bt = pd(f.born); if (!f.name || isNaN(bt) || bt >= gt) continue;
-    const an = anniv(bt, gt), after = diff(an.last, gt), before = diff(gt, an.next);
-    famous.push({ name: f.name, born: f.born, after: after + (s.inclusive ? 1 : 0), before: before + (s.inclusive ? 1 : 0), vals: nameVals(nameForms(f.name).filter(x => x.form === 'full' || x.form === 'surname')) });
-  }
   // goalscorers: decoded in js/engine/players.js
-  const { scorers, scorerPick } = decodePlayers({ PRIMARY, W1, base, baseline, d, dayWords, ents, facts, famous, g, gt, jerseys, label, left, lwOf: () => 1, makeScore: f => makeScore(f, true), nameOf, nameVals, outs, phrase, ranked, rd, s, stat, strength, w1 });
+  const { scorers, scorerPick } = decodePlayers({ PRIMARY, W1, base, baseline, d, dayWords, ents, facts, g, gt, jerseys, label, left, lwOf: () => 1, makeScore: f => makeScore(f, true), nameOf, nameVals, outs, phrase, ranked, rd, s, stat, strength, w1 });
 
   // key findings, written as sentences: chains first, then the strongest exact matches
   const findings = [];
@@ -648,7 +633,7 @@ function analyze(g, s) {
   /* key numbers (triangulation): a record or score number reached by 3+ different KINDS of source,
      e.g. a name in a cipher + a date span + the date numerology. Prime/composite steps count as a bridge.
      Shown as a marker and in the Story; it does not change the shares. */
-  const KIND = x => x.nw ? 'Number words' : x.ph ? 'Gematria' : x.fam != null ? 'Date spans' : (x.cat === 'num' || x.cat === 'doy' || x.cat === 'datec') ? 'Date numerology' : /^ev_|^ann$|^club$|^season$/.test(x.cat) ? 'Event dates' : 'Counts';
+  const KIND = x => x.nw ? 'Number words' : x.ph ? 'Gematria' : x.fam != null ? 'Date spans' : (x.cat === 'num' || x.cat === 'doy' || x.cat === 'datec') ? 'Date numerology' : /^ann$|^club$|^season$/.test(x.cat) ? 'Event dates' : 'Counts';
   const feedsOf = new Map(), feed = (n, f) => { if (!feedsOf.has(n)) feedsOf.set(n, []); feedsOf.get(n).push(f); };
   for (const o of outs) for (const e of outcomes[o].entries) feed(e.n, { o, label: outcomes[o].label, t: e.t, rec: true });
   for (const sc of scores) { const hi = Math.max(sc.h, sc.a), lo = Math.min(sc.h, sc.a), n1 = +`${hi}${lo}`, n2 = +`${sc.h}${sc.a}`; feed(n1, { o: sc.o, label: `${sc.label} score`, t: `${hi}-${lo} read as ${n1}` }); if (n2 !== n1) feed(n2, { o: sc.o, label: `${sc.label} score`, t: `${sc.h}-${sc.a} (home first) read as ${n2}` }); }
