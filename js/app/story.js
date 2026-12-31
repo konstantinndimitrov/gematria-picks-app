@@ -7,7 +7,7 @@ const ptLine = t => { const m = /^(.+?) \(([^)]+)\) (.+)$/.exec(t.replace(' (win
 // a result's best links as short verses: one source, then the lines it lands on. NHL and NBA leave weak sources out (h.src, see analyze.js)
 function ptVerses(O, max) {
   const by = new Map();
-  for (const m of mByPts(O.matches)) {
+  for (const m of mShow(O.matches)) {
     const h = mHits(m)[0]; if (!h || mPts(m) <= 0 || h.src < 1) continue;
     const k = ptSource(h).join('|'), v = by.get(k); if (v) { if (v.to.length < 2) v.to.push(ptLine(m.e.t)); } else if (by.size < max) by.set(k, { from: ptSource(h), to: [ptLine(m.e.t)] });
   }

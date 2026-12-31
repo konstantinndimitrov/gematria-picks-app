@@ -1945,7 +1945,7 @@ const COACH_COUNTS = {
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 10,
+ "v": 11,
  "log": [
   {
    "v": 1,
@@ -2026,6 +2026,13 @@ const RULES = {
    "what": "World events (popes, Jesuits, Pi Day, eclipses, tragedies, holidays, famous sports dates), the Pi, Jesuit and Pope phrases and the league position no longer count",
    "test": "NOT RUN",
    "why": "The user marked these links on a match page and asked for them to be gone from every game"
+  },
+  {
+   "v": 11,
+   "date": "2026-12-31",
+   "what": "NHL and NBA: arenas, cities and states no longer count; the place in the team's name (\"New York\" in New York Knicks) counts as a team name",
+   "test": "NOT RUN",
+   "why": "The user asked for it, on the advice of the sports decoder they follow, without a test on past seasons"
   }
  ]
 };
@@ -2659,7 +2666,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T00:00:00.000Z"
  },
  "atlanta-hawks-milwaukee-bucks-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -2669,13 +2676,13 @@ const OFFICIAL = {
    "away": "Milwaukee Bucks win"
   },
   "proj": {
-   "home": 0.624,
-   "away": 0.376
+   "home": 0.628,
+   "away": 0.372
   },
   "gap": 10,
   "z": {
-   "home": 0.021,
-   "away": -1.244
+   "home": -0.001,
+   "away": -1.314
   },
   "lean": "home",
   "pass": false,
@@ -2685,7 +2692,6 @@ const OFFICIAL = {
     "name",
     "lib",
     "datec",
-    "phrase",
     "bday"
    ],
    "away": [
@@ -2700,7 +2706,7 @@ const OFFICIAL = {
   "solid": [
    "Nickeil Alexander-Walker"
   ],
-  "at": "2026-12-31T00:01:08Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "bayern-munich-werder-bremen-2026-12-18": {
@@ -3606,7 +3612,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T03:00:00.000Z"
  },
  "calgary-flames-winnipeg-jets-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -3616,13 +3622,13 @@ const OFFICIAL = {
    "away": "Winnipeg Jets win"
   },
   "proj": {
-   "home": 0.338,
-   "away": 0.662
+   "home": 0.288,
+   "away": 0.712
   },
   "gap": 10,
   "z": {
-   "home": 0.347,
-   "away": 2.026
+   "home": 0.05,
+   "away": 2.317
   },
   "lean": "home",
   "pass": false,
@@ -3650,7 +3656,7 @@ const OFFICIAL = {
    "Mark Scheifele",
    "Joel Farabee"
   ],
-  "at": "2026-12-31T00:01:08Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "carolina-hurricanes-pittsburgh-penguins-2026-12-26": {
@@ -3852,7 +3858,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "charlotte-hornets-san-antonio-spurs-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -3862,13 +3868,13 @@ const OFFICIAL = {
    "away": "San Antonio Spurs win"
   },
   "proj": {
-   "home": 0.586,
-   "away": 0.414
+   "home": 0.588,
+   "away": 0.412
   },
   "gap": 10,
   "z": {
-   "home": -1.045,
-   "away": -1.915
+   "home": -1.188,
+   "away": -2.078
   },
   "lean": "home",
   "pass": false,
@@ -3881,7 +3887,6 @@ const OFFICIAL = {
     "club"
    ],
    "home": [
-    "phrase",
     "num",
     "teamdate",
     "season"
@@ -3892,7 +3897,7 @@ const OFFICIAL = {
   "solid": [
    "Stephon Castle"
   ],
-  "at": "2026-12-31T00:01:08Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2026-12-31T18:00:00.000Z"
  },
  "chelsea-aston-villa-2026-12-21": {
@@ -4167,7 +4172,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T01:00:00.000Z"
  },
  "cleveland-cavaliers-la-clippers-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -4177,13 +4182,13 @@ const OFFICIAL = {
    "away": "LA Clippers win"
   },
   "proj": {
-   "home": 0.838,
-   "away": 0.162
+   "home": 0.802,
+   "away": 0.198
   },
   "gap": 10,
   "z": {
-   "home": 4.35,
-   "away": 0.251
+   "home": 3.009,
+   "away": -0.494
   },
   "lean": "home",
   "pass": false,
@@ -4206,7 +4211,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "James Harden",
   "solid": [],
-  "at": "2026-12-31T00:01:08Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "cleveland-cavaliers-washington-wizards-2026-12-27": {
@@ -4603,7 +4608,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:00:00.000Z"
  },
  "columbus-blue-jackets-washington-capitals-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -4613,13 +4618,13 @@ const OFFICIAL = {
    "away": "Washington Capitals win"
   },
   "proj": {
-   "home": 0.489,
-   "away": 0.511
+   "home": 0.523,
+   "away": 0.477
   },
   "gap": 10,
   "z": {
-   "home": 0.677,
-   "away": 0.785
+   "home": 0.707,
+   "away": 0.477
   },
   "lean": "home",
   "pass": false,
@@ -4643,11 +4648,11 @@ const OFFICIAL = {
    ]
   },
   "scorePick": "7-1",
-  "scorer": "Charlie Coyle",
+  "scorer": "Matthew Knies",
   "solid": [
-   "Matthew Knies"
+   "Charlie Coyle"
   ],
-  "at": "2026-12-31T00:01:08Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "coventry-brentford-2026-12-30": {
@@ -5048,7 +5053,7 @@ const OFFICIAL = {
   "kick": "2026-12-23T01:00:00.000Z"
  },
  "dallas-stars-new-york-rangers-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -5058,13 +5063,13 @@ const OFFICIAL = {
    "away": "New York Rangers win"
   },
   "proj": {
-   "home": 0.707,
-   "away": 0.293
+   "home": 0.691,
+   "away": 0.309
   },
   "gap": 10,
   "z": {
-   "home": 0.238,
-   "away": -1.959
+   "home": 0.574,
+   "away": -1.44
   },
   "lean": "away",
   "pass": false,
@@ -5081,18 +5086,17 @@ const OFFICIAL = {
     "club"
    ],
    "away": [
-    "phrase",
     "echo",
     "season"
    ]
   },
-  "scorePick": "1-7",
+  "scorePick": "1-4",
   "scorer": "Will Cuylle",
   "solid": [
    "Roope Hintz",
    "Wyatt Johnston"
   ],
-  "at": "2026-12-31T00:01:08Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2027-01-01T02:00:00.000Z"
  },
  "dallas-stars-washington-capitals-2026-12-15": {
@@ -5366,7 +5370,7 @@ const OFFICIAL = {
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "detroit-red-wings-carolina-hurricanes-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -5376,13 +5380,13 @@ const OFFICIAL = {
    "away": "Carolina Hurricanes win"
   },
   "proj": {
-   "home": 0.689,
-   "away": 0.311
+   "home": 0.707,
+   "away": 0.293
   },
   "gap": 10,
   "z": {
-   "home": 1.229,
-   "away": -0.765
+   "home": 1.481,
+   "away": -0.721
   },
   "lean": "away",
   "pass": false,
@@ -5391,8 +5395,7 @@ const OFFICIAL = {
     "team",
     "name",
     "teamdate",
-    "season",
-    "club"
+    "season"
    ],
    "away": [
     "lib",
@@ -5400,16 +5403,17 @@ const OFFICIAL = {
     "num",
     "doy",
     "bday",
-    "chain"
+    "chain",
+    "club"
    ]
   },
   "scorePick": "2-7",
-  "scorer": "Logan Stankoven",
+  "scorer": "Mark Jankowski",
   "solid": [
-   "Emmitt Finnie",
-   "Jackson Blake"
+   "Logan Stankoven",
+   "Emmitt Finnie"
   ],
-  "at": "2026-12-31T00:01:08Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "detroit-red-wings-los-angeles-kings-2026-12-15": {
@@ -6627,7 +6631,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "indiana-pacers-orlando-magic-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -6637,13 +6641,13 @@ const OFFICIAL = {
    "away": "Orlando Magic win"
   },
   "proj": {
-   "home": 0.617,
-   "away": 0.383
+   "home": 0.567,
+   "away": 0.433
   },
   "gap": 10,
   "z": {
-   "home": -0.011,
-   "away": -1.204
+   "home": -0.306,
+   "away": -0.982
   },
   "lean": "home",
   "pass": false,
@@ -6665,7 +6669,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Jay Huff",
   "solid": [],
-  "at": "2026-12-31T00:01:08Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "ipswich-brentford-2026-12-26": {
@@ -7791,7 +7795,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T01:00:00.000Z"
  },
  "minnesota-timberwolves-denver-nuggets-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -7801,24 +7805,19 @@ const OFFICIAL = {
    "away": "Denver Nuggets win"
   },
   "proj": {
-   "home": 0.332,
-   "away": 0.668
+   "home": 0.379,
+   "away": 0.621
   },
   "gap": 10,
   "z": {
-   "home": -0.991,
-   "away": 0.758
+   "home": -0.672,
+   "away": 0.558
   },
   "lean": "away",
   "pass": false,
   "fav": {
-   "away": [
-    "team",
-    "teamdate",
-    "chain",
-    "season"
-   ],
    "home": [
+    "team",
     "name",
     "lib",
     "datec",
@@ -7826,14 +7825,17 @@ const OFFICIAL = {
     "doy",
     "bday",
     "club"
+   ],
+   "away": [
+    "teamdate",
+    "chain",
+    "season"
    ]
   },
   "scorePick": null,
   "scorer": "Nikola Jokic",
-  "solid": [
-   "Jamal Murray"
-  ],
-  "at": "2026-12-31T00:01:08Z",
+  "solid": [],
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2026-12-31T21:00:00.000Z"
  },
  "minnesota-timberwolves-oklahoma-city-thunder-2026-12-25": {
@@ -8647,7 +8649,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:30:00.000Z"
  },
  "new-orleans-pelicans-los-angeles-lakers-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -8657,13 +8659,13 @@ const OFFICIAL = {
    "away": "Los Angeles Lakers win"
   },
   "proj": {
-   "home": 0.892,
-   "away": 0.108
+   "home": 0.87,
+   "away": 0.13
   },
   "gap": 10,
   "z": {
-   "home": 4.021,
-   "away": -1.262
+   "home": 3.553,
+   "away": -1.206
   },
   "lean": "home",
   "pass": false,
@@ -8687,7 +8689,7 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-31T03:01:22Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23": {
@@ -9397,7 +9399,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T14:00:00.000Z"
  },
  "oklahoma-city-thunder-miami-heat-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -9407,13 +9409,13 @@ const OFFICIAL = {
    "away": "Miami Heat win"
   },
   "proj": {
-   "home": 0.401,
-   "away": 0.599
+   "home": 0.405,
+   "away": 0.595
   },
   "gap": 10,
   "z": {
-   "home": 1.285,
-   "away": 2.291
+   "home": 1.143,
+   "away": 2.105
   },
   "lean": "away",
   "pass": false,
@@ -9430,14 +9432,13 @@ const OFFICIAL = {
     "num",
     "teamdate",
     "age",
-    "chain",
     "season"
    ]
   },
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-31T00:01:08Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "oklahoma-city-thunder-milwaukee-bucks-2026-12-29": {
@@ -9745,7 +9746,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "ottawa-senators-pittsburgh-penguins-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -9755,13 +9756,13 @@ const OFFICIAL = {
    "away": "Pittsburgh Penguins win"
   },
   "proj": {
-   "home": 0.518,
-   "away": 0.482
+   "home": 0.54,
+   "away": 0.46
   },
   "gap": 10,
   "z": {
-   "home": 0.726,
-   "away": 0.544
+   "home": 0.893,
+   "away": 0.494
   },
   "lean": "home",
   "pass": false,
@@ -9770,18 +9771,16 @@ const OFFICIAL = {
     "team",
     "name",
     "datec",
-    "phrase",
     "num",
     "doy",
-    "teamdate",
-    "club"
+    "teamdate"
    ],
    "home": [
     "lib",
     "bday",
-    "chain",
     "echo",
-    "season"
+    "season",
+    "club"
    ]
   },
   "scorePick": "5-1",
@@ -9789,7 +9788,7 @@ const OFFICIAL = {
   "solid": [
    "Michael Amadio"
   ],
-  "at": "2026-12-31T00:01:08Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "philadelphia-76ers-houston-rockets-2026-12-23": {
@@ -10039,7 +10038,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T02:00:00.000Z"
  },
  "phoenix-suns-new-york-knicks-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -10049,13 +10048,13 @@ const OFFICIAL = {
    "away": "New York Knicks win"
   },
   "proj": {
-   "home": 0.427,
-   "away": 0.573
+   "home": 0.428,
+   "away": 0.572
   },
   "gap": 10,
   "z": {
-   "home": -0.727,
-   "away": 0.003
+   "home": -0.871,
+   "away": -0.144
   },
   "lean": "away",
   "pass": false,
@@ -10068,8 +10067,7 @@ const OFFICIAL = {
     "club"
    ],
    "home": [
-    "datec",
-    "phrase"
+    "datec"
    ]
   },
   "scorePick": null,
@@ -10077,7 +10075,7 @@ const OFFICIAL = {
   "solid": [
    "Jalen Brunson"
   ],
-  "at": "2026-12-31T05:00:52Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2027-01-01T02:00:00.000Z"
  },
  "phoenix-suns-philadelphia-76ers-2026-12-30": {
@@ -10432,7 +10430,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T13:00:00.000Z"
  },
  "sacramento-kings-brooklyn-nets-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -10442,37 +10440,35 @@ const OFFICIAL = {
    "away": "Brooklyn Nets win"
   },
   "proj": {
-   "home": 0.414,
-   "away": 0.586
+   "home": 0.479,
+   "away": 0.521
   },
   "gap": 10,
   "z": {
-   "home": 1.14,
-   "away": 2.006
+   "home": 1.796,
+   "away": 2.01
   },
   "lean": "away",
   "pass": false,
   "fav": {
-   "home": [
-    "team",
-    "datec",
-    "doy",
-    "chain",
-    "season",
-    "club"
-   ],
    "away": [
+    "team",
     "name",
     "lib",
-    "phrase",
     "num",
-    "teamdate"
+    "teamdate",
+    "club"
+   ],
+   "home": [
+    "datec",
+    "doy",
+    "season"
    ]
   },
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2026-12-31T00:01:08Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2026-12-31T23:00:00.000Z"
  },
  "sacramento-kings-dallas-mavericks-2026-12-23": {
@@ -11096,7 +11092,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:00:00.000Z"
  },
  "tampa-bay-lightning-montreal-canadiens-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -11106,19 +11102,25 @@ const OFFICIAL = {
    "away": "Montreal Canadiens win"
   },
   "proj": {
-   "home": 0.518,
-   "away": 0.482
+   "home": 0.462,
+   "away": 0.538
   },
   "gap": 10,
   "z": {
-   "home": 0.61,
-   "away": 0.433
+   "home": 0.125,
+   "away": 0.503
   },
   "lean": "away",
   "pass": false,
   "fav": {
-   "home": [
+   "away": [
     "team",
+    "doy",
+    "teamdate",
+    "chain",
+    "club"
+   ],
+   "home": [
     "name",
     "lib",
     "datec",
@@ -11126,20 +11128,15 @@ const OFFICIAL = {
     "bday",
     "echo",
     "season"
-   ],
-   "away": [
-    "doy",
-    "teamdate",
-    "chain",
-    "club"
    ]
   },
-  "scorePick": "3-5",
-  "scorer": "Jake Guentzel",
+  "scorePick": "1-5",
+  "scorer": "Brayden Point",
   "solid": [
-   "Cole Caufield"
+   "Cole Caufield",
+   "Jake Guentzel"
   ],
-  "at": "2026-12-31T00:01:08Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "tampa-bay-lightning-nashville-predators-2026-12-29": {
@@ -11700,7 +11697,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T02:00:00.000Z"
  },
  "utah-mammoth-colorado-avalanche-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -11710,13 +11707,13 @@ const OFFICIAL = {
    "away": "Colorado Avalanche win"
   },
   "proj": {
-   "home": 0.747,
-   "away": 0.253
+   "home": 0.733,
+   "away": 0.267
   },
   "gap": 10,
   "z": {
-   "home": 2.273,
-   "away": -0.437
+   "home": 2.229,
+   "away": -0.291
   },
   "lean": "away",
   "pass": false,
@@ -11732,7 +11729,6 @@ const OFFICIAL = {
    "away": [
     "name",
     "lib",
-    "phrase",
     "num",
     "doy",
     "bday",
@@ -11744,7 +11740,7 @@ const OFFICIAL = {
   "solid": [
    "Lawson Crouse"
   ],
-  "at": "2026-12-31T00:01:08Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2026-12-31T23:00:00.000Z"
  },
  "utah-mammoth-new-jersey-devils-2026-12-29": {
@@ -12072,7 +12068,7 @@ const OFFICIAL = {
   "kick": "2026-12-17T03:00:00.000Z"
  },
  "vegas-golden-knights-st-louis-blues-2026-12-31": {
-  "v": 10,
+  "v": 11,
   "outs": [
    "home",
    "away"
@@ -12082,19 +12078,24 @@ const OFFICIAL = {
    "away": "St. Louis Blues win"
   },
   "proj": {
-   "home": 0.422,
-   "away": 0.578
+   "home": 0.341,
+   "away": 0.659
   },
   "gap": 10,
   "z": {
-   "home": 2.599,
-   "away": 3.386
+   "home": 2.134,
+   "away": 3.786
   },
   "lean": "away",
   "pass": false,
   "fav": {
-   "home": [
+   "away": [
     "team",
+    "datec",
+    "num",
+    "chain"
+   ],
+   "home": [
     "name",
     "lib",
     "doy",
@@ -12103,21 +12104,15 @@ const OFFICIAL = {
     "age",
     "season",
     "club"
-   ],
-   "away": [
-    "datec",
-    "phrase",
-    "num",
-    "chain"
    ]
   },
   "scorePick": "1-7",
   "scorer": "William Karlsson",
   "solid": [
-   "Trevor Connelly",
-   "Tomas Hertl"
+   "Tomas Hertl",
+   "Trevor Connelly"
   ],
-  "at": "2026-12-31T00:01:08Z",
+  "at": "2026-12-31T07:19:20Z",
   "kick": "2026-12-31T20:00:00.000Z"
  },
  "venezia-monza-2026-12-20": {
@@ -13074,7 +13069,7 @@ ${inp('jersey', 'Jersey #', 'number', p.jersey)}${st ? inp('gs', `${cap(st)} thi
     ${field('home.name', 'Home team', 'text', 'list="teamList" placeholder="Start typing"')}${field('away.name', 'Away team', 'text', 'list="teamList" placeholder="Start typing"')}
     ${field('date', 'Date', 'date')}${field('time', 'Kickoff time (local)', 'time')}</div>
     <details style="margin-top:8px"><summary>More match options</summary><div class="grid" style="margin-top:8px">
-      ${field('home.aliases', 'Home nicknames')}${field('home.city', 'Home city')}${field('away.aliases', 'Away nicknames')}${field('away.city', 'Away city')}
+      ${field('home.aliases', 'Home nicknames')}${GE.ordered(g.sport) ? '' : field('home.city', 'Home city')}${field('away.aliases', 'Away nicknames')}${GE.ordered(g.sport) ? '' : field('away.city', 'Away city')}
       ${field('tz', 'UTC offset at venue', 'number', 'step="0.5"')}</div>
       ${g.sport === 'other' ? `<div class="grid" style="margin-top:10px"><label class="checks"><span style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" data-path="custom.draws"${g.custom?.draws ? ' checked' : ''}>Draws possible</span></label>${field('custom.ptsWin', 'Points for a win', 'number')}${field('custom.ptsDraw', 'Points for a draw', 'number')}${field('custom.stat', 'Scoring stat (e.g. goals)')}</div>` : ''}
     </details></div>
@@ -13786,10 +13781,10 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-tr-s
 function matchPhrases() {
   const g = S.game, c = cfg(), W1 = c.stat ? cap(one(c.stat)).replace(/\b\w/g, x => x.toUpperCase()) : '', out = [];
   const push = (p, src) => { p = String(p || '').trim(); if (p) out.push([p, src]); };
-  for (const sd of ['home', 'away']) { push(g[sd].name, 'team'); String(g[sd].aliases || '').split(',').forEach(a => push(a, 'team')); push(g[sd].city, 'city'); }
+  for (const sd of ['home', 'away']) { push(g[sd].name, 'team'); String(g[sd].aliases || '').split(',').forEach(a => push(a, 'team')); GE.ordered(g.sport) ? push(GE.placeOf(g[sd]), 'team') : push(g[sd].city, 'city'); }
   for (const p of g.people || []) { const fs = S.set.nameForms !== false ? GE.nameForms(p.name) : [{ t: p.name, form: 'full' }]; fs.forEach(f => push(f.t, 'player')); String(p.aliases || '').split(',').forEach(a => push(a, 'player')); if (W1 && p.name) { push(`${p.name} ${W1}`, 'player'); const su = fs.find(f => f.form === 'surname'); if (su) push(`${su.t} ${W1}`, 'player'); } }
   for (const f of S.set.twins !== false ? S.set.famous || [] : []) push(f.name, 'famous person');
-  for (const p of g.phrases || []) push(p, 'match phrase');
+  for (const p of (g.phrases || []).slice(GE.ordered(g.sport) ? 1 : 0)) push(p, 'match phrase');
   if (R && !R.error) { push(R.weekday, 'date'); }
   for (const p of S.set.library || []) push(p, 'library');
   return out;
@@ -14739,6 +14734,9 @@ const mLate = m => mHits(m).length > 0 && S.set.lateCA !== false && mHits(m).eve
 // NHL and NBA (hits carry src, the user's order of links): the line with the best single link first; elsewhere the line with the most strength
 const mTop = m => mHits(m)[0]?.src != null ? mHits(m)[0].wt * (m.e.share ?? 1) : mPts(m);
 const mByPts = ms => [...ms].sort((a, b) => mLate(a) - mLate(b) || mTop(b) - mTop(a) || mPts(b) - mPts(a));
+// what the match pages show first in the NHL and NBA: a team name landing on a season win-loss record (user's choice, 31 Dec 2026; display only)
+const mNamed = m => GE.ordered(S.game?.sport) && mHits(m)[0]?.cat === 'team' && /^\d+\|[wlc]/.test(m.e.key) && !/all-time/i.test(m.e.t);
+const mShow = ms => mByPts(ms).sort((a, b) => mNamed(b) - mNamed(a));
 const mHitTxt = h => esc(h.t) + (h.chain?.length ? ` <span class="ms-step">${h.chain.map(esc).join(', ')}</span>` : '');
 // a link = the entry's number plus the reason it matched; the same link can be counted for two outcomes
 const mSig = m => m.e.n + '|' + (mHits(m)[0]?.key || mHits(m)[0]?.t || '');
@@ -15385,7 +15383,7 @@ const ptLine = t => { const m = /^(.+?) \(([^)]+)\) (.+)$/.exec(t.replace(' (win
 // a result's best links as short verses: one source, then the lines it lands on. NHL and NBA leave weak sources out (h.src, see analyze.js)
 function ptVerses(O, max) {
   const by = new Map();
-  for (const m of mByPts(O.matches)) {
+  for (const m of mShow(O.matches)) {
     const h = mHits(m)[0]; if (!h || mPts(m) <= 0 || h.src < 1) continue;
     const k = ptSource(h).join('|'), v = by.get(k); if (v) { if (v.to.length < 2) v.to.push(ptLine(m.e.t)); } else if (by.size < max) by.set(k, { from: ptSource(h), to: [ptLine(m.e.t)] });
   }
@@ -15530,7 +15528,7 @@ let DX_LK = {};
 function dxLinksHTML(R) {
   DX_LK = {};
   const cols = R.ranked.map(o => {
-    const x = R.outcomes[o], ms = mByPts(x.matches).filter(m => mPts(m) > 0); DX_LK[o] = ms;
+    const x = R.outcomes[o], ms = mShow(x.matches).filter(m => mPts(m) > 0); DX_LK[o] = ms;
     const li = (m, i) => `<li class="lk" data-o="${o}" data-mi="${i}" tabindex="0" role="button" aria-expanded="false" aria-label="Trace ${esc(m.e.t)}"><span class="lk-n num">${nb(m.e.n)}</span><div class="lk-b"><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 1).map(dxHit).join('')}</small></div></li>`;
     return `<section class="lk-col" style="--c:${OC[o]}"><header><i></i><b>${esc(x.label)}</b><span class="num">${pc(x.proj)}</span></header>
       ${ms.length ? `<ol class="lk-list">${ms.map(li).join('')}</ol>` : '<p class="muted small">No links.</p>'}</section>`;
@@ -16014,16 +16012,16 @@ const gcGrade = hit => Math.max(2, hit.filter(k => k in GC_FAM).length), gcGrade
 const gcFold = s => String(s || '').trim().toLowerCase();
 const gcUniq = L => { const s = new Set(); return L.filter(x => x.ph && gcLen(x.ph) > 2 && !s.has(gcFold(x.ph)) && s.add(gcFold(x.ph))); };
 const gcNames = (n, what) => [{ ph: n, what }, { ph: String(n || '').trim().split(/\s+/).slice(-1)[0], what }];
-// what names a team: its names, city and coach
+// what names a team: its names, city (NHL and NBA: the place in its name) and coach
 function gcTeam(g, side) {
   const t = g[side] || {}, co = (g.people || []).filter(p => p.role === 'coach' && p.side === side && p.name);
-  return gcUniq([{ ph: t.name, what: 'name' }, ...String(t.aliases || '').split(',').map(a => ({ ph: a.trim(), what: 'nickname' })), { ph: String(t.city || '').split(',')[0].trim(), what: 'city' }, ...co.flatMap(c => gcNames(c.name, 'coach'))]);
+  return gcUniq([{ ph: t.name, what: 'name' }, ...String(t.aliases || '').split(',').map(a => ({ ph: a.trim(), what: 'nickname' })), GE.ordered(g.sport) ? { ph: GE.placeOf(t), what: 'name' } : { ph: String(t.city || '').split(',')[0].trim(), what: 'city' }, ...co.flatMap(c => gcNames(c.name, 'coach'))]);
 }
 // what names the match day: weekday, its ruler, the date, the venue
 function gcDay(g) {
   const d = new Date(GE.pd(g.date)), wd = GE.WD[d.getUTCDay()], mo = GE.MONTHS[d.getUTCMonth()], n = d.getUTCDate();
   return gcUniq([{ ph: wd, what: 'weekday' }, { ph: { Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' }[wd], what: `ruler of ${wd}` },
-    { ph: `${mo} ${GE.ord(n)}`, what: 'match date' }, { ph: `${mo} ${n}`, what: 'match date' }, { ph: (g.phrases || [])[0], what: 'venue' }]);
+    { ph: `${mo} ${GE.ord(n)}`, what: 'match date' }, { ph: `${mo} ${n}`, what: 'match date' }, { ph: GE.ordered(g.sport) ? '' : (g.phrases || [])[0], what: 'venue' }]);
 }
 const gcLib = () => gcUniq([...LIB_DEFAULT.map(ph => ({ ph, what: 'library' })), ...STORY_THEMES.flatMap(T => T.phrases.map(ph => ({ ph, what: T.name.split(/ \/| \(/)[0] })))]);
 const gcPairs = (A, B, ks) => { const out = []; for (const a of A) for (const b of B) { if (gcFold(a.ph).includes(gcFold(b.ph)) || gcFold(b.ph).includes(gcFold(a.ph))) continue; const s = gcShared(a.ph, b.ph, ks); if (s.n >= 2) out.push({ a, b, ...s }); } const top = p => Math.max(...p.hit.map(k => gcG(p.a.ph, k))); return out.sort((x, y) => gcGrade(y.hit) - gcGrade(x.hit) || y.n - x.n || top(y) - top(x)); };
@@ -16963,95 +16961,95 @@ const NUMBER_LEARN = [
 ["2026-12-05",3,[10,11,21,33,53,64,313],[8,12,14,18,19,24,25,31,41,43,44,63,73,223]],
 ["2026-12-05",3,[8,15,19,22,43],[11,12,16,18,21,23,25,32,215,233,332,2111]],
 ["2026-12-05",3,[8,16,40,43,63],[13,20,21,25,31,34,47,54,125,347]],
-["2026-12-11",2,[11,14,18,30,31],[8,13,32]],
+["2026-12-11",2,[11,14,30,67,673],[8,13,32,58]],
 ["2026-12-11",2,[14,18,59],[15,17]],
 ["2026-12-11",2,[8,12,24,26,51,84],[9,11,15,23,93,113]],
 ["2026-12-11",2,[9,15,18,28,75],[8,19,84]],
-["2026-12-12",2,[10,12,13,18],[14,17,97,971]],
-["2026-12-12",2,[10,12,15,24,26,152,247],[8,9,14,23,30,49]],
-["2026-12-12",2,[10,12,28,512],[9,14,27,30]],
+["2026-12-12",2,[10,12,15,24,26,152,247],[8,9,14,23,30,133]],
+["2026-12-12",2,[10,12,16,28,512],[9,14,27,30]],
+["2026-12-12",2,[10,12,18],[14,17,97,971]],
 ["2026-12-12",2,[12,16,78,104],[13,87,95]],
 ["2026-12-12",2,[12,20,43],[17,19,41]],
 ["2026-12-12",2,[13,28,37],[12,19,39]],
 ["2026-12-12",2,[14,16,50,82],[13,21,73]],
-["2026-12-12",2,[8,15,68],[9,31]],
-["2026-12-12",2,[8,22,25,37,115],[9,10,20,21,39,249]],
-["2026-12-12",2,[8,9,17,20,58,126],[11,14,18,39,40,67]],
+["2026-12-12",2,[8,13,17,20,58,126],[11,14,18,22,39,40]],
+["2026-12-12",2,[8,15,17,33,68],[9,10,14,31]],
+["2026-12-12",2,[8,22,25,37,115],[9,10,20,39,48,249]],
 ["2026-12-12",2,[9,10,13,17,20,102],[11,14,16,21,24,111]],
-["2026-12-12",2,[9,14,16,199],[8,10,46,104]],
-["2026-12-12",2,[9,14,17,98],[13,15,16,21,39,85,107]],
+["2026-12-12",2,[9,14,16,199],[8,10,17,27,104]],
+["2026-12-12",2,[9,14,17,98],[8,13,16,21,39,85,107]],
 ["2026-12-12",3,[12,39,42,223],[13,19,33,38,48,56]],
 ["2026-12-12",3,[16,23,24,28,51,76],[9,15,18,22,27,30,34,93,205,601]],
 ["2026-12-12",3,[26,31,124],[11,16,21,22,35,53,223]],
 ["2026-12-12",3,[9,32,73,233],[8,10,13,25,28,33,42,64,74]],
-["2026-12-13",2,[12,14,17],[11,15,87]],
-["2026-12-13",2,[13,15,18,25,53,75],[8,12,19,26,51,123]],
-["2026-12-13",2,[8,10,12,14,38,85],[11,13,39,76,135]],
-["2026-12-13",2,[9,12,29],[8,10,13,15,31]],
+["2026-12-13",2,[12,14,17,78],[11,15,87]],
+["2026-12-13",2,[13,15,18,25,37,75],[8,12,19,26,51,123]],
+["2026-12-13",2,[8,10,12,14,25,85],[11,13,38,76,135]],
+["2026-12-13",2,[9,12,29],[8,10,13,15,31,33]],
 ["2026-12-13",3,[10,12,31],[8,13,16,18,19,20,21,43,69,241,503]],
-["2026-12-14",2,[10,12,15,22,27,35],[8,14,21,29,239]],
-["2026-12-14",2,[10,13,16,35,727],[8,9,14,26,98]],
+["2026-12-14",2,[10,13,16,27,727],[8,9,14,26,98]],
 ["2026-12-14",2,[10,13,19,22],[9,11,14,21,39]],
+["2026-12-14",2,[12,15,22,27,35,95],[8,14,21,29,239]],
 ["2026-12-14",2,[12,17,24,40,52,78,153],[9,16,34,39,54,69]],
 ["2026-12-14",2,[17,20,77,117],[10,18,21,68,683]],
 ["2026-12-14",3,[8,14,20,24,35,223],[11,12,22,26,32,53]],
-["2026-12-15",2,[11,16,19,37,78],[9,10,12,17]],
+["2026-12-15",2,[11,13,16,19,78],[9,10,12,17]],
 ["2026-12-15",2,[12,18,20,24,42,127],[8,14,17,21,26,219]],
 ["2026-12-15",2,[13,16,17,27,76],[8,14,18,85,1018]],
 ["2026-12-15",2,[14,18,28,29,69,259],[8,11,15,17,26,37]],
-["2026-12-15",2,[17,26,29,30,264,1321],[8,12,16,25,88]],
-["2026-12-15",2,[8,10,15,17,86],[9,18,43,95]],
-["2026-12-15",2,[8,14,18,1811],[10,13,19,28,42,1319]],
+["2026-12-15",2,[17,26,29,30,79,1321],[8,12,16,25,88]],
+["2026-12-15",2,[8,10,15,17,19,86],[9,18,43,95]],
+["2026-12-15",2,[8,14,18,1811],[10,13,19,42,79,1319]],
 ["2026-12-15",2,[8,17,127],[9,16,18,27,39]],
 ["2026-12-15",2,[8,20,117,128],[10,14,21,119,2110]],
 ["2026-12-15",2,[9,11,15,19,94],[8,10,12,13,20,1412]],
 ["2026-12-15",2,[9,12,18,21,23,52,92],[8,13,17,22,75,1317]],
-["2026-12-16",2,[13,15,32,2262],[12,14,18,19,78]],
-["2026-12-16",2,[28,87],[78]],
+["2026-12-16",2,[13,15,2262],[12,14,19,78]],
+["2026-12-16",2,[16,28,87],[27,78]],
 ["2026-12-16",2,[9,12,21,94,112],[10,16,103]],
-["2026-12-16",2,[9,17,23,199,233],[8,16,20,25,421]],
+["2026-12-16",2,[9,17,18,199,233],[8,16,20,114,421]],
 ["2026-12-17",2,[10,13,20,77,133,1331],[14,19,29,42,78,100]],
-["2026-12-17",2,[11,14,19,115],[8,12,15,18,22,41,106]],
-["2026-12-17",2,[14,16,89],[9,15,17,18,77]],
-["2026-12-17",2,[14,17,67,98,215],[8,10,11,19,27,58]],
-["2026-12-17",2,[14,18,129],[15,17,26,59]],
-["2026-12-17",2,[8,11,54,84,105],[21,24,52,93,96]],
-["2026-12-17",2,[9,12,26,30,66],[10,14,17,29,75,226]],
-["2026-12-17",2,[9,15,17,89,191,204],[10,14,16,18,48,192,1613]],
-["2026-12-18",2,[10,11,21,25,27,46,113],[9,12,13,22,26,28,229]],
+["2026-12-17",2,[11,14,19,115],[8,12,15,22,33,41,106]],
+["2026-12-17",2,[12,14,18,129],[13,15,17,59]],
+["2026-12-17",2,[14,16,19,89],[9,13,15,18,77,98]],
+["2026-12-17",2,[14,17,67,98,215],[10,11,13,19,27,58]],
+["2026-12-17",2,[8,11,22,84,105],[21,24,52,93,96]],
+["2026-12-17",2,[8,15,17,67,89,204],[10,14,16,18,48,192,1613]],
+["2026-12-17",2,[9,12,15,26,66,154],[10,14,17,29,75,226]],
+["2026-12-18",2,[10,11,14,21,25,113,143],[9,12,13,22,26,55,229]],
 ["2026-12-18",2,[10,16,19,105,199,233,1998],[8,11,13,15,20,421,1513]],
 ["2026-12-18",2,[10,20,28,1320],[9,21,23,3011]],
-["2026-12-18",2,[12,16,18,38,43,104],[9,11,13,17,19,95,3129]],
-["2026-12-18",2,[15,18,67,191,204],[14,16,37,76,89]],
+["2026-12-18",2,[12,16,18,38,43,104],[9,11,13,17,95,135,3129]],
+["2026-12-18",2,[15,18,67,191,204],[13,16,19,76,89]],
 ["2026-12-18",2,[17,24,247,1012],[8,21,23,109]],
 ["2026-12-18",2,[8,17,39,40,88],[9,11,12,14,24,37]],
 ["2026-12-18",2,[9,12,14,29,68],[13,31,77,88]],
 ["2026-12-18",3,[11,17,41,107,111],[12,14,26,31,32,34,101]],
 ["2026-12-18",3,[13,19,27,85],[20,28,30,39,40,94,120]],
 ["2026-12-18",3,[17,19,29,55,81],[13,20,22,23,26,27,40,41,43,54,71,223]],
-["2026-12-19",2,[11,15,29],[12,14,17,28,1219]],
+["2026-12-19",2,[11,29],[14,17,28,1219]],
 ["2026-12-19",2,[12,14,18,41,85,106,194],[9,11,17,21,40,97]],
-["2026-12-19",2,[14,21,104],[9,15,34,95]],
+["2026-12-19",2,[14,21,104],[8,9,20,34]],
 ["2026-12-19",2,[14,26,78,115],[9,13,21,106]],
 ["2026-12-19",2,[78,1628],[40,69]],
-["2026-12-19",2,[8,12,24,114,1812],[13,17,56,105,112]],
-["2026-12-19",2,[87,99,863],[15,18,96]],
+["2026-12-19",2,[8,12,24,114,1812],[13,17,25,56,112]],
+["2026-12-19",2,[8,87,99,863],[10,15,18,96]],
 ["2026-12-19",2,[9,11,14,96,613],[8,12,18]],
-["2026-12-19",2,[9,16,39,54,76],[10,14,20,26,85,1789]],
+["2026-12-19",2,[9,16,32,39,54],[10,14,20,26,85,1789]],
 ["2026-12-19",3,[13,16,23,32,65],[11,12,15,17,18,22,25,26,33,42,75,206]],
 ["2026-12-19",3,[13,18,27,277],[9,11,12,14,15,16,22,24,26,36,40,41,44]],
 ["2026-12-19",3,[15,25,63,75,512],[8,13,14,18,22,23,26,28,41,43,51,65,72]],
 ["2026-12-19",3,[8,15,20,24,42,56],[9,11,12,13,21,26,32,33,65,73,233]],
 ["2026-12-19",3,[9,10,20,24,31,61,93],[11,13,17,18,25,27,28,33,43,51,52,73,83,673]],
-["2026-12-20",2,[10,12,17,238],[9,11,14,20,26,237]],
-["2026-12-20",2,[12,19,58,278],[10,21,39]],
-["2026-12-20",2,[13,18,98],[89,96,229]],
-["2026-12-20",2,[13,21,89,116],[14,22,98,107]],
-["2026-12-20",2,[16,26,55,114],[9,18,28,43,105]],
-["2026-12-20",2,[8,11,12,17,18,38],[9,10,15,16,19,69]],
-["2026-12-20",2,[9,12,15,67,191,204,229],[10,11,13,21,50,76,113]],
-["2026-12-20",2,[9,13,31,44,45,191],[11,15,19,190,1219]],
-["2026-12-20",2,[9,15,41,95,107],[8,11,14,19,24]],
+["2026-12-20",2,[10,12,17,238],[9,11,13,14,18,20]],
+["2026-12-20",2,[12,17,37,58,278],[10,39,56,116]],
+["2026-12-20",2,[13,18,87,98],[14,16,89,96]],
+["2026-12-20",2,[13,21,23,89,116],[11,14,22,98,107]],
+["2026-12-20",2,[16,26,55,114],[9,18,28,43,56]],
+["2026-12-20",2,[8,11,12,17,18,78],[9,10,15,16,19,69]],
+["2026-12-20",2,[9,12,14,15,67,191,204],[10,11,13,21,38,50,113]],
+["2026-12-20",2,[9,13,31,44,97],[11,19,190,1219]],
+["2026-12-20",2,[9,15,18,22,41,95],[8,11,13,14,19,24]],
 ["2026-12-20",3,[10,14,23,66,210],[9,11,13,15,20,21,29,39,54,56,57,135]],
 ["2026-12-20",3,[11,18,25,46,112],[8,9,14,15,23,36,45,151,433]],
 ["2026-12-20",3,[12,15,17,20,233],[8,11,18,21,24,25,33,171]],
@@ -17075,61 +17073,61 @@ const NUMBER_LEARN = [
 ["2026-12-20",3,[9,17,25,51,57,92],[14,15,20,24,27,34,41,42,56,82,83]],
 ["2026-12-20",3,[9,19,34,57,59],[12,16,20,24,35,48,58]],
 ["2026-12-21",2,[10,12,14,15,19,30],[9,13,16,18,36,1931]],
-["2026-12-21",2,[14,20,21,44],[9,15,79,114,241]],
-["2026-12-21",2,[8,11,14,85,114,208,421],[9,15,19,28,153,199,233]],
-["2026-12-21",2,[8,14,15,29,78],[16,21,30,47,1847]],
-["2026-12-21",2,[8,15,18],[10,16,107,863]],
+["2026-12-21",2,[14,20,21,47],[9,15,79,114,241]],
+["2026-12-21",2,[8,11,27,85,114,421],[9,15,19,28,153,199,233]],
+["2026-12-21",2,[8,14,15,29,78],[13,16,21,30,1847]],
+["2026-12-21",2,[8,9,15],[10,16,107,863]],
 ["2026-12-21",3,[15,31,42,74,94],[12,13,16,18,24,32,33,41,51,65,93,333,441]],
 ["2026-12-21",3,[16,41,53,79],[9,11,13,17,22,24,26,31,32,62,76]],
 ["2026-12-22",2,[10,12,14,21,67,1221],[13,17,19,76,1319]],
+["2026-12-22",2,[11,13,109,115],[9,12,17,19]],
 ["2026-12-22",2,[11,14,98,116],[12,15,2112]],
+["2026-12-22",2,[11,15,43],[16,18,96]],
 ["2026-12-22",2,[11,16,19,54,55,195],[12,17,25,28,127,1271]],
-["2026-12-22",2,[11,43,98],[16,18,89]],
 ["2026-12-22",2,[12,19,77,88],[9,13,20,79]],
-["2026-12-22",2,[13,109,115],[9,12,19]],
+["2026-12-22",2,[13,15,19,105],[8,14,16,18]],
 ["2026-12-22",2,[14,20,22,1669],[8,11,15,21]],
-["2026-12-22",2,[15,19,105],[8,16,18,22]],
 ["2026-12-22",2,[9,10,15,17,24,97],[11,14,25,112,1013]],
-["2026-12-22",2,[9,14,37,191,204],[12,13,16,107,192,812]],
-["2026-12-22",2,[9,20,22,233],[10,17,19,21,88,104,421]],
+["2026-12-22",2,[9,14,191,204],[12,13,16,107,192]],
+["2026-12-22",2,[9,18,20,233],[10,17,19,21,88,104,421]],
 ["2026-12-23",2,[10,11,18,21,98],[13,17,20,69]],
 ["2026-12-23",2,[10,12,16,23,104,106],[9,11,13,15,24,97,113]],
 ["2026-12-23",2,[11,14,19,26,266,411],[10,12,13,18,25,133,1218]],
 ["2026-12-23",2,[11,15,23,77,823],[12,14,16,24,86]],
-["2026-12-23",2,[8,10,13,17,20,78],[9,12,14,21,69,1218]],
-["2026-12-23",2,[8,10,13,17,22,122],[9,11,12,18,21,116]],
+["2026-12-23",2,[8,10,13,17,20,78],[9,12,14,21,69,143]],
+["2026-12-23",2,[8,10,13,22,122],[9,11,18,21,116]],
 ["2026-12-23",2,[8,11,14,18,25,86],[12,13,17,24,77,313,1712]],
-["2026-12-23",2,[8,11,19,22,86],[9,10,12,21,77,125,219]],
+["2026-12-23",2,[8,11,19,22,86],[9,10,12,20,77,125,219]],
 ["2026-12-23",2,[8,12,15,23,59],[10,11,14,16,24,410]],
 ["2026-12-23",2,[8,13,86,1811],[12,77,115]],
 ["2026-12-23",2,[8,16,24,89],[10,14,23]],
-["2026-12-23",2,[9,11,14,15,18,39],[10,13,16,19,48,1019]],
 ["2026-12-23",2,[9,11,14,17,59,69],[8,10,12,13,18,19,78]],
-["2026-12-23",2,[9,13,17,79,2012],[8,10,14,16,18,88]],
+["2026-12-23",2,[9,11,14,18,39],[10,13,16,19,48,1019]],
 ["2026-12-23",2,[9,13,21,27,113],[8,12,20,26,104]],
+["2026-12-23",2,[9,15,79,2012],[8,10,14,16,18,88]],
 ["2026-12-25",2,[11,13,20,23,77,238],[9,10,21,22,86,123]],
 ["2026-12-25",2,[12,17,104],[13,113]],
-["2026-12-25",2,[27,78],[14,87,143,2427]],
+["2026-12-25",2,[27,78],[14,26,87,143]],
 ["2026-12-25",2,[9,10,20,23,95],[12,19,24,86,114]],
 ["2026-12-25",2,[9,14,99],[15,16,22]],
-["2026-12-26",2,[10,11,13,22,24,133],[9,12,23,69,124,2112]],
+["2026-12-26",2,[10,11,13,22,24],[9,12,23,69,124,2112]],
 ["2026-12-26",2,[10,12,16,45,79],[11,21,78,102]],
 ["2026-12-26",2,[10,13,20,105],[11,12,19,114]],
 ["2026-12-26",2,[11,13,18,116],[9,14,17,79,107]],
-["2026-12-26",2,[11,18,117,421,1222],[41,108,233,1221]],
-["2026-12-26",2,[11,20,30,59,142],[10,16,19,27,277]],
-["2026-12-26",2,[12,18,30,34,88,1669],[9,14,21,79]],
+["2026-12-26",2,[11,14,20,30],[10,16,19,277]],
+["2026-12-26",2,[11,18,20,117],[41,233,1221]],
+["2026-12-26",2,[12,18,49,87,1249],[10,11,19,96]],
 ["2026-12-26",2,[12,19,22,88,1222,1912],[9,13,18,21,77,79]],
-["2026-12-26",2,[15,20,24,104],[11,16,19,1013]],
-["2026-12-26",2,[15,20,89,109],[16,17,19]],
+["2026-12-26",2,[15,20,24,104],[11,19,25,1013]],
+["2026-12-26",2,[15,20,89,109],[16,17,19,98]],
 ["2026-12-26",2,[8,10,12,19,25],[9,20,24,59,887]],
 ["2026-12-26",2,[8,11,19,115],[9,10,12,18,96]],
-["2026-12-26",2,[8,12,18,87,1249],[10,11,19,96]],
-["2026-12-26",2,[8,13,20,117],[9,14,19,2811]],
-["2026-12-26",2,[8,17,89,313],[10,12,18,23,2012]],
-["2026-12-26",2,[8,9,11,13,22,115],[10,21,107,191,2112]],
+["2026-12-26",2,[8,12,13,20,27,117],[9,14,19,126,2811]],
+["2026-12-26",2,[8,12,30,88,1669],[9,14,21,79]],
+["2026-12-26",2,[8,14,17,24],[10,12,18,23,2012]],
+["2026-12-26",2,[8,9,11,13,22,115],[10,47,107,191,2112]],
 ["2026-12-26",2,[8,9,12,14,17,79,108],[10,11,13,18,21,117]],
-["2026-12-26",2,[9,11,12,14,16,19,49],[10,13,15,18,310]],
+["2026-12-26",2,[9,11,12,14,16,19,49],[10,13,15,18]],
 ["2026-12-26",2,[9,20,69,96],[11,18,78,87]],
 ["2026-12-26",3,[10,13,40,125],[11,12,16,24,30,31,37,94,223,224]],
 ["2026-12-26",3,[10,23,34,42,98],[11,12,20,21,26,32,56,65,75,93,115]],
@@ -17139,53 +17137,53 @@ const NUMBER_LEARN = [
 ["2026-12-26",3,[15,25,30,36,64],[8,24,29,31,42,45,65,84,93,106]],
 ["2026-12-26",3,[26,57,63],[10,12,15,17,28,31,33,77]],
 ["2026-12-27",2,[10,12,15,16,21,127],[11,14,17,19,28,215]],
-["2026-12-27",2,[10,13,18,28,106,2429],[12,19,27,115,125,1912]],
+["2026-12-27",2,[10,13,18,28,106,3101],[12,19,27,115,125,1912]],
 ["2026-12-27",2,[10,22,1450],[8,9,11,117]],
 ["2026-12-27",2,[11,21,25,105,2946],[9,12,20,24,96,724]],
+["2026-12-27",2,[13,21,32,43,87],[12,15,20,34,78]],
 ["2026-12-27",2,[14,18,109],[8,15,17,23,152]],
-["2026-12-27",2,[16,114],[10,17,22,105,123]],
 ["2026-12-27",2,[16,20],[13,17,19]],
+["2026-12-27",2,[16,21,114],[10,17,22,105,123]],
 ["2026-12-27",2,[17,28,59,115],[16,27,214]],
-["2026-12-27",2,[21,33,43,54,87],[12,15,20,28,78]],
 ["2026-12-27",2,[8,10,12,14,18,66],[9,13,15,17,57]],
 ["2026-12-27",2,[8,10,16,28,288],[9,11,15,19,39]],
 ["2026-12-27",2,[8,11,13,19,23],[10,12,14,18,24,89]],
-["2026-12-27",2,[8,12,13,22,24,134],[9,14,23,106,143]],
+["2026-12-27",2,[8,12,13,22,24,134],[9,10,14,23,106]],
 ["2026-12-27",2,[8,12,15,17,21,108],[9,11,13,14,18,20]],
-["2026-12-27",2,[8,19,96],[10,23,105,2312]],
-["2026-12-27",2,[9,10,13,15,19,109],[11,14,78,118]],
+["2026-12-27",2,[8,22,96],[10,23,105,2312]],
+["2026-12-27",2,[9,10,13,15,19,109],[11,14,18,78]],
 ["2026-12-27",2,[9,11,14,18,21,99],[13,16,17,22,28]],
-["2026-12-27",2,[9,11,15,24,26,426],[8,12,14,25]],
-["2026-12-27",2,[9,13,20,59,1460],[11,14,19,21,1219,1249]],
+["2026-12-27",2,[9,11,15,24,26],[8,12,14,25]],
+["2026-12-27",2,[9,13,20,59,135],[11,14,19,21,1219,1249]],
 ["2026-12-27",3,[11,12,16,26,34],[13,15,17,23,24,25,54,89,224,414,829]],
 ["2026-12-27",3,[13,25,38,41],[14,15,37,51,112,124,271]],
 ["2026-12-27",3,[14,18,25,33],[10,13,21,24,29,46,56,233]],
 ["2026-12-28",2,[10,17,31,316],[9,18,30,98]],
 ["2026-12-28",2,[18,22,67,124],[11,19,21,76,1912]],
-["2026-12-28",2,[23,26,115],[10,116,124,2212]],
+["2026-12-28",2,[23,51,115],[10,116,124,2212]],
 ["2026-12-28",2,[8,10,12,14,15,18,24],[9,13,16,23,69,133]],
 ["2026-12-28",2,[8,11,19,26],[9,10,12,20,25,79,887]],
+["2026-12-28",2,[8,13,89],[10,12,15]],
 ["2026-12-28",2,[8,16,18,22,224],[9,15,19,117,912]],
-["2026-12-28",2,[8,9,89],[10,12,15]],
 ["2026-12-28",2,[9,11,20,25,421],[21,24,105,233]],
-["2026-12-28",2,[9,15,29,45,61],[8,10,13,21,28,143]],
+["2026-12-28",2,[9,15,29,45,99],[10,13,21,28,108,143]],
 ["2026-12-28",2,[9,15,34,119],[17,36,40,173,298]],
 ["2026-12-28",2,[9,19,45,79],[8,11,13,118]],
 ["2026-12-29",2,[10,12,15,18,21,1221],[9,13,16,17,20,89]],
-["2026-12-29",2,[10,13,19,21,77],[12,18,20,22,31,43]],
-["2026-12-29",2,[10,14,21,45,710,1461],[8,9,13,17,89,137]],
+["2026-12-29",2,[10,13,19,21,77],[12,18,20,22,43,117]],
+["2026-12-29",2,[10,14,21,45,146,710],[8,9,13,17,89,137]],
 ["2026-12-29",2,[11,14,15,21,79,113],[10,12,13,16,20,80,101]],
 ["2026-12-29",2,[11,16,22,27,115,216],[10,12,15,21,26,106]],
 ["2026-12-29",2,[12,15,17,99,126],[10,13,19,135]],
-["2026-12-29",2,[12,16,20,1222,1669],[11,34,89]],
-["2026-12-29",2,[14,22,86,233],[15,20,225,421]],
+["2026-12-29",2,[12,16,19,20,1669],[11,22,89]],
+["2026-12-29",2,[13,20,125],[19,21,2112]],
+["2026-12-29",2,[14,22,233],[15,20,421]],
 ["2026-12-29",2,[15,18,26,77,115,2014],[8,14,19,25,68,214]],
-["2026-12-29",2,[15,30,31,154],[14,16,61,109,297]],
-["2026-12-29",2,[20,78,125],[19,21,2112]],
-["2026-12-29",2,[8,10,12,14,204,435],[9,11,39,191,205]],
+["2026-12-29",2,[15,21,30,31,154],[14,16,20,22,61,297]],
 ["2026-12-29",2,[8,10,12,22,87,125,258],[9,11,23,24,96]],
-["2026-12-29",2,[9,10,26,29,116],[14,28,115,125]],
-["2026-12-29",2,[9,11,14,16,19,29,95],[8,10,15,18,28,86]],
+["2026-12-29",2,[8,12,14,19,204,435],[9,11,18,191,205]],
+["2026-12-29",2,[9,10,15,116],[14,47,125]],
+["2026-12-29",2,[9,11,14,16,19,29,95],[8,10,15,18,28,2620]],
 ["2026-12-29",2,[9,13,16,21,23,992],[8,11,12,15,22,123]],
 ["2026-12-29",2,[9,13,16,22,29,99],[8,10,12,15,23,28,2312]],
 ["2026-12-29",2,[9,13,19,79],[8,18,88]],
@@ -17195,16 +17193,16 @@ const NUMBER_LEARN = [
 ["2026-12-29",3,[15,19,84],[10,21,27,40]],
 ["2026-12-29",3,[24,28,42],[11,14,17,23,26,33,36,41,67,108]],
 ["2026-12-30",2,[10,13,16,22,78],[11,14,17,37]],
-["2026-12-30",2,[10,13,25,26,45],[12,14,23,115,126]],
+["2026-12-30",2,[10,13,24,25,26,45],[12,14,23,115,126]],
 ["2026-12-30",2,[11,13,20,116,258],[9,10,12,14,24,249]],
-["2026-12-30",2,[12,13,20,27],[11,14,26]],
-["2026-12-30",2,[14,19,1222],[20,89]],
-["2026-12-30",2,[14,925],[10,13,1024]],
-["2026-12-30",2,[8,12,17,88],[9,10,16,18,23,115]],
+["2026-12-30",2,[12,13,20,27,827],[8,11,14,26]],
+["2026-12-30",2,[14,16,925],[10,13,24,1024]],
+["2026-12-30",2,[14,19,98],[20,89]],
+["2026-12-30",2,[8,17,88,124],[9,10,16,18,23,97]],
+["2026-12-30",2,[9,11,13,21,26,29,36],[10,14,16,22,34,60]],
 ["2026-12-30",2,[9,11,14,19,22,1160],[8,13,16,20,21,107]],
-["2026-12-30",2,[9,11,21,26,29,36,62],[10,14,16,22,60,165]],
 ["2026-12-30",2,[9,12,16,99],[10,23,125,2311,2526]],
-["2026-12-30",2,[9,15,16,31,67,191,205],[8,14,32,41,51,204,1714]],
+["2026-12-30",2,[9,15,16,31,67,191,205],[8,14,17,32,41,204]],
 ["2026-12-30",3,[13,24,1028],[14,16,23,26,35,68,98]],
 ["2026-12-30",3,[14,16,29,31],[9,11,13,22,26,45,58,77,105]],
 ["2026-12-30",3,[14,19,76,105],[9,12,15,25,34,48,113,145,439]],
@@ -17547,7 +17545,7 @@ function dkStrip(list) {
 
 /* ---- the chosen game ---- */
 const dkNum = m => `<li><span class="num">${nb(m.e.n)}</span><div>${esc(m.e.t)}${mHits(m)[0] ? `<small>${dxHit(mHits(m)[0])}</small>` : ''}</div></li>`;
-const dkLinks = (o, n) => { const seen = new Set(); return mByPts(DK.X.outcomes[o].matches || []).filter(m => mPts(m) > 0 && !seen.has(m.e.t) && seen.add(m.e.t)).slice(0, n).map(dkNum).join(''); };
+const dkLinks = (o, n) => { const seen = new Set(); return mShow(DK.X.outcomes[o].matches || []).filter(m => mPts(m) > 0 && !seen.has(m.e.t) && seen.add(m.e.t)).slice(0, n).map(dkNum).join(''); };
 function dkMain() {
   const el = $('dkMain'), p = dkPreset(DK.id); if (!el) return; if (!p) { el.innerHTML = ''; return; }
   const g = p.game, sp = g.sport || 'epl', x = { p, t: todayKick(p), F: typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null }, X = DK.X, pk = todayPick(x), r = dkResult(x);

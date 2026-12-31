@@ -153,7 +153,7 @@ ${inp('jersey', 'Jersey #', 'number', p.jersey)}${st ? inp('gs', `${cap(st)} thi
     ${field('home.name', 'Home team', 'text', 'list="teamList" placeholder="Start typing"')}${field('away.name', 'Away team', 'text', 'list="teamList" placeholder="Start typing"')}
     ${field('date', 'Date', 'date')}${field('time', 'Kickoff time (local)', 'time')}</div>
     <details style="margin-top:8px"><summary>More match options</summary><div class="grid" style="margin-top:8px">
-      ${field('home.aliases', 'Home nicknames')}${field('home.city', 'Home city')}${field('away.aliases', 'Away nicknames')}${field('away.city', 'Away city')}
+      ${field('home.aliases', 'Home nicknames')}${GE.ordered(g.sport) ? '' : field('home.city', 'Home city')}${field('away.aliases', 'Away nicknames')}${GE.ordered(g.sport) ? '' : field('away.city', 'Away city')}
       ${field('tz', 'UTC offset at venue', 'number', 'step="0.5"')}</div>
       ${g.sport === 'other' ? `<div class="grid" style="margin-top:10px"><label class="checks"><span style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" data-path="custom.draws"${g.custom?.draws ? ' checked' : ''}>Draws possible</span></label>${field('custom.ptsWin', 'Points for a win', 'number')}${field('custom.ptsDraw', 'Points for a draw', 'number')}${field('custom.stat', 'Scoring stat (e.g. goals)')}</div>` : ''}
     </details></div>

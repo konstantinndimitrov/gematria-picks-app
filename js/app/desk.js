@@ -56,7 +56,7 @@ function dkStrip(list) {
 
 /* ---- the chosen game ---- */
 const dkNum = m => `<li><span class="num">${nb(m.e.n)}</span><div>${esc(m.e.t)}${mHits(m)[0] ? `<small>${dxHit(mHits(m)[0])}</small>` : ''}</div></li>`;
-const dkLinks = (o, n) => { const seen = new Set(); return mByPts(DK.X.outcomes[o].matches || []).filter(m => mPts(m) > 0 && !seen.has(m.e.t) && seen.add(m.e.t)).slice(0, n).map(dkNum).join(''); };
+const dkLinks = (o, n) => { const seen = new Set(); return mShow(DK.X.outcomes[o].matches || []).filter(m => mPts(m) > 0 && !seen.has(m.e.t) && seen.add(m.e.t)).slice(0, n).map(dkNum).join(''); };
 function dkMain() {
   const el = $('dkMain'), p = dkPreset(DK.id); if (!el) return; if (!p) { el.innerHTML = ''; return; }
   const g = p.game, sp = g.sport || 'epl', x = { p, t: todayKick(p), F: typeof OFFICIAL === 'object' ? OFFICIAL[p.id] : null }, X = DK.X, pk = todayPick(x), r = dkResult(x);

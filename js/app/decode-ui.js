@@ -118,7 +118,7 @@ let DX_LK = {};
 function dxLinksHTML(R) {
   DX_LK = {};
   const cols = R.ranked.map(o => {
-    const x = R.outcomes[o], ms = mByPts(x.matches).filter(m => mPts(m) > 0); DX_LK[o] = ms;
+    const x = R.outcomes[o], ms = mShow(x.matches).filter(m => mPts(m) > 0); DX_LK[o] = ms;
     const li = (m, i) => `<li class="lk" data-o="${o}" data-mi="${i}" tabindex="0" role="button" aria-expanded="false" aria-label="Trace ${esc(m.e.t)}"><span class="lk-n num">${nb(m.e.n)}</span><div class="lk-b"><b>${esc(m.e.t)}</b><small>${mHits(m).slice(0, 1).map(dxHit).join('')}</small></div></li>`;
     return `<section class="lk-col" style="--c:${OC[o]}"><header><i></i><b>${esc(x.label)}</b><span class="num">${pc(x.proj)}</span></header>
       ${ms.length ? `<ol class="lk-list">${ms.map(li).join('')}</ol>` : '<p class="muted small">No links.</p>'}</section>`;

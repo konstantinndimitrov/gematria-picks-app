@@ -264,320 +264,320 @@
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5817,
-"away": 0.4183
+"home": 0.5613,
+"away": 0.4387
 }
 },
 "nhl-2025-26.json#43": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.0814,
-"away": 0.9186
+"home": 0.0843,
+"away": 0.9157
 }
 },
 "nhl-2025-26.json#76": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.3477,
-"away": 0.6523
+"home": 0.3987,
+"away": 0.6013
 }
 },
 "nhl-2025-26.json#109": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5251,
-"away": 0.4749
+"home": 0.5116,
+"away": 0.4884
 }
 },
 "nhl-2025-26.json#142": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.4793,
-"away": 0.5207
+"home": 0.5072,
+"away": 0.4928
 }
 },
 "nhl-2025-26.json#175": {
-"top": "away",
-"lean": "away",
+"top": "home",
+"lean": "home",
 "proj": {
-"home": 0.4817,
-"away": 0.5183
+"home": 0.5201,
+"away": 0.4799
 }
 },
 "nhl-2025-26.json#208": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5223,
-"away": 0.4777
+"home": 0.5448,
+"away": 0.4552
 }
 },
 "nhl-2025-26.json#241": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.1526,
-"away": 0.8474
+"home": 0.1087,
+"away": 0.8913
 }
 },
 "nhl-2025-26.json#274": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5492,
-"away": 0.4508
+"home": 0.5399,
+"away": 0.4601
 }
 },
 "nhl-2025-26.json#307": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5985,
-"away": 0.4015
+"home": 0.5963,
+"away": 0.4037
 }
 },
 "nhl-2025-26.json#340": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.3541,
-"away": 0.6459
+"home": 0.3733,
+"away": 0.6267
 }
 },
 "nhl-2025-26.json#373": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.4635,
-"away": 0.5365
+"home": 0.5737,
+"away": 0.4263
 }
 },
 "nhl-2025-26.json#406": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.331,
-"away": 0.669
+"home": 0.2952,
+"away": 0.7048
 }
 },
 "nhl-2025-26.json#439": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.521,
-"away": 0.479
+"home": 0.5009,
+"away": 0.4991
 }
 },
 "nhl-2025-26.json#472": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5816,
-"away": 0.4184
+"home": 0.6079,
+"away": 0.3921
 }
 },
 "nhl-2025-26.json#505": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.4356,
-"away": 0.5644
+"home": 0.3554,
+"away": 0.6446
 }
 },
 "nhl-2025-26.json#538": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.6126,
-"away": 0.3874
+"home": 0.6429,
+"away": 0.3571
 }
 },
 "nhl-2025-26.json#571": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5522,
-"away": 0.4478
+"home": 0.5898,
+"away": 0.4102
 }
 },
 "nhl-2025-26.json#604": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5179,
-"away": 0.4821
+"home": 0.6224,
+"away": 0.3776
 }
 },
 "nhl-2025-26.json#637": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.766,
-"away": 0.234
+"home": 0.7738,
+"away": 0.2262
 }
 },
 "nhl-2025-26.json#670": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.303,
-"away": 0.697
+"home": 0.3029,
+"away": 0.6971
 }
 },
 "nhl-2025-26.json#703": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5314,
-"away": 0.4686
+"home": 0.5489,
+"away": 0.4511
 }
 },
 "nhl-2025-26.json#736": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.6751,
-"away": 0.3249
+"home": 0.7103,
+"away": 0.2897
 }
 },
 "nhl-2025-26.json#769": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.6457,
-"away": 0.3543
+"home": 0.5733,
+"away": 0.4267
 }
 },
 "nhl-2025-26.json#802": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5374,
-"away": 0.4626
+"home": 0.5937,
+"away": 0.4063
 }
 },
 "nhl-2025-26.json#835": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.4186,
-"away": 0.5814
+"home": 0.4217,
+"away": 0.5783
 }
 },
 "nhl-2025-26.json#868": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.6885,
-"away": 0.3115
+"home": 0.7081,
+"away": 0.2919
 }
 },
 "nhl-2025-26.json#901": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.3869,
-"away": 0.6131
+"home": 0.3711,
+"away": 0.6289
 }
 },
 "nhl-2025-26.json#934": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.3322,
-"away": 0.6678
+"home": 0.338,
+"away": 0.662
 }
 },
 "nhl-2025-26.json#967": {
-"top": "home",
-"lean": "home",
+"top": "away",
+"lean": "away",
 "proj": {
-"home": 0.5164,
-"away": 0.4836
+"home": 0.4653,
+"away": 0.5347
 }
 },
 "nhl-2025-26.json#1000": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.3963,
-"away": 0.6037
+"home": 0.3817,
+"away": 0.6183
 }
 },
 "nhl-2025-26.json#1033": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5698,
-"away": 0.4302
+"home": 0.566,
+"away": 0.434
 }
 },
 "nhl-2025-26.json#1066": {
-"top": "home",
-"lean": "home",
+"top": "away",
+"lean": "away",
 "proj": {
-"home": 0.6327,
-"away": 0.3673
+"home": 0.4635,
+"away": 0.5365
 }
 },
 "nhl-2025-26.json#1099": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.2334,
-"away": 0.7666
+"home": 0.1774,
+"away": 0.8226
 }
 },
 "nhl-2025-26.json#1132": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.6601,
-"away": 0.3399
+"home": 0.6028,
+"away": 0.3972
 }
 },
 "nhl-2025-26.json#1165": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5585,
-"away": 0.4415
+"home": 0.5667,
+"away": 0.4333
 }
 },
 "nhl-2025-26.json#1198": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5575,
-"away": 0.4425
+"home": 0.5724,
+"away": 0.4276
 }
 },
 "nhl-2025-26.json#1231": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.7062,
-"away": 0.2938
+"home": 0.6655,
+"away": 0.3345
 }
 },
 "nhl-2025-26.json#1264": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.6923,
-"away": 0.3077
+"home": 0.6791,
+"away": 0.3209
 }
 },
 "nhl-2025-26.json#1297": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.3875,
-"away": 0.6125
+"home": 0.4792,
+"away": 0.5208
 }
 },
 "epl-2025-26.json#5": {
@@ -764,120 +764,120 @@
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.657,
-"away": 0.343
+"home": 0.6031,
+"away": 0.3969
 }
 },
 "boston-celtics-portland-trail-blazers-2026-12-23": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5822,
-"away": 0.4178
+"home": 0.6063,
+"away": 0.3937
 }
 },
 "brooklyn-nets-san-antonio-spurs-2026-12-23": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.539,
-"away": 0.461
+"home": 0.5138,
+"away": 0.4862
 }
 },
 "la-clippers-golden-state-warriors-2026-12-23": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.1858,
-"away": 0.8142
+"home": 0.1896,
+"away": 0.8104
 }
 },
 "los-angeles-lakers-denver-nuggets-2026-12-23": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.6509,
-"away": 0.3491
+"home": 0.593,
+"away": 0.407
 }
 },
 "memphis-grizzlies-toronto-raptors-2026-12-23": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.2622,
-"away": 0.7378
+"home": 0.3045,
+"away": 0.6955
 }
 },
 "miami-heat-chicago-bulls-2026-12-23": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.6861,
-"away": 0.3139
+"home": 0.7115,
+"away": 0.2885
 }
 },
 "milwaukee-bucks-minnesota-timberwolves-2026-12-23": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.4245,
-"away": 0.5755
+"home": 0.4458,
+"away": 0.5542
 }
 },
 "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5171,
-"away": 0.4829
+"home": 0.5263,
+"away": 0.4737
 }
 },
 "new-york-knicks-utah-jazz-2026-12-23": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.3144,
-"away": 0.6856
+"home": 0.3922,
+"away": 0.6078
 }
 },
 "orlando-magic-charlotte-hornets-2026-12-23": {
 "top": "away",
 "lean": "away",
 "proj": {
-"home": 0.4045,
-"away": 0.5955
+"home": 0.2861,
+"away": 0.7139
 }
 },
 "philadelphia-76ers-houston-rockets-2026-12-23": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5219,
-"away": 0.4781
+"home": 0.5325,
+"away": 0.4675
 }
 },
 "phoenix-suns-indiana-pacers-2026-12-23": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.7345,
-"away": 0.2655
+"home": 0.6741,
+"away": 0.3259
 }
 },
 "sacramento-kings-dallas-mavericks-2026-12-23": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.5813,
-"away": 0.4187
+"home": 0.6158,
+"away": 0.3842
 }
 },
 "washington-wizards-cleveland-cavaliers-2026-12-23": {
 "top": "home",
 "lean": "home",
 "proj": {
-"home": 0.6674,
-"away": 0.3326
+"home": 0.7171,
+"away": 0.2829
 }
 }
 }
