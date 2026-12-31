@@ -13,6 +13,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [112, 20],
   "home": {
    "name": "Detroit Red Wings",
    "aliases": "Red Wings, Wings",

@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [276, 64],
   "home": {
    "name": "Los Angeles Kings",
    "aliases": "Kings",

@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [171, 28],
   "home": {
    "name": "Pittsburgh Penguins",
    "aliases": "Penguins, Pens",

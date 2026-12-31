@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [250, 16],
   "home": {
    "name": "New York Islanders",
    "aliases": "Islanders, Isles",

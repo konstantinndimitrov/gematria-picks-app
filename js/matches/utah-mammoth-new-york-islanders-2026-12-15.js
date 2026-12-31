@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [5, 1],
   "home": {
    "name": "Utah Mammoth",
    "aliases": "Mammoth",

@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [150, 46],
   "home": {
    "name": "Boston Bruins",
    "aliases": "Bruins, Bs",

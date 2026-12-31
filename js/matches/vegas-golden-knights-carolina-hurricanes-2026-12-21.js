@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [17, 3],
   "home": {
    "name": "Vegas Golden Knights",
    "aliases": "Golden Knights, Knights",

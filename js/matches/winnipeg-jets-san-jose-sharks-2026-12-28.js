@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [77, 9],
   "home": {
    "name": "Winnipeg Jets",
    "aliases": "Jets",

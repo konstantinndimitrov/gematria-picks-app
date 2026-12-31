@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [12, 2],
   "home": {
    "name": "Seattle Kraken",
    "aliases": "Kraken",

@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [173, 23],
   "home": {
    "name": "Colorado Avalanche",
    "aliases": "Avalanche, Avs",

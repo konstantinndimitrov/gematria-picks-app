@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [41, 1],
   "home": {
    "name": "New York Rangers",
    "aliases": "Rangers, Blueshirts",

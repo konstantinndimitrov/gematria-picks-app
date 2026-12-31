@@ -13,6 +13,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [64, 11],
   "home": {
    "name": "Columbus Blue Jackets",
    "aliases": "Blue Jackets, Jackets",

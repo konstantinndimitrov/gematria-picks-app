@@ -14,6 +14,7 @@ PRESETS.push({
    "ptsDraw": 0,
    "stat": "goals"
   },
+  "meet": [93, 22],
   "home": {
    "name": "Minnesota Wild",
    "aliases": "Wild",
