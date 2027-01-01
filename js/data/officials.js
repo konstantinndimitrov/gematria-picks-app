@@ -104,6 +104,7 @@ const OFFICIALS = {
 "pittsburgh-penguins-buffalo-sabres-2026-12-22": [["Francis Charron", "Referee", 6], ["Furman South", "Referee", 13], ["Dylan Blujus", "Linesman", 57], ["Tommy Hughes", "Linesman", 65]],
 "pittsburgh-penguins-carolina-hurricanes-2026-12-29": [["Gord Dwyer", "Referee", 19], ["Carter Sandlak", "Referee", 29], ["Shawn Oliver", "Linesman", 66], ["David Brisebois", "Linesman", 96]],
 "pittsburgh-penguins-los-angeles-kings-2026-12-17": [["Kendrick Nicholson", "Referee", 30], ["Brandon Blandina", "Referee", 39], ["Shandor Alphonso", "Linesman", 52], ["Onni Hautamaeki", "Linesman", 62]],
+"pittsburgh-penguins-minnesota-wild-2027-01-01": [["Gord Dwyer", "Referee", 19], ["Mike Sullivan", "Referee", 47], ["Matt MacPherson", "Linesman", 83], ["Ben O'Quinn", "Linesman", 91]],
 "pittsburgh-penguins-seattle-kraken-2026-12-18": [["Jean Hebert", "Referee", 15], ["Jordan Samuels Thomas", "Referee", 37], ["Shandor Alphonso", "Linesman", 52], ["Onni Hautamaeki", "Linesman", 62]],
 "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": [["Gord Dwyer", "Referee", 19], ["Alex Lepkowski", "Referee", 44], ["Dylan Blujus", "Linesman", 57], ["CJ Murray", "Linesman", 68]],
 "san-jose-sharks-los-angeles-kings-2026-12-11": [["Francis Charron", "Referee", 6], ["Francois St-Laurent", "Referee", 8], ["Travis Gawryletz", "Linesman", 67], ["Kiel Murchison", "Linesman", 79]],

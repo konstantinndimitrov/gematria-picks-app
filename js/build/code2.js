@@ -342,7 +342,8 @@ const TRACK_RESULTS = [
   {"id": "oklahoma-city-thunder-miami-heat-2026-12-31", "h": 114, "a": 109, "scorers": ["Shai Gilgeous-Alexander"]},
   {"id": "dallas-stars-new-york-rangers-2026-12-31", "h": 4, "a": 5, "scorers": ["Wyatt Johnston", "Alexis Lafrenière", "Tye Kartye", "Gabe Perreault", "Roope Hintz", "Thomas Harley"]},
   {"id": "phoenix-suns-new-york-knicks-2026-12-31", "h": 121, "a": 102, "scorers": ["Devin Booker"]},
-  {"id": "leeds-everton-2027-01-01", "h": 3, "a": 1, "scorers": ["Noah Okafor", "Sean Longstaff", "Dominic Calvert-Lewin", "Charly Alcaraz"]}
+  {"id": "leeds-everton-2027-01-01", "h": 3, "a": 1, "scorers": ["Noah Okafor", "Sean Longstaff", "Dominic Calvert-Lewin", "Charly Alcaraz"]},
+  {"id": "nashville-predators-florida-panthers-2027-01-01", "h": 4, "a": 3, "scorers": ["Vitali Pinchuk", "Carter Verhaeghe", "Nils Hoglander", "Anton Lundell", "Alexander Kerfoot", "Matthew Tkachuk"]}
 ];
 ;
 /* js/data/strong.js */
@@ -351,7 +352,7 @@ const SW_DATA = {
  "season": {
   "n": 84,
   "k": 65,
-  "games": 649
+  "games": 650
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -1640,6 +1641,7 @@ const OFFICIALS = {
 "pittsburgh-penguins-buffalo-sabres-2026-12-22": [["Francis Charron", "Referee", 6], ["Furman South", "Referee", 13], ["Dylan Blujus", "Linesman", 57], ["Tommy Hughes", "Linesman", 65]],
 "pittsburgh-penguins-carolina-hurricanes-2026-12-29": [["Gord Dwyer", "Referee", 19], ["Carter Sandlak", "Referee", 29], ["Shawn Oliver", "Linesman", 66], ["David Brisebois", "Linesman", 96]],
 "pittsburgh-penguins-los-angeles-kings-2026-12-17": [["Kendrick Nicholson", "Referee", 30], ["Brandon Blandina", "Referee", 39], ["Shandor Alphonso", "Linesman", 52], ["Onni Hautamaeki", "Linesman", 62]],
+"pittsburgh-penguins-minnesota-wild-2027-01-01": [["Gord Dwyer", "Referee", 19], ["Mike Sullivan", "Referee", 47], ["Matt MacPherson", "Linesman", 83], ["Ben O'Quinn", "Linesman", 91]],
 "pittsburgh-penguins-seattle-kraken-2026-12-18": [["Jean Hebert", "Referee", 15], ["Jordan Samuels Thomas", "Referee", 37], ["Shandor Alphonso", "Linesman", 52], ["Onni Hautamaeki", "Linesman", 62]],
 "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": [["Gord Dwyer", "Referee", 19], ["Alex Lepkowski", "Referee", 44], ["Dylan Blujus", "Linesman", 57], ["CJ Murray", "Linesman", 68]],
 "san-jose-sharks-los-angeles-kings-2026-12-11": [["Francis Charron", "Referee", 6], ["Francois St-Laurent", "Referee", 8], ["Travis Gawryletz", "Linesman", 67], ["Kiel Murchison", "Linesman", 79]],
@@ -1818,7 +1820,7 @@ const MATCH_FACTS = {
 "montreal-canadiens-edmonton-oilers-2026-12-14": {"no": 533, "goals": [["1 10:42", "home", "Noah Dobson", 53, 2], ["1 12:43", "away", "Connor McDavid", 97, 22], ["1 14:26", "home", "Dylan Larkin", 89, 6], ["1 16:43", "home", "Juraj Slafkovsky", 20, 7], ["2 08:18", "home", "Oliver Kapanen", 91, 6]]},
 "montreal-canadiens-toronto-maple-leafs-2026-12-26": {"no": 604, "goals": [["1 08:06", "home", "Oliver Kapanen", 91, 8], ["1 08:38", "away", "Brandon Duhaime", 24, 3], ["2 13:36", "home", "Nick Suzuki", 14, 15], ["3 18:00", "away", "Auston Matthews", 34, 18], ["4 02:44", "home", "Zachary Bolduc", 76, 10]]},
 "nashville-predators-detroit-red-wings-2026-12-26": {"no": 607, "goals": [["3 10:38", "home", "Mavrik Bourque", 22, 5], ["3 11:31", "away", "Albert Johansson", 20, 2], ["3 12:26", "home", "Filip Forsberg", 9, 14], ["3 18:52", "home", "Ross Colton", 79, 10]]},
-"nashville-predators-florida-panthers-2027-01-01": {"no": 650},
+"nashville-predators-florida-panthers-2027-01-01": {"no": 650, "goals": [["1 03:27", "home", "Vitali Pinchuk", 51, 2], ["1 03:44", "away", "Carter Verhaeghe", 23, 17], ["1 05:01", "home", "Nils Hoglander", 21, 8], ["1 12:10", "away", "Anton Lundell", 15, 12], ["1 19:53", "home", "Alexander Kerfoot", 14, 6], ["3 02:59", "away", "Matthew Tkachuk", 19, 12]]},
 "nashville-predators-seattle-kraken-2026-12-15": {"no": 543, "goals": [["1 01:08", "home", "Ryan O'Reilly", 90, 12], ["1 02:30", "away", "Adam Larsson", 6, 1], ["1 14:51", "away", "Vince Dunn", 29, 8], ["2 01:20", "away", "Jordan Eberle", 7, 11], ["2 13:48", "away", "Jordan Eberle", 7, 12], ["2 16:21", "home", "Jonathan Marchessault", 81, 10], ["3 06:35", "away", "Bobby McMann", 74, 5], ["3 07:16", "away", "Matthew Wood", 71, 6], ["3 09:50", "away", "Matty Beniers", 10, 10], ["3 14:24", "away", "Matty Beniers", 10, 11]]},
 "nashville-predators-winnipeg-jets-2026-12-22": {"no": 596, "goals": [["1 03:55", "away", "Kyle Connor", 81, 27], ["2 18:32", "away", "Morgan Barron", 36, 11], ["2 19:31", "home", "Ryan O'Reilly", 90, 13], ["3 03:35", "home", "Nino Niederreiter", 28, 1]]},
 "nec-nijmegen-ado-den-haag-2026-12-20": {"goals": [["18", "home", "Dusan Tadic", 10, null], ["73", "home", "Jamiro Monteiro", 35, null], ["76", "home", "Bryan Linssen", 30, null]]},
@@ -17456,6 +17458,7 @@ const NUMBER_LEARN = [
 ["2026-12-31",2,[8,31,35,36,65],[10,30,32,37,63,64]],
 ["2026-12-31",2,[99],[]],
 ["2026-12-31",2,[],[12,16,87]],
+["2027-01-01",2,[27,28,53,54,106],[29,51,55]],
 ["2027-01-01",3,[33,48,60,63,94],[9,18,20,22,30,31,47,54,84,226]]
 ];
 ;
