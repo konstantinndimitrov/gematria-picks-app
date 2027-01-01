@@ -115,10 +115,8 @@ function renderPrediction() {
     ${checks.length ? more('Checks on this pick', checks.length, dxChecksHTML(checks)) : ''}
     ${hasRec && R.scoresAll?.length ? more('Score map', null, scoreMap()) : ''}
     ${more('Every list and number', null, `${why.length ? more('Key findings, as sentences', why.length, why.map(fRow).join('')) : ''}
-    ${R.teamLinks?.length ? more('Team names, one link away', R.teamLinks.length, R.teamLinks.map(fRow).join('')) : ''}
     ${ahead.length ? more('Next-match numbers', ahead.length, ahead.map(fRow).join('')) : ''}
     ${twins.length ? more('Same value in two ciphers', twins.length, twins.slice(0, 8).map(x => `<div class="find"><span class="num">${nb(x.n)}</span><div><div class="o">${esc(x.ph)}</div><div class="t">${[...x.cks].map(k => esc(GE.CIPHERS[k]?.name || k)).join(' and ')}</div></div></div>`).join('')) : ''}
-    ${R.primeChains?.length ? more('Prime chains', R.primeChains.length, R.primeChains.slice(0, 20).map(c => `<div class="find"><span class="num">${nb(c.src.n)}</span><div><div class="o">${esc(c.src.t)}</div>${c.steps.map(st => `<div class="t">→ ${esc(st.t)}${st.srcs.length || st.feeds.length ? `. ${nb(st.n)} meets: ${[...st.srcs.map(esc), ...st.feeds.map(f => `<b style="color:${OC[f.o]}">${esc(f.t)}</b>`)].join('; ')}` : ''}</div>`).join('')}</div></div>`).join('')) : ''}
     ${more('Where words and dates meet', null, '<div id="xref"></div>')}
     ${more('Every number in this match', R.base.length, `<div class="scroll" style="max-height:560px;overflow:auto"><table><thead><tr><th class="n">Number</th><th>Source</th><th>Type</th></tr></thead><tbody>${R.base.slice().sort((a, b) => a.n - b.n).map(b => `<tr><td class="n">${nb(b.n)}</td><td>${esc(b.t)}</td><td>${esc(GE.CATS[b.cat])}</td></tr>`).join('')}</tbody></table></div>`)}`)}
     ${more('How the decode works', null, `<ol class="small" style="padding-left:20px;max-width:68ch">

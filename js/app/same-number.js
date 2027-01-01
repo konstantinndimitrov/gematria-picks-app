@@ -13,7 +13,7 @@ function playerReach(g, p) { // what he can reach tonight: [number, text, kind]
 }
 const ordTh = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 const nickOf = t => String(t.aliases || '').split(',')[0].trim() || t.name;
-function playerDays(g, p, start) { // exact day counts to the match, and the matchup numbers
+function playerDays(g, p, start) { // exact day counts to the match, and the matchup number
   const D = s => Date.parse(s + 'T00:00Z') / 864e5, day = D(g.date), L = [], add = (n, t) => { if (Number.isInteger(n) && n > 0) L.push([n, t, 'day']); };
   const since = (d, t) => { if (d) add(day - D(d), `${(day - D(d)).toLocaleString('en-US')} days since ${t}`); };
   since(start, 'the season started'); if (g.seasonEnd) add(D(g.seasonEnd) - day, `${D(g.seasonEnd) - day} days before the season ends`);
@@ -22,13 +22,13 @@ function playerDays(g, p, start) { // exact day counts to the match, and the mat
     const y = +g.date.slice(0, 4), b = [y - 1, y, y + 1].map(k => D(k + p.born.slice(4))).filter(Number.isFinite), last = b.filter(x => x < day).pop(), next = b.find(x => x > day);
     if (last) add(day - last, `${day - last} days after his birthday`); if (next) add(next - day, `${next - day} days before his birthday`);
   }
-  if (g.meet) { add(g.meet[0], `${ordTh(g.meet[0])} matchup of these teams`); add(g.meet[1], `their ${ordTh(g.meet[1])} matchup on this weekday`); }
+  if (g.meet) { add(g.meet[0], `${ordTh(g.meet[0])} matchup of these teams`); }
   return L;
 }
 function sameNumbers(g, p, E, start) {
   if (g.sport !== 'nhl' || p.role !== 'player' || p.gaHR == null) return [];
   const opp = g[p.side === 'home' ? 'away' : 'home'], sur = E.nameForms(p.name).find(f => f.form === 'surname')?.t || p.name;
-  const words = [['me', [p.name, sur, `${p.name} Goal`, `${sur} Goal`]], ['team', [g[p.side].name, nickOf(g[p.side])]], ['opp', [opp.name, nickOf(opp)]], ['goal', ['Goal']]];
+  const words = [['me', [p.name, sur]], ['team', [g[p.side].name, nickOf(g[p.side])]], ['opp', [opp.name, nickOf(opp)]], ['goal', ['Goal']]];
   const all = [...playerReach(g, p), ...playerDays(g, p, start)]; if (p.jersey) all.push([+p.jersey, `he wears #${p.jersey}`, 'shirt']);
   for (const [k, W] of words) for (const w of new Set(W)) for (const c of ['ord', 'red', 'rev', 'rred']) all.push([E.gem(w, c), `${w} = ${E.gem(w, c)}`, 'w-' + k]);
   const by = new Map();

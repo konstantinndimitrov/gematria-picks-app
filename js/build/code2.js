@@ -2005,7 +2005,7 @@ const COACH_COUNTS = {
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 14,
+ "v": 15,
  "log": [
   {
    "v": 1,
@@ -2114,6 +2114,13 @@ const RULES = {
    "what": "Players: \"First Goalscorer\", \"First Goal Scorer\" and \"Scores First\" no longer count with a player's name",
    "test": "NOT RUN",
    "why": "The user asked for these words to be removed. Scorer picks can move, results do not"
+  },
+  {
+   "v": 15,
+   "date": "2027-01-01",
+   "what": "Exact links only: no prime or composite steps, no adding up of the date, no numbers spelled out. No \"name + goal\" phrases, no secret society phrases, no weekday matchup numbers and no odd records (a weekday, a coach at one ground). Patterns that used the date's digits are gone",
+   "test": "NOT RUN",
+   "why": "The user asked for it after a post by another sports decoder, without a test on past seasons"
   }
  ]
 };
@@ -2235,7 +2242,7 @@ const OFFICIAL = {
   "kick": "2026-12-28T01:00:00.000Z"
  },
  "anaheim-ducks-new-jersey-devils-2027-01-01": {
-  "v": 14,
+  "v": 15,
   "outs": [
    "home",
    "away"
@@ -2245,37 +2252,32 @@ const OFFICIAL = {
    "away": "New Jersey Devils win"
   },
   "proj": {
-   "home": 0.595,
-   "away": 0.405
+   "home": 0.561,
+   "away": 0.439
   },
   "gap": 10,
   "z": {
-   "home": 0.004,
-   "away": -0.957
+   "home": -0.691,
+   "away": -1.301
   },
   "lean": "away",
   "pass": false,
   "fav": {
-   "away": [
-    "team",
-    "lib",
-    "num",
-    "chain"
-   ],
    "home": [
-    "name",
+    "team",
     "datec",
-    "bday",
-    "teamdate",
     "echo",
     "season",
     "club"
    ]
   },
   "scorePick": "1-3",
-  "scorer": "Nico Hischier",
-  "solid": [],
-  "at": "2027-01-01T00:01:05Z",
+  "scorer": "Jack Hughes",
+  "solid": [
+   "Luke Evangelista",
+   "Jesper Boqvist"
+  ],
+  "at": "2027-01-01T19:30:10Z",
   "kick": "2027-01-01T21:00:00.000Z"
  },
  "anaheim-ducks-toronto-maple-leafs-2026-12-29": {
@@ -4055,7 +4057,7 @@ const OFFICIAL = {
   "kick": "2026-12-21T20:00:00.000Z"
  },
  "chicago-blackhawks-boston-bruins-2027-01-01": {
-  "v": 14,
+  "v": 15,
   "outs": [
    "home",
    "away"
@@ -4065,41 +4067,35 @@ const OFFICIAL = {
    "away": "Boston Bruins win"
   },
   "proj": {
-   "home": 0.735,
-   "away": 0.265
+   "home": 0.72,
+   "away": 0.28
   },
   "gap": 10,
   "z": {
-   "home": 1.721,
-   "away": -0.831
+   "home": 1.616,
+   "away": -0.748
   },
   "lean": "home",
   "pass": false,
   "fav": {
    "home": [
     "team",
-    "lib",
     "bday",
     "teamdate",
-    "age",
-    "chain",
-    "season",
     "club"
    ],
    "away": [
     "name",
     "datec",
-    "num",
     "echo"
    ]
   },
-  "scorePick": "3-1",
+  "scorePick": "6-2",
   "scorer": "Frank Nazar",
   "solid": [
-   "JJ Peterka",
-   "Artyom Levshunov"
+   "Pavel Zacha"
   ],
-  "at": "2027-01-01T00:01:05Z",
+  "at": "2027-01-01T19:30:10Z",
   "kick": "2027-01-01T20:00:00.000Z"
  },
  "chicago-blackhawks-ottawa-senators-2026-12-20": {
@@ -5488,7 +5484,7 @@ const OFFICIAL = {
   "kick": "2026-12-31T00:00:00.000Z"
  },
  "detroit-pistons-orlando-magic-2027-01-01": {
-  "v": 14,
+  "v": 15,
   "outs": [
    "home",
    "away"
@@ -5498,36 +5494,30 @@ const OFFICIAL = {
    "away": "Orlando Magic win"
   },
   "proj": {
-   "home": 0.855,
-   "away": 0.145
+   "home": 0.849,
+   "away": 0.151
   },
   "gap": 10,
   "z": {
-   "home": 3.221,
-   "away": -1.218
+   "home": 3.731,
+   "away": -0.593
   },
   "lean": "home",
   "pass": false,
   "fav": {
    "away": [
-    "team",
-    "age"
+    "team"
    ],
    "home": [
-    "lib",
     "datec",
-    "num",
-    "bday",
     "teamdate",
-    "chain",
-    "season",
     "club"
    ]
   },
   "scorePick": null,
   "scorer": "Daniss Jenkins",
   "solid": [],
-  "at": "2027-01-01T00:01:05Z",
+  "at": "2027-01-01T19:30:10Z",
   "kick": "2027-01-02T00:30:00.000Z"
  },
  "detroit-pistons-portland-trail-blazers-2026-12-27": {
@@ -6612,7 +6602,7 @@ const OFFICIAL = {
   "kick": "2026-12-28T01:30:00.000Z"
  },
  "houston-rockets-dallas-mavericks-2027-01-01": {
-  "v": 14,
+  "v": 15,
   "outs": [
    "home",
    "away"
@@ -6622,35 +6612,30 @@ const OFFICIAL = {
    "away": "Dallas Mavericks win"
   },
   "proj": {
-   "home": 0.493,
-   "away": 0.507
+   "home": 0.157,
+   "away": 0.843
   },
   "gap": 10,
   "z": {
-   "home": 1.709,
-   "away": 1.774
+   "home": -0.696,
+   "away": 3.499
   },
   "lean": "away",
   "pass": false,
   "fav": {
    "home": [
-    "team",
-    "datec",
-    "teamdate",
-    "season",
+    "name",
     "club"
    ],
    "away": [
-    "name",
-    "lib",
-    "num",
-    "bday"
+    "bday",
+    "teamdate"
    ]
   },
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2027-01-01T00:01:05Z",
+  "at": "2027-01-01T19:30:10Z",
   "kick": "2027-01-02T01:30:00.000Z"
  },
  "houston-rockets-oklahoma-city-thunder-2026-12-27": {
@@ -7241,7 +7226,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T19:45:00.000Z"
  },
  "leeds-everton-2027-01-01": {
-  "v": 14,
+  "v": 15,
   "outs": [
    "home",
    "draw",
@@ -7253,40 +7238,34 @@ const OFFICIAL = {
    "away": "Everton win"
   },
   "proj": {
-   "home": 0.237,
-   "draw": 0.408,
-   "away": 0.355
+   "home": 0.311,
+   "draw": 0.41,
+   "away": 0.279
   },
   "gap": 10,
   "z": {
-   "home": -0.861,
-   "draw": 0.49,
-   "away": 0.146
+   "home": 0.909,
+   "draw": 1.598,
+   "away": 0.638
   },
-  "lean": "away",
+  "lean": "home",
   "pass": false,
   "fav": {
-   "away": [
+   "home": [
     "team",
-    "lib",
-    "datec",
-    "ann",
-    "teamdate",
-    "chain"
+    "name",
+    "bday"
    ],
    "draw": [
-    "name",
-    "season",
+    "datec",
+    "teamdate",
     "club"
-   ],
-   "home": [
-    "bday"
    ]
   },
-  "scorePick": "1-3",
+  "scorePick": "3-1",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-01T00:01:05Z",
+  "at": "2027-01-01T19:30:10Z",
   "kick": "2027-01-01T20:00:00.000Z"
  },
  "leeds-fulham-2026-12-19": {
@@ -8103,7 +8082,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T01:00:00.000Z"
  },
  "milwaukee-bucks-philadelphia-76ers-2027-01-01": {
-  "v": 14,
+  "v": 15,
   "outs": [
    "home",
    "away"
@@ -8113,34 +8092,29 @@ const OFFICIAL = {
    "away": "Philadelphia 76ers win"
   },
   "proj": {
-   "home": 0.598,
-   "away": 0.402
+   "home": 0.574,
+   "away": 0.426
   },
   "gap": 10,
   "z": {
-   "home": 2.742,
-   "away": 1.75
+   "home": 0.573,
+   "away": -0.174
   },
   "lean": "home",
   "pass": false,
   "fav": {
-   "home": [
-    "team",
-    "lib",
-    "num",
-    "teamdate",
-    "season"
-   ],
    "away": [
     "name",
-    "bday",
-    "club"
+    "bday"
+   ],
+   "home": [
+    "teamdate"
    ]
   },
   "scorePick": null,
-  "scorer": "Tyrese Maxey",
+  "scorer": "Kentavious Caldwell-Pope",
   "solid": [],
-  "at": "2027-01-01T00:01:05Z",
+  "at": "2027-01-01T19:30:10Z",
   "kick": "2027-01-02T01:00:00.000Z"
  },
  "minnesota-timberwolves-denver-nuggets-2026-12-31": {
@@ -10662,7 +10636,7 @@ const OFFICIAL = {
   "kick": "2026-12-18T00:00:00.000Z"
  },
  "pittsburgh-penguins-minnesota-wild-2027-01-01": {
-  "v": 14,
+  "v": 15,
   "outs": [
    "home",
    "away"
@@ -10672,39 +10646,35 @@ const OFFICIAL = {
    "away": "Minnesota Wild win"
   },
   "proj": {
-   "home": 0.404,
-   "away": 0.596
+   "home": 0.516,
+   "away": 0.484
   },
   "gap": 10,
   "z": {
-   "home": -0.391,
-   "away": 0.582
+   "home": -1.143,
+   "away": -1.304
   },
   "lean": "away",
   "pass": false,
   "fav": {
-   "home": [
-    "team",
-    "lib",
-    "datec",
-    "num",
-    "bday",
-    "teamdate",
-    "age",
-    "club"
-   ],
    "away": [
+    "team",
     "name",
+    "bday",
     "echo",
     "season"
+   ],
+   "home": [
+    "teamdate",
+    "club"
    ]
   },
-  "scorePick": "1-3",
-  "scorer": "Sidney Crosby",
+  "scorePick": "0-1",
+  "scorer": "Tommy Novak",
   "solid": [
-   "Marcus Foligno"
+   "Michael McCarron"
   ],
-  "at": "2027-01-01T00:01:05Z",
+  "at": "2027-01-01T19:30:10Z",
   "kick": "2027-01-01T23:00:00.000Z"
  },
  "pittsburgh-penguins-seattle-kraken-2026-12-18": {
@@ -11137,7 +11107,7 @@ const OFFICIAL = {
   "kick": "2026-12-28T00:00:00.000Z"
  },
  "san-jose-sharks-philadelphia-flyers-2027-01-01": {
-  "v": 14,
+  "v": 15,
   "outs": [
    "home",
    "away"
@@ -11147,39 +11117,37 @@ const OFFICIAL = {
    "away": "Philadelphia Flyers win"
   },
   "proj": {
-   "home": 0.531,
-   "away": 0.469
+   "home": 0.647,
+   "away": 0.353
   },
   "gap": 10,
   "z": {
-   "home": 0.967,
-   "away": 0.652
+   "home": 1.059,
+   "away": -0.453
   },
   "lean": "home",
   "pass": false,
   "fav": {
-   "away": [
-    "team",
-    "datec",
-    "age",
-    "season"
-   ],
    "home": [
+    "team",
     "name",
-    "lib",
-    "num",
     "bday",
     "teamdate",
     "echo",
     "club"
+   ],
+   "away": [
+    "datec",
+    "age"
    ]
   },
-  "scorePick": "4-2",
-  "scorer": "Will Smith",
+  "scorePick": "6-1",
+  "scorer": "Tyson Foerster",
   "solid": [
-   "Christian Dvorak"
+   "Will Smith",
+   "Macklin Celebrini"
   ],
-  "at": "2027-01-01T00:01:05Z",
+  "at": "2027-01-01T19:30:10Z",
   "kick": "2027-01-01T21:00:00.000Z"
  },
  "san-jose-sharks-vegas-golden-knights-2026-12-26": {
@@ -11828,7 +11796,7 @@ const OFFICIAL = {
   "kick": "2026-12-21T19:00:00.000Z"
  },
  "toronto-raptors-la-clippers-2027-01-01": {
-  "v": 14,
+  "v": 15,
   "outs": [
    "home",
    "away"
@@ -11838,13 +11806,13 @@ const OFFICIAL = {
    "away": "LA Clippers win"
   },
   "proj": {
-   "home": 0.327,
-   "away": 0.673
+   "home": 0.239,
+   "away": 0.761
   },
   "gap": 10,
   "z": {
-   "home": -1.21,
-   "away": 0.599
+   "home": -0.969,
+   "away": 1.928
   },
   "lean": "away",
   "pass": false,
@@ -11852,21 +11820,14 @@ const OFFICIAL = {
    "away": [
     "team",
     "name",
-    "bday",
-    "teamdate",
-    "season",
-    "club"
-   ],
-   "home": [
-    "lib",
     "datec",
-    "age"
+    "teamdate"
    ]
   },
   "scorePick": null,
-  "scorer": null,
+  "scorer": "Keaton Wagler",
   "solid": [],
-  "at": "2027-01-01T00:01:05Z",
+  "at": "2027-01-01T19:30:10Z",
   "kick": "2027-01-02T00:30:00.000Z"
  },
  "toronto-raptors-new-orleans-pelicans-2026-12-28": {
@@ -12099,7 +12060,7 @@ const OFFICIAL = {
   "kick": "2026-12-29T19:30:00.000Z"
  },
  "utah-jazz-boston-celtics-2027-01-01": {
-  "v": 14,
+  "v": 15,
   "outs": [
    "home",
    "away"
@@ -12109,36 +12070,31 @@ const OFFICIAL = {
    "away": "Boston Celtics win"
   },
   "proj": {
-   "home": 0.47,
-   "away": 0.53
+   "home": 0.357,
+   "away": 0.643
   },
   "gap": 10,
   "z": {
-   "home": -0.821,
-   "away": -0.516
+   "home": 0.121,
+   "away": 1.597
   },
   "lean": "away",
   "pass": false,
   "fav": {
-   "home": [
-    "team",
-    "name",
-    "lib",
-    "datec",
-    "num",
-    "teamdate",
-    "age"
-   ],
    "away": [
+    "team",
     "bday",
-    "season",
-    "club"
+    "teamdate"
+   ],
+   "home": [
+    "name",
+    "datec"
    ]
   },
   "scorePick": null,
-  "scorer": "Brice Sensabaugh",
+  "scorer": null,
   "solid": [],
-  "at": "2027-01-01T00:01:05Z",
+  "at": "2027-01-01T19:30:10Z",
   "kick": "2027-01-02T02:30:00.000Z"
  },
  "utah-jazz-indiana-pacers-2026-12-26": {
@@ -12988,7 +12944,7 @@ const OFFICIAL = {
   "kick": "2026-12-26T18:00:00.000Z"
  },
  "washington-wizards-san-antonio-spurs-2027-01-01": {
-  "v": 14,
+  "v": 15,
   "outs": [
    "home",
    "away"
@@ -12998,36 +12954,29 @@ const OFFICIAL = {
    "away": "San Antonio Spurs win"
   },
   "proj": {
-   "home": 0.503,
-   "away": 0.497
+   "home": 0.539,
+   "away": 0.461
   },
   "gap": 10,
   "z": {
-   "home": -0.678,
-   "away": -0.709
+   "home": -0.486,
+   "away": -0.872
   },
   "lean": "home",
   "pass": false,
   "fav": {
    "home": [
-    "team",
-    "lib",
-    "bday",
-    "age",
-    "chain",
-    "season",
-    "club"
+    "team"
    ],
    "away": [
     "name",
-    "datec",
-    "num"
+    "datec"
    ]
   },
   "scorePick": null,
-  "scorer": null,
+  "scorer": "Victor Wembanyama",
   "solid": [],
-  "at": "2027-01-01T00:01:05Z",
+  "at": "2027-01-01T19:30:10Z",
   "kick": "2027-01-01T22:00:00.000Z"
  },
  "winnipeg-jets-dallas-stars-2026-12-19": {
@@ -13495,8 +13444,8 @@ const applyTheme = () => { document.documentElement.dataset.sport = sectionOf(S.
 // one-time changes to settings saved by an older version
 function addNewDefaults(st) {
   if (st.playerSpans === undefined) st.playerSpans = true; if (st.playerWide === undefined) st.playerWide = true;
-  if (!st.noWorld) { // one time, 30 Dec 2026: the Pi, Jesuit and Pope phrases are no source; what you added yourself stays
-    st.noWorld = true; const ph = new Set(LIB_GONE.map(x => x.toLowerCase()));
+  if (!st.noThemes) { // one time, 1 Jan 2027: the Pi, Jesuit, Pope and secret society phrases are no source; what you added yourself stays
+    st.noThemes = true; const ph = new Set(LIB_GONE.map(x => x.toLowerCase()));
     st.library = (st.library || []).filter(x => !ph.has(String(x).toLowerCase()));
   }
 }
@@ -13890,10 +13839,8 @@ function renderPrediction() {
     ${checks.length ? more('Checks on this pick', checks.length, dxChecksHTML(checks)) : ''}
     ${hasRec && R.scoresAll?.length ? more('Score map', null, scoreMap()) : ''}
     ${more('Every list and number', null, `${why.length ? more('Key findings, as sentences', why.length, why.map(fRow).join('')) : ''}
-    ${R.teamLinks?.length ? more('Team names, one link away', R.teamLinks.length, R.teamLinks.map(fRow).join('')) : ''}
     ${ahead.length ? more('Next-match numbers', ahead.length, ahead.map(fRow).join('')) : ''}
     ${twins.length ? more('Same value in two ciphers', twins.length, twins.slice(0, 8).map(x => `<div class="find"><span class="num">${nb(x.n)}</span><div><div class="o">${esc(x.ph)}</div><div class="t">${[...x.cks].map(k => esc(GE.CIPHERS[k]?.name || k)).join(' and ')}</div></div></div>`).join('')) : ''}
-    ${R.primeChains?.length ? more('Prime chains', R.primeChains.length, R.primeChains.slice(0, 20).map(c => `<div class="find"><span class="num">${nb(c.src.n)}</span><div><div class="o">${esc(c.src.t)}</div>${c.steps.map(st => `<div class="t">→ ${esc(st.t)}${st.srcs.length || st.feeds.length ? `. ${nb(st.n)} meets: ${[...st.srcs.map(esc), ...st.feeds.map(f => `<b style="color:${OC[f.o]}">${esc(f.t)}</b>`)].join('; ')}` : ''}</div>`).join('')}</div></div>`).join('')) : ''}
     ${more('Where words and dates meet', null, '<div id="xref"></div>')}
     ${more('Every number in this match', R.base.length, `<div class="scroll" style="max-height:560px;overflow:auto"><table><thead><tr><th class="n">Number</th><th>Source</th><th>Type</th></tr></thead><tbody>${R.base.slice().sort((a, b) => a.n - b.n).map(b => `<tr><td class="n">${nb(b.n)}</td><td>${esc(b.t)}</td><td>${esc(GE.CATS[b.cat])}</td></tr>`).join('')}</tbody></table></div>`)}`)}
     ${more('How the decode works', null, `<ol class="small" style="padding-left:20px;max-width:68ch">
@@ -13990,7 +13937,7 @@ function playerReach(g, p) { // what he can reach tonight: [number, text, kind]
 }
 const ordTh = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 const nickOf = t => String(t.aliases || '').split(',')[0].trim() || t.name;
-function playerDays(g, p, start) { // exact day counts to the match, and the matchup numbers
+function playerDays(g, p, start) { // exact day counts to the match, and the matchup number
   const D = s => Date.parse(s + 'T00:00Z') / 864e5, day = D(g.date), L = [], add = (n, t) => { if (Number.isInteger(n) && n > 0) L.push([n, t, 'day']); };
   const since = (d, t) => { if (d) add(day - D(d), `${(day - D(d)).toLocaleString('en-US')} days since ${t}`); };
   since(start, 'the season started'); if (g.seasonEnd) add(D(g.seasonEnd) - day, `${D(g.seasonEnd) - day} days before the season ends`);
@@ -13999,13 +13946,13 @@ function playerDays(g, p, start) { // exact day counts to the match, and the mat
     const y = +g.date.slice(0, 4), b = [y - 1, y, y + 1].map(k => D(k + p.born.slice(4))).filter(Number.isFinite), last = b.filter(x => x < day).pop(), next = b.find(x => x > day);
     if (last) add(day - last, `${day - last} days after his birthday`); if (next) add(next - day, `${next - day} days before his birthday`);
   }
-  if (g.meet) { add(g.meet[0], `${ordTh(g.meet[0])} matchup of these teams`); add(g.meet[1], `their ${ordTh(g.meet[1])} matchup on this weekday`); }
+  if (g.meet) { add(g.meet[0], `${ordTh(g.meet[0])} matchup of these teams`); }
   return L;
 }
 function sameNumbers(g, p, E, start) {
   if (g.sport !== 'nhl' || p.role !== 'player' || p.gaHR == null) return [];
   const opp = g[p.side === 'home' ? 'away' : 'home'], sur = E.nameForms(p.name).find(f => f.form === 'surname')?.t || p.name;
-  const words = [['me', [p.name, sur, `${p.name} Goal`, `${sur} Goal`]], ['team', [g[p.side].name, nickOf(g[p.side])]], ['opp', [opp.name, nickOf(opp)]], ['goal', ['Goal']]];
+  const words = [['me', [p.name, sur]], ['team', [g[p.side].name, nickOf(g[p.side])]], ['opp', [opp.name, nickOf(opp)]], ['goal', ['Goal']]];
   const all = [...playerReach(g, p), ...playerDays(g, p, start)]; if (p.jersey) all.push([+p.jersey, `he wears #${p.jersey}`, 'shirt']);
   for (const [k, W] of words) for (const w of new Set(W)) for (const c of ['ord', 'red', 'rev', 'rred']) all.push([E.gem(w, c), `${w} = ${E.gem(w, c)}`, 'w-' + k]);
   const by = new Map();
@@ -14036,7 +13983,7 @@ function renderPlayers() {
         <span class="pc-sh num">${j !== '' && j != null ? esc(j) : '–'}</span>
         <span class="pc-main"><span class="pc-nm">${esc(p.name)}${sp === p ? '<em>Pick</em>' : p.solid ? '<em class="solid">Solid</em>' : p.form === false ? `<em class="cold">${p.gs > 0 ? `No recent ${one(c.stat)}` : `No ${one(c.stat)} this season`}</em>` : ''}</span></span>
         ${og ? `<span class="pc-odds num">${oddsOf(p.name) || '–'}</span>` : ''}${str(p)}<span class="pc-chev" aria-hidden="true"></span></button></div>`; };
-  const mt = S.game.meet, mtl = mt && [`${GE.ord(mt[0])} matchup, ${GE.ord(mt[1])} on a ${new Date(GE.pd(S.game.date)).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' })}`, ...R.base.filter(b => b.cat === 'lib' && mt.includes(b.n)).map(b => b.t)].join(' · ');
+  const mt = S.game.meet, mtl = mt && [`${GE.ord(mt[0])} matchup of these teams`, ...R.base.filter(b => b.cat === 'lib' && b.n === mt[0]).map(b => b.t)].join(' · ');
   const team = sd => { const tp = ps.filter(p => p.side === sd); return tp.length ? `<section class="pteam"><header><b>${esc(nm(sd))}</b>${og ? '<span class="pt-odds">Odds</span>' : ''}<span class="pt-str">Strength</span></header>${tp.sort((a, b) => b.pct - a.pct).slice(0, 5).map(card).join('')}${tp.length > 5 ? `<details class="more"><summary>All players</summary><div class="more-in">${tp.slice(5).map(card).join('')}</div></details>` : ''}</section>` : ''; };
   body.innerHTML = `${sp ? `<button class="pbanner" data-player="${esc(sp.name)}" style="--c:var(--pick)"><span class="pb-sh num">#${esc(shirt(sp) ?? '–')}</span><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">${esc(sp.name)}</span><span class="pb-top">${esc(teaser)}</span></span></button>` : `<div class="pbanner none"><span class="pb-main"><span class="eyebrow">${scorerWord()} pick</span><span class="pb-nm">No clear pick</span></span></div>`}
     ${mt ? `<p class="small muted" style="margin:12px 2px 0">${esc(mtl)}</p>` : ''}<div class="pcols">${team('home')}${team('away')}</div>
@@ -14247,7 +14194,7 @@ function propsHTML(n) {
     <h3>Words equal to ${n}</h3>${eq.length ? `<ul>${eq.join('')}</ul>` : '<p class="muted small">None in this match or your library.</p>'}
     ${gmDossierHTML(n)}
     ${inMatch.length ? `<h3>In this match</h3><ul>${inMatch.join('')}</ul>` : ''}
-    <h3>Links</h3><ul>${GE.links(n, {}).map(l => `<li>${esc(l.t)} → ${nb(l.n)}</li>`).join('')}</ul>
+    <h3>Links</h3><ul>${GE.links(n).map(l => `<li>${esc(l.t)} → ${nb(l.n)}</li>`).join('')}</ul>
     <h3>The ${GE.ord(n)}…</h3><table>${Object.entries(p.nth).filter(([, v]) => v != null).map(([k, v]) => `<tr><td>${k.replace(' #', '')}</td><td class="n">${nb(v)}</td></tr>`).join('')}</table>
     <h3>Divisors</h3><p>${n} = ${fac}</p>${p.divisors ? `<p class="muted small">${p.divisors.length} divisors, sum ${nb(p.divSum)}: ${p.divisors.slice(0, 60).map(nb).join(', ')}${p.divisors.length > 60 ? ' …' : ''}</p>` : ''}
     <p class="muted small">Digit sum ${nb(p.digitSum)} · Reversed ${nb(p.reversed)}</p>
@@ -14954,8 +14901,7 @@ function renderSettings() {
     <p class="small muted set-note">Saved in this browser after every change. Use a backup to move to another device. Reset keeps your picks, matches and seasons.</p>`)}
   <details class="set-adv" id="setAdv"${setAdv ? ' open' : ''}><summary><b>Advanced</b><small>How the decode counts</small></summary>
   ${group('players', 'Players', flags([
-    ['nameForms', 'Name forms', 'Surname alone, Alex or Alexander, name + goal'],
-    ['goalPhrases', 'Goalscorer phrases', '“Goalscorer”, “To Score”, zeros dropped'],
+    ['nameForms', 'Name forms', 'Surname alone, Alex or Alexander'],
     ['strengthMix', 'Mixed strength', 'Records, name links and goals, a third each'],
     ['nameDay', 'Match-day boost', 'Name equals a date number or his span'],
     ['playerSpans', 'Need a timespan', 'Words alone don’t count'],
@@ -14964,19 +14910,11 @@ function renderSettings() {
     ['nameTrans', 'Name translations', 'George = Jorge, John = Juan'],
     ['clubsOn', 'Club history', 'Founded, stadium, trophies (also feeds the result)']]))}
   ${group('linking', 'Linking', `<div class="fld-row">
-      ${sel('hops', 'Link depth', [[0, 'Exact only'], [1, '1 step (146 → 111)'], [2, '2 steps (146 → 111 → 81)']], st.hops)}
-      ${sel('linkWeight', 'A 1-step link is worth', [[0.5, 'Half'], [0.75, 'Three quarters (default)'], [1, 'A full match']], st.linkWeight ?? 0.75)}
       ${num('minNum', 'Skip record numbers below', st.minNum)}</div>
     ${flags([
-    ['composites', 'Composites', '38 is the 25th composite'],
-    ['primeChain', 'Prime chains', '113 is the 30th prime, so 30 counts'],
     ['chains', 'Span chains', 'One span hits the date and a result'],
     ['concat', 'Records as numbers', '10-3-2 → 1032'],
-    ['figurate', 'Shape numbers', 'Triangular, square, star, pentagonal'],
-    ['perm', 'Rearranged digits', '572 ↔ 527'],
-    ['mirror', 'Mirror digits', '52 ↔ 25'],
     ['dropZeros', 'Drop zeros', '602 → 62'],
-    ['digitSum', 'Digit sums', '54 → 9'],
     ['inclusive', 'Count the end day', 'Day spans include the match day']])}`)}
   ${group('scoring', 'Scoring', flags([
     ['ruleConf', 'Rule record', 'From 20 graded matches, rules that beat guessing count more, the rest less'],
@@ -15119,9 +15057,6 @@ function mFindPlayer(list, name) {
 // your settings that check fewer link types than the site's defaults (the Misses page uses your settings, like the Decode page)
 function missNarrow() {
   const st = S.set, D = DEF_SET, out = [];
-  if ((+st.hops || 0) < D.hops) out.push(['hops', 'Link depth is set to exact matches only, so one-step links are not checked (173 is the 40th prime, so "Canadiens" = 173 reaches 40)']);
-  if (D.composites && st.composites === false) out.push(['composites', 'Composite links are off (57 is the 40th composite)']);
-  if (D.primeChain && st.primeChain === false) out.push(['primeChain', 'Prime chains are off']);
   const ci = Object.keys(D.ciphers).filter(k => D.ciphers[k] && !(st.ciphers || {})[k]).map(k => GE.CIPHERS[k]?.name || k); if (ci.length) out.push(['ciphers', `Ciphers switched off: ${ci.join(', ')}`]);
   const ca = Object.entries(st.cats || {}).filter(([, v]) => v === false).map(([k]) => GE.CATS[k] || k); if (ca.length) out.push(['cats', `Sources switched off: ${ca.join(', ')}`]);
   return out;
@@ -15129,7 +15064,7 @@ function missNarrow() {
 // the same match with the default linking (your own library kept)
 function missDefaultSettings(g) {
   const b = btSettings(g, S.set.trials || 300, false, []), D = DEF_SET;
-  return { ...b, hops: Math.max(+b.hops || 0, D.hops), composites: b.composites !== false || D.composites, primeChain: b.primeChain !== false || D.primeChain,
+  return { ...b,
     ciphers: { ...(b.ciphers || {}), ...Object.fromEntries(Object.entries(D.ciphers).filter(([, v]) => v)) }, cats: Object.fromEntries(Object.entries(b.cats || {}).filter(([, v]) => v !== false)) };
 }
 
@@ -16358,11 +16293,10 @@ function gcDay(g) {
   return gcUniq([{ ph: wd, what: 'weekday' }, { ph: { Tuesday: 'Mars', Wednesday: 'Mercury', Thursday: 'Jupiter', Friday: 'Venus', Saturday: 'Saturn' }[wd], what: `ruler of ${wd}` },
     { ph: `${mo} ${GE.ord(n)}`, what: 'match date' }, { ph: `${mo} ${n}`, what: 'match date' }, { ph: GE.ordered(g.sport) ? '' : (g.phrases || [])[0], what: 'venue' }]);
 }
-const gcLib = () => gcUniq([...LIB_DEFAULT.map(ph => ({ ph, what: 'library' })), ...STORY_THEMES.flatMap(T => T.phrases.map(ph => ({ ph, what: T.name.split(/ \/| \(/)[0] })))]);
 const gcPairs = (A, B, ks) => { const out = []; for (const a of A) for (const b of B) { if (gcFold(a.ph).includes(gcFold(b.ph)) || gcFold(b.ph).includes(gcFold(a.ph))) continue; const s = gcShared(a.ph, b.ph, ks); if (s.n >= 2) out.push({ a, b, ...s }); } const top = p => Math.max(...p.hit.map(k => gcG(p.a.ph, k))); return out.sort((x, y) => gcGrade(y.hit) - gcGrade(x.hit) || y.n - x.n || top(y) - top(x)); };
-// double matches per team: its names against the match day, the venue, the officials and the library
+// double matches per team: its names against the match day, the venue, and the officials
 function doubleMatches(g, ks, off = []) {
-  const ctx = gcUniq([...gcDay(g), ...off.flatMap(o => gcNames(o.name, o.role)), ...gcLib()]);
+  const ctx = gcUniq([...gcDay(g), ...off.flatMap(o => gcNames(o.name, o.role))]);
   return Object.fromEntries(['home', 'away'].map(sd => [sd, gcPairs(gcTeam(g, sd), ctx, ks)]));
 }
 
@@ -16413,10 +16347,10 @@ const gmPre = g => PRESETS.find(p => p.game?.date === g.date && p.game.home?.nam
 const gmFacts = g => { const p = gmPre(g); return (p && typeof MATCH_FACTS === 'object' && MATCH_FACTS[p.id]) || {}; };
 let gmResMap = null;
 const gmResult = id => { gmResMap = gmResMap || new Map((typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS : []).map(r => [r.id, r])); return gmResMap.get(id); };
-// numbers of the match day: the five date numerologies, its place in the year, the day and the date read as a number
+// numbers of the match day: its place in the year, the day and the date read as a number
 function gmDay(date) {
   const t = GE.pd(date), d = new Date(t), M = d.getUTCMonth() + 1, D = d.getUTCDate(), N = new Map(), put = (n, l) => { if (!N.has(n)) N.set(n, l); };
-  GE.dateNums(t).forEach((x, i) => { if (x.kind === 'doy') put(x.n, /left/.test(x.t) ? `${x.n} days left in the year` : `day ${x.n} of the year`); else if (i < 5) put(x.n, `the date adds up to ${x.n}`); });
+  GE.dateNums(t).forEach(x => { if (x.kind === 'doy') put(x.n, /left/.test(x.t) ? `${x.n} days left in the year` : `day ${x.n} of the year`); });
   put(D, `the ${GE.ord(D)} of the month`); put(+`${M}${D}`, `the date ${M}/${D}`); put(+`${D}${M}`, `the date ${D}/${M}`); return N;
 }
 // the numbers a win gives a team: wins, record and points
@@ -16454,8 +16388,7 @@ function gmLastDay(g) {
 }
 /* ---- the league's own game number ---- */
 function gmLeague(g, no, ks) {
-  const land = gmLand(g, ks), out = land(no).map(h => gmWho(g, h));
-  for (const l of GE.links(no, { composites: S.set.composites })) if (l.n >= 10) for (const h of land(l.n)) out.push(`${l.t}. ${gmWho(g, h)}`);
+  const out = gmLand(g, ks)(no).map(h => gmWho(g, h));
   return [...new Set(out)];
 }
 /* ---- spans between two people: the two coaches (never two players' birthdays: user's choice, 27 Dec 2026) ---- */
@@ -16471,7 +16404,7 @@ function gmPairs(g, ks) {
 /* ---- captain, general manager and retired numbers ---- */
 function gmClub(g, sd, ks) {
   const C = g.sport === 'nhl' && typeof CLUB_PEOPLE === 'object' ? CLUB_PEOPLE[g[sd]?.name] : null; if (!C) return [];
-  const land = gmLand(g, ks), ctx = gcUniq([...gcDay(g), ...gcTeam(g, sd === 'home' ? 'away' : 'home'), ...gcLib()]), day = gmDay(g.date), out = [];
+  const land = gmLand(g, ks), ctx = gcUniq([...gcDay(g), ...gcTeam(g, sd === 'home' ? 'away' : 'home')]), day = gmDay(g.date), out = [];
   for (const [k, role] of [['captain', 'Captain'], ['gm', 'General manager']]) {
     if (!C[k]) continue; const [name, since] = C[k], L = [], t = GE.pd(g.date), s0 = GE.pd(since);
     for (const p of gcPairs(gcUniq(gcNames(name)), ctx, ks).slice(0, 3)) L.push(gcSay(p));
@@ -16500,7 +16433,7 @@ function gmAfter(g, ks) {
     if (m && +m[2] > 0) for (const t of hit(+`${+m[2]}${m[3]}`)) L.push(`${+m[2]}:${m[3]} on the clock: ${t}`);
     if (no >= 5) for (const t of hit(no)) L.push(`He wears ${no}: ${t}`);
     if (gn >= 5) for (const t of hit(gn)) L.push(`His goal number ${gn} of the season: ${t}`);
-    for (const q of gcPairs(gcUniq(gcNames(who)), gcUniq([...gcTeam(g, 'home'), ...gcTeam(g, 'away'), ...gcDay(g), ...gcLib()]), ks).slice(0, 3)) L.push(gcSay(q));
+    for (const q of gcPairs(gcUniq(gcNames(who)), gcUniq([...gcTeam(g, 'home'), ...gcTeam(g, 'away'), ...gcDay(g)]), ks).slice(0, 3)) L.push(gcSay(q));
     rows.push({ k: 'First goal', b: `${who}${own ? ' (own goal)' : ''}, ${g[sd].name}, ${clock}`, L: [...new Set(L)], who });
   }
   return { r, rows };
@@ -17125,13 +17058,13 @@ function plotHTML() {
     <summary><span class="pl-t">Plot</span><span class="pl-c">${L.length + pk + ot ? '' : '<i>none found</i>'}</span></summary>
     <div class="pl-body">${plotOpen ? plotBodyHTML(L, by, K) : ''}</div></details>`;
 }
-// the body (in tabs: teams, players, the people around the match, numbers and, once it is played, the result) is only built when the box is opened
+// the body (in tabs: teams, the people around the match, numbers and, once it is played, the result) is only built when the box is opened
 function plotBodyHTML(L, by, K) {
   const teams = () => `${peakHTML()}${otHTML()}<h3 class="pl-h">Team stories</h3><p class="muted small">Shown on its own. It does not change the pick or the shares.</p>
     ${by.map(({ o, rows }) => `<h3 style="--c:${OC[o]}">If ${esc(R.outcomes[o].label)}</h3><ul class="pl-list">${rows.map(x => `<li class="pk-${x.kind}">
       <span class="pl-k">${K[x.kind]}</span><div><b>${esc(x.rec)}</b><span class="pl-l">${esc(x.link)}</span><small>${esc(x.why)}</small></div></li>`).join('')}</ul>`).join('') || '<p class="muted">No story links for this match yet.</p>'}
     ${anchorsHTML()}${doublesHTML()}`;
-  const after = gmAfterHTML(), tabs = [['teams', 'Teams', teams], ['players', 'Players', () => storiesHTML() || '<p class="muted">No player stories for this match.</p>'], ['people', 'People', gmPeopleHTML], ['numbers', 'Numbers', gmNumbersHTML], ...(after ? [['after', 'After the match', () => after]] : [])];
+  const after = gmAfterHTML(), tabs = [['teams', 'Teams', teams], ['people', 'People', gmPeopleHTML], ['numbers', 'Numbers', gmNumbersHTML], ...(after ? [['after', 'After the match', () => after]] : [])];
   const on = tabs.find(t => t[0] === plTab) || tabs[0];
   return `<div class="pl-tabs" role="tablist" aria-label="Plot">${tabs.map(t => `<button type="button" role="tab" data-pltab="${t[0]}" aria-selected="${t === on}">${t[1]}</button>`).join('')}</div><div role="tabpanel">${on[2]()}</div>`;
 }
@@ -17139,7 +17072,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-plta
 document.addEventListener('toggle', e => { if (e.target.id !== 'plotBox') return; plotOpen = e.target.open; const b = e.target.querySelector('.pl-body');
   if (plotOpen && b && !b.childElementCount && R) { const tmp = document.createElement('div'); tmp.innerHTML = plotHTML(); e.target.replaceWith(tmp.firstElementChild); } }, true);
 
-/* ---------- Player stories: a player's or coach's next milestone checked against the story themes ---------- */
+/* ---------- helpers for the Plot pages and the number search ---------- */
 const ST_DAY = 864e5, stD = s => new Date(s + 'T12:00:00Z');
 function storyCiphers() { const on = Object.keys(CIPHERS).filter(k => (S.set.ciphers || {})[k]); return on.length ? on : ['ord', 'red', 'rev', 'rred']; }
 // every value of a phrase in the chosen ciphers: [{n, k}]
@@ -17165,65 +17098,6 @@ function personNumbers(p, sport) {
   if (p.role === 'player' && p.gaHR !== '' && p.gaHR != null && +p.gaHR >= 0) { const n = +p.gaHR + 1; add(n, `next ${venue} goal is his ${ord(n)} career ${venue} goal`, false, true); N[N.length - 1].goalNo = true; }
   return N;
 }
-// the ways the game date sits from a theme date: years since, days/weeks/months to or from its anniversary
-function spansTo(ds, gd) {
-  const d = stD(ds), md = ds.slice(4), yr = gd.getUTCFullYear(), out = [];
-  let last = stD(yr + md); if (last > gd) last = stD((yr - 1) + md); const next = stD(stD(yr + md) > gd ? yr + md : (yr + 1) + md);
-  const yrs = last.getUTCFullYear() - d.getUTCFullYear(), after = Math.round((gd - last) / ST_DAY), before = Math.round((next - gd) / ST_DAY);
-  if (yrs > 0) out.push({ n: yrs, kind: 'yrs', rest: after, t: after ? `${yrs} years, ${after} days after` : `exactly ${yrs} years after` });
-  if (after > 0) out.push({ n: after, kind: 'd', t: `${after} days after the anniversary of` });
-  if (before > 0) out.push({ n: before, kind: 'd', t: `${before} days before the anniversary of` });
-  if (after > 0 && after % 7 === 0) out.push({ n: after / 7, kind: 'w', t: `exactly ${after / 7} weeks after the anniversary of` });
-  if (before > 0 && before % 7 === 0) out.push({ n: before / 7, kind: 'w', t: `exactly ${before / 7} weeks before the anniversary of` });
-  // the whole span since the date itself (not its anniversary): days, exact weeks, exact months
-  const tot = Math.round((gd - d) / ST_DAY);
-  if (tot > 0) { out.push({ n: tot, kind: 'tot', t: `${tot} days since` }); if (tot % 7 === 0) out.push({ n: tot / 7, kind: 'tot', t: `exactly ${tot / 7} weeks since` }); }
-  if (tot > 0 && d.getUTCDate() === gd.getUTCDate()) { const tm = (gd.getUTCFullYear() - d.getUTCFullYear()) * 12 + gd.getUTCMonth() - d.getUTCMonth(); if (tm > 0) out.push({ n: tm, kind: 'tot', t: `exactly ${tm} months since` }); }
-  if (d.getUTCDate() === gd.getUTCDate()) { // same day of the month: whole months
-    const ma = (gd.getUTCFullYear() - last.getUTCFullYear()) * 12 + gd.getUTCMonth() - last.getUTCMonth(), mb = 12 - ma;
-    if (ma > 0 && ma < 12) { out.push({ n: ma, kind: 'm', t: `exactly ${ma} months after the anniversary of` }); out.push({ n: mb, kind: 'm', t: `exactly ${mb} months before the anniversary of` }); }
-  }
-  return out;
-}
-function playerStories() {
-  const g = S.game, ks = storyCiphers(), gd = stD(g.date), out = [];
-  for (const p of (g.people || []).filter(p => p.name && (p.role === 'coach' || p.role === 'player'))) {
-    const nums = personNumbers(p, g.sport); if (!nums.some(x => x.main)) continue;
-    const forms = [...new Set([p.name, p.name.split(/\s+/).slice(-1)[0], ...String(p.aliases || '').split(',').map(s => s.trim())].filter(s => s && s.length > 2))];
-    const nameVals = forms.flatMap(f => vals(f, ks).map(v => ({ ...v, f })));
-    for (const T of STORY_THEMES) {
-      const links = [], seen = new Set(), push = (t, w, r, gn) => { if (!seen.has(t)) { seen.add(t); links.push({ t, w, r: !!r, gn: !!gn }); } };
-      const phr = T.phrases.flatMap(ph => vals(ph, ks).map(v => ({ ...v, ph })));
-      for (const x of nums) {
-        for (const [n, lab] of T.keys) if (n === x.n) push(`${x.what} = ${n} (${lab})`, x.main ? 3 : 2, x.rec, x.goalNo);
-        for (const v of phr) if (v.n === x.n && v.n >= 10) push(`${x.what} ↔ "${v.ph}" = ${v.n} (${cn(v.k)})`, x.main ? 2 : 1, x.rec, x.goalNo);
-      }
-      for (const a of nameVals) for (const b of phr) if (a.n === b.n && a.n >= 20) push(`"${a.f}" = ${a.n} (${cn(a.k)}) = "${b.ph}" (${cn(b.k)})`, 1);
-      for (const a of nameVals) for (const [n, lab] of T.keys) if (a.n === n && n >= 10) push(`"${a.f}" = ${n} (${cn(a.k)}) (${lab})`, 1);
-      // "N years, D days": the leftover days must tie to the player too, or the link does not count
-      const restTie = d => nums.find(x => x.n === d) || nameVals.find(a => a.n === d && d >= 10);
-      for (const [dn, ds] of T.dates.filter(([dn]) => /skull and bones|bonesm[ae]n|yale founded|huntington russell|alphonso taft|walter camp|9\/11|world trade center|\bwtc\b|bin laden/i.test(dn))) for (const sp0 of spansTo(ds, gd)) {
-        let sp = sp0;
-        if (sp.kind === 'yrs' && sp.rest) { const r = restTie(sp.rest); if (!r) continue; sp = { ...sp, t: `${sp.t.replace(/ after$/, '')} (${sp.rest} = ${r.what || `"${r.f}" (${cn(r.k)})`}) after` }; }
-        for (const x of nums) if (sp.n === x.n && (sp.kind === 'tot' ? x.rec && sp.n >= 10 : x.game ? sp.n >= 2 : sp.kind === 'yrs' ? sp.n >= 10 : sp.n > 0)) push(`${x.what}: ${sp.t} ${dn}`, x.game ? (sp.kind === 'yrs' ? 2 : 3) : x.main || x.goalNo ? 3 : 1, x.rec, x.goalNo);
-        for (const a of nameVals) if ((sp.kind === 'yrs' || sp.kind === 'tot') && sp.n === a.n && sp.n >= 10) push(`"${a.f}" = ${sp.n} (${cn(a.k)}): ${sp.t} ${dn}`, 1);
-      }
-      const score = links.reduce((s, l) => s + l.w, 0);
-      if (links.some(l => l.r) && links.length >= 3 && score >= 5) { // a story must touch the record itself
-        const m = nums.find(x => x.main), key = T.keys.find(([n]) => n === m.n);
-        out.push({ p, T, links: links.sort((a, b) => b.gn - a.gn || b.r - a.r || b.w - a.w), score, goal: links.filter(l => l.gn), game: links.filter(l => l.r && /\d(st|nd|rd|th) (career |home |road )?game.*: /.test(l.t) && !/↔/.test(l.t)).sort((a, b) => b.w - a.w)[0], head: `${p.name} can ${m.unit === 'win' ? 'earn' : m.unit === 'home run' ? 'hit' : 'score'} ${m.season ? 'season' : 'career'} ${m.unit} ${m.n}${key ? ` (${key[1]})` : ''}` });
-      }
-    }
-  }
-  return out.sort((a, b) => b.score - a.score);
-}
-function storiesHTML() {
-  let L = []; try { L = playerStories(); } catch (e) {}
-  if (!L.length) return '<h3 class="pl-h">Player stories</h3><p class="muted small">No player or coach milestone ties to a story theme here yet. Stories need career totals (goals, wins) in the match file.</p>';
-  return `<h3 class="pl-h">Player stories</h3><ul class="pl-list">${L.slice(0, 4).map(s => `<li class="pk-story"><span class="pl-k">${esc(s.T.name.split(' /')[0])}</span><div>
-    <b>${esc(s.head)}</b>${s.game ? `<span class="pl-l">Span: ${esc(s.game.t.split(':')[0])} to ${esc(s.game.t.split(': ').slice(1).join(': '))}</span>` : ''}<small>${esc(nm(s.p.side))}</small><ul class="pl-sub">${s.links.slice(0, 4).map(l => `<li${l.gn ? ' class="gn"' : ''}>${esc(l.t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`;
-}
-
 const big = k => !/red/i.test(k) && !/red/i.test(CIPHERS[k]?.name || ''); // the ciphers with big numbers (codes.js)
 
 /* ---------- Peak links: the rule lives in the engine (js/engine/analyze.js) and counts in the decode ---------- */
@@ -17290,294 +17164,294 @@ document.addEventListener('input', e => { if (e.target.id !== 'nfIn') return; nf
 ;
 /* js/data/patterns.js */
 /* Patterns in past games, made by tools/patterns.py: pattern -> [times seen, times it came true, 1: that team won, -1: the other team won]. Do not edit by hand. */
-const PATTERNS = {"nhl":{"dW.oW + xL.oW":[48,27,-1],"dW.oL":[136,76,-1],"fG.own + ~nW.oW":[94,55,1],"nW.oW + ~fG.own":[94,55,-1],"dW.oW + nW.oW":[51,31,-1],"dL.oW":[207,115,1],"xL.oL + ~fG.own":[47,26,1],"fG.own + xL.oL":[47,26,-1],"fG.own + ~xL.oL":[47,26,-1],"sW.oW":[349,201,1],"nL.oL":[514,287,-1],"nL.oL + nL.oW":[66,38,-1],"dW.oW + ~nW.oW":[48,27,-1],"nW.oW + ~dW.oW":[48,27,1],"gp.date + xL.oL":[51,29,-1],"gp.date + ~nW.oW":[115,64,1],"gp.date + ~xL.oL":[51,29,-1],"xL.oL + xL.oW":[126,75,1],"xL.oL + ~nW.oL":[63,35,1],"xL.oL + ~xL.oW":[126,75,-1],"xL.oW + ~xL.oL":[126,75,1],"nW.oL + xL.oL":[63,35,-1],"nW.oL + ~xL.oL":[63,35,-1],"nW.oW + ~gp.date":[115,64,-1],"xL.oL + ~gp.date":[51,29,1],"nW.oW + ~dL.oW":[44,25,-1],"xL.oW + ~nL.oL":[87,51,1],"dL.oW + ~nW.oW":[44,25,1],"gp.date + nW.oL":[40,23,1],"nL.oL + nW.oW":[144,83,-1],"nL.oL + ~xL.oW":[87,51,-1],"xL.oW + ~dW.oW":[42,24,1],"dW.oW + ~xL.oW":[42,24,-1],"fG.own + xL.oW":[65,38,1],"xL.oW + ~sW.oW":[63,41,-1],"dL.oW + sW.oW":[42,25,1],"sW.oW + ~xL.oW":[63,41,1],"dW.oW + nL.oW":[44,25,-1],"xL.oW + ~fG.own":[63,37,1],"fG.own + ~xL.oW":[63,37,-1],"fG.opp + nL.oW":[58,32,-1],"fG.own + nL.oW":[48,27,1],"nL.oL + xL.oW":[76,47,-1],"vL.oW":[61,34,1],"nL.oW + ~nL.oL":[53,33,1],"nL.oL + ~nL.oW":[53,33,-1],"sW.oW + xL.oW":[83,48,1],"sW.oW + ~nW.oL":[43,24,1],"nW.oL + ~sW.oW":[43,24,-1],"sW.oW + ~nL.oW":[50,31,1],"nL.oW + ~sW.oW":[50,31,-1],"vW.own":[191,112,1],"gp.own + nL.oW":[59,33,1],"gp.own + xL.oW":[73,49,1],"vW.own + ~vL.opp":[191,112,1],"vL.opp":[191,112,-1],"vL.opp + ~vW.own":[191,112,-1],"gp.opp + ~nW.opp":[45,27,-1],"nW.oW + ~gp.own":[92,51,-1],"gp.own + nW.opp":[51,30,1],"gp.own + ~nW.oW":[92,51,1],"nW.opp + ~gp.opp":[45,27,1],"gp.date + gp.own":[42,24,-1],"fG.opp + nW.oW":[85,48,-1],"fG.own + gp.own":[42,28,1],"nW.oW + nW.opp":[49,29,-1],"nL.oW + ~xL.date":[54,31,-1],"xL.date + ~nL.oW":[54,31,1],"gp.opp + xL.oL":[44,25,1],"gp.opp + ~xL.oL":[44,25,1],"xL.oL + ~gp.opp":[44,25,-1],"dW.date":[133,79,-1],"gp.opp + nW.date":[65,36,-1],"xL.oW + ~gp.opp":[59,35,1],"gp.opp + ~xL.oW":[59,35,-1],"nW.own + ~gp.own":[44,30,1],"gp.own + ~nW.own":[44,30,-1],"nL.date + ~gp.opp":[61,37,1],"gp.opp + ~nL.date":[61,37,-1],"gp.opp + xL.oW":[63,37,1],"xL.date + ~gp.opp":[57,36,1],"gp.opp + ~xL.date":[57,36,-1],"gp.opp + gp.own":[54,39,1],"xL.oW + ~nL.date":[48,29,1],"nL.date + nW.opp":[45,26,1],"nL.date + ~xL.oW":[48,29,-1],"nL.date + nW.oW":[63,35,-1],"nW.date + xL.date":[50,29,1],"nL.oW + ~nL.date":[52,32,1],"nL.date + ~nL.oW":[52,32,-1],"nW.oW + xL.date":[85,49,1],"nW.oW + ~xL.date":[76,46,-1],"xL.date + ~nW.oW":[76,46,1],"nW.oW + ~nL.date":[68,40,1],"nL.date + ~nW.oW":[68,40,-1],"gp.own + nW.own":[49,29,1],"vL.dom":[49,29,1],"vL.dom + ~vW.dom":[49,29,1],"vW.dom":[49,29,-1],"vW.dom + ~vL.dom":[49,29,-1],"nW.date + ~xL.own":[41,26,-1],"xL.own + ~nW.date":[41,26,1],"gp.own + xL.date":[60,33,1],"xL.date + ~gp.own":[70,39,-1],"gp.own + ~xL.date":[70,39,1],"nW.opp + ~gp.own":[49,28,1],"gp.own + ~nW.opp":[49,28,-1],"nL.own + nW.oW":[43,25,1],"nL.own + xL.date":[40,24,1],"nW.own + xL.date":[43,25,1],"gp.own + ~nL.date":[60,38,1],"gp.opp + nL.date":[52,32,-1],"nL.date + ~gp.own":[60,38,-1],"nL.date + ~nW.date":[48,27,-1],"nW.date + ~nL.date":[48,27,1],"gp.own + nW.date":[62,35,-1],"nW.date + xL.opp":[41,23,-1],"nW.own + ~gp.opp":[44,29,1],"gp.opp + ~nW.own":[44,29,-1],"nL.oW + sW.date":[45,29,-1],"nL.date + nL.oL":[42,24,-1],"nL.oL + ~xL.date":[42,24,-1],"xL.date + ~nL.oL":[42,24,1],"gp.own + ~nL.oL":[41,23,1],"nL.oL + ~gp.own":[41,23,-1],"gp.opp + ~sW.date":[53,30,-1],"nW.opp + sW.date":[43,25,1],"sW.date + ~gp.opp":[53,30,1],"nW.oW + ~sW.date":[52,35,1],"gp.opp + sW.date":[51,30,-1],"sW.date + ~nW.oW":[52,35,-1],"sW.date + ~nW.date":[45,25,1],"nW.date + ~sW.date":[45,25,-1],"sW.date + ~xL.date":[64,40,1],"xL.date + ~sW.date":[64,40,-1],"gp.own + sW.date":[47,27,1],"nW.oW + sW.date":[46,26,-1],"nL.date + nW.date":[46,26,1],"nW.own + ~nL.date":[40,24,1],"nL.date + ~nW.own":[40,24,-1],"fG.dom":[59,37,-1]},"since":"2026-12-23"};
+const PATTERNS = {"nhl":{"dW.oW + xL.oW":[48,27,-1],"dW.oL":[136,76,-1],"fG.own + ~nW.oW":[94,55,1],"nW.oW + ~fG.own":[94,55,-1],"dW.oW + nW.oW":[51,31,-1],"dL.oW":[207,115,1],"xL.oL + ~fG.own":[47,26,1],"fG.own + xL.oL":[47,26,-1],"fG.own + ~xL.oL":[47,26,-1],"sW.oW":[349,201,1],"nL.oL":[514,287,-1],"nL.oL + nL.oW":[66,38,-1],"dW.oW + ~nW.oW":[48,27,-1],"nW.oW + ~dW.oW":[48,27,1],"xL.oL + xL.oW":[126,75,1],"xL.oL + ~nW.oL":[63,35,1],"xL.oL + ~xL.oW":[126,75,-1],"xL.oW + ~xL.oL":[126,75,1],"nW.oL + xL.oL":[63,35,-1],"nW.oL + ~xL.oL":[63,35,-1],"nW.oW + ~dL.oW":[44,25,-1],"xL.oW + ~nL.oL":[87,51,1],"dL.oW + ~nW.oW":[44,25,1],"nL.oL + nW.oW":[144,83,-1],"nL.oL + ~xL.oW":[87,51,-1],"xL.oW + ~dW.oW":[42,24,1],"dW.oW + ~xL.oW":[42,24,-1],"fG.own + xL.oW":[65,38,1],"xL.oW + ~sW.oW":[63,41,-1],"dL.oW + sW.oW":[42,25,1],"sW.oW + ~xL.oW":[63,41,1],"dW.oW + nL.oW":[44,25,-1],"xL.oW + ~fG.own":[63,37,1],"fG.own + ~xL.oW":[63,37,-1],"fG.opp + nL.oW":[58,32,-1],"fG.own + nL.oW":[48,27,1],"nL.oL + xL.oW":[76,47,-1],"vL.oW":[61,34,1],"nL.oW + ~nL.oL":[53,33,1],"nL.oL + ~nL.oW":[53,33,-1],"sW.oW + xL.oW":[83,48,1],"sW.oW + ~nW.oL":[43,24,1],"nW.oL + ~sW.oW":[43,24,-1],"sW.oW + ~nL.oW":[50,31,1],"nL.oW + ~sW.oW":[50,31,-1],"vW.own":[191,112,1],"gp.own + nL.oW":[59,33,1],"gp.own + xL.oW":[73,49,1],"vW.own + ~vL.opp":[191,112,1],"vL.opp":[191,112,-1],"vL.opp + ~vW.own":[191,112,-1],"gp.opp + ~nW.opp":[45,27,-1],"nW.oW + ~gp.own":[92,51,-1],"gp.own + nW.opp":[51,30,1],"gp.own + ~nW.oW":[92,51,1],"nW.opp + ~gp.opp":[45,27,1],"fG.opp + nW.oW":[85,48,-1],"fG.own + gp.own":[42,28,1],"nW.oW + nW.opp":[49,29,-1],"gp.opp + xL.oL":[44,25,1],"gp.opp + ~xL.oL":[44,25,1],"xL.oL + ~gp.opp":[44,25,-1],"xL.oW + ~gp.opp":[59,35,1],"gp.opp + ~xL.oW":[59,35,-1],"nW.own + ~gp.own":[44,30,1],"gp.own + ~nW.own":[44,30,-1],"gp.opp + xL.oW":[63,37,1],"gp.opp + gp.own":[54,39,1],"gp.own + nW.own":[49,29,1],"vL.dom":[49,29,1],"vL.dom + ~vW.dom":[49,29,1],"vW.dom":[49,29,-1],"vW.dom + ~vL.dom":[49,29,-1],"nW.opp + ~gp.own":[49,28,1],"gp.own + ~nW.opp":[49,28,-1],"nL.own + nW.oW":[43,25,1],"nW.own + ~gp.opp":[44,29,1],"gp.opp + ~nW.own":[44,29,-1],"gp.own + ~nL.oL":[41,23,1],"nL.oL + ~gp.own":[41,23,-1],"fG.dom":[59,37,-1]},"since":"2026-12-23"};
 ;
 /* js/data/number-learn.js */
 /* Which numbers hit and missed in each finished match: [date, how many results, hit, missed]. Written by tools/build_misses.py. */
 const NUMBER_LEARN = [
-["2026-11-27",3,[12,36,37,76,204],[8,10,14,17,19,26,32]],
-["2026-11-28",3,[12,15,21,33,36,40],[11,31,32,34,43,46,48]],
-["2026-11-28",3,[12,15,30,33],[13,14,18,21,28,36,42,57]],
-["2026-11-28",3,[13,20,46,141],[21,22,32,42,51,71]],
-["2026-11-29",3,[14,17,23,31,43,62],[12,13,21,25,32,44,51,69,72,112]],
-["2026-12-01",3,[43,51,58],[9,13,14,15,24,30,36,57,167,418]],
-["2026-12-02",3,[10,23,31,33,63],[8,9,11,14,24,25,32,34,41,64,75,634]],
-["2026-12-02",3,[11,14,21,31,52,91],[10,13,29,32,42,51,53,62,92,312]],
-["2026-12-02",3,[11,25,36,43],[8,10,12,14,15,21,29,37,44,53,223]],
-["2026-12-02",3,[13,15,19,42,115,210],[8,11,14,16,17,24,29,32,33,39,57,124]],
-["2026-12-02",3,[25,28,32,72],[12,14,27,34,37,62,63,124,213,222]],
-["2026-12-02",3,[44],[12,15,16,20,34,43,373]],
-["2026-12-02",3,[8,15,51,53,223,823],[11,12,13,21,22,23,24,32,41,42,62,73,74,733]],
-["2026-12-02",3,[8,19,22,34,54],[11,12,13,16,26,43,44,45,133,166]],
-["2026-12-05",3,[10,11,21,33,53,64,313],[8,12,14,18,19,24,25,31,41,43,44,63,73,223]],
-["2026-12-05",3,[8,15,19,22,43],[11,12,16,18,21,23,25,32,215,233,332,2111]],
-["2026-12-05",3,[8,16,40,43,63],[13,20,21,25,31,34,47,54,125,347]],
-["2026-12-11",2,[11,14,30,67,673],[8,13,32,58]],
-["2026-12-11",2,[14,18,59],[15,17]],
-["2026-12-11",2,[8,12,24,26,51,84],[9,11,15,23,93,113]],
-["2026-12-11",2,[9,15,18,28,75],[8,19,84]],
-["2026-12-12",2,[10,12,15,24,26,152,247],[8,9,14,23,30,133]],
-["2026-12-12",2,[10,12,16,28,512],[9,14,27,30]],
-["2026-12-12",2,[10,12,18],[14,17,97,971]],
-["2026-12-12",2,[12,16,78,104],[13,87,95]],
-["2026-12-12",2,[12,20,43],[17,19,41]],
-["2026-12-12",2,[13,28,37],[12,19,39]],
-["2026-12-12",2,[14,16,50,82],[13,21,73]],
-["2026-12-12",2,[8,13,17,20,58,126],[11,14,18,22,39,40]],
-["2026-12-12",2,[8,15,17,33,68],[9,10,14,31]],
-["2026-12-12",2,[8,22,25,37,115],[9,10,20,39,48,249]],
-["2026-12-12",2,[9,10,13,17,20,102],[11,14,16,21,24,111]],
-["2026-12-12",2,[9,14,16,199],[8,10,17,27,104]],
-["2026-12-12",2,[9,14,17,98],[8,13,16,21,39,85,107]],
-["2026-12-12",3,[12,39,42,223],[13,19,33,38,48,56]],
-["2026-12-12",3,[16,23,24,28,51,76],[9,15,18,22,27,30,34,93,205,601]],
-["2026-12-12",3,[26,31,124],[11,16,21,22,35,53,223]],
-["2026-12-12",3,[9,32,73,233],[8,10,13,25,28,33,42,64,74]],
-["2026-12-13",2,[12,14,17,78],[11,15,87]],
-["2026-12-13",2,[13,15,18,25,37,75],[8,12,19,26,51,123]],
-["2026-12-13",2,[8,10,12,14,25,85],[11,13,38,76,135]],
-["2026-12-13",2,[9,12,29],[8,10,13,15,31,33]],
-["2026-12-13",3,[10,12,31],[8,13,16,18,19,20,21,43,69,241,503]],
-["2026-12-14",2,[10,13,16,27,727],[8,9,14,26,98]],
-["2026-12-14",2,[10,13,19,22],[9,11,14,21,39]],
-["2026-12-14",2,[12,15,22,27,35,95],[8,14,21,29,239]],
-["2026-12-14",2,[12,17,24,40,52,78,153],[9,16,34,39,54,69]],
-["2026-12-14",2,[17,20,77,117],[10,18,21,68,683]],
-["2026-12-14",3,[8,14,20,24,35,223],[11,12,22,26,32,53]],
-["2026-12-15",2,[11,13,16,19,78],[9,10,12,17]],
-["2026-12-15",2,[12,18,20,24,42,127],[8,14,17,21,26,219]],
-["2026-12-15",2,[13,16,17,27,76],[8,14,18,85,1018]],
-["2026-12-15",2,[14,18,28,29,69,259],[8,11,15,17,26,37]],
-["2026-12-15",2,[17,26,29,30,79,1321],[8,12,16,25,88]],
-["2026-12-15",2,[8,10,15,17,19,86],[9,18,43,95]],
-["2026-12-15",2,[8,14,18,1811],[10,13,19,42,79,1319]],
-["2026-12-15",2,[8,17,127],[9,16,18,27,39]],
-["2026-12-15",2,[8,20,117,128],[10,14,21,119,2110]],
-["2026-12-15",2,[9,11,15,19,94],[8,10,12,13,20,1412]],
-["2026-12-15",2,[9,12,18,21,23,52,92],[8,13,17,22,75,1317]],
-["2026-12-16",2,[13,15,2262],[12,14,19,78]],
-["2026-12-16",2,[16,28,87],[27,78]],
-["2026-12-16",2,[9,12,21,94,112],[10,16,103]],
-["2026-12-16",2,[9,17,18,199,233],[8,16,20,114,421]],
-["2026-12-17",2,[10,13,20,77,133,1331],[14,19,29,42,78,100]],
-["2026-12-17",2,[11,14,19,115],[8,12,15,22,33,41,106]],
-["2026-12-17",2,[12,14,18,129],[13,15,17,59]],
-["2026-12-17",2,[14,16,19,89],[9,13,15,18,77,98]],
-["2026-12-17",2,[14,17,67,98,215],[10,11,13,19,27,58]],
-["2026-12-17",2,[8,11,22,84,105],[21,24,52,93,96]],
-["2026-12-17",2,[8,15,17,67,89,204],[10,14,16,18,48,192,1613]],
-["2026-12-17",2,[9,12,15,26,66,154],[10,14,17,29,75,226]],
-["2026-12-18",2,[10,11,14,21,25,113,143],[9,12,13,22,26,55,229]],
-["2026-12-18",2,[10,16,19,105,199,233,1998],[8,11,13,15,20,421,1513]],
-["2026-12-18",2,[10,20,28,1320],[9,21,23,3011]],
-["2026-12-18",2,[12,16,18,38,43,104],[9,11,13,17,95,135,3129]],
-["2026-12-18",2,[15,18,67,191,204],[13,16,19,76,89]],
-["2026-12-18",2,[17,24,247,1012],[8,21,23,109]],
-["2026-12-18",2,[8,17,39,40,88],[9,11,12,14,24,37]],
-["2026-12-18",2,[9,12,14,29,68],[13,31,77,88]],
-["2026-12-18",3,[11,17,41,107,111],[12,14,26,31,32,34,101]],
-["2026-12-18",3,[13,19,27,85],[20,28,30,39,40,94,120]],
-["2026-12-18",3,[17,19,29,55,81],[13,20,22,23,26,27,40,41,43,54,71,223]],
-["2026-12-19",2,[11,29],[14,17,28,1219]],
-["2026-12-19",2,[12,14,18,41,85,106,194],[9,11,17,21,40,97]],
-["2026-12-19",2,[14,21,104],[8,9,20,34]],
-["2026-12-19",2,[14,26,78,115],[9,13,21,106]],
-["2026-12-19",2,[78,1628],[40,69]],
-["2026-12-19",2,[8,12,24,114,1812],[13,17,25,56,112]],
-["2026-12-19",2,[8,87,99,863],[10,15,18,96]],
-["2026-12-19",2,[9,11,14,96,613],[8,12,18]],
-["2026-12-19",2,[9,16,32,39,54],[10,14,20,26,85,1789]],
-["2026-12-19",3,[13,16,23,32,65],[11,12,15,17,18,22,25,26,33,42,75,206]],
-["2026-12-19",3,[13,18,27,277],[9,11,12,14,15,16,22,24,26,36,40,41,44]],
-["2026-12-19",3,[15,25,63,75,512],[8,13,14,18,22,23,26,28,41,43,51,65,72]],
-["2026-12-19",3,[8,15,20,24,42,56],[9,11,12,13,21,26,32,33,65,73,233]],
-["2026-12-19",3,[9,10,20,24,31,61,93],[11,13,17,18,25,27,28,33,43,51,52,73,83,673]],
-["2026-12-20",2,[10,12,17,238],[9,11,13,14,18,20]],
-["2026-12-20",2,[12,17,37,58,278],[10,39,56,116]],
-["2026-12-20",2,[13,18,87,98],[14,16,89,96]],
-["2026-12-20",2,[13,21,23,89,116],[11,14,22,98,107]],
-["2026-12-20",2,[16,26,55,114],[9,18,28,43,56]],
-["2026-12-20",2,[8,11,12,17,18,78],[9,10,15,16,19,69]],
-["2026-12-20",2,[9,12,14,15,67,191,204],[10,11,13,21,38,50,113]],
-["2026-12-20",2,[9,13,31,44,97],[11,19,190,1219]],
-["2026-12-20",2,[9,15,18,22,41,95],[8,11,13,14,19,24]],
-["2026-12-20",3,[10,14,23,66,210],[9,11,13,15,20,21,29,39,54,56,57,135]],
-["2026-12-20",3,[11,18,25,46,112],[8,9,14,15,23,36,45,151,433]],
-["2026-12-20",3,[12,15,17,20,233],[8,11,18,21,24,25,33,171]],
-["2026-12-20",3,[12,16,25,53,75,310],[15,22,43,49,65]],
-["2026-12-20",3,[12,19,94],[13,15,28,49,51,67,85,261]],
-["2026-12-20",3,[12,21,27,68],[13,14,16,18,19,58,59]],
-["2026-12-20",3,[13,16,37,110,347],[8,11,15,19,25,27,28,29,34,43,149]],
-["2026-12-20",3,[14,23,43,46,72,243],[8,11,19,20,32,40,41,63]],
-["2026-12-20",3,[14,24,27,82],[15,17,21,22,23,33,35,72,114]],
-["2026-12-20",3,[15,21,36,41,56,101],[11,12,14,17,20,35,42,51,57,102]],
-["2026-12-20",3,[15,28,42,49,449],[10,12,16,27,32,33,37,54]],
-["2026-12-20",3,[17,22,26,33,75,103],[11,13,14,15,21,27,30,42,84,94]],
-["2026-12-20",3,[17,41,48,72],[11,20,21,22,32,38,47,57,60]],
-["2026-12-20",3,[19,24,149,617,840],[13,15,16,17,18,28,57,58,158]],
-["2026-12-20",3,[19,35,69,311],[12,13,14,34,44,59,414,510]],
-["2026-12-20",3,[22,37,71],[8,12,20,24,34,35,38,54,60,271]],
-["2026-12-20",3,[24,34,59],[15,18,20,33,43,58,68,134]],
-["2026-12-20",3,[8,19,25,32,58,66],[10,11,21,34,56,67,233,242]],
-["2026-12-20",3,[9,12,17,24,52,65,269],[11,14,21,22,32,42,56]],
-["2026-12-20",3,[9,15,21,42,233],[8,11,14,17,20,22,24,25,33,43,56,66,75]],
-["2026-12-20",3,[9,17,25,51,57,92],[14,15,20,24,27,34,41,42,56,82,83]],
-["2026-12-20",3,[9,19,34,57,59],[12,16,20,24,35,48,58]],
-["2026-12-21",2,[10,12,14,15,19,30],[9,13,16,18,36,1931]],
-["2026-12-21",2,[14,20,21,47],[9,15,79,114,241]],
-["2026-12-21",2,[8,11,27,85,114,421],[9,15,19,28,153,199,233]],
-["2026-12-21",2,[8,14,15,29,78],[13,16,21,30,1847]],
-["2026-12-21",2,[8,9,15],[10,16,107,863]],
-["2026-12-21",3,[15,31,42,74,94],[12,13,16,18,24,32,33,41,51,65,93,333,441]],
-["2026-12-21",3,[16,41,53,79],[9,11,13,17,22,24,26,31,32,62,76]],
-["2026-12-22",2,[10,12,14,21,67,1221],[13,17,19,76,1319]],
-["2026-12-22",2,[11,13,109,115],[9,12,17,19]],
-["2026-12-22",2,[11,14,98,116],[12,15,2112]],
-["2026-12-22",2,[11,15,43],[16,18,96]],
-["2026-12-22",2,[11,16,19,54,55,195],[12,17,25,28,127,1271]],
-["2026-12-22",2,[12,19,77,88],[9,13,20,79]],
-["2026-12-22",2,[13,15,19,105],[8,14,16,18]],
-["2026-12-22",2,[14,20,22,1669],[8,11,15,21]],
-["2026-12-22",2,[9,10,15,17,24,97],[11,14,25,112,1013]],
-["2026-12-22",2,[9,14,191,204],[12,13,16,107,192]],
-["2026-12-22",2,[9,18,20,233],[10,17,19,21,88,104,421]],
-["2026-12-23",2,[10,11,18,21,98],[13,17,20,69]],
-["2026-12-23",2,[10,12,16,23,104,106],[9,11,13,15,24,97,113]],
-["2026-12-23",2,[11,14,19,26,266,411],[10,12,13,18,25,133,1218]],
-["2026-12-23",2,[11,15,23,77,823],[12,14,16,24,86]],
-["2026-12-23",2,[8,10,13,17,20,78],[9,12,14,21,69,143]],
-["2026-12-23",2,[8,10,13,22,122],[9,11,18,21,116]],
-["2026-12-23",2,[8,11,14,18,25,86],[12,13,17,24,77,313,1712]],
-["2026-12-23",2,[8,11,19,22,86],[9,10,12,20,77,125,219]],
-["2026-12-23",2,[8,12,15,23,59],[10,11,14,16,24,410]],
-["2026-12-23",2,[8,13,86,1811],[12,77,115]],
-["2026-12-23",2,[8,16,24,89],[10,14,23]],
-["2026-12-23",2,[9,11,14,17,59,69],[8,10,12,13,18,19,78]],
-["2026-12-23",2,[9,11,14,18,39],[10,13,16,19,48,1019]],
-["2026-12-23",2,[9,13,21,27,113],[8,12,20,26,104]],
-["2026-12-23",2,[9,15,79,2012],[8,10,14,16,18,88]],
-["2026-12-25",2,[11,13,20,23,77,238],[9,10,21,22,86,123]],
-["2026-12-25",2,[12,17,104],[13,113]],
-["2026-12-25",2,[27,78],[14,26,87,143]],
-["2026-12-25",2,[9,10,20,23,95],[12,19,24,86,114]],
-["2026-12-25",2,[9,14,99],[15,16,22]],
-["2026-12-26",2,[10,11,13,22,24],[9,12,23,69,124,2112]],
-["2026-12-26",2,[10,12,16,45,79],[11,21,78,102]],
-["2026-12-26",2,[10,13,20,105],[11,12,19,114]],
-["2026-12-26",2,[11,13,18,116],[9,14,17,79,107]],
-["2026-12-26",2,[11,14,20,30],[10,16,19,277]],
-["2026-12-26",2,[11,18,20,117],[41,233,1221]],
-["2026-12-26",2,[12,18,49,87,1249],[10,11,19,96]],
-["2026-12-26",2,[12,19,22,88,1222,1912],[9,13,18,21,77,79]],
-["2026-12-26",2,[15,20,24,104],[11,19,25,1013]],
-["2026-12-26",2,[15,20,89,109],[16,17,19,98]],
-["2026-12-26",2,[8,10,12,19,25],[9,20,24,59,887]],
-["2026-12-26",2,[8,11,19,115],[9,10,12,18,96]],
-["2026-12-26",2,[8,12,13,20,27,117],[9,14,19,126,2811]],
-["2026-12-26",2,[8,12,30,88,1669],[9,14,21,79]],
-["2026-12-26",2,[8,14,17,24],[10,12,18,23,2012]],
-["2026-12-26",2,[8,9,11,13,22,115],[10,47,107,191,2112]],
-["2026-12-26",2,[8,9,12,14,17,79,108],[10,11,13,18,21,117]],
-["2026-12-26",2,[9,11,12,14,16,19,49],[10,13,15,18]],
-["2026-12-26",2,[9,20,69,96],[11,18,78,87]],
-["2026-12-26",3,[10,13,40,125],[11,12,16,24,30,31,37,94,223,224]],
-["2026-12-26",3,[10,23,34,42,98],[11,12,20,21,26,32,56,65,75,93,115]],
-["2026-12-26",3,[12,17,32,48],[13,14,16,20,21,24,31,39,46,126,135]],
-["2026-12-26",3,[13,17,24,32],[11,12,19,21,30,33,42,63]],
-["2026-12-26",3,[14,24,25,34,42,76],[8,11,23,31,32,33,75,85,93]],
-["2026-12-26",3,[15,25,30,36,64],[8,24,29,31,42,45,65,84,93,106]],
-["2026-12-26",3,[26,57,63],[10,12,15,17,28,31,33,77]],
-["2026-12-27",2,[10,12,15,16,21,127],[11,14,17,19,28,215]],
-["2026-12-27",2,[10,13,18,28,106,3101],[12,19,27,115,125,1912]],
-["2026-12-27",2,[10,22,1450],[8,9,11,117]],
-["2026-12-27",2,[11,21,25,105,2946],[9,12,20,24,96,724]],
-["2026-12-27",2,[13,21,32,43,87],[12,15,20,34,78]],
-["2026-12-27",2,[14,18,109],[8,15,17,23,152]],
-["2026-12-27",2,[16,20],[13,17,19]],
-["2026-12-27",2,[16,21,114],[10,17,22,105,123]],
-["2026-12-27",2,[17,28,59,115],[16,27,214]],
-["2026-12-27",2,[8,10,12,14,18,66],[9,13,15,17,57]],
-["2026-12-27",2,[8,10,16,28,288],[9,11,15,19,39]],
-["2026-12-27",2,[8,11,13,19,23],[10,12,14,18,24,89]],
-["2026-12-27",2,[8,12,13,22,24,134],[9,10,14,23,106]],
-["2026-12-27",2,[8,12,15,17,21,108],[9,11,13,14,18,20]],
-["2026-12-27",2,[8,22,96],[10,23,105,2312]],
-["2026-12-27",2,[9,10,13,15,19,109],[11,14,18,78]],
-["2026-12-27",2,[9,11,14,18,21,99],[13,16,17,22,28]],
-["2026-12-27",2,[9,11,15,24,26],[8,12,14,25]],
-["2026-12-27",2,[9,13,20,59,135],[11,14,19,21,1219,1249]],
-["2026-12-27",3,[11,12,16,26,34],[13,15,17,23,24,25,54,89,224,414,829]],
-["2026-12-27",3,[13,25,38,41],[14,15,37,51,112,124,271]],
-["2026-12-27",3,[14,18,25,33],[10,13,21,24,29,46,56,233]],
-["2026-12-28",2,[10,17,31,316],[9,18,30,98]],
-["2026-12-28",2,[18,22,67,124],[11,19,21,76,1912]],
-["2026-12-28",2,[23,51,115],[10,116,124,2212]],
-["2026-12-28",2,[8,10,12,14,15,18,24],[9,13,16,23,69,133]],
-["2026-12-28",2,[8,11,19,26],[9,10,12,20,25,79,887]],
-["2026-12-28",2,[8,13,89],[10,12,15]],
-["2026-12-28",2,[8,16,18,22,224],[9,15,19,117,912]],
-["2026-12-28",2,[9,11,20,25,421],[21,24,105,233]],
-["2026-12-28",2,[9,15,29,45,99],[10,13,21,28,108,143]],
-["2026-12-28",2,[9,15,34,119],[17,36,40,173,298]],
-["2026-12-28",2,[9,19,45,79],[8,11,13,118]],
-["2026-12-29",2,[10,12,15,18,21,1221],[9,13,16,17,20,89]],
-["2026-12-29",2,[10,13,19,21,77],[12,18,20,22,43,117]],
-["2026-12-29",2,[10,14,21,45,146,710],[8,9,13,17,89,137]],
-["2026-12-29",2,[11,14,15,21,79,113],[10,12,13,16,20,80,101]],
-["2026-12-29",2,[11,16,22,27,115,216],[10,12,15,21,26,106]],
-["2026-12-29",2,[12,15,17,99,126],[10,13,19,135]],
-["2026-12-29",2,[12,16,19,20,1669],[11,22,89]],
-["2026-12-29",2,[13,20,125],[19,21,2112]],
-["2026-12-29",2,[14,22,233],[15,20,421]],
-["2026-12-29",2,[15,18,26,77,115,2014],[8,14,19,25,68,214]],
-["2026-12-29",2,[15,21,30,31,154],[14,16,20,22,61,297]],
-["2026-12-29",2,[8,10,12,22,87,125,258],[9,11,23,24,96]],
-["2026-12-29",2,[8,12,14,19,204,435],[9,11,18,191,205]],
-["2026-12-29",2,[9,10,15,116],[14,47,125]],
-["2026-12-29",2,[9,11,14,16,19,29,95],[8,10,15,18,28,2620]],
-["2026-12-29",2,[9,13,16,21,23,992],[8,11,12,15,22,123]],
-["2026-12-29",2,[9,13,16,22,29,99],[8,10,12,15,23,28,2312]],
-["2026-12-29",2,[9,13,19,79],[8,18,88]],
-["2026-12-29",2,[9,13,20],[8,10,12,18,21]],
-["2026-12-29",2,[9,13,21,22,24,47],[12,23,105,2312]],
-["2026-12-29",3,[13,19,24,32,35],[8,11,12,14,18,21,34,48,52,57,104,113]],
-["2026-12-29",3,[15,19,84],[10,21,27,40]],
-["2026-12-29",3,[24,28,42],[11,14,17,23,26,33,36,41,67,108]],
-["2026-12-30",2,[10,13,16,22,78],[11,14,17,37]],
-["2026-12-30",2,[10,13,24,25,26,45],[12,14,23,115,126]],
-["2026-12-30",2,[11,13,20,116,258],[9,10,12,14,24,249]],
-["2026-12-30",2,[12,13,20,27,827],[8,11,14,26]],
-["2026-12-30",2,[14,16,925],[10,13,24,1024]],
-["2026-12-30",2,[14,19,98],[20,89]],
-["2026-12-30",2,[8,17,88,124],[9,10,16,18,23,97]],
-["2026-12-30",2,[9,11,13,21,26,29,36],[10,14,16,22,34,60]],
-["2026-12-30",2,[9,11,14,19,22,1160],[8,13,16,20,21,107]],
-["2026-12-30",2,[9,12,16,99],[10,23,125,2311,2526]],
-["2026-12-30",2,[9,15,16,31,67,191,205],[8,14,17,32,41,204]],
-["2026-12-30",3,[13,24,1028],[14,16,23,26,35,68,98]],
-["2026-12-30",3,[14,16,29,31],[9,11,13,22,26,45,58,77,105]],
-["2026-12-30",3,[14,19,76,105],[9,12,15,25,34,48,113,145,439]],
-["2026-12-30",3,[21,43],[10,18,19,25,34,48,235]],
-["2026-12-30",3,[26,44,216],[16,23,24,34,35,93,181]],
-["2026-12-30",3,[29,51],[14,15,25,38,112,135,271]],
-["2026-12-30",3,[9,13,51,74,93],[14,15,29,30,32]],
-["2026-12-31",2,[10,12,13,17,20,107,117],[8,9,11,14,16,29,98]],
-["2026-12-31",2,[10,12,15,19,126],[9,11,16,18,20,2018]],
-["2026-12-31",2,[10,14,20,79],[8,13,19,88,96]],
-["2026-12-31",2,[10,17,20,1669],[11,16,21]],
-["2026-12-31",2,[11,16,109,115],[12,17,229,233]],
-["2026-12-31",2,[13,15,19,78],[12,16,17,127]],
-["2026-12-31",2,[13,15,46,124],[14,20,48]],
-["2026-12-31",2,[14,17,19,30,306],[15,16,18,29,109,163]],
-["2026-12-31",2,[14,22,25,144],[13,16,21,24]],
-["2026-12-31",2,[16,22,47],[11,17,21,23,49]],
-["2026-12-31",2,[8,10,13,17,21,28,217],[11,12,16,22,27,316]],
-["2026-12-31",2,[8,10,14,16,26,28,268],[9,13,25,27,134]],
-["2026-12-31",2,[8,11,16,27,116,118],[9,10,15,19,26,109]],
-["2026-12-31",2,[8,19,21,36,65],[10,20,30,37,307]],
-["2026-12-31",2,[9,10,19,22,109,126],[8,11,14,18,1989]],
-["2026-12-31",2,[9,12,15,23,79,109],[11,16,21,24,80,114]],
-["2026-12-31",2,[99,109],[8]]
+["2026-11-27",3,[12,36,204],[14,19,26,55,237,303]],
+["2026-11-28",3,[12,15,21,33,36],[14,34,37,43,46]],
+["2026-11-28",3,[12,30,33,48,52],[10,14,18,21,42,43,47,57,114,204]],
+["2026-11-28",3,[13,16,20,52,123,141,156],[9,12,15,18,22,43,51,63,73,222,255]],
+["2026-11-29",3,[11,14,22,31,43,62,79],[19,21,32,44,51,63,69,72]],
+["2026-12-01",3,[43,58,115,337],[10,13,24,33,46,48,124,214]],
+["2026-12-02",3,[11,25,36,43],[12,14,17,29,33,44,46,53,223]],
+["2026-12-02",3,[11,30,31,52,91],[13,20,23,29,32,42,51,53,92,312]],
+["2026-12-02",3,[13],[14,16,29,32,39,57,124,517,526]],
+["2026-12-02",3,[19,34,54],[11,13,43,44,45,133,142,166]],
+["2026-12-02",3,[23,33,63,74],[21,24,41,75,322,403,634]],
+["2026-12-02",3,[44,454],[12,20,34]],
+["2026-12-02",3,[51,53],[12,13,21,24,32,41,42,62,73,74]],
+["2026-12-02",3,[72,312],[14,34,37,62,63,124]],
+["2026-12-05",3,[15,19,22,125,473],[12,21,23,25,32,44,53,215,332,2111]],
+["2026-12-05",3,[21,33,53,64,313],[8,14,19,24,43,44,63]],
+["2026-12-05",3,[8,23,43,63],[21,30,31,47,53,54,125]],
+["2026-12-11",2,[11,16,31,67],[13,27,32,58]],
+["2026-12-11",2,[14,18,59],[15,33]],
+["2026-12-11",2,[28,75],[8,30,84]],
+["2026-12-11",2,[8,19,20,35,51],[11,15,36,49,93,113]],
+["2026-12-12",2,[10,12,15,24,47,52,152],[9,23,28,30,49,51]],
+["2026-12-12",2,[12,16,28],[30]],
+["2026-12-12",2,[12,19,39],[14,28,37,97]],
+["2026-12-12",2,[12,29,30,78,104],[21,31,95]],
+["2026-12-12",2,[12,43],[14,19,42,107,610]],
+["2026-12-12",2,[13,21,28],[12,19,23,39]],
+["2026-12-12",2,[19],[21,33,39,40,107]],
+["2026-12-12",2,[22,23,25,37],[19,21,48,49]],
+["2026-12-12",2,[38,50],[21,48,49]],
+["2026-12-12",2,[8,12,33],[11,59]],
+["2026-12-12",2,[9,10,13,43,44],[21,24,33,45,111]],
+["2026-12-12",2,[9,13,58,126],[14,19,39,40,41,67]],
+["2026-12-12",2,[9,16,29,95,199],[27,28,104]],
+["2026-12-12",3,[12,39,42,223],[10,15,19,38,48,55,56]],
+["2026-12-12",3,[23,24,28,51,76],[15,22,84,86,93]],
+["2026-12-12",3,[31],[16,21,22,53]],
+["2026-12-12",3,[63,322],[8,10,13,28,33,42,64]],
+["2026-12-13",2,[13,15,16,37,53,75],[8,19,51,52,84,123]],
+["2026-12-13",2,[14,25,78,125],[23]],
+["2026-12-13",2,[14,25],[11,13,39,76]],
+["2026-12-13",2,[29,35],[13,18,33]],
+["2026-12-13",3,[12,31],[8,13,16,18,19,20,21,43,69]],
+["2026-12-14",2,[10,22,43,44],[9,14,24,39]],
+["2026-12-14",2,[12,24,33,52,78],[25,34,39,54,69]],
+["2026-12-14",2,[12,27,48,49],[14,21,34,86]],
+["2026-12-14",2,[16,17,27,35],[14,20,34]],
+["2026-12-14",2,[17,25,30,43,77],[27,29,68]],
+["2026-12-14",3,[8,14,24,35,55],[9,11,12,53,64,322]],
+["2026-12-15",2,[11,14,18,30,40],[13,15,16,42,79,95]],
+["2026-12-15",2,[11,15,19,22,42,94],[10,12,13,35,43,1412]],
+["2026-12-15",2,[11,16,19,30,31],[12,17,36]],
+["2026-12-15",2,[12,24,36,42,43],[14,16,17,1714]],
+["2026-12-15",2,[15,19],[9,12,33,43,57,95]],
+["2026-12-15",2,[16,27,76],[18,30,85,1018]],
+["2026-12-15",2,[19,27,44,128],[21,22,23,37,38,2110]],
+["2026-12-15",2,[25,29,51,69,259],[8,11,15,26,37,52]],
+["2026-12-15",2,[26,30],[12,25,53,123]],
+["2026-12-15",2,[8,25],[9,16,27]],
+["2026-12-15",2,[9,16,21,23,29,52,92],[13,19,51,75]],
+["2026-12-16",2,[32,39,87],[31,40,78,194,1914]],
+["2026-12-16",2,[37,212],[78]],
+["2026-12-16",2,[9,12,21,94,112],[16,39,44,103,1611]],
+["2026-12-16",2,[9,18,84,199],[20,25,35,83]],
+["2026-12-17",2,[11,14,17,24,31],[15,41,106]],
+["2026-12-17",2,[14,18,129],[15,17,59]],
+["2026-12-17",2,[14,30],[13,17,28,77]],
+["2026-12-17",2,[14,37,98,215,1217],[18,27,38,214]],
+["2026-12-17",2,[17,204,209],[18,29,36,48]],
+["2026-12-17",2,[19,54,84],[44,52]],
+["2026-12-17",2,[56,77,133,214],[14,22,29,42,43,100]],
+["2026-12-17",2,[9,16,26,52],[13,14,29,32,51]],
+["2026-12-18",2,[10,16,19,199,1612],[13,15,38,95,1513]],
+["2026-12-18",2,[10,21,46,113,143],[13,55,56]],
+["2026-12-18",2,[11,28,1320],[27,30,51,3011]],
+["2026-12-18",2,[17,24,38,54,1012],[8,21,39,52,109]],
+["2026-12-18",2,[18,25,26,39,43,208],[13,27,42,135,3129]],
+["2026-12-18",2,[21,29,34,1218],[13,31,32,77]],
+["2026-12-18",2,[36,50,191],[13,19,203,217]],
+["2026-12-18",2,[8,13],[11,12,18,24,1812]],
+["2026-12-18",3,[13,27,70,612],[9,39,71,120]],
+["2026-12-18",3,[17,19,29,55,81,124],[13,20,26,27,43,54,71,133]],
+["2026-12-18",3,[17,37,41,107,111],[14,26,32,34,101]],
+["2026-12-19",2,[12,14,19,41,42,194],[9,17,21,40,97]],
+["2026-12-19",2,[12,54,114,1012,1812],[25,41,42,56,112,206]],
+["2026-12-19",2,[14,24,56,78],[9,54,102,106]],
+["2026-12-19",2,[14,31,44,96,1219],[16,42,43,1912]],
+["2026-12-19",2,[19,30,33,99],[15,96]],
+["2026-12-19",2,[19,32,54],[26,30,52,53,85,155]],
+["2026-12-19",2,[21,33,47],[9,15,34,242]],
+["2026-12-19",2,[36,42,78],[40,69]],
+["2026-12-19",2,[39,215],[12,19,28,38,1219]],
+["2026-12-19",3,[13,18,27,53],[9,12,14,22,24,25,36,41,63,431]],
+["2026-12-19",3,[15,20,29,42,56],[12,13,21,26,33,74,233]],
+["2026-12-19",3,[16,23,65],[12,15,17,18,26,33,42,66,107,206,333]],
+["2026-12-19",3,[24,31,34,64,93],[17,28,33,43,51,52,63,73,84]],
+["2026-12-19",3,[25,63,75,512],[13,14,22,23,28,41,51,66]],
+["2026-12-20",2,[11,38,78],[19,69]],
+["2026-12-20",2,[12,19],[11,20,34,35]],
+["2026-12-20",2,[12,28,37,67],[10,11,21,26,38,50,113]],
+["2026-12-20",2,[13,17,28,51],[20,21,30,49]],
+["2026-12-20",2,[13,19,20,98],[16,21,33,40,96]],
+["2026-12-20",2,[19,20,37,58],[21,39,57,116,269]],
+["2026-12-20",2,[20,31,44,45,191,2012],[11,16,21,190,1219]],
+["2026-12-20",2,[26,32,33,55,208],[28,43,44,105]],
+["2026-12-20",2,[9,21,41],[8,11,13,14]],
+["2026-12-20",3,[10,14,66,210],[11,13,15,20,21,54,56,57,135]],
+["2026-12-20",3,[11,18,33,135],[14,21,23,36,37,45,55,151]],
+["2026-12-20",3,[12,16,25,75,310],[22,39,43,65,66]],
+["2026-12-20",3,[12],[15,27,39,65,67,84,512]],
+["2026-12-20",3,[14,23,43,46,72],[11,20,32,40,41,45,63]],
+["2026-12-20",3,[14,27,124],[10,15,17,21,22,33,35,72]],
+["2026-12-20",3,[15,21],[11,14,17,20,22,33,43,52,56,66,75]],
+["2026-12-20",3,[15,23,38,310],[11,13,16,24,33,126,171,224]],
+["2026-12-20",3,[15,28,42,49,449],[32,33,37,54]],
+["2026-12-20",3,[16,110],[8,11,15,25,27,29,43,125]],
+["2026-12-20",3,[17,22,26,33,52,75,103],[11,13,14,21,30,42,84,94]],
+["2026-12-20",3,[17,23,41,72],[11,20,21,32,38,57,63,252]],
+["2026-12-20",3,[17,24,34],[20,33,43]],
+["2026-12-20",3,[17,30,51,57,215],[14,15,20,27,41,56,83]],
+["2026-12-20",3,[18,21,36,56,101],[11,14,20,35,57,60,102]],
+["2026-12-20",3,[19,25,58,66],[11,21,67]],
+["2026-12-20",3,[19,35,69],[13,44]],
+["2026-12-20",3,[21,68,512],[18,44,58,59]],
+["2026-12-20",3,[37,70,71,2625],[12,14,15,19,20,34,35,38,60,61,62,101,102]],
+["2026-12-20",3,[67],[10,15,16,17,28,57,124,143]],
+["2026-12-20",3,[9,12,24,52,269],[11,13,14,21,22,42,43,55]],
+["2026-12-20",3,[9,34,57],[16,20,35,47,58,68,224]],
+["2026-12-21",2,[10,12],[9,16,36,37,226]],
+["2026-12-21",2,[14,15,18,22,29,45],[16,21,47]],
+["2026-12-21",2,[14,21,44,47],[17,19,43,241]],
+["2026-12-21",2,[21,35,37],[10,14,38]],
+["2026-12-21",2,[8,27,30,58,144],[10,15,199]],
+["2026-12-21",3,[15,27,31,74],[10,12,13,24,32,33,65,333]],
+["2026-12-21",3,[16,307,335],[11,17,22,24,26,31,62,76]],
+["2026-12-22",2,[10,12,16,30,1221],[13]],
+["2026-12-22",2,[12,15,19,39,43,77],[9,42,79]],
+["2026-12-22",2,[13,14,24,25,116],[12,15,125,2112]],
+["2026-12-22",2,[13,25,26,109,115],[12,35,1912]],
+["2026-12-22",2,[14,20,22,2212],[15,34,128]],
+["2026-12-22",2,[15,19,25,34,105],[18,22,23,35,42]],
+["2026-12-22",2,[15,46],[96,208]],
+["2026-12-22",2,[22,23,55,195],[12,25,26,39,40,127]],
+["2026-12-22",2,[39,95],[21,37,38,51,88]],
+["2026-12-22",2,[9,14,15,20,41],[12,13,16,107,192,812]],
+["2026-12-22",2,[9,15,21,24,1012],[19,26,57,1013]],
+["2026-12-23",2,[16,23,106],[9,13,246]],
+["2026-12-23",2,[18,21],[2012]],
+["2026-12-23",2,[23,77],[14,16,86]],
+["2026-12-23",2,[8,12,23,59,623],[10,11,14,16,24,410]],
+["2026-12-23",2,[8,16,24,89],[10,23]],
+["2026-12-23",2,[8,20,78],[9,12,18,69,143,1218]],
+["2026-12-23",2,[8,22,107],[9,116]],
+["2026-12-23",2,[8,22,86,1911],[9,77,219]],
+["2026-12-23",2,[8,86,1811],[77,115]],
+["2026-12-23",2,[8,86],[12,13,24,1712]],
+["2026-12-23",2,[9,13,17,79,2012],[8,10,14]],
+["2026-12-23",2,[9,14,39],[8,13,16,1019]],
+["2026-12-23",2,[9,21,113],[8,12]],
+["2026-12-23",2,[9,59,69],[8,78]],
+["2026-12-23",2,[],[13,25,1218]],
+["2026-12-25",2,[12,104,1516],[]],
+["2026-12-25",2,[20,77,2011],[22]],
+["2026-12-25",2,[23,95],[24,114,247]],
+["2026-12-25",2,[27,78],[26]],
+["2026-12-25",2,[99,108],[16]],
+["2026-12-26",2,[10,13,43,226],[11,19,39,114]],
+["2026-12-26",2,[11,13,22],[21,69,723,2112,2612]],
+["2026-12-26",2,[11,30,59,213],[19,58,133]],
+["2026-12-26",2,[11,610],[107]],
+["2026-12-26",2,[12,18,30,34,88],[16,21,614,1980]],
+["2026-12-26",2,[12,30,46,88,1222,1912],[21,45,238]],
+["2026-12-26",2,[13,115],[47,107,2112]],
+["2026-12-26",2,[14],[18,23,2012]],
+["2026-12-26",2,[15,109,210],[39,215,1974]],
+["2026-12-26",2,[16],[18]],
+["2026-12-26",2,[18,20,22,1222],[21,41,1221]],
+["2026-12-26",2,[22,23,27,55,117],[14,19,28,43,56,126,2811]],
+["2026-12-26",2,[22,25,226,227],[21,24,34,78]],
+["2026-12-26",2,[24,104],[11,21,26,1013]],
+["2026-12-26",2,[25],[20,24,59]],
+["2026-12-26",2,[33,48,69,209,236],[11,21,78]],
+["2026-12-26",2,[87],[10]],
+["2026-12-26",2,[],[21]],
+["2026-12-26",2,[],[9,10,12]],
+["2026-12-26",3,[13,15,28,43,125],[24,27,30,31,94,95,134,224]],
+["2026-12-26",3,[14,24,25,34,42],[26,28,31,75,85,93]],
+["2026-12-26",3,[15,36,55,64,360],[24,29,42,45,84,93,106,293]],
+["2026-12-26",3,[18,32,171],[14,16,21,31,126,135]],
+["2026-12-26",3,[21,26,57,63],[12,25,28,31,56,66,77,127,261]],
+["2026-12-26",3,[23,34,42,66],[20,21,24,26,43,56,75,93]],
+["2026-12-26",3,[9,24,27,74],[22,25,26,30,33,63,64]],
+["2026-12-27",2,[10,12,21,27,43,47],[13,14,19,215]],
+["2026-12-27",2,[10,50,107],[9,39,51]],
+["2026-12-27",2,[11,21],[724]],
+["2026-12-27",2,[12,21],[9]],
+["2026-12-27",2,[12],[13]],
+["2026-12-27",2,[13,18,20,59],[11,14,19,21,1219]],
+["2026-12-27",2,[13,22],[14,106]],
+["2026-12-27",2,[15],[11,78]],
+["2026-12-27",2,[16,21,22,28,37,1972],[15,27,33,39,119]],
+["2026-12-27",2,[18,28,3101],[12,27,1912]],
+["2026-12-27",2,[21,23,51,212],[12,89,2712]],
+["2026-12-27",2,[21,27,32,33,43,87],[15,42,56,78]],
+["2026-12-27",2,[21],[10,105,123]],
+["2026-12-27",2,[28],[16,27,214]],
+["2026-12-27",2,[8,10,66],[17,57]],
+["2026-12-27",2,[8,46,1912],[44,79]],
+["2026-12-27",2,[9,14,21,30,37,225],[17,28,29]],
+["2026-12-27",2,[9,24,26],[12,14,25]],
+["2026-12-27",2,[],[17]],
+["2026-12-27",3,[11,12,16,26,45],[15,23,24,44,78,114,215,224,414,428]],
+["2026-12-27",3,[14,18,33,39],[19,21,23,29,46,113,224,250,439]],
+["2026-12-27",3,[25,38,41,111,181,215],[35,37,51,112,121,410]],
+["2026-12-28",2,[10,142],[9,13,69]],
+["2026-12-28",2,[19,45,46],[22,47]],
+["2026-12-28",2,[26,27,48,51,115],[22,28,116,124,2212]],
+["2026-12-28",2,[37,229],[21,22,30]],
+["2026-12-28",2,[67],[1912]],
+["2026-12-28",2,[8,11,26],[20,79,1220]],
+["2026-12-28",2,[8,21,22,224],[9,19,43,912]],
+["2026-12-28",2,[8,9,13],[10,12]],
+["2026-12-28",2,[9,11,26],[21,52,1012]],
+["2026-12-28",2,[9,15,32,45,152],[13,28,30,31,47,143]],
+["2026-12-28",2,[9,28,34,35,119],[36,41,173,215]],
+["2026-12-29",2,[10,15,1221],[13,77]],
+["2026-12-29",2,[10],[23,96]],
+["2026-12-29",2,[11,14,21,30,53],[12,15,51,96,929]],
+["2026-12-29",2,[11,16,22,115,216],[10,15,26]],
+["2026-12-29",2,[11,16,29,95],[8,10,15,28]],
+["2026-12-29",2,[12,14,19,435],[9,11,52]],
+["2026-12-29",2,[13,20,125],[1881,2112]],
+["2026-12-29",2,[13,23,33,77,227],[12,17,32,43,68,117]],
+["2026-12-29",2,[13,23,40,48,1975],[12,17,24,38]],
+["2026-12-29",2,[14,15,22,47,113,228],[10,12,13,46,56]],
+["2026-12-29",2,[15,154,217],[14,29,216,297]],
+["2026-12-29",2,[15,26,77,2014],[14]],
+["2026-12-29",2,[15,29,45],[9,13,18,27,37,89,137]],
+["2026-12-29",2,[15,99],[10,13,135]],
+["2026-12-29",2,[16,22,29],[10,15,23,28,153]],
+["2026-12-29",2,[20,23,1222],[15,34,35,89]],
+["2026-12-29",2,[9,13,21,23,47],[10,12,15,29,50,123,215]],
+["2026-12-29",2,[9,13,24,30,47,2712],[12,23,49,51,105]],
+["2026-12-29",2,[9,15,25,26,51,116],[14,27,28,47,125]],
+["2026-12-29",2,[97],[]],
+["2026-12-29",3,[13,32,47],[11,17,18,21,34,37,43,48,52,57,104,113]],
+["2026-12-29",3,[15,65,84,106,864],[10,18,24,25,27,40,46,48,64]],
+["2026-12-29",3,[24,34,42,66,315],[23,33,43,76,2018]],
+["2026-12-30",2,[10,13,16,33],[35,37]],
+["2026-12-30",2,[11,116],[10,12,24,249]],
+["2026-12-30",2,[11,14,19,22,46],[13,43]],
+["2026-12-30",2,[11,21,29,36,43,44,208],[22,35]],
+["2026-12-30",2,[1222],[89]],
+["2026-12-30",2,[12],[10,16]],
+["2026-12-30",2,[14,25,925],[10]],
+["2026-12-30",2,[20],[26]],
+["2026-12-30",2,[24,46],[12,21,27,115,126]],
+["2026-12-30",2,[9,31,39,40,67],[19,41,212]],
+["2026-12-30",2,[],[10,23,2526]],
+["2026-12-30",3,[13,44,115,216],[14,16,23,24,34,35,67,324]],
+["2026-12-30",3,[14,16,29,31,73],[13,26,58,63,64,77,114,252]],
+["2026-12-30",3,[14,19,47,76,105],[18,21,25,34,48,77,86,104,113,145,439]],
+["2026-12-30",3,[17,49,226,317],[10,18,25,35,48,235]],
+["2026-12-30",3,[28,33,51,74],[30,41,73,352]],
+["2026-12-30",3,[29,126],[17,25,38,135,222,225]],
+["2026-12-30",3,[9,13,24,234],[14,26,35,87,310]],
+["2026-12-31",2,[10,109,126,1267],[14,23,1989]],
+["2026-12-31",2,[10,20,79],[13,19,88]],
+["2026-12-31",2,[11,14,32,34],[16,24,30,54,2712]],
+["2026-12-31",2,[12,15,46,126,211],[45,117,119,215,2018]],
+["2026-12-31",2,[13,15,46,47,116],[14,115,125,192]],
+["2026-12-31",2,[13,28,217],[16]],
+["2026-12-31",2,[14],[15,16]],
+["2026-12-31",2,[16,26,28],[25,134]],
+["2026-12-31",2,[17,107],[11,29]],
+["2026-12-31",2,[22,103,184,230],[10,26,48,118,228]],
+["2026-12-31",2,[26,27],[11,45,46,49,212]],
+["2026-12-31",2,[27,54,115],[29,47,229]],
+["2026-12-31",2,[38,45,46],[36,37,99,118]],
+["2026-12-31",2,[8,11,16,27,116,118],[9,10,26]],
+["2026-12-31",2,[8,31,35,36,65],[10,30,32,37,63,64]],
+["2026-12-31",2,[99],[]],
+["2026-12-31",2,[],[12,16,87]]
 ];
 ;
 /* js/app/patterns.js */
@@ -17589,7 +17463,7 @@ const PT_NUM = {
   nW: 'win number tonight', sW: 'home or road win number tonight', nL: 'losses, if it wins', xL: 'loss number, if it loses', gp: 'game number of the season',
   dW: 'days since its last win', dL: 'days since its last loss', vW: 'days since it last beat this opponent', vL: 'days since it last lost to this opponent', fG: 'days since its season began'
 };
-const PT_AIM = { own: 'its own name', opp: "the opponent's name", date: 'the date', dom: 'the day of the month', doy: 'the day of the year, or the days left', oW: "the opponent's win number", oL: "the opponent's loss number" };
+const PT_AIM = { own: 'its own name', opp: "the opponent's name", dom: 'the day of the month', doy: 'the day of the year, or the days left', oW: "the opponent's win number", oL: "the opponent's loss number" };
 const PT_VAL = new Map();
 function ptNames(t, us) { // full name; American teams also by nickname and city
   const k = t.name + us; if (PT_VAL.has(k)) return PT_VAL.get(k);
@@ -17604,9 +17478,8 @@ function ptSigns(g, side) {
   const A = rec(side, true), B = rec(side, false), O = rec(other, true), K = {}, T = {}; if (!A || !me?.name || !op?.name || !g.date) return out;
   K.nW = n(A.w) + 1; K.nL = n(A.l); K.xL = n(A.l) + 1; K.gp = n(A.w) + n(A.l) + n(A.d) + n(A.o) + n(A.t) + 1; if (B) K.sW = n(B.w) + 1;
   for (const [k, f] of [['dW', 'lastWin'], ['dL', 'lastLoss'], ['vW', 'lastWinVs'], ['vL', 'lastLossVs'], ['fG', 'firstGame']]) { const d = ptDays(me[f], g.date); if (d > 0) K[k] = d; }
-  const [y, m, d] = g.date.split('-').map(Number), yy = y % 100, dg = x => String(x).split('').reduce((a, b) => a + +b, 0), doy = ptDays(`${y - 1}-12-31`, g.date), len = ptDays(`${y - 1}-12-31`, `${y}-12-31`);
+  const [y, m, d] = g.date.split('-').map(Number), doy = ptDays(`${y - 1}-12-31`, g.date), len = ptDays(`${y - 1}-12-31`, `${y}-12-31`);
   T.own = ptNames(me, us); T.opp = ptNames(op, us); T.dom = new Set([d]); T.doy = new Set([doy, len - doy]);
-  T.date = new Set([m + d + 20 + yy, m + d + dg(y), m + d + yy, dg(m) + dg(d) + dg(y), m + d, +`${m}${d}`, +`${d}${m}`]);
   if (O) { T.oW = new Set([n(O.w), n(O.w) + 1]); T.oL = new Set([n(O.l) + 1]); }
   for (const k in K) for (const t in T) {
     if (K[k] < 5 || (k === 'gp' && (t === 'oW' || t === 'oL')) || (k[0] === 'd' && t === 'dom')) continue;
@@ -17677,13 +17550,11 @@ function anchorsHTML() { // Plot, Teams
 /* js/app/signs.js */
 /* ---------- Rare signs (Decode and Today; display only, never changes the pick) ----------
    A coach's career counts tonight: his game number, wins and losses, with this team and including playoffs, each as it stands
-   after a win or a loss. A count is a sign when it is a famous number, his own birthday, the exact span to a coach's birthday,
+   after a win or a loss. A count is a sign when it is a repeating number (444), his own birthday, the exact span to a coach's birthday,
    a number of the day, or the exact value of a name in this match. Counts of 100 and up only, and every hit is exact.
-   Shown only when it is rare: a famous number, his birthday, or two of his counts that hit for the same result. It points to a
+   Shown only when it is rare: a repeating number, his birthday, or two of his counts that hit for the same result. It points to a
    team only when two or more counts agree (one count alone picked the winner in 4 of 9 finished games). */
-const SG_FAMOUS = { 322: 'Skull and Bones number', 911: '9/11' };
-const SG_WORDS = { 666: ['The Beast', 'Mark of the Beast', 'Number of the Beast'], 322: ['Skull and Bones', 'The Order'] };
-const sgFamous = n => SG_FAMOUS[n] || (/^(\d)\1\1+$/.test(n) ? n === 666 ? 'the number of the Beast' : `repeating ${String(n)[0]}s` : '');
+const sgFamous = n => /^(\d)\1\1+$/.test(n) ? `repeating ${String(n)[0]}s` : '';
 // every count with the results it holds for: any, win or loss (of his own team)
 function sgCounts(p, g) {
   const cg = +p.cg, cw = +p.cw; if (p.cg == null || p.cg === '' || p.cw == null || p.cw === '') return [];
@@ -17713,7 +17584,7 @@ function rareSigns(g) {
   const day = gmDay(g.date), Y = +g.date.slice(0, 4), xm = Math.round((stD(g.date) - stD(`${g.date.slice(5) > '12-25' ? Y : Y - 1}-12-25`)) / ST_DAY), born = P.filter(p => /^\d{4}-\d\d-\d\d$/.test(p.born || ''));
   const spans = born.flatMap(q => sgSpans(q.born, g.date).map(s => ({ n: s.n, t: `${s.t} ${q.name}'s birthday` }))), out = [];
   for (const p of P) {
-    const C = sgCounts(p, g), fam = C.filter(c => sgFamous(c.n)).map(c => c.n), words = [g.home.name, g.away.name, ...P.map(q => q.name), ...fam.flatMap(n => SG_WORDS[n] || [])], V = gmVals(words.map(ph => ({ ph })), ks), L = [];
+    const C = sgCounts(p, g), words = [g.home.name, g.away.name, ...P.map(q => q.name)], V = gmVals(words.map(ph => ({ ph })), ks), L = [];
     const [, bm, bd] = (p.born || '').split('-').map(Number);
     for (const c of C) {
       const H = [], f = sgFamous(c.n); let big = false;
@@ -17727,7 +17598,6 @@ function rareSigns(g) {
     if (!L.length) continue;
     const w = L.filter(x => x.when === 'win').length, l = L.filter(x => x.when === 'loss').length, any = L.length - w - l, big = L.filter(x => x.big).length;
     if (!big && Math.max(w, l) < 2) continue;
-    if (fam.includes(666)) for (const r of (g.records || []).filter(r => r.split === 'season' && r.side === p.side && !(+r.o || +r.t || +r.d))) for (const [a, b, when, t] of [[+r.w + 1, +r.l, 'win', 'improve'], [+r.w, +r.l + 1, 'loss', 'drop']]) if (a === 2 * b) L.push({ n: null, when, t: `${g[p.side].name} ${t} to ${a}-${b}`, H: ['exactly two thirds, 0.666 repeating'] });
     const other = p.side === 'home' ? 'away' : 'home', to = w > l && w > 1 ? p.side : l > w && l > 1 ? other : null;
     out.push({ p, to, score: big * 3 + Math.max(w, l) * 2 + any, L: L.sort((a, b) => !!b.big - !!a.big || (a.when === 'any' ? 0 : 1) - (b.when === 'any' ? 0 : 1)) });
   }

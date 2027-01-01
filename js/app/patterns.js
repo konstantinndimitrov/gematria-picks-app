@@ -6,7 +6,7 @@ const PT_NUM = {
   nW: 'win number tonight', sW: 'home or road win number tonight', nL: 'losses, if it wins', xL: 'loss number, if it loses', gp: 'game number of the season',
   dW: 'days since its last win', dL: 'days since its last loss', vW: 'days since it last beat this opponent', vL: 'days since it last lost to this opponent', fG: 'days since its season began'
 };
-const PT_AIM = { own: 'its own name', opp: "the opponent's name", date: 'the date', dom: 'the day of the month', doy: 'the day of the year, or the days left', oW: "the opponent's win number", oL: "the opponent's loss number" };
+const PT_AIM = { own: 'its own name', opp: "the opponent's name", dom: 'the day of the month', doy: 'the day of the year, or the days left', oW: "the opponent's win number", oL: "the opponent's loss number" };
 const PT_VAL = new Map();
 function ptNames(t, us) { // full name; American teams also by nickname and city
   const k = t.name + us; if (PT_VAL.has(k)) return PT_VAL.get(k);
@@ -21,9 +21,8 @@ function ptSigns(g, side) {
   const A = rec(side, true), B = rec(side, false), O = rec(other, true), K = {}, T = {}; if (!A || !me?.name || !op?.name || !g.date) return out;
   K.nW = n(A.w) + 1; K.nL = n(A.l); K.xL = n(A.l) + 1; K.gp = n(A.w) + n(A.l) + n(A.d) + n(A.o) + n(A.t) + 1; if (B) K.sW = n(B.w) + 1;
   for (const [k, f] of [['dW', 'lastWin'], ['dL', 'lastLoss'], ['vW', 'lastWinVs'], ['vL', 'lastLossVs'], ['fG', 'firstGame']]) { const d = ptDays(me[f], g.date); if (d > 0) K[k] = d; }
-  const [y, m, d] = g.date.split('-').map(Number), yy = y % 100, dg = x => String(x).split('').reduce((a, b) => a + +b, 0), doy = ptDays(`${y - 1}-12-31`, g.date), len = ptDays(`${y - 1}-12-31`, `${y}-12-31`);
+  const [y, m, d] = g.date.split('-').map(Number), doy = ptDays(`${y - 1}-12-31`, g.date), len = ptDays(`${y - 1}-12-31`, `${y}-12-31`);
   T.own = ptNames(me, us); T.opp = ptNames(op, us); T.dom = new Set([d]); T.doy = new Set([doy, len - doy]);
-  T.date = new Set([m + d + 20 + yy, m + d + dg(y), m + d + yy, dg(m) + dg(d) + dg(y), m + d, +`${m}${d}`, +`${d}${m}`]);
   if (O) { T.oW = new Set([n(O.w), n(O.w) + 1]); T.oL = new Set([n(O.l) + 1]); }
   for (const k in K) for (const t in T) {
     if (K[k] < 5 || (k === 'gp' && (t === 'oW' || t === 'oL')) || (k[0] === 'd' && t === 'dom')) continue;

@@ -1,10 +1,12 @@
 /* ===== Gematria engine · The match decode: sources, records, outcomes, scores and players ===== */
 /* --- main analysis ---
-   1. decode every word, date and number around the match (signals), then link them by prime/composite position
+   1. decode every word, date and number around the match (signals)
    2. list the record numbers each possible result would create
    3. cross-reference: score each record number by the signals that hit it, with convergence, web, team affinity and span-chain bonuses
    4. refill the records with random nearby numbers to get the chance level, then project each result
    5. do the same for scorelines and for goalscorers */
+// records that count: the season, home or road, all-time, the league's history and against this opponent. Odd cuts (a weekday, a coach at one ground) do not
+const MAIN_RECORD = /^$|^(season|at home|on the road|home|away|all-time)$| history$|^vs |^h2h|^head/i;
 // a person is a coach or a player; files can say so, otherwise anyone with no playing stats is a coach
 const PLAYER_KEYS = ['careerDebut', 'careerFirstGoal', 'cg', 'debut', 'signed', 'firstGoal', 'gpClub', 'gsClub', 'jersey', 'gs', 'ga', 'gsVs', 'gaVs', 'gsVenue', 'gaVenue', 'lastGoal', 'lastVs', 'lastHome', 'lastAway', 'lastOther', 'tallies', 'gpVs'];
 const roleOf = p => p.role === 'coach' || p.role === 'player' ? p.role : PLAYER_KEYS.some(k => p[k] !== '' && p[k] != null) ? 'player' : 'coach';
@@ -84,17 +86,12 @@ function analyze(g, s) {
   curLate = false;
   const facts = new Map();
   const fact = (n, label) => { if (n >= 1 && !facts.has(n)) facts.set(n, label); };
-  // date calculator rows: the five numerologies and the day of year (above "Days left in year") weigh DCALC_TOP, the rest 1
-  dateNums(gt).forEach((x, i) => { if (x.kind !== 'doy') add(x.n, `${x.n} date numerology: ${x.t}`, 'num', null, undefined, null, null, { dw: i < 5 ? DCALC_TOP : 1 }); if (!x.kind && i < 5) fact(x.n, `date numerology ${x.n}`); });
   const dy = doy(gt), left = diy(gt) - dy;
   add(dy, `${ord(dy)} day of the year`, 'doy', null, undefined, null, null, { dw: DCALC_TOP }); add(left, `${left} days left in the year`, 'doy', null, undefined, null, null, { dw: 1 }); add(dn, `the ${ord(dn)} of the month`, 'doy', null, undefined, null, null, { dw: 1 });
   fact(dn, `the ${ord(dn)} of the month`); fact(dy, `day ${dy} of the year`); fact(left, `${left} days left in the year`);
-  // the match-day numbers spelled out and decoded ("one hundred sixteen")
-  for (const [n, l] of [...facts]) if (n >= 10 && n < 10000) { const w = numWords(n); for (const k of cips) { const v = gem(w, k); if (satOK(k, v)) add(v, `${l} in words: "${w}" = ${v} (${CIPHERS[k].short})`, 'num', null, `"${w}"`, null, null, { ph: w, ck: k, nw: true }); } }
-
-  // which meeting of the two teams this is, and which on this weekday (g.meet, NHL; tools/matchups.py). For the players only
+  // which meeting of the two teams this is (g.meet, NHL; tools/matchups.py). For the players only; the count on this weekday is no source
   const meetFacts = new Map();
-  if (s.cats.meet !== false) for (const [n, l] of g.meet ? [[g.meet[0], `the ${ord(g.meet[0])} matchup of these teams`], [g.meet[1], `their ${ord(g.meet[1])} matchup on a ${wd}`]] : []) { add(n, l, 'meet', null, undefined, null, null, { pOnly: true }); if (!meetFacts.has(n)) meetFacts.set(n, l); }
+  if (s.cats.meet !== false) for (const [n, l] of g.meet ? [[g.meet[0], `the ${ord(g.meet[0])} matchup of these teams`]] : []) { add(n, l, 'meet', null, undefined, null, null, { pOnly: true }); if (!meetFacts.has(n)) meetFacts.set(n, l); }
 
   // people
   for (const p of g.people || []) {
@@ -105,8 +102,6 @@ function analyze(g, s) {
     for (const f of forms) phrase(f.t, 'name', ow);
     for (const a of String(p.aliases || '').split(',')) phrase(a, 'name', ow);
     if (s.nameTrans !== false && curRole === 'player') for (const f of nameTrans(p.name)) phrase(f.t, 'name', ow); // George = Jorge
-    if (W1 && (has(p.gs) || has(p.ga) || p.tallies)) { phrase(`${p.name} ${W1}`, 'name', ow); const sur = forms.find(f => f.form === 'surname'); if (sur) phrase(`${sur.t} ${W1}`, 'name', ow); }
-    if (W1 === 'Goal' && s.goalPhrases !== false && curRole === 'player') for (const t of goalPhrases(p, forms)) if (!new RegExp(` ${W1}$`).test(t) || !(has(p.gs) || has(p.ga) || p.tallies)) phrase(t, 'name', ow);
     if (has(p.jersey)) add(+p.jersey, `${p.name} wears #${p.jersey}`, 'jersey', ow);
     if (has(p.gp)) add(+p.gp + 1, `${p.name}'s ${ord(+p.gp + 1)} game this season`, 'count', ow);
     if (has(p.cg) && curRole === 'player') add(+p.cg + 1, `${p.name}'s ${ord(+p.cg + 1)} career game`, 'count', ow);
@@ -227,7 +222,6 @@ function analyze(g, s) {
     const nx = teams[side].next || {}, nt = pd(nx.date); if (isNaN(nt) || nt <= gt) continue;
     const lab = `${nameOf(side)}'s next match${nx.opp ? ` vs ${nx.opp}` : ''} (${fmt(nt)})`, opp = String(nx.opp || '').trim();
     if (opp) for (const k of cips) { const v = gem(opp, k); if (satOK(k, v)) add(v, `next opponent "${opp}" = ${v} (${CIPHERS[k].short})`, 'ahead', side, `"${opp}"`, null, null, { ph: opp, ck: k }); }
-    dateNums(nt).forEach(x => add(x.n, `${lab}: ${x.kind === 'doy' ? lc1(x.t) : `date numerology ${x.t}`}`, 'ahead', side));
     dateAsNum(nt, lab, 'ahead', side);
     spanFam(gt, nt, `until ${lab}`, 'ahead', side, false);
   }
@@ -249,39 +243,16 @@ function analyze(g, s) {
     return null;
   };
 
-  // link expansion
-  const sig = base.map(b => ({ ...b, hop: 0, chain: [] }));
-  let frontier = sig.slice();
-  for (let h = 1; h <= s.hops; h++) {
-    const next = [];
-    for (const x of frontier) for (const l of links(x.n, s)) next.push({ ...x, n: l.n, hop: h, chain: [...x.chain, l.t] });
-    for (const x of next) sig.push(x); frontier = next; // a loop, not push(...next): big hop lists overflow the stack in the worker
-  }
-  // prime chains: 127 is the 31st prime, 31 is the 11th prime, 11 is the 5th prime... every step is checked like any other number
-  const pcRaw = [];
-  if (s.primeChain !== false && s.hops >= 1) {
-    const seenPC = new Set();
-    for (const b of base) {
-      if (b.n <= 10 || !isPrime(b.n) || seenPC.has(b.key + '|' + b.n)) continue; seenPC.add(b.key + '|' + b.n);
-      const steps = []; let n = b.n, chain = [];
-      while (isPrime(n) && steps.length < 6) {
-        const k = pIdx[n]; if (k < (s.minNum ?? 8)) break; const t = `${n} is the ${ord(k)} prime`; chain = [...chain, t]; steps.push({ n: k, t });
-        if (steps.length >= 2 && !(s.hops >= 2 && steps.length === 2)) sig.push({ ...b, n: k, hop: 2, chain, pchain: true });
-        n = k;
-      }
-      pcRaw.push({ src: b, steps });
-    }
-  }
+  const sig = base.map(b => ({ ...b, hop: 0, chain: [] })); // exact links only: no prime or composite steps, no digit sums (the user's rule, 1 Jan 2027)
   const byNum = new Map();
   for (const x of sig) { if (!byNum.has(x.n)) byNum.set(x.n, []); byNum.get(x.n).push(x); }
 
-  const LK = Math.min(1, Math.max(0.25, s.linkWeight ?? 0.75)), W = [3, 3 * LK, 3 * LK * LK], lw = s.learned || {};
+  const W = [3], lw = s.learned || {};
   // sources strong enough that a one-link connection from them is shown as a key decode
-  const STRONG = new Set(['team', 'datec', 'num', 'doy', 'teamdate', 'season', 'club', 'phrase', 'ann', 'venue']);
+  const STRONG = new Set(['team', 'datec', 'doy', 'teamdate', 'season', 'club', 'phrase', 'ann', 'venue']);
   const lwOf = c => s.learn && !ordered ? (lw[c] ?? 1) : 1;
-  // date calculator rows (num/doy with dw) share one learned factor, so the top rows always outweigh "Days left in year" and below
-  const lwDate = (lwOf('num') + lwOf('doy')) / 2, srcW = h => h.dw ? h.dw * lwDate : lwOf(h.cat);
-  const teamSource = h => !h.nw && !h.pOnly && (!h.person || (h.role === 'coach' ? s.teamUsesCoaches !== false : s.teamUsesPlayers === true));
+  const srcW = h => (h.dw || 1) * lwOf(h.cat);
+  const teamSource = h => !h.pOnly && (!h.person || (h.role === 'coach' ? s.teamUsesCoaches !== false : s.teamUsesPlayers === true));
   /* rarity: how crowded the numbers around n are with this match's own direct sources. 1 at 100; crowded two-digit numbers go
      down to 0.6, thin three- and four-digit ones up to 1.6. Read from the 15 numbers around n, not from n itself, so a number
      where many sources meet is not punished for it. */
@@ -289,7 +260,7 @@ function analyze(g, s) {
   const crowd100 = crowd(100);
   const rar = n => { if (ordered || s.rarity === false || !crowd100) return 1; if (!rarC.has(n)) { const c = crowd(n); rarC.set(n, c ? Math.min(1.6, Math.max(0.6, (crowd100 / c) ** 0.3)) : 1.6); } return rarC.get(n); };
   /* THE WEIGHT OF ONE LINK (results and scores):
-     step (direct 3, then x linkWeight per step) x rule record (Track record) x event age x span tier x rarity of the number.
+     direct link 3 x rule record (Track record) x event age x span tier x rarity of the number.
      plain = the player decode: step and date rows only, as before */
   const makeScore = (filter, plain) => { const cache = new Map(); return function scoreNum(n) {
     if (cache.has(n)) return cache.get(n);
@@ -310,7 +281,7 @@ function analyze(g, s) {
   const scoreNum = makeScore(teamSource);
   const chance = n => { let t = 0, c = 0; for (let k = Math.max(1, n - 15); k <= n + 15; k++) { if (k === n) continue; c++; t += scoreNum(k).pts; } return c ? t / c : 0; };
 
-  // jersey numbers checked against the match date (directly or one prime/composite step) and the player's own record
+  // jersey numbers checked against the match date and the player's own record
   const dayWords = new Map();
   for (const w of [wd, ruler].filter(Boolean)) for (const k of cips) { const v = gem(w, k); if (satOK(k, v) && !dayWords.has(v)) dayWords.set(v, `"${w}" = ${v} (${CIPHERS[k].short})`); }
   const dayFact = n => meetFacts.get(n) || facts.get(n) || dayWords.get(n) || null;
@@ -322,7 +293,6 @@ function analyze(g, s) {
     for (const b of base) if (b.person === p.name && b.fam != null && b.n === j && PRIMARY.has(b.form) && !found.some(x => x.includes(b.t))) found.push(`#${j} = ${b.t}`);
     { const os = p.side === 'away' ? 'home' : 'away', ot = teams[os] || {}; for (const w of [ot.name, ...String(ot.aliases || '').split(',')].map(x => String(x || '').trim()).filter(Boolean)) for (const k of cips) if (gem(w, k) === j) found.push(`#${j} = opponent "${w}" = ${j} (${CIPHERS[k].short})`); }
     if (!meetFacts.has(j) && dayFact(j)) found.push(`#${j} matches ${dayFact(j)}`);
-    for (const l of links(j, { composites: s.composites })) if (dayFact(l.n)) found.push(`${l.t}, which matches ${dayFact(l.n)}`);
     for (const r of g.records || []) if (r.who && r.who.trim().toLowerCase() === p.name.trim().toLowerCase() && has(r.w) && has(r.l) && +`${r.w}${r.l}` === j) found.push(`#${j} matches his ${r.split || ''} record ${r.w}-${r.l}`.replace('  ', ' '));
     if (found.length) jerseys.push({ name: p.name, side: p.side, jersey: j, why: found.slice(0, 3) });
   }
@@ -334,7 +304,7 @@ function analyze(g, s) {
   for (const o of outs) {
     const L = [];
     (g.records || []).forEach((r, i) => {
-      if (r.side !== 'home' && r.side !== 'away') return;
+      if ((r.side !== 'home' && r.side !== 'away') || !MAIN_RECORD.test(String(r.split || '').trim())) return;
       const who = `${r.who || nameOf(r.side)}${r.split ? ` (${r.split})` : ''}`;
       const res = o === r.side ? 'W' : o === 'draw' ? 'D' : 'L';
       const w = +r.w, dd = +r.d, l = +r.l, ot = +r.o, ti = +r.t;
@@ -432,7 +402,7 @@ function analyze(g, s) {
     for (let i = 0; i < list.length; i++) {
       const e = list[i], n = nums ? nums[i] : e.n, inf = numInfo(n, win, sfn, e);
       if (!inf) { if (!fast) per.push(null); continue; }
-      // a team's own name/nickname/city landing on its own record ("Bolts" = 31, the 11th prime, on Tampa's 11 losses): ×1.5 (user's choice, 20 Dec 2026)
+      // a team's own name/nickname/city landing on its own record : ×1.5 (user's choice, 20 Dec 2026)
       const ownT = e.side && inf.own.includes(e.side);
       // on a result's count or record: its own team's name ×1.5, the other team's name ×1.35, the match day's place in the year ×1.5 more
       // ("11th win with 11 days left in the year", "7-1 at home" = "Manchester United" 71). The random baseline gets the same rule.
@@ -601,13 +571,6 @@ function analyze(g, s) {
   const fch = fs0.filter(f => f.chain), fj = fs0.filter(f => f.jersey), fl = fs0.filter(f => f.link), fx = fs0.filter(f => !f.chain && !f.jersey && !f.link);
   const findingsTop = [...fch.slice(0, 4), ...fj.slice(0, 3), ...fl.slice(0, 4), ...fch.slice(4), ...fx, ...fl.slice(4)].slice(0, 12);
 
-  // every one-link connection from a team's own names (Chelsea = 37, the 12th prime, Forest to 12 points)
-  const teamLinks = [], seenTL = new Set();
-  for (const o of outs) for (const m of outcomes[o].matches) for (const h of m.sc.hits) if (h.hop === 1 && h.cat === 'team') {
-    const text = `${cap1(h.t)}, and ${h.chain[0]} → ${m.e.t}`; if (seenTL.has(text)) continue; seenTL.add(text);
-    teamLinks.push({ o, n: m.e.n, own: h.owner === o, text });
-  }
-  teamLinks.sort((a, b) => b.own - a.own || a.n - b.n);
   const themes = [], baseBy = new Map();
   for (const b of base) { if (!baseBy.has(b.n)) baseBy.set(b.n, []); baseBy.get(b.n).push(b); }
   const xref = [];
@@ -622,23 +585,10 @@ function analyze(g, s) {
     }
     xref.sort((a, b) => (b.feeds.length > 0) - (a.feeds.length > 0) || b.w - a.w);
   }
-  const primeChains = [];
-  for (const c of pcRaw) {
-    if (!teamSource(c.src)) continue;
-    let hits = 0, fed = 0;
-    const steps = c.steps.map(st => {
-      if (st.n < s.minNum) return { ...st, srcs: [], feeds: [] };
-      const srcs = [...new Set((baseBy.get(st.n) || []).filter(x => x.key !== c.src.key && teamSource(x)).map(x => x.t))].slice(0, 4);
-      const feeds = outs.flatMap(o => outcomes[o].entries.filter(e => e.n === st.n).map(e => ({ o, label: outcomes[o].label, t: e.t })));
-      hits += srcs.length + feeds.length; fed += feeds.length; return { ...st, srcs, feeds };
-    });
-    if (hits) primeChains.push({ src: c.src, steps, hits, fed });
-  }
-  primeChains.sort((a, b) => (b.fed > 0) - (a.fed > 0) || b.hits - a.hits || b.steps.length - a.steps.length);
   /* key numbers (triangulation): a record or score number reached by 3+ different KINDS of source,
-     e.g. a name in a cipher + a date span + the date numerology. Prime/composite steps count as a bridge.
+     e.g. a name in a cipher + a date span + the day of the year.
      Shown as a marker and in the Story; it does not change the shares. */
-  const KIND = x => x.nw ? 'Number words' : x.ph ? 'Gematria' : x.fam != null ? 'Date spans' : (x.cat === 'num' || x.cat === 'doy' || x.cat === 'datec') ? 'Date numerology' : /^ann$|^club$|^season$/.test(x.cat) ? 'Event dates' : 'Counts';
+  const KIND = x => x.ph ? 'Gematria' : x.fam != null ? 'Date spans' : (x.cat === 'doy' || x.cat === 'datec') ? 'Match day' : /^ann$|^club$|^season$/.test(x.cat) ? 'Event dates' : 'Counts';
   const feedsOf = new Map(), feed = (n, f) => { if (!feedsOf.has(n)) feedsOf.set(n, []); feedsOf.get(n).push(f); };
   for (const o of outs) for (const e of outcomes[o].entries) feed(e.n, { o, label: outcomes[o].label, t: e.t, rec: true });
   for (const sc of scores) { const hi = Math.max(sc.h, sc.a), lo = Math.min(sc.h, sc.a), n1 = +`${hi}${lo}`, n2 = +`${sc.h}${sc.a}`; feed(n1, { o: sc.o, label: `${sc.label} score`, t: `${hi}-${lo} read as ${n1}` }); if (n2 !== n1) feed(n2, { o: sc.o, label: `${sc.label} score`, t: `${sc.h}-${sc.a} (home first) read as ${n2}` }); }
@@ -648,13 +598,13 @@ function analyze(g, s) {
     if (n < Math.max(20, s.minNum ?? 8)) continue;
     const m = new Map(); for (const x of byNum.get(n) || []) { if (!teamSource(x) || x.hop > 1) continue; const k0 = x.key; if (!m.has(k0) || x.hop < m.get(k0).hop) m.set(k0, x); }
     const srcs = [...m.values()], kinds = new Set(srcs.filter(x => !x.hop).map(KIND));
-    if (kinds.size < 3 || !kinds.has('Gematria') || !(kinds.has('Date spans') || kinds.has('Date numerology'))) continue;
+    if (kinds.size < 3 || !kinds.has('Gematria') || !(kinds.has('Date spans') || kinds.has('Match day'))) continue;
     const os = new Set(fd.filter(f => f.rec).map(f => f.o));
-    keyNums.push({ n, kinds: [...kinds], srcs: srcs.sort((x, y) => x.hop - y.hop || KIND(x).localeCompare(KIND(y))).map(x => ({ t: x.t, kind: x.hop ? 'Prime bridge' : KIND(x), cat: x.cat, hop: x.hop, chain: x.chain, owner: x.owner })), feeds: fd, outs: [...os], w: kinds.size * 10 + Math.min(srcs.length, 12) });
+    keyNums.push({ n, kinds: [...kinds], srcs: srcs.sort((x, y) => x.hop - y.hop || KIND(x).localeCompare(KIND(y))).map(x => ({ t: x.t, kind: KIND(x), cat: x.cat, hop: x.hop, chain: x.chain, owner: x.owner })), feeds: fd, outs: [...os], w: kinds.size * 10 + Math.min(srcs.length, 12) });
   }
   keyNums.sort((x, y) => y.w - x.w || x.n - y.n);
   for (const o of outs) outcomes[o].keys = keyNums.filter(k => k.outs.length === 1 && k.outs[0] === o).length;
-  return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, clear, tired, moved: tired || turned, pass: false, doubts, margin, gap, peaks, scorers, scorerPick, primeChains: primeChains.slice(0, 30), scores: scores.slice(0, 12), scoresAll: scores, teamLinks, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
+  return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, clear, tired, moved: tired || turned, pass: false, doubts, margin, gap, peaks, scorers, scorerPick, scores: scores.slice(0, 12), scoresAll: scores, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
     ruler, weekday: wd, dateLabel: fmt(gt), doy: dy, left };
 }
 

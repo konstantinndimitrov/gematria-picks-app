@@ -1,7 +1,7 @@
 /* Phrase library: words and names checked in every decode */
-const LIB_DEFAULT = ['Skull and Bones', 'Skull and Crossbones', 'Freemasonry', 'Freemason', 'Scottish Rite', 'Bavarian Illuminati', 'Illuminati', 'Knights Templar'];
-// the user's rule (30 Dec 2026): Pi, Jesuit and Pope phrases are not a source; js/app/run.js takes them out of saved settings once
-const LIB_GONE = ['Pi Day', 'Three point one four', 'Jesuit Order', 'Society of Jesus', 'Jesuit', 'Pope Francis', 'Pope Leo', 'Vatican', 'Ignatius of Loyola', 'Loyola'];
+const LIB_DEFAULT = []; // empty since 1 Jan 2027: only the phrases you add yourself
+// the user's rule (30 Dec 2026, 1 Jan 2027): Pi, Jesuit, Pope and secret society phrases are not a source; js/app/run.js takes them out of saved settings once
+const LIB_GONE = ['Skull and Bones', 'Skull and Crossbones', 'Freemasonry', 'Freemason', 'Scottish Rite', 'Bavarian Illuminati', 'Illuminati', 'Knights Templar', 'Pi Day', 'Three point one four', 'Jesuit Order', 'Society of Jesus', 'Jesuit', 'Pope Francis', 'Pope Leo', 'Vatican', 'Ignatius of Loyola', 'Loyola'];
 /* Generic phrases: made only of everyday words (win, team, season, Friday ...) or three letters or fewer. They fit any match,
    so the decode skips them unless you keep one (Library page). Names and symbols stay. */
 const GENERIC_WORDS = new Set(('game games match matches win wins winner winning lose loses loss losing draw tie team teams club player players score scores scorer goal goals point points sport sports ' +
