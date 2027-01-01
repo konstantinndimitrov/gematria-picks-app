@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Anytime goalscorer odds (DraftKings, listed by ESPN) for every player of the next games -> data/scorer-odds.json
+"""Win odds for the next games and anytime goalscorer odds for their players (DraftKings, listed by ESPN) -> data/scorer-odds.json
 
     python tools/scorer_odds.py [--github] [--dry]
 
 One request per game that starts within 30 hours, plus each team's roster once a day to turn ESPN's player ids into names.
-A started game keeps its last odds. NHL and football only: there is no such bet in the NBA.
+A started game keeps its last odds. Scorer odds: NHL and football only, there is no such bet in the NBA. Win odds: every league in BOARD.
 Display only: the decode never reads this file.
 """
 import datetime as D, json, os, sys
@@ -17,6 +17,7 @@ from officials import matches
 OUT = os.path.join(ROOT, 'data', 'scorer-odds.json')
 SITE, CORE = 'https://site.api.espn.com/apis/site/v2/sports', 'https://sports.core.api.espn.com/v2/sports'
 LEAGUE = {'nhl': ('hockey', 'nhl'), **{k: ('soccer', v[0]) for k, v in FOOTBALL.items()}}
+BOARD = {**LEAGUE, 'nba': ('basketball', 'nba'), 'nfl': ('football', 'nfl')}
 
 
 def pair(players, ours):
@@ -28,6 +29,20 @@ def pair(players, ours):
         n = full.get((side, key(name))) or (num and shirt.get((side, last(name), str(num))))
         if n: out[n] = odds
     return out
+
+
+def decimal(us):
+    """American odds as decimal ones, None when the market is closed."""
+    try: n = 100 if us == 'EVEN' else int(us)
+    except (TypeError, ValueError): return None
+    return round(1 + (n / 100 if n > 0 else 100 / -n), 2) if n else None
+
+
+def line(e):
+    """{home, away, draw (football)}: the win odds of one ESPN game, None unless both teams have them."""
+    ml = ((e['competitions'][0].get('odds') or [None])[0] or {}).get('moneyline') or {}
+    o = {k: decimal((ml[k].get('close') or {}).get('odds')) for k in ('home', 'draw', 'away') if ml.get(k)}
+    return {k: v for k, v in o.items() if v} if o.get('home') and o.get('away') else None
 
 
 def roster(sport, lg, tid):
@@ -59,8 +74,8 @@ def one(job):
 
 def main():
     now = D.datetime.now(D.timezone.utc).replace(tzinfo=None)
-    todo = [m for m in matches() if m['sport'] in LEAGUE and now < m['kick'] < now + D.timedelta(hours=30)]
-    boards = {k: get(f"{SITE}/{'/'.join(LEAGUE[k[0]])}/scoreboard?dates={k[1].replace('-', '')}").get('events', []) for k in {(m['sport'], m['date']) for m in todo}}
+    todo = [m for m in matches() if m['sport'] in BOARD and now < m['kick'] < now + D.timedelta(hours=30)]
+    boards = {k: get(f"{SITE}/{'/'.join(BOARD[k[0]])}/scoreboard?dates={k[1].replace('-', '')}").get('events', []) for k in {(m['sport'], m['date']) for m in todo}}
     jobs = []
     for m in todo:
         for e in boards[m['sport'], m['date']]:
@@ -68,18 +83,21 @@ def main():
             if (c['home'], c['away']) == (key(m['home']), key(m['away'])): jobs.append((m, e))
     print(len(todo), 'games ahead,', len(jobs), 'found on ESPN')
     old = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {'games': {}}
-    with ThreadPoolExecutor(4) as ex: new = {i: o for i, o in ex.map(one, jobs) if o}
+    with ThreadPoolExecutor(4) as ex: new = {i: o for i, o in ex.map(one, [j for j in jobs if j[0]['sport'] in LEAGUE]) if o}
+    lines = {m['id']: o for m, e in jobs if (o := line(e))}; print(len(lines), 'with win odds')
     since = str(now.date() - D.timedelta(days=14))
     games = {i: o for i, o in {**old['games'], **new}.items() if i[-10:] >= since}
-    changed = games != old['games']
+    lines = {i: o for i, o in {**old.get('lines', {}), **lines}.items() if i[-10:] >= since}
+    changed = games != old['games'] or lines != old.get('lines')
     if changed and '--dry' not in sys.argv:
-        json.dump({'source': 'DraftKings via ESPN', 'updated': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'games': games}, open(OUT, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
+        json.dump({'source': 'DraftKings via ESPN', 'updated': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'lines': lines, 'games': games}, open(OUT, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
     print('changed' if changed else 'unchanged')
     if '--github' in sys.argv and os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f'changed={int(changed)}\n')
 
 
 if __name__ == '__main__':
+    assert [decimal(x) for x in ('+105', '-125', 'EVEN', 'OFF', None)] == [2.05, 1.8, 2.0, None, None]
     assert pair([('Mitchell Marner', '16', 'home', 3.0), ('Tim Stutzle', '18', 'away', 2.5), ('Al Marner', '9', 'home', 9.0)],
                 [{'name': 'Mitch Marner', 'side': 'home', 'jersey': 16}, {'name': 'Tim Stützle', 'side': 'away', 'jersey': 18}]) == {'Mitch Marner': 3.0, 'Tim Stützle': 2.5}
     main()
