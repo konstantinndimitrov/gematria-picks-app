@@ -1,6 +1,7 @@
 /* Referees and linesmen by match, written by tools/officials.py: [name, role, shirt number] */
 const OFFICIALS = {
 "anaheim-ducks-colorado-avalanche-2026-12-27": [["Tom Chmielewski", "Referee", 18], ["Liam Maaskant", "Referee", 45], ["Ryan Jackson", "Linesman", 84], ["Joe Mahon", "Linesman", 89]],
+"anaheim-ducks-new-jersey-devils-2027-01-01": [["Kyle Rehman", "Referee", 10], ["Corey Syvret", "Referee", 23], ["Brandon Gawryletz", "Linesman", 64], ["CJ Murray", "Linesman", 68]],
 "anaheim-ducks-toronto-maple-leafs-2026-12-29": [["Trevor Hanson", "Referee", 14], ["Brandon Schrader", "Referee", 34], ["Caleb Apperson", "Linesman", 77], ["Travis Toomey", "Linesman", 90]],
 "anaheim-ducks-vancouver-canucks-2026-12-16": [["Jordan Samuels Thomas", "Referee", 37], ["Peter MacDougall", "Referee", 38], ["Ryan Gibbons", "Linesman", 58], ["Tommy Hughes", "Linesman", 65]],
 "anaheim-ducks-vegas-golden-knights-2026-12-22": [["Trevor Hanson", "Referee", 14], ["Ben Betker", "Referee", 42], ["Ryan Gibbons", "Linesman", 58], ["Brandon Gawryletz", "Linesman", 64]],
@@ -106,6 +107,7 @@ const OFFICIALS = {
 "pittsburgh-penguins-seattle-kraken-2026-12-18": [["Jean Hebert", "Referee", 15], ["Jordan Samuels Thomas", "Referee", 37], ["Shandor Alphonso", "Linesman", 52], ["Onni Hautamaeki", "Linesman", 62]],
 "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": [["Gord Dwyer", "Referee", 19], ["Alex Lepkowski", "Referee", 44], ["Dylan Blujus", "Linesman", 57], ["CJ Murray", "Linesman", 68]],
 "san-jose-sharks-los-angeles-kings-2026-12-11": [["Francis Charron", "Referee", 6], ["Francois St-Laurent", "Referee", 8], ["Travis Gawryletz", "Linesman", 67], ["Kiel Murchison", "Linesman", 79]],
+"san-jose-sharks-philadelphia-flyers-2027-01-01": [["Cody Beach", "Referee", 12], ["Pierre Lambert", "Referee", 25], ["Caleb Apperson", "Linesman", 77], ["Travis Toomey", "Linesman", 90]],
 "san-jose-sharks-vancouver-canucks-2026-12-14": [["Wes McCauley", "Referee", 4], ["Ben Betker", "Referee", 42], ["Brandon Gawryletz", "Linesman", 64], ["Joe Mahon", "Linesman", 89]],
 "san-jose-sharks-vegas-golden-knights-2026-12-26": [["Kyle Rehman", "Referee", 10], ["Jordan Samuels Thomas", "Referee", 37], ["Ryan Jackson", "Linesman", 84], ["Joe Mahon", "Linesman", 89]],
 "seattle-kraken-nashville-predators-2026-12-12": [["Francis Charron", "Referee", 6], ["Francois St-Laurent", "Referee", 8], ["Brandon Gawryletz", "Linesman", 64], ["Kiel Murchison", "Linesman", 79]],
