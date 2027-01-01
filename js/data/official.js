@@ -113,6 +113,50 @@ const OFFICIAL = {
   "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T01:00:00.000Z"
  },
+ "anaheim-ducks-new-jersey-devils-2027-01-01": {
+  "v": 14,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Anaheim Ducks win",
+   "away": "New Jersey Devils win"
+  },
+  "proj": {
+   "home": 0.595,
+   "away": 0.405
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.004,
+   "away": -0.957
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "lib",
+    "num",
+    "chain"
+   ],
+   "home": [
+    "name",
+    "datec",
+    "bday",
+    "teamdate",
+    "echo",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": "1-3",
+  "scorer": "Nico Hischier",
+  "solid": [],
+  "at": "2027-01-01T00:01:05Z",
+  "kick": "2027-01-01T21:00:00.000Z"
+ },
  "anaheim-ducks-toronto-maple-leafs-2026-12-29": {
   "v": 5,
   "outs": [
@@ -1889,6 +1933,54 @@ const OFFICIAL = {
   "at": "2026-12-20T19:37:55Z",
   "kick": "2026-12-21T20:00:00.000Z"
  },
+ "chicago-blackhawks-boston-bruins-2027-01-01": {
+  "v": 14,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Chicago Blackhawks win",
+   "away": "Boston Bruins win"
+  },
+  "proj": {
+   "home": 0.735,
+   "away": 0.265
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.721,
+   "away": -0.831
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "bday",
+    "teamdate",
+    "age",
+    "chain",
+    "season",
+    "club"
+   ],
+   "away": [
+    "name",
+    "datec",
+    "num",
+    "echo"
+   ]
+  },
+  "scorePick": "3-1",
+  "scorer": "Frank Nazar",
+  "solid": [
+   "JJ Peterka",
+   "Artyom Levshunov"
+  ],
+  "at": "2027-01-01T00:01:05Z",
+  "kick": "2027-01-01T20:00:00.000Z"
+ },
  "chicago-blackhawks-ottawa-senators-2026-12-20": {
   "outs": [
    "home",
@@ -3274,6 +3366,49 @@ const OFFICIAL = {
   "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-31T00:00:00.000Z"
  },
+ "detroit-pistons-orlando-magic-2027-01-01": {
+  "v": 14,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Detroit Pistons win",
+   "away": "Orlando Magic win"
+  },
+  "proj": {
+   "home": 0.855,
+   "away": 0.145
+  },
+  "gap": 10,
+  "z": {
+   "home": 3.221,
+   "away": -1.218
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "age"
+   ],
+   "home": [
+    "lib",
+    "datec",
+    "num",
+    "bday",
+    "teamdate",
+    "chain",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Daniss Jenkins",
+  "solid": [],
+  "at": "2027-01-01T00:01:05Z",
+  "kick": "2027-01-02T00:30:00.000Z"
+ },
  "detroit-pistons-portland-trail-blazers-2026-12-27": {
   "v": 3,
   "outs": [
@@ -4355,6 +4490,48 @@ const OFFICIAL = {
   "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T01:30:00.000Z"
  },
+ "houston-rockets-dallas-mavericks-2027-01-01": {
+  "v": 14,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Houston Rockets win",
+   "away": "Dallas Mavericks win"
+  },
+  "proj": {
+   "home": 0.493,
+   "away": 0.507
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.709,
+   "away": 1.774
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "datec",
+    "teamdate",
+    "season",
+    "club"
+   ],
+   "away": [
+    "name",
+    "lib",
+    "num",
+    "bday"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-01T00:01:05Z",
+  "kick": "2027-01-02T01:30:00.000Z"
+ },
  "houston-rockets-oklahoma-city-thunder-2026-12-27": {
   "v": 3,
   "outs": [
@@ -4941,6 +5118,55 @@ const OFFICIAL = {
   ],
   "at": "2026-12-18T15:56:44Z",
   "kick": "2026-12-18T19:45:00.000Z"
+ },
+ "leeds-everton-2027-01-01": {
+  "v": 14,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Leeds United win",
+   "draw": "Draw",
+   "away": "Everton win"
+  },
+  "proj": {
+   "home": 0.237,
+   "draw": 0.408,
+   "away": 0.355
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.861,
+   "draw": 0.49,
+   "away": 0.146
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "lib",
+    "datec",
+    "ann",
+    "teamdate",
+    "chain"
+   ],
+   "draw": [
+    "name",
+    "season",
+    "club"
+   ],
+   "home": [
+    "bday"
+   ]
+  },
+  "scorePick": "1-3",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-01T00:01:05Z",
+  "kick": "2027-01-01T20:00:00.000Z"
  },
  "leeds-fulham-2026-12-19": {
   "outs": [
@@ -5755,6 +5981,47 @@ const OFFICIAL = {
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T01:00:00.000Z"
  },
+ "milwaukee-bucks-philadelphia-76ers-2027-01-01": {
+  "v": 14,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Milwaukee Bucks win",
+   "away": "Philadelphia 76ers win"
+  },
+  "proj": {
+   "home": 0.598,
+   "away": 0.402
+  },
+  "gap": 10,
+  "z": {
+   "home": 2.742,
+   "away": 1.75
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "num",
+    "teamdate",
+    "season"
+   ],
+   "away": [
+    "name",
+    "bday",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Tyrese Maxey",
+  "solid": [],
+  "at": "2027-01-01T00:01:05Z",
+  "kick": "2027-01-02T01:00:00.000Z"
+ },
  "minnesota-timberwolves-denver-nuggets-2026-12-31": {
   "v": 14,
   "outs": [
@@ -6334,6 +6601,54 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-26T00:01:50Z",
   "kick": "2026-12-27T00:00:00.000Z"
+ },
+ "nashville-predators-florida-panthers-2027-01-01": {
+  "v": 14,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Nashville Predators win",
+   "away": "Florida Panthers win"
+  },
+  "proj": {
+   "home": 0.502,
+   "away": 0.498
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.081,
+   "away": -0.098
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "lib",
+    "bday",
+    "season"
+   ],
+   "home": [
+    "datec",
+    "num",
+    "teamdate",
+    "age",
+    "chain",
+    "echo",
+    "club"
+   ]
+  },
+  "scorePick": "3-1",
+  "scorer": "Matthew Tkachuk",
+  "solid": [
+   "Ryan O'Reilly",
+   "Sam Reinhart"
+  ],
+  "at": "2027-01-01T00:01:05Z",
+  "kick": "2027-01-01T19:00:00.000Z"
  },
  "nashville-predators-seattle-kraken-2026-12-15": {
   "outs": [
@@ -8225,6 +8540,52 @@ const OFFICIAL = {
   "at": "2026-12-17T06:04:44Z",
   "kick": "2026-12-18T00:00:00.000Z"
  },
+ "pittsburgh-penguins-minnesota-wild-2027-01-01": {
+  "v": 14,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Pittsburgh Penguins win",
+   "away": "Minnesota Wild win"
+  },
+  "proj": {
+   "home": 0.404,
+   "away": 0.596
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.391,
+   "away": 0.582
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "datec",
+    "num",
+    "bday",
+    "teamdate",
+    "age",
+    "club"
+   ],
+   "away": [
+    "name",
+    "echo",
+    "season"
+   ]
+  },
+  "scorePick": "1-3",
+  "scorer": "Sidney Crosby",
+  "solid": [
+   "Marcus Foligno"
+  ],
+  "at": "2027-01-01T00:01:05Z",
+  "kick": "2027-01-01T23:00:00.000Z"
+ },
  "pittsburgh-penguins-seattle-kraken-2026-12-18": {
   "outs": [
    "home",
@@ -8653,6 +9014,52 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-27T17:32:29Z",
   "kick": "2026-12-28T00:00:00.000Z"
+ },
+ "san-jose-sharks-philadelphia-flyers-2027-01-01": {
+  "v": 14,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "San Jose Sharks win",
+   "away": "Philadelphia Flyers win"
+  },
+  "proj": {
+   "home": 0.531,
+   "away": 0.469
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.967,
+   "away": 0.652
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "datec",
+    "age",
+    "season"
+   ],
+   "home": [
+    "name",
+    "lib",
+    "num",
+    "bday",
+    "teamdate",
+    "echo",
+    "club"
+   ]
+  },
+  "scorePick": "4-2",
+  "scorer": "Will Smith",
+  "solid": [
+   "Christian Dvorak"
+  ],
+  "at": "2027-01-01T00:01:05Z",
+  "kick": "2027-01-01T21:00:00.000Z"
  },
  "san-jose-sharks-vegas-golden-knights-2026-12-26": {
   "v": 2,
@@ -9299,6 +9706,48 @@ const OFFICIAL = {
   "at": "2026-12-20T19:37:55Z",
   "kick": "2026-12-21T19:00:00.000Z"
  },
+ "toronto-raptors-la-clippers-2027-01-01": {
+  "v": 14,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Toronto Raptors win",
+   "away": "LA Clippers win"
+  },
+  "proj": {
+   "home": 0.327,
+   "away": 0.673
+  },
+  "gap": 10,
+  "z": {
+   "home": -1.21,
+   "away": 0.599
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "bday",
+    "teamdate",
+    "season",
+    "club"
+   ],
+   "home": [
+    "lib",
+    "datec",
+    "age"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-01T00:01:05Z",
+  "kick": "2027-01-02T00:30:00.000Z"
+ },
  "toronto-raptors-new-orleans-pelicans-2026-12-28": {
   "v": 4,
   "outs": [
@@ -9527,6 +9976,49 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-29T00:01:44Z",
   "kick": "2026-12-29T19:30:00.000Z"
+ },
+ "utah-jazz-boston-celtics-2027-01-01": {
+  "v": 14,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Utah Jazz win",
+   "away": "Boston Celtics win"
+  },
+  "proj": {
+   "home": 0.47,
+   "away": 0.53
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.821,
+   "away": -0.516
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "name",
+    "lib",
+    "datec",
+    "num",
+    "teamdate",
+    "age"
+   ],
+   "away": [
+    "bday",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Brice Sensabaugh",
+  "solid": [],
+  "at": "2027-01-01T00:01:05Z",
+  "kick": "2027-01-02T02:30:00.000Z"
  },
  "utah-jazz-indiana-pacers-2026-12-26": {
   "v": 2,
@@ -10373,6 +10865,49 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-26T00:01:50Z",
   "kick": "2026-12-26T18:00:00.000Z"
+ },
+ "washington-wizards-san-antonio-spurs-2027-01-01": {
+  "v": 14,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Washington Wizards win",
+   "away": "San Antonio Spurs win"
+  },
+  "proj": {
+   "home": 0.503,
+   "away": 0.497
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.678,
+   "away": -0.709
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "lib",
+    "bday",
+    "age",
+    "chain",
+    "season",
+    "club"
+   ],
+   "away": [
+    "name",
+    "datec",
+    "num"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-01T00:01:05Z",
+  "kick": "2027-01-01T22:00:00.000Z"
  },
  "winnipeg-jets-dallas-stars-2026-12-19": {
   "outs": [
