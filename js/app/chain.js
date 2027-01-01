@@ -100,7 +100,7 @@ function renderPrediction() {
   const checks = hasRec ? dxChecks(R) : [];
   body.innerHTML = `<section class="hero2 dx">
     ${dxHeadHTML(R, g)}
-    ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}${typeof moneyHTML === 'function' ? moneyHTML() : ''}
+    ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}<div id="lineOdds">${lineHTML(gmPre(S.game)?.id, S.game)}</div>${typeof moneyHTML === 'function' ? moneyHTML() : ''}
       ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}</div>
       <div class="dx-right">${dxPastHTML(R)}${dxScoreHTML(R, c)}</div></div>` : `<div class="dx-left">${readout}</div>`}
   </section>

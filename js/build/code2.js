@@ -13873,7 +13873,7 @@ function renderPrediction() {
   const checks = hasRec ? dxChecks(R) : [];
   body.innerHTML = `<section class="hero2 dx">
     ${dxHeadHTML(R, g)}
-    ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}${typeof moneyHTML === 'function' ? moneyHTML() : ''}
+    ${hasRec ? `<div class="dx-grid"><div class="dx-left">${dxVerdictHTML(R, c)}<div id="lineOdds">${lineHTML(gmPre(S.game)?.id, S.game)}</div>${typeof moneyHTML === 'function' ? moneyHTML() : ''}
       ${hasNext ? '<p id="chainNote" class="chainnote" hidden></p>' : ''}</div>
       <div class="dx-right">${dxPastHTML(R)}${dxScoreHTML(R, c)}</div></div>` : `<div class="dx-left">${readout}</div>`}
   </section>
@@ -13932,15 +13932,18 @@ $('predBody').addEventListener('click', e => {
 });
 ;
 /* js/app/scorer-odds.js */
-/* ---------- anytime goalscorer odds (DraftKings via ESPN), shown on the Players page only; the decode never reads them ----------
+/* ---------- win odds on the match pages and anytime goalscorer odds on the Players page (DraftKings via ESPN); the decode never reads them ----------
    data/scorer-odds.json is written every 30 minutes by tools/scorer_odds.py (the add-games job) */
 let SCORER_ODDS = null;
 async function oddsLoad() {
   try { const r = await fetch('data/scorer-odds.json?t=' + Math.floor(Date.now() / 6e5), { cache: 'no-cache' }); if (r.ok) SCORER_ODDS = await r.json(); } catch (e) {}
-  if (view === 'players') renderPlayers();
+  if (view === 'players') renderPlayers(); if (view === 'today') dkPaint();
+  const el = document.getElementById('lineOdds'); if (el) el.innerHTML = lineHTML(gmPre(S.game)?.id, S.game);
 }
 const oddsGame = () => SCORER_ODDS?.games[gmPre(S.game)?.id];
 const oddsOf = name => oddsGame()?.[name]?.toFixed(2) || '';
+// "Odds: Nashville Predators 2.05, Florida Panthers 1.80" for one match, or nothing
+const lineHTML = (id, g) => { const o = SCORER_ODDS?.lines?.[id]; return o ? `<p class="dk-draw">Odds: ${['home', 'draw', 'away'].filter(k => o[k]).map(k => `${k === 'draw' ? 'draw' : esc(g[k].name)} <b class="num">${o[k].toFixed(2)}</b>`).join(', ')}</p>` : ''; };
 BOOT.push(oddsLoad);
 setInterval(() => { if (!document.hidden) oddsLoad(); }, 10 * 60 * 1000);
 ;
@@ -17923,7 +17926,7 @@ function dkMain() {
   const head = !top ? '' : lean ? `Pick: ${esc(name(lean))} ${over}` : 'Pass';
   const why = [lean && outs.includes('draw') && lean !== 'draw' && proj('draw') > proj(lean) ? `Close call: the draw has ${pc(proj('draw'))}, but needs a 10-point lead to be the pick.` : X?.moved ? `${cap(X.doubts[0])}.` : X?.doubts?.length && (lean ? `Close call: ${X.doubts[0]}.` : cap(X.doubts.join(', ')) + '.'),
     lean && isFootball(sp) && 'Football picks are on trial: they have not beaten guessing yet.'].filter(Boolean).join(' ');
-  const main = `<div class="dk-vs">${tm('home')}<div class="dk-mid">${mid}</div>${tm('away')}</div>${bar}<div class="dk-pick"><h2>${head}</h2>${why ? `<p>${esc(why)}</p>` : ''}</div>`;
+  const main = `<div class="dk-vs">${tm('home')}<div class="dk-mid">${mid}</div>${tm('away')}</div>${bar}${lineHTML(DK.id, g)}<div class="dk-pick"><h2>${head}</h2>${why ? `<p>${esc(why)}</p>` : ''}</div>`;
   if (!X) { el.innerHTML = `<section class="dk-p">${main}<div class="skel" aria-label="Decoding"><i></i><i></i><i></i></div></section><aside class="dk-p"><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></aside>`; return; }
   el.innerHTML = dkWith(() => {
     const c = cfg(), s = X.scorerPick, opp = X.ranked.find(o => o !== top), past = X.moved ? null : dxPastStat(X), sw = isFootball(sp) || sp === 'nhl' ? swRead(p.id) : null, mn = moneyOn(top);
