@@ -18,6 +18,7 @@ const OFFICIALS = {
 "buffalo-sabres-new-jersey-devils-2026-12-26": [["Peter MacDougall", "Referee", 38], ["Alex Lepkowski", "Referee", 44], ["Dylan Blujus", "Linesman", 57], ["James Tobias", "Linesman", 61]],
 "calgary-flames-san-jose-sharks-2026-12-29": [["Garrett Rank", "Referee", 7], ["Justin Kea", "Referee", 36], ["James Tobias", "Linesman", 61], ["Brandon Gawryletz", "Linesman", 64]],
 "calgary-flames-vancouver-canucks-2026-12-26": [["Chris Schlenker", "Referee", 3], ["Cody Beach", "Referee", 12], ["Caleb Apperson", "Linesman", 77], ["Travis Toomey", "Linesman", 90]],
+"calgary-flames-winnipeg-jets-2026-12-31": [["Garrett Rank", "Referee", 7], ["Justin Kea", "Referee", 36], ["James Tobias", "Linesman", 61], ["Trent Knorr", "Linesman", 74]],
 "carolina-hurricanes-boston-bruins-2026-12-13": [["Jon McIsaac", "Referee", 2], ["Michael Markovic", "Referee", 31], ["Shandor Alphonso", "Linesman", 52], ["Ryan Jackson", "Linesman", 84]],
 "carolina-hurricanes-new-york-islanders-2026-12-11": [["Tom Chmielewski", "Referee", 18], ["Ben Betker", "Referee", 42], ["Andrew Smith", "Linesman", 51], ["Julien Fournier", "Linesman", 56]],
 "carolina-hurricanes-pittsburgh-penguins-2026-12-26": [["Frederick L'Ecuyer", "Referee", 17], ["Beau Halkidis", "Referee", 22], ["Onni Hautamaeki", "Linesman", 62], ["Tommy Hughes", "Linesman", 65]],
