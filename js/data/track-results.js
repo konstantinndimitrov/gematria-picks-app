@@ -277,5 +277,8 @@ const TRACK_RESULTS = [
   {"id": "vegas-golden-knights-st-louis-blues-2026-12-31", "h": 2, "a": 4, "scorers": ["Mitch Marner", "Connor McMichael", "Braeden Bowman", "Philip Broberg", "Dylan Holloway", "Aleksanteri Kaskimaki"]},
   {"id": "minnesota-timberwolves-denver-nuggets-2026-12-31", "h": 114, "a": 123, "scorers": ["Jamal Murray"]},
   {"id": "sacramento-kings-brooklyn-nets-2026-12-31", "h": 105, "a": 129, "scorers": ["Zach LaVine"]},
-  {"id": "utah-mammoth-colorado-avalanche-2026-12-31", "h": 2, "a": 1, "scorers": ["Gabriel Landeskog", "MacKenzie Weegar", "Vincent Trocheck"]}
+  {"id": "utah-mammoth-colorado-avalanche-2026-12-31", "h": 2, "a": 1, "scorers": ["Gabriel Landeskog", "MacKenzie Weegar", "Vincent Trocheck"]},
+  {"id": "calgary-flames-winnipeg-jets-2026-12-31", "h": 5, "a": 2, "scorers": ["Yegor Sharangovich", "Mikael Backlund", "Martin Pospisil", "Morgan Barron", "Mark Scheifele"]},
+  {"id": "new-orleans-pelicans-los-angeles-lakers-2026-12-31", "h": 111, "a": 116, "scorers": ["Luka Doncic"]},
+  {"id": "oklahoma-city-thunder-miami-heat-2026-12-31", "h": 114, "a": 109, "scorers": ["Shai Gilgeous-Alexander"]}
 ];

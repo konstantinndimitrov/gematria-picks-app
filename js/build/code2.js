@@ -336,7 +336,10 @@ const TRACK_RESULTS = [
   {"id": "vegas-golden-knights-st-louis-blues-2026-12-31", "h": 2, "a": 4, "scorers": ["Mitch Marner", "Connor McMichael", "Braeden Bowman", "Philip Broberg", "Dylan Holloway", "Aleksanteri Kaskimaki"]},
   {"id": "minnesota-timberwolves-denver-nuggets-2026-12-31", "h": 114, "a": 123, "scorers": ["Jamal Murray"]},
   {"id": "sacramento-kings-brooklyn-nets-2026-12-31", "h": 105, "a": 129, "scorers": ["Zach LaVine"]},
-  {"id": "utah-mammoth-colorado-avalanche-2026-12-31", "h": 2, "a": 1, "scorers": ["Gabriel Landeskog", "MacKenzie Weegar", "Vincent Trocheck"]}
+  {"id": "utah-mammoth-colorado-avalanche-2026-12-31", "h": 2, "a": 1, "scorers": ["Gabriel Landeskog", "MacKenzie Weegar", "Vincent Trocheck"]},
+  {"id": "calgary-flames-winnipeg-jets-2026-12-31", "h": 5, "a": 2, "scorers": ["Yegor Sharangovich", "Mikael Backlund", "Martin Pospisil", "Morgan Barron", "Mark Scheifele"]},
+  {"id": "new-orleans-pelicans-los-angeles-lakers-2026-12-31", "h": 111, "a": 116, "scorers": ["Luka Doncic"]},
+  {"id": "oklahoma-city-thunder-miami-heat-2026-12-31", "h": 114, "a": 109, "scorers": ["Shai Gilgeous-Alexander"]}
 ];
 ;
 /* js/data/strong.js */
@@ -345,7 +348,7 @@ const SW_DATA = {
  "season": {
   "n": 84,
   "k": 65,
-  "games": 647
+  "games": 648
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -1689,7 +1692,7 @@ const MATCH_FACTS = {
 "buffalo-sabres-new-jersey-devils-2026-12-26": {"no": 603, "goals": [["1 15:19", "home", "Tage Thompson", 72, 22], ["1 15:30", "home", "Josh Doan", 91, 9], ["2 05:19", "away", "Arseny Gritsyuk", 81, 16], ["3 02:57", "home", "Josh Doan", 91, 10], ["3 12:41", "home", "Beck Malenstyn", 29, 3], ["3 14:53", "home", "Tage Thompson", 72, 23]]},
 "calgary-flames-san-jose-sharks-2026-12-29": {"no": 632, "goals": [["1 01:12", "home", "Simon Nemec", 71, 5], ["1 13:31", "home", "Jonathan Castagna", 38, 5], ["2 06:57", "home", "Matt Coronato", 27, 9], ["2 08:40", "home", "Matvei Gridin", 92, 9], ["2 10:16", "away", "Will Smith", 2, 19], ["2 17:42", "home", "Matt Coronato", 27, 10]]},
 "calgary-flames-vancouver-canucks-2026-12-26": {"no": 609, "goals": [["2 11:19", "away", "Brock Boeser", 6, 10], ["2 16:22", "home", "Simon Nemec", 71, 4], ["3 13:35", "home", "Jake Middleton", 55, 5]]},
-"calgary-flames-winnipeg-jets-2026-12-31": {"no": 648},
+"calgary-flames-winnipeg-jets-2026-12-31": {"no": 648, "goals": [["1 00:49", "home", "Yegor Sharangovich", 17, 9], ["1 02:55", "home", "Mikael Backlund", 11, 6], ["2 02:19", "home", "Martin Pospisil", 76, 8], ["3 02:13", "away", "Morgan Barron", 36, 13], ["3 11:52", "home", "Mikael Backlund", 11, 7], ["3 16:31", "away", "Mark Scheifele", 55, 14], ["3 18:07", "home", "Yegor Sharangovich", 17, 10]]},
 "carolina-hurricanes-boston-bruins-2026-12-13": {"no": 527, "goals": [["1 01:45", "home", "Jordan Staal", 11, 2], ["1 15:49", "away", "Marat Khusnutdinov", 92, 5], ["2 06:03", "home", "William Carrier", 28, 3], ["2 18:17", "home", "Jackson Blake", 53, 12], ["3 11:13", "home", "Logan Stankoven", 22, 12]]},
 "carolina-hurricanes-new-york-islanders-2026-12-11": {"no": 512, "goals": [["1 01:31", "home", "Andrei Svechnikov", 37, 15], ["1 08:01", "away", "Bo Horvat", 14, 11], ["2 19:17", "away", "Ondrej Palat", 81, 5], ["3 01:28", "home", "Seth Jarvis", 24, 4], ["4 00:56", "home", "Sebastian Aho", 20, 17]]},
 "carolina-hurricanes-pittsburgh-penguins-2026-12-26": {"no": 606, "goals": [["1 13:38", "away", "Elmer Soderblom", 25, 2], ["1 17:54", "home", "Nikolaj Ehlers", 27, 8], ["2 10:58", "home", "Andrei Svechnikov", 37, 16], ["2 12:59", "away", "Rutger McGroarty", 2, 6], ["2 16:38", "home", "Eric Robinson", 50, 6], ["3 07:16", "home", "Logan Stankoven", 22, 14], ["3 07:36", "home", "Jordan Martinook", 48, 8], ["3 12:38", "home", "Seth Jarvis", 24, 7], ["3 15:48", "home", "Shayne Gostisbehere", 4, 6], ["3 18:29", "home", "Jackson Blake", 53, 15]]},
@@ -17533,12 +17536,15 @@ const NUMBER_LEARN = [
 ["2026-12-30",3,[9,13,51,74,93],[14,15,29,30,32]],
 ["2026-12-31",2,[10,12,13,17,20,107,117],[8,9,11,14,16,29,98]],
 ["2026-12-31",2,[10,12,15,19,126],[9,11,16,18,20,2018]],
+["2026-12-31",2,[10,14,20,79],[8,13,19,88,96]],
+["2026-12-31",2,[10,17,20,1669],[11,16,21]],
 ["2026-12-31",2,[11,16,109,115],[12,17,229,233]],
 ["2026-12-31",2,[13,15,19,78],[12,16,17,127]],
 ["2026-12-31",2,[13,15,46,124],[14,20,48]],
 ["2026-12-31",2,[14,17,19,30,306],[15,16,18,29,109,163]],
 ["2026-12-31",2,[14,22,25,144],[13,16,21,24]],
 ["2026-12-31",2,[8,10,13,17,21,28,217],[11,12,16,22,27,316]],
+["2026-12-31",2,[8,10,14,16,26,28,268],[9,13,25,27,134]],
 ["2026-12-31",2,[8,11,16,27,116,118],[9,10,15,19,26,109]],
 ["2026-12-31",2,[8,19,21,36,65],[10,20,30,37,307]],
 ["2026-12-31",2,[9,10,19,22,109,126],[8,11,14,18,1989]],
