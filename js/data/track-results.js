@@ -284,5 +284,6 @@ const TRACK_RESULTS = [
   {"id": "dallas-stars-new-york-rangers-2026-12-31", "h": 4, "a": 5, "scorers": ["Wyatt Johnston", "Alexis Lafrenière", "Tye Kartye", "Gabe Perreault", "Roope Hintz", "Thomas Harley"]},
   {"id": "phoenix-suns-new-york-knicks-2026-12-31", "h": 121, "a": 102, "scorers": ["Devin Booker"]},
   {"id": "leeds-everton-2027-01-01", "h": 3, "a": 1, "scorers": ["Noah Okafor", "Sean Longstaff", "Dominic Calvert-Lewin", "Charly Alcaraz"]},
-  {"id": "nashville-predators-florida-panthers-2027-01-01", "h": 4, "a": 3, "scorers": ["Vitali Pinchuk", "Carter Verhaeghe", "Nils Hoglander", "Anton Lundell", "Alexander Kerfoot", "Matthew Tkachuk"]}
+  {"id": "nashville-predators-florida-panthers-2027-01-01", "h": 4, "a": 3, "scorers": ["Vitali Pinchuk", "Carter Verhaeghe", "Nils Hoglander", "Anton Lundell", "Alexander Kerfoot", "Matthew Tkachuk"]},
+  {"id": "chicago-blackhawks-boston-bruins-2027-01-01", "h": 3, "a": 2, "scorers": ["Patrick Kane", "Marat Khusnutdinov", "Oliver Moore", "Frederic Brunet"]}
 ];

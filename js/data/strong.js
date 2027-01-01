@@ -3,7 +3,7 @@ const SW_DATA = {
  "season": {
   "n": 84,
   "k": 65,
-  "games": 650
+  "games": 651
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {

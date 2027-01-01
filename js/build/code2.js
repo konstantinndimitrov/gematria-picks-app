@@ -343,7 +343,8 @@ const TRACK_RESULTS = [
   {"id": "dallas-stars-new-york-rangers-2026-12-31", "h": 4, "a": 5, "scorers": ["Wyatt Johnston", "Alexis Lafrenière", "Tye Kartye", "Gabe Perreault", "Roope Hintz", "Thomas Harley"]},
   {"id": "phoenix-suns-new-york-knicks-2026-12-31", "h": 121, "a": 102, "scorers": ["Devin Booker"]},
   {"id": "leeds-everton-2027-01-01", "h": 3, "a": 1, "scorers": ["Noah Okafor", "Sean Longstaff", "Dominic Calvert-Lewin", "Charly Alcaraz"]},
-  {"id": "nashville-predators-florida-panthers-2027-01-01", "h": 4, "a": 3, "scorers": ["Vitali Pinchuk", "Carter Verhaeghe", "Nils Hoglander", "Anton Lundell", "Alexander Kerfoot", "Matthew Tkachuk"]}
+  {"id": "nashville-predators-florida-panthers-2027-01-01", "h": 4, "a": 3, "scorers": ["Vitali Pinchuk", "Carter Verhaeghe", "Nils Hoglander", "Anton Lundell", "Alexander Kerfoot", "Matthew Tkachuk"]},
+  {"id": "chicago-blackhawks-boston-bruins-2027-01-01", "h": 3, "a": 2, "scorers": ["Patrick Kane", "Marat Khusnutdinov", "Oliver Moore", "Frederic Brunet"]}
 ];
 ;
 /* js/data/strong.js */
@@ -352,7 +353,7 @@ const SW_DATA = {
  "season": {
   "n": 84,
   "k": 65,
-  "games": 650
+  "games": 651
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -1729,7 +1730,7 @@ const MATCH_FACTS = {
 "celta-vigo-atletico-madrid-2026-12-20": {"goals": [["45'+2", "away", "Marcos Llorente", 14, null], ["84", "away", "David Hancko", 17, null]]},
 "chelsea-aston-villa-2026-12-21": {"goals": [["9", "away", "Alysson", 47, null], ["37", "away", "Alysson", 47, null]]},
 "chelsea-crystal-palace-2026-12-02": {"goals": [["49", "away", "Jean-Philippe Mateta", 14, null], ["90'+4", "home", "Levi Colwill", 6, null], ["90'+6", "home", "Estevao", 41, null]]},
-"chicago-blackhawks-boston-bruins-2027-01-01": {"no": 651},
+"chicago-blackhawks-boston-bruins-2027-01-01": {"no": 651, "goals": [["2 00:42", "home", "Patrick Kane", 88, 3], ["2 03:47", "away", "Marat Khusnutdinov", 92, 8], ["2 06:08", "home", "Oliver Moore", 11, 7], ["2 11:57", "home", "Oliver Moore", 11, 8], ["3 04:51", "away", "Frederic Brunet", 42, 2]]},
 "chicago-blackhawks-ottawa-senators-2026-12-20": {"no": 577, "goals": [["1 05:18", "away", "Jordan Spence", 10, 2], ["1 07:14", "away", "Drake Batherson", 19, 14], ["2 18:15", "away", "Michael Amadio", 22, 13], ["3 05:39", "away", "Drake Batherson", 19, 15], ["3 07:57", "home", "Sam Rinzel", 6, 4], ["3 17:55", "home", "Oliver Moore", 11, 6], ["3 18:53", "away", "Tim Stutzle", 18, 20]]},
 "chicago-blackhawks-philadelphia-flyers-2026-12-27": {"no": 612, "goals": [["3 06:12", "home", "Tyler Bertuzzi", 59, 9], ["3 16:45", "away", "Denver Barkey", 86, 9], ["3 17:21", "home", "Frank Nazar", 91, 14], ["3 19:12", "home", "Frank Nazar", 91, 15]]},
 "chicago-blackhawks-utah-mammoth-2026-12-12": {"no": 522, "goals": [["1 06:10", "home", "Teuvo Teravainen", 86, 5], ["1 10:20", "away", "Dmitri Simashev", 26, 7], ["1 18:40", "away", "Lawson Crouse", 67, 6], ["2 07:45", "away", "Lawson Crouse", 67, 7], ["2 08:44", "away", "Kevin Stenlund", 82, 3], ["3 03:34", "away", "Dylan Guenther", 11, 9], ["3 07:44", "away", "Barrett Hayton", 27, 5], ["3 12:40", "away", "Vincent Trocheck", 16, 10]]},
@@ -17458,6 +17459,7 @@ const NUMBER_LEARN = [
 ["2026-12-31",2,[8,31,35,36,65],[10,30,32,37,63,64]],
 ["2026-12-31",2,[99],[]],
 ["2026-12-31",2,[],[12,16,87]],
+["2027-01-01",2,[15,17,21,32,3012],[11,18,19,30,31,97]],
 ["2027-01-01",2,[27,28,53,54,106],[29,51,55]],
 ["2027-01-01",3,[33,48,60,63,94],[9,18,20,22,30,31,47,54,84,226]]
 ];
