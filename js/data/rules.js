@@ -1,7 +1,7 @@
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 14,
+ "v": 15,
  "log": [
   {
    "v": 1,
@@ -110,6 +110,13 @@ const RULES = {
    "what": "Players: \"First Goalscorer\", \"First Goal Scorer\" and \"Scores First\" no longer count with a player's name",
    "test": "NOT RUN",
    "why": "The user asked for these words to be removed. Scorer picks can move, results do not"
+  },
+  {
+   "v": 15,
+   "date": "2027-01-01",
+   "what": "Exact links only: no prime or composite steps, no adding up of the date, no numbers spelled out. No \"name + goal\" phrases, no secret society phrases, no weekday matchup numbers and no odd records (a weekday, a coach at one ground). Patterns that used the date's digits are gone",
+   "test": "NOT RUN",
+   "why": "The user asked for it after a post by another sports decoder, without a test on past seasons"
   }
  ]
 };

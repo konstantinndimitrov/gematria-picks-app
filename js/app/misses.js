@@ -77,9 +77,6 @@ function mFindPlayer(list, name) {
 // your settings that check fewer link types than the site's defaults (the Misses page uses your settings, like the Decode page)
 function missNarrow() {
   const st = S.set, D = DEF_SET, out = [];
-  if ((+st.hops || 0) < D.hops) out.push(['hops', 'Link depth is set to exact matches only, so one-step links are not checked (173 is the 40th prime, so "Canadiens" = 173 reaches 40)']);
-  if (D.composites && st.composites === false) out.push(['composites', 'Composite links are off (57 is the 40th composite)']);
-  if (D.primeChain && st.primeChain === false) out.push(['primeChain', 'Prime chains are off']);
   const ci = Object.keys(D.ciphers).filter(k => D.ciphers[k] && !(st.ciphers || {})[k]).map(k => GE.CIPHERS[k]?.name || k); if (ci.length) out.push(['ciphers', `Ciphers switched off: ${ci.join(', ')}`]);
   const ca = Object.entries(st.cats || {}).filter(([, v]) => v === false).map(([k]) => GE.CATS[k] || k); if (ca.length) out.push(['cats', `Sources switched off: ${ca.join(', ')}`]);
   return out;
@@ -87,7 +84,7 @@ function missNarrow() {
 // the same match with the default linking (your own library kept)
 function missDefaultSettings(g) {
   const b = btSettings(g, S.set.trials || 300, false, []), D = DEF_SET;
-  return { ...b, hops: Math.max(+b.hops || 0, D.hops), composites: b.composites !== false || D.composites, primeChain: b.primeChain !== false || D.primeChain,
+  return { ...b,
     ciphers: { ...(b.ciphers || {}), ...Object.fromEntries(Object.entries(D.ciphers).filter(([, v]) => v)) }, cats: Object.fromEntries(Object.entries(b.cats || {}).filter(([, v]) => v !== false)) };
 }
 

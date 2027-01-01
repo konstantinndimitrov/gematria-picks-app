@@ -6,10 +6,10 @@ const gmPre = g => PRESETS.find(p => p.game?.date === g.date && p.game.home?.nam
 const gmFacts = g => { const p = gmPre(g); return (p && typeof MATCH_FACTS === 'object' && MATCH_FACTS[p.id]) || {}; };
 let gmResMap = null;
 const gmResult = id => { gmResMap = gmResMap || new Map((typeof TRACK_RESULTS !== 'undefined' ? TRACK_RESULTS : []).map(r => [r.id, r])); return gmResMap.get(id); };
-// numbers of the match day: the five date numerologies, its place in the year, the day and the date read as a number
+// numbers of the match day: its place in the year, the day and the date read as a number
 function gmDay(date) {
   const t = GE.pd(date), d = new Date(t), M = d.getUTCMonth() + 1, D = d.getUTCDate(), N = new Map(), put = (n, l) => { if (!N.has(n)) N.set(n, l); };
-  GE.dateNums(t).forEach((x, i) => { if (x.kind === 'doy') put(x.n, /left/.test(x.t) ? `${x.n} days left in the year` : `day ${x.n} of the year`); else if (i < 5) put(x.n, `the date adds up to ${x.n}`); });
+  GE.dateNums(t).forEach(x => { if (x.kind === 'doy') put(x.n, /left/.test(x.t) ? `${x.n} days left in the year` : `day ${x.n} of the year`); });
   put(D, `the ${GE.ord(D)} of the month`); put(+`${M}${D}`, `the date ${M}/${D}`); put(+`${D}${M}`, `the date ${D}/${M}`); return N;
 }
 // the numbers a win gives a team: wins, record and points
@@ -47,8 +47,7 @@ function gmLastDay(g) {
 }
 /* ---- the league's own game number ---- */
 function gmLeague(g, no, ks) {
-  const land = gmLand(g, ks), out = land(no).map(h => gmWho(g, h));
-  for (const l of GE.links(no, { composites: S.set.composites })) if (l.n >= 10) for (const h of land(l.n)) out.push(`${l.t}. ${gmWho(g, h)}`);
+  const out = gmLand(g, ks)(no).map(h => gmWho(g, h));
   return [...new Set(out)];
 }
 /* ---- spans between two people: the two coaches (never two players' birthdays: user's choice, 27 Dec 2026) ---- */
@@ -64,7 +63,7 @@ function gmPairs(g, ks) {
 /* ---- captain, general manager and retired numbers ---- */
 function gmClub(g, sd, ks) {
   const C = g.sport === 'nhl' && typeof CLUB_PEOPLE === 'object' ? CLUB_PEOPLE[g[sd]?.name] : null; if (!C) return [];
-  const land = gmLand(g, ks), ctx = gcUniq([...gcDay(g), ...gcTeam(g, sd === 'home' ? 'away' : 'home'), ...gcLib()]), day = gmDay(g.date), out = [];
+  const land = gmLand(g, ks), ctx = gcUniq([...gcDay(g), ...gcTeam(g, sd === 'home' ? 'away' : 'home')]), day = gmDay(g.date), out = [];
   for (const [k, role] of [['captain', 'Captain'], ['gm', 'General manager']]) {
     if (!C[k]) continue; const [name, since] = C[k], L = [], t = GE.pd(g.date), s0 = GE.pd(since);
     for (const p of gcPairs(gcUniq(gcNames(name)), ctx, ks).slice(0, 3)) L.push(gcSay(p));
@@ -93,7 +92,7 @@ function gmAfter(g, ks) {
     if (m && +m[2] > 0) for (const t of hit(+`${+m[2]}${m[3]}`)) L.push(`${+m[2]}:${m[3]} on the clock: ${t}`);
     if (no >= 5) for (const t of hit(no)) L.push(`He wears ${no}: ${t}`);
     if (gn >= 5) for (const t of hit(gn)) L.push(`His goal number ${gn} of the season: ${t}`);
-    for (const q of gcPairs(gcUniq(gcNames(who)), gcUniq([...gcTeam(g, 'home'), ...gcTeam(g, 'away'), ...gcDay(g), ...gcLib()]), ks).slice(0, 3)) L.push(gcSay(q));
+    for (const q of gcPairs(gcUniq(gcNames(who)), gcUniq([...gcTeam(g, 'home'), ...gcTeam(g, 'away'), ...gcDay(g)]), ks).slice(0, 3)) L.push(gcSay(q));
     rows.push({ k: 'First goal', b: `${who}${own ? ' (own goal)' : ''}, ${g[sd].name}, ${clock}`, L: [...new Set(L)], who });
   }
   return { r, rows };

@@ -17,8 +17,7 @@ function renderSettings() {
     <p class="small muted set-note">Saved in this browser after every change. Use a backup to move to another device. Reset keeps your picks, matches and seasons.</p>`)}
   <details class="set-adv" id="setAdv"${setAdv ? ' open' : ''}><summary><b>Advanced</b><small>How the decode counts</small></summary>
   ${group('players', 'Players', flags([
-    ['nameForms', 'Name forms', 'Surname alone, Alex or Alexander, name + goal'],
-    ['goalPhrases', 'Goalscorer phrases', '“Goalscorer”, “To Score”, zeros dropped'],
+    ['nameForms', 'Name forms', 'Surname alone, Alex or Alexander'],
     ['strengthMix', 'Mixed strength', 'Records, name links and goals, a third each'],
     ['nameDay', 'Match-day boost', 'Name equals a date number or his span'],
     ['playerSpans', 'Need a timespan', 'Words alone don’t count'],
@@ -27,19 +26,11 @@ function renderSettings() {
     ['nameTrans', 'Name translations', 'George = Jorge, John = Juan'],
     ['clubsOn', 'Club history', 'Founded, stadium, trophies (also feeds the result)']]))}
   ${group('linking', 'Linking', `<div class="fld-row">
-      ${sel('hops', 'Link depth', [[0, 'Exact only'], [1, '1 step (146 → 111)'], [2, '2 steps (146 → 111 → 81)']], st.hops)}
-      ${sel('linkWeight', 'A 1-step link is worth', [[0.5, 'Half'], [0.75, 'Three quarters (default)'], [1, 'A full match']], st.linkWeight ?? 0.75)}
       ${num('minNum', 'Skip record numbers below', st.minNum)}</div>
     ${flags([
-    ['composites', 'Composites', '38 is the 25th composite'],
-    ['primeChain', 'Prime chains', '113 is the 30th prime, so 30 counts'],
     ['chains', 'Span chains', 'One span hits the date and a result'],
     ['concat', 'Records as numbers', '10-3-2 → 1032'],
-    ['figurate', 'Shape numbers', 'Triangular, square, star, pentagonal'],
-    ['perm', 'Rearranged digits', '572 ↔ 527'],
-    ['mirror', 'Mirror digits', '52 ↔ 25'],
     ['dropZeros', 'Drop zeros', '602 → 62'],
-    ['digitSum', 'Digit sums', '54 → 9'],
     ['inclusive', 'Count the end day', 'Day spans include the match day']])}`)}
   ${group('scoring', 'Scoring', flags([
     ['ruleConf', 'Rule record', 'From 20 graded matches, rules that beat guessing count more, the rest less'],

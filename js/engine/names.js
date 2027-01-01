@@ -1,4 +1,4 @@
-/* ===== Gematria engine · Name forms and goalscorer phrases ===== */
+/* ===== Gematria engine · Name forms ===== */
 /* --- name forms: full name, surname alone, short or long first name --- */
 const NICK = [['alexander', 'alex'], ['alexandre', 'alex'], ['aleksandr', 'alex'], ['alessandro', 'alex'], ['andrew', 'andy'], ['anthony', 'tony'], ['benjamin', 'ben'], ['bradley', 'brad'],
   ['cameron', 'cam'], ['christopher', 'chris'], ['daniel', 'dan'], ['daniel', 'danny'], ['david', 'dave'], ['dominic', 'dom'], ['edward', 'eddie'], ['frederick', 'fred'], ['gabriel', 'gabe'],
@@ -22,12 +22,7 @@ function nameForms(name) {
   }
   const seen = new Set(); return out.filter(f => { const k = f.t.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
 }
-const FORM_LABEL = { full: 'full name', surname: 'surname', short: 'short first name', long: 'long first name', goal: 'name + stat', alias: 'nickname' };
-// goalscorer phrases for football: full name, surname and every nickname / full legal name, each with these endings
-const GOAL_ENDS = ['Goal', 'Goalscorer', 'Goal Scorer', 'Anytime Goalscorer', 'To Score', 'Scores'];
-const goalPhrases = (p, forms) => [...new Set([...forms.filter(f => f.form === 'full' || f.form === 'surname').map(f => f.t), ...String(p.aliases || '').split(',').map(x => x.trim()).filter(Boolean)])]
-  .flatMap(b => GOAL_ENDS.map(e => `${b} ${e}`));
-
+const FORM_LABEL = { full: 'full name', surname: 'surname', short: 'short first name', long: 'long first name', alias: 'nickname' };
 // the same first name in other languages (George = Jorge = Giorgio...): a player is also read under each (user's choice, 19 Dec 2026,
 // after Gematrinator's "Jorge is Spanish for George"). Off with s.nameTrans === false.
 const NAME_TR = [

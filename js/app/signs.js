@@ -1,12 +1,10 @@
 /* ---------- Rare signs (Decode and Today; display only, never changes the pick) ----------
    A coach's career counts tonight: his game number, wins and losses, with this team and including playoffs, each as it stands
-   after a win or a loss. A count is a sign when it is a famous number, his own birthday, the exact span to a coach's birthday,
+   after a win or a loss. A count is a sign when it is a repeating number (444), his own birthday, the exact span to a coach's birthday,
    a number of the day, or the exact value of a name in this match. Counts of 100 and up only, and every hit is exact.
-   Shown only when it is rare: a famous number, his birthday, or two of his counts that hit for the same result. It points to a
+   Shown only when it is rare: a repeating number, his birthday, or two of his counts that hit for the same result. It points to a
    team only when two or more counts agree (one count alone picked the winner in 4 of 9 finished games). */
-const SG_FAMOUS = { 322: 'Skull and Bones number', 911: '9/11' };
-const SG_WORDS = { 666: ['The Beast', 'Mark of the Beast', 'Number of the Beast'], 322: ['Skull and Bones', 'The Order'] };
-const sgFamous = n => SG_FAMOUS[n] || (/^(\d)\1\1+$/.test(n) ? n === 666 ? 'the number of the Beast' : `repeating ${String(n)[0]}s` : '');
+const sgFamous = n => /^(\d)\1\1+$/.test(n) ? `repeating ${String(n)[0]}s` : '';
 // every count with the results it holds for: any, win or loss (of his own team)
 function sgCounts(p, g) {
   const cg = +p.cg, cw = +p.cw; if (p.cg == null || p.cg === '' || p.cw == null || p.cw === '') return [];
@@ -36,7 +34,7 @@ function rareSigns(g) {
   const day = gmDay(g.date), Y = +g.date.slice(0, 4), xm = Math.round((stD(g.date) - stD(`${g.date.slice(5) > '12-25' ? Y : Y - 1}-12-25`)) / ST_DAY), born = P.filter(p => /^\d{4}-\d\d-\d\d$/.test(p.born || ''));
   const spans = born.flatMap(q => sgSpans(q.born, g.date).map(s => ({ n: s.n, t: `${s.t} ${q.name}'s birthday` }))), out = [];
   for (const p of P) {
-    const C = sgCounts(p, g), fam = C.filter(c => sgFamous(c.n)).map(c => c.n), words = [g.home.name, g.away.name, ...P.map(q => q.name), ...fam.flatMap(n => SG_WORDS[n] || [])], V = gmVals(words.map(ph => ({ ph })), ks), L = [];
+    const C = sgCounts(p, g), words = [g.home.name, g.away.name, ...P.map(q => q.name)], V = gmVals(words.map(ph => ({ ph })), ks), L = [];
     const [, bm, bd] = (p.born || '').split('-').map(Number);
     for (const c of C) {
       const H = [], f = sgFamous(c.n); let big = false;
@@ -50,7 +48,6 @@ function rareSigns(g) {
     if (!L.length) continue;
     const w = L.filter(x => x.when === 'win').length, l = L.filter(x => x.when === 'loss').length, any = L.length - w - l, big = L.filter(x => x.big).length;
     if (!big && Math.max(w, l) < 2) continue;
-    if (fam.includes(666)) for (const r of (g.records || []).filter(r => r.split === 'season' && r.side === p.side && !(+r.o || +r.t || +r.d))) for (const [a, b, when, t] of [[+r.w + 1, +r.l, 'win', 'improve'], [+r.w, +r.l + 1, 'loss', 'drop']]) if (a === 2 * b) L.push({ n: null, when, t: `${g[p.side].name} ${t} to ${a}-${b}`, H: ['exactly two thirds, 0.666 repeating'] });
     const other = p.side === 'home' ? 'away' : 'home', to = w > l && w > 1 ? p.side : l > w && l > 1 ? other : null;
     out.push({ p, to, score: big * 3 + Math.max(w, l) * 2 + any, L: L.sort((a, b) => !!b.big - !!a.big || (a.when === 'any' ? 0 : 1) - (b.when === 'any' ? 0 : 1)) });
   }

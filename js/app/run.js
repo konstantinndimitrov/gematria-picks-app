@@ -3,8 +3,8 @@ const applyTheme = () => { document.documentElement.dataset.sport = sectionOf(S.
 // one-time changes to settings saved by an older version
 function addNewDefaults(st) {
   if (st.playerSpans === undefined) st.playerSpans = true; if (st.playerWide === undefined) st.playerWide = true;
-  if (!st.noWorld) { // one time, 30 Dec 2026: the Pi, Jesuit and Pope phrases are no source; what you added yourself stays
-    st.noWorld = true; const ph = new Set(LIB_GONE.map(x => x.toLowerCase()));
+  if (!st.noThemes) { // one time, 1 Jan 2027: the Pi, Jesuit, Pope and secret society phrases are no source; what you added yourself stays
+    st.noThemes = true; const ph = new Set(LIB_GONE.map(x => x.toLowerCase()));
     st.library = (st.library || []).filter(x => !ph.has(String(x).toLowerCase()));
   }
 }
