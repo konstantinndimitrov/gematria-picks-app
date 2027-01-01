@@ -282,5 +282,6 @@ const TRACK_RESULTS = [
   {"id": "new-orleans-pelicans-los-angeles-lakers-2026-12-31", "h": 111, "a": 116, "scorers": ["Luka Doncic"]},
   {"id": "oklahoma-city-thunder-miami-heat-2026-12-31", "h": 114, "a": 109, "scorers": ["Shai Gilgeous-Alexander"]},
   {"id": "dallas-stars-new-york-rangers-2026-12-31", "h": 4, "a": 5, "scorers": ["Wyatt Johnston", "Alexis Lafrenière", "Tye Kartye", "Gabe Perreault", "Roope Hintz", "Thomas Harley"]},
-  {"id": "phoenix-suns-new-york-knicks-2026-12-31", "h": 121, "a": 102, "scorers": ["Devin Booker"]}
+  {"id": "phoenix-suns-new-york-knicks-2026-12-31", "h": 121, "a": 102, "scorers": ["Devin Booker"]},
+  {"id": "leeds-everton-2027-01-01", "h": 3, "a": 1, "scorers": ["Noah Okafor", "Sean Longstaff", "Dominic Calvert-Lewin", "Charly Alcaraz"]}
 ];

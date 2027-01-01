@@ -106,6 +106,7 @@ const MATCH_FACTS = {
 "ipswich-chelsea-2026-12-30": {"goals": [["37", "away", "Moises Caicedo", 25, null], ["50", "away", "Moises Caicedo", 25, null], ["78", "away", "Morgan Rogers", 17, null], ["83", "away", "Joao Pedro", 9, null]]},
 "ipswich-newcastle-2026-12-12": {"goals": [["1", "away", "Matias Fernandez-Pardo", 20, null], ["7", "away", "Matias Fernandez-Pardo", 20, null], ["9", "away", "Dara O'Shea (own goal)", 26, null]]},
 "leeds-coventry-2026-11-28": {"goals": [["40", "home", "Dominic Calvert-Lewin", 9, null], ["45", "home", "Sean Longstaff", 8, null], ["66", "home", "Sean Longstaff", 8, null]]},
+"leeds-everton-2027-01-01": {"goals": [["9", "home", "Noah Okafor", 19, null], ["24", "home", "Sean Longstaff", 8, null], ["45", "home", "Dominic Calvert-Lewin", 9, null], ["80", "away", "Charly Alcaraz", 24, null]]},
 "leeds-fulham-2026-12-19": {"goals": [["78", "home", "Dominic Calvert-Lewin", 9, null], ["86", "home", "Daniel James", 7, null], ["90'+2", "home", "Dominic Calvert-Lewin", 9, null]]},
 "leeds-ipswich-2026-12-05": {"goals": [["4", "home", "Dominic Calvert-Lewin", 9, null], ["68", "away", "Florentino", 12, null], ["90'+1", "home", "Dominic Calvert-Lewin", 9, null]]},
 "liverpool-leeds-2026-12-12": {"goals": []},

@@ -341,7 +341,8 @@ const TRACK_RESULTS = [
   {"id": "new-orleans-pelicans-los-angeles-lakers-2026-12-31", "h": 111, "a": 116, "scorers": ["Luka Doncic"]},
   {"id": "oklahoma-city-thunder-miami-heat-2026-12-31", "h": 114, "a": 109, "scorers": ["Shai Gilgeous-Alexander"]},
   {"id": "dallas-stars-new-york-rangers-2026-12-31", "h": 4, "a": 5, "scorers": ["Wyatt Johnston", "Alexis Lafrenière", "Tye Kartye", "Gabe Perreault", "Roope Hintz", "Thomas Harley"]},
-  {"id": "phoenix-suns-new-york-knicks-2026-12-31", "h": 121, "a": 102, "scorers": ["Devin Booker"]}
+  {"id": "phoenix-suns-new-york-knicks-2026-12-31", "h": 121, "a": 102, "scorers": ["Devin Booker"]},
+  {"id": "leeds-everton-2027-01-01", "h": 3, "a": 1, "scorers": ["Noah Okafor", "Sean Longstaff", "Dominic Calvert-Lewin", "Charly Alcaraz"]}
 ];
 ;
 /* js/data/strong.js */
@@ -1790,6 +1791,7 @@ const MATCH_FACTS = {
 "ipswich-chelsea-2026-12-30": {"goals": [["37", "away", "Moises Caicedo", 25, null], ["50", "away", "Moises Caicedo", 25, null], ["78", "away", "Morgan Rogers", 17, null], ["83", "away", "Joao Pedro", 9, null]]},
 "ipswich-newcastle-2026-12-12": {"goals": [["1", "away", "Matias Fernandez-Pardo", 20, null], ["7", "away", "Matias Fernandez-Pardo", 20, null], ["9", "away", "Dara O'Shea (own goal)", 26, null]]},
 "leeds-coventry-2026-11-28": {"goals": [["40", "home", "Dominic Calvert-Lewin", 9, null], ["45", "home", "Sean Longstaff", 8, null], ["66", "home", "Sean Longstaff", 8, null]]},
+"leeds-everton-2027-01-01": {"goals": [["9", "home", "Noah Okafor", 19, null], ["24", "home", "Sean Longstaff", 8, null], ["45", "home", "Dominic Calvert-Lewin", 9, null], ["80", "away", "Charly Alcaraz", 24, null]]},
 "leeds-fulham-2026-12-19": {"goals": [["78", "home", "Dominic Calvert-Lewin", 9, null], ["86", "home", "Daniel James", 7, null], ["90'+2", "home", "Dominic Calvert-Lewin", 9, null]]},
 "leeds-ipswich-2026-12-05": {"goals": [["4", "home", "Dominic Calvert-Lewin", 9, null], ["68", "away", "Florentino", 12, null], ["90'+1", "home", "Dominic Calvert-Lewin", 9, null]]},
 "liverpool-leeds-2026-12-12": {"goals": []},
@@ -17453,7 +17455,8 @@ const NUMBER_LEARN = [
 ["2026-12-31",2,[8,11,16,27,116,118],[9,10,26]],
 ["2026-12-31",2,[8,31,35,36,65],[10,30,32,37,63,64]],
 ["2026-12-31",2,[99],[]],
-["2026-12-31",2,[],[12,16,87]]
+["2026-12-31",2,[],[12,16,87]],
+["2027-01-01",3,[33,48,60,63,94],[9,18,20,22,30,31,47,54,84,226]]
 ];
 ;
 /* js/app/patterns.js */
