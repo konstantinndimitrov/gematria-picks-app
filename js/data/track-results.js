@@ -280,5 +280,7 @@ const TRACK_RESULTS = [
   {"id": "utah-mammoth-colorado-avalanche-2026-12-31", "h": 2, "a": 1, "scorers": ["Gabriel Landeskog", "MacKenzie Weegar", "Vincent Trocheck"]},
   {"id": "calgary-flames-winnipeg-jets-2026-12-31", "h": 5, "a": 2, "scorers": ["Yegor Sharangovich", "Mikael Backlund", "Martin Pospisil", "Morgan Barron", "Mark Scheifele"]},
   {"id": "new-orleans-pelicans-los-angeles-lakers-2026-12-31", "h": 111, "a": 116, "scorers": ["Luka Doncic"]},
-  {"id": "oklahoma-city-thunder-miami-heat-2026-12-31", "h": 114, "a": 109, "scorers": ["Shai Gilgeous-Alexander"]}
+  {"id": "oklahoma-city-thunder-miami-heat-2026-12-31", "h": 114, "a": 109, "scorers": ["Shai Gilgeous-Alexander"]},
+  {"id": "dallas-stars-new-york-rangers-2026-12-31", "h": 4, "a": 5, "scorers": ["Wyatt Johnston", "Alexis Lafrenière", "Tye Kartye", "Gabe Perreault", "Roope Hintz", "Thomas Harley"]},
+  {"id": "phoenix-suns-new-york-knicks-2026-12-31", "h": 121, "a": 102, "scorers": ["Devin Booker"]}
 ];

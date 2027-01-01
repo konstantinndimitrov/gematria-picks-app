@@ -3,12 +3,16 @@ const SW_DATA = {
  "season": {
   "n": 84,
   "k": 65,
-  "games": 648
+  "games": 649
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
    "p": 0.4151,
    "at": "2026-12-27T18:36:29Z"
+  },
+  "anaheim-ducks-new-jersey-devils-2027-01-01": {
+   "p": 0.437,
+   "at": "2027-01-01T05:00:46Z"
   },
   "anaheim-ducks-toronto-maple-leafs-2026-12-29": {
    "p": 0.6057,
@@ -97,6 +101,10 @@ const SW_DATA = {
   "carolina-hurricanes-tampa-bay-lightning-2026-12-28": {
    "p": 0.6703,
    "at": "2026-12-28T04:00:47Z"
+  },
+  "chicago-blackhawks-boston-bruins-2027-01-01": {
+   "p": 0.3894,
+   "at": "2027-01-01T05:00:46Z"
   },
   "chicago-blackhawks-ottawa-senators-2026-12-20": {
    "p": 0.3558,
@@ -298,6 +306,10 @@ const SW_DATA = {
    "p": 0.5833,
    "at": "2026-12-26T00:01:38Z"
   },
+  "nashville-predators-florida-panthers-2027-01-01": {
+   "p": 0.501,
+   "at": "2027-01-01T05:00:46Z"
+  },
   "nashville-predators-seattle-kraken-2026-12-15": {
    "p": 0.6069,
    "at": null
@@ -410,6 +422,10 @@ const SW_DATA = {
    "p": 0.546,
    "at": null
   },
+  "pittsburgh-penguins-minnesota-wild-2027-01-01": {
+   "p": 0.3421,
+   "at": "2027-01-01T05:00:46Z"
+  },
   "pittsburgh-penguins-seattle-kraken-2026-12-18": {
    "p": 0.5589,
    "at": null
@@ -421,6 +437,10 @@ const SW_DATA = {
   "san-jose-sharks-los-angeles-kings-2026-12-11": {
    "p": 0.4387,
    "at": null
+  },
+  "san-jose-sharks-philadelphia-flyers-2027-01-01": {
+   "p": 0.5041,
+   "at": "2027-01-01T05:00:46Z"
   },
   "san-jose-sharks-vancouver-canucks-2026-12-14": {
    "p": 0.625,

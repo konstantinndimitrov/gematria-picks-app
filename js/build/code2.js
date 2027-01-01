@@ -339,7 +339,9 @@ const TRACK_RESULTS = [
   {"id": "utah-mammoth-colorado-avalanche-2026-12-31", "h": 2, "a": 1, "scorers": ["Gabriel Landeskog", "MacKenzie Weegar", "Vincent Trocheck"]},
   {"id": "calgary-flames-winnipeg-jets-2026-12-31", "h": 5, "a": 2, "scorers": ["Yegor Sharangovich", "Mikael Backlund", "Martin Pospisil", "Morgan Barron", "Mark Scheifele"]},
   {"id": "new-orleans-pelicans-los-angeles-lakers-2026-12-31", "h": 111, "a": 116, "scorers": ["Luka Doncic"]},
-  {"id": "oklahoma-city-thunder-miami-heat-2026-12-31", "h": 114, "a": 109, "scorers": ["Shai Gilgeous-Alexander"]}
+  {"id": "oklahoma-city-thunder-miami-heat-2026-12-31", "h": 114, "a": 109, "scorers": ["Shai Gilgeous-Alexander"]},
+  {"id": "dallas-stars-new-york-rangers-2026-12-31", "h": 4, "a": 5, "scorers": ["Wyatt Johnston", "Alexis Lafrenière", "Tye Kartye", "Gabe Perreault", "Roope Hintz", "Thomas Harley"]},
+  {"id": "phoenix-suns-new-york-knicks-2026-12-31", "h": 121, "a": 102, "scorers": ["Devin Booker"]}
 ];
 ;
 /* js/data/strong.js */
@@ -348,12 +350,16 @@ const SW_DATA = {
  "season": {
   "n": 84,
   "k": 65,
-  "games": 648
+  "games": 649
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
    "p": 0.4151,
    "at": "2026-12-27T18:36:29Z"
+  },
+  "anaheim-ducks-new-jersey-devils-2027-01-01": {
+   "p": 0.437,
+   "at": "2027-01-01T05:00:46Z"
   },
   "anaheim-ducks-toronto-maple-leafs-2026-12-29": {
    "p": 0.6057,
@@ -442,6 +448,10 @@ const SW_DATA = {
   "carolina-hurricanes-tampa-bay-lightning-2026-12-28": {
    "p": 0.6703,
    "at": "2026-12-28T04:00:47Z"
+  },
+  "chicago-blackhawks-boston-bruins-2027-01-01": {
+   "p": 0.3894,
+   "at": "2027-01-01T05:00:46Z"
   },
   "chicago-blackhawks-ottawa-senators-2026-12-20": {
    "p": 0.3558,
@@ -643,6 +653,10 @@ const SW_DATA = {
    "p": 0.5833,
    "at": "2026-12-26T00:01:38Z"
   },
+  "nashville-predators-florida-panthers-2027-01-01": {
+   "p": 0.501,
+   "at": "2027-01-01T05:00:46Z"
+  },
   "nashville-predators-seattle-kraken-2026-12-15": {
    "p": 0.6069,
    "at": null
@@ -755,6 +769,10 @@ const SW_DATA = {
    "p": 0.546,
    "at": null
   },
+  "pittsburgh-penguins-minnesota-wild-2027-01-01": {
+   "p": 0.3421,
+   "at": "2027-01-01T05:00:46Z"
+  },
   "pittsburgh-penguins-seattle-kraken-2026-12-18": {
    "p": 0.5589,
    "at": null
@@ -766,6 +784,10 @@ const SW_DATA = {
   "san-jose-sharks-los-angeles-kings-2026-12-11": {
    "p": 0.4387,
    "at": null
+  },
+  "san-jose-sharks-philadelphia-flyers-2027-01-01": {
+   "p": 0.5041,
+   "at": "2027-01-01T05:00:46Z"
   },
   "san-jose-sharks-vancouver-canucks-2026-12-14": {
    "p": 0.625,
@@ -1725,7 +1747,7 @@ const MATCH_FACTS = {
 "crystal-palace-arsenal-2026-12-27": {"goals": [["71", "away", "Kai Havertz", 29, null], ["80", "home", "Axel Disasi", 5, null]]},
 "crystal-palace-bournemouth-2026-12-30": {"goals": [["72", "away", "David Brooks", 7, null], ["90'+2", "away", "Justin Kluivert", 19, null]]},
 "dallas-stars-calgary-flames-2026-12-22": {"no": 597, "goals": [["1 07:47", "home", "Wyatt Johnston", 53, 17], ["1 14:36", "home", "Jason Robertson", 21, 19], ["2 09:51", "home", "Joel Kiviranta", 22, 4], ["2 13:59", "away", "Jake Middleton", 55, 4], ["2 19:07", "home", "Jamie Benn", 14, 9], ["3 02:12", "home", "Oskar Back", 10, 1], ["3 08:51", "away", "Matvei Gridin", 92, 8]]},
-"dallas-stars-new-york-rangers-2026-12-31": {"no": 649},
+"dallas-stars-new-york-rangers-2026-12-31": {"no": 649, "goals": [["1 03:15", "home", "Wyatt Johnston", 53, 22], ["1 06:43", "away", "Alexis Lafreniere", 13, 19], ["1 09:15", "away", "Tye Kartye", 24, 11], ["2 02:18", "away", "Gabe Perreault", 94, 9], ["2 06:04", "home", "Wyatt Johnston", 53, 23], ["2 15:18", "home", "Roope Hintz", 24, 11], ["2 18:47", "home", "Thomas Harley", 55, 4], ["3 00:36", "away", "Tye Kartye", 24, 12], ["3 03:11", "away", "Alexis Lafreniere", 13, 20]]},
 "dallas-stars-st-louis-blues-2026-12-12": {"no": 523, "goals": [["1 04:48", "home", "Justin Hryckowian", 49, 4], ["1 05:55", "home", "Tyler Myers", 57, 1], ["1 09:38", "away", "Mason McTavish", 83, 10], ["2 05:29", "home", "Esa Lindell", 23, 1], ["2 11:16", "away", "Jake Neighbours", 63, 8], ["2 12:06", "away", "Dylan Holloway", 81, 10], ["2 13:51", "home", "Wyatt Johnston", 53, 12], ["3 06:18", "home", "Arttu Hyry", 25, 7], ["3 07:58", "home", "Mikko Rantanen", 96, 16], ["3 10:22", "home", "Jason Robertson", 21, 17], ["3 10:57", "away", "Jimmy Snuggerud", 21, 19], ["3 12:31", "home", "Wyatt Johnston", 53, 13]]},
 "dallas-stars-washington-capitals-2026-12-15": {"no": 546, "goals": [["1 12:07", "home", "Mikko Rantanen", 96, 17], ["2 02:04", "away", "Aliaksei Protas", 21, 4], ["2 09:40", "away", "Alex Ovechkin", 8, 3], ["3 08:31", "away", "Cole Hutson", 44, 14]]},
 "deportivo-real-madrid-2026-12-20": {"goals": [["20", "away", "Kylian Mbappe", 10, null], ["65", "away", "Kylian Mbappe", 10, null], ["78", "away", "Jude Bellingham", 5, null]]},
@@ -17543,12 +17565,14 @@ const NUMBER_LEARN = [
 ["2026-12-31",2,[13,15,46,124],[14,20,48]],
 ["2026-12-31",2,[14,17,19,30,306],[15,16,18,29,109,163]],
 ["2026-12-31",2,[14,22,25,144],[13,16,21,24]],
+["2026-12-31",2,[16,22,47],[11,17,21,23,49]],
 ["2026-12-31",2,[8,10,13,17,21,28,217],[11,12,16,22,27,316]],
 ["2026-12-31",2,[8,10,14,16,26,28,268],[9,13,25,27,134]],
 ["2026-12-31",2,[8,11,16,27,116,118],[9,10,15,19,26,109]],
 ["2026-12-31",2,[8,19,21,36,65],[10,20,30,37,307]],
 ["2026-12-31",2,[9,10,19,22,109,126],[8,11,14,18,1989]],
-["2026-12-31",2,[9,12,15,23,79,109],[11,16,21,24,80,114]]
+["2026-12-31",2,[9,12,15,23,79,109],[11,16,21,24,80,114]],
+["2026-12-31",2,[99,109],[8]]
 ];
 ;
 /* js/app/patterns.js */
