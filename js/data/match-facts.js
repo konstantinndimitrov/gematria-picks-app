@@ -198,7 +198,7 @@ const MATCH_FACTS = {
 "tottenham-bournemouth-2026-12-26": {"goals": [["12", "home", "James Maddison", 10, null]]},
 "tottenham-brighton-2026-12-29": {"goals": [["4", "home", "Omar Marmoush", 22, null], ["33", "away", "Charalambos Kostoulas", 19, null]]},
 "utah-mammoth-carolina-hurricanes-2026-12-17": {"no": 558, "goals": [["2 05:25", "home", "Logan Cooley", 92, 18]]},
-"utah-mammoth-colorado-avalanche-2026-12-31": {"no": 647},
+"utah-mammoth-colorado-avalanche-2026-12-31": {"no": 647, "goals": [["2 04:07", "away", "Gabriel Landeskog", 92, 11], ["3 14:55", "home", "MacKenzie Weegar", 52, 3], ["3 19:16", "home", "Vincent Trocheck", 16, 11]]},
 "utah-mammoth-new-jersey-devils-2026-12-29": {"no": 634, "goals": [["1 11:37", "away", "Nico Hischier", 13, 20], ["1 18:22", "home", "Logan Cooley", 92, 19], ["2 04:39", "away", "Luke Evangelista", 77, 9], ["3 08:07", "home", "Nick Schmaltz", 8, 12], ["3 10:21", "home", "Yegor Borikov", 65, 2], ["3 12:58", "home", "Anders Lee", 72, 8], ["3 16:49", "home", "Dylan Guenther", 11, 12]]},
 "utah-mammoth-new-york-islanders-2026-12-15": {"no": 545, "goals": [["1 01:24", "away", "Brayden Schenn", 10, 8], ["2 02:25", "home", "Anders Lee", 72, 7], ["2 16:50", "home", "Nick Schmaltz", 8, 11], ["3 08:56", "away", "Bo Horvat", 14, 12], ["4 03:05", "away", "Bo Horvat", 14, 13]]},
 "vancouver-canucks-los-angeles-kings-2026-12-28": {"no": 625, "goals": [["1 02:55", "away", "Artemi Panarin", 10, 15], ["1 07:32", "home", "Liam Ohgren", 92, 10], ["1 16:59", "home", "Drew O'Connor", 18, 6], ["3 03:19", "away", "Adrian Kempe", 9, 16], ["3 11:11", "away", "Drew Doughty", 8, 2]]},

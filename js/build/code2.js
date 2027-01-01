@@ -335,7 +335,8 @@ const TRACK_RESULTS = [
   {"id": "indiana-pacers-orlando-magic-2026-12-31", "h": 110, "a": 135, "scorers": ["Desmond Bane"]},
   {"id": "vegas-golden-knights-st-louis-blues-2026-12-31", "h": 2, "a": 4, "scorers": ["Mitch Marner", "Connor McMichael", "Braeden Bowman", "Philip Broberg", "Dylan Holloway", "Aleksanteri Kaskimaki"]},
   {"id": "minnesota-timberwolves-denver-nuggets-2026-12-31", "h": 114, "a": 123, "scorers": ["Jamal Murray"]},
-  {"id": "sacramento-kings-brooklyn-nets-2026-12-31", "h": 105, "a": 129, "scorers": ["Zach LaVine"]}
+  {"id": "sacramento-kings-brooklyn-nets-2026-12-31", "h": 105, "a": 129, "scorers": ["Zach LaVine"]},
+  {"id": "utah-mammoth-colorado-avalanche-2026-12-31", "h": 2, "a": 1, "scorers": ["Gabriel Landeskog", "MacKenzie Weegar", "Vincent Trocheck"]}
 ];
 ;
 /* js/data/strong.js */
@@ -344,7 +345,7 @@ const SW_DATA = {
  "season": {
   "n": 84,
   "k": 65,
-  "games": 646
+  "games": 647
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -1852,7 +1853,7 @@ const MATCH_FACTS = {
 "tottenham-bournemouth-2026-12-26": {"goals": [["12", "home", "James Maddison", 10, null]]},
 "tottenham-brighton-2026-12-29": {"goals": [["4", "home", "Omar Marmoush", 22, null], ["33", "away", "Charalambos Kostoulas", 19, null]]},
 "utah-mammoth-carolina-hurricanes-2026-12-17": {"no": 558, "goals": [["2 05:25", "home", "Logan Cooley", 92, 18]]},
-"utah-mammoth-colorado-avalanche-2026-12-31": {"no": 647},
+"utah-mammoth-colorado-avalanche-2026-12-31": {"no": 647, "goals": [["2 04:07", "away", "Gabriel Landeskog", 92, 11], ["3 14:55", "home", "MacKenzie Weegar", 52, 3], ["3 19:16", "home", "Vincent Trocheck", 16, 11]]},
 "utah-mammoth-new-jersey-devils-2026-12-29": {"no": 634, "goals": [["1 11:37", "away", "Nico Hischier", 13, 20], ["1 18:22", "home", "Logan Cooley", 92, 19], ["2 04:39", "away", "Luke Evangelista", 77, 9], ["3 08:07", "home", "Nick Schmaltz", 8, 12], ["3 10:21", "home", "Yegor Borikov", 65, 2], ["3 12:58", "home", "Anders Lee", 72, 8], ["3 16:49", "home", "Dylan Guenther", 11, 12]]},
 "utah-mammoth-new-york-islanders-2026-12-15": {"no": 545, "goals": [["1 01:24", "away", "Brayden Schenn", 10, 8], ["2 02:25", "home", "Anders Lee", 72, 7], ["2 16:50", "home", "Nick Schmaltz", 8, 11], ["3 08:56", "away", "Bo Horvat", 14, 12], ["4 03:05", "away", "Bo Horvat", 14, 13]]},
 "vancouver-canucks-los-angeles-kings-2026-12-28": {"no": 625, "goals": [["1 02:55", "away", "Artemi Panarin", 10, 15], ["1 07:32", "home", "Liam Ohgren", 92, 10], ["1 16:59", "home", "Drew O'Connor", 18, 6], ["3 03:19", "away", "Adrian Kempe", 9, 16], ["3 11:11", "away", "Drew Doughty", 8, 2]]},
@@ -17540,7 +17541,8 @@ const NUMBER_LEARN = [
 ["2026-12-31",2,[8,10,13,17,21,28,217],[11,12,16,22,27,316]],
 ["2026-12-31",2,[8,11,16,27,116,118],[9,10,15,19,26,109]],
 ["2026-12-31",2,[8,19,21,36,65],[10,20,30,37,307]],
-["2026-12-31",2,[9,10,19,22,109,126],[8,11,14,18,1989]]
+["2026-12-31",2,[9,10,19,22,109,126],[8,11,14,18,1989]],
+["2026-12-31",2,[9,12,15,23,79,109],[11,16,21,24,80,114]]
 ];
 ;
 /* js/app/patterns.js */
