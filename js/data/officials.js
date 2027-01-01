@@ -73,6 +73,7 @@ const OFFICIALS = {
 "montreal-canadiens-edmonton-oilers-2026-12-14": [["Frederick L'Ecuyer", "Referee", 17], ["Thomas John Luxmore", "Referee", 21], ["Scott Cherrey", "Linesman", 50], ["Dan Kelly", "Linesman", 98]],
 "montreal-canadiens-toronto-maple-leafs-2026-12-26": [["Garrett Rank", "Referee", 7], ["Pierre Lambert", "Referee", 25], ["Anthony Lapointe", "Linesman", 63], ["Jonathan Deschamps", "Linesman", 80]],
 "nashville-predators-detroit-red-wings-2026-12-26": [["Wes McCauley", "Referee", 4], ["Stephen Hiff", "Referee", 33], ["Chris Martenet", "Linesman", 78], ["Ben O'Quinn", "Linesman", 91]],
+"nashville-predators-florida-panthers-2027-01-01": [["Furman South", "Referee", 13], ["Brandon Blandina", "Referee", 39], ["Shandor Alphonso", "Linesman", 52], ["Kiel Murchison", "Linesman", 79]],
 "nashville-predators-seattle-kraken-2026-12-15": [["Jon McIsaac", "Referee", 2], ["Stephen Hiff", "Referee", 33], ["Shandor Alphonso", "Linesman", 52], ["Tyson Baker", "Linesman", 88]],
 "nashville-predators-winnipeg-jets-2026-12-22": [["Jean Hebert", "Referee", 15], ["Mike Sullivan", "Referee", 47], ["Scott Cherrey", "Linesman", 50], ["Travis Gawryletz", "Linesman", 67]],
 "new-jersey-devils-boston-bruins-2026-12-19": [["Francois St-Laurent", "Referee", 8], ["Thomas John Luxmore", "Referee", 21], ["Bevan Mills", "Linesman", 53], ["Travis Gawryletz", "Linesman", 67]],
