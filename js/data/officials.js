@@ -41,6 +41,7 @@ const OFFICIALS = {
 "columbus-blue-jackets-seattle-kraken-2026-12-17": [["Jean Hebert", "Referee", 15], ["Brandon Schrader", "Referee", 34], ["Dylan Blujus", "Linesman", 57], ["Kilian McNamara", "Linesman", 93]],
 "columbus-blue-jackets-washington-capitals-2026-12-31": [["Gord Dwyer", "Referee", 19], ["Carter Sandlak", "Referee", 29], ["Bevan Mills", "Linesman", 53], ["Shawn Oliver", "Linesman", 66]],
 "dallas-stars-calgary-flames-2026-12-22": [["Wes McCauley", "Referee", 4], ["Riley Brace", "Referee", 49], ["Ryan Jackson", "Linesman", 84], ["Ben O'Quinn", "Linesman", 91]],
+"dallas-stars-new-york-rangers-2026-12-31": [["Francis Charron", "Referee", 6], ["Brandon Schrader", "Referee", 34], ["Scott Cherrey", "Linesman", 50], ["Dylan Blujus", "Linesman", 57]],
 "dallas-stars-st-louis-blues-2026-12-12": [["Kendrick Nicholson", "Referee", 30], ["Liam Maaskant", "Referee", 45], ["Travis Toomey", "Linesman", 90], ["Jeremy Faucher", "Linesman", 97]],
 "dallas-stars-washington-capitals-2026-12-15": [["Michael Markovic", "Referee", 31], ["Brandon Blandina", "Referee", 39], ["Kyle Flemington", "Linesman", 55], ["Jeremy Faucher", "Linesman", 97]],
 "detroit-red-wings-carolina-hurricanes-2026-12-31": [["Jon McIsaac", "Referee", 2], ["Riley Brace", "Referee", 49], ["Anthony Lapointe", "Linesman", 63], ["Tyson Baker", "Linesman", 88]],
