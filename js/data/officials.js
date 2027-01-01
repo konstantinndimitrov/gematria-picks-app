@@ -23,6 +23,7 @@ const OFFICIALS = {
 "carolina-hurricanes-new-york-islanders-2026-12-11": [["Tom Chmielewski", "Referee", 18], ["Ben Betker", "Referee", 42], ["Andrew Smith", "Linesman", 51], ["Julien Fournier", "Linesman", 56]],
 "carolina-hurricanes-pittsburgh-penguins-2026-12-26": [["Frederick L'Ecuyer", "Referee", 17], ["Beau Halkidis", "Referee", 22], ["Onni Hautamaeki", "Linesman", 62], ["Tommy Hughes", "Linesman", 65]],
 "carolina-hurricanes-tampa-bay-lightning-2026-12-28": [["Chris Rooney", "Referee", 5], ["Furman South", "Referee", 13], ["Tommy Hughes", "Linesman", 65], ["Chris Martenet", "Linesman", 78]],
+"chicago-blackhawks-boston-bruins-2027-01-01": [["Thomas John Luxmore", "Referee", 21], ["Stephen Hiff", "Referee", 33], ["Kyle Flemington", "Linesman", 55], ["Chris Martenet", "Linesman", 78]],
 "chicago-blackhawks-ottawa-senators-2026-12-20": [["Chris Schlenker", "Referee", 3], ["Kelly Sutherland", "Referee", 11], ["Andrew Smith", "Linesman", 51], ["Jesse Marquis", "Linesman", 86]],
 "chicago-blackhawks-philadelphia-flyers-2026-12-27": [["Brandon Blandina", "Referee", 39], ["Mike Sullivan", "Referee", 47], ["Shandor Alphonso", "Linesman", 52], ["Travis Gawryletz", "Linesman", 67]],
 "chicago-blackhawks-utah-mammoth-2026-12-12": [["Furman South", "Referee", 13], ["Brandon Blandina", "Referee", 39], ["CJ Murray", "Linesman", 68], ["Chris Martenet", "Linesman", 78]],
