@@ -119,6 +119,7 @@ const MATCH_FACTS = {
 "leeds-everton-2027-01-01": {"goals": [["9", "home", "Noah Okafor", 19, null], ["24", "home", "Sean Longstaff", 8, null], ["45", "home", "Dominic Calvert-Lewin", 9, null], ["80", "away", "Charly Alcaraz", 24, null]]},
 "leeds-fulham-2026-12-19": {"goals": [["78", "home", "Dominic Calvert-Lewin", 9, null], ["86", "home", "Daniel James", 7, null], ["90'+2", "home", "Dominic Calvert-Lewin", 9, null]]},
 "leeds-ipswich-2026-12-05": {"goals": [["4", "home", "Dominic Calvert-Lewin", 9, null], ["68", "away", "Florentino", 12, null], ["90'+1", "home", "Dominic Calvert-Lewin", 9, null]]},
+"levante-valencia-2027-01-02": {"goals": []},
 "liverpool-coventry-2027-01-02": {"goals": [["42", "away", "Victor Torp", 29, null], ["69", "home", "Trey Nyoni", 42, null], ["90'+1", "home", "Alexis Mac Allister", 10, null]]},
 "liverpool-leeds-2026-12-12": {"goals": []},
 "liverpool-sunderland-2026-12-02": {"goals": [["9", "home", "Florian Wirtz", 7, null], ["33", "away", "Wilson Isidor", 18, null], ["90'+5", "home", "Bradley Barcola", 29, null]]},
