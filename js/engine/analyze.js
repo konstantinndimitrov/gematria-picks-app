@@ -42,6 +42,8 @@ function linkOrder(h, e, o, tiers = true) {
   const src = linkSource(h, e), opp = h.cat === 'team' && src >= STRONG_LINK && h.owner && h.owner !== e.side, form = tiers && h.fam != null ? 1 / (SPAN_TIER[h.form] || 1) : 1;
   return src * (opp ? 1.6 : 1) * form * (LOW_LINE.test(f) ? 0.4 : /^c/.test(f) || ALL_TIME.test(e.t) ? 1.3 : 1) * (same ? 1.5 : 1);
 }
+const LONG_ODDS = 4; // decimal odds from which a result is too unlikely to be the pick
+const longText = (g, o, to, odds) => { const n = x => x === 'draw' ? 'the draw' : g[x].name; return `${n(o)} ${o === 'draw' ? 'is' : 'to win is'} a long shot at ${odds[o].toFixed(2)}, so the pick goes to ${n(to)}`; };
 function analyze(g, s) {
   const ordered = ORDERED.has(g.sport);
   const cips = Object.keys(CIPHERS).filter(k => s.ciphers[k]);
@@ -499,10 +501,18 @@ function analyze(g, s) {
   // rested team first (since 27 Dec 2026): when only the leader played the day before, the pick moves to the other team. Over
   // three NHL seasons such a leader was right 42% of the time (174 of 410), the rested team 58%
   const ty = s.tiredPass !== false ? playedYesterday(g) : null, tp = ranked[0], op = tp === 'home' ? 'away' : 'home';
-  const tired = ty && ty[tp] && !ty[op] && outs.includes(op) ? tp : null; if (tired) { ranked.splice(ranked.indexOf(op), 1); ranked.unshift(op); }
+  let tired = ty && ty[tp] && !ty[op] && outs.includes(op) ? tp : null; if (tired) { ranked.splice(ranked.indexOf(op), 1); ranked.unshift(op); }
   /* patterns next (since 30 Dec 2026, the user's choice): the side most of the match's patterns point to is the pick (s.patSide, NHL), whoever
      leads the links. Only the rested team stands above them: over three seasons it beat the patterns in 69 of 126 games where they disagreed */
-  const pt = s.patLead !== false && s.patSide, turned = pt && !tired && pt !== tp && outs.includes(pt) && !(ty && ty[pt] && !ty[tp]) ? tp : null; if (turned) { ranked.splice(ranked.indexOf(pt), 1); ranked.unshift(pt); }
+  const pt = s.patLead !== false && s.patSide; let turned = pt && !tired && pt !== tp && outs.includes(pt) && !(ty && ty[pt] && !ty[tp]) ? tp : null; if (turned) { ranked.splice(ranked.indexOf(pt), 1); ranked.unshift(pt); }
+  /* the odds have the last word (since 2 Jan 2027, the user's choice): a result at LONG_ODDS or higher is never the pick. It goes to the
+     strongest result below that price; a draw still needs its lead. s.odds = the odds saved with the official pick */
+  const isLong = o => s.oddsCap !== false && s.odds?.[o] >= LONG_ODDS; let long = null;
+  if (isLong(ranked[0])) {
+    const L = outs.filter(o => !isLong(o)).sort((a, b) => outcomes[b].proj - outcomes[a].proj);
+    if (L[0] === 'draw' && L[1] && (outcomes.draw.proj - outcomes[L[1]].proj) * 100 < (s.drawGap ?? 10)) L.shift();
+    if (L[0]) { long = ranked[0]; tired = turned = null; ranked.splice(ranked.indexOf(L[0]), 1); ranked.unshift(L[0]); }
+  }
   const gap = ranked.length > 1 ? (outcomes[ranked[0]].proj - outcomes[ranked[1]].proj) * 100 : 0;
   const topO = outcomes[ranked[0]];
   /* differential scoring: every result has its own weighted total (C) and its own chance level (mu, the same records with random
@@ -521,7 +531,7 @@ function analyze(g, s) {
     }
   }
   const nextLift = Math.max(...outs.filter(o => o !== ranked[0]).map(o => outcomes[o].lift)), margin = topO && nextLift > 0 ? (topO.lift / nextLift - 1) * 100 : 0;
-  const doubts = tired ? [`${g[tired].name} played yesterday, so the pick goes to the rested team`] : turned ? [`the patterns point to ${g[ranked[0]].name}, so the pick goes there`] : [];
+  const doubts = long ? [longText(g, long, ranked[0], s.odds)] : tired ? [`${g[tired].name} played yesterday, so the pick goes to the rested team`] : turned ? [`the patterns point to ${g[ranked[0]].name}, so the pick goes there`] : [];
   if (topO?.entries.length) {
     if (gap < (s.leanGap ?? 10)) doubts.push(`share lead under ${s.leanGap ?? 10} points`);
     if (topO.z < (s.minZ ?? 1)) doubts.push('links no stronger than chance');
@@ -604,7 +614,7 @@ function analyze(g, s) {
   }
   keyNums.sort((x, y) => y.w - x.w || x.n - y.n);
   for (const o of outs) outcomes[o].keys = keyNums.filter(k => k.outs.length === 1 && k.outs[0] === o).length;
-  return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, clear, tired, moved: tired || turned, pass: false, doubts, margin, gap, peaks, scorers, scorerPick, scores: scores.slice(0, 12), scoresAll: scores, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
+  return { keyNums: keyNums.slice(0, 24), base, outs, outcomes, ranked, lean, clear, tired, long, moved: long || tired || turned, pass: false, doubts, margin, gap, peaks, scorers, scorerPick, scores: scores.slice(0, 12), scoresAll: scores, scorePick, findings: findingsTop, jerseys, themes, xref: xref.slice(0, 40), temp: T,
     ruler, weekday: wd, dateLabel: fmt(gt), doy: dy, left };
 }
 

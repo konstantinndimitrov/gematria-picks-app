@@ -1,4 +1,4 @@
-/* ---------- win odds on the match pages and anytime goalscorer odds on the Players page (DraftKings via ESPN); the decode never reads them ----------
+/* ---------- win odds on the match pages and anytime goalscorer odds on the Players page (DraftKings via ESPN); the decode reads only the win odds saved with the official pick (pickOdds, run.js) ----------
    data/scorer-odds.json is written every 30 minutes by tools/scorer_odds.py (the add-games job) */
 let SCORER_ODDS = null;
 async function oddsLoad() {

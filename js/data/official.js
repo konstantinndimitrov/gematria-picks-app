@@ -373,7 +373,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T16:30:00.000Z"
  },
  "as-monaco-nice-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -386,14 +386,14 @@ const OFFICIAL = {
   },
   "proj": {
    "home": 0.215,
-   "draw": 0.187,
+   "draw": 0.188,
    "away": 0.597
   },
   "gap": 10,
   "z": {
-   "home": -0.501,
-   "draw": -0.848,
-   "away": 2.051
+   "home": -0.5,
+   "draw": -0.847,
+   "away": 2.048
   },
   "lean": "away",
   "pass": false,
@@ -411,11 +411,16 @@ const OFFICIAL = {
   "scorePick": "0-2",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.05,
+   "draw": 3.6,
+   "away": 3.45
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T20:00:00.000Z"
  },
  "as-roma-frosinone-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -433,11 +438,11 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": -0.313,
-   "draw": 0.751,
-   "away": -1.048
+   "home": -0.315,
+   "draw": 0.748,
+   "away": -1.046
   },
-  "lean": "draw",
+  "lean": "home",
   "pass": false,
   "fav": {
    "draw": [
@@ -451,10 +456,15 @@ const OFFICIAL = {
     "season"
    ]
   },
-  "scorePick": "2-2",
+  "scorePick": "2-1",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.38,
+   "draw": 5.25,
+   "away": 5.75
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T17:00:00.000Z"
  },
  "aston-villa-leeds-2026-12-26": {
@@ -743,7 +753,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "atlanta-hawks-dallas-mavericks-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -776,7 +786,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Zaccharie Risacher",
   "solid": [],
-  "at": "2027-01-02T04:00:54Z",
+  "odds": {
+   "home": 1.42,
+   "away": 2.96
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:30:00.000Z"
  },
  "atlanta-hawks-detroit-pistons-2026-12-23": {
@@ -1267,7 +1281,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T00:30:00.000Z"
  },
  "bournemouth-aston-villa-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -1285,9 +1299,9 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": 1.842,
-   "draw": -0.699,
-   "away": -0.729
+   "home": 1.843,
+   "draw": -0.698,
+   "away": -0.728
   },
   "lean": "home",
   "pass": false,
@@ -1310,7 +1324,12 @@ const OFFICIAL = {
   "scorePick": "2-1",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.2,
+   "draw": 3.65,
+   "away": 3.2
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T17:30:00.000Z"
  },
  "bournemouth-coventry-2026-12-19": {
@@ -1419,7 +1438,7 @@ const OFFICIAL = {
   "kick": "2026-12-19T12:30:00.000Z"
  },
  "brest-marseille-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -1438,8 +1457,8 @@ const OFFICIAL = {
   "gap": 10,
   "z": {
    "home": -1.062,
-   "draw": -0.042,
-   "away": -0.05
+   "draw": -0.043,
+   "away": -0.051
   },
   "lean": "away",
   "pass": false,
@@ -1457,7 +1476,12 @@ const OFFICIAL = {
   "scorePick": "1-2",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.9,
+   "draw": 3.65,
+   "away": 2.35
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T16:00:00.000Z"
  },
  "brighton-ipswich-2026-12-20": {
@@ -2047,7 +2071,7 @@ const OFFICIAL = {
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "carolina-hurricanes-nashville-predators-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -2083,7 +2107,11 @@ const OFFICIAL = {
   "scorePick": "5-3",
   "scorer": "Andrei Svechnikov",
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.27,
+   "away": 3.95
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "carolina-hurricanes-pittsburgh-penguins-2026-12-26": {
@@ -2231,7 +2259,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T15:15:00.000Z"
  },
  "charlotte-hornets-cleveland-cavaliers-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -2264,7 +2292,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Donovan Mitchell",
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.14,
+   "away": 1.74
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T18:00:00.000Z"
  },
  "charlotte-hornets-orlando-magic-2026-12-29": {
@@ -2678,7 +2710,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T01:00:00.000Z"
  },
  "chicago-bulls-los-angeles-lakers-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -2713,7 +2745,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 3.31,
+   "away": 1.35
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T01:00:00.000Z"
  },
  "cleveland-cavaliers-la-clippers-2026-12-31": {
@@ -2957,7 +2993,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T02:00:00.000Z"
  },
  "columbus-blue-jackets-boston-bruins-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -2994,7 +3030,11 @@ const OFFICIAL = {
    "David Pastrnak",
    "James Hagens"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.7,
+   "away": 2.2
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
@@ -3640,7 +3680,7 @@ const OFFICIAL = {
   "kick": "2026-12-23T01:00:00.000Z"
  },
  "dallas-stars-chicago-blackhawks-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -3679,7 +3719,11 @@ const OFFICIAL = {
    "Wyatt Johnston",
    "Roope Hintz"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.34,
+   "away": 3.4
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T01:00:00.000Z"
  },
  "dallas-stars-new-york-rangers-2026-12-31": {
@@ -3871,7 +3915,7 @@ const OFFICIAL = {
   "kick": "2026-12-29T03:30:00.000Z"
  },
  "denver-nuggets-new-york-knicks-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -3904,7 +3948,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Nikola Jokic",
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.57,
+   "away": 2.46
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T22:00:00.000Z"
  },
  "deportivo-real-madrid-2026-12-20": {
@@ -4121,7 +4169,7 @@ const OFFICIAL = {
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "detroit-red-wings-edmonton-oilers-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -4158,7 +4206,11 @@ const OFFICIAL = {
    "Vasily Podkolzin",
    "Emmitt Finnie"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.2,
+   "away": 1.7
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T20:30:00.000Z"
  },
  "detroit-red-wings-los-angeles-kings-2026-12-15": {
@@ -4356,7 +4408,7 @@ const OFFICIAL = {
   "kick": "2026-12-19T20:30:00.000Z"
  },
  "espanyol-barcelona-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -4369,16 +4421,16 @@ const OFFICIAL = {
   },
   "proj": {
    "home": 0.272,
-   "draw": 0.441,
-   "away": 0.287
+   "draw": 0.44,
+   "away": 0.288
   },
   "gap": 10,
   "z": {
-   "home": -0.71,
-   "draw": 0.497,
-   "away": -0.571
+   "home": -0.712,
+   "draw": 0.495,
+   "away": -0.57
   },
-  "lean": "draw",
+  "lean": "away",
   "pass": false,
   "fav": {
    "away": [
@@ -4393,10 +4445,15 @@ const OFFICIAL = {
     "echo"
    ]
   },
-  "scorePick": "0-0",
+  "scorePick": "1-4",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 12,
+   "draw": 8,
+   "away": 1.19
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T20:00:00.000Z"
  },
  "everton-manchester-city-2026-12-29": {
@@ -4698,7 +4755,7 @@ const OFFICIAL = {
   "kick": "2026-12-19T18:00:00.000Z"
  },
  "florida-panthers-montreal-canadiens-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -4739,7 +4796,11 @@ const OFFICIAL = {
    "Anton Lundell",
    "Matthew Tkachuk"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.7,
+   "away": 2.2
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T18:00:00.000Z"
  },
  "florida-panthers-nashville-predators-2026-12-28": {
@@ -5123,7 +5184,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T15:45:00.000Z"
  },
  "golden-state-warriors-brooklyn-nets-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -5156,7 +5217,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Charles Bassey",
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.33,
+   "away": 3.49
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T01:30:00.000Z"
  },
  "golden-state-warriors-denver-nuggets-2026-12-25": {
@@ -5581,7 +5646,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "indiana-pacers-minnesota-timberwolves-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -5613,7 +5678,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Ayo Dosunmu",
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.2,
+   "away": 1.7
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "indiana-pacers-orlando-magic-2026-12-31": {
@@ -6164,7 +6233,7 @@ const OFFICIAL = {
   "kick": "2026-12-19T17:30:00.000Z"
  },
  "lorient-aj-auxerre-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -6182,9 +6251,9 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": 1.978,
-   "draw": -0.572,
-   "away": -0.067
+   "home": 1.979,
+   "draw": -0.57,
+   "away": -0.068
   },
   "lean": "home",
   "pass": false,
@@ -6201,11 +6270,16 @@ const OFFICIAL = {
   "scorePick": "3-1",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.62,
+   "draw": 3.85,
+   "away": 5.75
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T20:00:00.000Z"
  },
  "los-angeles-kings-new-jersey-devils-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -6244,7 +6318,11 @@ const OFFICIAL = {
    "Adrian Kempe",
    "Timo Meier"
   ],
-  "at": "2027-01-02T01:00:50Z",
+  "odds": {
+   "home": 1.91,
+   "away": 1.91
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T02:00:00.000Z"
  },
  "los-angeles-kings-toronto-maple-leafs-2026-12-30": {
@@ -7247,7 +7325,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T00:00:00.000Z"
  },
  "minnesota-wild-st-louis-blues-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -7285,7 +7363,11 @@ const OFFICIAL = {
    "Justin Barron",
    "Bobby Brink"
   ],
-  "at": "2027-01-02T02:30:49Z",
+  "odds": {
+   "home": 1.65,
+   "away": 2.3
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "minnesota-wild-toronto-maple-leafs-2026-12-15": {
@@ -7604,7 +7686,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T00:00:00.000Z"
  },
  "monza-ac-milan-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -7618,13 +7700,13 @@ const OFFICIAL = {
   "proj": {
    "home": 0.329,
    "draw": 0.251,
-   "away": 0.419
+   "away": 0.42
   },
   "gap": 10,
   "z": {
-   "home": 0.316,
-   "draw": -0.359,
-   "away": 0.919
+   "home": 0.314,
+   "draw": -0.358,
+   "away": 0.923
   },
   "lean": "away",
   "pass": false,
@@ -7645,7 +7727,12 @@ const OFFICIAL = {
   "scorePick": "0-2",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 3.85,
+   "draw": 3.45,
+   "away": 1.87
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T19:45:00.000Z"
  },
  "nashville-predators-detroit-red-wings-2026-12-26": {
@@ -8071,7 +8158,7 @@ const OFFICIAL = {
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "new-orleans-pelicans-miami-heat-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -8106,7 +8193,11 @@ const OFFICIAL = {
   "solid": [
    "Michael Porter Jr."
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 3.16,
+   "away": 1.38
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23": {
@@ -8964,7 +9055,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T01:00:00.000Z"
  },
  "oklahoma-city-thunder-utah-jazz-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -8998,7 +9089,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Brice Sensabaugh",
   "solid": [],
-  "at": "2027-01-02T05:01:00Z",
+  "odds": {
+   "home": 1.16,
+   "away": 5.51
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T01:00:00.000Z"
  },
  "orlando-magic-charlotte-hornets-2026-12-23": {
@@ -9624,7 +9719,7 @@ const OFFICIAL = {
   "kick": "2026-12-31T02:00:00.000Z"
  },
  "phoenix-suns-sacramento-kings-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -9659,7 +9754,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.15,
+   "away": 5.85
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T02:00:00.000Z"
  },
  "pittsburgh-penguins-buffalo-sabres-2026-12-22": {
@@ -9899,7 +9998,7 @@ const OFFICIAL = {
   "kick": "2026-12-16T00:00:00.000Z"
  },
  "portland-trail-blazers-boston-celtics-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -9932,7 +10031,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Deni Avdija",
   "solid": [],
-  "at": "2027-01-02T05:01:00Z",
+  "odds": {
+   "home": 1.95,
+   "away": 1.88
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T03:00:00.000Z"
  },
  "portland-trail-blazers-brooklyn-nets-2026-12-29": {
@@ -10091,7 +10194,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T13:00:00.000Z"
  },
  "real-sociedad-osasuna-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -10109,11 +10212,11 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": 0.012,
-   "draw": -0.626,
-   "away": 1.588
+   "home": 0.01,
+   "draw": -0.623,
+   "away": 1.585
   },
-  "lean": "away",
+  "lean": "home",
   "pass": false,
   "fav": {
    "home": [
@@ -10126,10 +10229,15 @@ const OFFICIAL = {
     "season"
    ]
   },
-  "scorePick": "0-2",
+  "scorePick": "2-0",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.65,
+   "draw": 4.2,
+   "away": 4.9
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T17:30:00.000Z"
  },
  "sacramento-kings-brooklyn-nets-2026-12-31": {
@@ -10441,7 +10549,7 @@ const OFFICIAL = {
   "kick": "2027-01-01T21:00:00.000Z"
  },
  "san-jose-sharks-toronto-maple-leafs-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -10479,7 +10587,11 @@ const OFFICIAL = {
    "Auston Matthews",
    "Michael Misa"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.2,
+   "away": 1.7
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "san-jose-sharks-vegas-golden-knights-2026-12-26": {
@@ -10626,7 +10738,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T18:30:00.000Z"
  },
  "seattle-kraken-new-york-islanders-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -10662,7 +10774,11 @@ const OFFICIAL = {
    "Ryker Evans",
    "Matthew Schaefer"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.1,
+   "away": 1.77
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T03:00:00.000Z"
  },
  "seattle-kraken-philadelphia-flyers-2026-12-29": {
@@ -10937,7 +11053,7 @@ const OFFICIAL = {
   "kick": "2027-01-02T15:00:00.000Z"
  },
  "tampa-bay-lightning-buffalo-sabres-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -10975,7 +11091,11 @@ const OFFICIAL = {
    "Jiri Kulich",
    "Jason Zucker"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.87,
+   "away": 1.95
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "tampa-bay-lightning-calgary-flames-2026-12-17": {
@@ -11559,7 +11679,7 @@ const OFFICIAL = {
   "kick": "2026-12-29T19:30:00.000Z"
  },
  "toulouse-angers-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -11577,8 +11697,8 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": 0.276,
-   "draw": 0.366,
+   "home": 0.275,
+   "draw": 0.367,
    "away": -1.143
   },
   "lean": "home",
@@ -11595,11 +11715,16 @@ const OFFICIAL = {
   "scorePick": "2-1",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.51,
+   "draw": 4.6,
+   "away": 6
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T20:00:00.000Z"
  },
  "troyes-stade-rennais-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -11612,14 +11737,14 @@ const OFFICIAL = {
   },
   "proj": {
    "home": 0.228,
-   "draw": 0.388,
+   "draw": 0.387,
    "away": 0.385
   },
   "gap": 10,
   "z": {
    "home": -1.538,
-   "draw": -0.211,
-   "away": -0.229
+   "draw": -0.214,
+   "away": -0.228
   },
   "lean": "away",
   "pass": false,
@@ -11635,7 +11760,12 @@ const OFFICIAL = {
   "scorePick": "1-2",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 3.5,
+   "draw": 3.9,
+   "away": 1.95
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T20:00:00.000Z"
  },
  "utah-jazz-boston-celtics-2027-01-01": {
@@ -11935,7 +12065,7 @@ const OFFICIAL = {
   "kick": "2026-12-16T02:00:00.000Z"
  },
  "utah-mammoth-vancouver-canucks-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -11971,7 +12101,11 @@ const OFFICIAL = {
   "solid": [
    "Jonathan Lekkerimäki"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.29,
+   "away": 3.7
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T03:00:00.000Z"
  },
  "vancouver-canucks-los-angeles-kings-2026-12-28": {
@@ -12163,7 +12297,7 @@ const OFFICIAL = {
   "kick": "2026-12-22T03:00:00.000Z"
  },
  "vegas-golden-knights-colorado-avalanche-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -12198,7 +12332,11 @@ const OFFICIAL = {
   "scorePick": "2-1",
   "scorer": "Nathan MacKinnon",
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.14,
+   "away": 1.74
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T03:00:00.000Z"
  },
  "vegas-golden-knights-new-york-islanders-2026-12-18": {
@@ -12467,7 +12605,7 @@ const OFFICIAL = {
   "kick": "2026-12-29T00:00:00.000Z"
  },
  "washington-capitals-ottawa-senators-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -12506,7 +12644,11 @@ const OFFICIAL = {
    "Michael Amadio",
    "Cole Hutson"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.7,
+   "away": 2.2
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "washington-capitals-st-louis-blues-2026-12-19": {
@@ -12681,7 +12823,7 @@ const OFFICIAL = {
   "kick": "2027-01-01T22:00:00.000Z"
  },
  "winnipeg-jets-calgary-flames-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -12718,7 +12860,11 @@ const OFFICIAL = {
    "Mark Scheifele",
    "Dylan Samberg"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.57,
+   "away": 2.45
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "winnipeg-jets-dallas-stars-2026-12-19": {

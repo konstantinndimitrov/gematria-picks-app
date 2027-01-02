@@ -1,6 +1,6 @@
 /* Default settings and app state */
 const DEF_SET = { birthLinks: true, nameTrans: true, playerWide: true, playerSpans: true, tune: false, strengthMix: true, teamUsesPlayers: false, teamUsesCoaches: true, chains: true, scoresOn: true, ciphers: { ord: true, red: true, rev: true, rred: true }, cats: {}, concat: true, dropZeros: true, inclusive: false, minNum: 8, margin: 2, scorerMargin: 2, learn: true, useLib: true, affinity: true, leanGap: 10, drawGap: 10, minZ: 1, scorerZ: 1.5, library: LIB_DEFAULT.slice(), nameForms: true, nameDay: true, peakW: 1, formDays: 45, clubsOn: true, clubs: JSON.parse(JSON.stringify(CLUBS_DEFAULT)), seasonStarts: JSON.parse(JSON.stringify(SEASON_STARTS)), satMin: 300,
-  ruleConf: true, rarity: true, twoCiphers: true, tiredPass: true, patLead: true, numLearn: true, lateCA: true, passMargin: 10, spanTiers: true, skipGeneric: true, libKeep: [] };
+  ruleConf: true, rarity: true, twoCiphers: true, tiredPass: true, patLead: true, oddsCap: true, numLearn: true, lateCA: true, passMargin: 10, spanTiers: true, skipGeneric: true, libKeep: [] };
 const DEF_DC = { a: '', b: '', units: { d: true }, incl: false };
 
 let S = { game: blank('epl'), set: clone(DEF_SET), picks: [], dc: clone(DEF_DC) };

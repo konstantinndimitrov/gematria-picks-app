@@ -49,6 +49,7 @@ function renderSettings() {
     ${flags([
     ['tiredPass', 'Rested team first', 'NHL: when only the leader played yesterday, the pick moves to the rested team'],
     ['patLead', 'Patterns lead', 'NHL: the pick goes to the side most patterns point to; only the rested team comes first'],
+    ['oddsCap', 'No long shots', 'A result with odds of 4.00 or higher is never the pick'],
     ['lateCA', 'Coach and arena last', 'They count half, after records, team names and points'],
     ['scoresOn', 'Score decode', 'Read a final score'],
     ['affinity', 'Own-name bonus', 'Football: a team’s names count more for itself'],

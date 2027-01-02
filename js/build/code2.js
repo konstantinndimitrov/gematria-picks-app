@@ -2262,7 +2262,7 @@ const COACH_COUNTS = {
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 15,
+ "v": 16,
  "log": [
   {
    "v": 1,
@@ -2378,6 +2378,13 @@ const RULES = {
    "what": "Exact links only: no prime or composite steps, no adding up of the date, no numbers spelled out. No \"name + goal\" phrases, no secret society phrases, no weekday matchup numbers and no odd records (a weekday, a coach at one ground). Patterns that used the date's digits are gone",
    "test": "NOT RUN",
    "why": "The user asked for it after a post by another sports decoder, without a test on past seasons"
+  },
+  {
+   "v": 16,
+   "date": "2027-01-02",
+   "what": "The odds count: a result at 4.00 or higher is never the pick. The pick goes to the strongest result below that price, whatever the links, the patterns or the rested team say",
+   "test": "NOT RUN",
+   "why": "The user asked for it: a team at 4, 5 or 6 against a clear favourite should not be the pick"
   }
  ]
 };
@@ -2758,7 +2765,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T16:30:00.000Z"
  },
  "as-monaco-nice-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -2771,14 +2778,14 @@ const OFFICIAL = {
   },
   "proj": {
    "home": 0.215,
-   "draw": 0.187,
+   "draw": 0.188,
    "away": 0.597
   },
   "gap": 10,
   "z": {
-   "home": -0.501,
-   "draw": -0.848,
-   "away": 2.051
+   "home": -0.5,
+   "draw": -0.847,
+   "away": 2.048
   },
   "lean": "away",
   "pass": false,
@@ -2796,11 +2803,16 @@ const OFFICIAL = {
   "scorePick": "0-2",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.05,
+   "draw": 3.6,
+   "away": 3.45
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T20:00:00.000Z"
  },
  "as-roma-frosinone-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -2818,11 +2830,11 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": -0.313,
-   "draw": 0.751,
-   "away": -1.048
+   "home": -0.315,
+   "draw": 0.748,
+   "away": -1.046
   },
-  "lean": "draw",
+  "lean": "home",
   "pass": false,
   "fav": {
    "draw": [
@@ -2836,10 +2848,15 @@ const OFFICIAL = {
     "season"
    ]
   },
-  "scorePick": "2-2",
+  "scorePick": "2-1",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.38,
+   "draw": 5.25,
+   "away": 5.75
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T17:00:00.000Z"
  },
  "aston-villa-leeds-2026-12-26": {
@@ -3128,7 +3145,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "atlanta-hawks-dallas-mavericks-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -3161,7 +3178,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Zaccharie Risacher",
   "solid": [],
-  "at": "2027-01-02T04:00:54Z",
+  "odds": {
+   "home": 1.42,
+   "away": 2.96
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:30:00.000Z"
  },
  "atlanta-hawks-detroit-pistons-2026-12-23": {
@@ -3652,7 +3673,7 @@ const OFFICIAL = {
   "kick": "2026-12-24T00:30:00.000Z"
  },
  "bournemouth-aston-villa-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -3670,9 +3691,9 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": 1.842,
-   "draw": -0.699,
-   "away": -0.729
+   "home": 1.843,
+   "draw": -0.698,
+   "away": -0.728
   },
   "lean": "home",
   "pass": false,
@@ -3695,7 +3716,12 @@ const OFFICIAL = {
   "scorePick": "2-1",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.2,
+   "draw": 3.65,
+   "away": 3.2
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T17:30:00.000Z"
  },
  "bournemouth-coventry-2026-12-19": {
@@ -3804,7 +3830,7 @@ const OFFICIAL = {
   "kick": "2026-12-19T12:30:00.000Z"
  },
  "brest-marseille-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -3823,8 +3849,8 @@ const OFFICIAL = {
   "gap": 10,
   "z": {
    "home": -1.062,
-   "draw": -0.042,
-   "away": -0.05
+   "draw": -0.043,
+   "away": -0.051
   },
   "lean": "away",
   "pass": false,
@@ -3842,7 +3868,12 @@ const OFFICIAL = {
   "scorePick": "1-2",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.9,
+   "draw": 3.65,
+   "away": 2.35
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T16:00:00.000Z"
  },
  "brighton-ipswich-2026-12-20": {
@@ -4432,7 +4463,7 @@ const OFFICIAL = {
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "carolina-hurricanes-nashville-predators-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -4468,7 +4499,11 @@ const OFFICIAL = {
   "scorePick": "5-3",
   "scorer": "Andrei Svechnikov",
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.27,
+   "away": 3.95
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "carolina-hurricanes-pittsburgh-penguins-2026-12-26": {
@@ -4616,7 +4651,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T15:15:00.000Z"
  },
  "charlotte-hornets-cleveland-cavaliers-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -4649,7 +4684,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Donovan Mitchell",
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.14,
+   "away": 1.74
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T18:00:00.000Z"
  },
  "charlotte-hornets-orlando-magic-2026-12-29": {
@@ -5063,7 +5102,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T01:00:00.000Z"
  },
  "chicago-bulls-los-angeles-lakers-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -5098,7 +5137,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 3.31,
+   "away": 1.35
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T01:00:00.000Z"
  },
  "cleveland-cavaliers-la-clippers-2026-12-31": {
@@ -5342,7 +5385,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T02:00:00.000Z"
  },
  "columbus-blue-jackets-boston-bruins-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -5379,7 +5422,11 @@ const OFFICIAL = {
    "David Pastrnak",
    "James Hagens"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.7,
+   "away": 2.2
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
@@ -6025,7 +6072,7 @@ const OFFICIAL = {
   "kick": "2026-12-23T01:00:00.000Z"
  },
  "dallas-stars-chicago-blackhawks-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -6064,7 +6111,11 @@ const OFFICIAL = {
    "Wyatt Johnston",
    "Roope Hintz"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.34,
+   "away": 3.4
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T01:00:00.000Z"
  },
  "dallas-stars-new-york-rangers-2026-12-31": {
@@ -6256,7 +6307,7 @@ const OFFICIAL = {
   "kick": "2026-12-29T03:30:00.000Z"
  },
  "denver-nuggets-new-york-knicks-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -6289,7 +6340,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Nikola Jokic",
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.57,
+   "away": 2.46
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T22:00:00.000Z"
  },
  "deportivo-real-madrid-2026-12-20": {
@@ -6506,7 +6561,7 @@ const OFFICIAL = {
   "kick": "2026-12-31T19:00:00.000Z"
  },
  "detroit-red-wings-edmonton-oilers-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -6543,7 +6598,11 @@ const OFFICIAL = {
    "Vasily Podkolzin",
    "Emmitt Finnie"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.2,
+   "away": 1.7
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T20:30:00.000Z"
  },
  "detroit-red-wings-los-angeles-kings-2026-12-15": {
@@ -6741,7 +6800,7 @@ const OFFICIAL = {
   "kick": "2026-12-19T20:30:00.000Z"
  },
  "espanyol-barcelona-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -6754,16 +6813,16 @@ const OFFICIAL = {
   },
   "proj": {
    "home": 0.272,
-   "draw": 0.441,
-   "away": 0.287
+   "draw": 0.44,
+   "away": 0.288
   },
   "gap": 10,
   "z": {
-   "home": -0.71,
-   "draw": 0.497,
-   "away": -0.571
+   "home": -0.712,
+   "draw": 0.495,
+   "away": -0.57
   },
-  "lean": "draw",
+  "lean": "away",
   "pass": false,
   "fav": {
    "away": [
@@ -6778,10 +6837,15 @@ const OFFICIAL = {
     "echo"
    ]
   },
-  "scorePick": "0-0",
+  "scorePick": "1-4",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 12,
+   "draw": 8,
+   "away": 1.19
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T20:00:00.000Z"
  },
  "everton-manchester-city-2026-12-29": {
@@ -7083,7 +7147,7 @@ const OFFICIAL = {
   "kick": "2026-12-19T18:00:00.000Z"
  },
  "florida-panthers-montreal-canadiens-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -7124,7 +7188,11 @@ const OFFICIAL = {
    "Anton Lundell",
    "Matthew Tkachuk"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.7,
+   "away": 2.2
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T18:00:00.000Z"
  },
  "florida-panthers-nashville-predators-2026-12-28": {
@@ -7508,7 +7576,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T15:45:00.000Z"
  },
  "golden-state-warriors-brooklyn-nets-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -7541,7 +7609,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Charles Bassey",
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.33,
+   "away": 3.49
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T01:30:00.000Z"
  },
  "golden-state-warriors-denver-nuggets-2026-12-25": {
@@ -7966,7 +8038,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T00:00:00.000Z"
  },
  "indiana-pacers-minnesota-timberwolves-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -7998,7 +8070,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Ayo Dosunmu",
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.2,
+   "away": 1.7
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "indiana-pacers-orlando-magic-2026-12-31": {
@@ -8549,7 +8625,7 @@ const OFFICIAL = {
   "kick": "2026-12-19T17:30:00.000Z"
  },
  "lorient-aj-auxerre-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -8567,9 +8643,9 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": 1.978,
-   "draw": -0.572,
-   "away": -0.067
+   "home": 1.979,
+   "draw": -0.57,
+   "away": -0.068
   },
   "lean": "home",
   "pass": false,
@@ -8586,11 +8662,16 @@ const OFFICIAL = {
   "scorePick": "3-1",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.62,
+   "draw": 3.85,
+   "away": 5.75
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T20:00:00.000Z"
  },
  "los-angeles-kings-new-jersey-devils-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -8629,7 +8710,11 @@ const OFFICIAL = {
    "Adrian Kempe",
    "Timo Meier"
   ],
-  "at": "2027-01-02T01:00:50Z",
+  "odds": {
+   "home": 1.91,
+   "away": 1.91
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T02:00:00.000Z"
  },
  "los-angeles-kings-toronto-maple-leafs-2026-12-30": {
@@ -9632,7 +9717,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T00:00:00.000Z"
  },
  "minnesota-wild-st-louis-blues-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -9670,7 +9755,11 @@ const OFFICIAL = {
    "Justin Barron",
    "Bobby Brink"
   ],
-  "at": "2027-01-02T02:30:49Z",
+  "odds": {
+   "home": 1.65,
+   "away": 2.3
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "minnesota-wild-toronto-maple-leafs-2026-12-15": {
@@ -9989,7 +10078,7 @@ const OFFICIAL = {
   "kick": "2026-12-27T00:00:00.000Z"
  },
  "monza-ac-milan-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -10003,13 +10092,13 @@ const OFFICIAL = {
   "proj": {
    "home": 0.329,
    "draw": 0.251,
-   "away": 0.419
+   "away": 0.42
   },
   "gap": 10,
   "z": {
-   "home": 0.316,
-   "draw": -0.359,
-   "away": 0.919
+   "home": 0.314,
+   "draw": -0.358,
+   "away": 0.923
   },
   "lean": "away",
   "pass": false,
@@ -10030,7 +10119,12 @@ const OFFICIAL = {
   "scorePick": "0-2",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 3.85,
+   "draw": 3.45,
+   "away": 1.87
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T19:45:00.000Z"
  },
  "nashville-predators-detroit-red-wings-2026-12-26": {
@@ -10456,7 +10550,7 @@ const OFFICIAL = {
   "kick": "2027-01-01T01:00:00.000Z"
  },
  "new-orleans-pelicans-miami-heat-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -10491,7 +10585,11 @@ const OFFICIAL = {
   "solid": [
    "Michael Porter Jr."
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 3.16,
+   "away": 1.38
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23": {
@@ -11349,7 +11447,7 @@ const OFFICIAL = {
   "kick": "2026-12-30T01:00:00.000Z"
  },
  "oklahoma-city-thunder-utah-jazz-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -11383,7 +11481,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Brice Sensabaugh",
   "solid": [],
-  "at": "2027-01-02T05:01:00Z",
+  "odds": {
+   "home": 1.16,
+   "away": 5.51
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T01:00:00.000Z"
  },
  "orlando-magic-charlotte-hornets-2026-12-23": {
@@ -12009,7 +12111,7 @@ const OFFICIAL = {
   "kick": "2026-12-31T02:00:00.000Z"
  },
  "phoenix-suns-sacramento-kings-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -12044,7 +12146,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.15,
+   "away": 5.85
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T02:00:00.000Z"
  },
  "pittsburgh-penguins-buffalo-sabres-2026-12-22": {
@@ -12284,7 +12390,7 @@ const OFFICIAL = {
   "kick": "2026-12-16T00:00:00.000Z"
  },
  "portland-trail-blazers-boston-celtics-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -12317,7 +12423,11 @@ const OFFICIAL = {
   "scorePick": null,
   "scorer": "Deni Avdija",
   "solid": [],
-  "at": "2027-01-02T05:01:00Z",
+  "odds": {
+   "home": 1.95,
+   "away": 1.88
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T03:00:00.000Z"
  },
  "portland-trail-blazers-brooklyn-nets-2026-12-29": {
@@ -12476,7 +12586,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T13:00:00.000Z"
  },
  "real-sociedad-osasuna-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -12494,11 +12604,11 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": 0.012,
-   "draw": -0.626,
-   "away": 1.588
+   "home": 0.01,
+   "draw": -0.623,
+   "away": 1.585
   },
-  "lean": "away",
+  "lean": "home",
   "pass": false,
   "fav": {
    "home": [
@@ -12511,10 +12621,15 @@ const OFFICIAL = {
     "season"
    ]
   },
-  "scorePick": "0-2",
+  "scorePick": "2-0",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.65,
+   "draw": 4.2,
+   "away": 4.9
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T17:30:00.000Z"
  },
  "sacramento-kings-brooklyn-nets-2026-12-31": {
@@ -12826,7 +12941,7 @@ const OFFICIAL = {
   "kick": "2027-01-01T21:00:00.000Z"
  },
  "san-jose-sharks-toronto-maple-leafs-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -12864,7 +12979,11 @@ const OFFICIAL = {
    "Auston Matthews",
    "Michael Misa"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.2,
+   "away": 1.7
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "san-jose-sharks-vegas-golden-knights-2026-12-26": {
@@ -13011,7 +13130,7 @@ const OFFICIAL = {
   "kick": "2026-12-20T18:30:00.000Z"
  },
  "seattle-kraken-new-york-islanders-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -13047,7 +13166,11 @@ const OFFICIAL = {
    "Ryker Evans",
    "Matthew Schaefer"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.1,
+   "away": 1.77
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T03:00:00.000Z"
  },
  "seattle-kraken-philadelphia-flyers-2026-12-29": {
@@ -13322,7 +13445,7 @@ const OFFICIAL = {
   "kick": "2027-01-02T15:00:00.000Z"
  },
  "tampa-bay-lightning-buffalo-sabres-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -13360,7 +13483,11 @@ const OFFICIAL = {
    "Jiri Kulich",
    "Jason Zucker"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.87,
+   "away": 1.95
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "tampa-bay-lightning-calgary-flames-2026-12-17": {
@@ -13944,7 +14071,7 @@ const OFFICIAL = {
   "kick": "2026-12-29T19:30:00.000Z"
  },
  "toulouse-angers-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -13962,8 +14089,8 @@ const OFFICIAL = {
   },
   "gap": 10,
   "z": {
-   "home": 0.276,
-   "draw": 0.366,
+   "home": 0.275,
+   "draw": 0.367,
    "away": -1.143
   },
   "lean": "home",
@@ -13980,11 +14107,16 @@ const OFFICIAL = {
   "scorePick": "2-1",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.51,
+   "draw": 4.6,
+   "away": 6
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T20:00:00.000Z"
  },
  "troyes-stade-rennais-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "draw",
@@ -13997,14 +14129,14 @@ const OFFICIAL = {
   },
   "proj": {
    "home": 0.228,
-   "draw": 0.388,
+   "draw": 0.387,
    "away": 0.385
   },
   "gap": 10,
   "z": {
    "home": -1.538,
-   "draw": -0.211,
-   "away": -0.229
+   "draw": -0.214,
+   "away": -0.228
   },
   "lean": "away",
   "pass": false,
@@ -14020,7 +14152,12 @@ const OFFICIAL = {
   "scorePick": "1-2",
   "scorer": null,
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 3.5,
+   "draw": 3.9,
+   "away": 1.95
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-02T20:00:00.000Z"
  },
  "utah-jazz-boston-celtics-2027-01-01": {
@@ -14320,7 +14457,7 @@ const OFFICIAL = {
   "kick": "2026-12-16T02:00:00.000Z"
  },
  "utah-mammoth-vancouver-canucks-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -14356,7 +14493,11 @@ const OFFICIAL = {
   "solid": [
    "Jonathan Lekkerimäki"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.29,
+   "away": 3.7
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T03:00:00.000Z"
  },
  "vancouver-canucks-los-angeles-kings-2026-12-28": {
@@ -14548,7 +14689,7 @@ const OFFICIAL = {
   "kick": "2026-12-22T03:00:00.000Z"
  },
  "vegas-golden-knights-colorado-avalanche-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -14583,7 +14724,11 @@ const OFFICIAL = {
   "scorePick": "2-1",
   "scorer": "Nathan MacKinnon",
   "solid": [],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 2.14,
+   "away": 1.74
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T03:00:00.000Z"
  },
  "vegas-golden-knights-new-york-islanders-2026-12-18": {
@@ -14852,7 +14997,7 @@ const OFFICIAL = {
   "kick": "2026-12-29T00:00:00.000Z"
  },
  "washington-capitals-ottawa-senators-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -14891,7 +15036,11 @@ const OFFICIAL = {
    "Michael Amadio",
    "Cole Hutson"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.7,
+   "away": 2.2
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "washington-capitals-st-louis-blues-2026-12-19": {
@@ -15066,7 +15215,7 @@ const OFFICIAL = {
   "kick": "2027-01-01T22:00:00.000Z"
  },
  "winnipeg-jets-calgary-flames-2027-01-02": {
-  "v": 15,
+  "v": 16,
   "outs": [
    "home",
    "away"
@@ -15103,7 +15252,11 @@ const OFFICIAL = {
    "Mark Scheifele",
    "Dylan Samberg"
   ],
-  "at": "2027-01-02T00:02:15Z",
+  "odds": {
+   "home": 1.57,
+   "away": 2.45
+  },
+  "at": "2027-01-02T15:43:14Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "winnipeg-jets-dallas-stars-2026-12-19": {
@@ -15549,7 +15702,7 @@ function engWorker() {
   if (ENG_W !== null) return ENG_W;
   try {
     const src = document.querySelector('script[src*="build/code1.js"]')?.src; if (!src || typeof Worker === 'undefined') return (ENG_W = false);
-    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); if (e.data.slim && r && r.outs) r = { outs: r.outs, lean: r.lean, pass: r.pass, doubts: r.doubts, tired: r.tired, moved: r.moved, error: r.error, scorerPick: r.scorerPick ? { name: r.scorerPick.name } : null, scorePick: r.scorePick ? { label: r.scorePick.label } : null, outcomes: Object.fromEntries(r.outs.map(o => [o, { label: r.outcomes[o].label, proj: r.outcomes[o].proj, z: r.outcomes[o].z, raw: r.outcomes[o].raw, best: (m => m ? { n: m.e.n, t: m.e.t, hit: m.sc.hits[0]?.t || '', v: m.str?.v || 0 } : null)((r.outcomes[o].matches || []).filter(m => !m.sc.hits.every(h => h.late)).sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0))[0]) }])) }; } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
+    const code = `importScripts(${JSON.stringify(src)}); onmessage = e => { let r = null, err = null; try { r = GE.analyze(e.data.g, e.data.st); if (e.data.slim && r && r.outs) r = { outs: r.outs, lean: r.lean, pass: r.pass, doubts: r.doubts, tired: r.tired, long: r.long, moved: r.moved, error: r.error, scorerPick: r.scorerPick ? { name: r.scorerPick.name } : null, scorePick: r.scorePick ? { label: r.scorePick.label } : null, outcomes: Object.fromEntries(r.outs.map(o => [o, { label: r.outcomes[o].label, proj: r.outcomes[o].proj, z: r.outcomes[o].z, raw: r.outcomes[o].raw, best: (m => m ? { n: m.e.n, t: m.e.t, hit: m.sc.hits[0]?.t || '', v: m.str?.v || 0 } : null)((r.outcomes[o].matches || []).filter(m => !m.sc.hits.every(h => h.late)).sort((a, b) => (b.str?.v || 0) - (a.str?.v || 0))[0]) }])) }; } catch (x) { err = String(x && x.message || x); } postMessage({ id: e.data.id, r, err }); };`;
     ENG_W = new Worker(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
     ENG_W.onmessage = e => { const q = ENG_Q.get(e.data.id); if (!q) return; ENG_Q.delete(e.data.id); e.data.err ? q.bad(new Error(e.data.err)) : q.ok(e.data.r); };
     ENG_W.onerror = () => { for (const q of ENG_Q.values()) q.bad(new Error('worker')); ENG_Q.clear(); ENG_W = false; };
@@ -15576,7 +15729,9 @@ function addNewDefaults(st) {
     st.library = (st.library || []).filter(x => !ph.has(String(x).toLowerCase()));
   }
 }
-const engineSettings = official => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, patSide: ptLead(S.game), numW: st.numLearn !== false ? numWeights(S.game.date) : null, library: libUsed(st), draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.ruleConf !== false ? ruleWeights(S.game.date, official === true) : {}, temp: st.tune === true ? CAL.T : 2.5, seasonStarts: (st.seasonStarts || {})[S.game.sport] || [] }; };
+// the win odds saved with the official pick: every page decodes with the same ones, however the market moves later
+const pickOdds = g => (typeof OFFICIAL === 'object' && OFFICIAL[allPresets().find(p => p.game?.date === g.date && p.game.home?.name === g.home?.name && p.game.away?.name === g.away?.name)?.id]?.odds) || null;
+const engineSettings = official => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, patSide: ptLead(S.game), odds: pickOdds(S.game), numW: st.numLearn !== false ? numWeights(S.game.date) : null, library: libUsed(st), draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.ruleConf !== false ? ruleWeights(S.game.date, official === true) : {}, temp: st.tune === true ? CAL.T : 2.5, seasonStarts: (st.seasonStarts || {})[S.game.sport] || [] }; };
 const ready = () => S.game.home.name && S.game.away.name;
 function run() {
   LW = ruleWeightsOf(learn()); calibrate();
@@ -16008,7 +16163,7 @@ $('predBody').addEventListener('click', e => {
 });
 ;
 /* js/app/scorer-odds.js */
-/* ---------- win odds on the match pages and anytime goalscorer odds on the Players page (DraftKings via ESPN); the decode never reads them ----------
+/* ---------- win odds on the match pages and anytime goalscorer odds on the Players page (DraftKings via ESPN); the decode reads only the win odds saved with the official pick (pickOdds, run.js) ----------
    data/scorer-odds.json is written every 30 minutes by tools/scorer_odds.py (the add-games job) */
 let SCORER_ODDS = null;
 async function oddsLoad() {
@@ -16451,7 +16606,7 @@ function cfgFor(g) {
 }
 function btSettings(g, trials, tuned, starts) {
   const c = cfgFor(g), st = S.set;
-  return { ...st, patSide: ptLead(g), library: libUsed(st), bt: null, seasonStarts: [...((st.seasonStarts || {})[g.sport] || []), ...(starts || [])], draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: tuned ? ruleWeights(g.date) : {}, temp: tuned ? CAL.T : 2.5, trials };
+  return { ...st, patSide: ptLead(g), odds: pickOdds(g), library: libUsed(st), bt: null, seasonStarts: [...((st.seasonStarts || {})[g.sport] || []), ...(starts || [])], draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: tuned ? ruleWeights(g.date) : {}, temp: tuned ? CAL.T : 2.5, trials };
 }
 function btRow(m, R) {
   const r = m.result, outs = R.outs;
@@ -17060,6 +17215,7 @@ function renderSettings() {
     ${flags([
     ['tiredPass', 'Rested team first', 'NHL: when only the leader played yesterday, the pick moves to the rested team'],
     ['patLead', 'Patterns lead', 'NHL: the pick goes to the side most patterns point to; only the rested team comes first'],
+    ['oddsCap', 'No long shots', 'A result with odds of 4.00 or higher is never the pick'],
     ['lateCA', 'Coach and arena last', 'They count half, after records, team names and points'],
     ['scoresOn', 'Score decode', 'Read a final score'],
     ['affinity', 'Own-name bonus', 'Football: a team’s names count more for itself'],
@@ -17800,7 +17956,7 @@ function dxVerdictHTML(R, c) {
 function dxChecks(R) {
   const top = R.outcomes[R.ranked[0]], x = R.outcomes[R.lean || R.ranked[0]], nx = R.outcomes[R.outs.length > 1 ? R.ranked.find(k => R.outcomes[k] !== x) : R.ranked[0]], ncr = noClearRead(), out = [], add = (k, v) => out.push([k, v]);
   if (R.saved) add('Saved pick', 'from before kickoff; later rule changes do not move it');
-  if (R.doubts?.length) add(R.tired ? 'Rested team' : R.moved ? 'Patterns' : R.lean ? 'Close call' : 'Pass', esc(R.moved ? R.doubts[0] : R.doubts.join(', ')));
+  if (R.doubts?.length) add(R.long ? 'Odds' : R.tired ? 'Rested team' : R.moved ? 'Patterns' : R.lean ? 'Close call' : 'Pass', esc(R.moved ? R.doubts[0] : R.doubts.join(', ')));
   if (R.outcomes.draw && R.outcomes.draw.proj > top.proj) add('Draw', `needs a ${S.set.drawGap ?? 10}-point lead`);
   if (ncr && R.lean) add('No clear read', `${esc(ncr)}. The pick itself is unchanged`);
   if (nx && nx !== x) add('Numbers linked', `${esc(x.label)} ${x.matched} of ${x.total}, ${esc(nx.label)} ${nx.matched} of ${nx.total}`);
@@ -19033,7 +19189,7 @@ const CS_STEPS = [
   ['Big stars pull harder', () => 'The more codes hit a number, the bigger its star. These are the strongest ones for each result.'],
   ['Luck is taken away', () => 'The dust ring is what random numbers would give. Only the light that reaches past the ring counts.'],
   ['The brighter side pulls the comet', () => 'More light past the ring means more pull. The closer the comet, the higher the percentage.'],
-  ['The leader is the pick', () => { const g = CS.gates.find(x => !x.ok), n = csName(decNow().ranked[0]); return decNow().tired ? `${csName(decNow().tired)} is ahead but played yesterday. ${n} is rested, so the pick goes to ${n}.` : decNow().moved ? `${csName(decNow().moved)} is ahead, but the patterns point to ${n}, so the pick goes to ${n}.` : g ? `${n} is ahead, so that is the pick. But the comet stops at “${g.l}”, which makes it a close call.` : `The comet gets through every gate, so the pick is a clear one: ${decNow().lean === 'draw' ? 'a draw' : `${n} to win`}.`; }],
+  ['The leader is the pick', () => { const g = CS.gates.find(x => !x.ok), n = csName(decNow().ranked[0]); return decNow().long ? `${decNow().doubts[0].charAt(0).toUpperCase()}${decNow().doubts[0].slice(1)}.` : decNow().tired ? `${csName(decNow().tired)} is ahead but played yesterday. ${n} is rested, so the pick goes to ${n}.` : decNow().moved ? `${csName(decNow().moved)} is ahead, but the patterns point to ${n}, so the pick goes to ${n}.` : g ? `${n} is ahead, so that is the pick. But the comet stops at “${g.l}”, which makes it a close call.` : `The comet gets through every gate, so the pick is a clear one: ${decNow().lean === 'draw' ? 'a draw' : `${n} to win`}.`; }],
   ['What holds it up', () => { const T = csTrialRows(), n = csName(decNow().ranked[0]); if (!T) return 'Decoding the match again, leaving out one thing at a time.'; if (!T.length) return `Nothing here weakens ${n} when it is left out.`; const b = T.find(x => decNow().lean && x.lean !== decNow().lean); return b ? `Leave out ${b.l.toLowerCase().replace('ot/so', 'OT/SO')} and the pick changes. These are the things ${n} leans on most.` : `These are the things ${n} leans on most.${decNow().lean ? ' Without any one of them it is still the pick.' : ''}`; }]];
 
 function csView(el) {
@@ -19656,7 +19812,7 @@ function ptTrial() {
 function ptNote(to) {
   const g = S.game, y = GE.playedYesterday(g), o = to === 'home' ? 'away' : 'home';
   if (g.date <= PATTERNS.since) return 'This match helped teach the pattern, so it proves nothing here.';
-  return !to ? 'They are split, so the pick stays with the links.' : R.lean === to ? 'The pick follows the patterns.' : y[to] && !y[o] ? 'The pick stays with the rested team, which comes first.' : R.saved ? 'The pick was saved before patterns counted.' : 'Patterns are off in Settings.';
+  return R.long && R.lean !== to ? 'The pick avoids the long shot, whatever the patterns say.' : !to ? 'They are split, so the pick stays with the links.' : R.lean === to ? 'The pick follows the patterns.' : y[to] && !y[o] ? 'The pick stays with the rested team, which comes first.' : R.saved ? 'The pick was saved before patterns counted.' : 'Patterns are off in Settings.';
 }
 function patternsHTML() {
   const g = S.game, L = ptFind(g); if (!L.length) return ''; const to = ptSide(L), T = ptTrial();
@@ -20109,10 +20265,11 @@ function lockR(X, g) { // the decode of g with its saved pick in place of a new 
   const outcomes = {}; for (const o of X.outs) outcomes[o] = { ...X.outcomes[o], proj: v.proj[o], z: v.z?.[o] ?? X.outcomes[o].z };
   const top = pickTop(v, 10), ranked = [top, ...X.outs.filter(o => o !== top).sort((a, b) => v.proj[b] - v.proj[a])];
   const gap = ranked.length > 1 ? (v.proj[top] - v.proj[ranked[1]]) * 100 : 0, lean = v.lean || null;
-  const moved = lean && v.pass === false && g.sport === 'nhl' ? X.outs.find(o => o !== lean && v.proj[o] > v.proj[lean]) || null : null; // the pick went to the rested team or to the patterns' side
-  const y = GE.playedYesterday(g), tired = moved && y[moved] && !y[lean] ? moved : null;
-  const doubts = tired ? [`${g[tired].name} played yesterday, so the pick goes to the rested team`] : moved ? [`the patterns point to ${g[lean].name}, so the pick goes there`] : lean ? [] : [gap < 10 ? 'share lead under 10 points' : 'it did not pass every check before kickoff']; // saved as a Pass before 27 Dec 2026: stays one
-  return { ...X, outcomes, ranked, gap, lean, clear: null, tired, moved, pass: !lean, doubts, saved: true, now: X,
+  const odds = pickOdds(g), long = lean && odds ? X.outs.find(o => o !== lean && v.proj[o] > v.proj[lean] && odds[o] >= GE.LONG_ODDS) || null : null;
+  const moved = long || (lean && v.pass === false && g.sport === 'nhl' ? X.outs.find(o => o !== lean && v.proj[o] > v.proj[lean]) || null : null); // the pick went to the rested team, to the patterns' side or away from a long shot
+  const y = GE.playedYesterday(g), tired = !long && moved && y[moved] && !y[lean] ? moved : null;
+  const doubts = long ? [GE.longText(g, long, lean, odds)] : tired ? [`${g[tired].name} played yesterday, so the pick goes to the rested team`] : moved ? [`the patterns point to ${g[lean].name}, so the pick goes there`] : lean ? [] : [gap < 10 ? 'share lead under 10 points' : 'it did not pass every check before kickoff']; // saved as a Pass before 27 Dec 2026: stays one
+  return { ...X, outcomes, ranked, gap, lean, clear: null, tired, long, moved, pass: !lean, doubts, saved: true, now: X,
     scorePick: v.scorePick ? (X.scoresAll || []).find(s => s.label === v.scorePick) || { label: v.scorePick } : null,
     scorerPick: v.scorer ? (X.scorers || []).find(s => s.name === v.scorer) || null : null };
 }

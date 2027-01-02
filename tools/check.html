@@ -9,13 +9,14 @@
 <iframe id="app" src="../index.html" style="width:1200px;height:800px;border:0"></iframe>
 <script>
 const q = new URLSearchParams(location.search);
-const CHECK = `(ids, date) => {
+const CHECK = `(ids, date, lines) => {
   const res = {}; let ok = true;
   const list = PRESETS.filter(p => ids.includes(p.id) || (date && p.game.date === date));
   for (const id of ids) if (!list.some(p => p.id === id)) { ok = false; res[id] = 'ERROR not loaded by index.html'; }
   if (!list.length) return { ok: false, res: { _: 'ERROR no match files found' } };
   for (const p of list) {
     try {
+      const odds = lines?.[p.id] || OFFICIAL[p.id]?.odds; if (odds) OFFICIAL[p.id] = { ...OFFICIAL[p.id], odds }; // the newest odds decide, and are saved with the pick
       S.game = loadGame(clone(p.game));
       // always the official decode: the site's default settings, whatever this browser has saved
       const keep = S.set; S.set = clone(DEF_SET); let r; try { r = GE.analyze(S.game, engineSettings(true)); } finally { S.set = keep; }
@@ -29,18 +30,18 @@ const CHECK = `(ids, date) => {
         kick: new Date(Date.parse(S.game.date + 'T' + (S.game.time || '12:00') + ':00Z') - (+S.game.tz || 0) * 3600000).toISOString(),
         off: { v: typeof RULES === 'object' ? RULES.v : 0, outs: r.outs, labels: Object.fromEntries(r.outs.map(o => [o, r.outcomes[o].label])), proj: Object.fromEntries(r.outs.map(o => [o, +r.outcomes[o].proj.toFixed(3)])), gap: DEF_SET.drawGap ?? 10,
           z: Object.fromEntries(r.outs.map(o => [o, +r.outcomes[o].z.toFixed(3)])), lean: r.lean || null, pass: !!r.pass, fav: favOfRaw(Object.fromEntries(r.outs.map(o => [o, r.outcomes[o].raw])), r.outs), scorePick: r.scorePick?.label || null, scorer: r.scorerPick?.name || null,
-          solid: r.scorers.filter(s => s.solid && s !== r.scorerPick).map(s => s.name) } };
+          solid: r.scorers.filter(s => s.solid && s !== r.scorerPick).map(s => s.name), ...(odds && { odds }) } };
     } catch (e) { ok = false; res[p.id] = 'ERROR ' + e.message; }
   }
   return { ok, res };
 }`;
 const done = o => { document.title = o.ok ? 'CHECK OK' : 'CHECK FAIL'; document.getElementById('out').textContent = JSON.stringify(o, null, 1); };
-document.getElementById('app').addEventListener('load', () => setTimeout(() => {
+document.getElementById('app').addEventListener('load', () => setTimeout(async () => {
   try {
     const w = frames[0];
     // top-level let/const in the app's scripts are only reachable from code run inside the app
-    const run = w.eval(CHECK);
-    done(run((q.get('ids') || '').split(',').filter(Boolean), q.get('date') || ''));
+    const run = w.eval(CHECK), lines = await fetch('../data/scorer-odds.json').then(r => r.json()).then(o => o.lines, () => null);
+    done(run((q.get('ids') || '').split(',').filter(Boolean), q.get('date') || '', lines));
   } catch (e) { done({ ok: false, res: { _: 'ERROR ' + e.message } }); }
 }, 300));
 </script>
