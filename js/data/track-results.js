@@ -292,5 +292,6 @@ const TRACK_RESULTS = [
   {"id": "pittsburgh-penguins-minnesota-wild-2027-01-01", "h": 2, "a": 5, "scorers": ["Atley Calvert", "Jared Spurgeon", "Elmer Soderblom", "Bobby Brink", "Quinn Hughes", "Danila Yurov"]},
   {"id": "detroit-pistons-orlando-magic-2027-01-01", "h": 119, "a": 104, "scorers": ["Daniss Jenkins"]},
   {"id": "milwaukee-bucks-philadelphia-76ers-2027-01-01", "h": 101, "a": 113, "scorers": ["Tyler Herro"]},
-  {"id": "toronto-raptors-la-clippers-2027-01-01", "h": 130, "a": 95, "scorers": ["Collin Murray-Boyles"]}
+  {"id": "toronto-raptors-la-clippers-2027-01-01", "h": 130, "a": 95, "scorers": ["Collin Murray-Boyles"]},
+  {"id": "houston-rockets-dallas-mavericks-2027-01-01", "h": 104, "a": 114, "scorers": ["Santi Aldama"]}
 ];

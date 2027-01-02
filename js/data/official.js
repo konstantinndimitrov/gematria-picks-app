@@ -742,6 +742,43 @@ const OFFICIAL = {
   "at": "2026-12-29T15:01:16Z",
   "kick": "2026-12-30T00:00:00.000Z"
  },
+ "atlanta-hawks-dallas-mavericks-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Atlanta Hawks win",
+   "away": "Dallas Mavericks win"
+  },
+  "proj": {
+   "home": 0.699,
+   "away": 0.301
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.543,
+   "away": -0.562
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team"
+   ],
+   "home": [
+    "name",
+    "datec",
+    "teamdate"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Zaccharie Risacher",
+  "solid": [],
+  "at": "2027-01-02T04:00:54Z",
+  "kick": "2027-01-03T00:30:00.000Z"
+ },
  "atlanta-hawks-detroit-pistons-2026-12-23": {
   "outs": [
    "home",

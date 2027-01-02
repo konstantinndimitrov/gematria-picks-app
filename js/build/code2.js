@@ -351,7 +351,8 @@ const TRACK_RESULTS = [
   {"id": "pittsburgh-penguins-minnesota-wild-2027-01-01", "h": 2, "a": 5, "scorers": ["Atley Calvert", "Jared Spurgeon", "Elmer Soderblom", "Bobby Brink", "Quinn Hughes", "Danila Yurov"]},
   {"id": "detroit-pistons-orlando-magic-2027-01-01", "h": 119, "a": 104, "scorers": ["Daniss Jenkins"]},
   {"id": "milwaukee-bucks-philadelphia-76ers-2027-01-01", "h": 101, "a": 113, "scorers": ["Tyler Herro"]},
-  {"id": "toronto-raptors-la-clippers-2027-01-01", "h": 130, "a": 95, "scorers": ["Collin Murray-Boyles"]}
+  {"id": "toronto-raptors-la-clippers-2027-01-01", "h": 130, "a": 95, "scorers": ["Collin Murray-Boyles"]},
+  {"id": "houston-rockets-dallas-mavericks-2027-01-01", "h": 104, "a": 114, "scorers": ["Santi Aldama"]}
 ];
 ;
 /* js/data/strong.js */
@@ -3121,6 +3122,43 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-29T15:01:16Z",
   "kick": "2026-12-30T00:00:00.000Z"
+ },
+ "atlanta-hawks-dallas-mavericks-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Atlanta Hawks win",
+   "away": "Dallas Mavericks win"
+  },
+  "proj": {
+   "home": 0.699,
+   "away": 0.301
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.543,
+   "away": -0.562
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team"
+   ],
+   "home": [
+    "name",
+    "datec",
+    "teamdate"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Zaccharie Risacher",
+  "solid": [],
+  "at": "2027-01-02T04:00:54Z",
+  "kick": "2027-01-03T00:30:00.000Z"
  },
  "atlanta-hawks-detroit-pistons-2026-12-23": {
   "outs": [
@@ -19471,6 +19509,7 @@ const NUMBER_LEARN = [
 ["2027-01-01",2,[23,31],[11,30]],
 ["2027-01-01",2,[27,28,53,54,106],[29,51,55]],
 ["2027-01-01",2,[28,117],[9,14,16,27,99]],
+["2027-01-01",2,[9,21,22,144],[15,87]],
 ["2027-01-01",3,[33,48,60,63,94],[9,18,20,22,30,31,47,54,84,226]]
 ];
 ;
