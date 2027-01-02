@@ -7209,6 +7209,48 @@ const OFFICIAL = {
   "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-20T00:00:00.000Z"
  },
+ "minnesota-wild-st-louis-blues-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Minnesota Wild win",
+   "away": "St. Louis Blues win"
+  },
+  "proj": {
+   "home": 0.32,
+   "away": 0.68
+  },
+  "gap": 10,
+  "z": {
+   "home": -1.821,
+   "away": 0.065
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "teamdate",
+    "echo",
+    "club"
+   ],
+   "home": [
+    "datec"
+   ]
+  },
+  "scorePick": "1-3",
+  "scorer": "Dylan Holloway",
+  "solid": [
+   "Justin Barron",
+   "Bobby Brink"
+  ],
+  "at": "2027-01-02T02:30:49Z",
+  "kick": "2027-01-03T00:00:00.000Z"
+ },
  "minnesota-wild-toronto-maple-leafs-2026-12-15": {
   "outs": [
    "home",

@@ -294,6 +294,10 @@ const SW_DATA = {
    "p": 0.6131,
    "at": null
   },
+  "minnesota-wild-st-louis-blues-2027-01-02": {
+   "p": 0.5234,
+   "at": "2027-01-02T02:30:40Z"
+  },
   "minnesota-wild-toronto-maple-leafs-2026-12-15": {
    "p": 0.6804,
    "at": null
