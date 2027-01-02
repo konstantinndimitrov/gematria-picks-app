@@ -92,11 +92,19 @@ jobs:
         continue-on-error: true
         run: python3 tools/match_facts.py --github
 
+      - name: Win odds (they count in the pick) and anytime scorer odds
+        id: odds
+        if: always()
+        continue-on-error: true
+        run: python3 tools/scorer_odds.py --github
+
       - name: Decode them (nothing is published if one fails)
-        if: steps.build.outputs.added != ''
+        if: always() && steps.build.outcome == 'success' && (steps.build.outputs.added != '' || steps.odds.outputs.late != '')
+        env:
+          IDS: ${{ steps.build.outputs.added }},${{ steps.odds.outputs.late }}
         run: |
           python3 tools/bundle.py
-          python3 tools/check.py "${{ steps.build.outputs.added }}"
+          python3 tools/check.py "$IDS"
 
       - name: Post picks and results to Discord
         id: discord
@@ -112,12 +120,6 @@ jobs:
         continue-on-error: true
         run: python3 tools/splits.py --github
 
-      - name: Anytime scorer odds for the Players page
-        id: odds
-        if: always()
-        continue-on-error: true
-        run: python3 tools/scorer_odds.py --github
-
       - name: Read finished matches for the Misses page
         id: misses
         if: always()
@@ -127,7 +129,7 @@ jobs:
           python3 tools/build_misses.py
 
       - name: Publish
-        if: always() && (steps.build.outputs.added != '' || steps.discord.outputs.posted == '1' || steps.splits.outputs.changed == '1' || steps.odds.outputs.changed == '1' || steps.misses.outputs.changed == '1' || steps.strong.outputs.changed == '1' || steps.strongfb.outputs.changed == '1' || steps.officials.outputs.changed == '1' || steps.facts.outputs.changed == '1' || (steps.results.outputs.results != '' && steps.results.outputs.results != '0'))
+        if: always() && (steps.build.outputs.added != '' || steps.discord.outputs.posted == '1' || steps.splits.outputs.changed == '1' || steps.odds.outputs.changed == '1' || steps.odds.outputs.late != '' || steps.misses.outputs.changed == '1' || steps.strong.outputs.changed == '1' || steps.strongfb.outputs.changed == '1' || steps.officials.outputs.changed == '1' || steps.facts.outputs.changed == '1' || (steps.results.outputs.results != '' && steps.results.outputs.results != '0'))
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

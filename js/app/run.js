@@ -8,7 +8,9 @@ function addNewDefaults(st) {
     st.library = (st.library || []).filter(x => !ph.has(String(x).toLowerCase()));
   }
 }
-const engineSettings = official => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, patSide: ptLead(S.game), numW: st.numLearn !== false ? numWeights(S.game.date) : null, library: libUsed(st), draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.ruleConf !== false ? ruleWeights(S.game.date, official === true) : {}, temp: st.tune === true ? CAL.T : 2.5, seasonStarts: (st.seasonStarts || {})[S.game.sport] || [] }; };
+// the win odds saved with the official pick: every page decodes with the same ones, however the market moves later
+const pickOdds = g => (typeof OFFICIAL === 'object' && OFFICIAL[allPresets().find(p => p.game?.date === g.date && p.game.home?.name === g.home?.name && p.game.away?.name === g.away?.name)?.id]?.odds) || null;
+const engineSettings = official => { const c = cfg(), st = S.set; addNewDefaults(st); addLeagueDefaults(st); return { ...st, patSide: ptLead(S.game), odds: pickOdds(S.game), numW: st.numLearn !== false ? numWeights(S.game.date) : null, library: libUsed(st), draws: c.draws, otl: !!c.otl, ptsWin: c.ptsWin, ptsDraw: c.ptsDraw, ptsOtl: c.ptsOtl || 0, ptsTie: c.ptsTie || 0, stat: c.stat, scoreCfg: c.scoreCfg || null, learned: st.ruleConf !== false ? ruleWeights(S.game.date, official === true) : {}, temp: st.tune === true ? CAL.T : 2.5, seasonStarts: (st.seasonStarts || {})[S.game.sport] || [] }; };
 const ready = () => S.game.home.name && S.game.away.name;
 function run() {
   LW = ruleWeightsOf(learn()); calibrate();

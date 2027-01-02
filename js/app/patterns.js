@@ -60,7 +60,7 @@ function ptTrial() {
 function ptNote(to) {
   const g = S.game, y = GE.playedYesterday(g), o = to === 'home' ? 'away' : 'home';
   if (g.date <= PATTERNS.since) return 'This match helped teach the pattern, so it proves nothing here.';
-  return !to ? 'They are split, so the pick stays with the links.' : R.lean === to ? 'The pick follows the patterns.' : y[to] && !y[o] ? 'The pick stays with the rested team, which comes first.' : R.saved ? 'The pick was saved before patterns counted.' : 'Patterns are off in Settings.';
+  return R.long && R.lean !== to ? 'The pick avoids the long shot, whatever the patterns say.' : !to ? 'They are split, so the pick stays with the links.' : R.lean === to ? 'The pick follows the patterns.' : y[to] && !y[o] ? 'The pick stays with the rested team, which comes first.' : R.saved ? 'The pick was saved before patterns counted.' : 'Patterns are off in Settings.';
 }
 function patternsHTML() {
   const g = S.game, L = ptFind(g); if (!L.length) return ''; const to = ptSide(L), T = ptTrial();

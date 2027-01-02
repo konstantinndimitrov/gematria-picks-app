@@ -1,7 +1,7 @@
 /* The rules version every official pick is stamped with (o.v in js/data/official.js). Written by tools/rules.py: a change
    to the decode that moves picks needs a new version, and a new version needs a test on past seasons (tools/rule_test.py). */
 const RULES = {
- "v": 15,
+ "v": 16,
  "log": [
   {
    "v": 1,
@@ -117,6 +117,13 @@ const RULES = {
    "what": "Exact links only: no prime or composite steps, no adding up of the date, no numbers spelled out. No \"name + goal\" phrases, no secret society phrases, no weekday matchup numbers and no odd records (a weekday, a coach at one ground). Patterns that used the date's digits are gone",
    "test": "NOT RUN",
    "why": "The user asked for it after a post by another sports decoder, without a test on past seasons"
+  },
+  {
+   "v": 16,
+   "date": "2027-01-02",
+   "what": "The odds count: a result at 4.00 or higher is never the pick. The pick goes to the strongest result below that price, whatever the links, the patterns or the rested team say",
+   "test": "NOT RUN",
+   "why": "The user asked for it: a team at 4, 5 or 6 against a clear favourite should not be the pick"
   }
  ]
 };

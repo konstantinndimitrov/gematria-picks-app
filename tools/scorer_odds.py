@@ -4,8 +4,8 @@
     python tools/scorer_odds.py [--github] [--dry]
 
 One request per game that starts within 30 hours, plus each team's roster once a day to turn ESPN's player ids into names.
-A started game keeps its last odds. Scorer odds: NHL and football only, there is no such bet in the NBA. Win odds: every league in BOARD.
-Display only: the decode never reads this file.
+The win odds count in the pick (no long shots, js/engine/analyze.js): tools/check.py saves them with it. --github also lists
+the unstarted games whose saved pick has no odds yet, so they are decoded again. A started game keeps its last odds. Scorer odds: NHL and football only, there is no such bet in the NBA. Win odds: every league in BOARD.
 """
 import datetime as D, json, os, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -92,8 +92,10 @@ def main():
     if changed and '--dry' not in sys.argv:
         json.dump({'source': 'DraftKings via ESPN', 'updated': now.strftime('%Y-%m-%dT%H:%M:%SZ'), 'lines': lines, 'games': games}, open(OUT, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, separators=(',', ':'))
     print('changed' if changed else 'unchanged')
+    s = open(os.path.join(ROOT, 'js', 'data', 'official.js'), encoding='utf-8').read(); off = json.loads(s[s.index('{'):s.rindex('}') + 1])
+    late = [m['id'] for m in todo if m['id'] in lines and m['id'] in off and not off[m['id']].get('odds')]; print(len(late), 'saved picks without odds')
     if '--github' in sys.argv and os.environ.get('GITHUB_OUTPUT'):
-        with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f'changed={int(changed)}\n')
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write(f'changed={int(changed)}\nlate={",".join(late)}\n')
 
 
 if __name__ == '__main__':
