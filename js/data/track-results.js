@@ -288,5 +288,6 @@ const TRACK_RESULTS = [
   {"id": "chicago-blackhawks-boston-bruins-2027-01-01", "h": 3, "a": 2, "scorers": ["Patrick Kane", "Marat Khusnutdinov", "Oliver Moore", "Frederic Brunet"]},
   {"id": "anaheim-ducks-new-jersey-devils-2027-01-01", "h": 3, "a": 1, "scorers": ["Timo Meier", "Judd Caulfield", "Tristan Luneau", "Leo Carlsson"]},
   {"id": "san-jose-sharks-philadelphia-flyers-2027-01-01", "h": 1, "a": 2, "scorers": ["Noah Cates", "Tyson Foerster", "Kiefer Sherwood"]},
-  {"id": "washington-wizards-san-antonio-spurs-2027-01-01", "h": 101, "a": 120, "scorers": ["Victor Wembanyama"]}
+  {"id": "washington-wizards-san-antonio-spurs-2027-01-01", "h": 101, "a": 120, "scorers": ["Victor Wembanyama"]},
+  {"id": "pittsburgh-penguins-minnesota-wild-2027-01-01", "h": 2, "a": 5, "scorers": ["Atley Calvert", "Jared Spurgeon", "Elmer Soderblom", "Bobby Brink", "Quinn Hughes", "Danila Yurov"]}
 ];

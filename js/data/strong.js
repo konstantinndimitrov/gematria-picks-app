@@ -1,9 +1,9 @@
 /* Strong winner (NHL), written by tools/strong.py: p = the home team's share, at = when it was saved (null: worked out later). */
 const SW_DATA = {
  "season": {
-  "n": 84,
-  "k": 65,
-  "games": 653
+  "n": 85,
+  "k": 66,
+  "games": 654
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -90,6 +90,10 @@ const SW_DATA = {
    "p": 0.721,
    "at": null
   },
+  "carolina-hurricanes-nashville-predators-2027-01-02": {
+   "p": 0.7586,
+   "at": "2027-01-02T02:00:43Z"
+  },
   "carolina-hurricanes-new-york-islanders-2026-12-11": {
    "p": 0.7665,
    "at": null
@@ -146,6 +150,10 @@ const SW_DATA = {
    "p": 0.635,
    "at": null
   },
+  "columbus-blue-jackets-boston-bruins-2027-01-02": {
+   "p": 0.5667,
+   "at": "2027-01-02T02:00:43Z"
+  },
   "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
    "p": 0.3416,
    "at": null
@@ -178,6 +186,10 @@ const SW_DATA = {
    "p": 0.6944,
    "at": "2026-12-22T14:49:49Z"
   },
+  "dallas-stars-chicago-blackhawks-2027-01-02": {
+   "p": 0.7667,
+   "at": "2027-01-02T02:00:43Z"
+  },
   "dallas-stars-new-york-rangers-2026-12-31": {
    "p": 0.6141,
    "at": "2026-12-31T06:00:59Z"
@@ -193,6 +205,10 @@ const SW_DATA = {
   "detroit-red-wings-carolina-hurricanes-2026-12-31": {
    "p": 0.3192,
    "at": "2026-12-31T06:00:59Z"
+  },
+  "detroit-red-wings-edmonton-oilers-2027-01-02": {
+   "p": 0.3945,
+   "at": "2027-01-02T02:00:43Z"
   },
   "detroit-red-wings-florida-panthers-2026-12-12": {
    "p": 0.3594,
@@ -234,6 +250,10 @@ const SW_DATA = {
    "p": 0.6576,
    "at": null
   },
+  "florida-panthers-montreal-canadiens-2027-01-02": {
+   "p": 0.4763,
+   "at": "2027-01-02T02:00:43Z"
+  },
   "florida-panthers-nashville-predators-2026-12-28": {
    "p": 0.5645,
    "at": "2026-12-28T04:00:47Z"
@@ -245,6 +265,10 @@ const SW_DATA = {
   "florida-panthers-tampa-bay-lightning-2026-12-26": {
    "p": 0.5276,
    "at": "2026-12-26T00:01:38Z"
+  },
+  "los-angeles-kings-new-jersey-devils-2027-01-02": {
+   "p": 0.5335,
+   "at": "2027-01-02T02:00:43Z"
   },
   "los-angeles-kings-toronto-maple-leafs-2026-12-30": {
    "p": 0.6698,
@@ -442,6 +466,10 @@ const SW_DATA = {
    "p": 0.5041,
    "at": "2027-01-01T05:00:46Z"
   },
+  "san-jose-sharks-toronto-maple-leafs-2027-01-02": {
+   "p": 0.4722,
+   "at": "2027-01-02T02:00:43Z"
+  },
   "san-jose-sharks-vancouver-canucks-2026-12-14": {
    "p": 0.625,
    "at": null
@@ -453,6 +481,10 @@ const SW_DATA = {
   "seattle-kraken-nashville-predators-2026-12-12": {
    "p": 0.471,
    "at": null
+  },
+  "seattle-kraken-new-york-islanders-2027-01-02": {
+   "p": 0.4833,
+   "at": "2027-01-02T02:00:43Z"
   },
   "seattle-kraken-philadelphia-flyers-2026-12-29": {
    "p": 0.5005,
@@ -473,6 +505,10 @@ const SW_DATA = {
   "st-louis-blues-winnipeg-jets-2026-12-15": {
    "p": 0.5471,
    "at": null
+  },
+  "tampa-bay-lightning-buffalo-sabres-2027-01-02": {
+   "p": 0.5194,
+   "at": "2027-01-02T02:00:43Z"
   },
   "tampa-bay-lightning-calgary-flames-2026-12-17": {
    "p": 0.6645,
@@ -526,6 +562,10 @@ const SW_DATA = {
    "p": 0.4938,
    "at": null
   },
+  "utah-mammoth-vancouver-canucks-2027-01-02": {
+   "p": 0.7092,
+   "at": "2027-01-02T02:00:43Z"
+  },
   "vancouver-canucks-los-angeles-kings-2026-12-28": {
    "p": 0.3646,
    "at": "2026-12-28T04:00:47Z"
@@ -545,6 +585,10 @@ const SW_DATA = {
   "vegas-golden-knights-carolina-hurricanes-2026-12-21": {
    "p": 0.3873,
    "at": null
+  },
+  "vegas-golden-knights-colorado-avalanche-2027-01-02": {
+   "p": 0.4389,
+   "at": "2027-01-02T02:00:43Z"
   },
   "vegas-golden-knights-new-york-islanders-2026-12-18": {
    "p": 0.5909,
@@ -570,9 +614,17 @@ const SW_DATA = {
    "p": 0.5536,
    "at": "2026-12-28T04:00:47Z"
   },
+  "washington-capitals-ottawa-senators-2027-01-02": {
+   "p": 0.5291,
+   "at": "2027-01-02T02:00:43Z"
+  },
   "washington-capitals-st-louis-blues-2026-12-19": {
    "p": 0.5706,
    "at": null
+  },
+  "winnipeg-jets-calgary-flames-2027-01-02": {
+   "p": 0.6026,
+   "at": "2027-01-02T02:00:43Z"
   },
   "winnipeg-jets-dallas-stars-2026-12-19": {
    "p": 0.4611,

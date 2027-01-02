@@ -347,16 +347,17 @@ const TRACK_RESULTS = [
   {"id": "chicago-blackhawks-boston-bruins-2027-01-01", "h": 3, "a": 2, "scorers": ["Patrick Kane", "Marat Khusnutdinov", "Oliver Moore", "Frederic Brunet"]},
   {"id": "anaheim-ducks-new-jersey-devils-2027-01-01", "h": 3, "a": 1, "scorers": ["Timo Meier", "Judd Caulfield", "Tristan Luneau", "Leo Carlsson"]},
   {"id": "san-jose-sharks-philadelphia-flyers-2027-01-01", "h": 1, "a": 2, "scorers": ["Noah Cates", "Tyson Foerster", "Kiefer Sherwood"]},
-  {"id": "washington-wizards-san-antonio-spurs-2027-01-01", "h": 101, "a": 120, "scorers": ["Victor Wembanyama"]}
+  {"id": "washington-wizards-san-antonio-spurs-2027-01-01", "h": 101, "a": 120, "scorers": ["Victor Wembanyama"]},
+  {"id": "pittsburgh-penguins-minnesota-wild-2027-01-01", "h": 2, "a": 5, "scorers": ["Atley Calvert", "Jared Spurgeon", "Elmer Soderblom", "Bobby Brink", "Quinn Hughes", "Danila Yurov"]}
 ];
 ;
 /* js/data/strong.js */
 /* Strong winner (NHL), written by tools/strong.py: p = the home team's share, at = when it was saved (null: worked out later). */
 const SW_DATA = {
  "season": {
-  "n": 84,
-  "k": 65,
-  "games": 653
+  "n": 85,
+  "k": 66,
+  "games": 654
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -443,6 +444,10 @@ const SW_DATA = {
    "p": 0.721,
    "at": null
   },
+  "carolina-hurricanes-nashville-predators-2027-01-02": {
+   "p": 0.7586,
+   "at": "2027-01-02T02:00:43Z"
+  },
   "carolina-hurricanes-new-york-islanders-2026-12-11": {
    "p": 0.7665,
    "at": null
@@ -499,6 +504,10 @@ const SW_DATA = {
    "p": 0.635,
    "at": null
   },
+  "columbus-blue-jackets-boston-bruins-2027-01-02": {
+   "p": 0.5667,
+   "at": "2027-01-02T02:00:43Z"
+  },
   "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
    "p": 0.3416,
    "at": null
@@ -531,6 +540,10 @@ const SW_DATA = {
    "p": 0.6944,
    "at": "2026-12-22T14:49:49Z"
   },
+  "dallas-stars-chicago-blackhawks-2027-01-02": {
+   "p": 0.7667,
+   "at": "2027-01-02T02:00:43Z"
+  },
   "dallas-stars-new-york-rangers-2026-12-31": {
    "p": 0.6141,
    "at": "2026-12-31T06:00:59Z"
@@ -546,6 +559,10 @@ const SW_DATA = {
   "detroit-red-wings-carolina-hurricanes-2026-12-31": {
    "p": 0.3192,
    "at": "2026-12-31T06:00:59Z"
+  },
+  "detroit-red-wings-edmonton-oilers-2027-01-02": {
+   "p": 0.3945,
+   "at": "2027-01-02T02:00:43Z"
   },
   "detroit-red-wings-florida-panthers-2026-12-12": {
    "p": 0.3594,
@@ -587,6 +604,10 @@ const SW_DATA = {
    "p": 0.6576,
    "at": null
   },
+  "florida-panthers-montreal-canadiens-2027-01-02": {
+   "p": 0.4763,
+   "at": "2027-01-02T02:00:43Z"
+  },
   "florida-panthers-nashville-predators-2026-12-28": {
    "p": 0.5645,
    "at": "2026-12-28T04:00:47Z"
@@ -598,6 +619,10 @@ const SW_DATA = {
   "florida-panthers-tampa-bay-lightning-2026-12-26": {
    "p": 0.5276,
    "at": "2026-12-26T00:01:38Z"
+  },
+  "los-angeles-kings-new-jersey-devils-2027-01-02": {
+   "p": 0.5335,
+   "at": "2027-01-02T02:00:43Z"
   },
   "los-angeles-kings-toronto-maple-leafs-2026-12-30": {
    "p": 0.6698,
@@ -795,6 +820,10 @@ const SW_DATA = {
    "p": 0.5041,
    "at": "2027-01-01T05:00:46Z"
   },
+  "san-jose-sharks-toronto-maple-leafs-2027-01-02": {
+   "p": 0.4722,
+   "at": "2027-01-02T02:00:43Z"
+  },
   "san-jose-sharks-vancouver-canucks-2026-12-14": {
    "p": 0.625,
    "at": null
@@ -806,6 +835,10 @@ const SW_DATA = {
   "seattle-kraken-nashville-predators-2026-12-12": {
    "p": 0.471,
    "at": null
+  },
+  "seattle-kraken-new-york-islanders-2027-01-02": {
+   "p": 0.4833,
+   "at": "2027-01-02T02:00:43Z"
   },
   "seattle-kraken-philadelphia-flyers-2026-12-29": {
    "p": 0.5005,
@@ -826,6 +859,10 @@ const SW_DATA = {
   "st-louis-blues-winnipeg-jets-2026-12-15": {
    "p": 0.5471,
    "at": null
+  },
+  "tampa-bay-lightning-buffalo-sabres-2027-01-02": {
+   "p": 0.5194,
+   "at": "2027-01-02T02:00:43Z"
   },
   "tampa-bay-lightning-calgary-flames-2026-12-17": {
    "p": 0.6645,
@@ -879,6 +916,10 @@ const SW_DATA = {
    "p": 0.4938,
    "at": null
   },
+  "utah-mammoth-vancouver-canucks-2027-01-02": {
+   "p": 0.7092,
+   "at": "2027-01-02T02:00:43Z"
+  },
   "vancouver-canucks-los-angeles-kings-2026-12-28": {
    "p": 0.3646,
    "at": "2026-12-28T04:00:47Z"
@@ -898,6 +939,10 @@ const SW_DATA = {
   "vegas-golden-knights-carolina-hurricanes-2026-12-21": {
    "p": 0.3873,
    "at": null
+  },
+  "vegas-golden-knights-colorado-avalanche-2027-01-02": {
+   "p": 0.4389,
+   "at": "2027-01-02T02:00:43Z"
   },
   "vegas-golden-knights-new-york-islanders-2026-12-18": {
    "p": 0.5909,
@@ -923,9 +968,17 @@ const SW_DATA = {
    "p": 0.5536,
    "at": "2026-12-28T04:00:47Z"
   },
+  "washington-capitals-ottawa-senators-2027-01-02": {
+   "p": 0.5291,
+   "at": "2027-01-02T02:00:43Z"
+  },
   "washington-capitals-st-louis-blues-2026-12-19": {
    "p": 0.5706,
    "at": null
+  },
+  "winnipeg-jets-calgary-flames-2027-01-02": {
+   "p": 0.6026,
+   "at": "2027-01-02T02:00:43Z"
   },
   "winnipeg-jets-dallas-stars-2026-12-19": {
    "p": 0.4611,
@@ -2032,7 +2085,7 @@ const MATCH_FACTS = {
 "pittsburgh-penguins-buffalo-sabres-2026-12-22": {"no": 593, "goals": [["1 01:29", "home", "Rutger McGroarty", 2, 5], ["1 05:24", "away", "Olen Zellweger", 8, 4], ["2 03:02", "away", "Jason Polin", 41, 1], ["2 04:31", "home", "Elmer Soderblom", 25, 1], ["2 14:39", "home", "Nick Blankenburg", 77, 2], ["2 19:50", "away", "Josh Doan", 91, 8], ["3 12:59", "away", "Zach Benson", 6, 13]]},
 "pittsburgh-penguins-carolina-hurricanes-2026-12-29": {"no": 630, "goals": [["1 04:55", "home", "Ville Koivunen", 41, 4], ["1 08:02", "away", "Alexander Nikishin", 21, 4], ["1 12:47", "away", "William Carrier", 28, 4], ["1 13:58", "away", "Seth Jarvis", 24, 9], ["1 15:11", "home", "Sidney Crosby", 87, 12], ["1 19:34", "away", "K'Andre Miller", 19, 4], ["2 01:23", "home", "Tommy Novak", 18, 14], ["2 10:04", "home", "Sidney Crosby", 87, 13], ["3 07:35", "away", "Taylor Hall", 71, 7], ["3 14:47", "away", "Andrei Svechnikov", 37, 17], ["3 16:28", "away", "Seth Jarvis", 24, 10]]},
 "pittsburgh-penguins-los-angeles-kings-2026-12-17": {"no": 554, "goals": [["1 05:04", "home", "Atley Calvert", 84, 3], ["1 12:08", "away", "Adrian Kempe", 9, 10], ["1 14:13", "home", "Sidney Crosby", 87, 11], ["3 12:59", "away", "Kevin Fiala", 22, 3], ["4 04:45", "away", "Erik Haula", 56, 6]]},
-"pittsburgh-penguins-minnesota-wild-2027-01-01": {"no": 654},
+"pittsburgh-penguins-minnesota-wild-2027-01-01": {"no": 654, "goals": [["1 07:48", "home", "Atley Calvert", 84, 4], ["1 11:22", "away", "Jared Spurgeon", 46, 3], ["1 14:21", "home", "Elmer Soderblom", 25, 4], ["2 16:28", "away", "Bobby Brink", 10, 9], ["2 19:23", "away", "Quinn Hughes", 43, 11], ["3 02:26", "away", "Danila Yurov", 22, 10], ["3 16:32", "away", "Quinn Hughes", 43, 12]]},
 "pittsburgh-penguins-seattle-kraken-2026-12-18": {"no": 563, "goals": [["1 02:41", "home", "Hendrix Lapierre", 22, 6], ["1 11:03", "away", "Jordan Eberle", 7, 13], ["1 14:00", "home", "Tommy Novak", 18, 13], ["2 07:23", "away", "Jordan Eberle", 7, 14], ["2 16:46", "away", "Matty Beniers", 10, 12], ["2 18:36", "home", "Rutger McGroarty", 2, 4], ["3 02:57", "away", "Jacob Melanson", 63, 3], ["3 05:07", "home", "Erik Karlsson", 65, 5], ["4 01:52", "home", "Erik Karlsson", 65, 6]]},
 "pittsburgh-penguins-tampa-bay-lightning-2026-12-15": {"no": 540, "goals": [["1 09:41", "home", "Samuel Girard", 49, 5], ["1 17:02", "home", "Bryan Rust", 17, 4], ["2 08:42", "away", "Charle-Edouard D'Astous", 51, 5], ["2 11:28", "home", "Rickard Rakell", 67, 11], ["2 17:26", "home", "Ben Kindel", 81, 7], ["3 00:52", "home", "Erik Karlsson", 65, 4], ["3 01:30", "away", "Gage Goncalves", 93, 4], ["3 16:31", "home", "Tommy Novak", 18, 12]]},
 "psv-eindhoven-pec-zwolle-2026-12-20": {"goals": [["52", "home", "Ricardo Pepi", 9, null]]},
@@ -19359,6 +19412,7 @@ const NUMBER_LEARN = [
 ["2026-12-31",2,[8,31,35,36,65],[10,30,32,37,63,64]],
 ["2026-12-31",2,[99],[]],
 ["2026-12-31",2,[],[12,16,87]],
+["2027-01-01",2,[11,15,21,23,33,59],[14,22,31,32,35,58]],
 ["2027-01-01",2,[11,27,43,54,119,230],[22,23,28,109]],
 ["2027-01-01",2,[11,39,46],[15,22,613]],
 ["2027-01-01",2,[15,17,21,32,3012],[11,18,19,30,31,97]],
