@@ -346,7 +346,8 @@ const TRACK_RESULTS = [
   {"id": "nashville-predators-florida-panthers-2027-01-01", "h": 4, "a": 3, "scorers": ["Vitali Pinchuk", "Carter Verhaeghe", "Nils Hoglander", "Anton Lundell", "Alexander Kerfoot", "Matthew Tkachuk"]},
   {"id": "chicago-blackhawks-boston-bruins-2027-01-01", "h": 3, "a": 2, "scorers": ["Patrick Kane", "Marat Khusnutdinov", "Oliver Moore", "Frederic Brunet"]},
   {"id": "anaheim-ducks-new-jersey-devils-2027-01-01", "h": 3, "a": 1, "scorers": ["Timo Meier", "Judd Caulfield", "Tristan Luneau", "Leo Carlsson"]},
-  {"id": "san-jose-sharks-philadelphia-flyers-2027-01-01", "h": 1, "a": 2, "scorers": ["Noah Cates", "Tyson Foerster", "Kiefer Sherwood"]}
+  {"id": "san-jose-sharks-philadelphia-flyers-2027-01-01", "h": 1, "a": 2, "scorers": ["Noah Cates", "Tyson Foerster", "Kiefer Sherwood"]},
+  {"id": "washington-wizards-san-antonio-spurs-2027-01-01", "h": 101, "a": 120, "scorers": ["Victor Wembanyama"]}
 ];
 ;
 /* js/data/strong.js */
@@ -19317,6 +19318,7 @@ const NUMBER_LEARN = [
 ["2027-01-01",2,[11,27,43,54,119,230],[22,23,28,109]],
 ["2027-01-01",2,[11,39,46],[15,22,613]],
 ["2027-01-01",2,[15,17,21,32,3012],[11,18,19,30,31,97]],
+["2027-01-01",2,[18,31,316],[13,89]],
 ["2027-01-01",2,[27,28,53,54,106],[29,51,55]],
 ["2027-01-01",3,[33,48,60,63,94],[9,18,20,22,30,31,47,54,84,226]]
 ];
