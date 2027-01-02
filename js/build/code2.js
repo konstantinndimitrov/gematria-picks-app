@@ -1931,6 +1931,7 @@ const MATCH_FACTS = {
 "anaheim-ducks-vegas-golden-knights-2026-12-22": {"no": 600, "goals": [["1 08:11", "home", "Cutter Gauthier", 61, 30], ["1 15:54", "home", "Cutter Gauthier", 61, 31], ["1 16:54", "away", "Tomas Hertl", 48, 14], ["3 18:12", "home", "Leo Carlsson", 91, 11]]},
 "arsenal-ipswich-2027-01-02": {"goals": [["54", "home", "Martin degaard", 8, null], ["83", "home", "Martin degaard", 8, null]]},
 "arsenal-manchester-united-2026-12-20": {"goals": [["7", "home", "Christos Tzolis", 17, null], ["32", "home", "Piero Hincapie", 5, null], ["45'+4", "away", "Bruno Fernandes", 8, null], ["49", "home", "Kai Havertz", 29, null], ["52", "away", "Bruno Fernandes", 8, null]]},
+"as-roma-frosinone-2027-01-02": {"goals": [["23", "away", "Antonio Raimondo", 9, null], ["48", "home", "Matias Soule", 18, null], ["52", "home", "Daniele Ghilardi", 87, null]]},
 "aston-villa-crystal-palace-2026-12-05": {"goals": [["13", "away", "Jean-Philippe Mateta", 14, null], ["35", "away", "Yeremy Pino", 10, null], ["42", "away", "Jean-Philippe Mateta", 14, null], ["79", "home", "Alysson", 47, null], ["84", "home", "Brian Madjo", 39, null], ["90'+5", "home", "Ibrahim Mbaye", 19, null]]},
 "aston-villa-everton-2026-12-02": {"goals": [["7", "away", "Jake O'Brien", 15, null], ["60", "home", "Joao Gomes", 35, null], ["75", "home", "Brian Madjo", 39, null]]},
 "aston-villa-leeds-2026-12-26": {"goals": [["16", "home", "Nicolas Jackson", 11, null], ["28", "home", "Ilia Gruev (own goal)", 44, null]]},
