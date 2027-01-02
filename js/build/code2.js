@@ -3176,13 +3176,15 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": "Zaccharie Risacher",
-  "solid": [],
+  "scorer": "Daniel Gafford",
+  "solid": [
+   "Cooper Flagg"
+  ],
   "odds": {
    "home": 1.42,
    "away": 2.96
   },
-  "at": "2027-01-02T15:43:14Z",
+  "at": "2027-01-02T15:46:23Z",
   "kick": "2027-01-03T00:30:00.000Z"
  },
  "atlanta-hawks-detroit-pistons-2026-12-23": {
@@ -4685,10 +4687,10 @@ const OFFICIAL = {
   "scorer": "Donovan Mitchell",
   "solid": [],
   "odds": {
-   "home": 2.14,
-   "away": 1.74
+   "home": 2.09,
+   "away": 1.78
   },
-  "at": "2027-01-02T15:43:14Z",
+  "at": "2027-01-02T15:46:23Z",
   "kick": "2027-01-02T18:00:00.000Z"
  },
  "charlotte-hornets-orlando-magic-2026-12-29": {
@@ -5141,7 +5143,7 @@ const OFFICIAL = {
    "home": 3.31,
    "away": 1.35
   },
-  "at": "2027-01-02T15:43:14Z",
+  "at": "2027-01-02T15:46:23Z",
   "kick": "2027-01-03T01:00:00.000Z"
  },
  "cleveland-cavaliers-la-clippers-2026-12-31": {
@@ -6344,7 +6346,7 @@ const OFFICIAL = {
    "home": 1.57,
    "away": 2.46
   },
-  "at": "2027-01-02T15:43:14Z",
+  "at": "2027-01-02T15:46:23Z",
   "kick": "2027-01-02T22:00:00.000Z"
  },
  "deportivo-real-madrid-2026-12-20": {
@@ -7613,7 +7615,7 @@ const OFFICIAL = {
    "home": 1.33,
    "away": 3.49
   },
-  "at": "2027-01-02T15:43:14Z",
+  "at": "2027-01-02T15:46:23Z",
   "kick": "2027-01-03T01:30:00.000Z"
  },
  "golden-state-warriors-denver-nuggets-2026-12-25": {
@@ -8074,7 +8076,7 @@ const OFFICIAL = {
    "home": 2.2,
    "away": 1.7
   },
-  "at": "2027-01-02T15:43:14Z",
+  "at": "2027-01-02T15:46:23Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "indiana-pacers-orlando-magic-2026-12-31": {
@@ -10589,7 +10591,7 @@ const OFFICIAL = {
    "home": 3.16,
    "away": 1.38
   },
-  "at": "2027-01-02T15:43:14Z",
+  "at": "2027-01-02T15:46:23Z",
   "kick": "2027-01-03T00:00:00.000Z"
  },
  "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23": {
@@ -11485,7 +11487,7 @@ const OFFICIAL = {
    "home": 1.16,
    "away": 5.51
   },
-  "at": "2027-01-02T15:43:14Z",
+  "at": "2027-01-02T15:46:23Z",
   "kick": "2027-01-03T01:00:00.000Z"
  },
  "orlando-magic-charlotte-hornets-2026-12-23": {
@@ -12150,7 +12152,7 @@ const OFFICIAL = {
    "home": 1.15,
    "away": 5.85
   },
-  "at": "2027-01-02T15:43:14Z",
+  "at": "2027-01-02T15:46:23Z",
   "kick": "2027-01-03T02:00:00.000Z"
  },
  "pittsburgh-penguins-buffalo-sabres-2026-12-22": {
@@ -12421,13 +12423,13 @@ const OFFICIAL = {
    ]
   },
   "scorePick": null,
-  "scorer": "Deni Avdija",
+  "scorer": "Jayson Tatum",
   "solid": [],
   "odds": {
    "home": 1.95,
    "away": 1.88
   },
-  "at": "2027-01-02T15:43:14Z",
+  "at": "2027-01-02T15:46:23Z",
   "kick": "2027-01-03T03:00:00.000Z"
  },
  "portland-trail-blazers-brooklyn-nets-2026-12-29": {
