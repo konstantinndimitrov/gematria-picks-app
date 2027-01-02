@@ -344,7 +344,9 @@ const TRACK_RESULTS = [
   {"id": "phoenix-suns-new-york-knicks-2026-12-31", "h": 121, "a": 102, "scorers": ["Devin Booker"]},
   {"id": "leeds-everton-2027-01-01", "h": 3, "a": 1, "scorers": ["Noah Okafor", "Sean Longstaff", "Dominic Calvert-Lewin", "Charly Alcaraz"]},
   {"id": "nashville-predators-florida-panthers-2027-01-01", "h": 4, "a": 3, "scorers": ["Vitali Pinchuk", "Carter Verhaeghe", "Nils Hoglander", "Anton Lundell", "Alexander Kerfoot", "Matthew Tkachuk"]},
-  {"id": "chicago-blackhawks-boston-bruins-2027-01-01", "h": 3, "a": 2, "scorers": ["Patrick Kane", "Marat Khusnutdinov", "Oliver Moore", "Frederic Brunet"]}
+  {"id": "chicago-blackhawks-boston-bruins-2027-01-01", "h": 3, "a": 2, "scorers": ["Patrick Kane", "Marat Khusnutdinov", "Oliver Moore", "Frederic Brunet"]},
+  {"id": "anaheim-ducks-new-jersey-devils-2027-01-01", "h": 3, "a": 1, "scorers": ["Timo Meier", "Judd Caulfield", "Tristan Luneau", "Leo Carlsson"]},
+  {"id": "san-jose-sharks-philadelphia-flyers-2027-01-01", "h": 1, "a": 2, "scorers": ["Noah Cates", "Tyson Foerster", "Kiefer Sherwood"]}
 ];
 ;
 /* js/data/strong.js */
@@ -353,7 +355,7 @@ const SW_DATA = {
  "season": {
   "n": 84,
   "k": 65,
-  "games": 651
+  "games": 653
  },
  "games": {
   "anaheim-ducks-colorado-avalanche-2026-12-27": {
@@ -945,7 +947,7 @@ const SWF_DATA = {
  "season": {
   "n": 120,
   "k": 95,
-  "games": 915
+  "games": 916
  },
  "games": {
   "1-fc-union-berlin-tsg-hoffenheim-2026-12-20": {
@@ -964,6 +966,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "arsenal-ipswich-2027-01-02": {
+   "p": [
+    0.8287,
+    0.1345,
+    0.0369
+   ],
+   "at": "2027-01-02T00:02:09Z"
+  },
   "arsenal-manchester-united-2026-12-20": {
    "p": [
     0.6866,
@@ -971,6 +981,22 @@ const SWF_DATA = {
     0.1045
    ],
    "at": null
+  },
+  "as-monaco-nice-2027-01-02": {
+   "p": [
+    0.5379,
+    0.2564,
+    0.2057
+   ],
+   "at": "2027-01-02T00:02:09Z"
+  },
+  "as-roma-frosinone-2027-01-02": {
+   "p": [
+    0.6894,
+    0.2071,
+    0.1035
+   ],
+   "at": "2027-01-02T00:02:09Z"
   },
   "aston-villa-crystal-palace-2026-12-05": {
    "p": [
@@ -1020,6 +1046,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "bournemouth-aston-villa-2027-01-02": {
+   "p": [
+    0.4044,
+    0.28,
+    0.3156
+   ],
+   "at": "2027-01-02T00:02:09Z"
+  },
   "bournemouth-brighton-2026-12-02": {
    "p": [
     0.4315,
@@ -1052,6 +1086,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "brentford-crystal-palace-2027-01-02": {
+   "p": [
+    0.6472,
+    0.2263,
+    0.1264
+   ],
+   "at": "2027-01-02T00:02:09Z"
+  },
   "brentford-newcastle-2026-12-19": {
    "p": [
     0.5392,
@@ -1060,6 +1102,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "brest-marseille-2027-01-02": {
+   "p": [
+    0.3072,
+    0.2806,
+    0.4121
+   ],
+   "at": "2027-01-02T00:02:09Z"
+  },
   "brighton-ipswich-2026-12-20": {
    "p": [
     0.71,
@@ -1067,6 +1117,22 @@ const SWF_DATA = {
     0.0908
    ],
    "at": null
+  },
+  "brighton-manchester-united-2027-01-02": {
+   "p": [
+    0.558,
+    0.2563,
+    0.1857
+   ],
+   "at": "2027-01-02T00:02:09Z"
+  },
+  "cagliari-genoa-2027-01-02": {
+   "p": [
+    0.4142,
+    0.2795,
+    0.3063
+   ],
+   "at": "2027-01-02T00:02:09Z"
   },
   "celta-vigo-atletico-madrid-2026-12-20": {
    "p": [
@@ -1148,6 +1214,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "espanyol-barcelona-2027-01-02": {
+   "p": [
+    0.0901,
+    0.1985,
+    0.7114
+   ],
+   "at": "2027-01-02T00:02:09Z"
+  },
   "everton-liverpool-2026-11-29": {
    "p": [
     0.2648,
@@ -1187,6 +1261,14 @@ const SWF_DATA = {
     0.4111
    ],
    "at": null
+  },
+  "fiorentina-lazio-2027-01-02": {
+   "p": [
+    0.1963,
+    0.2535,
+    0.5502
+   ],
+   "at": "2027-01-02T00:02:09Z"
   },
   "forest-chelsea-2026-11-27": {
    "p": [
@@ -1340,6 +1422,22 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "levante-valencia-2027-01-02": {
+   "p": [
+    0.3649,
+    0.2827,
+    0.3524
+   ],
+   "at": "2027-01-02T00:02:09Z"
+  },
+  "liverpool-coventry-2027-01-02": {
+   "p": [
+    0.7609,
+    0.1732,
+    0.0659
+   ],
+   "at": "2027-01-02T00:02:09Z"
+  },
   "liverpool-leeds-2026-12-12": {
    "p": [
     0.5514,
@@ -1363,6 +1461,14 @@ const SWF_DATA = {
     0.1556
    ],
    "at": null
+  },
+  "lorient-aj-auxerre-2027-01-02": {
+   "p": [
+    0.5428,
+    0.2591,
+    0.1981
+   ],
+   "at": "2027-01-02T00:02:09Z"
   },
   "man-city-chelsea-2026-12-12": {
    "p": [
@@ -1412,6 +1518,14 @@ const SWF_DATA = {
    ],
    "at": "2026-12-30T00:01:22Z"
   },
+  "monza-ac-milan-2027-01-02": {
+   "p": [
+    0.1789,
+    0.2512,
+    0.5699
+   ],
+   "at": "2027-01-02T00:02:09Z"
+  },
   "nec-nijmegen-ado-den-haag-2026-12-20": {
    "p": [
     0.6689,
@@ -1452,6 +1566,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "nottingham-forest-fulham-2027-01-02": {
+   "p": [
+    0.4918,
+    0.2683,
+    0.2399
+   ],
+   "at": "2027-01-02T00:02:09Z"
+  },
   "psv-eindhoven-pec-zwolle-2026-12-20": {
    "p": [
     0.8222,
@@ -1460,6 +1582,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "rayo-vallecano-atletico-madrid-2027-01-02": {
+   "p": [
+    0.2032,
+    0.2575,
+    0.5393
+   ],
+   "at": "2027-01-02T00:02:09Z"
+  },
   "rayo-vallecano-malaga-2026-12-20": {
    "p": [
     0.5957,
@@ -1467,6 +1597,14 @@ const SWF_DATA = {
     0.1628
    ],
    "at": null
+  },
+  "real-sociedad-osasuna-2027-01-02": {
+   "p": [
+    0.4812,
+    0.2701,
+    0.2487
+   ],
+   "at": "2027-01-02T00:02:09Z"
   },
   "sc-cambuur-fc-groningen-2026-12-20": {
    "p": [
@@ -1500,6 +1638,14 @@ const SWF_DATA = {
    ],
    "at": null
   },
+  "sunderland-hull-2027-01-02": {
+   "p": [
+    0.4191,
+    0.2752,
+    0.3058
+   ],
+   "at": "2027-01-02T00:02:09Z"
+  },
   "torino-cagliari-2026-12-20": {
    "p": [
     0.4927,
@@ -1507,6 +1653,14 @@ const SWF_DATA = {
     0.2383
    ],
    "at": null
+  },
+  "torino-venezia-2027-01-02": {
+   "p": [
+    0.5772,
+    0.2485,
+    0.1743
+   ],
+   "at": "2027-01-02T00:02:09Z"
   },
   "tottenham-bournemouth-2026-12-26": {
    "p": [
@@ -1523,6 +1677,22 @@ const SWF_DATA = {
     0.4706
    ],
    "at": "2026-12-29T00:01:24Z"
+  },
+  "toulouse-angers-2027-01-02": {
+   "p": [
+    0.6238,
+    0.2338,
+    0.1424
+   ],
+   "at": "2027-01-02T00:02:09Z"
+  },
+  "troyes-stade-rennais-2027-01-02": {
+   "p": [
+    0.2165,
+    0.2639,
+    0.5196
+   ],
+   "at": "2027-01-02T00:02:09Z"
   },
   "venezia-monza-2026-12-20": {
    "p": [
@@ -1691,7 +1861,7 @@ const MATCH_FACTS = {
 "1-fc-union-berlin-tsg-hoffenheim-2026-12-20": {"goals": [["6", "away", "Adam Daghim", 14, null], ["14", "away", "Adam Hlozek", 10, null], ["43", "away", "Adam Daghim", 14, null], ["64", "away", "Vladimir Coufal", 34, null], ["79", "home", "Leopold Querfeld", 14, null], ["90", "away", "Valentin Lassig", 47, null]]},
 "alaves-elche-2026-12-20": {"goals": [["59", "home", "Toni Martinez", 11, null], ["71", "home", "Lucas Boye", 15, null]]},
 "anaheim-ducks-colorado-avalanche-2026-12-27": {"no": 618, "goals": [["1 02:55", "home", "Mikael Granlund", 64, 11], ["2 00:24", "away", "Nathan MacKinnon", 29, 13], ["2 01:17", "home", "Tristan Luneau", 67, 6], ["2 17:33", "away", "Brock Nelson", 11, 14], ["3 01:13", "home", "Leo Carlsson", 91, 12], ["3 16:19", "home", "Cutter Gauthier", 61, 32], ["3 19:34", "away", "Nathan MacKinnon", 29, 14]]},
-"anaheim-ducks-new-jersey-devils-2027-01-01": {"no": 652},
+"anaheim-ducks-new-jersey-devils-2027-01-01": {"no": 652, "goals": [["2 12:29", "away", "Timo Meier", 28, 17], ["3 08:04", "home", "Judd Caulfield", 28, 10], ["3 11:17", "home", "Tristan Luneau", 67, 7], ["3 19:27", "home", "Leo Carlsson", 91, 13]]},
 "anaheim-ducks-toronto-maple-leafs-2026-12-29": {"no": 636, "goals": [["1 03:59", "away", "Easton Cowan", 53, 11], ["1 09:23", "home", "Jackson LaCombe", 2, 3], ["1 10:38", "away", "Easton Cowan", 53, 12], ["2 09:01", "away", "Brandon Duhaime", 24, 4], ["2 15:12", "home", "Judd Caulfield", 28, 9], ["2 16:11", "away", "Gavin McKenna", 92, 10], ["3 16:47", "away", "Nick Paul", 20, 5]]},
 "anaheim-ducks-vancouver-canucks-2026-12-16": {"no": 549, "goals": [["1 05:43", "home", "Nikita Nesterenko", 13, 7], ["1 09:42", "away", "Luke Schenn", 2, 2], ["2 01:41", "home", "Beckett Sennecke", 45, 18], ["2 07:22", "away", "Brendan Gallagher", 7, 1], ["3 02:54", "home", "Cutter Gauthier", 61, 29], ["3 18:24", "home", "Alex Killorn", 17, 7]]},
 "anaheim-ducks-vegas-golden-knights-2026-12-22": {"no": 600, "goals": [["1 08:11", "home", "Cutter Gauthier", 61, 30], ["1 15:54", "home", "Cutter Gauthier", 61, 31], ["1 16:54", "away", "Tomas Hertl", 48, 14], ["3 18:12", "home", "Leo Carlsson", 91, 11]]},
@@ -1724,6 +1894,7 @@ const MATCH_FACTS = {
 "calgary-flames-vancouver-canucks-2026-12-26": {"no": 609, "goals": [["2 11:19", "away", "Brock Boeser", 6, 10], ["2 16:22", "home", "Simon Nemec", 71, 4], ["3 13:35", "home", "Jake Middleton", 55, 5]]},
 "calgary-flames-winnipeg-jets-2026-12-31": {"no": 648, "goals": [["1 00:49", "home", "Yegor Sharangovich", 17, 9], ["1 02:55", "home", "Mikael Backlund", 11, 6], ["2 02:19", "home", "Martin Pospisil", 76, 8], ["3 02:13", "away", "Morgan Barron", 36, 13], ["3 11:52", "home", "Mikael Backlund", 11, 7], ["3 16:31", "away", "Mark Scheifele", 55, 14], ["3 18:07", "home", "Yegor Sharangovich", 17, 10]]},
 "carolina-hurricanes-boston-bruins-2026-12-13": {"no": 527, "goals": [["1 01:45", "home", "Jordan Staal", 11, 2], ["1 15:49", "away", "Marat Khusnutdinov", 92, 5], ["2 06:03", "home", "William Carrier", 28, 3], ["2 18:17", "home", "Jackson Blake", 53, 12], ["3 11:13", "home", "Logan Stankoven", 22, 12]]},
+"carolina-hurricanes-nashville-predators-2027-01-02": {"no": 659},
 "carolina-hurricanes-new-york-islanders-2026-12-11": {"no": 512, "goals": [["1 01:31", "home", "Andrei Svechnikov", 37, 15], ["1 08:01", "away", "Bo Horvat", 14, 11], ["2 19:17", "away", "Ondrej Palat", 81, 5], ["3 01:28", "home", "Seth Jarvis", 24, 4], ["4 00:56", "home", "Sebastian Aho", 20, 17]]},
 "carolina-hurricanes-pittsburgh-penguins-2026-12-26": {"no": 606, "goals": [["1 13:38", "away", "Elmer Soderblom", 25, 2], ["1 17:54", "home", "Nikolaj Ehlers", 27, 8], ["2 10:58", "home", "Andrei Svechnikov", 37, 16], ["2 12:59", "away", "Rutger McGroarty", 2, 6], ["2 16:38", "home", "Eric Robinson", 50, 6], ["3 07:16", "home", "Logan Stankoven", 22, 14], ["3 07:36", "home", "Jordan Martinook", 48, 8], ["3 12:38", "home", "Seth Jarvis", 24, 7], ["3 15:48", "home", "Shayne Gostisbehere", 4, 6], ["3 18:29", "home", "Jackson Blake", 53, 15]]},
 "carolina-hurricanes-tampa-bay-lightning-2026-12-28": {"no": 623, "goals": [["1 06:02", "home", "Eric Robinson", 50, 7], ["1 13:14", "home", "Sebastian Aho", 20, 20], ["2 00:10", "home", "Taylor Hall", 71, 6], ["2 02:01", "home", "K'Andre Miller", 19, 3], ["2 04:33", "home", "Jalen Chatfield", 5, 4], ["2 16:08", "away", "Anthony Cirelli", 71, 9], ["3 02:02", "away", "Lucas Mercuri", 11, 2], ["3 19:13", "home", "Seth Jarvis", 24, 8]]},
@@ -1741,6 +1912,7 @@ const MATCH_FACTS = {
 "colorado-avalanche-st-louis-blues-2026-12-29": {"no": 633, "goals": [["1 13:16", "home", "Nicolas Roy", 10, 8], ["1 17:54", "away", "Mason McTavish", 83, 13], ["1 19:57", "home", "Nazem Kadri", 91, 11], ["2 05:16", "away", "Alexey Toropchenko", 13, 3], ["3 01:11", "home", "Nathan MacKinnon", 29, 15], ["3 07:58", "away", "Robert Thomas", 18, 9], ["3 13:42", "home", "Cale Makar", 8, 9], ["3 18:18", "home", "Martin Necas", 88, 13]]},
 "colorado-avalanche-utah-mammoth-2026-12-14": {"no": 534, "goals": [["1 06:27", "away", "Dmitri Simashev", 26, 8], ["2 13:21", "away", "Dmitri Simashev", 26, 9], ["2 15:54", "home", "Devon Toews", 7, 11], ["3 14:10", "home", "Brock Nelson", 11, 13], ["4 01:39", "away", "Dylan Guenther", 11, 10]]},
 "colorado-avalanche-washington-capitals-2026-12-12": {"no": 524, "goals": [["2 03:58", "away", "Ilya Protas", 62, 5], ["3 11:35", "away", "Tom Wilson", 43, 5]]},
+"columbus-blue-jackets-boston-bruins-2027-01-02": {"no": 660},
 "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {"no": 541, "goals": [["1 03:11", "away", "Jackson Blake", 53, 13], ["1 07:02", "away", "Nikolaj Ehlers", 27, 7], ["1 08:31", "home", "Damon Severson", 78, 4], ["1 08:53", "away", "Jaccob Slavin", 74, 3], ["1 16:04", "away", "Logan Stankoven", 22, 13], ["1 17:57", "home", "Luca Del Bel Belluz", 93, 5], ["2 02:53", "away", "K'Andre Miller", 19, 2], ["2 11:53", "away", "Seth Jarvis", 24, 5], ["3 00:58", "away", "Sebastian Aho", 20, 18], ["3 19:03", "away", "Jackson Blake", 53, 14]]},
 "columbus-blue-jackets-edmonton-oilers-2026-12-27": {"no": 613, "goals": [["1 00:26", "away", "Vasily Podkolzin", 92, 18], ["1 18:01", "home", "Matthew Knies", 89, 12], ["3 03:17", "away", "Vasily Podkolzin", 92, 19], ["3 03:51", "home", "Cole Sillinger", 4, 9], ["3 11:31", "away", "Owen Michaels", 43, 5], ["3 19:21", "home", "Matthew Knies", 89, 13], ["4 01:21", "away", "Connor McDavid", 97, 27]]},
 "columbus-blue-jackets-los-angeles-kings-2026-12-19": {"no": 572, "goals": [["1 03:28", "away", "Alex Laferriere", 14, 12], ["1 10:03", "away", "Alex Laferriere", 14, 13], ["1 19:57", "home", "Denton Mateychuk", 5, 5], ["2 16:14", "away", "Alex Laferriere", 14, 14], ["3 01:46", "home", "Adam Fantilli", 19, 10], ["3 03:05", "away", "Alex Turcotte", 15, 3], ["3 03:46", "home", "Damon Severson", 78, 5], ["3 09:08", "home", "Charlie Coyle", 3, 10], ["3 13:01", "away", "Mikey Anderson", 44, 3], ["3 15:01", "home", "Cole Sillinger", 4, 7]]},
@@ -1755,11 +1927,13 @@ const MATCH_FACTS = {
 "crystal-palace-arsenal-2026-12-27": {"goals": [["71", "away", "Kai Havertz", 29, null], ["80", "home", "Axel Disasi", 5, null]]},
 "crystal-palace-bournemouth-2026-12-30": {"goals": [["72", "away", "David Brooks", 7, null], ["90'+2", "away", "Justin Kluivert", 19, null]]},
 "dallas-stars-calgary-flames-2026-12-22": {"no": 597, "goals": [["1 07:47", "home", "Wyatt Johnston", 53, 17], ["1 14:36", "home", "Jason Robertson", 21, 19], ["2 09:51", "home", "Joel Kiviranta", 22, 4], ["2 13:59", "away", "Jake Middleton", 55, 4], ["2 19:07", "home", "Jamie Benn", 14, 9], ["3 02:12", "home", "Oskar Back", 10, 1], ["3 08:51", "away", "Matvei Gridin", 92, 8]]},
+"dallas-stars-chicago-blackhawks-2027-01-02": {"no": 664},
 "dallas-stars-new-york-rangers-2026-12-31": {"no": 649, "goals": [["1 03:15", "home", "Wyatt Johnston", 53, 22], ["1 06:43", "away", "Alexis Lafreniere", 13, 19], ["1 09:15", "away", "Tye Kartye", 24, 11], ["2 02:18", "away", "Gabe Perreault", 94, 9], ["2 06:04", "home", "Wyatt Johnston", 53, 23], ["2 15:18", "home", "Roope Hintz", 24, 11], ["2 18:47", "home", "Thomas Harley", 55, 4], ["3 00:36", "away", "Tye Kartye", 24, 12], ["3 03:11", "away", "Alexis Lafreniere", 13, 20]]},
 "dallas-stars-st-louis-blues-2026-12-12": {"no": 523, "goals": [["1 04:48", "home", "Justin Hryckowian", 49, 4], ["1 05:55", "home", "Tyler Myers", 57, 1], ["1 09:38", "away", "Mason McTavish", 83, 10], ["2 05:29", "home", "Esa Lindell", 23, 1], ["2 11:16", "away", "Jake Neighbours", 63, 8], ["2 12:06", "away", "Dylan Holloway", 81, 10], ["2 13:51", "home", "Wyatt Johnston", 53, 12], ["3 06:18", "home", "Arttu Hyry", 25, 7], ["3 07:58", "home", "Mikko Rantanen", 96, 16], ["3 10:22", "home", "Jason Robertson", 21, 17], ["3 10:57", "away", "Jimmy Snuggerud", 21, 19], ["3 12:31", "home", "Wyatt Johnston", 53, 13]]},
 "dallas-stars-washington-capitals-2026-12-15": {"no": 546, "goals": [["1 12:07", "home", "Mikko Rantanen", 96, 17], ["2 02:04", "away", "Aliaksei Protas", 21, 4], ["2 09:40", "away", "Alex Ovechkin", 8, 3], ["3 08:31", "away", "Cole Hutson", 44, 14]]},
 "deportivo-real-madrid-2026-12-20": {"goals": [["20", "away", "Kylian Mbappe", 10, null], ["65", "away", "Kylian Mbappe", 10, null], ["78", "away", "Jude Bellingham", 5, null]]},
 "detroit-red-wings-carolina-hurricanes-2026-12-31": {"no": 643, "goals": [["1 06:51", "away", "Jaccob Slavin", 74, 4], ["1 12:05", "away", "Logan Stankoven", 22, 15], ["1 13:24", "away", "Jordan Martinook", 48, 9], ["1 16:57", "home", "Moritz Seider", 53, 2], ["2 04:40", "home", "Anton Johansson", 42, 3], ["3 02:28", "home", "Keegan Kolesar", 55, 4], ["3 10:03", "away", "William Carrier", 28, 5], ["3 18:50", "away", "Sebastian Aho", 20, 21]]},
+"detroit-red-wings-edmonton-oilers-2027-01-02": {"no": 655},
 "detroit-red-wings-florida-panthers-2026-12-12": {"no": 521, "goals": [["1 00:32", "home", "Michael Brandsegg-Nygard", 28, 5], ["1 10:12", "away", "Sam Reinhart", 13, 14], ["2 10:45", "away", "Seth Jones", 3, 5], ["2 13:25", "away", "Anton Lundell", 15, 10], ["3 04:05", "away", "Gustav Forsling", 42, 3], ["3 04:20", "home", "Carter Mazur", 34, 2], ["3 08:16", "home", "Alex DeBrincat", 93, 11], ["3 18:11", "home", "Andrew Copp", 18, 7]]},
 "detroit-red-wings-los-angeles-kings-2026-12-15": {"no": 538, "goals": [["2 06:41", "home", "Viktor Arvidsson", 33, 10], ["2 10:19", "home", "Emmitt Finnie", 58, 12], ["2 13:06", "home", "Justin Faulk", 72, 5]]},
 "detroit-red-wings-new-york-rangers-2026-12-11": {"no": 510, "goals": [["1 03:10", "away", "Adam Fox", 23, 3], ["1 12:45", "away", "Will Cuylle", 50, 11], ["1 17:49", "away", "Vladislav Gavrikov", 44, 3], ["2 08:15", "away", "Mika Zibanejad", 93, 10], ["2 08:48", "home", "Lucas Raymond", 23, 12], ["2 09:34", "home", "J.T. Compher", 37, 6], ["2 13:35", "home", "Alex DeBrincat", 93, 10], ["3 19:21", "home", "Justin Faulk", 72, 4], ["4 01:25", "away", "Will Cuylle", 50, 12]]},
@@ -1775,6 +1949,7 @@ const MATCH_FACTS = {
 "fiorentina-bologna-2026-12-20": {"goals": [["12", "home", "Mateo Pellegrino", 32, null], ["51", "away", "Matteo Darmian", 36, null], ["66", "away", "Roberto Piccoli", 91, null], ["87", "away", "Jens Odgaard", 21, null]]},
 "florida-panthers-buffalo-sabres-2026-12-30": {"no": 638, "goals": [["1 00:23", "home", "Uvis Balinskis", 26, 1], ["1 08:23", "away", "Jiri Kulich", 20, 7], ["1 09:23", "away", "Jason Polin", 41, 2], ["1 15:17", "away", "Zach Benson", 6, 15], ["2 04:44", "home", "Sam Reinhart", 13, 19], ["2 16:55", "home", "Matthew Tkachuk", 19, 11]]},
 "florida-panthers-calgary-flames-2026-12-19": {"no": 568, "goals": [["1 04:18", "home", "Matthew Tkachuk", 19, 9], ["1 15:21", "home", "Carter Verhaeghe", 23, 14], ["1 17:13", "home", "Sam Reinhart", 13, 16], ["2 01:59", "away", "Matvei Gridin", 92, 7], ["2 13:17", "home", "Seth Jones", 3, 7]]},
+"florida-panthers-montreal-canadiens-2027-01-02": {"no": 656},
 "florida-panthers-nashville-predators-2026-12-28": {"no": 621, "goals": [["2 11:35", "away", "Roman Josi", 59, 9], ["2 16:11", "home", "Aleksander Barkov", 16, 5], ["3 01:17", "home", "Niko Mikkola", 77, 4], ["3 11:04", "away", "Jack Drury", 18, 5], ["4 02:44", "home", "Anton Lundell", 15, 11]]},
 "florida-panthers-st-louis-blues-2026-12-21": {"no": 586, "goals": [["1 06:07", "away", "Pavel Buchnevich", 89, 8], ["1 08:13", "home", "Matthew Tkachuk", 19, 10], ["1 16:37", "home", "Gustav Forsling", 42, 4], ["1 18:05", "away", "Dylan Holloway", 81, 13], ["1 19:14", "away", "Jake Neighbours", 63, 10], ["2 08:09", "away", "Jimmy Snuggerud", 21, 21], ["2 13:13", "home", "Sam Reinhart", 13, 17], ["2 19:18", "home", "Aleksander Barkov", 16, 4], ["3 02:06", "home", "Carter Verhaeghe", 23, 15], ["3 05:01", "away", "Robert Thomas", 18, 8], ["3 15:52", "away", "Connor McMichael", 77, 5], ["3 17:56", "away", "Colton Parayko", 55, 5]]},
 "florida-panthers-tampa-bay-lightning-2026-12-26": {"no": 601, "goals": [["1 18:18", "home", "Sam Reinhart", 13, 18], ["2 00:37", "home", "Brady Tkachuk", 8, 18], ["2 11:40", "home", "Carter Verhaeghe", 23, 16], ["2 17:52", "away", "John Carlson", 74, 9], ["3 05:41", "home", "Brad Marchand", 63, 3]]},
@@ -1861,19 +2036,22 @@ const MATCH_FACTS = {
 "psv-eindhoven-pec-zwolle-2026-12-20": {"goals": [["52", "home", "Ricardo Pepi", 9, null]]},
 "rayo-vallecano-malaga-2026-12-20": {"goals": [["3", "away", "Adrian Nino", 21, null], ["23", "home", "Alfonso Herrero (own goal)", 1, null], ["50", "home", "Adria Pedrosa", 17, null], ["52", "home", "Jorge de Frutos", 19, null], ["82", "away", "Adrian Nino", 21, null]]},
 "san-jose-sharks-los-angeles-kings-2026-12-11": {"no": 513, "goals": [["1 03:49", "home", "Sam Dickinson", 6, 2], ["1 11:06", "away", "Alex Laferriere", 14, 10], ["2 07:57", "home", "Will Smith", 2, 12], ["2 08:08", "away", "Artemi Panarin", 10, 13], ["2 19:09", "home", "Michael Misa", 77, 7], ["3 11:00", "home", "Jacob Trouba", 65, 3], ["3 18:08", "home", "Ivar Stenberg", 41, 13]]},
-"san-jose-sharks-philadelphia-flyers-2027-01-01": {"no": 653},
+"san-jose-sharks-philadelphia-flyers-2027-01-01": {"no": 653, "goals": [["1 12:43", "away", "Noah Cates", 27, 8], ["2 12:12", "away", "Tyson Foerster", 71, 11], ["3 04:38", "home", "Kiefer Sherwood", 44, 8]]},
+"san-jose-sharks-toronto-maple-leafs-2027-01-02": {"no": 663},
 "san-jose-sharks-vancouver-canucks-2026-12-14": {"no": 535, "goals": [["1 01:50", "home", "Luca Cagnoni", 42, 2], ["1 15:20", "away", "Luke Schenn", 2, 1], ["1 19:13", "home", "Will Smith", 2, 13], ["2 03:57", "home", "Ivar Stenberg", 41, 14], ["3 04:23", "home", "Will Smith", 2, 14], ["3 17:09", "away", "Elias Pettersson", 40, 7], ["3 19:20", "home", "Kiefer Sherwood", 44, 4]]},
 "san-jose-sharks-vegas-golden-knights-2026-12-26": {"no": 611, "goals": [["1 00:32", "away", "William Karlsson", 71, 13], ["1 17:55", "away", "Jack Eichel", 9, 14], ["2 01:42", "home", "Jacob Trouba", 65, 5], ["2 08:00", "home", "Will Smith", 2, 17], ["2 10:28", "away", "Shea Theodore", 27, 6], ["3 13:07", "home", "Tyler Toffoli", 73, 11]]},
 "sc-cambuur-fc-groningen-2026-12-20": {"goals": [["51", "home", "Sami Bouhoudane", 7, null], ["59", "away", "Tika De Jonge", 8, null], ["81", "away", "Thom Van Bergen", 26, null]]},
 "sc-freiburg-vfb-stuttgart-2026-12-20": {"goals": [["16", "home", "Yuito Suzuki", 14, null], ["48", "away", "Maximilian Mittelstadt", 7, null], ["90'+4", "home", "Keisuke Goto", 42, null]]},
 "schalke-04-borussia-monchengladbach-2026-12-20": {"goals": [["30", "home", "Hwang Hee-Chan", 7, null], ["50", "away", "Tim Kleindienst", 11, null], ["90'+4", "home", "Mert Can Ayhan", 43, null]]},
 "seattle-kraken-nashville-predators-2026-12-12": {"no": 526, "goals": [["1 02:53", "home", "Matthew Wood", 71, 5], ["1 06:46", "away", "Mavrik Bourque", 22, 3], ["1 14:58", "home", "Bobby McMann", 74, 4], ["3 16:38", "away", "Shane Wright", 15, 5], ["4 01:10", "away", "Alexander Kerfoot", 14, 4]]},
+"seattle-kraken-new-york-islanders-2027-01-02": {"no": 668},
 "seattle-kraken-philadelphia-flyers-2026-12-29": {"no": 635, "goals": [["2 10:28", "home", "Jordan Eberle", 7, 16], ["2 17:32", "home", "Jared McCann", 19, 5], ["3 16:52", "away", "Christian Dvorak", 22, 10], ["3 19:12", "home", "Kaapo Kakko", 84, 8]]},
 "seattle-kraken-san-jose-sharks-2026-12-22": {"no": 599, "goals": [["1 07:12", "home", "Chandler Stephenson", 9, 4], ["1 08:24", "away", "Jacob Trouba", 65, 4], ["2 04:28", "home", "Jordan Eberle", 7, 15], ["2 07:58", "away", "Macklin Celebrini", 71, 16], ["2 18:45", "away", "Kiefer Sherwood", 44, 6], ["3 16:57", "away", "Will Smith", 2, 16], ["3 19:30", "away", "Kiefer Sherwood", 44, 7]]},
 "st-louis-blues-new-york-rangers-2026-12-27": {"no": 614, "goals": [["1 10:08", "away", "Scott Morrow", 60, 2], ["1 14:57", "away", "Pavel Dorofeyev", 16, 8], ["2 04:04", "home", "Aleksanteri Kaskimaki", 41, 4], ["2 10:52", "away", "Alexis Lafreniere", 13, 17], ["3 08:56", "home", "Pius Suter", 22, 9], ["3 19:50", "away", "J.T. Miller", 10, 10]]},
 "st-louis-blues-tampa-bay-lightning-2026-12-13": {"no": 530, "goals": [["1 00:58", "away", "Jake Guentzel", 59, 16], ["1 02:25", "home", "Jimmy Snuggerud", 21, 20], ["1 08:17", "home", "Dylan Holloway", 81, 11], ["2 01:03", "away", "Brayden Point", 21, 6], ["2 01:53", "away", "John Carlson", 74, 8], ["2 07:24", "away", "Jakob Pelletier", 22, 1], ["2 19:59", "away", "Gage Goncalves", 93, 3], ["3 04:07", "away", "Brayden Point", 21, 7], ["3 09:57", "away", "Ryan McDonagh", 27, 3]]},
 "st-louis-blues-winnipeg-jets-2026-12-15": {"no": 542, "goals": [["2 08:14", "away", "Alex Iafallo", 9, 6], ["2 13:15", "home", "Jonatan Berggren", 29, 6]]},
 "sunderland-crystal-palace-2026-12-20": {"goals": [["18", "away", "Dario Osorio", 24, null], ["45'+3", "away", "Dario Osorio", 24, null], ["54", "home", "Nordi Mukiele", 20, null], ["90'+5", "home", "Kevin Danso", 4, null]]},
+"tampa-bay-lightning-buffalo-sabres-2027-01-02": {"no": 657},
 "tampa-bay-lightning-calgary-flames-2026-12-17": {"no": 552, "goals": [["1 17:52", "home", "Jake Guentzel", 59, 17], ["2 03:29", "away", "Mikael Backlund", 11, 5], ["2 08:17", "away", "Martin Pospisil", 76, 7], ["2 18:46", "away", "Joel Farabee", 86, 13], ["3 11:53", "home", "Sam O'Reilly", 23, 4], ["3 19:04", "home", "Anthony Cirelli", 71, 8], ["4 03:38", "home", "Zemgus Girgensons", 28, 2]]},
 "tampa-bay-lightning-montreal-canadiens-2026-12-31": {"no": 644, "goals": [["1 15:58", "home", "Jake Guentzel", 59, 20], ["1 17:59", "away", "David Reinbacher", 64, 1], ["2 00:41", "away", "Lane Hutson", 48, 8], ["2 18:51", "away", "Josh Anderson", 17, 10], ["3 02:26", "away", "Cole Caufield", 13, 17]]},
 "tampa-bay-lightning-nashville-predators-2026-12-29": {"no": 628, "goals": [["1 01:50", "home", "Lucas Mercuri", 11, 3], ["1 02:30", "away", "Alexander Kerfoot", 14, 5], ["1 15:27", "home", "Lucas Mercuri", 11, 4], ["2 05:24", "home", "Scott Sabourin", 49, 2], ["2 06:15", "home", "Brayden Point", 21, 8], ["2 10:57", "away", "Jayden Struble", 3, 6], ["3 17:00", "away", "Steven Stamkos", 91, 20], ["3 19:58", "away", "Filip Forsberg", 9, 15]]},
@@ -1890,11 +2068,13 @@ const MATCH_FACTS = {
 "utah-mammoth-colorado-avalanche-2026-12-31": {"no": 647, "goals": [["2 04:07", "away", "Gabriel Landeskog", 92, 11], ["3 14:55", "home", "MacKenzie Weegar", 52, 3], ["3 19:16", "home", "Vincent Trocheck", 16, 11]]},
 "utah-mammoth-new-jersey-devils-2026-12-29": {"no": 634, "goals": [["1 11:37", "away", "Nico Hischier", 13, 20], ["1 18:22", "home", "Logan Cooley", 92, 19], ["2 04:39", "away", "Luke Evangelista", 77, 9], ["3 08:07", "home", "Nick Schmaltz", 8, 12], ["3 10:21", "home", "Yegor Borikov", 65, 2], ["3 12:58", "home", "Anders Lee", 72, 8], ["3 16:49", "home", "Dylan Guenther", 11, 12]]},
 "utah-mammoth-new-york-islanders-2026-12-15": {"no": 545, "goals": [["1 01:24", "away", "Brayden Schenn", 10, 8], ["2 02:25", "home", "Anders Lee", 72, 7], ["2 16:50", "home", "Nick Schmaltz", 8, 11], ["3 08:56", "away", "Bo Horvat", 14, 12], ["4 03:05", "away", "Bo Horvat", 14, 13]]},
+"utah-mammoth-vancouver-canucks-2027-01-02": {"no": 666},
 "vancouver-canucks-los-angeles-kings-2026-12-28": {"no": 625, "goals": [["1 02:55", "away", "Artemi Panarin", 10, 15], ["1 07:32", "home", "Liam Ohgren", 92, 10], ["1 16:59", "home", "Drew O'Connor", 18, 6], ["3 03:19", "away", "Adrian Kempe", 9, 16], ["3 11:11", "away", "Drew Doughty", 8, 2]]},
 "vancouver-canucks-san-jose-sharks-2026-12-19": {"no": 575, "goals": [["1 09:59", "away", "Ivar Stenberg", 41, 15], ["2 06:01", "home", "Brendan Gallagher", 7, 2], ["2 19:03", "away", "Cam Lund", 46, 1]]},
 "vancouver-canucks-seattle-kraken-2026-12-30": {"no": 640, "goals": [["1 00:08", "home", "Drew O'Connor", 18, 7], ["1 06:17", "home", "Brendan Gallagher", 7, 3], ["2 15:47", "away", "Matthew Wood", 71, 8], ["3 17:02", "home", "Liam Ohgren", 92, 11]]},
 "vancouver-canucks-utah-mammoth-2026-12-21": {"no": 588, "goals": [["1 07:52", "home", "Jacob Quillan", 62, 1], ["2 05:46", "home", "Brock Boeser", 6, 9], ["2 18:52", "home", "Linus Karlsson", 94, 7], ["3 04:25", "home", "Jonathan Lekkerimaki", 88, 11], ["3 06:05", "away", "Dylan Guenther", 11, 11], ["3 17:51", "home", "Marco Rossi", 23, 9]]},
 "vegas-golden-knights-carolina-hurricanes-2026-12-21": {"no": 589, "goals": [["1 02:06", "home", "Mitch Marner", 93, 8], ["1 07:59", "home", "Mark Stone", 61, 14], ["1 09:53", "home", "Braeden Bowman", 42, 6], ["3 11:06", "away", "Seth Jarvis", 24, 6], ["3 19:47", "home", "Mitch Marner", 93, 9]]},
+"vegas-golden-knights-colorado-avalanche-2027-01-02": {"no": 667},
 "vegas-golden-knights-new-york-islanders-2026-12-18": {"no": 566, "goals": [["1 11:03", "away", "Emil Heineman", 51, 5], ["3 00:22", "home", "Tomas Hertl", 48, 13], ["3 10:51", "away", "Quinn Finley", 12, 1], ["3 14:19", "home", "Mitch Marner", 93, 7], ["4 02:41", "away", "Mathew Barzal", 13, 4]]},
 "vegas-golden-knights-san-jose-sharks-2026-12-16": {"no": 550, "goals": [["1 02:08", "home", "Jeremy Lauzon", 5, 3], ["1 07:13", "away", "Will Smith", 2, 15], ["1 10:25", "home", "Trevor Connelly", 24, 11], ["2 02:56", "away", "Kiefer Sherwood", 44, 5], ["2 10:01", "home", "Shea Theodore", 27, 5], ["3 00:18", "away", "Tyler Toffoli", 73, 10]]},
 "vegas-golden-knights-st-louis-blues-2026-12-31": {"no": 646, "goals": [["1 01:06", "home", "Mitch Marner", 93, 10], ["1 11:49", "away", "Connor McMichael", 77, 6], ["1 17:17", "home", "Braeden Bowman", 42, 8], ["2 04:09", "away", "Philip Broberg", 6, 9], ["2 12:39", "away", "Dylan Holloway", 81, 14], ["3 16:52", "away", "Aleksanteri Kaskimaki", 41, 5]]},
@@ -1902,7 +2082,9 @@ const MATCH_FACTS = {
 "washington-capitals-columbus-blue-jackets-2026-12-26": {"no": 605, "goals": [["1 01:41", "home", "Alex Tuch", 89, 17], ["1 02:39", "away", "Damon Severson", 78, 6], ["1 06:28", "away", "Kent Johnson", 91, 12], ["1 11:23", "away", "Luca Del Bel Belluz", 93, 7], ["2 06:04", "home", "Rasmus Sandin", 38, 1], ["2 08:59", "home", "Alex Tuch", 89, 18], ["2 12:17", "home", "Alex Tuch", 89, 19], ["2 14:53", "home", "Aliaksei Protas", 21, 5], ["3 13:09", "away", "Kent Johnson", 91, 13], ["3 18:26", "home", "Rasmus Sandin", 38, 2]]},
 "washington-capitals-detroit-red-wings-2026-12-17": {"no": 555, "goals": [["1 01:18", "away", "Alex DeBrincat", 93, 12], ["1 03:25", "away", "Lucas Raymond", 23, 13], ["2 07:26", "home", "Jordan Kyrou", 25, 6], ["3 07:03", "away", "Michael Brandsegg-Nygard", 28, 6], ["3 16:21", "away", "Marco Kasper", 92, 2]]},
 "washington-capitals-edmonton-oilers-2026-12-28": {"no": 622, "goals": [["1 00:37", "away", "Connor McDavid", 97, 28], ["1 03:35", "home", "Ilya Protas", 62, 7], ["1 08:02", "away", "Evan Bouchard", 2, 15], ["1 16:41", "home", "Anthony Beauvillier", 72, 4], ["3 01:15", "home", "Jakob Chychrun", 6, 4], ["3 19:23", "home", "Aliaksei Protas", 21, 6]]},
+"washington-capitals-ottawa-senators-2027-01-02": {"no": 658},
 "washington-capitals-st-louis-blues-2026-12-19": {"no": 571, "goals": [["2 02:29", "away", "Connor McMichael", 77, 4], ["2 06:59", "home", "Dylan Strome", 17, 8], ["3 00:49", "away", "Robert Thomas", 18, 7], ["3 13:08", "home", "Ryan Leonard", 9, 13], ["3 16:50", "away", "Dylan Holloway", 81, 12], ["3 18:24", "away", "Aleksanteri Kaskimaki", 41, 3], ["3 18:58", "away", "Alexey Toropchenko", 13, 2]]},
+"winnipeg-jets-calgary-flames-2027-01-02": {"no": 662},
 "winnipeg-jets-dallas-stars-2026-12-19": {"no": 574, "goals": [["1 06:04", "away", "Wyatt Johnston", 53, 14], ["1 12:17", "home", "Morgan Barron", 36, 10], ["2 09:20", "home", "Kyle Connor", 81, 26], ["2 10:11", "home", "Alex Iafallo", 9, 7], ["3 06:41", "away", "Wyatt Johnston", 53, 15], ["3 18:26", "home", "Gabriel Vilardi", 13, 8]]},
 "winnipeg-jets-dallas-stars-2026-12-20": {"no": 580, "goals": [["1 09:54", "away", "Jamie Benn", 14, 7], ["1 14:15", "away", "Sam Steel", 18, 2], ["2 13:25", "away", "Colin Blackwell", 15, 1], ["2 17:31", "home", "Cole Perfetti", 91, 12], ["3 04:46", "away", "Jamie Benn", 14, 8], ["3 05:47", "home", "Viggo Bjorck", 61, 3], ["3 18:08", "away", "Wyatt Johnston", 53, 16], ["3 19:09", "home", "Adam Lowry", 17, 8]]},
 "winnipeg-jets-san-jose-sharks-2026-12-28": {"no": 624, "goals": [["1 01:56", "away", "Mason Marchment", 27, 10], ["1 07:09", "away", "Will Smith", 2, 18], ["1 08:33", "away", "Dmitry Orlov", 9, 4], ["2 05:31", "away", "Macklin Celebrini", 71, 17], ["2 05:56", "away", "Tyler Toffoli", 73, 12]]}
@@ -2432,6 +2614,52 @@ const OFFICIAL = {
   "at": "2026-12-22T07:57:01Z",
   "kick": "2026-12-23T02:30:00.000Z"
  },
+ "arsenal-ipswich-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Arsenal win",
+   "draw": "Draw",
+   "away": "Ipswich Town win"
+  },
+  "proj": {
+   "home": 0.395,
+   "draw": 0.24,
+   "away": 0.365
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.197,
+   "draw": -0.048,
+   "away": 0.996
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "draw": [
+    "team",
+    "datec"
+   ],
+   "away": [
+    "teamdate",
+    "season",
+    "club"
+   ],
+   "home": [
+    "age",
+    "custom"
+   ]
+  },
+  "scorePick": "4-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T15:00:00.000Z"
+ },
  "arsenal-manchester-united-2026-12-20": {
   "outs": [
    "home",
@@ -2460,6 +2688,91 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-20T16:18:30Z",
   "kick": "2026-12-20T16:30:00.000Z"
+ },
+ "as-monaco-nice-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "AS Monaco win",
+   "draw": "Draw",
+   "away": "Nice win"
+  },
+  "proj": {
+   "home": 0.215,
+   "draw": 0.187,
+   "away": 0.597
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.501,
+   "draw": -0.848,
+   "away": 2.051
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "custom",
+    "club"
+   ],
+   "draw": [
+    "datec",
+    "teamdate"
+   ]
+  },
+  "scorePick": "0-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T20:00:00.000Z"
+ },
+ "as-roma-frosinone-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "AS Roma win",
+   "draw": "Draw",
+   "away": "Frosinone win"
+  },
+  "proj": {
+   "home": 0.305,
+   "draw": 0.467,
+   "away": 0.228
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.313,
+   "draw": 0.751,
+   "away": -1.048
+  },
+  "lean": "draw",
+  "pass": false,
+  "fav": {
+   "draw": [
+    "team",
+    "datec",
+    "teamdate",
+    "club"
+   ],
+   "away": [
+    "custom",
+    "season"
+   ]
+  },
+  "scorePick": "2-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T17:00:00.000Z"
  },
  "aston-villa-leeds-2026-12-26": {
   "v": 2,
@@ -3233,6 +3546,53 @@ const OFFICIAL = {
   "at": "2026-12-23T16:48:59Z",
   "kick": "2026-12-24T00:30:00.000Z"
  },
+ "bournemouth-aston-villa-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "AFC Bournemouth win",
+   "draw": "Draw",
+   "away": "Aston Villa win"
+  },
+  "proj": {
+   "home": 0.582,
+   "draw": 0.21,
+   "away": 0.208
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.842,
+   "draw": -0.699,
+   "away": -0.729
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "bday"
+   ],
+   "home": [
+    "datec",
+    "teamdate",
+    "echo",
+    "club"
+   ],
+   "draw": [
+    "chain"
+   ]
+  },
+  "scorePick": "2-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T17:30:00.000Z"
+ },
  "bournemouth-coventry-2026-12-19": {
   "outs": [
    "home",
@@ -3264,6 +3624,52 @@ const OFFICIAL = {
   "at": "2026-12-19T14:57:03Z",
   "kick": "2026-12-19T15:00:00.000Z"
  },
+ "brentford-crystal-palace-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Brentford win",
+   "draw": "Draw",
+   "away": "Crystal Palace win"
+  },
+  "proj": {
+   "home": 0.336,
+   "draw": 0.417,
+   "away": 0.247
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.451,
+   "draw": 0.09,
+   "away": -1.214
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "club"
+   ],
+   "draw": [
+    "name",
+    "datec",
+    "teamdate",
+    "chain"
+   ],
+   "away": [
+    "season"
+   ]
+  },
+  "scorePick": "2-0",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T15:00:00.000Z"
+ },
  "brentford-newcastle-2026-12-19": {
   "outs": [
    "home",
@@ -3292,6 +3698,48 @@ const OFFICIAL = {
   "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T12:30:00.000Z"
  },
+ "brest-marseille-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Brest win",
+   "draw": "Draw",
+   "away": "Marseille win"
+  },
+  "proj": {
+   "home": 0.25,
+   "draw": 0.376,
+   "away": 0.374
+  },
+  "gap": 10,
+  "z": {
+   "home": -1.062,
+   "draw": -0.042,
+   "away": -0.05
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "datec",
+    "echo",
+    "club"
+   ],
+   "draw": [
+    "phrase",
+    "teamdate"
+   ]
+  },
+  "scorePick": "1-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T16:00:00.000Z"
+ },
  "brighton-ipswich-2026-12-20": {
   "outs": [
    "home",
@@ -3319,6 +3767,51 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-20T13:34:25Z",
   "kick": "2026-12-20T14:00:00.000Z"
+ },
+ "brighton-manchester-united-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Brighton & Hove Albion win",
+   "draw": "Draw",
+   "away": "Manchester United win"
+  },
+  "proj": {
+   "home": 0.261,
+   "draw": 0.232,
+   "away": 0.508
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.818,
+   "draw": -1.113,
+   "away": 0.848
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "draw": [
+    "name"
+   ],
+   "away": [
+    "bday",
+    "teamdate",
+    "chain"
+   ],
+   "home": [
+    "ann",
+    "echo"
+   ]
+  },
+  "scorePick": "0-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T12:30:00.000Z"
  },
  "brooklyn-nets-new-orleans-pelicans-2026-12-26": {
   "v": 2,
@@ -3627,6 +4120,46 @@ const OFFICIAL = {
   "at": "2026-12-26T00:01:50Z",
   "kick": "2026-12-27T00:00:00.000Z"
  },
+ "cagliari-genoa-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Cagliari win",
+   "draw": "Draw",
+   "away": "Genoa win"
+  },
+  "proj": {
+   "home": 0.303,
+   "draw": 0.228,
+   "away": 0.469
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.82,
+   "draw": -1.528,
+   "away": 0.276
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "teamdate"
+   ],
+   "draw": [
+    "echo"
+   ]
+  },
+  "scorePick": "1-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T11:30:00.000Z"
+ },
  "calgary-flames-san-jose-sharks-2026-12-29": {
   "v": 5,
   "outs": [
@@ -3793,6 +4326,46 @@ const OFFICIAL = {
   "at": "2026-12-31T15:47:33Z",
   "kick": "2027-01-01T01:00:00.000Z"
  },
+ "carolina-hurricanes-nashville-predators-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Carolina Hurricanes win",
+   "away": "Nashville Predators win"
+  },
+  "proj": {
+   "home": 0.386,
+   "away": 0.614
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.232,
+   "away": 0.927
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "datec",
+    "teamdate",
+    "age"
+   ],
+   "away": [
+    "name",
+    "echo",
+    "season"
+   ]
+  },
+  "scorePick": "5-3",
+  "scorer": "Andrei Svechnikov",
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T00:00:00.000Z"
+ },
  "carolina-hurricanes-pittsburgh-penguins-2026-12-26": {
   "v": 2,
   "outs": [
@@ -3936,6 +4509,43 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-20T13:34:25Z",
   "kick": "2026-12-20T15:15:00.000Z"
+ },
+ "charlotte-hornets-cleveland-cavaliers-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Charlotte Hornets win",
+   "away": "Cleveland Cavaliers win"
+  },
+  "proj": {
+   "home": 0.286,
+   "away": 0.714
+  },
+  "gap": 10,
+  "z": {
+   "home": -1.274,
+   "away": 1.012
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "teamdate"
+   ],
+   "home": [
+    "echo"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Donovan Mitchell",
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T18:00:00.000Z"
  },
  "charlotte-hornets-orlando-magic-2026-12-29": {
   "v": 5,
@@ -4347,6 +4957,45 @@ const OFFICIAL = {
   "at": "2026-12-26T00:01:50Z",
   "kick": "2026-12-27T01:00:00.000Z"
  },
+ "chicago-bulls-los-angeles-lakers-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Chicago Bulls win",
+   "away": "Los Angeles Lakers win"
+  },
+  "proj": {
+   "home": 0.255,
+   "away": 0.745
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.906,
+   "away": 1.776
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "datec",
+    "teamdate"
+   ],
+   "home": [
+    "bday",
+    "echo",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T01:00:00.000Z"
+ },
  "cleveland-cavaliers-la-clippers-2026-12-31": {
   "v": 14,
   "outs": [
@@ -4586,6 +5235,47 @@ const OFFICIAL = {
   ],
   "at": "2026-12-29T15:01:16Z",
   "kick": "2026-12-30T02:00:00.000Z"
+ },
+ "columbus-blue-jackets-boston-bruins-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Columbus Blue Jackets win",
+   "away": "Boston Bruins win"
+  },
+  "proj": {
+   "home": 0.488,
+   "away": 0.512
+  },
+  "gap": 10,
+  "z": {
+   "home": -1.536,
+   "away": -1.413
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "name",
+    "bday",
+    "echo",
+    "club"
+   ],
+   "home": [
+    "datec"
+   ]
+  },
+  "scorePick": "5-3",
+  "scorer": "Kent Johnson",
+  "solid": [
+   "David Pastrnak",
+   "James Hagens"
+  ],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T00:00:00.000Z"
  },
  "columbus-blue-jackets-carolina-hurricanes-2026-12-15": {
   "outs": [
@@ -5229,6 +5919,49 @@ const OFFICIAL = {
   "at": "2026-12-22T07:57:01Z",
   "kick": "2026-12-23T01:00:00.000Z"
  },
+ "dallas-stars-chicago-blackhawks-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Dallas Stars win",
+   "away": "Chicago Blackhawks win"
+  },
+  "proj": {
+   "home": 0.595,
+   "away": 0.405
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.729,
+   "away": 0.771
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "name",
+    "bday",
+    "teamdate"
+   ],
+   "away": [
+    "datec",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": "5-3",
+  "scorer": "Oliver Moore",
+  "solid": [
+   "Wyatt Johnston",
+   "Roope Hintz"
+  ],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T01:00:00.000Z"
+ },
  "dallas-stars-new-york-rangers-2026-12-31": {
   "v": 14,
   "outs": [
@@ -5416,6 +6149,43 @@ const OFFICIAL = {
   ],
   "at": "2026-12-28T04:00:58Z",
   "kick": "2026-12-29T03:30:00.000Z"
+ },
+ "denver-nuggets-new-york-knicks-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Denver Nuggets win",
+   "away": "New York Knicks win"
+  },
+  "proj": {
+   "home": 0.438,
+   "away": 0.562
+  },
+  "gap": 10,
+  "z": {
+   "home": -1.391,
+   "away": -0.764
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "datec",
+    "bday"
+   ],
+   "home": [
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Nikola Jokic",
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T22:00:00.000Z"
  },
  "deportivo-real-madrid-2026-12-20": {
   "outs": [
@@ -5630,6 +6400,47 @@ const OFFICIAL = {
   "at": "2026-12-31T15:47:33Z",
   "kick": "2026-12-31T19:00:00.000Z"
  },
+ "detroit-red-wings-edmonton-oilers-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Detroit Red Wings win",
+   "away": "Edmonton Oilers win"
+  },
+  "proj": {
+   "home": 0.735,
+   "away": 0.265
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.316,
+   "away": -1.232
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "name",
+    "datec",
+    "teamdate",
+    "age",
+    "echo",
+    "club"
+   ]
+  },
+  "scorePick": "7-2",
+  "scorer": "Colton Dach",
+  "solid": [
+   "Vasily Podkolzin",
+   "Emmitt Finnie"
+  ],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T20:30:00.000Z"
+ },
  "detroit-red-wings-los-angeles-kings-2026-12-15": {
   "outs": [
    "home",
@@ -5824,6 +6635,50 @@ const OFFICIAL = {
   "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T20:30:00.000Z"
  },
+ "espanyol-barcelona-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Espanyol win",
+   "draw": "Draw",
+   "away": "Barcelona win"
+  },
+  "proj": {
+   "home": 0.272,
+   "draw": 0.441,
+   "away": 0.287
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.71,
+   "draw": 0.497,
+   "away": -0.571
+  },
+  "lean": "draw",
+  "pass": false,
+  "fav": {
+   "away": [
+    "datec",
+    "chain"
+   ],
+   "draw": [
+    "teamdate",
+    "club"
+   ],
+   "home": [
+    "echo"
+   ]
+  },
+  "scorePick": "0-0",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T20:00:00.000Z"
+ },
  "everton-manchester-city-2026-12-29": {
   "v": 4,
   "outs": [
@@ -6004,6 +6859,48 @@ const OFFICIAL = {
   "at": "2026-12-20T09:21:55Z",
   "kick": "2026-12-20T11:30:00.000Z"
  },
+ "fiorentina-lazio-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Fiorentina win",
+   "draw": "Draw",
+   "away": "Lazio win"
+  },
+  "proj": {
+   "home": 0.441,
+   "draw": 0.325,
+   "away": 0.234
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.089,
+   "draw": 0.328,
+   "away": -0.499
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "draw": [
+    "team",
+    "teamdate",
+    "echo"
+   ],
+   "home": [
+    "datec",
+    "season"
+   ]
+  },
+  "scorePick": "2-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T14:00:00.000Z"
+ },
  "florida-panthers-buffalo-sabres-2026-12-30": {
   "v": 10,
   "outs": [
@@ -6079,6 +6976,51 @@ const OFFICIAL = {
   ],
   "at": "2026-12-19T09:12:47Z",
   "kick": "2026-12-19T18:00:00.000Z"
+ },
+ "florida-panthers-montreal-canadiens-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Florida Panthers win",
+   "away": "Montreal Canadiens win"
+  },
+  "proj": {
+   "home": 0.18,
+   "away": 0.82
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.562,
+   "away": 4.352
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "season"
+   ],
+   "home": [
+    "name",
+    "datec",
+    "bday",
+    "teamdate",
+    "age",
+    "echo",
+    "club"
+   ]
+  },
+  "scorePick": "3-4",
+  "scorer": "Sam Reinhart",
+  "solid": [
+   "Anton Lundell",
+   "Matthew Tkachuk"
+  ],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T18:00:00.000Z"
  },
  "florida-panthers-nashville-predators-2026-12-28": {
   "v": 4,
@@ -6459,6 +7401,43 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-20T13:34:25Z",
   "kick": "2026-12-20T15:45:00.000Z"
+ },
+ "golden-state-warriors-brooklyn-nets-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Golden State Warriors win",
+   "away": "Brooklyn Nets win"
+  },
+  "proj": {
+   "home": 0.551,
+   "away": 0.449
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.013,
+   "away": -0.528
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "chain",
+    "echo"
+   ],
+   "away": [
+    "datec"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Charles Bassey",
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T01:30:00.000Z"
  },
  "golden-state-warriors-denver-nuggets-2026-12-25": {
   "v": 2,
@@ -6880,6 +7859,42 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-29T15:01:16Z",
   "kick": "2026-12-30T00:00:00.000Z"
+ },
+ "indiana-pacers-minnesota-timberwolves-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Indiana Pacers win",
+   "away": "Minnesota Timberwolves win"
+  },
+  "proj": {
+   "home": 0.502,
+   "away": 0.498
+  },
+  "gap": 10,
+  "z": {
+   "home": -1.358,
+   "away": -1.376
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "name",
+    "echo"
+   ],
+   "home": [
+    "datec"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Ayo Dosunmu",
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T00:00:00.000Z"
  },
  "indiana-pacers-orlando-magic-2026-12-31": {
   "v": 14,
@@ -7305,6 +8320,98 @@ const OFFICIAL = {
   "at": "2026-12-19T14:57:03Z",
   "kick": "2026-12-19T15:00:00.000Z"
  },
+ "levante-valencia-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Levante win",
+   "draw": "Draw",
+   "away": "Valencia win"
+  },
+  "proj": {
+   "home": 0.393,
+   "draw": 0.245,
+   "away": 0.361
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.08,
+   "draw": -1.102,
+   "away": -0.134
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team"
+   ],
+   "draw": [
+    "datec"
+   ],
+   "away": [
+    "custom",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": "2-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T15:15:00.000Z"
+ },
+ "liverpool-coventry-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Liverpool win",
+   "draw": "Draw",
+   "away": "Coventry City win"
+  },
+  "proj": {
+   "home": 0.205,
+   "draw": 0.377,
+   "away": 0.418
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.917,
+   "draw": 0.609,
+   "away": 0.868
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "phrase",
+    "ann"
+   ],
+   "draw": [
+    "datec",
+    "teamdate",
+    "custom",
+    "echo"
+   ],
+   "home": [
+    "club"
+   ]
+  },
+  "scorePick": "0-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T15:00:00.000Z"
+ },
  "liverpool-tottenham-2026-12-19": {
   "outs": [
    "home",
@@ -7335,6 +8442,47 @@ const OFFICIAL = {
   ],
   "at": "2026-12-19T16:43:33Z",
   "kick": "2026-12-19T17:30:00.000Z"
+ },
+ "lorient-aj-auxerre-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Lorient win",
+   "draw": "Draw",
+   "away": "AJ Auxerre win"
+  },
+  "proj": {
+   "home": 0.555,
+   "draw": 0.2,
+   "away": 0.245
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.978,
+   "draw": -0.572,
+   "away": -0.067
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "datec",
+    "teamdate"
+   ],
+   "draw": [
+    "season"
+   ]
+  },
+  "scorePick": "3-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T20:00:00.000Z"
  },
  "los-angeles-kings-toronto-maple-leafs-2026-12-30": {
   "v": 10,
@@ -8650,6 +9798,51 @@ const OFFICIAL = {
   "at": "2026-12-26T00:01:50Z",
   "kick": "2026-12-27T00:00:00.000Z"
  },
+ "monza-ac-milan-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Monza win",
+   "draw": "Draw",
+   "away": "AC Milan win"
+  },
+  "proj": {
+   "home": 0.329,
+   "draw": 0.251,
+   "away": 0.419
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.316,
+   "draw": -0.359,
+   "away": 0.919
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team"
+   ],
+   "draw": [
+    "datec",
+    "teamdate"
+   ],
+   "away": [
+    "custom",
+    "echo",
+    "season"
+   ]
+  },
+  "scorePick": "0-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T19:45:00.000Z"
+ },
  "nashville-predators-detroit-red-wings-2026-12-26": {
   "v": 2,
   "outs": [
@@ -9071,6 +10264,45 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-31T15:47:33Z",
   "kick": "2027-01-01T01:00:00.000Z"
+ },
+ "new-orleans-pelicans-miami-heat-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "New Orleans Pelicans win",
+   "away": "Miami Heat win"
+  },
+  "proj": {
+   "home": 0.795,
+   "away": 0.205
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.91,
+   "away": -1.481
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "teamdate"
+   ],
+   "away": [
+    "datec",
+    "bday"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Jeremiah Fears",
+  "solid": [
+   "Michael Porter Jr."
+  ],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T00:00:00.000Z"
  },
  "new-orleans-pelicans-oklahoma-city-thunder-2026-12-23": {
   "outs": [
@@ -9777,6 +11009,54 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-20T13:34:25Z",
   "kick": "2026-12-20T14:00:00.000Z"
+ },
+ "nottingham-forest-fulham-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Nottingham Forest win",
+   "draw": "Draw",
+   "away": "Fulham win"
+  },
+  "proj": {
+   "home": 0.29,
+   "draw": 0.514,
+   "away": 0.195
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.526,
+   "draw": 0.905,
+   "away": -1.518
+  },
+  "lean": "draw",
+  "pass": false,
+  "fav": {
+   "draw": [
+    "team",
+    "datec",
+    "teamdate",
+    "echo"
+   ],
+   "home": [
+    "name",
+    "age",
+    "custom"
+   ],
+   "away": [
+    "bday",
+    "season"
+   ]
+  },
+  "scorePick": "0-0",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T15:00:00.000Z"
  },
  "oklahoma-city-thunder-miami-heat-2026-12-31": {
   "v": 14,
@@ -10500,6 +11780,45 @@ const OFFICIAL = {
   "at": "2026-12-30T20:04:47Z",
   "kick": "2026-12-31T02:00:00.000Z"
  },
+ "phoenix-suns-sacramento-kings-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Phoenix Suns win",
+   "away": "Sacramento Kings win"
+  },
+  "proj": {
+   "home": 0.567,
+   "away": 0.433
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.2,
+   "away": -0.472
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name"
+   ],
+   "home": [
+    "datec",
+    "teamdate",
+    "season",
+    "club"
+   ]
+  },
+  "scorePick": null,
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T02:00:00.000Z"
+ },
  "pittsburgh-penguins-buffalo-sabres-2026-12-22": {
   "outs": [
    "home",
@@ -10821,6 +12140,48 @@ const OFFICIAL = {
   "at": "2026-12-20T16:18:30Z",
   "kick": "2026-12-20T19:00:00.000Z"
  },
+ "rayo-vallecano-atletico-madrid-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Rayo Vallecano win",
+   "draw": "Draw",
+   "away": "Atletico Madrid win"
+  },
+  "proj": {
+   "home": 0.161,
+   "draw": 0.177,
+   "away": 0.662
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.877,
+   "draw": -0.639,
+   "away": 2.653
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "datec",
+    "teamdate",
+    "club"
+   ],
+   "home": [
+    "echo"
+   ]
+  },
+  "scorePick": "1-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T13:00:00.000Z"
+ },
  "rayo-vallecano-malaga-2026-12-20": {
   "outs": [
    "home",
@@ -10848,6 +12209,48 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-20T09:21:55Z",
   "kick": "2026-12-20T13:00:00.000Z"
+ },
+ "real-sociedad-osasuna-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Real Sociedad win",
+   "draw": "Draw",
+   "away": "Osasuna win"
+  },
+  "proj": {
+   "home": 0.274,
+   "draw": 0.212,
+   "away": 0.514
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.012,
+   "draw": -0.626,
+   "away": 1.588
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "custom",
+    "echo",
+    "club"
+   ],
+   "draw": [
+    "season"
+   ]
+  },
+  "scorePick": "0-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T17:30:00.000Z"
  },
  "sacramento-kings-brooklyn-nets-2026-12-31": {
   "v": 14,
@@ -11157,6 +12560,48 @@ const OFFICIAL = {
   "at": "2027-01-01T19:30:10Z",
   "kick": "2027-01-01T21:00:00.000Z"
  },
+ "san-jose-sharks-toronto-maple-leafs-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "San Jose Sharks win",
+   "away": "Toronto Maple Leafs win"
+  },
+  "proj": {
+   "home": 0.566,
+   "away": 0.434
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.742,
+   "away": 0.081
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "echo",
+    "season"
+   ],
+   "away": [
+    "name",
+    "datec",
+    "teamdate"
+   ]
+  },
+  "scorePick": "2-4",
+  "scorer": "Tyler Toffoli",
+  "solid": [
+   "Auston Matthews",
+   "Michael Misa"
+  ],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T00:00:00.000Z"
+ },
  "san-jose-sharks-vegas-golden-knights-2026-12-26": {
   "v": 2,
   "outs": [
@@ -11299,6 +12744,46 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-20T16:18:30Z",
   "kick": "2026-12-20T18:30:00.000Z"
+ },
+ "seattle-kraken-new-york-islanders-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Seattle Kraken win",
+   "away": "New York Islanders win"
+  },
+  "proj": {
+   "home": 0.597,
+   "away": 0.403
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.547,
+   "away": -1.53
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "echo",
+    "club"
+   ],
+   "away": [
+    "datec"
+   ]
+  },
+  "scorePick": "2-1",
+  "scorer": "Simon Holmstrom",
+  "solid": [
+   "Ryker Evans",
+   "Matthew Schaefer"
+  ],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T03:00:00.000Z"
  },
  "seattle-kraken-philadelphia-flyers-2026-12-29": {
   "v": 5,
@@ -11529,6 +13014,90 @@ const OFFICIAL = {
   "at": "2026-12-20T13:34:25Z",
   "kick": "2026-12-20T14:00:00.000Z"
  },
+ "sunderland-hull-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Sunderland win",
+   "draw": "Draw",
+   "away": "Hull City win"
+  },
+  "proj": {
+   "home": 0.312,
+   "draw": 0.37,
+   "away": 0.319
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.067,
+   "draw": 0.36,
+   "away": -0.01
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "datec"
+   ],
+   "draw": [
+    "phrase",
+    "ann",
+    "club"
+   ]
+  },
+  "scorePick": "0-4",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T15:00:00.000Z"
+ },
+ "tampa-bay-lightning-buffalo-sabres-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Tampa Bay Lightning win",
+   "away": "Buffalo Sabres win"
+  },
+  "proj": {
+   "home": 0.456,
+   "away": 0.544
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.572,
+   "away": -0.136
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "name",
+    "bday",
+    "teamdate",
+    "chain",
+    "club"
+   ],
+   "home": [
+    "datec"
+   ]
+  },
+  "scorePick": "0-2",
+  "scorer": "John Carlson",
+  "solid": [
+   "Jiri Kulich",
+   "Jason Zucker"
+  ],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T00:00:00.000Z"
+ },
  "tampa-bay-lightning-calgary-flames-2026-12-17": {
   "outs": [
    "home",
@@ -11747,6 +13316,49 @@ const OFFICIAL = {
   "solid": [],
   "at": "2026-12-20T13:34:25Z",
   "kick": "2026-12-20T14:00:00.000Z"
+ },
+ "torino-venezia-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Torino win",
+   "draw": "Draw",
+   "away": "Venezia win"
+  },
+  "proj": {
+   "home": 0.36,
+   "draw": 0.275,
+   "away": 0.364
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.286,
+   "draw": 0.615,
+   "away": 1.313
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team"
+   ],
+   "draw": [
+    "teamdate",
+    "echo"
+   ],
+   "away": [
+    "season"
+   ]
+  },
+  "scorePick": "1-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T14:00:00.000Z"
  },
  "toronto-maple-leafs-tampa-bay-lightning-2026-12-19": {
   "outs": [
@@ -12066,6 +13678,86 @@ const OFFICIAL = {
   "at": "2026-12-29T00:01:44Z",
   "kick": "2026-12-29T19:30:00.000Z"
  },
+ "toulouse-angers-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Toulouse win",
+   "draw": "Draw",
+   "away": "Angers win"
+  },
+  "proj": {
+   "home": 0.384,
+   "draw": 0.398,
+   "away": 0.218
+  },
+  "gap": 10,
+  "z": {
+   "home": 0.276,
+   "draw": 0.366,
+   "away": -1.143
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "datec",
+    "club"
+   ],
+   "draw": [
+    "season"
+   ]
+  },
+  "scorePick": "2-1",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T20:00:00.000Z"
+ },
+ "troyes-stade-rennais-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "labels": {
+   "home": "Troyes win",
+   "draw": "Draw",
+   "away": "Stade Rennais win"
+  },
+  "proj": {
+   "home": 0.228,
+   "draw": 0.388,
+   "away": 0.385
+  },
+  "gap": 10,
+  "z": {
+   "home": -1.538,
+   "draw": -0.211,
+   "away": -0.229
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "draw": [
+    "team",
+    "echo"
+   ],
+   "away": [
+    "teamdate"
+   ]
+  },
+  "scorePick": "1-2",
+  "scorer": null,
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-02T20:00:00.000Z"
+ },
  "utah-jazz-boston-celtics-2027-01-01": {
   "v": 15,
   "outs": [
@@ -12362,6 +14054,46 @@ const OFFICIAL = {
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T02:00:00.000Z"
  },
+ "utah-mammoth-vancouver-canucks-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Utah Mammoth win",
+   "away": "Vancouver Canucks win"
+  },
+  "proj": {
+   "home": 0.235,
+   "away": 0.765
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.523,
+   "away": 2.431
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "teamdate",
+    "season"
+   ],
+   "home": [
+    "datec",
+    "bday"
+   ]
+  },
+  "scorePick": "0-2",
+  "scorer": "Vincent Trocheck",
+  "solid": [
+   "Jonathan Lekkerimäki"
+  ],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T03:00:00.000Z"
+ },
  "vancouver-canucks-los-angeles-kings-2026-12-28": {
   "v": 4,
   "outs": [
@@ -12549,6 +14281,45 @@ const OFFICIAL = {
   ],
   "at": "2026-12-20T19:37:55Z",
   "kick": "2026-12-22T03:00:00.000Z"
+ },
+ "vegas-golden-knights-colorado-avalanche-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Vegas Golden Knights win",
+   "away": "Colorado Avalanche win"
+  },
+  "proj": {
+   "home": 0.299,
+   "away": 0.701
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.921,
+   "away": 1.21
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "teamdate",
+    "age"
+   ],
+   "home": [
+    "name",
+    "echo",
+    "club"
+   ]
+  },
+  "scorePick": "2-1",
+  "scorer": "Nathan MacKinnon",
+  "solid": [],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T03:00:00.000Z"
  },
  "vegas-golden-knights-new-york-islanders-2026-12-18": {
   "outs": [
@@ -12815,6 +14586,49 @@ const OFFICIAL = {
   "at": "2026-12-28T02:01:18Z",
   "kick": "2026-12-29T00:00:00.000Z"
  },
+ "washington-capitals-ottawa-senators-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Washington Capitals win",
+   "away": "Ottawa Senators win"
+  },
+  "proj": {
+   "home": 0.314,
+   "away": 0.686
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.519,
+   "away": 3.47
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "datec",
+    "age"
+   ],
+   "away": [
+    "name",
+    "bday",
+    "teamdate",
+    "club"
+   ]
+  },
+  "scorePick": "3-5",
+  "scorer": "Dylan Cozens",
+  "solid": [
+   "Michael Amadio",
+   "Cole Hutson"
+  ],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T00:00:00.000Z"
+ },
  "washington-capitals-st-louis-blues-2026-12-19": {
   "outs": [
    "home",
@@ -12985,6 +14799,47 @@ const OFFICIAL = {
   "solid": [],
   "at": "2027-01-01T19:30:10Z",
   "kick": "2027-01-01T22:00:00.000Z"
+ },
+ "winnipeg-jets-calgary-flames-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Winnipeg Jets win",
+   "away": "Calgary Flames win"
+  },
+  "proj": {
+   "home": 0.478,
+   "away": 0.522
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.615,
+   "away": -0.397
+  },
+  "lean": "away",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "name",
+    "club"
+   ],
+   "home": [
+    "datec",
+    "teamdate"
+   ]
+  },
+  "scorePick": "0-2",
+  "scorer": "Morgan Barron",
+  "solid": [
+   "Mark Scheifele",
+   "Dylan Samberg"
+  ],
+  "at": "2027-01-02T00:02:15Z",
+  "kick": "2027-01-03T00:00:00.000Z"
  },
  "winnipeg-jets-dallas-stars-2026-12-19": {
   "outs": [
@@ -17459,6 +19314,8 @@ const NUMBER_LEARN = [
 ["2026-12-31",2,[8,31,35,36,65],[10,30,32,37,63,64]],
 ["2026-12-31",2,[99],[]],
 ["2026-12-31",2,[],[12,16,87]],
+["2027-01-01",2,[11,27,43,54,119,230],[22,23,28,109]],
+["2027-01-01",2,[11,39,46],[15,22,613]],
 ["2027-01-01",2,[15,17,21,32,3012],[11,18,19,30,31,97]],
 ["2027-01-01",2,[27,28,53,54,106],[29,51,55]],
 ["2027-01-01",3,[33,48,60,63,94],[9,18,20,22,30,31,47,54,84,226]]
