@@ -6167,6 +6167,49 @@ const OFFICIAL = {
   "at": "2027-01-02T00:02:15Z",
   "kick": "2027-01-02T20:00:00.000Z"
  },
+ "los-angeles-kings-new-jersey-devils-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Los Angeles Kings win",
+   "away": "New Jersey Devils win"
+  },
+  "proj": {
+   "home": 0.643,
+   "away": 0.357
+  },
+  "gap": 10,
+  "z": {
+   "home": -0.326,
+   "away": -1.802
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "away": [
+    "team",
+    "datec",
+    "bday",
+    "club"
+   ],
+   "home": [
+    "name",
+    "teamdate",
+    "echo"
+   ]
+  },
+  "scorePick": "5-3",
+  "scorer": "Alex Laferriere",
+  "solid": [
+   "Adrian Kempe",
+   "Timo Meier"
+  ],
+  "at": "2027-01-02T01:00:50Z",
+  "kick": "2027-01-03T02:00:00.000Z"
+ },
  "los-angeles-kings-toronto-maple-leafs-2026-12-30": {
   "v": 10,
   "outs": [
