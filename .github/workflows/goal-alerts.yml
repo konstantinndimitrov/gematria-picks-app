@@ -1,5 +1,5 @@
-# Telegram message when a scorer pick scores (tools/goal_alerts.py, secrets TELEGRAM_TOKEN and TELEGRAM_CHAT).
-# Starts after every "Add today's games" run (every half hour), stops at once when no watched game is near,
+# Telegram message for every NHL goal, and when a watched football player scores (tools/goal_alerts.py, secrets TELEGRAM_TOKEN and TELEGRAM_CHAT).
+# Starts after every "Add today's games" run (every half hour), stops at once when no game is near,
 # otherwise checks the scores every 30 seconds until the games are over. Changes nothing in the repo.
 # Run by hand with "setup" ticked: the bot tells you your chat number, or sends a test message.
 name: Goal alerts
