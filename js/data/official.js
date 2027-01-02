@@ -8963,6 +8963,44 @@ const OFFICIAL = {
   "at": "2026-12-29T15:01:16Z",
   "kick": "2026-12-30T01:00:00.000Z"
  },
+ "oklahoma-city-thunder-utah-jazz-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Oklahoma City Thunder win",
+   "away": "Utah Jazz win"
+  },
+  "proj": {
+   "home": 0.642,
+   "away": 0.358
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.142,
+   "away": -0.316
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "datec",
+    "bday",
+    "teamdate"
+   ],
+   "away": [
+    "echo"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Brice Sensabaugh",
+  "solid": [],
+  "at": "2027-01-02T05:01:00Z",
+  "kick": "2027-01-03T01:00:00.000Z"
+ },
  "orlando-magic-charlotte-hornets-2026-12-23": {
   "outs": [
    "home",
@@ -9859,6 +9897,43 @@ const OFFICIAL = {
   ],
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
+ },
+ "portland-trail-blazers-boston-celtics-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Portland Trail Blazers win",
+   "away": "Boston Celtics win"
+  },
+  "proj": {
+   "home": 0.689,
+   "away": 0.311
+  },
+  "gap": 10,
+  "z": {
+   "home": 2.389,
+   "away": 0.399
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "datec",
+    "bday"
+   ],
+   "away": [
+    "teamdate"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Deni Avdija",
+  "solid": [],
+  "at": "2027-01-02T05:01:00Z",
+  "kick": "2027-01-03T03:00:00.000Z"
  },
  "portland-trail-blazers-brooklyn-nets-2026-12-29": {
   "v": 5,

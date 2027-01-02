@@ -293,5 +293,6 @@ const TRACK_RESULTS = [
   {"id": "detroit-pistons-orlando-magic-2027-01-01", "h": 119, "a": 104, "scorers": ["Daniss Jenkins"]},
   {"id": "milwaukee-bucks-philadelphia-76ers-2027-01-01", "h": 101, "a": 113, "scorers": ["Tyler Herro"]},
   {"id": "toronto-raptors-la-clippers-2027-01-01", "h": 130, "a": 95, "scorers": ["Collin Murray-Boyles"]},
-  {"id": "houston-rockets-dallas-mavericks-2027-01-01", "h": 104, "a": 114, "scorers": ["Santi Aldama"]}
+  {"id": "houston-rockets-dallas-mavericks-2027-01-01", "h": 104, "a": 114, "scorers": ["Santi Aldama"]},
+  {"id": "utah-jazz-boston-celtics-2027-01-01", "h": 107, "a": 121, "scorers": ["Paul George"]}
 ];

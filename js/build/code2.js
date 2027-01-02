@@ -352,7 +352,8 @@ const TRACK_RESULTS = [
   {"id": "detroit-pistons-orlando-magic-2027-01-01", "h": 119, "a": 104, "scorers": ["Daniss Jenkins"]},
   {"id": "milwaukee-bucks-philadelphia-76ers-2027-01-01", "h": 101, "a": 113, "scorers": ["Tyler Herro"]},
   {"id": "toronto-raptors-la-clippers-2027-01-01", "h": 130, "a": 95, "scorers": ["Collin Murray-Boyles"]},
-  {"id": "houston-rockets-dallas-mavericks-2027-01-01", "h": 104, "a": 114, "scorers": ["Santi Aldama"]}
+  {"id": "houston-rockets-dallas-mavericks-2027-01-01", "h": 104, "a": 114, "scorers": ["Santi Aldama"]},
+  {"id": "utah-jazz-boston-celtics-2027-01-01", "h": 107, "a": 121, "scorers": ["Paul George"]}
 ];
 ;
 /* js/data/strong.js */
@@ -11344,6 +11345,44 @@ const OFFICIAL = {
   "at": "2026-12-29T15:01:16Z",
   "kick": "2026-12-30T01:00:00.000Z"
  },
+ "oklahoma-city-thunder-utah-jazz-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Oklahoma City Thunder win",
+   "away": "Utah Jazz win"
+  },
+  "proj": {
+   "home": 0.642,
+   "away": 0.358
+  },
+  "gap": 10,
+  "z": {
+   "home": 1.142,
+   "away": -0.316
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "datec",
+    "bday",
+    "teamdate"
+   ],
+   "away": [
+    "echo"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Brice Sensabaugh",
+  "solid": [],
+  "at": "2027-01-02T05:01:00Z",
+  "kick": "2027-01-03T01:00:00.000Z"
+ },
  "orlando-magic-charlotte-hornets-2026-12-23": {
   "outs": [
    "home",
@@ -12240,6 +12279,43 @@ const OFFICIAL = {
   ],
   "at": "2026-12-15T20:17:48Z",
   "kick": "2026-12-16T00:00:00.000Z"
+ },
+ "portland-trail-blazers-boston-celtics-2027-01-02": {
+  "v": 15,
+  "outs": [
+   "home",
+   "away"
+  ],
+  "labels": {
+   "home": "Portland Trail Blazers win",
+   "away": "Boston Celtics win"
+  },
+  "proj": {
+   "home": 0.689,
+   "away": 0.311
+  },
+  "gap": 10,
+  "z": {
+   "home": 2.389,
+   "away": 0.399
+  },
+  "lean": "home",
+  "pass": false,
+  "fav": {
+   "home": [
+    "team",
+    "datec",
+    "bday"
+   ],
+   "away": [
+    "teamdate"
+   ]
+  },
+  "scorePick": null,
+  "scorer": "Deni Avdija",
+  "solid": [],
+  "at": "2027-01-02T05:01:00Z",
+  "kick": "2027-01-03T03:00:00.000Z"
  },
  "portland-trail-blazers-brooklyn-nets-2026-12-29": {
   "v": 5,
@@ -19503,6 +19579,7 @@ const NUMBER_LEARN = [
 ["2027-01-01",2,[11,15,21,23,33,59],[14,22,31,32,35,58]],
 ["2027-01-01",2,[11,27,43,54,119,230],[22,23,28,109]],
 ["2027-01-01",2,[11,39,46],[15,22,613]],
+["2027-01-01",2,[12,26],[11,13,25]],
 ["2027-01-01",2,[13,16,18],[9,98]],
 ["2027-01-01",2,[15,17,21,32,3012],[11,18,19,30,31,97]],
 ["2027-01-01",2,[18,31,316],[13,89]],
