@@ -289,5 +289,8 @@ const TRACK_RESULTS = [
   {"id": "anaheim-ducks-new-jersey-devils-2027-01-01", "h": 3, "a": 1, "scorers": ["Timo Meier", "Judd Caulfield", "Tristan Luneau", "Leo Carlsson"]},
   {"id": "san-jose-sharks-philadelphia-flyers-2027-01-01", "h": 1, "a": 2, "scorers": ["Noah Cates", "Tyson Foerster", "Kiefer Sherwood"]},
   {"id": "washington-wizards-san-antonio-spurs-2027-01-01", "h": 101, "a": 120, "scorers": ["Victor Wembanyama"]},
-  {"id": "pittsburgh-penguins-minnesota-wild-2027-01-01", "h": 2, "a": 5, "scorers": ["Atley Calvert", "Jared Spurgeon", "Elmer Soderblom", "Bobby Brink", "Quinn Hughes", "Danila Yurov"]}
+  {"id": "pittsburgh-penguins-minnesota-wild-2027-01-01", "h": 2, "a": 5, "scorers": ["Atley Calvert", "Jared Spurgeon", "Elmer Soderblom", "Bobby Brink", "Quinn Hughes", "Danila Yurov"]},
+  {"id": "detroit-pistons-orlando-magic-2027-01-01", "h": 119, "a": 104, "scorers": ["Daniss Jenkins"]},
+  {"id": "milwaukee-bucks-philadelphia-76ers-2027-01-01", "h": 101, "a": 113, "scorers": ["Tyler Herro"]},
+  {"id": "toronto-raptors-la-clippers-2027-01-01", "h": 130, "a": 95, "scorers": ["Collin Murray-Boyles"]}
 ];

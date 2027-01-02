@@ -348,7 +348,10 @@ const TRACK_RESULTS = [
   {"id": "anaheim-ducks-new-jersey-devils-2027-01-01", "h": 3, "a": 1, "scorers": ["Timo Meier", "Judd Caulfield", "Tristan Luneau", "Leo Carlsson"]},
   {"id": "san-jose-sharks-philadelphia-flyers-2027-01-01", "h": 1, "a": 2, "scorers": ["Noah Cates", "Tyson Foerster", "Kiefer Sherwood"]},
   {"id": "washington-wizards-san-antonio-spurs-2027-01-01", "h": 101, "a": 120, "scorers": ["Victor Wembanyama"]},
-  {"id": "pittsburgh-penguins-minnesota-wild-2027-01-01", "h": 2, "a": 5, "scorers": ["Atley Calvert", "Jared Spurgeon", "Elmer Soderblom", "Bobby Brink", "Quinn Hughes", "Danila Yurov"]}
+  {"id": "pittsburgh-penguins-minnesota-wild-2027-01-01", "h": 2, "a": 5, "scorers": ["Atley Calvert", "Jared Spurgeon", "Elmer Soderblom", "Bobby Brink", "Quinn Hughes", "Danila Yurov"]},
+  {"id": "detroit-pistons-orlando-magic-2027-01-01", "h": 119, "a": 104, "scorers": ["Daniss Jenkins"]},
+  {"id": "milwaukee-bucks-philadelphia-76ers-2027-01-01", "h": 101, "a": 113, "scorers": ["Tyler Herro"]},
+  {"id": "toronto-raptors-la-clippers-2027-01-01", "h": 130, "a": 95, "scorers": ["Collin Murray-Boyles"]}
 ];
 ;
 /* js/data/strong.js */
@@ -19462,9 +19465,12 @@ const NUMBER_LEARN = [
 ["2027-01-01",2,[11,15,21,23,33,59],[14,22,31,32,35,58]],
 ["2027-01-01",2,[11,27,43,54,119,230],[22,23,28,109]],
 ["2027-01-01",2,[11,39,46],[15,22,613]],
+["2027-01-01",2,[13,16,18],[9,98]],
 ["2027-01-01",2,[15,17,21,32,3012],[11,18,19,30,31,97]],
 ["2027-01-01",2,[18,31,316],[13,89]],
+["2027-01-01",2,[23,31],[11,30]],
 ["2027-01-01",2,[27,28,53,54,106],[29,51,55]],
+["2027-01-01",2,[28,117],[9,14,16,27,99]],
 ["2027-01-01",3,[33,48,60,63,94],[9,18,20,22,30,31,47,54,84,226]]
 ];
 ;
